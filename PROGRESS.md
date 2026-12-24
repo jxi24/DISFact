@@ -415,7 +415,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h115 | `DISFact.termEvalDAt_eq_split` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | [GE.E29] of a single-chain term is a finite `ε`-split |
 | R.15c.1.h116 | `DISFact.tendsto_term_of_remainder_tree_chain` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | Single-chain remainder terms of a tree graph |
 | R.15a.3.p2 | `DISFact.tendsto_sum_vertexClass_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Each vertex `uvSub` cancels its `ctCurrent` graph in the limit |
-| R.15a.3.p3 | `DISFact.tendsto_sum_struckClass_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the limit |
+| R.15a.3.p3 | `DISFact.tendsto_sum_struckClass_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the limit |
 | R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in the sum over graphs |
 | R.15a.3.E.h1 | `DISFact.sum_notKeep_remainderUVValueD_lowOrder` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The low-order case of [R.15a.3.E] |
 | R.15a.3.E.h2n | `DISFact.tendsto_sum_notKeep_remainderUVValueD_two_catEars` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The order-two non-`Keep` UV values tend to a multiple of the two-flavour cat's-ears tree values |
@@ -4267,6 +4267,332 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.q1 | `DISFact.CtGraphs.vertexRightQ_true` | `DISFact/Assembly/UVSkeletonQ.lean` | theorem | proved |  |
 | R.15a.3.p3.q2 | `DISFact.CtGraphs.routingOfFieldMap` | `DISFact/Assembly/UVSkeletonQ.lean` | def | def | Routing transport along a field map |
 | R.15a.3.p3.h4z10 | `DISFact.CtGraphs.inflowLoops_vertexLeftQ_targetVertex` | `DISFact/Assembly/UVSkeletonQ.lean` | theorem | proved | Inflow loops of target plus vertex on `vertexLeftQ a f` |
+| R.15a.3.p3.s150 | `DISFact.CtStruck.seStruck` | `DISFact/Assembly/UVStruckClass.lean` | def | def |  |
+| R.15a.3.p3.s151 | `DISFact.CtStruck.field_mem_signature` | `DISFact/Assembly/UVStruckClass.lean` | theorem | proved |  |
+| R.15a.3.p3.s152 | `DISFact.CtStruck.no_ctGluon_ctGhost` | `DISFact/Assembly/UVStruckClass.lean` | theorem | proved |  |
+| R.15a.3.p3.s153 | `DISFact.CtStruck.struckClass_ct` | `DISFact/Assembly/UVStruckClass.lean` | theorem | proved | The counterterm graphs of the struck class |
+| R.15a.3.p3.s154a | `DISFact.CtStruck.struckClass_select` | `DISFact/Assembly/UVStruckClass.lean` | theorem | proved |  |
+| R.15a.3.p3.s154 | `DISFact.CtStruck.struckClass_entry` | `DISFact/Assembly/UVStruckClass.lean` | theorem | proved | The graphs of the struck class with a `uvSub` entry |
+| R.15a.3.p3.s155 | `DISFact.CtStruck.onShellInsertion_seStruck` | `DISFact/Assembly/UVStruckClass.lean` | theorem | proved |  |
+| R.15a.3.p3.s156 | `DISFact.CtStruck.sum_struckClass_eq_zero` | `DISFact/Assembly/UVStruckClass.lean` | theorem | proved | The class sum of [R.15a.3.p3] at `k = 2` and `ξ ≠ 1` is `0` |
+| R.15a.3.p3.s157 | `DISFact.CtStruck.tendsto_sum_struckClass_of_gauge` | `DISFact/Assembly/UVStruckClass.lean` | theorem | proved | [R.15a.3.p3] at `k = 2` and `ξ ≠ 1` |
+| R.15a.3.p3.s158 | `DISFact.CtStruck.strRep` | `DISFact/Assembly/UVStruckClassSum.lean` | def | def |  |
+| R.15a.3.p3.s159 | `DISFact.CtStruck.strKind` | `DISFact/Assembly/UVStruckClassSum.lean` | def | def |  |
+| R.15a.3.p3.s159a | `DISFact.CtStruck.strField` | `DISFact/Assembly/UVStruckClassSum.lean` | def | def |  |
+| R.15a.3.p3.s160 | `DISFact.CtStruck.strRep_has` | `DISFact/Assembly/UVStruckClassSum.lean` | theorem | proved |  |
+| R.15a.3.p3.s161 | `DISFact.CtStruck.strRep_unique` | `DISFact/Assembly/UVStruckClassSum.lean` | theorem | proved |  |
+| R.15a.3.p3.s162 | `DISFact.CtStruck.eq_of_mem_labellings_strRep` | `DISFact/Assembly/UVStruckClassSum.lean` | theorem | proved |  |
+| R.15a.3.p3.s163 | `DISFact.CtStruck.ctStruck_mem_disGraphs` | `DISFact/Assembly/UVStruckClassSum.lean` | theorem | proved |  |
+| R.15a.3.p3.s164 | `DISFact.CtStruck.labellings_strRep_subset` | `DISFact/Assembly/UVStruckClassSum.lean` | theorem | proved |  |
+| R.15a.3.p3.s165 | `DISFact.CtStruck.remainderUVValueD_eq_zero_of_not_strRep` | `DISFact/Assembly/UVStruckClassSum.lean` | theorem | proved |  |
+| R.15a.3.p3.s166 | `DISFact.CtStruck.sum_struckClass_eq` | `DISFact/Assembly/UVStruckClassSum.lean` | theorem | proved | The class sum of [R.15a.3.p3] at `k = 2` |
+| R.15a.3.p3.s167 | `DISFact.CtStruck.struckSide_of_virtual` | `DISFact/Assembly/UVStruckClassSum.lean` | theorem | proved | The struck side [R.15a.3.p3.s123] from the four virtual cuts |
+| R.15a.3.p3.s168 | `DISFact.CtStruck.tendsto_sum_struckClass_two` | `DISFact/Assembly/UVStruckClassSum.lean` | theorem | proved | [R.15a.3.p3] at `k = 2` for every `ξ` |
+| R.15a.3.p3.s47 | `DISFact.CtGraphs.struckColor` | `DISFact/Assembly/UVStruckColor.lean` | def | def |  |
+| R.15a.3.p3.s47 | `DISFact.CtGraphs.struckColorA` | `DISFact/Assembly/UVStruckColor.lean` | def | def |  |
+| R.15a.3.p3.s47 | `DISFact.CtGraphs.sum_struckColor` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s47 | `DISFact.CtGraphs.struck_label_sum` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s48 | `DISFact.CtGraphs.struckQ` | `DISFact/Assembly/UVStruckColor.lean` | abbrev | def |  |
+| R.15a.3.p3.s49 | `DISFact.CtGraphs.struckA` | `DISFact/Assembly/UVStruckColor.lean` | abbrev | def |  |
+| R.15a.3.p3.s48 | `DISFact.CtGraphs.sQExt` | `DISFact/Assembly/UVStruckColor.lean` | def | def |  |
+| R.15a.3.p3.s48 | `DISFact.CtGraphs.sQRes` | `DISFact/Assembly/UVStruckColor.lean` | def | def |  |
+| R.15a.3.p3.s48 | `DISFact.CtGraphs.sQEquiv` | `DISFact/Assembly/UVStruckColor.lean` | def | def |  |
+| R.15a.3.p3.s48 | `DISFact.CtGraphs.tgtSpinOnly_sQExt` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s48 | `DISFact.CtGraphs.colorFactorD_sQExt` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s48 | `DISFact.CtGraphs.sQ_sum_assign` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s48 | `DISFact.CtGraphs.targetFactor_sQExt` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s48 | `DISFact.CtGraphs.sQ_sum_amp` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved | The label sum of `struckQ` |
+| R.15a.3.p3.s49 | `DISFact.CtGraphs.sAExt` | `DISFact/Assembly/UVStruckColor.lean` | def | def |  |
+| R.15a.3.p3.s49 | `DISFact.CtGraphs.sARes` | `DISFact/Assembly/UVStruckColor.lean` | def | def |  |
+| R.15a.3.p3.s49 | `DISFact.CtGraphs.sAEquiv` | `DISFact/Assembly/UVStruckColor.lean` | def | def |  |
+| R.15a.3.p3.s49 | `DISFact.CtGraphs.tgtSpinOnly_sAExt` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s49 | `DISFact.CtGraphs.colorFactorD_sAExt` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s49 | `DISFact.CtGraphs.sA_sum_assign` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s49 | `DISFact.CtGraphs.targetFactor_sAExt` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved |  |
+| R.15a.3.p3.s49 | `DISFact.CtGraphs.sA_sum_amp` | `DISFact/Assembly/UVStruckColor.lean` | theorem | proved | The label sum of `struckA` |
+| R.15a.3.p3.s88a | `DISFact.CtStruck.ctG` | `DISFact/Assembly/UVStruckCtGraph.lean` | abbrev | def |  |
+| R.15a.3.p3.s88b | `DISFact.CtStruck.ctG_eq` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s88 | `DISFact.CtStruck.leg` | `DISFact/Assembly/UVStruckCtGraph.lean` | def | def |  |
+| R.15a.3.p3.s89d | `DISFact.CtStruck.filter_length_le_one` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s89a | `DISFact.CtStruck.slots_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s89b | `DISFact.CtStruck.acyclic_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s89c | `DISFact.CtStruck.closedFermionLoops_of_acyclic` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s89 | `DISFact.CtStruck.ctLine_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s90a | `DISFact.CtStruck.target_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s90b | `DISFact.CtStruck.CtLine.relabel` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s90 | `DISFact.CtStruck.ctLine_relabel` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s91 | `DISFact.CtStruck.coeff_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved | Conservation around the loop |
+| R.15a.3.p3.s91a | `DISFact.CtStruck.loopCoeff_two_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s91b | `DISFact.CtStruck.eikCoord_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s92 | `DISFact.CtStruck.ctStruck_isDISBase` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s93 | `DISFact.CtStruck.isRegion_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s93a | `DISFact.CtStruck.region_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s94 | `DISFact.CtStruck.colorFactorD_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s95 | `DISFact.CtStruck.flowAmp` | `DISFact/Assembly/UVStruckCtGraph.lean` | def | def |  |
+| R.15a.3.p3.s95a | `DISFact.CtStruck.flowEntry` | `DISFact/Assembly/UVStruckCtGraph.lean` | def | def |  |
+| R.15a.3.p3.s95b | `DISFact.CtStruck.pairColorFactor_quark` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s95c | `DISFact.CtStruck.quarkLike_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s95d | `DISFact.CtStruck.treeIdx_quark` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s96a | `DISFact.CtStruck.targetFactor_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s96 | `DISFact.CtStruck.sum_ctStruck` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved | Index sum of [P4.h10.a.d11] |
+| R.15a.3.p3.s97 | `DISFact.CtStruck.sum_ctStruck_relabel` | `DISFact/Assembly/UVStruckCtGraph.lean` | theorem | proved | Index sum of every labelling of [P4.h10.a.d11] |
+| R.15a.3.p3.s98a | `DISFact.CtStruck.CtLine.isCut` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s98 | `DISFact.CtStruck.struckCt_ctLine` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved | The residue term [GE.E27r] |
+| R.15a.3.p3.s99 | `DISFact.CtStruck.onShellInsertion_ctLine` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s100 | `DISFact.CtStruck.CtRoute` | `DISFact/Assembly/UVStruckCtLoop.lean` | structure | def | What the loop integral reads of the routing |
+| R.15a.3.p3.s101a | `DISFact.CtStruck.cvec_lineMomentum_x2` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s101 | `DISFact.CtStruck.termEvalDAt_withRes_of_oneCut` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved | Value at fixed light-front variables of a one-cut base term with residue rules |
+| R.15a.3.p3.s102 | `DISFact.CtStruck.ctRatio` | `DISFact/Assembly/UVStruckCtLoop.lean` | def | def |  |
+| R.15a.3.p3.s102a | `DISFact.CtStruck.ctRatio_mul` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s102b | `DISFact.CtStruck.flowVal` | `DISFact/Assembly/UVStruckCtLoop.lean` | def | def |  |
+| R.15a.3.p3.s102c | `DISFact.CtStruck.sum_flowEntry_neg` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s103a | `DISFact.CtStruck.preIntegrandD_ctRes_flow` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s103b | `DISFact.CtStruck.preIntegrandD_ctRes_target_flow` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s103 | `DISFact.CtStruck.integral_ctRes` | `DISFact/Assembly/UVStruckCtLoop.lean` | theorem | proved | Loop integral of the residue term |
+| R.15a.3.p3.s80 | `DISFact.CtStruck.CtLine` | `DISFact/Assembly/UVStruckCtPre.lean` | structure | def | The quark line of a cut-line `ctQuark` graph |
+| R.15a.3.p3.s81 | `DISFact.CtStruck.ctRes` | `DISFact/Assembly/UVStruckCtPre.lean` | def | def |  |
+| R.15a.3.p3.s80a | `DISFact.CtStruck.CtLine.ne` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s82a | `DISFact.CtStruck.quarkLineD_target` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s82b | `DISFact.CtStruck.vertexLineD_current` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s82c | `DISFact.CtStruck.vertexLineD_ctQuark` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s82d | `DISFact.CtStruck.quarkLineD_ctRes` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s83 | `DISFact.CtStruck.chainMat_ctRes` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved | The chain of the residue term |
+| R.15a.3.p3.s84a | `DISFact.CtStruck.photonSum_ctRes` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s84b | `DISFact.CtStruck.find_target` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s84 | `DISFact.CtStruck.preIntegrandD_ctRes` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved | Pre-integrand of the residue term without projection |
+| R.15a.3.p3.s85 | `DISFact.CtStruck.preIntegrandD_ctRes_target` | `DISFact/Assembly/UVStruckCtPre.lean` | theorem | proved | Pre-integrand of the projected residue term |
+| R.15a.3.p3.s123 | `DISFact.CtStruck.StruckSide` | `DISFact/Assembly/UVStruckCtSide.lean` | def | def | The struck side of [R.15a.3.p3] at `k = 2` |
+| R.15a.3.p3.s124 | `DISFact.CtStruck.tendsto_sum_struckClass_of_struckSide` | `DISFact/Assembly/UVStruckCtSide.lean` | theorem | proved | [R.15a.3.p3] at `k = 2`, `ξ = 1` from the struck side |
+| R.15a.3.p3.s125 | `DISFact.CtStruck.remainderUVValueD_eq_zero_of_gauge` | `DISFact/Assembly/UVStruckCtSide.lean` | theorem | proved |  |
+| R.15a.3.p3.s126 | `DISFact.CtStruck.sum_struckClass_eq_zero_of_gauge` | `DISFact/Assembly/UVStruckCtSide.lean` | theorem | proved | The class sum of [R.15a.3.p3] at `k = 2` and `ξ ≠ 1` is `0` |
+| R.15a.3.p3.s104 | `DISFact.CtStruck.HardTerm` | `DISFact/Assembly/UVStruckCtTarget.lean` | structure | def |  |
+| R.15a.3.p3.s105 | `DISFact.CtStruck.HardTerm.moms` | `DISFact/Assembly/UVStruckCtTarget.lean` | theorem | proved | Loop momentum and target legs at the hard map |
+| R.15a.3.p3.s106 | `DISFact.CtStruck.HardTerm.jac` | `DISFact/Assembly/UVStruckCtTarget.lean` | theorem | proved | Jacobian factor of the hard map |
+| R.15a.3.p3.s107a | `DISFact.CtStruck.ctApp` | `DISFact/Assembly/UVStruckCtTarget.lean` | def | def |  |
+| R.15a.3.p3.s107b | `DISFact.CtStruck.CtRoute.inflow` | `DISFact/Assembly/UVStruckCtTarget.lean` | theorem | proved |  |
+| R.15a.3.p3.s107c | `DISFact.CtStruck.hardSub_apply_one` | `DISFact/Assembly/UVStruckCtTarget.lean` | theorem | proved |  |
+| R.15a.3.p3.s107d | `DISFact.CtStruck.ctApp_moms` | `DISFact/Assembly/UVStruckCtTarget.lean` | theorem | proved |  |
+| R.15a.3.p3.s107 | `DISFact.CtStruck.hardTerm_ctApp` | `DISFact/Assembly/UVStruckCtTarget.lean` | theorem | proved | The approximated residue term at the hard map |
+| R.15a.3.p3.s108a | `DISFact.CtStruck.flowDens` | `DISFact/Assembly/UVStruckCtTarget.lean` | def | def |  |
+| R.15a.3.p3.s108b | `DISFact.CtStruck.sum_flowEntry_dens` | `DISFact/Assembly/UVStruckCtTarget.lean` | theorem | proved |  |
+| R.15a.3.p3.s108c | `DISFact.CtStruck.projTr_neg_smul` | `DISFact/Assembly/UVStruckCtTarget.lean` | theorem | proved |  |
+| R.15a.3.p3.s108 | `DISFact.CtStruck.integral_ctApp` | `DISFact/Assembly/UVStruckCtTarget.lean` | theorem | proved | Loop integral of the approximated residue term |
+| R.15a.3.p3.s109 | `DISFact.CtStruck.ctRoute_relabel` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s110 | `DISFact.CtStruck.routing_ctStruck` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s111 | `DISFact.CtStruck.approxTerm_ctStruck` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s112 | `DISFact.CtStruck.pairFlow_ctStruck` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s113 | `DISFact.CtStruck.coeff_factor_ctStruck` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s114 | `termEvalDBare_ctLine` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved | Value [GE.15r] of a term of a cut-line `ctQuark` graph at `ξ = 1` |
+| R.15a.3.p3.s114a | `termEvalDBare_ctRes` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s114b | `termEvalDBare_ctApp` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s115 | `termEvalDBare_ctLine_zero` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s116a | `flowVal_eq` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s116 | `bornSub1_eq_flow` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s117a | `half_mul_congr` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s117 | `evalD_ctStruck` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved | Both dim-reg values of every labelling |
+| R.15a.3.p3.s118a | `remainderUVValueD_ctG` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved | Subtracted value of a relabelled cut-line `ctQuark` graph |
+| R.15a.3.p3.s118 | `remainderUVValueD_ctStruck` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved | Subtracted value of every labelling of the cut-line `ctQuark` graphs |
+| R.15a.3.p3.s119 | `card_labellings_ctStruck` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s120 | `sum_ctStruck_flavour` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved | The four cut-line `ctQuark` classes of one flavour at `ξ = 1` |
+| R.15a.3.p3.s121 | `sum_ctStruck_eq_zero` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s122 | `eventually_sum_ctStruck_eq` | `DISFact/Assembly/UVStruckCtValue.lean` | theorem | proved | The counterterm side of [R.15a.3.p3] near `ε = 0` |
+| R.15a.3.p3.s50 | `DISFact.ampFun` | `DISFact/Assembly/UVStruckForm.lean` | def | def |  |
+| R.15a.3.p3.s50 | `DISFact.ampFun_add` | `DISFact/Assembly/UVStruckForm.lean` | theorem | proved |  |
+| R.15a.3.p3.s50 | `DISFact.ampFun_smul` | `DISFact/Assembly/UVStruckForm.lean` | theorem | proved |  |
+| R.15a.3.p3.s51 | `DISFact.struckBornK` | `DISFact/Assembly/UVStruckForm.lean` | def | def |  |
+| R.15a.3.p3.s51 | `DISFact.struckBornK_slash` | `DISFact/Assembly/UVStruckForm.lean` | theorem | proved |  |
+| R.15a.3.p3.s51 | `DISFact.struckFun` | `DISFact/Assembly/UVStruckForm.lean` | def | def |  |
+| R.15a.3.p3.s51 | `DISFact.struckFunHard` | `DISFact/Assembly/UVStruckForm.lean` | def | def |  |
+| R.15a.3.p3.s51 | `DISFact.struckFun_apply` | `DISFact/Assembly/UVStruckForm.lean` | theorem | proved |  |
+| R.15a.3.p3.s51 | `DISFact.struckFunHard_apply` | `DISFact/Assembly/UVStruckForm.lean` | theorem | proved |  |
+| R.15a.3.p3.s52 | `DISFact.struckTree` | `DISFact/Assembly/UVStruckForm.lean` | def | def |  |
+| R.15a.3.p3.s52 | `DISFact.struckTreeHard` | `DISFact/Assembly/UVStruckForm.lean` | def | def |  |
+| R.15a.3.p3.s53 | `DISFact.StruckTgt` | `DISFact/Assembly/UVStruckForm.lean` | structure | def | The target legs |
+| R.15a.3.p3.s53 | `DISFact.StruckTgt.moms` | `DISFact/Assembly/UVStruckForm.lean` | theorem | proved |  |
+| R.15a.3.p3.s53 | `DISFact.struck_exact_form` | `DISFact/Assembly/UVStruckForm.lean` | theorem | proved | `∫ dl⁻ A₀` in Born form |
+| R.15a.3.p3.s53 | `DISFact.struck_target_form` | `DISFact/Assembly/UVStruckForm.lean` | theorem | proved | `∫ dl⁻ A₀` in Born form |
+| R.15a.3.p3.s54 | `DISFact.struckLeftPref_eq` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s54 | `DISFact.struckLeftFactor_eq` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s55 | `DISFact.struckLeft_coeffs` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s55 | `DISFact.struckLeft_lines` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s55 | `DISFact.struckLeft_struckSE'` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s55 | `DISFact.struckLeft_hardSub'` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s55 | `DISFact.struckLeft_pre_exact` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s55 | `DISFact.struckLeft_pre_hard` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s55 | `DISFact.struckLeft_input` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved | The input [R.15a.3.p3.s27] on `selfEnergyCutLeft` in Born form |
+| R.15a.3.p3.s56 | `DISFact.struckRight_coeffs` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s56 | `DISFact.struckRight_lines` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s56 | `DISFact.struckRight_struckSE'` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s56 | `DISFact.struckRight_hardSub'` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s56 | `DISFact.struckRight_pre_exact` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s56 | `DISFact.struckRight_pre_hard` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s56 | `DISFact.struckRight_input` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved | The input [R.15a.3.p3.s27] on `selfEnergyCutRight` in Born form |
+| R.15a.3.p3.s57 | `DISFact.struckAntiLeft_coeffs` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s57 | `DISFact.struckAntiLeft_lines` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s57 | `DISFact.struckAntiLeft_struckSE'` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s57 | `DISFact.struckAntiLeft_hardSub'` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s57 | `DISFact.struckAntiLeft_pre_exact` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s57 | `DISFact.struckAntiLeft_pre_hard` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s57 | `DISFact.struckAntiLeft_input` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved | The input [R.15a.3.p3.s27] on `antiSelfEnergyCutLeft` in Born form |
+| R.15a.3.p3.s58 | `DISFact.struckAntiRight_coeffs` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s58 | `DISFact.struckAntiRight_lines` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s58 | `DISFact.struckAntiRight_struckSE'` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s58 | `DISFact.struckAntiRight_hardSub'` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s58 | `DISFact.struckAntiRight_pre_exact` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s58 | `DISFact.struckAntiRight_pre_hard` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved |  |
+| R.15a.3.p3.s58 | `DISFact.struckAntiRight_input` | `DISFact/Assembly/UVStruckFour.lean` | theorem | proved | The input [R.15a.3.p3.s27] on `antiSelfEnergyCutRight` in Born form |
+| R.15a.3.p3.s27 | `DISFact.StruckInput` | `DISFact/Assembly/UVStruckInput.lean` | structure | def | The loop input of a struck-line self-energy |
+| R.15a.3.p3.s28 | `DISFact.struckUVValueD_eventually_eq` | `DISFact/Assembly/UVStruckInput.lean` | theorem | proved |  |
+| R.15a.3.p3.s29 | `DISFact.StruckInput.value` | `DISFact/Assembly/UVStruckInput.lean` | theorem | proved | The UV value from the loop input |
+| R.15a.3.p3.s30 | `DISFact.struckLeft_struckSE` | `DISFact/Assembly/UVStruckInput.lean` | theorem | proved |  |
+| R.15a.3.p3.s30 | `DISFact.struckLeft_oneCut` | `DISFact/Assembly/UVStruckInput.lean` | theorem | proved |  |
+| R.15a.3.p3.s31 | `DISFact.struckLeft_inflow` | `DISFact/Assembly/UVStruckInput.lean` | theorem | proved |  |
+| R.15a.3.p3.s31 | `DISFact.struckLeft_hardSub` | `DISFact/Assembly/UVStruckInput.lean` | theorem | proved |  |
+| R.15a.3.p3.s32 | `DISFact.struckLeft_targetTerm` | `DISFact/Assembly/UVStruckInput.lean` | theorem | proved |  |
+| R.15a.3.p3.s33 | `DISFact.struckLeft_struckInput` | `DISFact/Assembly/UVStruckInput.lean` | theorem | proved | The input [R.15a.3.p3.s27] on `selfEnergyCutLeft` |
+| R.15a.3.p3.s01 | `DISFact.LF.circlePt_apply` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved |  |
+| R.15a.3.p3.s01 | `DISFact.LF.norm_sub_sq_two` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved |  |
+| R.15a.3.p3.s01 | `DISFact.LF.circlePt_sub_ne` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved |  |
+| R.15a.3.p3.s02 | `DISFact.LF.average_linear_div` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved | The exact circle average |
+| R.15a.3.p3.s03 | `DISFact.LF.uvLogCoeff_of_average` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved | `A₀` of `N(v)/|v − c|²` |
+| R.15a.3.p3.s03 | `DISFact.LF.uvLogCoeff_const` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved |  |
+| R.15a.3.p3.s04 | `DISFact.LF.struckLoop` | `DISFact/Assembly/UVStruckKernel.lean` | def | def | The struck-line loop integral |
+| R.15a.3.p3.s05 | `DISFact.GE.uvBarInput_zero_eq` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved |  |
+| R.15a.3.p3.s05 | `DISFact.GE.uvLogCoeff_of_free` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved |  |
+| R.15a.3.p3.s05 | `DISFact.GE.uvBarInput_of_pole` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved | `η → 0⁺` under the circle average |
+| R.15a.3.p3.s06 | `DISFact.GE.uvLogCoeff_struckLoop` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved | `A₀` of the struck-line loop |
+| R.15a.3.p3.s07 | `DISFact.GE.uvLogCoeff_struckLoop_outside` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved |  |
+| R.15a.3.p3.s08 | `DISFact.GE.integral_uvLogCoeff_struckLoop` | `DISFact/Assembly/UVStruckKernel.lean` | theorem | proved | The `l⁻` integral of `A₀` of the struck-line loop |
+| R.15a.3.p3.s130 | `DISFact.preIntegrandD_withRes_unrelabel` | `DISFact/Assembly/UVStruckLabelGraph.lean` | theorem | proved | `hpre` for residue terms |
+| R.15a.3.p3.s131 | `DISFact.StruckLab` | `DISFact/Assembly/UVStruckLabelGraph.lean` | structure | def | What the value of a virtual cut of the struck line reads of a graph |
+| R.15a.3.p3.s132 | `DISFact.StruckLab.labellings` | `DISFact/Assembly/UVStruckLabelGraph.lean` | theorem | proved | The UV value of every labelling |
+| R.15a.3.p3.s133 | `DISFact.seG` | `DISFact/Assembly/UVStruckLabelGraph.lean` | abbrev | def | Common form of the four virtual cuts of the struck line |
+| R.15a.3.p3.s133 | `DISFact.seStruck_eq` | `DISFact/Assembly/UVStruckLabelGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s134 | `DISFact.seG_chain` | `DISFact/Assembly/UVStruckLabelGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s135 | `DISFact.seG_region` | `DISFact/Assembly/UVStruckLabelGraph.lean` | theorem | proved |  |
+| R.15a.3.p3.s65 | `DISFact.GE.quarkLineD_unrelabel_res` | `DISFact/Assembly/UVStruckLabelRes.lean` | theorem | proved |  |
+| R.15a.3.p3.s66 | `DISFact.GE.quarkLineMat_unrelabel_res` | `DISFact/Assembly/UVStruckLabelRes.lean` | theorem | proved |  |
+| R.15a.3.p3.s67 | `DISFact.GE.chainElemsD_rel_res` | `DISFact/Assembly/UVStruckLabelRes.lean` | theorem | proved |  |
+| R.15a.3.p3.s69 | `DISFact.GE.chainMats_unrelabel_res` | `DISFact/Assembly/UVStruckLabelRes.lean` | theorem | proved |  |
+| R.15a.3.p3.s70 | `DISFact.GE.preIntegrandD_unrelabel_res` | `DISFact/Assembly/UVStruckLabelRes.lean` | theorem | proved |  |
+| R.15a.3.p3.s66 | `DISFact.GE.pairSpinFactor_unrelabel_res` | `DISFact/Assembly/UVStruckLabelRes.lean` | theorem | proved |  |
+| R.15a.3.p3.s71 | `DISFact.GE.preIntegrandPPT_unrelabel_res` | `DISFact/Assembly/UVStruckLabelRes.lean` | theorem | proved |  |
+| R.15a.3.p3.s71 | `DISFact.GE.preIntegrandD_unrelabel_res_pair` | `DISFact/Assembly/UVStruckLabelRes.lean` | theorem | proved |  |
+| R.15a.3.p3.s136 | `DISFact.seenQ_succ` | `DISFact/Assembly/UVStruckLabelSide.lean` | theorem | proved |  |
+| R.15a.3.p3.s136 | `DISFact.seG_seenQ` | `DISFact/Assembly/UVStruckLabelSide.lean` | theorem | proved |  |
+| R.15a.3.p3.s137 | `DISFact.seG_lab` | `DISFact/Assembly/UVStruckLabelSide.lean` | theorem | proved |  |
+| R.15a.3.p3.s138 | `DISFact.seG_labellings_value` | `DISFact/Assembly/UVStruckLabelSide.lean` | theorem | proved | The UV value of every labelling of the four virtual cuts |
+| R.15a.3.p3.s138 | `DISFact.card_labellings_seG` | `DISFact/Assembly/UVStruckLabelSide.lean` | theorem | proved |  |
+| R.15a.3.p3.s139 | `DISFact.sum_seStruck` | `DISFact/Assembly/UVStruckLabelSide.lean` | theorem | proved | The four virtual cuts of the struck line, summed over flavours and labellings |
+| R.15a.3.p3.s140 | `DISFact.struckSide` | `DISFact/Assembly/UVStruckLabelSide.lean` | theorem | proved | The struck side [R.15a.3.p3.s123] at `ξ = 1` |
+| R.15a.3.p3.s72 | `DISFact.vertexLegs_relabel` | `DISFact/Assembly/UVStruckLabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p3.s72 | `DISFact.struckGraph_relabel` | `DISFact/Assembly/UVStruckLabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p3.s73 | `DISFact.struckSE_of_basis` | `DISFact/Assembly/UVStruckLabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p3.s73 | `DISFact.struckSE_unrelabel` | `DISFact/Assembly/UVStruckLabelTerm.lean` | theorem | proved | The residue term commutes with the pull-back |
+| R.15a.3.p3.s74 | `DISFact.termUVValueD_unrelabel_struck` | `DISFact/Assembly/UVStruckLabelTerm.lean` | theorem | proved | The UV value of a term with a residue term transports |
+| R.15a.3.p3.s75 | `DISFact.remainderUVValueDAt_eq_two` | `DISFact/Assembly/UVStruckLabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p3.s18 | `DISFact.slash_components` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.s18 | `DISFact.slashCoeff` | `DISFact/Assembly/UVStruckLeft.lean` | def | def |  |
+| R.15a.3.p3.s18 | `DISFact.slashCoeff_apply` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.s19 | `DISFact.struckLeftEntry` | `DISFact/Assembly/UVStruckLeft.lean` | def | def |  |
+| R.15a.3.p3.s19 | `DISFact.struckLeftTrace` | `DISFact/Assembly/UVStruckLeft.lean` | def | def |  |
+| R.15a.3.p3.s20 | `DISFact.struckLeftTree` | `DISFact/Assembly/UVStruckLeft.lean` | def | def | The tree value `B` |
+| R.15a.3.p3.s20 | `DISFact.struckLeftTreeHard` | `DISFact/Assembly/UVStruckLeft.lean` | def | def | The tree value `T_{0} B` |
+| R.15a.3.p3.s20 | `DISFact.struckLeftC` | `DISFact/Assembly/UVStruckLeft.lean` | def | def | The constant of the struck line |
+| R.15a.3.p3.s21 | `DISFact.struckLeft_leg_coeff` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.s21 | `DISFact.struckLeft_targetFactor_frame` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.s22 | `DISFact.struckLeft_factor_eq` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.s23 | `DISFact.struckLeft_integrand` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved | The loop integrand |
+| R.15a.3.p3.s23a | `DISFact.traceFun_scale` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.s24a | `DISFact.struckLeft_preIntegrand_entry` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.s25a | `DISFact.struckLeft_preIntegrand_trace` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.s24b | `DISFact.struckLeft_momenta` | `DISFact/Assembly/UVStruckLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.s24c | `DISFact.struckLeftTree_eq` | `DISFact/Assembly/UVStruckLeftExact.lean` | theorem | proved |  |
+| R.15a.3.p3.s24 | `DISFact.struckLeft_integral_uvLogCoeff` | `DISFact/Assembly/UVStruckLeftExact.lean` | theorem | proved | `∫ dl⁻ A₀` of `t'` |
+| R.15a.3.p3.s25 | `DISFact.struckLeft_integral_uvLogCoeff_target` | `DISFact/Assembly/UVStruckLeftHard.lean` | theorem | proved | `∫ dl⁻ A₀` of `T_{0} t'` |
+| R.15a.3.p3.s26 | `DISFact.struckLeftC_eq_neg_vertexLeftC` | `DISFact/Assembly/UVStruckLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.s26a | `DISFact.struckBorn_eq_crossBorn` | `DISFact/Assembly/UVStruckLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.s39 | `DISFact.StruckLines` | `DISFact/Assembly/UVStruckLoop.lean` | structure | def | The coefficients of a virtual cut of the struck line |
+| R.15a.3.p3.s39 | `DISFact.StruckLines.momenta` | `DISFact/Assembly/UVStruckLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s40 | `DISFact.struckDen` | `DISFact/Assembly/UVStruckLoop.lean` | def | def | The scalar factor of the loop |
+| R.15a.3.p3.s40 | `DISFact.struckDen_mul` | `DISFact/Assembly/UVStruckLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s40 | `DISFact.sideSg_mul_self` | `DISFact/Assembly/UVStruckLoop.lean` | theorem | proved |  |
+| R.15a.3.p3.s41 | `DISFact.struck_integral_exact` | `DISFact/Assembly/UVStruckLoop.lean` | theorem | proved | `∫ dl⁻ A₀` for exact kinematics |
+| R.15a.3.p3.s42 | `DISFact.struck_integral_target` | `DISFact/Assembly/UVStruckLoop.lean` | theorem | proved | `∫ dl⁻ A₀` for the hard kinematics of `T_{0}` |
+| R.15a.3.p3.s43 | `DISFact.struckFac` | `DISFact/Assembly/UVStruckOther.lean` | def | def |  |
+| R.15a.3.p3.s43 | `DISFact.struckFac_eq` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s43 | `DISFact.struckPref` | `DISFact/Assembly/UVStruckOther.lean` | def | def |  |
+| R.15a.3.p3.s43 | `DISFact.slash_pair` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s44 | `DISFact.CtGraphs.selfEnergyCutRight_struckGraph` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s44 | `DISFact.struckRight_shape` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s44 | `DISFact.struckRight_chain_metric` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s44 | `DISFact.struckRight_chain_momenta` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s44 | `DISFact.struckRight_gluonTermsD` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s44 | `DISFact.struckRight_pref` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s44 | `DISFact.struckRight_pre_none` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved | The pre-integrand of `t'` |
+| R.15a.3.p3.s44 | `DISFact.struckRight_pre_target` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved | The pre-integrand of `T_{0} t'` |
+| R.15a.3.p3.s45 | `DISFact.CtGraphs.antiSelfEnergyCutLeft_struckGraph` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s45 | `DISFact.struckAntiLeft_shape` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s45 | `DISFact.struckAntiLeft_chain_metric` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s45 | `DISFact.struckAntiLeft_chain_momenta` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s45 | `DISFact.struckAntiLeft_gluonTermsD` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s45 | `DISFact.struckAntiLeft_pref` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s45 | `DISFact.struckAntiLeft_pre_none` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved | The pre-integrand of `t'` |
+| R.15a.3.p3.s45 | `DISFact.struckAntiLeft_pre_target` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved | The pre-integrand of `T_{0} t'` |
+| R.15a.3.p3.s46 | `DISFact.CtGraphs.antiSelfEnergyCutRight_struckGraph` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s46 | `DISFact.struckAntiRight_shape` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s46 | `DISFact.struckAntiRight_chain_metric` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s46 | `DISFact.struckAntiRight_chain_momenta` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s46 | `DISFact.struckAntiRight_gluonTermsD` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s46 | `DISFact.struckAntiRight_pref` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved |  |
+| R.15a.3.p3.s46 | `DISFact.struckAntiRight_pre_none` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved | The pre-integrand of `t'` |
+| R.15a.3.p3.s46 | `DISFact.struckAntiRight_pre_target` | `DISFact/Assembly/UVStruckOther.lean` | theorem | proved | The pre-integrand of `T_{0} t'` |
+| R.15a.3.p3.s10 | `DISFact.CtGraphs.selfEnergyCutLeft_struckGraph` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s10 | `DISFact.CtGraphs.selfEnergyCutLeft_gluonReps` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s10 | `DISFact.CtGraphs.selfEnergyCutLeft_openChain` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s10 | `DISFact.CtGraphs.selfEnergyCutLeft_find_target` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s11 | `DISFact.GE.flatMatD_nest_metric` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s11 | `DISFact.GE.flatMatD_nest_momenta` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s12 | `DISFact.struckLeftFactor` | `DISFact/Assembly/UVStruckPre.lean` | def | def |  |
+| R.15a.3.p3.s13 | `DISFact.struckLeft_chain_metric` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s13 | `DISFact.struckLeft_chain_momenta` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s14 | `DISFact.struckBorn` | `DISFact/Assembly/UVStruckPre.lean` | def | def | The Born chain |
+| R.15a.3.p3.s14 | `DISFact.struckBorn_apply` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s14 | `DISFact.struckLeftBorn` | `DISFact/Assembly/UVStruckPre.lean` | def | def |  |
+| R.15a.3.p3.s15 | `DISFact.struckLeftPref` | `DISFact/Assembly/UVStruckPre.lean` | def | def |  |
+| R.15a.3.p3.s15 | `DISFact.struckLeft_gluonTermsD` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved |  |
+| R.15a.3.p3.s16 | `DISFact.struckLeft_preIntegrandD_none` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved | The pre-integrand of `t'` |
+| R.15a.3.p3.s17 | `DISFact.struckLeft_preIntegrandD_target` | `DISFact/Assembly/UVStruckPre.lean` | theorem | proved | The pre-integrand of `T_{0} t'` |
+| R.15a.3.p3.s34 | `DISFact.LF.sideSg` | `DISFact/Assembly/UVStruckRight.lean` | def | def |  |
+| R.15a.3.p3.s34 | `DISFact.LF.struckLoopS` | `DISFact/Assembly/UVStruckRight.lean` | def | def | The struck-line loop integral |
+| R.15a.3.p3.s34 | `DISFact.LF.struckLoopS_true` | `DISFact/Assembly/UVStruckRight.lean` | theorem | proved |  |
+| R.15a.3.p3.s34 | `DISFact.LF.struckLoopS_false` | `DISFact/Assembly/UVStruckRight.lean` | theorem | proved |  |
+| R.15a.3.p3.s35 | `DISFact.GE.uvBarInput_of_pole'` | `DISFact/Assembly/UVStruckRight.lean` | theorem | proved |  |
+| R.15a.3.p3.s36 | `DISFact.GE.uvLogCoeff_struckLoopS_false` | `DISFact/Assembly/UVStruckRight.lean` | theorem | proved |  |
+| R.15a.3.p3.s37 | `DISFact.GE.uvLogCoeff_struckLoopS_false_outside` | `DISFact/Assembly/UVStruckRight.lean` | theorem | proved |  |
+| R.15a.3.p3.s38 | `DISFact.GE.integral_uvLogCoeff_affine` | `DISFact/Assembly/UVStruckRight.lean` | theorem | proved |  |
+| R.15a.3.p3.s38 | `DISFact.GE.integral_uvLogCoeff_struckLoopS` | `DISFact/Assembly/UVStruckRight.lean` | theorem | proved | The `l⁻` integral |
+| R.15a.3.p3.s60 | `DISFact.struckLeft_isRegion_target` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s60 | `DISFact.struckLeft_seen` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s61 | `DISFact.struckLeft_uvSubsOf` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s61 | `DISFact.struckLeft_routing_facts` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved | The routing facts of `selfEnergyCutLeft` in every labelling |
+| R.15a.3.p3.s60 | `DISFact.struckRight_isRegion_target` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s60 | `DISFact.struckRight_seen` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s62 | `DISFact.struckRight_uvSubsOf` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s62 | `DISFact.struckRight_routing_facts` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved | The routing facts of `selfEnergyCutRight` in every labelling |
+| R.15a.3.p3.s60 | `DISFact.struckAntiLeft_isRegion_target` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s60 | `DISFact.struckAntiLeft_seen` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s63 | `DISFact.struckAntiLeft_uvSubsOf` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s63 | `DISFact.struckAntiLeft_routing_facts` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved | The routing facts of `antiSelfEnergyCutLeft` in every labelling |
+| R.15a.3.p3.s60 | `DISFact.struckAntiRight_isRegion_target` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s60 | `DISFact.struckAntiRight_seen` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s64 | `DISFact.struckAntiRight_uvSubsOf` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved |  |
+| R.15a.3.p3.s64 | `DISFact.struckAntiRight_routing_facts` | `DISFact/Assembly/UVStruckRoute.lean` | theorem | proved | The routing facts of `antiSelfEnergyCutRight` in every labelling |
+| R.15a.3.p3.s59 | `DISFact.StruckInput.value_born` | `DISFact/Assembly/UVStruckValue.lean` | theorem | proved |  |
+| R.15a.3.p3.s59 | `DISFact.struckLeft_value` | `DISFact/Assembly/UVStruckValue.lean` | theorem | proved | The pole on `selfEnergyCutLeft` |
+| R.15a.3.p3.s59 | `DISFact.struckRight_value` | `DISFact/Assembly/UVStruckValue.lean` | theorem | proved | The pole on `selfEnergyCutRight` |
+| R.15a.3.p3.s59 | `DISFact.struckAntiLeft_value` | `DISFact/Assembly/UVStruckValue.lean` | theorem | proved | The pole on `antiSelfEnergyCutLeft` |
+| R.15a.3.p3.s59 | `DISFact.struckAntiRight_value` | `DISFact/Assembly/UVStruckValue.lean` | theorem | proved | The pole on `antiSelfEnergyCutRight` |
 | R.15a.3.p2.v152 | `DISFact.CtGraphs.cjM_handbagMat` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
 | R.15a.3.p2.v152a | `DISFact.CtGraphs.sum_handbagAmp_cj` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
 | R.15a.3.p2.v152b | `DISFact.CtGraphs.ctCurrentVal_cj` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
@@ -8227,12 +8553,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.c10 | `DISFact.gaussTarget_leg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.a1 | `DISFact.gaussTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.c18 | `DISFact.gaussTarget_holder_on` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Hölder core of `gaussTarget` |
+| H3.b1 | `DISFact.TargetSubgraph.CollinearScalingBase` | `DISFact/Regions/Hypotheses.lean` | structure | def | The clauses of [H3] without `spacelike` |
+| H3.b2 | `DISFact.TargetSubgraph.CollinearScaling.toBase` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.b3 | `DISFact.TargetSubgraph.CollinearScalingBase.toCollinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.b | `DISFact.gaussTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
-| H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |
 | H3.d5 | `DISFact.gammaPlus` | `DISFact/Regions/Hypotheses.lean` | def | def | Light-cone Dirac matrices |
 | H3.d5a | `DISFact.gammaMinus` | `DISFact/Regions/Hypotheses.lean` | def | def |  |
 | H3.d4 | `DISFact.TargetSubgraph.treeQuarkDensity` | `DISFact/Regions/Hypotheses.lean` | def | def | Integrand of the tree-level quark density |
 | H3.d6 | `DISFact.TargetSubgraph.mulWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Target with a reweighted amplitude |
+| H3.2.b | `DISFact.TargetSubgraph.CollinearScalingBase.mulWeight` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | The clauses [H3.b1] are preserved by a bounded momentum-independent weight |
 | H3.2 | `DISFact.TargetSubgraph.CollinearScaling.mulWeight` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is preserved by a bounded momentum-independent weight |
 | H3.1.d2 | `DISFact.quarkPairWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Weight of the quark-only witness |
 | H3.1.d2a | `DISFact.quarkPairWeight_exchange` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
@@ -8241,7 +8570,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.e | `DISFact.gaussQuarkTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.c12 | `DISFact.trace_half_gammaPlus_mul_gammaMinus` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.f | `DISFact.gaussQuarkTarget_treeQuarkDensity` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | The witness has a nonzero tree-level quark density |
-| H3.1.g | `DISFact.exists_collinearScaling_quarkDensity_ne_zero` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Quark-only witness, summary |
 | RG.1 | `DISFact.FGraph.InducedConnected` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.2 | `DISFact.CutGraph.attachments` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.3 | `DISFact.CutGraph.isParton` | `DISFact/Regions/Region.lean` | def | def |  |
@@ -8282,7 +8610,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.d7 | `DISFact.TargetSubgraph.mulMomWeight` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Target with a momentum-dependent weight |
 | H3.3.a | `DISFact.le_max_mul_rpow_mul_of_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Lowering a Hölder exponent |
 | H3.3.b | `DISFact.TargetSubgraph.interior_prod_plus_ge` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Interior lower bound of the small-`k⁺` factor |
+| H3.3.f | `DISFact.TargetSubgraph.CollinearScalingBase.interior_amp_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Interior bound from the clauses [H3.b1] |
 | H3.3.c | `DISFact.TargetSubgraph.CollinearScaling.interior_amp_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Interior bound of an H3 amplitude |
+| H3.3.e | `DISFact.TargetSubgraph.CollinearScalingBase.mulMomWeight` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The clauses [H3.b1] are preserved by a bounded Hölder momentum-dependent weight |
 | H3.3 | `DISFact.TargetSubgraph.CollinearScaling.mulMomWeight` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | H3 is preserved by a bounded Hölder momentum-dependent weight |
 | H3.3.d | `DISFact.abs_prod_sub_prod_le_sum` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
 | H3.1.d5 | `DISFact.spacelikeCutoff` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike cutoff |
@@ -8294,10 +8624,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.d6a | `DISFact.spacelikeWeight_exchange` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
 | H3.1.d4 | `DISFact.spacelikeQuarkTarget` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike quark-only witness target |
 | H3.1.c17 | `DISFact.eq_of_quarkPairWeight_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
-| H3.1.h | `DISFact.spacelikeQuarkTarget_collinearScaling` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness obeys H3 |
+| H3.1.h1 | `DISFact.spacelikeQuarkTarget_collinearScalingBase` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness obeys the clauses [H3.b1] |
 | H3.1.i | `DISFact.spacelikeQuarkTarget_leg_spacelike` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Every leg on the support of the spacelike witness is spacelike |
+| H3.1.h | `DISFact.spacelikeQuarkTarget_collinearScaling` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness obeys H3 |
 | H3.1.j | `DISFact.spacelikeQuarkTarget_treeQuarkDensity` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness has a nonzero tree-level quark density |
 | H3.1.k | `DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Spacelike witness, summary |
+| H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | H3 is not vacuous |
+| H3.1.g | `DISFact.exists_collinearScaling_quarkDensity_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Quark-only witness, summary |
 | RG.T1 | `DISFact.CutGraph.IsDISBase.field_mem_sig` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
 | RG.T2 | `DISFact.CutGraph.IsDISBase.card_le_count` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
 | RG.T3 | `DISFact.CutGraph.gPower_add_le` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |

@@ -1,4 +1,5 @@
 import DISFact.Assembly.FactorizeRemainder
+import DISFact.Assembly.UVStruckLabelSide
 import DISFact.Assembly.UVVertexRightInput
 import DISFact.Assembly.UVVertexTreeValue
 
@@ -60,7 +61,7 @@ theorem tendsto_sum_vertexClass_remainderUVValueD (hξ : th.gaugeParam = 1)
   filter_upwards [eventually_ne_atTop 0] with Q hQ f
   exact CtGraphs.vertexInput_all hξ ren.ct T f i x.2.1 x.2.2 hQ μr
 
-/-- **[R.15a.3.p3] (TODO) The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the
+/-- **[R.15a.3.p3] The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the
 limit** (B95 (A) and Q-TLEG, project lead 2026-12-22): for the hypotheses of [R.15a] and
 all large `Q`, the UV values [R.15a.d1] of the `Keep` graphs with `gPower = k` in the struck-line
 class [R.15a.3.struck] sum to a function that tends to a power-suppressed limit `L Q`,
@@ -92,8 +93,8 @@ theorem tendsto_sum_struckClass_remainderUVValueD (ren : MSbarScheme th radialDi
       (Finset.mem_filter.mp (Finset.mem_filter.mp hΓ).1).1 i x Q μr]
     rfl
   obtain rfl : k = 2 := le_antisymm hk hk2
-  -- `k = 2`: struck-line `uvSub` against cut-line `ctQuark`, `NOTES/design-target-legs.md` §3
-  sorry
+  -- `k = 2`: struck-line `uvSub` against cut-line `ctQuark`; `ξ ≠ 1`: [R.15a.3.p3.s157], `ξ = 1`: [R.15a.3.p3.s140]
+  exact CtStruck.tendsto_sum_struckClass_two ren hren T hT hfin hLR hPC i x hμr fun hξ => struckSide hξ ren T i x hμr
 
 /-- **[R.15a.3] B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in
 the sum over graphs.** For the hypotheses of [R.15a] and all large `Q`, the dim-reg values
