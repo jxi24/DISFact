@@ -321,6 +321,9 @@ theorem evalD_ladder_top_relabel {th : QCDTheory} (ct : CounterTerms th.nf)
         (GE.disExpr th ct T Γ₀ i x Q μ)) ε := by
   sorry
 
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+set_option linter.constructorNameAsVariable false in
 /-- **[P4.h11.c2] (TODO) Relabelling invariance of the PDF ladder.** For every labelling the loop
 variables are the cut Wilson line, pinned at `ξP⁺`, and either a target leg or the gluon; [GE.E29m] moves
 the second one so that the target leg is fixed, hence the value is the same integral. Model at `k = 1`:
@@ -334,6 +337,9 @@ theorem pdfGraphValue_ladder_relabel {th : QCDTheory} (ct : CounterTerms th.nf)
         pdfGraphValue th radialDimReg ct T (ladderParton f anti) (pdfLadder f anti) x μ ε := by
   sorry
 
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+set_option linter.constructorNameAsVariable false in
 /-- **[P4.h11.c3] (TODO) Matching of the representatives:** `T_{T,x,y}` of the DIS ladder is
 `i.weight x ×` the Born coefficient `×` the PDF ladder. True because, for `Re ε < 0` and each `η > 0`,
 both sides are the same integral over the target leg `p` and the gluon `l`: the hard factor is that of the
@@ -358,6 +364,15 @@ theorem evalD_ladder_top_eq_pdfLadder {th : QCDTheory} (ct : CounterTerms th.nf)
 
 /-! ### The class sum -/
 
+/-- **[P4.h11.b6]** A relabelling of a representative [P4.h10.a.d6] is a DIS graph. -/
+theorem isDIS_of_mem_labellings {S : OrderTwoShape} {f f' : Fin nf} {anti : Bool}
+    (h : Γ ∈ CtGraphs.labellings (S.graph f f' anti)) : Γ.IsDIS :=
+  ((Set.Finite.mem_toFinset _).mp
+    (labellings_subset (S.graph_mem_disGraphs f f' anti) h)).1
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+set_option linter.constructorNameAsVariable false in
 /-- **[P4.h11.c] Matching of the ladder class:** the region terms `{T, x, y}` of all labellings of the
 DIS ladder sum to `i.weight x ×` Born `×` the sum over the labellings of the PDF ladder. Rests on the
 (TODO) lemmas [P4.h11.c1], [P4.h11.c2], [P4.h11.c3]. -/
@@ -383,8 +398,7 @@ theorem sum_ladder_top_eq_pdfLadder {th : QCDTheory} (ct : CounterTerms th.nf)
           (approxTerm (skelSet V₀ (true, true)))
           (GE.disExpr th ct T (OrderTwoShape.ladder.graph f f anti) i x Q μ)) ε := by
     refine (Filter.eventually_all_finset _).2 fun Γ hΓ => ?_
-    have hD : Γ.IsDIS := ((Set.Finite.mem_toFinset _).mp
-      (labellings_subset (OrderTwoShape.ladder.graph_mem_disGraphs f f anti) hΓ)).1
+    have hD : Γ.IsDIS := isDIS_of_mem_labellings hΓ
     obtain ⟨V, H⟩ := hasSkel_of_mem_labellings hΓ
     filter_upwards [evalD_ladder_top_relabel ct hξ T hT f anti hD hD₀ H H₀ i x μ hQ] with ε hε
     rw [sum_region_card_three hD H, regionTermExpr_ladder_top ct T hD H i x Q μ, hε]
