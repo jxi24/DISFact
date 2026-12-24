@@ -4259,6 +4259,34 @@ R.15a.3.p2.v155 | DISFact.CtGraphs.antiMirror_base | UVVertexAntiLeft.lean:100 |
 R.15a.3.p2.v156 | DISFact.CtGraphs.antiVertexLeft_routing_facts | UVVertexAntiLeft.lean:107 | Routing facts [R.15a.3.p2.v113k] on `antiVertexLeft`
 R.15a.3.p2.v157 | DISFact.CtGraphs.antiVertexLeft_loopInput | UVVertexAntiLeft.lean:125 | The loop input on `antiVertexLeft` ([R.15a.3.p2.v176] with [R.15a.3.p2.v151])
 R.15a.3.p2.v158 | DISFact.CtGraphs.vertexInput_antiVertexLeft | UVVertexAntiLeft.lean:179 | The input on `antiVertexLeft` [R.15a.3.p2.v185] at `ξ = 1`, without a hypothe...
+R.15a.3.p2.v160 | DISFact.CtGraphs.barM | UVVertexBarTarget.lean:20 | `M ↦ γ⁰ M† γ⁰`
+R.15a.3.p2.v160f | DISFact.CtGraphs.γ0sign | UVVertexBarTarget.lean:23 | The diagonal of `γ⁰`
+R.15a.3.p2.v160f | DISFact.CtGraphs.γ0_apply | UVVertexBarTarget.lean:26 | `γ⁰` is diagonal, with real entries
+R.15a.3.p2.v160f | DISFact.CtGraphs.γ0sign_conj | UVVertexBarTarget.lean:30 | The signs are real
+R.15a.3.p2.v160f | DISFact.CtGraphs.barM_apply | UVVertexBarTarget.lean:34 | Entries of [R.15a.3.p2.v160]
+R.15a.3.p2.v160a | DISFact.CtGraphs.barM_add_smul | UVVertexBarTarget.lean:39 | Conjugate-linearity of [R.15a.3.p2.v160]
+R.15a.3.p2.v160a | DISFact.CtGraphs.barM_smul | UVVertexBarTarget.lean:44 | Scalars are conjugated
+R.15a.3.p2.v160b | DISFact.CtGraphs.barM_slash | UVVertexBarTarget.lean:48 | A slashed real vector is fixed
+R.15a.3.p2.v160c | DISFact.CtGraphs.barM_three | UVVertexBarTarget.lean:53 | `P̸ v̸ P̸` is fixed
+R.15a.3.p2.v160d | DISFact.CtGraphs.photonSplit_conj | UVVertexBarTarget.lean:62 | The photon split at `d̄` is the conjugate
+R.15a.3.p2.v160e | DISFact.CtGraphs.barM_handbagMat | UVVertexBarTarget.lean:68 | The projected Born matrix is fixed, with `d ↦ d̄`
+R.15a.3.p2.v161 | DISFact.CtGraphs.barBlob | UVVertexBarTarget.lean:73 | `γ⁰ Φ† γ⁰`, entrywise
+R.15a.3.p2.v161 | DISFact.CtGraphs.barBlob_apply | UVVertexBarTarget.lean:77 | Entries
+R.15a.3.p2.v161a | DISFact.CtGraphs.sum_barBlob | UVVertexBarTarget.lean:82 | Contraction of [R.15a.3.p2.v161] with a matrix, both index orders (quark, ant...
+R.15a.3.p2.v162 | DISFact.CtGraphs.barAmp | UVVertexBarTarget.lean:90 | The amplitude `γ⁰ T† γ⁰` on the two leg lists of the handbags; `0` on every o...
+R.15a.3.p2.v162a | DISFact.CtGraphs.barAmp_exchange | UVVertexBarTarget.lean:100 | The exchange law of [R.15a.3.p2.v162]
+R.15a.3.p2.v162b | DISFact.CtGraphs.barTarget | UVVertexBarTarget.lean:119 | The target `T' = γ⁰ T† γ⁰` (same `P⁺`, `m`)
+R.15a.3.p2.v163 | DISFact.CtGraphs.sum_handbagAmp_bar | UVVertexBarTarget.lean:123 | Handbag sums with `γ⁰ T† γ⁰`
+R.15a.3.p2.v164 | DISFact.CtGraphs.ctCurrentVal_bar | UVVertexBarTarget.lean:139 | The bare Born integrands with `γ⁰ T† γ⁰`
+R.15a.3.p2.v164a | DISFact.CtGraphs.flowDensity_bar | UVVertexBarTarget.lean:152 | The tree densities with `γ⁰ T† γ⁰`, both flows
+R.15a.3.p2.v164b | DISFact.CtGraphs.projTr_barM | UVVertexBarTarget.lean:164 | The trace with `γ⁻/2` and [R.15a.3.p2.v160]
+R.15a.3.p2.v164c | DISFact.CtGraphs.bornTargetVal_conj | UVVertexBarTarget.lean:179 | The projected Born integrand with conjugate densities
+R.15a.3.p2.v165 | DISFact.CtGraphs.bornSub1_bar | UVVertexBarTarget.lean:208 | The Born-level identity of the Right side
+R.15a.3.p2.v165a | DISFact.CtGraphs.vtxResidue_bar | UVVertexBarTarget.lean:238 | The residue [R.15a.3.p2.v184] of `T` is the conjugate of the one of `γ⁰ T† γ⁰`
+R.15a.3.p2.v166b | DISFact.CtGraphs.isNegInvariant_outer | UVVertexBarTarget.lean:245 | Lebesgue measure of the outer variables is invariant under `z ↦ −z`
+R.15a.3.p2.v166 | DISFact.CtGraphs.ae_integral_conj_reflect | UVVertexBarTarget.lean:253 | The outer step of the conjugation
+R.15a.3.p2.v166a | DISFact.CtGraphs.integral_conj_reflect | UVVertexBarTarget.lean:262 | The outer integral of the reflected conjugate tree
+R.15a.3.p2.v167 | DISFact.CtGraphs.loopInput_of_conj | UVVertexBarTarget.lean:271 | The loop input under conjugation
 R.15a.3.p2.v170 | DISFact.vtxTerms | UVVertexInput.lean:23 | The four terms of the remainder for two nested regions `A₁ ⊇ A₀`
 R.15a.3.p2.v170a | DISFact.vtxCoeff | UVVertexInput.lean:31 | The coefficients of the four `l⁻` integrals in units of `c · tree`
 R.15a.3.p2.v171 | DISFact.LoopInput | UVVertexInput.lean:40 | The loop input of a vertex graph
@@ -4268,6 +4296,29 @@ R.15a.3.p2.v174 | DISFact.remainderUVValueDAt_eq_four | UVVertexInput.lean:90 | 
 R.15a.3.p2.v175 | DISFact.ae_outer | UVVertexInput.lean:115 | A property of almost every momentum of the outer loop `o` holds for almost ev...
 R.15a.3.p2.v175a | DISFact.withHard_eq_update | UVVertexInput.lean:120 | The loop momenta of [GE.E29c] as an update at the UV loop
 R.15a.3.p2.v176 | DISFact.vertexLeft_loopInput | UVVertexInput.lean:129 | The loop input on `vertexLeft` (quark, Left), for every routing with the shel...
+R.15a.3.p2.v168 | DISFact.CtGraphs.uvLogCoeff_conj | UVVertexRightRoute.lean:17 | `A₀` of a conjugate input , if the two limits exist
+R.15a.3.p2.v169 | DISFact.CtGraphs.rightChi | UVVertexRightRoute.lean:29 | The line map `χ` from `vertexLeftQ a f` to `vertexRightQ a f` (B62 V9.5)
+R.15a.3.p2.v169 | DISFact.CtGraphs.rightChiInv | UVVertexRightRoute.lean:32 | Its inverse
+R.15a.3.p2.v169 | DISFact.CtGraphs.rightNu | UVVertexRightRoute.lean:35 | The vertex map
+R.15a.3.p2.v169 | DISFact.CtGraphs.chiVtx | UVVertexRightRoute.lean:38 | The incidence data of the two graphs, as plain functions
+R.15a.3.p2.v169 | DISFact.CtGraphs.chiPairL | UVVertexRightRoute.lean:41 | The pairing of `vertexLeftQ a f`
+R.15a.3.p2.v169 | DISFact.CtGraphs.chiPairR | UVVertexRightRoute.lean:44 | The pairing of `vertexRightQ a f`
+R.15a.3.p2.v169a | DISFact.CtGraphs.rightChi_facts | UVVertexRightRoute.lean:48 | Incidence
+R.15a.3.p2.v169b | DISFact.CtGraphs.sum_rightChi | UVVertexRightRoute.lean:57 | Conservation transported along `χ`
+R.15a.3.p2.v169b | DISFact.CtGraphs.qSource_rightNu | UVVertexRightRoute.lean:78 | The sources of `q` have opposite signs
+R.15a.3.p2.v169b | DISFact.CtGraphs.rightMirror_data | UVVertexRightRoute.lean:83 | The conditions on the mirrored coefficients, on plain functions
+R.15a.3.p2.v169c | DISFact.CtGraphs.rightMirrorRoute | UVVertexRightRoute.lean:97 | The mirror routing on `vertexLeftQ a f`
+R.15a.3.p2.v169d | DISFact.CtGraphs.centre_rightMirror_data | UVVertexRightRoute.lean:114 | The centre conditions on plain functions
+R.15a.3.p2.v169c | DISFact.CtGraphs.rightMirrorRoute_loopCoeff | UVVertexRightRoute.lean:121 | The mirrored coefficients at a half-edge
+R.15a.3.p2.v169c | DISFact.CtGraphs.rightMirrorRoute_apply | UVVertexRightRoute.lean:126 | The mirrored coefficients at a half-edge with known image
+R.15a.3.p2.v169d | DISFact.CtGraphs.centre_left_of_data | UVVertexRightRoute.lean:137 | A Left centre from its conditions on a plain function
+R.15a.3.p2.v169d | DISFact.CtGraphs.centre_rightMirror | UVVertexRightRoute.lean:145 | The mirror routing has the shell centre `κ = 1` of the Left graph
+R.15a.3.p2.v169e | DISFact.CtGraphs.mirror_q_zero | UVVertexRightRoute.lean:159 | `q` avoids `{0, 3}` on the mirror
+R.15a.3.p2.v169e | DISFact.CtGraphs.vertexLeftQ_qCoeff_of_avoids | UVVertexRightRoute.lean:168 | The facts on `q` of a Left routing that avoids `{0, 3}`, both flows
+R.15a.3.p2.v169e | DISFact.CtGraphs.vertexRightQ_q_zero | UVVertexRightRoute.lean:174 | The routing of every labelling of a Right graph avoids `{0, 3}`
+R.15a.3.p2.v169e | DISFact.CtGraphs.rightMirrorRoute_q | UVVertexRightRoute.lean:187 | `q` on the mirror routing
+R.15a.3.p2.v169f | DISFact.CtGraphs.rightMirror_facts | UVVertexRightRoute.lean:194 | The mirror of a Right routing with centre `κ = −1` that avoids `{0, 3}`
+R.15a.3.p2.v169f | DISFact.CtGraphs.vertexRight_routing_facts | UVVertexRightRoute.lean:207 | The routing facts on the Right graphs
 R.15a.3.p2.v177 | DISFact.CtGraphs.LabelRoute | UVVertexSide.lean:19 | A routing of `Γ` that comes from the routing [GE.7] of some labelling of `Γ`
 R.15a.3.p2.v178 | DISFact.CtGraphs.GraphInput | UVVertexSide.lean:25 | The per-graph input of V11 , the same for the four vertex graphs
 R.15a.3.p2.v179 | DISFact.CtGraphs.GraphInput.labellings | UVVertexSide.lean:33 | The UV value of every labelling from the input

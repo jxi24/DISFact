@@ -415,7 +415,9 @@ import DISFact.Assembly.UVCtCurrentSlope
 import DISFact.Assembly.UVCtCurrentPower
 import DISFact.Assembly.UVCtCurrentLimit
 import DISFact.Assembly.UVVertexAntiLeft
+import DISFact.Assembly.UVVertexBarTarget
 import DISFact.Assembly.UVVertexInput
+import DISFact.Assembly.UVVertexRightRoute
 import DISFact.Assembly.UVVertexSide
 import DISFact.Assembly.UVVertexSideSum
 import DISFact.Assembly.UVVertexTreeColor
