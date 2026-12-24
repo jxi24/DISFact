@@ -25,8 +25,9 @@ theorem ladder_hardShape_relabel {R' : MomentumRouting ((ladderRep f anti).relab
   refine hardShape_of_hardDirs R' _ j ((hardDirs_unrelabel R').trans (ladder_hardShape h))
     (fun i _ => ladder_eikCoord σV σH R' i) ?_
   refine find?_eq_some_of_unique (List.mem_finRange _) ?_ fun i _ hi => ?_
-  · rw [ladder_eikCoord σV σH R' j]
-    simp
+  · refine (Bool.and_eq_true _ _).mpr ⟨bne_iff_ne.2 fun h0 => ?_,
+      congrArg (!·) (ladder_eikCoord σV σH R' j)⟩
+    exact one_ne_zero ((Pi.single_eq_same (M := fun _ => ℤ) j (1 : ℤ)).symm.trans h0)
   · by_contra hne
     rw [Bool.and_eq_true, bne_iff_ne] at hi
     exact hi.1 (Pi.single_eq_of_ne hne _)
@@ -190,18 +191,48 @@ theorem ladderTerm_hardValueOne {th : QCDTheory} {f : Fin th.nf} {anti : Bool}
     funext i
     unfold withHard pairMom
     rcases h.all i with rfl | rfl
-    · rw [dif_neg h.ne, if_pos rfl]
-    · rw [dif_pos rfl, if_neg h.ne.symm]
+    · exact (dif_neg h.ne).trans (if_pos rfl).symm
+    · exact (dif_pos rfl).trans (if_neg h.ne.symm).symm
   unfold hardValueOne
-  rw [pinPlus_dis _ rfl, hT.hard]
+  rw [show pinPlus (ladderTerm σV σH (disKin th ct T i x Q μ) R') j = none from pinPlus_dis _ rfl _,
+    hT.hard]
   dsimp only
   refine congrArg _ (funext fun lp => congrArg _ (funext fun v => funext fun ρ => ?_))
-  rw [hT.termEvalDBlobAt_eq, hw, hkin, ladderTerm_preIntegrandD σV σH _ rfl]
-  unfold topInt
+  refine (hT.termEvalDBlobAt_eq ρ η (withHard j b lp v) ε).trans ?_
+  rw [hw]
   have hj : pairMom k (b ⟨k, h.ne⟩) lp v j = (lp, v) := if_neg h.ne.symm
-  rw [hj]
-  rfl
+  have hpre := ladderTerm_preIntegrandD σV σH (disKin th ct T i x Q μ) rfl R' (Pi.single j 1)
+    (twoCutMom k j (R'.unrelabel.loopCoeff (0 : Fin 12) k) (-R'.unrelabel.loopCoeff (8 : Fin 12) j)
+      (R'.unrelabel.loopCoeff (8 : Fin 12) j) (factorKin (disKin th ct T i x Q μ)).q.plus ρ
+        (pairMom k (b ⟨k, h.ne⟩) lp v)) (-ρ ^ 2) η (4 - 2 * ε)
+  exact congrArg₂ (· * ·) (congrArg (fun z : ℝ => _ *
+    (LF.cutFactor (R'.unrelabel.loopCoeff (8 : Fin 12) j * z) : ℂ)) (congrArg Prod.fst hj))
+      (congrArg (_ * ·) hpre)
 
+/-- **[P4.h11.c1.v5a]** An integral over a one-element family. -/
+theorem integral_fun_unique {ι : Type*} [iU : Unique ι] [iF : Fintype ι] (G : LF.Momentum → ℂ) :
+    ∫ b : ι → LF.Momentum, G (b default) = ∫ p, G p := by
+  have h : iF = Unique.fintype := Subsingleton.elim _ _
+  subst h
+  exact (volume_preserving_funUnique ι LF.Momentum).integral_comp' G
+
+/-- **[P4.h11.c1.v5b]** With two loops the outer integral of a DIS term is over one momentum. -/
+theorem integral_one_loop {Γ : CutGraph nf} (t : Term Γ) (hk : t.kin.pdf = none)
+    {k j : Fin Γ.g.loops} (ne : k ≠ j) (all : ∀ i, i = k ∨ i = j)
+    (F : ({i // i ≠ j} → LF.Momentum) → ℂ) (G : LF.Momentum → ℂ) (hFG : ∀ b, F b = G (b ⟨k, ne⟩)) :
+    ∫ b, F b ∂pinMeasure (fun i : {i // i ≠ j} => pinPlus t i.1) = ∫ p, G p := by
+  rw [pinMeasure_of_none (fun i : {i // i ≠ j} => pinPlus t i.1) fun i => pinPlus_dis t hk i.1]
+  letI : Unique {i // i ≠ j} :=
+    ⟨⟨⟨k, ne⟩⟩, fun i => Subtype.ext ((all i.1).resolve_right i.2)⟩
+  simp only [hFG]
+  exact integral_fun_unique G
+
+/-- **[P4.h11.c1.v5c]** The counterterm coefficient of a base term does not read the routing. -/
+theorem ctCoeff_base_route {Γ : CutGraph nf} (K : Kin nf) (R R₂ : MomentumRouting Γ) (ε : ℂ) :
+    ctCoeff (Term.base K R) ε = ctCoeff (Term.base K R₂) ε := rfl
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
 /-- **[P4.h11.c1.v6] The value of `T_{T,x,y}` on a labelling of the ladder** as a continued limit of
 [P4.h11.c1.d8]. -/
 theorem evalD_ladder_relabel {th : QCDTheory} {f : Fin th.nf} {anti : Bool}
@@ -230,67 +261,107 @@ theorem evalD_ladder_relabel {th : QCDTheory} {f : Fin th.nf} {anti : Bool}
   have hR' := ladder_quarkAttach_relabel (f := f) (anti := anti) σV σH false
   refine (evalD_approx_disExpr_of_one radialDimReg ct T i x Q μ hR
     (ladder_hardShape_relabel σV σH h) (ladder_uvSubsOf_relabel σV σH h) _ (σH (6 : Fin 12))
-    (σH (10 : Fin 12)) (by rw [hL, Finset.toList_singleton]) (by rw [hR', Finset.toList_singleton])
+    (σH (10 : Fin 12)) ((congrArg Finset.toList hL).trans (Finset.toList_singleton _))
+    ((congrArg Finset.toList hR').trans (Finset.toList_singleton _))
     (by rw [onShellInsertion_unrelabel]; exact ladder_onShellInsertion _ h) ε).trans ?_
   rw [ctCoeff_relabel (ladderRep f anti) σV σH (Term.base (disKin th ct T i x Q μ) R')
     (Term.base (disKin th ct T i x Q μ) R'.unrelabel) rfl, couplingFactor_relabel]
   refine congrArg _ (congrArg (fun F => DR.limCont F ε) (funext fun η => funext fun ε' => ?_))
-  rw [pinMeasure_of_none _ fun i => pinPlus_dis _ rfl _]
-  have hF : ∀ b : {i : Fin (ladderRep f anti).g.loops // i ≠ j} → LF.Momentum,
-      hardValueOne radialDimReg (ladderTerm σV σH (disKin th ct T i x Q μ) R') j (Pi.single j 1) b
-        η ε' = _ := fun b => ladderTerm_hardValueOne σV σH ct T i x Q μ h b η ε'
-  refine (integral_congr_ae (Filter.Eventually.of_forall hF)).trans ?_
-  letI : Unique {i : Fin (ladderRep f anti).g.loops // i ≠ j} :=
-    ⟨⟨⟨k, h.ne⟩⟩, fun i => Subtype.ext ((h.all i.1).resolve_right i.2)⟩
-  exact (volume_preserving_funUnique {i : Fin (ladderRep f anti).g.loops // i ≠ j}
-    LF.Momentum).integral_comp' fun p : LF.Momentum =>
-      ∫ lp : ℝ, radialDimReg.integral (FR.transverseDim ε') 2 fun v ρ =>
-        topInt (disKin th ct T i x Q μ) R'.unrelabel k j η ε' p lp v ρ
+  exact integral_one_loop (ladderTerm σV σH (disKin th ct T i x Q μ) R') rfl h.ne h.all _ _
+    fun b => ladderTerm_hardValueOne σV σH ct T i x Q μ h b η ε'
 
+/-- **[P4.h11.c1.v7a]** Equal prefactors and equal integrals give equal continued limits. -/
+theorem limCont_congr_mul {c c' q ε : ℂ} {F F' : ℝ → ℂ → ℂ} (hc : c = c') (hF : F = F') :
+    c * q * DR.limCont F ε = c' * q * DR.limCont F' ε := by rw [hc, hF]
+
+set_option linter.constructorNameAsVariable false in
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
 /-- **[P4.h11.c1.v7]** Two labellings of the ladder have the same value of `T_{T,x,y}`, at every `ε`. -/
 theorem evalD_ladder_relabel_eq {th : QCDTheory} {f : Fin th.nf} {anti : Bool}
-    (σ τ : Equiv.Perm (Fin (ladderRep f anti).g.nV) × Equiv.Perm (Fin (ladderRep f anti).g.nH))
+    (σV τV : Equiv.Perm (Fin (ladderRep f anti).g.nV)) (σH τH : Equiv.Perm (Fin (ladderRep f anti).g.nH))
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
     evalD radialDimReg (Finsupp.linearCombination ℂ
-        (approxTerm (Γ := (ladderRep f anti).relabel σ.1 σ.2)
-          ((ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map σ.1.toEmbedding))
-        (disExpr th ct T ((ladderRep f anti).relabel σ.1 σ.2) i x Q μ)) ε =
+        (approxTerm (Γ := (ladderRep f anti).relabel σV σH)
+          ((ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map σV.toEmbedding))
+        (disExpr th ct T ((ladderRep f anti).relabel σV σH) i x Q μ)) ε =
       evalD radialDimReg (Finsupp.linearCombination ℂ
-        (approxTerm (Γ := (ladderRep f anti).relabel τ.1 τ.2)
-          ((ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map τ.1.toEmbedding))
-        (disExpr th ct T ((ladderRep f anti).relabel τ.1 τ.2) i x Q μ)) ε := by
-  obtain ⟨R, k, j, h, h1⟩ := evalD_ladder_relabel σ.1 σ.2 ct T i x Q μ
-  obtain ⟨R₂, k₂, j₂, h₂, h3⟩ := evalD_ladder_relabel τ.1 τ.2 ct T i x Q μ
-  rw [h1, h3]
-  have e : topValue (disKin th ct T i x Q μ) R₂ k₂ j₂ = topValue (disKin th ct T i x Q μ) R k j :=
-    funext fun η => funext fun ε' => topValue_eq _ rfl h h₂ η ε'
-  rw [e]
-  rfl
+        (approxTerm (Γ := (ladderRep f anti).relabel τV τH)
+          ((ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map τV.toEmbedding))
+        (disExpr th ct T ((ladderRep f anti).relabel τV τH) i x Q μ)) ε := by
+  obtain ⟨R, k, j, h, h1⟩ := evalD_ladder_relabel σV σH ct T i x Q μ
+  obtain ⟨R₂, k₂, j₂, h₂, h3⟩ := evalD_ladder_relabel τV τH ct T i x Q μ
+  exact (h1 ε).trans ((limCont_congr_mul (ctCoeff_base_route _ R R₂ ε)
+    (funext fun η => funext fun ε' => (topValue_eq _ rfl h h₂ η ε').symm)).trans (h3 ε).symm)
 
-/-- **[P4.h11.c1.v8]** A graph with the skeleton of the ladder is a labelling of the representative, and its
-region `{T, x, y}` is the image. -/
-theorem ladder_labelling {Γ : CutGraph nf} (hwf : Γ.g.WellFormed) {V : Fin 5 → Fin Γ.g.nV}
+open Classical in
+/-- **[P4.h11.c1.v8]** A labelling is a relabelled graph. -/
+theorem exists_relabel_of_mem {Γ₀ Γ : CutGraph nf} (h : Γ ∈ CtGraphs.labellings Γ₀) :
+    ∃ (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH)), Γ₀.relabel σV σH = Γ := by
+  obtain ⟨σ, -, h⟩ := Finset.mem_image.mp h
+  exact ⟨σ.1, σ.2, h⟩
+
+/-- **[P4.h11.c1.v8c]** A graph with the skeleton of a shape is a relabelling of the representative. -/
+theorem exists_relabel_of_skel {Γ : CutGraph nf} (hwf : Γ.g.WellFormed) {S : OrderTwoShape}
+    {V : Fin 5 → Fin Γ.g.nV} {f f' : Fin nf} {anti : Bool}
+    (H : HasSkel Γ V (S.flav f f') (S.next anti) S.joined ![true, true, false, S.sides.1, S.sides.2]) :
+    ∃ (σV : Equiv.Perm (Fin (S.graph f f' anti).g.nV))
+      (σH : Equiv.Perm (Fin (S.graph f f' anti).g.nH)), (S.graph f f' anti).relabel σV σH = Γ := by
+  obtain ⟨h0, V₀, H₀⟩ := S.graph_spec f f' anti
+  exact exists_relabel_of_mem (mem_labellings_of_hasSkel h0 hwf H₀ H)
+
+/-- **[P4.h11.c1.v8a]** The content `{T, x, y}` of a numbering that is the image of the vertices of the
+representative. -/
+theorem skelSet_image {n : ℕ} (σ : Fin 5 ≃ Fin n) :
+    skelSet (fun i => σ i) (true, true) = ladderTop.map σ.toEmbedding := by
+  ext v
+  obtain ⟨i, rfl⟩ := σ.surjective v
+  rw [Finset.mem_map_equiv, Equiv.symm_apply_apply]
+  refine (mem_skelSet σ.injective (true, true) i).trans ?_
+  revert i
+  decide
+
+set_option linter.constructorNameAsVariable false in
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+/-- **[P4.h11.c1.v8b]** The region `{T, x, y}` of a labelling is the image of that of the representative. -/
+theorem skelSet_relabel (σV : Equiv.Perm (Fin (ladderRep f anti).g.nV))
+    (σH : Equiv.Perm (Fin (ladderRep f anti).g.nH))
+    (hwf : ((ladderRep f anti).relabel σV σH).g.WellFormed)
+    {V : Fin 5 → Fin ((ladderRep f anti).relabel σV σH).g.nV}
+    (H : HasSkel ((ladderRep f anti).relabel σV σH) V (OrderTwoShape.ladder.flav f f)
+      (OrderTwoShape.ladder.next anti) OrderTwoShape.ladder.joined
+      ![true, true, false, OrderTwoShape.ladder.sides.1, OrderTwoShape.ladder.sides.2]) :
+    skelSet V (true, true) =
+      (ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map σV.toEmbedding := by
+  have hV : V = fun i : Fin 5 => σV i :=
+    (HasSkel.shape_unique (S := .ladder) (S' := .ladder) hwf H
+      ((ladderRep_hasSkel (f := f) (anti := anti)).map (CutGraph.relabelIso _ σV σH))).2.2.2
+  rw [hV]
+  exact skelSet_image (n := 5) σV
+
+set_option linter.constructorNameAsVariable false in
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+/-- **[P4.h11.c1.v9]** The value of `T_{T,x,y}` on a graph with the skeleton of the ladder is that of a
+labelling of the representative. -/
+theorem evalD_ladder_of_skel {th : QCDTheory} {f : Fin th.nf} {anti : Bool} (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (i : StructFn) (x Q μ : ℝ) {Γ : CutGraph th.nf} (hwf : Γ.g.WellFormed)
+    {V : Fin 5 → Fin Γ.g.nV}
     (H : HasSkel Γ V (OrderTwoShape.ladder.flav f f) (OrderTwoShape.ladder.next anti)
       OrderTwoShape.ladder.joined
       ![true, true, false, OrderTwoShape.ladder.sides.1, OrderTwoShape.ladder.sides.2]) :
-    ∃ σ : Equiv.Perm (Fin (ladderRep f anti).g.nV) × Equiv.Perm (Fin (ladderRep f anti).g.nH),
-      ∃ hΓ : (ladderRep f anti).relabel σ.1 σ.2 = Γ, skelSet V (true, true) =
-        hΓ ▸ ((ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map σ.1.toEmbedding) := by
-  have hm := mem_labellings_of_hasSkel (OrderTwoShape.ladder.graph_spec f f anti).1 hwf
-    (ladderRep_hasSkel (f := f) (anti := anti)) H
-  obtain ⟨σ, -, rfl⟩ := Finset.mem_image.mp hm
-  refine ⟨σ, rfl, ?_⟩
-  obtain ⟨-, -, -, hV⟩ := H.shape_unique hwf
-    ((ladderRep_hasSkel (f := f) (anti := anti)).map (CutGraph.relabelIso _ σ.1 σ.2))
-  change _ = (ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map σ.1.toEmbedding
-  ext v
-  obtain ⟨i, rfl⟩ := H.bij.surjective v
-  rw [mem_skelSet H.bij.injective, hV]
-  change _ ↔ σ.1 i ∈ _
-  rw [Finset.mem_map_equiv, Equiv.symm_apply_apply]
-  change _ ↔ i ∈ ladderTop
-  revert i
-  decide
+    ∃ (σV : Equiv.Perm (Fin (ladderRep f anti).g.nV)) (σH : Equiv.Perm (Fin (ladderRep f anti).g.nH)),
+      ∀ ε, evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm (skelSet V (true, true)))
+        (disExpr th ct T Γ i x Q μ)) ε =
+      evalD radialDimReg (Finsupp.linearCombination ℂ
+        (approxTerm (Γ := (ladderRep f anti).relabel σV σH)
+          ((ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map σV.toEmbedding))
+        (disExpr th ct T ((ladderRep f anti).relabel σV σH) i x Q μ)) ε := by
+  obtain ⟨σV, σH, h⟩ := exists_relabel_of_skel (S := .ladder) hwf H
+  subst h
+  exact ⟨σV, σH, fun ε => congrArg (fun A => evalD radialDimReg (Finsupp.linearCombination ℂ
+    (approxTerm A) _) ε) (skelSet_relabel σV σH hwf H)⟩
 
 end OrderTwo
 

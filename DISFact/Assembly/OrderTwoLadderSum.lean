@@ -20,6 +20,9 @@ variable {Γ : CutGraph nf}
 
 /-! ### Values: the open lemmas -/
 
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+set_option linter.constructorNameAsVariable false in
 /-- **[P4.h11.c1] Relabelling invariance of the region term `T_{T,x,y}` of the ladder.** Two
 labellings have the same value near `ε = 0`. True because the spanning tree [GE.7b6] first follows the
 quark line `x c c' y` off the target, so for every labelling the loop variables are the target leg `p` and
@@ -43,12 +46,10 @@ theorem evalD_ladder_top_relabel {th : QCDTheory} (ct : CounterTerms th.nf)
         (GE.disExpr th ct T Γ i x Q μ)) ε =
       GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm (skelSet V₀ (true, true)))
         (GE.disExpr th ct T Γ₀ i x Q μ)) ε := by
-  obtain ⟨σ, rfl, hσ⟩ := ladder_labelling hD.wf H
-  obtain ⟨τ, rfl, hτ⟩ := ladder_labelling hD₀.wf H₀
-  refine Filter.Eventually.of_forall fun ε => ?_
-  dsimp only at hσ hτ
-  rw [hσ, hτ]
-  exact evalD_ladder_relabel_eq σ τ ct T i x Q μ ε
+  obtain ⟨σV, σH, h⟩ := evalD_ladder_of_skel ct T i x Q μ hD.wf H
+  obtain ⟨τV, τH, h₀⟩ := evalD_ladder_of_skel ct T i x Q μ hD₀.wf H₀
+  exact Filter.Eventually.of_forall fun ε =>
+    (h ε).trans ((evalD_ladder_relabel_eq σV τV σH τH ct T i x Q μ ε).trans (h₀ ε).symm)
 
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in

@@ -1079,21 +1079,31 @@ P4.h11.b5a | DISFact.OrderTwo.isLimCont_mul | OrderTwoLadder.lean:259 | One dire
 P4.h11.b5 | DISFact.OrderTwo.limCont_eq_mul | OrderTwoLadder.lean:276 | The continued limit [P0.d41] is fixed by the values at `Re ε < 0`
 P4.h11.c1.g0 | DISFact.OrderTwo.ladderChain | OrderTwoLadderChain.lean:23 | The chain of the ladder along the fermion flow
 P4.h11.c1.g1 | DISFact.OrderTwo.ladder_cutReps | OrderTwoLadderChain.lean:26 | The cut lines of the ladder
-P4.h11.c1.g2 | DISFact.OrderTwo.ladder_oneGluonLine | OrderTwoLadderChain.lean:37 | The gluon line of the ladder
-P4.h11.c1.g3 | DISFact.OrderTwo.ladder_openChain | OrderTwoLadderChain.lean:66 | The open chain of the ladder [GE.E24b]
-P4.h11.c1.g4 | DISFact.OrderTwo.ladder_quarkAttach | OrderTwoLadderChain.lean:75 | The quark attachments of the region `{T, x, y}`
-P4.h11.c1.g5 | DISFact.OrderTwo.ladder_gluon_not_mem_hardAttach | OrderTwoLadderChain.lean:87 | The gluon is inside the region `{T, x, y}`
-P4.h11.c1.g6 | DISFact.OrderTwo.ladder_oneGluonChain | OrderTwoLadderFlip.lean:26 | The ladder has one gluon line on one open chain [R.15a.3.p2.v59w]
-P4.h11.c1.g7 | DISFact.OrderTwo.ladder_pairCuts | OrderTwoLadderFlip.lean:70 | The projection of the region term is on chain lines, not on the target lines
-P4.h11.c1.d6 | DISFact.OrderTwo.topTerm | OrderTwoLadderFlip.lean:77 | The region term on the representative, for a routing `R`
-P4.h11.c1.w1 | DISFact.OrderTwo.topTerm_neg_dir | OrderTwoLadderFlip.lean:82 | The pre-integrand of the region term is even in the regulated direction
-P4.h11.c1.w2 | DISFact.OrderTwo.LadderRoute.exists_flip | OrderTwoLadderFlip.lean:127 | Two routings of the ladder differ by a signed loop relabelling
-P4.h11.c1.w2a | DISFact.OrderTwo.LadderRoute.targetLoop_eq | OrderTwoLadderFlip.lean:163 | The hard-cut coordinate [RG.11.d12] on the representative
-P4.h11.c1.d6a | DISFact.OrderTwo.pairMom | OrderTwoLadderFlip.lean:197 | The loop momenta of the pair `(p, l)`
-P4.h11.c1.d7 | DISFact.OrderTwo.topInt | OrderTwoLadderFlip.lean:203 | The integrand of `T_{T,x,y}` in the blob variables `p = (p⁻, p_T)` and the gl...
-P4.h11.c1.w3 | DISFact.OrderTwo.topInt_flip | OrderTwoLadderFlip.lean:214 | Change of routing in the integrand
-P4.h11.c1.d8 | DISFact.OrderTwo.topValue | OrderTwoLadderFlip.lean:281 | The integral of the region term over `p` and `l`
-P4.h11.c1.w4 | DISFact.OrderTwo.topValue_eq | OrderTwoLadderFlip.lean:287 | The integral does not depend on the routing
+P4.h11.c1.g1a | DISFact.OrderTwo.ladderLit | OrderTwoLadderChain.lean:37 | The representative with its data written out, for the finite checks
+P4.h11.c1.g1b | DISFact.OrderTwo.ladderLit_eq | OrderTwoLadderChain.lean:49 | The literal graph is the representative
+P4.h11.c1.g2 | DISFact.OrderTwo.ladderLit_oneGluonLine | OrderTwoLadderChain.lean:52 | The gluon line of the ladder
+P4.h11.c1.g2 | DISFact.OrderTwo.ladder_oneGluonLine | OrderTwoLadderChain.lean:66 | The gluon line of the ladder, on the representative
+P4.h11.c1.g3 | DISFact.OrderTwo.ladderLit_openChain | OrderTwoLadderChain.lean:70 | The open chain of the ladder [GE.E24b]
+P4.h11.c1.g3 | DISFact.OrderTwo.ladder_openChain | OrderTwoLadderChain.lean:77 | The open chain, on the representative
+P4.h11.c1.g4 | DISFact.OrderTwo.ladderLit_quarkAttach | OrderTwoLadderChain.lean:82 | The quark attachments of the region `{T, x, y}`, on the literal graph
+P4.h11.c1.g4 | DISFact.OrderTwo.ladder_quarkAttach | OrderTwoLadderChain.lean:93 | The quark attachments of the region `{T, x, y}`
+P4.h11.c1.g5b | DISFact.OrderTwo.mem_hardAttach_iff | OrderTwoLadderChain.lean:99 | Membership in the hard ends [RG.11.d2]
+P4.h11.c1.g5a | DISFact.OrderTwo.ladder_mem_hardAttach | OrderTwoLadderChain.lean:106 | Hard ends of the lines that enter the hard part of `{T, x, y}`
+P4.h11.c1.g5 | DISFact.OrderTwo.ladder_gluon_not_mem_hardAttach | OrderTwoLadderChain.lean:113 | The gluon is inside the region `{T, x, y}`
+P4.h11.c1.g8 | DISFact.GE.gluonTermsD_cut_base | OrderTwoLadderFlip.lean:20 | A cut gluon line with the numerator of the base term is `−g^{μν}` [GE.E23a]
+P4.h11.c1.w0 | DISFact.GE.LoopFlip.quarkRegionTerm_term | OrderTwoLadderFlip.lean:31 | The region term commutes with a signed loop relabelling
+P4.h11.c1.g6 | DISFact.OrderTwo.ladderLit_oneGluonChain | OrderTwoLadderFlip.lean:47 | The ladder has one gluon line on one open chain, on the literal graph
+P4.h11.c1.g6 | DISFact.OrderTwo.ladder_oneGluonChain | OrderTwoLadderFlip.lean:79 | The ladder has one gluon line on one open chain [R.15a.3.p2.v59w]
+P4.h11.c1.g7 | DISFact.OrderTwo.ladder_pairCuts | OrderTwoLadderFlip.lean:84 | The projection of the region term is on chain lines, not on the target lines
+P4.h11.c1.d6 | DISFact.OrderTwo.topTerm | OrderTwoLadderFlip.lean:94 | The region term on the representative, for a routing `R`
+P4.h11.c1.w1 | DISFact.OrderTwo.topTerm_neg_dir | OrderTwoLadderFlip.lean:99 | The pre-integrand of the region term is even in the regulated direction
+P4.h11.c1.w2 | DISFact.OrderTwo.LadderRoute.exists_flip | OrderTwoLadderFlip.lean:140 | Two routings of the ladder differ by a signed loop relabelling
+P4.h11.c1.w2a | DISFact.OrderTwo.LadderRoute.targetLoop_eq | OrderTwoLadderFlip.lean:174 | The hard-cut coordinate [RG.11.d12] on the representative
+P4.h11.c1.d6a | DISFact.OrderTwo.pairMom | OrderTwoLadderFlip.lean:210 | The loop momenta of the pair `(p, l)`
+P4.h11.c1.d7 | DISFact.OrderTwo.topInt | OrderTwoLadderFlip.lean:216 | The integrand of `T_{T,x,y}` in the blob variables `p = (p⁻, p_T)` and the gl...
+P4.h11.c1.w3 | DISFact.OrderTwo.topInt_flip | OrderTwoLadderFlip.lean:227 | Change of routing in the integrand
+P4.h11.c1.d8 | DISFact.OrderTwo.topValue | OrderTwoLadderFlip.lean:293 | The integral of the region term over `p` and `l`
+P4.h11.c1.w4 | DISFact.OrderTwo.topValue_eq | OrderTwoLadderFlip.lean:299 | The integral does not depend on the routing
 P4.h11.c1.d1 | DISFact.OrderTwo.ladderRep | OrderTwoLadderRoute.lean:24 | The representative of the DIS ladder [P4.h10.a.d6]
 P4.h11.c1.r1 | DISFact.OrderTwo.ladderFrame | OrderTwoLadderRoute.lean:30 | Every conserved flow on the ladder is fixed by its values on the target leg `...
 P4.h11.c1.d2 | DISFact.OrderTwo.LadderRoute | OrderTwoLadderRoute.lean:68 | The routings of the ladder in use
@@ -1110,38 +1120,53 @@ P4.h11.c1.r7c | DISFact.OrderTwo.hardDirs_two | OrderTwoLadderRoute.lean:181 | T
 P4.h11.c1.r8 | DISFact.OrderTwo.ladderRoute_of_coord | OrderTwoLadderRoute.lean:196 | Two loops
 P4.h11.c1.r9 | DISFact.OrderTwo.exists_ladderRoute | OrderTwoLadderRoute.lean:271 | Every routing [GE.7] of a labelling of the ladder has one target loop and one...
 P4.h11.c1.r10 | DISFact.OrderTwo.ladder_hardShape | OrderTwoLadderRoute.lean:307 | One hard direction
-P4.h11.c1 | DISFact.OrderTwo.evalD_ladder_top_relabel | OrderTwoLadderSum.lean:30 | Relabelling invariance of the region term `T_{T,x,y}` of the ladder
-P4.h11.c2 | DISFact.OrderTwo.pdfGraphValue_ladder_relabel | OrderTwoLadderSum.lean:60 | [TODO-def] Relabelling invariance of the PDF ladder
-P4.h11.c3 | DISFact.OrderTwo.evalD_ladder_top_eq_pdfLadder | OrderTwoLadderSum.lean:80 | [TODO-def] Matching of the representatives
-P4.h11.b6 | DISFact.OrderTwo.isDIS_of_mem_labellings | OrderTwoLadderSum.lean:97 | A relabelling of a representative [P4.h10.a.d6] is a DIS graph
-P4.h11.b7 | DISFact.OrderTwo.sum_eq_mul_sum_of_const | OrderTwoLadderSum.lean:103 | Two classes of equal size with constant values `C b` and `b`
-P4.h11.b8 | DISFact.OrderTwo.card_labellings_ladder_eq | OrderTwoLadderSum.lean:111 | The DIS ladder and the PDF ladder have the same number of labellings
-P4.h11.c4 | DISFact.OrderTwo.ladder_top_class | OrderTwoLadderSum.lean:121 | The region terms `{T, x, y}` of all labellings of the DIS ladder have the val...
-P4.h11.c | DISFact.OrderTwo.sum_ladder_top_eq_pdfLadder | OrderTwoLadderSum.lean:149 | Matching of the ladder class
+P4.h11.c1 | DISFact.OrderTwo.evalD_ladder_top_relabel | OrderTwoLadderSum.lean:33 | Relabelling invariance of the region term `T_{T,x,y}` of the ladder
+P4.h11.c2 | DISFact.OrderTwo.pdfGraphValue_ladder_relabel | OrderTwoLadderSum.lean:61 | [TODO-def] Relabelling invariance of the PDF ladder
+P4.h11.c3 | DISFact.OrderTwo.evalD_ladder_top_eq_pdfLadder | OrderTwoLadderSum.lean:81 | [TODO-def] Matching of the representatives
+P4.h11.b6 | DISFact.OrderTwo.isDIS_of_mem_labellings | OrderTwoLadderSum.lean:98 | A relabelling of a representative [P4.h10.a.d6] is a DIS graph
+P4.h11.b7 | DISFact.OrderTwo.sum_eq_mul_sum_of_const | OrderTwoLadderSum.lean:104 | Two classes of equal size with constant values `C b` and `b`
+P4.h11.b8 | DISFact.OrderTwo.card_labellings_ladder_eq | OrderTwoLadderSum.lean:112 | The DIS ladder and the PDF ladder have the same number of labellings
+P4.h11.c4 | DISFact.OrderTwo.ladder_top_class | OrderTwoLadderSum.lean:122 | The region terms `{T, x, y}` of all labellings of the DIS ladder have the val...
+P4.h11.c | DISFact.OrderTwo.sum_ladder_top_eq_pdfLadder | OrderTwoLadderSum.lean:150 | Matching of the ladder class
 P4.h11.c1.t1 | DISFact.GE.solveLoops_two_cut | OrderTwoLadderTerm.lean:22 | Solve loops [GE.E14g] of two cut lines
 P4.h11.c1.t2 | DISFact.GE.momSub_comp_id | OrderTwoLadderTerm.lean:103 | The identity substitution on the right [GE.10]
 P4.h11.c1.t3 | DISFact.GE.hardSub_apply_of_all | OrderTwoLadderTerm.lean:117 | The hard-part substitution [RG.11.d4] when every loop flows into the hard part
 P4.h11.c1.t4 | DISFact.GE.uvSubsOf_eq_nil_of_lines | OrderTwoLadderTerm.lean:132 | No UV subtraction [GE.19a] if every loop runs through a target leg or a cut line
-P4.h11.c1.d3 | DISFact.GE.regionTerm | OrderTwoLadderTerm.lean:166 | The term of [RG.11.d8] with one quark attachment on each side
-P4.h11.c1.d4 | DISFact.OrderTwo.ladderTop | OrderTwoLadderTerm.lean:178 | The region `{T, x, y}` of the representative
-P4.h11.c1.t5 | DISFact.OrderTwo.LadderRoute.coords | OrderTwoLadderTerm.lean:181 | The coordinate lines of a routing [P4.h11.c1.d2]
-P4.h11.c1.t6 | DISFact.OrderTwo.LadderRoute.two | OrderTwoLadderTerm.lean:208 | The loop coefficients of the line `c c'`
-P4.h11.c1.t7 | DISFact.OrderTwo.LadderRoute.inflow | OrderTwoLadderTerm.lean:221 | Both loops flow into the hard part of `{T, x, y}`
-P4.h11.c1.t8 | DISFact.OrderTwo.LadderRoute.hardMom | OrderTwoLadderTerm.lean:234 | The hard cut line of the region term sees `p⁺ − l⁺` and `q` only
-P4.h11.c1.t9 | DISFact.OrderTwo.ladder_field_ne | OrderTwoLadderTerm.lean:255 | No line of the ladder is eikonal
-P4.h11.c1.t10 | DISFact.OrderTwo.ladder_eikCoord | OrderTwoLadderTerm.lean:261 | No eikonal coordinates on a labelling of the ladder
-P4.h11.c1.t11 | DISFact.OrderTwo.ladder_cutReps_relabel | OrderTwoLadderTerm.lean:268 | The two cut lines of a labelling of the ladder
-P4.h11.c1.d5 | DISFact.OrderTwo.ladderTerm | OrderTwoLadderTerm.lean:276 | The region term of a labelling
-P4.h11.c1.t12 | DISFact.OrderTwo.ladderTerm_unrelabel | OrderTwoLadderTerm.lean:283 | The region term pulls back to that of the representative
-P4.h11.c1.t13 | DISFact.OrderTwo.ladderTerm_twoCut | OrderTwoLadderTerm.lean:309 | The two-cut data [P4.h11.v.d1] of the region term of every labelling
+P4.h11.c1.t4a | DISFact.GE.kind_vtx_relabel | OrderTwoLadderTerm.lean:169 | The kind of the vertex of a relabelled half-edge
+P4.h11.c1.d3 | DISFact.GE.quarkRegionTerm | OrderTwoLadderTerm.lean:175 | The term of [RG.11.d8] with one quark attachment on each side
+P4.h11.c1.d3a | DISFact.GE.quarkRegionTerm_lsub_hard | OrderTwoLadderTerm.lean:179 | Lines of the hard part see the projected momenta
+P4.h11.c1.d3b | DISFact.GE.quarkRegionTerm_lsub_of_not | OrderTwoLadderTerm.lean:186 | Other lines keep their substitution
+P4.h11.c1.d3c | DISFact.GE.quarkRegionTerm_gnum_of_not | OrderTwoLadderTerm.lean:193 | Gluons that do not enter the hard part keep their numerator
+P4.h11.c1.d3d | DISFact.GE.quarkRegionTerm_hardPlus | OrderTwoLadderTerm.lean:199 | The hard-cut coordinate reads the routing only
+P4.h11.c1.d4 | DISFact.OrderTwo.ladderTop | OrderTwoLadderTerm.lean:213 | The region `{T, x, y}` of the representative
+P4.h11.c1.t5 | DISFact.OrderTwo.LadderRoute.coords | OrderTwoLadderTerm.lean:216 | The coordinate lines of a routing [P4.h11.c1.d2]
+P4.h11.c1.t6 | DISFact.OrderTwo.LadderRoute.two | OrderTwoLadderTerm.lean:243 | The loop coefficients of the line `c c'`
+P4.h11.c1.t7 | DISFact.OrderTwo.LadderRoute.inflow | OrderTwoLadderTerm.lean:256 | Both loops flow into the hard part of `{T, x, y}`
+P4.h11.c1.t8 | DISFact.OrderTwo.LadderRoute.hardMom | OrderTwoLadderTerm.lean:271 | The hard cut line of the region term sees `p⁺ − l⁺` and `q` only
+P4.h11.c1.t8a | DISFact.OrderTwo.LadderRoute.gluonMom | OrderTwoLadderTerm.lean:293 | The momentum of the gluon
+P4.h11.c1.t9 | DISFact.OrderTwo.ladder_field_ne | OrderTwoLadderTerm.lean:310 | No line of the ladder is eikonal
+P4.h11.c1.t10 | DISFact.OrderTwo.ladder_eikCoord | OrderTwoLadderTerm.lean:316 | No eikonal coordinates on a labelling of the ladder
+P4.h11.c1.t11 | DISFact.OrderTwo.ladder_cutReps_relabel | OrderTwoLadderTerm.lean:325 | The two cut lines of a labelling of the ladder
+P4.h11.c1.t11a | DISFact.OrderTwo.ladder_quarkAttach_relabel | OrderTwoLadderTerm.lean:333 | The quark attachments of the image of `{T, x, y}`
+P4.h11.c1.d5 | DISFact.OrderTwo.ladderTerm | OrderTwoLadderTerm.lean:341 | The region term of a labelling
+P4.h11.c1.t12 | DISFact.OrderTwo.ladderTerm_unrelabel | OrderTwoLadderTerm.lean:348 | The region term pulls back to that of the representative
+P4.h11.c1.t13 | DISFact.OrderTwo.ladderTerm_twoCut | OrderTwoLadderTerm.lean:364 | The two-cut data [P4.h11.v.d1] of the region term of every labelling
 P4.h11.c1.v1 | DISFact.OrderTwo.ladder_hardShape_relabel | OrderTwoLadderTop.lean:22 | The hard loop [GE.E27g] of every labelling is the gluon loop
-P4.h11.c1.v2 | DISFact.OrderTwo.ladder_uvSubsOf_relabel | OrderTwoLadderTop.lean:35 | No UV subtraction on a labelling of the ladder
-P4.h11.c1.v3 | DISFact.OrderTwo.ladder_onShellInsertion | OrderTwoLadderTop.lean:56 | The ladder has no on-shell self-energy insertion [GE.E27b]
-P4.h11.c1.v4 | DISFact.OrderTwo.ladderTerm_preIntegrandD | OrderTwoLadderTop.lean:154 | The pre-integrand of the region term transports to the representative
-P4.h11.c1.v5 | DISFact.OrderTwo.ladderTerm_hardValueOne | OrderTwoLadderTop.lean:177 | The hard loop's value [GE.E29n] of the region term
-P4.h11.c1.v6 | DISFact.OrderTwo.evalD_ladder_relabel | OrderTwoLadderTop.lean:210 | The value of `T_{T,x,y}` on a labelling of the ladder as a continued limit of...
-P4.h11.c1.v7 | DISFact.OrderTwo.evalD_ladder_relabel_eq | OrderTwoLadderTop.lean:264 | Two labellings of the ladder have the same value of `T_{T,x,y}`, at every `ε`
-P4.h11.c1.v8 | DISFact.OrderTwo.ladder_labelling | OrderTwoLadderTop.lean:285 | A graph with the skeleton of the ladder is a labelling of the representative,...
+P4.h11.c1.v2 | DISFact.OrderTwo.ladder_uvSubsOf_relabel | OrderTwoLadderTop.lean:36 | No UV subtraction on a labelling of the ladder
+P4.h11.c1.v3 | DISFact.OrderTwo.ladder_onShellInsertion | OrderTwoLadderTop.lean:54 | The ladder has no on-shell self-energy insertion [GE.E27b]
+P4.h11.c1.v4 | DISFact.OrderTwo.ladderTerm_preIntegrandD | OrderTwoLadderTop.lean:152 | The pre-integrand of the region term transports to the representative
+P4.h11.c1.v5 | DISFact.OrderTwo.ladderTerm_hardValueOne | OrderTwoLadderTop.lean:175 | The hard loop's value [GE.E29n] of the region term
+P4.h11.c1.v5a | DISFact.OrderTwo.integral_fun_unique | OrderTwoLadderTop.lean:213 | An integral over a one-element family
+P4.h11.c1.v5b | DISFact.OrderTwo.integral_one_loop | OrderTwoLadderTop.lean:220 | With two loops the outer integral of a DIS term is over one momentum
+P4.h11.c1.v5c | DISFact.OrderTwo.ctCoeff_base_route | OrderTwoLadderTop.lean:231 | The counterterm coefficient of a base term does not read the routing
+P4.h11.c1.v6 | DISFact.OrderTwo.evalD_ladder_relabel | OrderTwoLadderTop.lean:238 | The value of `T_{T,x,y}` on a labelling of the ladder as a continued limit of...
+P4.h11.c1.v7a | DISFact.OrderTwo.limCont_congr_mul | OrderTwoLadderTop.lean:274 | Equal prefactors and equal integrals give equal continued limits
+P4.h11.c1.v7 | DISFact.OrderTwo.evalD_ladder_relabel_eq | OrderTwoLadderTop.lean:281 | Two labellings of the ladder have the same value of `T_{T,x,y}`, at every `ε`
+P4.h11.c1.v8 | DISFact.OrderTwo.exists_relabel_of_mem | OrderTwoLadderTop.lean:299 | A labelling is a relabelled graph
+P4.h11.c1.v8c | DISFact.OrderTwo.exists_relabel_of_skel | OrderTwoLadderTop.lean:305 | A graph with the skeleton of a shape is a relabelling of the representative
+P4.h11.c1.v8a | DISFact.OrderTwo.skelSet_image | OrderTwoLadderTop.lean:315 | The content `{T, x, y}` of a numbering that is the image of the vertices of t...
+P4.h11.c1.v8b | DISFact.OrderTwo.skelSet_relabel | OrderTwoLadderTop.lean:328 | The region `{T, x, y}` of a labelling is the image of that of the representative
+P4.h11.c1.v9 | DISFact.OrderTwo.evalD_ladder_of_skel | OrderTwoLadderTop.lean:348 | The value of `T_{T,x,y}` on a graph with the skeleton of the ladder is that o...
 P4.h11.c0a | DISFact.OrderTwo.evalD_approx_disExpr_of_one | OrderTwoLadderValue.lean:31 | The value of `T_A Γ` for a routing with one hard direction `c` along the loop...
 P4.h11.c0b | DISFact.OrderTwo.pdfGraphValue_of_one | OrderTwoLadderValue.lean:65 | The value of a PDF graph for a routing with one hard direction
 P4.h11.c1a | DISFact.OrderTwo.ladder_flow | OrderTwoLadderValue.lean:95 | The quark flow of the ladder, in both orientations
@@ -1280,7 +1305,8 @@ P4.h11.c1.p16 | DISFact.GE.flipLT_vertexLineD | PairParity.lean:42 | Vertices [G
 P4.h11.c1.p17 | DISFact.GE.chainElemsD_neg_dir | PairParity.lean:68 | Chain factors [GE.E24f] at the reversed direction
 P4.h11.c1.p18 | DISFact.GE.pairPieceLines_neg_dir | PairParity.lean:84 | The pieces [GE.E24z2] at the reversed direction
 P4.h11.c1.p19 | DISFact.GE.pairNestAmpD_flipLT | PairParity.lean:105 | The amplitude of the pieces [GE.E24z4] does not see the sign of `l̸_T`
-P4.h11.c1.p20 | DISFact.GE.preIntegrandPPN_neg_dir | PairParity.lean:124 | The nested pre-integrand [GE.E26e] is even in the regulated direction , if th...
+P4.h11.c1.p19a | DISFact.GE.all_congr_mem | PairParity.lean:125 | `List.all` of tests that agree on the list
+P4.h11.c1.p20 | DISFact.GE.preIntegrandPPN_neg_dir | PairParity.lean:135 | The nested pre-integrand [GE.E26e] is even in the regulated direction , if th...
 R.15a.3.p2j.h18 | DISFact.CtGraphs.flatMatD_metric_lT | PartnerIdentity.lean:25 | [GE.E24g] of the metric Born line `c γ^μ v̸ γ_μ` plus a zero `l̸_T` term
 R.15a.3.p2j.h19 | DISFact.CtGraphs.flatMatD_momenta_lT | PartnerIdentity.lean:41 | [GE.E24g] of the momenta Born line `c P̸ v̸ P̸` plus a zero `l̸_T` term
 R.15a.3.p2j.h22 | DISFact.CtGraphs.photonChainMat | PartnerIdentity.lean:54 | Photon matrix of the Born chain in a photon mode [GE.E24b]
@@ -2229,8 +2255,8 @@ P4.h11.v3 | DISFact.GE.TwoCut.index | TwoCutValue.lean:77 | The two cut lines by
 P4.h11.v4 | DISFact.GE.TwoCut.hardCut_eq | TwoCutValue.lean:90 | The hard cut line [GE.E14n]
 P4.h11.v5 | DISFact.GE.TwoCut.cutJac_eq | TwoCutValue.lean:115 | The cut Jacobian [GE.E14a]
 P4.h11.v6 | DISFact.GE.TwoCut.assembleD_gluon | TwoCutValue.lean:129 | The solved gluon momentum [GE.E14c]
-P4.h11.v7 | DISFact.GE.TwoCut.hardMapBlob_eq | TwoCutValue.lean:195 | On-shell hard kinematics [GE.E29k] with two cut lines
-P4.h11.v | DISFact.GE.TwoCut.termEvalDBlobAt_eq | TwoCutValue.lean:222 | The value [GE.E29l] with two cut lines
+P4.h11.v7 | DISFact.GE.TwoCut.hardMapBlob_eq | TwoCutValue.lean:192 | On-shell hard kinematics [GE.E29k] with two cut lines
+P4.h11.v | DISFact.GE.TwoCut.termEvalDBlobAt_eq | TwoCutValue.lean:218 | The value [GE.E29l] with two cut lines
 R.15a.3.h1 | DISFact.remainderUVValueD_eq_of_isTop | UVCancel.lean:25 | At a top region, the UV-subtraction value is the value of `(1 − T_H) Γ` minus...
 R.15a.3.h5 | DISFact.approxTerm_pairProj_ne_nil | UVCancel.lean:45 | A further approximation preserves the presence of a pair projection
 R.15a.3.h7 | DISFact.radialDimReg_uvSubtraction_apply | UVCancel.lean:64 | At fixed outer variables, the continued transverse subtraction in [R.15a.d1a]...
