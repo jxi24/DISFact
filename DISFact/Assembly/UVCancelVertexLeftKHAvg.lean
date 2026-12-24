@@ -393,7 +393,9 @@ theorem cutSolve_update_perp {nf : ℕ} {Γ : CutGraph nf} (t : Term Γ) (dir : 
     (m : FreeLoop t → ℝ)
     (hu : ∀ i, t.route.loopCoeff ((cutReps (Γ := Γ)).get i) u = 0) :
     cutSolve t dir lsq (Function.update ℓ u ((ℓ u).1, v)) m = cutSolve t dir lsq ℓ m := by
-  simp only [cutSolve, cutTarget, freePart_update_perp, lineMomentum_update_of_loopCoeff _ _ _ _ _ _ (hu _)]
+  have hr : ∀ i, (cutTerm t i).route = t.route := fun _ => rfl
+  simp only [cutSolve, cutTarget, hr, freePart_update_perp,
+    lineMomentum_update_of_loopCoeff _ _ _ _ _ _ (hu _)]
 
 /-- **[R.15a.3.p3.A6.1] KH.a, helper:** under the same condition, the full momenta [GE.E14c] at
 `ℓ` with loop `u`'s transverse momentum replaced by `v` are those at `ℓ` with that replacement. -/

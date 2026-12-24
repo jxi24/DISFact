@@ -2778,32 +2778,6 @@ noncomputable def cutMat (t : Term Γ) :
     | some j => (t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j : ℝ)
     | none => 0
 
-/-- **[GE.E14j] The solved minus components.** The cut lines' minus components are linear in the
-solve loops' ones: `pᵢ⁻ = pᵢ⁻(free part) + Σ_{i'} A i i' m_{i'}`. So the cut `δ⁺` fix
-`m = A⁻¹ (p⁻_on − p⁻(free part))` [GE.E14], [GE.E14i] (`A⁻¹ = 0` if `A` is singular). -/
-noncomputable def cutSolve (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
-    (m : FreeLoop t → ℝ) : Fin (cutReps (Γ := Γ)).length → ℝ :=
-  let L0 := freePart t ℓ m
-  Matrix.mulVec (cutMat t)⁻¹ fun i =>
-    cutTarget t dir lsq L0 ((cutReps (Γ := Γ)).get i) -
-      (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) L0).minus
-
-/-- **[GE.E14c] Full loop momenta in `d` dimensions** (and in four dimensions at `dir = 0`,
-`lsq = 0`): the light-front variables, the free minus components, and the solved ones
-[GE.E14j]. (Old: each cut coordinate's minus component from its own `δ⁺`; the two agree when every
-cut line is a coordinate with coefficient `1` and the cut lines share no loop.) -/
-noncomputable def assembleD (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
-    (m : FreeLoop t → ℝ) : FullLoop Γ :=
-  fun j => ⟨(ℓ j).1,
-    if h : cutLoop t j = true then
-      (if hi : (solveLoops t).idxOf j < (cutReps (Γ := Γ)).length then
-        cutSolve t dir lsq ℓ m ⟨_, hi⟩ else 0)
-    else m ⟨j, by simpa using h⟩, (ℓ j).2⟩
-
-/-- **[GE.E14d] Four-dimensional full loop momenta:** [GE.E14c] at `dir = 0`, `lsq = 0`. -/
-noncomputable def assemble (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
-  assembleD t 0 0 ℓ m
-
 /-- **[GE.E14n] The hard cut line** of a term with `hardPlus = some k` [GE.E14m]: the index of the
 unique cut line [GE.E14f] whose substituted momentum (`lsub`) depends on `ℓₖ⁺`, provided no other
 cut line's exact momentum depends on loop `k`; `none` otherwise. -/
@@ -2822,15 +2796,94 @@ without `hardPlus`. -/
 noncomputable def hardCutOf (t : Term Γ) : Option (Fin (cutReps (Γ := Γ)).length) :=
   t.hardPlus.bind (hardCut t)
 
+/-- **[GE.E14u] The term whose photon momentum a cut line reads** in its on-shell condition and its Jacobian
+(B126 (B), project lead 2026-12-23). In a term with a hard cut line [GE.E14q] every other cut line reads the factor term
+[GE.12.h1], so the cut conditions and the hard factors use one photon momentum `q̂`; lines of the collinear part carry no
+`q` ([GE.7v]), so no rule for them is needed. The hard cut line keeps `t`: its on-shell condition with `q̂` is in [GE.E14m],
+[GE.E15m6], and its exact solve is only the coordinate map `ℓₖ⁺ ↦ k⁻` of [GE.E14m]. Without a hard cut line (exact graphs,
+PDF graphs) it is `t`. -/
+noncomputable def cutTerm (t : Term Γ) (i : Fin (cutReps (Γ := Γ)).length) : Term Γ :=
+  { t with kin := match hardCutOf t with
+      | none => t.kin
+      | some i' => if i = i' then t.kin else t.factorTerm.kin }
+
+/-- **[GE.E14u1]** Without a hard cut line every cut line reads the term itself: nothing changes for exact terms. -/
+theorem cutTerm_of_none (t : Term Γ) (h : hardCutOf t = none) (i : Fin (cutReps (Γ := Γ)).length) :
+    cutTerm t i = t := by
+  unfold cutTerm
+  rw [h] <;> rfl
+
+/-- **[GE.E14u2]** A term without `hardPlus` has no hard cut line. -/
+theorem cutTerm_of_hardPlus_none (t : Term Γ) (h : t.hardPlus = none) (i : Fin (cutReps (Γ := Γ)).length) :
+    cutTerm t i = t :=
+  cutTerm_of_none t (by simp [hardCutOf, h]) i
+
+/-- **[GE.E14u3]** The hard cut line reads the term itself. -/
+theorem cutTerm_of_hard (t : Term Γ) {i : Fin (cutReps (Γ := Γ)).length} (h : hardCutOf t = some i) :
+    cutTerm t i = t := by
+  unfold cutTerm
+  rw [h]
+  dsimp only
+  rw [ite_eq_left rfl] <;> rfl
+
+/-- **[GE.E14u4]** With a single cut line nothing changes: it is the hard one, or there is none (`k ≤ 1`). -/
+theorem cutTerm_of_subsingleton [Subsingleton (Fin (cutReps (Γ := Γ)).length)] (t : Term Γ)
+    (i : Fin (cutReps (Γ := Γ)).length) : cutTerm t i = t := by
+  cases h : hardCutOf t with
+  | none => exact cutTerm_of_none t h i
+  | some i' => exact cutTerm_of_hard t (by rw [h, Subsingleton.elim i i'])
+
+/-- **[GE.E14u6]** [GE.E14u4] from the number of cut lines. -/
+theorem cutTerm_of_length_le_one (t : Term Γ) (h : (cutReps (Γ := Γ)).length ≤ 1)
+    (i : Fin (cutReps (Γ := Γ)).length) : cutTerm t i = t := by
+  haveI : Subsingleton (Fin (cutReps (Γ := Γ)).length) := ⟨fun a b => Fin.ext (by omega)⟩
+  exact cutTerm_of_subsingleton t i
+
+/-- **[GE.E14u5]** The other cut lines of a term with a hard cut line read the factor term. -/
+theorem cutTerm_of_ne (t : Term Γ) {i i' : Fin (cutReps (Γ := Γ)).length} (h : hardCutOf t = some i') (hne : i ≠ i') :
+    cutTerm t i = t.factorTerm := by
+  unfold cutTerm
+  rw [h]
+  dsimp only
+  rw [ite_eq_right hne] <;> rfl
+
+/-- **[GE.E14j] The solved minus components.** The cut lines' minus components are linear in the
+solve loops' ones: `pᵢ⁻ = pᵢ⁻(free part) + Σ_{i'} A i i' m_{i'}`. So the cut `δ⁺` fix
+`m = A⁻¹ (p⁻_on − p⁻(free part))` [GE.E14], [GE.E14i] (`A⁻¹ = 0` if `A` is singular). Old → new (B126 (B),
+project lead 2026-12-23): photon momentum of row `i`, `t.kin.q` → `(cutTerm t i).kin.q` [GE.E14u]. -/
+noncomputable def cutSolve (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (m : FreeLoop t → ℝ) : Fin (cutReps (Γ := Γ)).length → ℝ :=
+  let L0 := freePart t ℓ m
+  Matrix.mulVec (cutMat t)⁻¹ fun i =>
+    cutTarget (cutTerm t i) dir lsq L0 ((cutReps (Γ := Γ)).get i) -
+      (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) L0).minus
+
+/-- **[GE.E14c] Full loop momenta in `d` dimensions** (and in four dimensions at `dir = 0`,
+`lsq = 0`): the light-front variables, the free minus components, and the solved ones
+[GE.E14j]. (Old: each cut coordinate's minus component from its own `δ⁺`; the two agree when every
+cut line is a coordinate with coefficient `1` and the cut lines share no loop.) -/
+noncomputable def assembleD (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (m : FreeLoop t → ℝ) : FullLoop Γ :=
+  fun j => ⟨(ℓ j).1,
+    if h : cutLoop t j = true then
+      (if hi : (solveLoops t).idxOf j < (cutReps (Γ := Γ)).length then
+        cutSolve t dir lsq ℓ m ⟨_, hi⟩ else 0)
+    else m ⟨j, by simpa using h⟩, (ℓ j).2⟩
+
+/-- **[GE.E14d] Four-dimensional full loop momenta:** [GE.E14c] at `dir = 0`, `lsq = 0`. -/
+noncomputable def assemble (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
+  assembleD t 0 0 ℓ m
+
 /-- **[GE.E14a] Cut Jacobian:** `∏ᵢ 2π δ⁺(pᵢ²)` integrated against the solve loops' minus
 components leaves `∏ᵢ π θ(pᵢ⁺)/pᵢ⁺ / |det A|` ([LF.10]; `pᵢ` flows from the left of the cut to the
 right), with `A` the cut matrix [GE.E14h]. It is `0` if `A` is singular. The hard cut line
 [GE.E14q] of a `hardPlus` term is left out of the product: its factor, without the exact `θ(p⁺)`,
 is in [GE.E14m] (tail decision, project lead 2026-12-06 on #40). (Old: `∏ⱼ π θ(p⁺)/p⁺` over
-the cut coordinate lines; before 2026-12-06 the hard cut line's `π θ(p⁺)/p⁺` was in the product.) -/
+the cut coordinate lines; before 2026-12-06 the hard cut line's `π θ(p⁺)/p⁺` was in the product.)
+Old → new (B126 (B), project lead 2026-12-23): photon momentum `t.kin.q` → `(cutTerm t i).kin.q` [GE.E14u]. -/
 noncomputable def cutJac (t : Term Γ) (ℓ : LoopMomenta Γ) : ℝ :=
   (∏ i, if hardCutOf t = some i then 1 else LF.cutFactor
-      (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus) *
+      (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus) *
     |(cutMat t).det|⁻¹
 
 /-- **[GE.E14l] Slope of the exact solve in a plus component:** `∂m_{i'}/∂ℓₖ⁺` of the solved minus
@@ -2963,14 +3016,15 @@ noncomputable def cutTargetPlus (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (ls
 /-- **[GE.E15m3] The solved plus components** `A⁻¹ (p⁺_on − p⁺(free part))`, with the cut matrix
 [GE.E14h] (the same for both components). The row of the hard cut line [GE.E14q] is set to `0`: its
 loop's plus component is `k̂⁺` [GE.E15m6], and no other cut line contains that loop [GE.E14n]. Old →
-new (B99 (A), project lead 2026-12-22): [GE.E14j] for the minus components → this. -/
+new (B99 (A), project lead 2026-12-22): [GE.E14j] for the minus components → this. Old → new (B126 (B),
+project lead 2026-12-23): photon momentum of row `i`, `t.kin.q` → `(cutTerm t i).kin.q` [GE.E14u]. -/
 noncomputable def cutSolvePlus (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
     (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : Fin (cutReps (Γ := Γ)).length → ℝ :=
   let L0 := freePartMinus t ℓ m
   Matrix.mulVec (cutMat t)⁻¹ fun i =>
     if hardCutOf t = some i then 0 else
-      cutTargetPlus t dir lsq L0 ((cutReps (Γ := Γ)).get i) -
-        (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) L0).plus
+      cutTargetPlus (cutTerm t i) dir lsq L0 ((cutReps (Γ := Γ)).get i) -
+        (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) L0).plus
 
 /-- **[GE.E15m4] Full loop momenta from `(ℓ⁻, ℓ_T)`:** the free plus components and the solved ones
 [GE.E15m3]. Old → new (B99 (A), project lead 2026-12-22): [GE.E14c] → this. -/
@@ -2983,10 +3037,11 @@ noncomputable def assembleMinusD (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (l
 
 /-- **[GE.E15m5] Cut Jacobian in `(ℓ⁻, ℓ_T)`:** `∏ᵢ π θ(pᵢ⁻)/pᵢ⁻ / |det A|`, without the hard cut
 line [GE.E14q], whose factor is in [GE.E15m6]. Old → new (B99 (A), project lead 2026-12-22):
-[GE.E14a] `∏ᵢ π θ(pᵢ⁺)/pᵢ⁺ / |det A|` → this. -/
+[GE.E14a] `∏ᵢ π θ(pᵢ⁺)/pᵢ⁺ / |det A|` → this. Old → new (B126 (B), project lead 2026-12-23): photon momentum
+`t.kin.q` → `(cutTerm t i).kin.q` [GE.E14u]. -/
 noncomputable def cutJacMinus (t : Term Γ) (ℓ : LoopMomenta Γ) : ℝ :=
   (∏ i, if hardCutOf t = some i then 1 else LF.cutFactor
-      (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (freePartMinus t ℓ 0)).minus) *
+      (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) (freePartMinus t ℓ 0)).minus) *
     |(cutMat t).det|⁻¹
 
 /-- **[GE.E15m6] On-shell hard kinematics in `(ℓ⁻, ℓ_T)`:** as [GE.E14m], with the same `k̂⁺` from
@@ -4471,9 +4526,11 @@ theorem sum_dite_mem_nodup {α : Type*} [Fintype α] [DecidableEq α] (S : List 
 invertible and the solve loops [GE.E14g] are distinct, one per cut line, then every cut line `i`
 without momentum substitution and with `p⁺ ≠ 0` has squared momentum [GE.E21c] `0` at the assembled
 momenta [GE.E14c], for every regulated direction `dir` and every `l_reg²`. (Old, B25: the statement
-was for the coordinate line of a cut loop, with each cut minus component solved separately.) -/
+was for the coordinate line of a cut loop, with each cut minus component solved separately.) Old → new (B126 (B),
+project lead 2026-12-23): hypothesis `hu` added, the line reads the photon momentum of `t` [GE.E14u]. -/
 theorem sqD_cut {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
     (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) (extra : Bool) (i : Fin (cutReps (Γ := Γ)).length)
+    (hu : cutTerm t i = t)
     (hl : t.lsub ((cutReps (Γ := Γ)).get i) = MomSub.id Γ) (hA : (cutMat t).det ≠ 0)
     (hnd : (solveLoops t).Nodup) (hlen : (solveLoops t).length = (cutReps (Γ := Γ)).length)
     (hp : (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus ≠ 0) :
@@ -4510,10 +4567,10 @@ theorem sqD_cut {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) 
       cutTarget t dir lsq (freePart t ℓ m) ((cutReps (Γ := Γ)).get i) -
         (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)).minus := by
     have := congrFun (Matrix.mulVec_mulVec (fun i =>
-      cutTarget t dir lsq (freePart t ℓ m) ((cutReps (Γ := Γ)).get i) -
-        (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)).minus)
+      cutTarget (cutTerm t i) dir lsq (freePart t ℓ m) ((cutReps (Γ := Γ)).get i) -
+        (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)).minus)
       (cutMat t) (cutMat t)⁻¹) i
-    rw [Matrix.mul_nonsing_inv _ hunit, Matrix.one_mulVec] at this
+    rw [Matrix.mul_nonsing_inv _ hunit, Matrix.one_mulVec, hu] at this
     rw [← this]
     simp only [cutSolve, Matrix.mulVec, dotProduct]
   -- the minus component of the cut line at the assembled momenta is on shell

@@ -98,7 +98,7 @@ theorem lineMomentum_assembleD_of_oneCut (t : Term Γ) (c : Fin Γ.g.nH) (j0 : F
         (lineMomentum t.route t.kin.q c (freePart t ℓ m)).minus) / (t.route.loopCoeff c j0 : ℝ) := by
     intro j
     rw [hj j]
-    simp only [assembleD, hcl, cutSolve, dite_true, dif_pos hi]
+    simp only [assembleD, hcl, cutSolve, cutTerm_of_subsingleton, dite_true, dif_pos hi]
     rw [inv_mulVec_of_subsingleton _ _ (by rw [hmat]; exact_mod_cast hne), hmat,
       cutReps_get_of_oneCut c hc]
   have ha : (t.route.loopCoeff c j0 : ℝ) ≠ 0 := by exact_mod_cast hne
@@ -151,7 +151,7 @@ theorem termEvalDAt_base_of_oneCut (k : Kin nf) (R : MomentumRouting Γ) (c : Fi
     rfl
   have hJ : cutJac (Term.base k R) ℓ = LF.cutFactor (lineMomentum R k.q c (fullOf ℓ 0)).plus := by
     have hh : hardCutOf (Term.base k R) = none := rfl
-    rw [cutJac, hh, Matrix.det_unique, hmat, Fintype.prod_subsingleton _ default]
+    rw [cutJac, hh, Matrix.det_unique, hmat, Fintype.prod_subsingleton _ default, cutTerm_of_subsingleton]
     simp only [reduceCtorEq, if_false, cutReps_get_of_oneCut c hc]
     rcases ha with h | h <;> simp [h, Term.base]
   rw [termEvalDAt, hJ]
