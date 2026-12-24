@@ -5098,6 +5098,36 @@ P5.V.d2 | DISFact.GE.struckInsertion_left | WitnessStruckCuts.lean:195 | Virtual
 P5.V.d2 | DISFact.GE.struckInsertion_right | WitnessStruckCuts.lean:227 | Virtual cut, loop right (`p`, `q` right) with the rules of [GE.E27s]
 P5.V.d2 | DISFact.GE.filter_finRange_eq_singleton | WitnessStruckCuts.lean:266 | Filtering a list without duplicates by a property of a single member
 P5.V.d2 | DISFact.GE.StruckGraph.quark_cases | WitnessStruckCuts.lean:276 | The quark half-edges off the target are `a, b, c`
+P5.V.d2 | DISFact.LF.volume_shell_le | WitnessStruckEdge.lean:18 | Area of a transverse shell
+P5.V.d2 | DISFact.LF.lintegral_edge_le | WitnessStruckEdge.lean:61 | The jump at the support edge is integrable at `δ = 0`
+P5.V.d2 | DISFact.LF.struck_edge_iff | WitnessStruckEdge.lean:83 | The edge `E` lies between `P⁺` on the virtual and on the real cut iff `P_T` i...
+P5.V.d2 | DISFact.LF.struck_edge_zero | WitnessStruckEdge.lean:99 | In `T_{T}Γ` (`P_T = 0`) the edge stays away from the collinear point
+P5.V.d2 | DISFact.LF.abs_struckPlusReal_sub | WitnessStruckEdge.lean:107 | `|P⁺_real − P⁺_on|` off the collinear point
+P5.V.d2 | DISFact.LF.struck_jump_factor | WitnessStruckEdge.lean:115 | The prefactor of the cut sum times the jump over `|ΔP⁺|`
+P5.V.d2 | DISFact.spacelikeQuarkTarget_amp_off | WitnessStruckEdge.lean:127 | The spacelike witness amplitude vanishes for a leg off the support `0 < k⁺ ≤ 1`
+P5.V.d2 | DISFact.GE.struckPhi_witness_off | WitnessStruckEdge.lean:147 | The functionals of `Γ` and of `T_{T}Γ` vanish for a leg momentum off the support
+P5.V.d2 | DISFact.GE.struckPhi_witness_edge | WitnessStruckEdge.lean:166 | The jump of the witness functional is confined to the edge
+P5.V.d2 | DISFact.GE.norm_struck_three_cuts_jump | WitnessStruckEdge.lean:191 | The three cuts of `Γ`
+P5.V.d2 | DISFact.GE.norm_struck_target_cuts_jump | WitnessStruckEdge.lean:245 | The three cuts of `T_{T}Γ`
+P5.V.d2 | DISFact.LF.lintegral_collinear_le | WitnessStruckEdgeInt.lean:20 | Order of integration `P⁻, l⁻, δ, P_T` with `l_T = δ + (l⁻/P⁻) P_T`, and a sli...
+P5.V.d2 | DISFact.LF.struckColl | WitnessStruckEdgeInt.lean:81 | Collinear region in all six variables
+P5.V.d2 | DISFact.LF.struckEdge | WitnessStruckEdgeInt.lean:86 | The edge
+P5.V.d2 | DISFact.LF.measurable_struckRel | WitnessStruckEdgeInt.lean:90 | The relative momentum is measurable
+P5.V.d2 | DISFact.LF.measurableSet_struckColl | WitnessStruckEdgeInt.lean:95 | The collinear region is measurable
+P5.V.d2 | DISFact.LF.measurableSet_struckEdge | WitnessStruckEdgeInt.lean:105 | The edge is measurable
+P5.V.d2 | DISFact.LF.struckRel_add | WitnessStruckEdgeInt.lean:114 | Shifting `l_T` to `δ`
+P5.V.d2 | DISFact.LF.volume_disc_sq | WitnessStruckEdgeInt.lean:118 | Area of the disc `v² ≤ R`
+P5.V.d2 | DISFact.LF.lintegral_struckEdge_le | WitnessStruckEdgeInt.lean:124 | The edge term is integrable in all six variables
+P5.V.d2 | DISFact.LF.lintegral_struckRegular_le | WitnessStruckEdgeInt.lean:187 | The regular term is integrable in all six variables
+P5.V.d2 | DISFact.LF.integrable_indicator_of_lintegral | WitnessStruckEdgeInt.lean:237 | A nonnegative function with finite integral over a measurable set
+P5.V.d2 | DISFact.LF.integrableOn_struck_bound | WitnessStruckEdgeInt.lean:249 | The bound of `norm_struck_three_cuts_jump` is integrable in all six variables...
+P5.V.d2 | DISFact.LF.integrableOn_struck_target_bound | WitnessStruckEdgeInt.lean:307 | The regular part of the bound for `T_{T}Γ` (`P̂ = (q̂⁻, 0_T)`) is integrable...
+P5.V.d2 | DISFact.GE.StruckGraph.leg_qCoeff | WitnessStruckEdgeLeg.lean:22 | The photon enters at `x`
+P5.V.d2 | DISFact.GE.StruckGraph.leg_eq | WitnessStruckEdgeLeg.lean:48 | The exact target leg is `k = P − q`
+P5.V.d2 | DISFact.GE.StruckGraph.target_leg_plus | WitnessStruckEdgeLeg.lean:64 | In `T_{T}Γ` the plus component of the (exact) target leg is `P̂⁺ − q̂⁺`, if `...
+P5.V.d2 | DISFact.GE.support_iff_of_off_edge | WitnessStruckEdgeLeg.lean:87 | With `q⁺ < 0` and `0 ≤ P₁⁺ ≤ P⁺` the support test changes only if the edge `1...
+P5.V.d2 | DISFact.GE.struckPhi_off_edge | WitnessStruckEdgeLeg.lean:101 | The hypothesis `hj0` of `LF.integrableOn_struck_bound` for `Γ`
+P5.V.d2 | DISFact.GE.struckPhiP_off_edge | WitnessStruckEdgeLeg.lean:129 | The same for `T_{T}Γ`, with the edge at `1 + q̂⁺`
 P5.V.d2 | DISFact.LF.struckDisc | WitnessStruckIntegrable.lean:25 | Collinear region of the struck line
 P5.V.d2 | DISFact.LF.measurableSet_struckDisc | WitnessStruckIntegrable.lean:29 | The collinear region is measurable
 P5.V.d2 | DISFact.LF.struckPlusReal_sub_le | WitnessStruckIntegrable.lean:40 | `P⁺_real − P⁺_on ≤ e` in the collinear region
@@ -5156,6 +5186,12 @@ P5.V.d2 | DISFact.GE.vertexFactor_current_congr | WitnessStruckLink.lean:251 | T
 P5.V.d2 | DISFact.GE.targetFactor_struck_congr | WitnessStruckLink.lean:273 | The target factor on two cuts at equal leg momenta
 P5.V.d2 | DISFact.GE.struckOuter_congr | WitnessStruckLink.lean:308 | `struckOuter` on two cuts
 P5.V.d2 | DISFact.GE.struckPhi_congr | WitnessStruckLink.lean:341 | The functional is the same on every cut `s`, `s'` with `x` left and `y` right...
+P5.V.d2 | DISFact.GE.StruckGraph.at_x | WitnessStruckPhoton.lean:21 | The half-edges at the first photon vertex
+P5.V.d2 | DISFact.GE.StruckGraph.at_y | WitnessStruckPhoton.lean:45 | The half-edges at the second photon vertex
+P5.V.d2 | DISFact.GE.StruckGraph.regionUnion_subset | WitnessStruckPhoton.lean:69 | The regions of a struck-line graph contain no vertex but the target
+P5.V.d2 | DISFact.GE.StruckGraph.photon_reach | WitnessStruckPhoton.lean:110 | The photon search [GE.7c'] off a set with no vertex but the target reaches bo...
+P5.V.d2 | DISFact.GE.StruckGraph.canonical_isSome | WitnessStruckPhoton.lean:149 | The hypothesis `hS` of `exists_basis_routing`
+P5.V.d2 | DISFact.GE.StruckGraph.exists_basis_of_routing | WitnessStruckPhoton.lean:175 | `StruckBasis` for the routing [GE.7] of every struck-line graph, without the...
 P5.V.d2 | DISFact.LF.minusValue_unique | WitnessStruckPole.lean:18 | [LF.27a] over one damped variable, as a limit of integrals over `ℝ`
 P5.V.d2 | DISFact.LF.minusValue_unique_congr | WitnessStruckPole.lean:32 | The value over one damped variable does not depend on the index type
 P5.V.d2 | DISFact.LF.struckPole | WitnessStruckPole.lean:38 | The gluon's plus component at the pole on which the loop closes
