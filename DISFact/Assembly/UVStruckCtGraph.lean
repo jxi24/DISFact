@@ -29,9 +29,6 @@ abbrev ctG (f : Fin nf) (left anti : Bool) : CutGraph nf where
         if anti then x.dual else x }
   side := ![true, true, false, left]
 
-/-- **[R.15a.3.p3.s88b]** The copy is the graph. -/
-theorem ctG_eq (f : Fin nf) (left anti : Bool) : ctG f left anti = ctStruck f left anti := rfl
-
 /-- **[R.15a.3.p3.s88]** The five half-edges `h0, x1, x2, h3, cl` of [R.15a.3.p3.s80] on [P4.h10.a.d11]. -/
 def leg (left anti : Bool) : Fin 5 → Fin 8 :=
   ![if anti then 1 else 0, if anti then 5 else 2, if anti then 7 else 6, if anti then 3 else 4, if left then 6 else 2]

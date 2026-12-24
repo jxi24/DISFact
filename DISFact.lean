@@ -450,9 +450,6 @@ import DISFact.Assembly.UVStruckLabelGraph
 import DISFact.Assembly.UVStruckLabelSide
 import DISFact.Assembly.UVStruckLabelRes
 import DISFact.Assembly.UVStruckLabelTerm
-import DISFact.Assembly.UVStruckLeft
-import DISFact.Assembly.UVStruckLeftExact
-import DISFact.Assembly.UVStruckLeftHard
 import DISFact.Assembly.UVStruckLoop
 import DISFact.Assembly.UVStruckOther
 import DISFact.Assembly.UVStruckPre

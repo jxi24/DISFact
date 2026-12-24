@@ -1,5 +1,6 @@
 import DISFact.Assembly.UVStruckInput
 import DISFact.Assembly.UVStruckColor
+import DISFact.Assembly.UVVertexInput
 import DISFact.Assembly.UVVertexTreeValue
 
 /-!
@@ -32,6 +33,21 @@ theorem ampFun_smul {nf : ℕ} (a : Bool) (k : Kin nf) (f : Fin nf) (m : LC) (c 
     ampFun a k f m (c • N) = c * ampFun a k f m N := by
   cases a <;> simp only [ampFun, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum] <;>
     exact Finset.sum_congr rfl fun x _ => by ring
+
+/-- **[R.15a.3.p3.s26a]** The Born chain [R.15a.3.p3.s14] is the tree matrix [R.15a.3.p2.v108e] of the vertex graphs. -/
+theorem struckBorn_eq_crossBorn (ab : ℂ × ℂ) (P X : Matrix (Fin 4) (Fin 4) ℂ) :
+    struckBorn ab P X = crossBorn ab P X := by
+  rw [struckBorn_apply]
+  simp only [crossBorn]
+
+/-- **[R.15a.3.p3.s26]** The constant of the struck line is `−1 ×` the one of the vertex side of [R.15a.3.p2] at equal charges;
+with the half per side of [R.15a.d1r] the struck line has `−1/2` of it. -/
+theorem struckLeftC_eq_neg_vertexLeftC (f : Fin th.nf) (b : GE.Term (vertexLeft f)) :
+    -(16 * (Real.pi : ℂ) ^ 3 * (b.factorTerm.kin.charge f : ℂ) ^ 2) = -vertexLeftC f b := by
+  rw [vertexLeftC, vertexLeftKappa]
+  push_cast
+  linear_combination (Real.pi * (4 * Real.pi) ^ 2 * (b.factorTerm.kin.charge f : ℂ) ^ 2 * (Complex.I ^ 2 - 1) *
+    (Complex.I ^ 4 + 1)) * Complex.I_sq
 
 /-- **[R.15a.3.p3.s51]** The Born chain for the kinematics `k`. -/
 noncomputable def struckBornK {nf : ℕ} (k : Kin nf) : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] Matrix (Fin 4) (Fin 4) ℂ :=

@@ -1,6 +1,6 @@
 import DISFact.Assembly.UVStruckRight
-import DISFact.Assembly.UVStruckLeftExact
-import DISFact.Assembly.UVStruckLeftHard
+import DISFact.Assembly.UVVertexInput
+import DISFact.Assembly.WitnessStruckTarget
 
 /-!
 # [R.15a.3.p3.s39]–[R.15a.3.p3.s42] `∫ dl⁻ A₀` of a virtual cut of the struck line, for any graph (B95)
@@ -16,6 +16,31 @@ open MeasureTheory Filter GE
 open scoped Topology
 
 variable {th : QCDTheory} {Γ : CutGraph th.nf}
+
+/-- **[R.15a.3.p3.s18]** The slashed momentum in light-cone components. -/
+theorem slash_components (k : LC) : DiracModel4.γ (GE.cvec k) =
+    (k.plus : ℂ) • DiracModel4.γ (GE.cvec ⟨1, 0, 0⟩) + (k.minus : ℂ) • DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩) +
+      (k.perp 0 : ℂ) • DiracModel4.γ (GE.cvec ⟨0, 0, !₂[1, 0]⟩) +
+        (k.perp 1 : ℂ) • DiracModel4.γ (GE.cvec ⟨0, 0, !₂[0, 1]⟩) := by
+  simp only [← map_smul, ← map_add]
+  congr 1
+  funext μ
+  simp only [GE.cvec, Pi.add_apply, Pi.smul_apply, smul_eq_mul, LC.toMink]
+  fin_cases μ <;> simp <;> ring
+
+/-- **[R.15a.3.p3.s18]** The coefficients of a linear functional of `k̸` in light-cone components. -/
+noncomputable def slashCoeff (ψ : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] ℂ) : Fin 4 → ℂ :=
+  ![ψ (DiracModel4.γ (GE.cvec ⟨1, 0, 0⟩)), ψ (DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)),
+    ψ (DiracModel4.γ (GE.cvec ⟨0, 0, !₂[1, 0]⟩)), ψ (DiracModel4.γ (GE.cvec ⟨0, 0, !₂[0, 1]⟩))]
+
+/-- **[R.15a.3.p3.s18]** -/
+theorem slashCoeff_apply (ψ : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] ℂ) (k : LC) :
+    ψ (DiracModel4.γ (GE.cvec k)) = slashCoeff ψ 0 * k.plus + slashCoeff ψ 1 * k.minus +
+      slashCoeff ψ 2 * (k.perp 0 : ℝ) + slashCoeff ψ 3 * (k.perp 1 : ℝ) := by
+  rw [slash_components]
+  simp only [map_add, map_smul, smul_eq_mul, slashCoeff, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val]
+  ring
 
 /-- **[R.15a.3.p3.s39] The coefficients of a virtual cut of the struck line:** cut line `e`, loop quark `b`, gluon `g`, all
 oriented along the momentum of `e`; gluon loop `u`, outer loop `o`. -/
