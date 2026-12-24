@@ -73,8 +73,10 @@ theorem pdfLadder_isPDF (f : Fin nf) (anti : Bool) :
   have hpath := pdfLadder_wilson_paths f anti
   have hleg : (pdfLadder f anti).NoTargetLegCorrection := by
     refine noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
-      (l := (6 : Fin 12)) (l' := (10 : Fin 12)) (m := (8 : Fin 12)) (by simp) ?_ (by simp)
-      (by simp) rfl rfl rfl rfl (by simp) (by simp) ?_ ?_
+      (l := (6 : Fin 12)) (l' := (10 : Fin 12)) (m := (8 : Fin 12))
+      (fun e => Nat.ne_of_beq_eq_false rfl (congrArg Fin.val e)) ?_ (by simp) (by simp) rfl rfl rfl rfl
+      (fun e => Nat.ne_of_beq_eq_false rfl (congrArg Fin.val e))
+      (fun e => Nat.ne_of_beq_eq_false rfl (congrArg Fin.val e)) ?_ ?_
     · intro v hv
       fin_cases v <;> simp_all [CutGraph.LegVertexOK]
     · exact ⟨by simp [repVtx], fun h => h.2.2.1 _ rfl⟩
@@ -111,7 +113,8 @@ theorem pdfLadder_isPDF (f : Fin nf) (anti : Bool) :
             · exact .single ⟨(1 : Fin 12), rfl, rfl⟩ }
       one_target := Finset.card_eq_one.mpr ⟨(0 : Fin 5), by
         ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
-      ops := ⟨(1 : Fin 5), (2 : Fin 5), by simp, rfl, rfl, rfl, rfl, by
+      ops := ⟨(1 : Fin 5), (2 : Fin 5),
+        fun e => Nat.ne_of_beq_eq_false rfl (congrArg Fin.val e), rfl, rfl, rfl, rfl, by
         intro u b hu; fin_cases u <;> simp_all⟩
       no_current := by intro v; fin_cases v <;> rfl
       op_orient := by
@@ -186,7 +189,8 @@ theorem card_skelSet {N : ℕ} {V : Fin 5 → Fin N} (hV : Function.Injective V)
     exact ⟨fun ⟨i, h1, h2⟩ => ⟨i, h2, h1⟩, fun ⟨i, h1, h2⟩ => ⟨i, h2, h1⟩⟩
   rw [h, Finset.card_map]
   obtain ⟨c, d⟩ := c
-  cases c <;> cases d <;> decide
+  cases c <;> cases d <;>
+    first | decide | simp [Finset.card_filter, Fin.sum_univ_five, contentSet]
 
 /-- **[P4.h11.b2]** In a graph with the skeleton of the ladder, the region `{T, x, y}` is the only one
 with three vertices. -/
@@ -217,13 +221,13 @@ theorem regionTermExpr_of_isMin (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (R : Region Γ)
     (hR : ∀ R' : Region Γ, ¬ R' < R) :
     regionTermExpr th ct T Γ i x Q μr R = approx T Γ R x Q (GE.disExpr th ct T Γ i x Q μr) := by
-  have h : (Finset.univ : Finset (Region Γ)).filter (· < R) = ∅ :=
-    Finset.filter_eq_empty_iff.2 fun R' _ => hR R'
-  rw [regionTermExpr, Subtraction.subtractionTerm_eq, Subtraction.beforeRegion]
-  simp only [LinearMap.toAddMonoidHom_coe]
-  congr 1
-  rw [sub_eq_self]
-  convert Finset.sum_empty
+  have h : Subtraction.beforeRegion (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
+      (GE.disExpr th ct T Γ i x Q μr) R = GE.disExpr th ct T Γ i x Q μr := by
+    rw [Subtraction.beforeRegion, Finset.sum_eq_zero, sub_zero]
+    intro R' hR'
+    exact absurd (Finset.mem_filter.1 hR').2 (hR R')
+  rw [regionTermExpr, Subtraction.subtractionTerm_eq, h]
+  rfl
 
 /-- **[P4.h11.b4]** `{T, x, y}` is minimal in the ladder, so its region term is `T_R Γ`. -/
 theorem regionTermExpr_ladder_top {th : QCDTheory} (ct : CounterTerms th.nf)

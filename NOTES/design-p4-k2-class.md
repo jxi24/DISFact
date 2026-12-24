@@ -112,8 +112,7 @@ The PDF ladder [P4.h11.d2] has the vertices and the pairing of the DIS ladder; t
 - **B126** [P]: `q` runs through `c c'` only (path of length one). The gluon does not carry `q`, and the hard cut already uses `factorTerm`. Values do not
   depend on (A) or (B).
 - `limCont` uses the integrals only at `Re ε < 0`. Equal integrals at each `η` therefore give equal values, also if no continuation exists.
-- **Timelike target legs** [P], observation: for `p² > 0` (allowed by H3) both rung propagators vanish at `k² = 0`, `1/(k⁴ + η²)`, and the integral grows like `1/η`
-  on both sides; then both values are 0. This is stronger than the single poles of B15. The P5.V witness is spacelike (B17), so it is not affected.
+- **Timelike target legs**: for `p² > 0` both values are 0 (`1/(k⁴ + η²)` grows like `1/η`); consequences in `NOTES/questions/Q-TIMELIKE.md` (open).
 
 ## 6. Status and estimate
 

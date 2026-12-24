@@ -72,19 +72,19 @@ structure RegionCheck {N H : ℕ} (vtx : Fin H → Fin N) (pair : Fin H → Fin 
       (!A (vtx (pair h)) && decide (side (vtx (pair h)) = side v))) 4 v w = true
 
 /-- **[P4.h10.r.h2] Region from the check:** if the data [P4.h10.r.d2] of a cut graph satisfy the
-check, all lines are partons, then `A` is a region. -/
+check and all lines are partons, then the vertex set `B` of `A` is a region. -/
 theorem isRegion_of_check (Γ : CutGraph nf) (ph tg : Fin Γ.g.nV → Bool) (ql : Fin Γ.g.nH → Bool)
     (A : Fin Γ.g.nV → Bool) (hph : ∀ v, (Γ.g.kind v).photonFlavor.isSome = ph v)
     (htg : ∀ v, Γ.g.kind v = .target ↔ tg v = true)
     (hql : ∀ h, isQuarkLike (Γ.g.field h) → ql h = true) (hpa : ∀ h, isParton (Γ.g.field h))
-    (hc : RegionCheck Γ.g.vtx Γ.g.pair Γ.side ph tg ql A) :
-    Γ.IsRegion (Finset.univ.filter fun v => A v = true) := by
-  have hm : ∀ v, v ∈ (Finset.univ.filter fun v => A v = true) ↔ A v = true := by simp
-  have hn : ∀ v, v ∉ (Finset.univ.filter fun v => A v = true) ↔ A v = false := by simp
-  have ha : ∀ s h, h ∈ Γ.attachments (Finset.univ.filter fun v => A v = true) s ↔
+    (hc : RegionCheck Γ.g.vtx Γ.g.pair Γ.side ph tg ql A) (B : Finset (Fin Γ.g.nV))
+    (hm : ∀ v, v ∈ B ↔ A v = true) : Γ.IsRegion B := by
+  have hn : ∀ v, v ∉ B ↔ A v = false := fun v => by rw [hm, Bool.not_eq_true]
+  have ha : ∀ s h, h ∈ Γ.attachments B s ↔
       A (Γ.g.vtx h) = true ∧ A (Γ.g.vtx (Γ.g.pair h)) = false ∧
         Γ.side (Γ.g.vtx (Γ.g.pair h)) = s := by
-    intro s h; simp [attachments]
+    intro s h
+    simp only [attachments, Finset.mem_filter, Finset.mem_univ, true_and, hm, Bool.not_eq_true]
   have htl : ∀ s h, h ∈ Γ.targetLegs s ↔ tg (Γ.g.vtx h) = true ∧
       Γ.side (Γ.g.vtx (Γ.g.pair h)) = s := by
     intro s h; simp [targetLegs, htg]
@@ -94,13 +94,13 @@ theorem isRegion_of_check (Γ : CutGraph nf) (ph tg : Fin Γ.g.nV → Bool) (ql 
     fun v f hv => (hn v).2 (hc.cur v (by rw [← hph, hv]; rfl)), ?_, ?_, ?_, fun s h _ => hpa h,
     ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro v hv w hw
-    refine (reachB_sound (hc.connA v w ((hm v).1 hv) ((hm w).1 hw))).mono ?_
+    refine (reachB_sound (hc.connA v w ((hm v).1 hv) ((hm w).1 hw))).lift id ?_
     rintro a b ⟨h, h1, rfl, rfl⟩
     rw [Bool.and_eq_true] at h1
     exact ⟨(hm _).2 h1.1, (hm _).2 h1.2, h, rfl, rfl⟩
   · intro v hv w hw
     rw [Finset.mem_compl] at hv hw
-    refine (reachB_sound (hc.connH v w ((hn v).1 hv) ((hn w).1 hw))).mono ?_
+    refine (reachB_sound (hc.connH v w ((hn v).1 hv) ((hn w).1 hw))).lift id ?_
     rintro a b ⟨h, h1, rfl, rfl⟩
     rw [Bool.and_eq_true, Bool.not_eq_true', Bool.not_eq_true'] at h1
     exact ⟨Finset.mem_compl.2 ((hn _).2 h1.1), Finset.mem_compl.2 ((hn _).2 h1.2), h, rfl, rfl⟩
@@ -147,7 +147,7 @@ theorem isRegion_of_check (Γ : CutGraph nf) (ph tg : Fin Γ.g.nV → Bool) (ql 
     · exact .inr ⟨e, hwW, (hm _).2 he1, (htf _).2 he2, (htf _).2 he3, he4⟩
   · intro v hv
     obtain ⟨w, hw, hr⟩ := hc.phot v ((hn v).1 hv)
-    refine ⟨w, by rw [hph]; exact hw, (reachB_sound hr).mono ?_⟩
+    refine ⟨w, by rw [hph]; exact hw, (reachB_sound hr).lift id ?_⟩
     rintro a b ⟨h, h1, rfl, rfl⟩
     simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at h1
     exact ⟨⟨(hn _).2 h1.1.1, h1.1.2⟩, ⟨(hn _).2 h1.2.1, h1.2.2⟩, h, rfl, rfl⟩
@@ -184,11 +184,12 @@ abbrev repQlW : Fin 14 → Bool :=
 theorem isRegion_repGraph (g : Bool) (p : Fin 12 → Fin 12) (hp : ∀ h, p (p h) = h)
     (T : Fin 2 → FieldKind nf) (hT : ∃ f, T = bif g then ![.gluon, .gluon] else
       ![.quark f, .antiquark f]) (F : Fin 4 → Fin nf) (anti sx sy : Bool) (A : Fin 5 → Bool)
-    (hc : RegionCheck repVtx p ![true, true, false, sx, sy] skelPh skelTg (repQl g) A) :
-    (repGraph p hp T F anti sx sy).IsRegion
-      ((Finset.univ : Finset (Fin 5)).filter fun v => A v = true) := by
+    (hc : RegionCheck repVtx p ![true, true, false, sx, sy] skelPh skelTg (repQl g) A)
+    (B : Finset (Fin 5)) (hB : ∀ v, v ∈ B ↔ A v = true) :
+    (repGraph p hp T F anti sx sy).IsRegion B := by
   obtain ⟨f, rfl⟩ := hT
   refine isRegion_of_check (repGraph p hp _ F anti sx sy) skelPh skelTg (repQl g) A ?_ ?_ ?_ ?_ hc
+    B hB
   · intro v; fin_cases v <;> rfl
   · intro v; fin_cases v <;> simp [repGraph, skelKind]
   · intro h hq
@@ -199,10 +200,10 @@ theorem isRegion_repGraph (g : Bool) (p : Fin 12 → Fin 12) (hp : ∀ h, p (p h
 /-- **[P4.h10.r.h4]** Regions of the representatives with two target gluons [P4.h10.a.d4e]. -/
 theorem isRegion_repGraphW (f : Fin nf) (anti sx sy : Bool) (A : Fin 5 → Bool)
     (hc : RegionCheck repVtxW ![3, 4, 7, 0, 1, 9, 10, 2, 12, 5, 6, 13, 8, 11]
-      ![true, true, false, sx, sy] skelPh skelTg repQlW A) :
-    (repGraphW f anti sx sy).IsRegion
-      ((Finset.univ : Finset (Fin 5)).filter fun v => A v = true) := by
-  refine isRegion_of_check (repGraphW f anti sx sy) skelPh skelTg repQlW A ?_ ?_ ?_ ?_ hc
+      ![true, true, false, sx, sy] skelPh skelTg repQlW A)
+    (B : Finset (Fin 5)) (hB : ∀ v, v ∈ B ↔ A v = true) :
+    (repGraphW f anti sx sy).IsRegion B := by
+  refine isRegion_of_check (repGraphW f anti sx sy) skelPh skelTg repQlW A ?_ ?_ ?_ ?_ hc B hB
   · intro v; fin_cases v <;> rfl
   · intro v; fin_cases v <;> simp [repGraphW, skelKind]
   · intro h hq
@@ -220,12 +221,6 @@ theorem mem_skelSet {N : ℕ} {V : Fin 5 → Fin N} (hV : Function.Injective V) 
   simp only [skelSet, Finset.mem_filter, Finset.mem_univ, true_and]
   exact ⟨fun ⟨j, hj, h⟩ => hV hj ▸ h, fun h => ⟨i, rfl, h⟩⟩
 
-/-- **[P4.h10.r.h5a]** [P4.h10.r.d7] for the identity numbering. -/
-theorem skelSet_id (c : Bool × Bool) :
-    skelSet (id : Fin 5 → Fin 5) c = Finset.univ.filter fun v => contentSet c.1 c.2 v = true := by
-  ext v
-  exact (mem_skelSet Function.injective_id c v).trans (by simp)
-
 set_option maxRecDepth 4000 in
 /-- **[P4.h10.r.h5]** Every representative has a skeleton numbering for which all listed contents
 [P4.h10.a.d12] are regions. -/
@@ -236,22 +231,22 @@ theorem OrderTwoShape.isRegion_graph (f f' : Fin nf) (anti : Bool) (S : OrderTwo
   rcases S with _ | ⟨_ | _, _ | _⟩ | (_ | _ | _) | (_ | _ | _) | ⟨_ | _⟩ | _ | _
   case wilson.none | wilson.some.false | wilson.some.true =>
     refine ⟨id, repGraphW_hasSkel f anti _ _, fun c hc => ?_⟩
-    erw [skelSet_id]
-    refine isRegion_repGraphW f anti _ _ _ ?_
+    refine isRegion_repGraphW f anti _ _ (contentSet c.1 c.2) ?_ (skelSet id c)
+      (mem_skelSet Function.injective_id c)
     revert c
     decide +kernel
   case gluonLadder | gluonBox =>
     refine ⟨id, repGraph_hasSkel _ _ _ _ _ _ _ _ _ (by intro i; cases anti <;> fin_cases i <;> rfl)
         (by intro i; cases anti <;> fin_cases i <;> rfl) rfl rfl, fun c hc => ?_⟩
-    erw [skelSet_id]
-    refine isRegion_repGraph true _ _ _ ⟨f, rfl⟩ _ anti _ _ _ ?_
+    refine isRegion_repGraph true _ _ _ ⟨f, rfl⟩ _ anti _ _ (contentSet c.1 c.2) ?_ (skelSet id c)
+      (mem_skelSet Function.injective_id c)
     revert c
     decide +kernel
   all_goals
     refine ⟨id, repGraph_hasSkel _ _ _ _ _ _ _ _ _ (by intro i; cases anti <;> fin_cases i <;> rfl)
         (by intro i; cases anti <;> fin_cases i <;> rfl) rfl rfl, fun c hc => ?_⟩
-    erw [skelSet_id]
-    refine isRegion_repGraph false _ _ _ ⟨f, rfl⟩ _ anti _ _ _ ?_
+    refine isRegion_repGraph false _ _ _ ⟨f, rfl⟩ _ anti _ _ (contentSet c.1 c.2) ?_ (skelSet id c)
+      (mem_skelSet Function.injective_id c)
     revert c
     decide +kernel
 
