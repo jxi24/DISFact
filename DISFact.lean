@@ -417,6 +417,9 @@ import DISFact.Assembly.UVCtCurrentLimit
 import DISFact.Assembly.UVVertexAntiLeft
 import DISFact.Assembly.UVVertexBarTarget
 import DISFact.Assembly.UVVertexInput
+import DISFact.Assembly.UVVertexRightAlg
+import DISFact.Assembly.UVVertexRightMirror
+import DISFact.Assembly.UVVertexRightPre
 import DISFact.Assembly.UVVertexRightRoute
 import DISFact.Assembly.UVVertexSide
 import DISFact.Assembly.UVVertexSideSum

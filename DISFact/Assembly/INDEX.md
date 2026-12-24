@@ -4296,6 +4296,105 @@ R.15a.3.p2.v174 | DISFact.remainderUVValueDAt_eq_four | UVVertexInput.lean:90 | 
 R.15a.3.p2.v175 | DISFact.ae_outer | UVVertexInput.lean:115 | A property of almost every momentum of the outer loop `o` holds for almost ev...
 R.15a.3.p2.v175a | DISFact.withHard_eq_update | UVVertexInput.lean:120 | The loop momenta of [GE.E29c] as an update at the UV loop
 R.15a.3.p2.v176 | DISFact.vertexLeft_loopInput | UVVertexInput.lean:129 | The loop input on `vertexLeft` (quark, Left), for every routing with the shel...
+R.15a.3.p2.v216 | DISFact.barM_mul | UVVertexRightAlg.lean:15 | `M ↦ γ⁰ M† γ⁰` is an involution and reverses products
+R.15a.3.p2.v216a | DISFact.barM_add | UVVertexRightAlg.lean:32 | Additivity
+R.15a.3.p2.v216b | DISFact.barM_crossMat | UVVertexRightAlg.lean:36 | On real vectors the conjugate of [R.15a.3.p2.v94c], [R.15a.3.p2.v94d] at `d̄`...
+R.15a.3.p2.v216c | DISFact.feynmanDenom_conj | UVVertexRightAlg.lean:49 | The Feynman denominators right of the cut are the conjugates of those left of it
+R.15a.3.p2.v216d | DISFact.sqD_conj | UVVertexRightAlg.lean:54 | The squared momenta [GE.E21c] are real
+R.15a.3.p2.v216e | DISFact.trace_barM | UVVertexRightAlg.lean:58 | Traces against the fixed matrix `γ⁻/2`
+R.15a.3.p2.v217 | DISFact.barM_num | UVVertexRightAlg.lean:69 | The numerators , `K` conjugate
+R.15a.3.p2.v217 | DISFact.barM_cjM_num | UVVertexRightAlg.lean:79 | The same for the forward word (antiquark flow)
+R.15a.3.p2.v218 | DISFact.s1Fun | UVVertexRightAlg.lean:92 | The scalar [R.15a.3.p3.h5zz17] as a function of its data
+R.15a.3.p2.v218a | DISFact.trace_rev_words | UVVertexRightAlg.lean:100 | A slashed three- or five-word and its reversal have the same trace against a...
+R.15a.3.p2.v218b | DISFact.s1Fun_swap | UVVertexRightAlg.lean:108 | The scalar does not see the order of the hard word
+R.15a.3.p2.v218c | DISFact.s1Fun_conj | UVVertexRightAlg.lean:117 | The conjugate of the scalar
+R.15a.3.p2.v218d | DISFact.s1Fun_neg | UVVertexRightAlg.lean:140 | The scalar does not see the direction of the two uncut lines
+R.15a.3.p2.v210 | DISFact.rightPsi | UVVertexRightMirror.lean:19 | The map of attachments `ψ = pair ∘ χ`
+R.15a.3.p2.v210 | DISFact.rightPsi_facts | UVVertexRightMirror.lean:22 | `ψ = pair ∘ χ`, an involution over the vertex map
+R.15a.3.p2.v210 | DISFact.rightPsiEquiv | UVVertexRightMirror.lean:27 | `ψ` as a permutation
+R.15a.3.p2.v210a | DISFact.negLoops | UVVertexRightMirror.lean:30 | The opposite loop momenta
+R.15a.3.p2.v210a | DISFact.negL | UVVertexRightMirror.lean:33 | `negLoops` with the plain index type of the two graphs
+R.15a.3.p2.v210b | DISFact.loopsR | UVVertexRightMirror.lean:36 | The loop momenta of a hard split on `vertexRightQ a f`, plain index type
+R.15a.3.p2.v210b | DISFact.dirR | UVVertexRightMirror.lean:39 | The regulated direction of a hard split on `vertexRightQ a f`, plain index type
+R.15a.3.p2.v210b | DISFact.lsqR | UVVertexRightMirror.lean:42 | The regulated square of a hard split on `vertexRightQ a f`
+R.15a.3.p2.v210b | DISFact.extraR | UVVertexRightMirror.lean:45 | The scheme of a hard split on `vertexRightQ a f`
+R.15a.3.p2.v210b | DISFact.rightSplit | UVVertexRightMirror.lean:48 | The mirror of a hard split
+R.15a.3.p2.v210c | DISFact.mirrorPair | UVVertexRightMirror.lean:52 | The mirror of a pair projection
+R.15a.3.p2.v210c | DISFact.rightMirror | UVVertexRightMirror.lean:58 | The mirror on `vertexLeftQ a f` of a term on `vertexRightQ a f`
+R.15a.3.p2.v211 | DISFact.momFun | UVVertexRightMirror.lean:81 | The momentum [GE.12c] as a plain function of the coefficients
+R.15a.3.p2.v211 | DISFact.momFun_neg | UVVertexRightMirror.lean:87 | Opposite coefficients at the opposite loop momenta; the opposite momentum; th...
+R.15a.3.p2.v211 | DISFact.ltFun | UVVertexRightMirror.lean:99 | The coefficient [GE.E21a] as a plain function
+R.15a.3.p2.v211 | DISFact.coefL | UVVertexRightMirror.lean:104 | Loop coefficients of a term on `vertexLeftQ a f`, plain index types
+R.15a.3.p2.v211 | DISFact.lsubL | UVVertexRightMirror.lean:107 | Line substitutions of a term on `vertexLeftQ a f`, plain index types
+R.15a.3.p2.v211 | DISFact.vsubL | UVVertexRightMirror.lean:110 | Vertex substitutions of a term on `vertexLeftQ a f`, plain index types
+R.15a.3.p2.v211 | DISFact.propMomL | UVVertexRightMirror.lean:113 | Propagator momenta on `vertexLeftQ a f` through `momFun`
+R.15a.3.p2.v211 | DISFact.vertexMomL | UVVertexRightMirror.lean:117 | Vertex momenta at the target on `vertexLeftQ a f` through `momFun`
+R.15a.3.p2.v211 | DISFact.ltCoeffL | UVVertexRightMirror.lean:122 | Regulated coefficients on `vertexLeftQ a f` through `momFun`
+R.15a.3.p2.v211 | DISFact.coefR | UVVertexRightMirror.lean:128 | Loop coefficients of a term on `vertexRightQ a f`, plain index types
+R.15a.3.p2.v211 | DISFact.lsubR | UVVertexRightMirror.lean:131 | Line substitutions of a term on `vertexRightQ a f`, plain index types
+R.15a.3.p2.v211 | DISFact.vsubR | UVVertexRightMirror.lean:134 | Vertex substitutions of a term on `vertexRightQ a f`, plain index types
+R.15a.3.p2.v211 | DISFact.propMomR | UVVertexRightMirror.lean:137 | Propagator momenta on `vertexRightQ a f` through `momFun`
+R.15a.3.p2.v211 | DISFact.vertexMomR | UVVertexRightMirror.lean:141 | Vertex momenta at the target on `vertexRightQ a f` through `momFun`
+R.15a.3.p2.v211 | DISFact.ltCoeffR | UVVertexRightMirror.lean:146 | Regulated coefficients on `vertexRightQ a f` through `momFun`
+R.15a.3.p2.v211 | DISFact.kin_q_bar | UVVertexRightMirror.lean:152 | `q` does not see the target amplitude
+R.15a.3.p2.v211 | DISFact.rightMirror_coeffs | UVVertexRightMirror.lean:155 | The coefficients of the mirror
+R.15a.3.p2.v211a | DISFact.rightMirror_propMom | UVVertexRightMirror.lean:162 | The propagator momenta
+R.15a.3.p2.v211b | DISFact.rightMirror_ltCoeff | UVVertexRightMirror.lean:171 | The regulated coefficient changes sign
+R.15a.3.p2.v211c | DISFact.rightMirror_split_mom | UVVertexRightMirror.lean:180 | The line momenta read by the mirror at the mirrored split
+R.15a.3.p2.v211c | DISFact.rightMirror_split_lt | UVVertexRightMirror.lean:186 | The regulated coefficients read by the mirror at the mirrored split
+R.15a.3.p2.v211c | DISFact.sqD_eq | UVVertexRightMirror.lean:192 | The squared momenta of the lines
+R.15a.3.p2.v211c | DISFact.sqDR | UVVertexRightMirror.lean:199 | Squared momenta on `vertexRightQ a f`, plain index types
+R.15a.3.p2.v211c | DISFact.rightSplit_lsq | UVVertexRightMirror.lean:207 | The square of the split is kept
+R.15a.3.p2.v211c | DISFact.rightMirror_split_sq | UVVertexRightMirror.lean:210 | The squared momenta read by the mirror at the mirrored split
+R.15a.3.p2.v211d | DISFact.rightMirror_legMom | UVVertexRightMirror.lean:218 | The target leg momenta are exchanged
+R.15a.3.p2.v212 | DISFact.rightPsi_field | UVVertexRightMirror.lean:250 | The fields
+R.15a.3.p2.v212 | DISFact.castIdx | UVVertexRightMirror.lean:255 | Labels of a species as labels of a species equal to its dual
+R.15a.3.p2.v212 | DISFact.castIdx_labels | UVVertexRightMirror.lean:259 | Labels are kept
+R.15a.3.p2.v212a | DISFact.rightAssign | UVVertexRightMirror.lean:265 | Assignments of `vertexLeftQ a f` as assignments of `vertexRightQ a f`
+R.15a.3.p2.v212a | DISFact.rightAssign_apply | UVVertexRightMirror.lean:269 | The value at an image
+R.15a.3.p2.v212b | DISFact.rightAssign_labels | UVVertexRightMirror.lean:275 | The labels at an image
+R.15a.3.p2.v212c | DISFact.tgtSpinOnly_rightAssign | UVVertexRightMirror.lean:283 | The spin restriction [GE.E25a] is kept
+R.15a.3.p2.v213 | DISFact.su3_conj | UVVertexRightMirror.lean:296 | The generators are Hermitian
+R.15a.3.p2.v213a | DISFact.colorFactorD_rightAssign | UVVertexRightMirror.lean:304 | The colour factors [GE.E25] are conjugate assignment by assignment
+R.15a.3.p2.v214 | DISFact.targetFactor_rightMirror | UVVertexRightMirror.lean:366 | The target factors [GE.E11] of a term and of its mirror
+R.15a.3.p2.v215 | DISFact.rightMirror_sum_assign | UVVertexRightMirror.lean:401 | The assignment sum [GE.E26] of `vertexRightQ a f` with the matrix `γ⁰ M† γ⁰`...
+R.15a.3.p2.v220 | DISFact.gluonTermsD_side | UVVertexRightPre.lean:23 | The two gluon numerators used on the vertex graphs, on either side of the cut
+R.15a.3.p2.v220a | DISFact.rightMirror_factorTerm | UVVertexRightPre.lean:42 | The mirror commutes with the factor kinematics [GE.12.h1]
+R.15a.3.p2.v220b | DISFact.kin_bar_data | UVVertexRightPre.lean:48 | The kinematic data read by the pre-integrand do not see the target amplitude
+R.15a.3.p2.v220b | DISFact.rightMirror_kin | UVVertexRightPre.lean:54 | The kinematic data of the mirror
+R.15a.3.p2.v220c | DISFact.rightMirror_ins | UVVertexRightPre.lean:58 | No insertion on the mirror if there is none on the term
+R.15a.3.p2.v220d | DISFact.vertexRightQ_pref | UVVertexRightPre.lean:64 | The prefactor of [GE.E26] on the Right graphs is that of `vertexLeft`, and it...
+R.15a.3.p2.v220e | DISFact.ltCoeff_real | UVVertexRightPre.lean:82 | The regulated coefficients [GE.E21a] are real
+R.15a.3.p2.v221 | DISFact.vertexRightK | UVVertexRightPre.lean:89 | The coupling and propagator factor of the crossed line on the Right graphs; `...
+R.15a.3.p2.v221a | DISFact.vertexRight_cross_metric | UVVertexRightPre.lean:98 | The crossed line of `vertexRightQ false f`, metric photon mode
+R.15a.3.p2.v221b | DISFact.vertexRight_cross_momenta | UVVertexRightPre.lean:125 | The crossed line of `vertexRightQ false f`, momenta photon mode
+R.15a.3.p2.v221c | DISFact.antiVertexRight_cross_metric | UVVertexRightPre.lean:152 | The crossed line of `vertexRightQ true f`, metric photon mode
+R.15a.3.p2.v221d | DISFact.antiVertexRight_cross_momenta | UVVertexRightPre.lean:177 | The crossed line of `vertexRightQ true f`, momenta photon mode
+R.15a.3.p2.v222 | DISFact.rightMirror_gnum | UVVertexRightPre.lean:203 | The gluon marks of the mirror
+R.15a.3.p2.v222 | DISFact.rightMirror_gluon | UVVertexRightPre.lean:207 | The gluon numerators of a Right term and of its mirror
+R.15a.3.p2.v223 | DISFact.vertexLeft_num_of_data | UVVertexRightPre.lean:257 | `K` times the numerator matrix of `vertexLeft` from its data
+R.15a.3.p2.v223a | DISFact.vertexRightK_conj | UVVertexRightPre.lean:271 | The conjugate of the factor `K` of a Right graph
+R.15a.3.p2.v223b | DISFact.rightMirror_data_num | UVVertexRightPre.lean:283 | The data of the mirror read by the numerators, both flows, with the lines `7`...
+R.15a.3.p2.v224 | DISFact.vertexRight_mirror_num | UVVertexRightPre.lean:307 | The matrix of `b` and `T_{0} b`, quark flow
+R.15a.3.p2.v223c | DISFact.rightSplit_extra | UVVertexRightPre.lean:331 | The scheme of the split is kept
+R.15a.3.p2.v223d | DISFact.antiMirror_data_num | UVVertexRightPre.lean:336 | The data of the mirror [R.15a.3.p2.v142c] read by the numerators
+R.15a.3.p2.v224a | DISFact.antiVertexRight_mirror_num | UVVertexRightPre.lean:347 | [R.15a.3.p2.v224], antiquark flow, through the mirror [R.15a.3.p2.v142c] on `...
+R.15a.3.p2.v223e | DISFact.rightMirror_lsub | UVVertexRightPre.lean:385 | The two half-edges of the uncut lines `5`, `2` of the mirror carry equal subs...
+R.15a.3.p2.v225 | DISFact.antiVertexLeft_leftForm_none | UVVertexRightPre.lean:398 | The value of [R.15a.3.p2.v149] as a sum over the assignments of `vertexLeftQ...
+R.15a.3.p2.v225 | DISFact.vertexRight_preIntegrandD_none | UVVertexRightPre.lean:414 | Second lemma of V9.5, no projection, quark flow (`b`)
+R.15a.3.p2.v225a | DISFact.antiVertexRight_preIntegrandD_none | UVVertexRightPre.lean:462 | Second lemma of V9.5, no projection, antiquark flow (`b`)
+R.15a.3.p2.v226a | DISFact.trace_cjM_half | UVVertexRightPre.lean:513 | [R.15a.3.p2.v140] keeps traces against half a slashed vector
+R.15a.3.p2.v226 | DISFact.antiVertexLeft_leftForm_target | UVVertexRightPre.lean:519 | The value of [R.15a.3.p2.v149d] as a sum over the assignments of `vertexLeftQ...
+R.15a.3.p2.v226 | DISFact.barM_smul_gPlus | UVVertexRightPre.lean:542 | `γ⁺/2` with a coefficient under [R.15a.3.p2.v160]
+R.15a.3.p2.v226b | DISFact.vertexRight_preIntegrandD_target | UVVertexRightPre.lean:552 | Second lemma of V9.5, target projection, quark flow (`T_{0} b`)
+R.15a.3.p2.v226ba | DISFact.antiVertexRight_preIntegrandD_target | UVVertexRightPre.lean:629 | Second lemma of V9.5, target projection, antiquark flow (`T_{0} b`)
+R.15a.3.p2.v227 | DISFact.factorTerm_Qi | UVVertexRightPre.lean:708 | `Q` and the structure function are those of the exact kinematics
+R.15a.3.p2.v227 | DISFact.vertexLeftS1_of_data | UVVertexRightPre.lean:713 | The scalar [R.15a.3.p3.h5zz17] from its data
+R.15a.3.p2.v227 | DISFact.antiVertexLeft_leftForm_pair | UVVertexRightPre.lean:723 | The value of [R.15a.3.p2.v149e] as a sum over the assignments of `vertexLeftQ...
+R.15a.3.p2.v227a | DISFact.vertexRight_mirror_S1 | UVVertexRightPre.lean:744 | The scalar of the Right graph, quark flow, is the conjugate of the one of the...
+R.15a.3.p2.v227b | DISFact.vertexRight_preIntegrandD_pair | UVVertexRightPre.lean:765 | Second lemma of V9.5, inner projection, quark flow (`T_{0,3} b`, `T_{0} T_{0,...
+R.15a.3.p2.v227aa | DISFact.antiVertexRight_mirror_S1 | UVVertexRightPre.lean:824 | The scalar of the Right graph, antiquark flow, is the conjugate of the one of...
+R.15a.3.p2.v227ba | DISFact.antiVertexRight_preIntegrandD_pair | UVVertexRightPre.lean:855 | Second lemma of V9.5, inner projection, antiquark flow (`T_{0,3} b`, `T_{0} T...
 R.15a.3.p2.v168 | DISFact.CtGraphs.uvLogCoeff_conj | UVVertexRightRoute.lean:17 | `A₀` of a conjugate input , if the two limits exist
 R.15a.3.p2.v169 | DISFact.CtGraphs.rightChi | UVVertexRightRoute.lean:29 | The line map `χ` from `vertexLeftQ a f` to `vertexRightQ a f` (B62 V9.5)
 R.15a.3.p2.v169 | DISFact.CtGraphs.rightChiInv | UVVertexRightRoute.lean:32 | Its inverse
