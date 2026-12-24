@@ -221,6 +221,7 @@ import DISFact.Assembly.OrderTwoMembers
 import DISFact.Assembly.OrderTwoSum
 import DISFact.Assembly.OrderTwoRegionList
 import DISFact.Assembly.OrderTwoLadder
+import DISFact.Assembly.OrderTwoLadderValue
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAnti
 import DISFact.Assembly.PartnerIdentityAntiBare

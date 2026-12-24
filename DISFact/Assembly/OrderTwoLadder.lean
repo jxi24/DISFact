@@ -91,7 +91,11 @@ theorem pdfLadder_isPDF (f : Fin nf) (anti : Bool) :
             intro v sig hsig
             fin_cases v
             · cases hsig
-            · exact .inr ⟨_, rfl, rfl⟩
+            · first
+                | exact .inr ⟨_, rfl, (show ({.eikonal, .antiquark f} : Multiset (FieldKind nf)) =
+                    {.antiquark f, .eikonal} from Multiset.cons_swap _ _ _)⟩
+                | exact .inr ⟨_, rfl, (show ({.eikonal, .quark f} : Multiset (FieldKind nf)) =
+                    {.quark f, .eikonal} from Multiset.cons_swap _ _ _)⟩
             · cases hsig; exact .inl rfl
             · cases hsig
               first
@@ -119,7 +123,7 @@ theorem pdfLadder_isPDF (f : Fin nf) (anti : Bool) :
       no_current := by intro v; fin_cases v <;> rfl
       op_orient := by
         intro h hk he
-        fin_cases h <;> simp_all [Parton.toField, FieldKind.dual, repVtx]
+        fin_cases h <;> first | rfl | exact absurd rfl he | cases hk
       cut_ok := by intro h _; fin_cases h <;> trivial
       target_side := by intro v hv; fin_cases v <;> simp_all
       wilson_reach := by
@@ -169,7 +173,7 @@ theorem card_labellings_ladder (f f' : Fin nf) (anti : Bool) :
         (![true, true, false, true, false] : Fin 5 → Bool) v =
           (![true, true, false, true, false] : Fin 5 → Bool) w → v = w := by
       intro v w hk hs
-      fin_cases v <;> fin_cases w <;> first | rfl | cases hk | cases hs
+      fin_cases v <;> fin_cases w <;> first | rfl | (cases hs; done) | (cases hk; done)
     exact key
   · intro a b h1 h2 _
     exact (by decide : ∀ a b : Fin 12, repVtx a = repVtx b →
@@ -301,19 +305,20 @@ the gluon `l`, up to signs and order; the change of variables has determinant `�
 matter here. Model at `k = 1`: [P4.h8.r1]. -/
 theorem evalD_ladder_top_relabel {th : QCDTheory} (ct : CounterTerms th.nf)
     (hξ : th.gaugeParam = 1) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    {Γ : CutGraph th.nf} (f : Fin th.nf) (anti : Bool) (hD : Γ.IsDIS) {V : Fin 5 → Fin Γ.g.nV}
+    {Γ Γ₀ : CutGraph th.nf} (f : Fin th.nf) (anti : Bool) (hD : Γ.IsDIS) (hD₀ : Γ₀.IsDIS)
+    {V : Fin 5 → Fin Γ.g.nV} {V₀ : Fin 5 → Fin Γ₀.g.nV}
     (H : HasSkel Γ V (OrderTwoShape.ladder.flav f f) (OrderTwoShape.ladder.next anti)
+      OrderTwoShape.ladder.joined
+      ![true, true, false, OrderTwoShape.ladder.sides.1, OrderTwoShape.ladder.sides.2])
+    (H₀ : HasSkel Γ₀ V₀ (OrderTwoShape.ladder.flav f f) (OrderTwoShape.ladder.next anti)
       OrderTwoShape.ladder.joined
       ![true, true, false, OrderTwoShape.ladder.sides.1, OrderTwoShape.ladder.sides.2])
     (i : StructFn) (x : Set.Ioo (0 : ℝ) 1) (μ : ℝ) {Q : ℝ} (hQ : Q ≠ 0) :
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm (skelSet V (true, true)))
         (GE.disExpr th ct T Γ i x Q μ)) ε =
-      GE.evalD radialDimReg (Finsupp.linearCombination ℂ
-        (approxTerm (Γ := repGraph ![7, 9, 5, 6, 10, 2, 3, 0, 11, 1, 4, 8] (by decide)
-          ![.quark f, .antiquark f] (fun _ => f) anti true false) ({0, 3, 4} : Finset (Fin 5)))
-        (GE.disExpr th ct T (repGraph ![7, 9, 5, 6, 10, 2, 3, 0, 11, 1, 4, 8] (by decide)
-          ![.quark f, .antiquark f] (fun _ => f) anti true false) i x Q μ)) ε := by
+      GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm (skelSet V₀ (true, true)))
+        (GE.disExpr th ct T Γ₀ i x Q μ)) ε := by
   sorry
 
 /-- **[P4.h11.c2] (TODO) Relabelling invariance of the PDF ladder.** For every labelling the loop
@@ -339,14 +344,14 @@ Born term [P4.h7.h13], evaluated at `p⁺ − l⁺ = xP⁺`, which is the pin [G
 `l_T` integral ([P0.d41] uses only `Re ε < 0`). Details: `NOTES/design-p4-k2-class.md`, section 5. -/
 theorem evalD_ladder_top_eq_pdfLadder {th : QCDTheory} (ct : CounterTerms th.nf)
     (hξ : th.gaugeParam = 1) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (f : Fin th.nf) (anti : Bool) (i : StructFn) (x : Set.Ioo (0 : ℝ) 1) (μ : ℝ) {Q : ℝ}
-    (hQ : Q ≠ 0) :
+    (f : Fin th.nf) (anti : Bool) {V₀ : Fin 5 → Fin (OrderTwoShape.ladder.graph f f anti).g.nV}
+    (H₀ : HasSkel (OrderTwoShape.ladder.graph f f anti) V₀ (OrderTwoShape.ladder.flav f f) (OrderTwoShape.ladder.next anti)
+      OrderTwoShape.ladder.joined
+      ![true, true, false, OrderTwoShape.ladder.sides.1, OrderTwoShape.ladder.sides.2])
+    (i : StructFn) (x : Set.Ioo (0 : ℝ) 1) (μ : ℝ) {Q : ℝ} (hQ : Q ≠ 0) :
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      GE.evalD radialDimReg (Finsupp.linearCombination ℂ
-        (approxTerm (Γ := repGraph ![7, 9, 5, 6, 10, 2, 3, 0, 11, 1, 4, 8] (by decide)
-          ![.quark f, .antiquark f] (fun _ => f) anti true false) ({0, 3, 4} : Finset (Fin 5)))
-        (GE.disExpr th ct T (repGraph ![7, 9, 5, 6, 10, 2, 3, 0, 11, 1, 4, 8] (by decide)
-          ![.quark f, .antiquark f] (fun _ => f) anti true false) i x Q μ)) ε =
+      GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm (skelSet V₀ (true, true)))
+        (GE.disExpr th ct T (OrderTwoShape.ladder.graph f f anti) i x Q μ)) ε =
       (i.weight x : ℂ) * (((th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1)) *
         pdfGraphValue th radialDimReg ct T (ladderParton f anti) (pdfLadder f anti) x μ ε) := by
   sorry
@@ -367,27 +372,28 @@ theorem sum_ladder_top_eq_pdfLadder {th : QCDTheory} (ct : CounterTerms th.nf)
       (i.weight x : ℂ) * (((th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1)) *
         ∑ Γ ∈ CtGraphs.labellings (pdfLadder f anti),
           pdfGraphValue th radialDimReg ct T (ladderParton f anti) Γ x μ ε) := by
+  obtain ⟨-, V₀, H₀⟩ := OrderTwoShape.ladder.graph_spec f f anti
+  have hD₀ : (OrderTwoShape.ladder.graph f f anti).IsDIS :=
+    ((Set.Finite.mem_toFinset _).mp (OrderTwoShape.ladder.graph_mem_disGraphs f f anti)).1
   have h1 : ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ∀ Γ ∈ CtGraphs.labellings (OrderTwoShape.ladder.graph f f anti),
         (∑ R ∈ (Finset.univ : Finset (Region Γ)).filter (fun R => R.A.card = 3),
           GE.evalD radialDimReg (regionTermExpr th ct T Γ i x Q μ R) ε) =
         GE.evalD radialDimReg (Finsupp.linearCombination ℂ
-          (approxTerm (Γ := repGraph ![7, 9, 5, 6, 10, 2, 3, 0, 11, 1, 4, 8] (by decide)
-            ![.quark f, .antiquark f] (fun _ => f) anti true false) ({0, 3, 4} : Finset (Fin 5)))
-          (GE.disExpr th ct T (repGraph ![7, 9, 5, 6, 10, 2, 3, 0, 11, 1, 4, 8] (by decide)
-            ![.quark f, .antiquark f] (fun _ => f) anti true false) i x Q μ)) ε := by
+          (approxTerm (skelSet V₀ (true, true)))
+          (GE.disExpr th ct T (OrderTwoShape.ladder.graph f f anti) i x Q μ)) ε := by
     refine (Filter.eventually_all_finset _).2 fun Γ hΓ => ?_
     have hD : Γ.IsDIS := ((Set.Finite.mem_toFinset _).mp
       (labellings_subset (OrderTwoShape.ladder.graph_mem_disGraphs f f anti) hΓ)).1
     obtain ⟨V, H⟩ := hasSkel_of_mem_labellings hΓ
-    filter_upwards [evalD_ladder_top_relabel ct hξ T hT f anti hD H i x μ hQ] with ε hε
+    filter_upwards [evalD_ladder_top_relabel ct hξ T hT f anti hD hD₀ H H₀ i x μ hQ] with ε hε
     rw [sum_region_card_three hD H, regionTermExpr_ladder_top ct T hD H i x Q μ, hε]
   have h2 : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ Γ ∈ CtGraphs.labellings (pdfLadder f anti),
       pdfGraphValue th radialDimReg ct T (ladderParton f anti) Γ x μ ε =
         pdfGraphValue th radialDimReg ct T (ladderParton f anti) (pdfLadder f anti) x μ ε :=
     (Filter.eventually_all_finset _).2 fun Γ hΓ =>
       pdfGraphValue_ladder_relabel ct hξ T hT f anti hΓ x μ
-  filter_upwards [h1, h2, evalD_ladder_top_eq_pdfLadder ct hξ T hT f anti i x μ hQ]
+  filter_upwards [h1, h2, evalD_ladder_top_eq_pdfLadder ct hξ T hT f anti H₀ i x μ hQ]
     with ε h1 h2 h3
   rw [Finset.sum_congr rfl h1, Finset.sum_congr rfl h2, Finset.sum_const, Finset.sum_const,
     card_labellings_ladder, card_labellings_pdfLadder, nsmul_eq_mul, nsmul_eq_mul, h3]
