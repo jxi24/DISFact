@@ -2069,6 +2069,58 @@ R.15a.3.p1 | DISFact.slash_smul_slash_mul_slash | UVCancel.lean:394 | The quark-
 R.15a.3.p2a | DISFact.openChain_of_pairProj_ne_nil | UVCancel.lean:401 | A term with a pair projection is outside the chain scope [GE.E24]
 R.15a.3.p2c | DISFact.termEvalDBare_of_preIntegrandD_eq_zero | UVCancel.lean:416 | A term with tree hard shape whose pre-integrand vanishes has dim-reg value [G...
 R.15a.3.p2g | DISFact.tendsto_integral_mul_div_add_I | UVCancel.lean:432 | The `iη` factor of a counterterm insertion drops out under the integral (B54,...
+R.15a.3.p2.v150a | DISFact.GE.region_lsub_pair | UVCancelAntiLeftInput.lean:18 | A region term keeps equal substitutions at the two ends of a line
+R.15a.3.p2.v150b | DISFact.GE.ltCoeff_zero_of_apply | UVCancelAntiLeftInput.lean:28 | The regulated coefficient vanishes on a line that sees no transverse momentum
+R.15a.3.p2.v150c | DISFact.vertexLeft_gluonTermsD_kGluon | UVCancelAntiLeftInput.lean:33 | The gluon `3`–`4` with the K-mark at the end `9`
+R.15a.3.p2.v150d | DISFact.antiVertexLeft_hardFrameValue | UVCancelAntiLeftInput.lean:42 | The hard one-cut value [R.15a.3.p2.v92g] of a term and of its mirror
+R.15a.3.p2.v150e | DISFact.GE.region_fields | UVCancelAntiLeftInput.lean:53 | The fields that a region term keeps
+R.15a.3.p2.v150f | DISFact.antiVertexLeft_hardFrameValue_target | UVCancelAntiLeftInput.lean:58 | The hard value of a term with the target projection is that of its mirror
+R.15a.3.p2.v150g | DISFact.antiVertexLeft_hardFrameValue_pair | UVCancelAntiLeftInput.lean:72 | The hard value of a term with the inner projection is that of its mirror
+R.15a.3.p2.v150 | DISFact.antiVertexLeft_uvBarInput | UVCancelAntiLeftInput.lean:89 | The inputs at `ε = 0` of the four terms on `antiVertexLeft` are those of the...
+R.15a.3.p2.v151 | DISFact.antiVertexLeft_integral_uvLogCoeff | UVCancelAntiLeftInput.lean:176 | The `l⁻` integrals on `antiVertexLeft`, term by term ([R.15a.3.p2.v113g]–[R.1...
+R.15a.3.p2.v148 | DISFact.mirrorSplit | UVCancelAntiLeftPre.lean:19 | The mirror of a hard split
+R.15a.3.p2.v148 | DISFact.GE.flatMatD_eight_alt_zero | UVCancelAntiLeftPre.lean:23 | [GE.E24g] of an eight-term line whose terms `2, 4, 6, 8` vanish
+R.15a.3.p2.v148a | DISFact.antiVertexLeftK | UVCancelAntiLeftPre.lean:29 | The coupling and propagator factor of the crossed line, as [R.15a.3.p2.v95c]
+R.15a.3.p2.v148b | DISFact.antiVertexLeft_cross_metric | UVCancelAntiLeftPre.lean:38 | The crossed line of `antiVertexLeft`, metric photon mode
+R.15a.3.p2.v148c | DISFact.antiVertexLeft_cross_momenta | UVCancelAntiLeftPre.lean:65 | The crossed line of `antiVertexLeft`, momenta photon mode
+R.15a.3.p2.v148d | DISFact.antiVertexLeft_pref | UVCancelAntiLeftPre.lean:91 | The prefactor of `antiVertexLeft` is that of `vertexLeft`
+R.15a.3.p2.v148e | DISFact.crossMat_neg_neg | UVCancelAntiLeftPre.lean:106 | The matrices do not see the direction of the two uncut lines
+R.15a.3.p2.v148f | DISFact.antiVertexLeft_mirror_num | UVCancelAntiLeftPre.lean:113 | The numerator matrix and `K` in the momenta of the mirror
+R.15a.3.p2.v149 | DISFact.antiVertexLeft_preIntegrandD_none | UVCancelAntiLeftPre.lean:142 | First lemma of V9.5, no projection (`b`)
+R.15a.3.p2.v149a | DISFact.trace_rev_three | UVCancelAntiLeftPre.lean:185 | Traces of the reversed three-word against one slashed vector
+R.15a.3.p2.v149b | DISFact.trace_rev_five | UVCancelAntiLeftPre.lean:209 | Traces of the reversed five-word against one slashed vector
+R.15a.3.p2.v149c | DISFact.antiVertexLeftS1_eq_mirror | UVCancelAntiLeftPre.lean:221 | The scalar [R.15a.3.p3.h5zz17] of `antiVertexLeft` is that of the mirror
+R.15a.3.p2.v149d | DISFact.antiVertexLeft_preIntegrandD_target | UVCancelAntiLeftPre.lean:246 | First lemma of V9.5, target projection (`T_{0} b`)
+R.15a.3.p2.v149e | DISFact.antiVertexLeft_preIntegrandD_pair | UVCancelAntiLeftPre.lean:324 | First lemma of V9.5, inner projection (`T_{0,3} b`, `T_{0} T_{0,3} b`)
+R.15a.3.p2.v149f | DISFact.antiVertexLeft_uvBarInput_zero | UVCancelAntiLeftPre.lean:376 | The input [GE.E30a] at `ε = 0` reads the pointwise input [GE.E30b] only at `ε...
+R.15a.3.p2.v142 | DISFact.cjAmp | UVCancelAntiLeftTarget.lean:21 | The amplitude `C T C`
+R.15a.3.p2.v142a | DISFact.cjAmp_exchange | UVCancelAntiLeftTarget.lean:29 | The exchange law of [R.15a.3.p2.v142]
+R.15a.3.p2.v142b | DISFact.cjTarget | UVCancelAntiLeftTarget.lean:47 | The target `T' = C T C` (same `P⁺`, `m`)
+R.15a.3.p2.v142c | DISFact.antiMirror | UVCancelAntiLeftTarget.lean:52 | The mirror on `vertexLeft f` of a term on `vertexLeftQ true f`
+R.15a.3.p2.v143 | DISFact.dualIdx | UVCancelAntiLeftTarget.lean:69 | The labels of a species as labels of its dual
+R.15a.3.p2.v143a | DISFact.dualAssign | UVCancelAntiLeftTarget.lean:78 | Assignments of `vertexLeft f` as assignments of `vertexLeftQ true f`
+R.15a.3.p2.v143b | DISFact.dualIdx_labels | UVCancelAntiLeftTarget.lean:82 | Labels are kept
+R.15a.3.p2.v143c | DISFact.tgtSpinOnly_dualAssign | UVCancelAntiLeftTarget.lean:88 | The spin restriction [GE.E25a] is kept
+R.15a.3.p2.v143d | DISFact.su3_mul_transpose | UVCancelAntiLeftTarget.lean:95 | The generators are symmetric or antisymmetric, so a product of two entries of...
+R.15a.3.p2.v143e | DISFact.colorFactorD_dualAssign | UVCancelAntiLeftTarget.lean:109 | The colour factors [GE.E25] agree assignment by assignment
+R.15a.3.p2.v144 | DISFact.four_mul_sum_update | UVCancelAntiLeftTarget.lean:157 | Averaging a sum over one spin label, for an update `u` of the label `p`
+R.15a.3.p2.v144b | DISFact.sum_two_spins | UVCancelAntiLeftTarget.lean:171 | Averaging a weighted sum over two free spins `p`, `q`
+R.15a.3.p2.v144a | DISFact.sum_spin_exchange | UVCancelAntiLeftTarget.lean:186 | The exchange `Φ ↔ C Φ C` under a weighted sum over labels with two free spins...
+R.15a.3.p2.v145f | DISFact.cjBlob | UVCancelAntiLeftTarget.lean:210 | `C Φ C` (`C` antisymmetric, so `Σ C_{ai} C_{jb} Φ_{ab}`)
+R.15a.3.p2.v145g | DISFact.sum_mul_cjBlob | UVCancelAntiLeftTarget.lean:214 | [R.15a.3.p2.v140f] with [R.15a.3.p2.v145f]
+R.15a.3.p2.v145 | DISFact.setSpinL | UVCancelAntiLeftTarget.lean:220 | Replace the spin label of the target half-edge `0`
+R.15a.3.p2.v145 | DISFact.setSpinR | UVCancelAntiLeftTarget.lean:224 | Replace the spin label of the target half-edge `1`
+R.15a.3.p2.v145a | DISFact.setSpin_facts | UVCancelAntiLeftTarget.lean:228 | The facts on the two updates used in [R.15a.3.p2.v144a]
+R.15a.3.p2.v145b | DISFact.legMom | UVCancelAntiLeftTarget.lean:235 | Leg momentum at the target half-edge `h` of [GE.E11] (left
+R.15a.3.p2.v145c | DISFact.antiBlob | UVCancelAntiLeftTarget.lean:240 | The blob of the antiquark pair as a matrix in the two spin labels
+R.15a.3.p2.v145e | DISFact.targetFactorOn_two | UVCancelAntiLeftTarget.lean:247 | The target amplitude [GE.E11] on two half-edges
+R.15a.3.p2.v145d | DISFact.targetFactor_antiMirror | UVCancelAntiLeftTarget.lean:258 | The target factors [GE.E11] of a term and of its mirror through [R.15a.3.p2.v...
+R.15a.3.p2.v146a | DISFact.antiBlob_exchange | UVCancelAntiLeftTarget.lean:276 | The spin exchange [R.15a.3.p2.v144a] for the blob of `antiVertexLeft`
+R.15a.3.p2.v146b | DISFact.antiVertexLeft_sum_dual | UVCancelAntiLeftTarget.lean:321 | The assignment sum of `antiVertexLeft` over the assignments of `vertexLeft`
+R.15a.3.p2.v146 | DISFact.antiVertexLeft_sum_assign | UVCancelAntiLeftTarget.lean:337 | The assignment sum [GE.E26] of `vertexLeftQ true f` with the matrix `C Mᵀ C`...
+R.15a.3.p2.v147 | DISFact.centre_antiMirror | UVCancelAntiLeftTarget.lean:353 | The shell centre passes to the mirror
+R.15a.3.p2.v147a | DISFact.term_eq_of_fields | UVCancelAntiLeftTarget.lean:359 | Terms with equal fields
+R.15a.3.p2.v147b | DISFact.antiMirror_region | UVCancelAntiLeftTarget.lean:367 | The mirror of a region term [R.15a.3.p2.v92a] is the region term of the mirror
 R.15a.3.E.h2a | DISFact.regionRemainderExpr_eq_disExpr_of_not_keep | UVCancelCatEars.lean:26 | No region, no subtraction
 R.15a.3.E.h2b | DISFact.remainderUVValueD_eq_of_not_keep | UVCancelCatEars.lean:35 | For a graph failing [R.15a.3.keep], the UV value [R.15a.d1] of its remainder...
 R.15a.3.E.h2c | DISFact.remainderUVValueD_eq_evalD_of_not_keep_hasCt | UVCancelCatEars.lean:45 | Counterterm graphs failing `Keep`
@@ -4079,6 +4131,18 @@ R.15a.3.p2.v94c | DISFact.crossMat | UVCrossedFlat.lean:51 | The matrix of the m
 R.15a.3.p2.v94d | DISFact.crossMatP | UVCrossedFlat.lean:57 | The matrix of the momenta photon mode
 R.15a.3.p2.v94e | DISFact.GE.flatMatD_cross_metric | UVCrossedFlat.lean:65 | [GE.E24g] of the crossed line, metric photon mode (`H.extra = true`)
 R.15a.3.p2.v94f | DISFact.GE.flatMatD_cross_momenta | UVCrossedFlat.lean:105 | [GE.E24g] of the crossed line, momenta photon mode (`H.extra = true`), `d ≠ 4...
+R.15a.3.p2.v140 | DISFact.cjM | UVCrossedRev.lean:15 | `M ↦ C Mᵀ C`
+R.15a.3.p2.v140 | DISFact.C_mul_C_eq | UVCrossedRev.lean:21 | `C² = −1`
+R.15a.3.p2.v140a | DISFact.cjM_slash | UVCrossedRev.lean:27 | One slashed vector is fixed
+R.15a.3.p2.v140b | DISFact.cjM_mul | UVCrossedRev.lean:34 | Products are reversed, with a sign
+R.15a.3.p2.v140c | DISFact.trace_cjM_mul_slash | UVCrossedRev.lean:42 | The trace against one slashed vector does not see `cjM`
+R.15a.3.p2.v140d | DISFact.cjM_three | UVCrossedRev.lean:52 | Three factors
+R.15a.3.p2.v140e | DISFact.cjM_five | UVCrossedRev.lean:57 | Five factors
+R.15a.3.p2.v140f | DISFact.sum_mul_cjM | UVCrossedRev.lean:63 | The contraction with a blob matrix
+R.15a.3.p2.v141a | DISFact.cjM_crossMat | UVCrossedRev.lean:73 | The image of the metric matrix [R.15a.3.p2.v94c]
+R.15a.3.p2.v141b | DISFact.cjM_crossMatP | UVCrossedRev.lean:84 | The image of the momenta matrix [R.15a.3.p2.v94d]
+R.15a.3.p2.v141c | DISFact.GE.flatMatD_cross_metric_rev | UVCrossedRev.lean:104 | [GE.E24g] of the crossed line read against the flow, metric photon mode
+R.15a.3.p2.v141d | DISFact.GE.flatMatD_cross_momenta_rev | UVCrossedRev.lean:146 | [GE.E24g] of the crossed line read against the flow, momenta photon mode
 R.15a.3.p2.v120a | DISFact.CtGraphs.chainMatTD_handbag | UVCtCurrentBorn.lean:21 | Chain matrix [GE.E24l] of the bare Born quark handbag at regulated direction `0`
 R.15a.3.p2.v120b | DISFact.CtGraphs.chainMatTD_antiHandbagB | UVCtCurrentBorn.lean:49 | Chain matrix of the bare Born antiquark handbag (as [R.15a.3.p2.v120a])
 R.15a.3.p2.v120c | DISFact.CtGraphs.antiHandbagB_chain | UVCtCurrentBorn.lean:77 | The antiquark handbag has no closed loop and the chain `[1, 5, 3]`
