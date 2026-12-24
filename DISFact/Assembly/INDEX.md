@@ -2524,13 +2524,14 @@ R.15a.3.p2.v109a | DISFact.circle_line | UVCancelVertexLeftFourSum.lean:20 | A l
 R.15a.3.p2.v109b | DISFact.vertexLeft_cut_mom | UVCancelVertexLeftFourSum.lean:28 | The cut line `7` in the frame does not see `ℓ_u`
 R.15a.3.p2.v109c | DISFact.vertexLeftBil | UVCancelVertexLeftFourSum.lean:41 | The bilinear numerator `m_{μν}` of a term with the numerator matrix [R.15a.3....
 R.15a.3.p2.v109d | DISFact.vertexLeft_num_quad | UVCancelVertexLeftFourSum.lean:48 | The numerator of `b`, `T_{0} b` in the form of N1c-tt
-R.15a.3.p2.v109 | DISFact.vertexLeft_uvLogCoeff_cross | UVCancelVertexLeftFourSum.lean:72 | V9.3 a
-R.15a.3.p2.v109e | DISFact.vertexLeft_weight_congr | UVCancelVertexLeftFourSum.lean:169 | The functionals do not see `ℓ_u`
-R.15a.3.p2.v109f | DISFact.vertexLeftC | UVCancelVertexLeftFourSum.lean:187 | The constant `c = iπ κ` of the four values, `κ` [R.15a.3.p2.v98e]; equal for...
-R.15a.3.p2.v109f | DISFact.vertexLeftTreeMat | UVCancelVertexLeftFourSum.lean:191 | The tree matrix [R.15a.3.p2.v108e] at the momentum of the cut line
-R.15a.3.p2.v109f | DISFact.vertexLeftTree | UVCancelVertexLeftFourSum.lean:198 | The tree value `B` at the outer point `ℓ_o`
-R.15a.3.p2.v109f | DISFact.vertexLeftTreeHard | UVCancelVertexLeftFourSum.lean:205 | The tree value `T_{0} B`
-R.15a.3.p2.v110b | DISFact.vertexLeftBil_contract | UVCancelVertexLeftFourSum.lean:211 | The combination of N1e for the numerator [R.15a.3.p2.v109c] is the tree matrix
+R.15a.3.p2.v238 | DISFact.vertexLeft_tendsto_cross | UVCancelVertexLeftFourSum.lean:72 | The two limits behind [R.15a.3.p2.v109]
+R.15a.3.p2.v109 | DISFact.vertexLeft_uvLogCoeff_cross | UVCancelVertexLeftFourSum.lean:172 | V9.3 a
+R.15a.3.p2.v109e | DISFact.vertexLeft_weight_congr | UVCancelVertexLeftFourSum.lean:199 | The functionals do not see `ℓ_u`
+R.15a.3.p2.v109f | DISFact.vertexLeftC | UVCancelVertexLeftFourSum.lean:217 | The constant `c = iπ κ` of the four values, `κ` [R.15a.3.p2.v98e]; equal for...
+R.15a.3.p2.v109f | DISFact.vertexLeftTreeMat | UVCancelVertexLeftFourSum.lean:221 | The tree matrix [R.15a.3.p2.v108e] at the momentum of the cut line
+R.15a.3.p2.v109f | DISFact.vertexLeftTree | UVCancelVertexLeftFourSum.lean:228 | The tree value `B` at the outer point `ℓ_o`
+R.15a.3.p2.v109f | DISFact.vertexLeftTreeHard | UVCancelVertexLeftFourSum.lean:235 | The tree value `T_{0} B`
+R.15a.3.p2.v110b | DISFact.vertexLeftBil_contract | UVCancelVertexLeftFourSum.lean:241 | The combination of N1e for the numerator [R.15a.3.p2.v109c] is the tree matrix
 R.15a.3.p2.v113 | DISFact.vertexLeftT0 | UVCancelVertexLeftFourTotal.lean:18 | `T_{0} b`
 R.15a.3.p2.v113 | DISFact.vertexLeftT1 | UVCancelVertexLeftFourTotal.lean:22 | `T_{0,3} b`
 R.15a.3.p2.v113 | DISFact.vertexLeftT01 | UVCancelVertexLeftFourTotal.lean:26 | `T_{0} (T_{0,3} b)`
@@ -4295,7 +4296,8 @@ R.15a.3.p2.v173 | DISFact.termUVValueD_of_entry | UVVertexInput.lean:77 | The UV
 R.15a.3.p2.v174 | DISFact.remainderUVValueDAt_eq_four | UVVertexInput.lean:90 | The UV value of a graph with two nested regions , started from any routing wi...
 R.15a.3.p2.v175 | DISFact.ae_outer | UVVertexInput.lean:115 | A property of almost every momentum of the outer loop `o` holds for almost ev...
 R.15a.3.p2.v175a | DISFact.withHard_eq_update | UVVertexInput.lean:120 | The loop momenta of [GE.E29c] as an update at the UV loop
-R.15a.3.p2.v176 | DISFact.vertexLeft_loopInput | UVVertexInput.lean:129 | The loop input on `vertexLeft` (quark, Left), for every routing with the shel...
+R.15a.3.p2.v260 | DISFact.vertexLeft_loopInput_uvSub | UVVertexInput.lean:128 | [R.15a.3.p2.v176] for any list of UV subtractions
+R.15a.3.p2.v176 | DISFact.vertexLeft_loopInput | UVVertexInput.lean:188 | The loop input on `vertexLeft` (quark, Left), for every routing with the shel...
 R.15a.3.p2.v216 | DISFact.barM_mul | UVVertexRightAlg.lean:15 | `M ↦ γ⁰ M† γ⁰` is an involution and reverses products
 R.15a.3.p2.v216a | DISFact.barM_add | UVVertexRightAlg.lean:32 | Additivity
 R.15a.3.p2.v216b | DISFact.barM_crossMat | UVVertexRightAlg.lean:36 | On real vectors the conjugate of [R.15a.3.p2.v94c], [R.15a.3.p2.v94d] at `d̄`...
@@ -4309,6 +4311,50 @@ R.15a.3.p2.v218a | DISFact.trace_rev_words | UVVertexRightAlg.lean:100 | A slash
 R.15a.3.p2.v218b | DISFact.s1Fun_swap | UVVertexRightAlg.lean:108 | The scalar does not see the order of the hard word
 R.15a.3.p2.v218c | DISFact.s1Fun_conj | UVVertexRightAlg.lean:117 | The conjugate of the scalar
 R.15a.3.p2.v218d | DISFact.s1Fun_neg | UVVertexRightAlg.lean:140 | The scalar does not see the direction of the two uncut lines
+R.15a.3.p2.v250 | DISFact.LeftSame | UVVertexRightConj.lean:21 | Same pointwise inputs, and the limit [R.15a.3.p2.v232b] passes from `m` to `t`
+R.15a.3.p2.v250 | DISFact.AntiPre | UVVertexRightConj.lean:27 | The identity of the pre-integrands of a term on `vertexLeftQ true f` and of i...
+R.15a.3.p2.v250a | DISFact.AntiPre.lim | UVVertexRightConj.lean:32 | The limit passes along [R.15a.3.p2.v250]
+R.15a.3.p2.v250b | DISFact.antiPre_target | UVVertexRightConj.lean:40 | [R.15a.3.p2.v250] for a term with the target projection
+R.15a.3.p2.v250c | DISFact.antiPre_pair | UVVertexRightConj.lean:50 | [R.15a.3.p2.v250] for a term with the inner projection
+R.15a.3.p2.v250d | DISFact.LeftSame.of_hard | UVVertexRightConj.lean:62 | From the pre-integrands and the hard one-cut values to [R.15a.3.p2.v250]
+R.15a.3.p2.v251 | DISFact.antiVertexLeft_same | UVVertexRightConj.lean:74 | [R.15a.3.p2.v250] for the four terms on `vertexLeftQ true f` and their mirror...
+R.15a.3.p2.v252 | DISFact.RightBare | UVVertexRightConj.lean:146 | A bare term on a Right vertex graph
+R.15a.3.p2.v252a | DISFact.uvBarPoint_conj_of_hard' | UVVertexRightConj.lean:155 | [R.15a.3.p2.v236d] with the limit read off the mirror
+R.15a.3.p2.v253 | DISFact.rightMirror_regions | UVVertexRightConj.lean:170 | The mirrors of the three region terms
+R.15a.3.p2.v253a | DISFact.ltCoeff_single_zero | UVVertexRightConj.lean:193 | The regulated coefficient of the loop `u` vanishes on a line without it
+R.15a.3.p2.v253b | DISFact.rightMirror_hard_none | UVVertexRightConj.lean:199 | No on-shell loop on the mirror of a term without one
+R.15a.3.p2.v253c | DISFact.idSub | UVVertexRightConj.lean:205 | The trivial substitution, plain index type
+R.15a.3.p2.v253c | DISFact.momSub_id_eq | UVVertexRightConj.lean:208 | The trivial substitution of a graph
+R.15a.3.p2.v253d | DISFact.rightMirror_lsub_id | UVVertexRightConj.lean:211 | No substitution on the mirror of a term without substitutions
+R.15a.3.p2.v254 | DISFact.vertexRight_point_T0 | UVVertexRightConj.lean:219 | Step r4 for `T_{0} b`
+R.15a.3.p2.v254a | DISFact.vertexRight_point_T1 | UVVertexRightConj.lean:230 | Step r4 for `T_{0,3} b`
+R.15a.3.p2.v254b | DISFact.vertexRight_point_T01 | UVVertexRightConj.lean:241 | Step r4 for `T_{0} T_{0,3} b`
+R.15a.3.p2.v255 | DISFact.exactFun | UVVertexRightConj.lean:256 | The plus momentum fixed by the exact cut line [R.15a.3.p2.v98d], in plain data
+R.15a.3.p2.v255 | DISFact.exactFun_neg | UVVertexRightConj.lean:260 | Opposite coefficient and opposite outer momentum
+R.15a.3.p2.v255a | DISFact.uvBarPoint_exactL | UVVertexRightConj.lean:271 | [R.15a.3.p2.v91] on a Left vertex graph, plain index types
+R.15a.3.p2.v255b | DISFact.uvBarPoint_exactR | UVVertexRightConj.lean:281 | [R.15a.3.p2.v91] on a Right vertex graph, plain index types
+R.15a.3.p2.v255c | DISFact.preConj_none | UVVertexRightConj.lean:295 | [R.15a.3.p2.v232c] for the bare term
+R.15a.3.p2.v256 | DISFact.vertexRight_point_exact | UVVertexRightConj.lean:309 | Step r4 for the term `b`
+R.15a.3.p2.v257 | DISFact.rightCoeff_of_point | UVVertexRightConj.lean:332 | `A₀` on the Right from the pointwise identity , a term `M` on `vertexLeftQ a...
+R.15a.3.p2.v240 | DISFact.LeftBare | UVVertexRightLimit.lean:20 | A bare term on a Left vertex graph
+R.15a.3.p2.v240a | DISFact.LeftRouted | UVVertexRightLimit.lean:33 | The routing facts of the frame on `vertexLeft f`
+R.15a.3.p2.v241 | DISFact.frameLimit_of_line | UVVertexRightLimit.lean:40 | [R.15a.3.p2.v232b] from the pre-integrand as a numerator over three linear de...
+R.15a.3.p2.v241a | DISFact.hardP | UVVertexRightLimit.lean:53 | The outer plus momentum of a region term on a Left vertex graph
+R.15a.3.p2.v241b | DISFact.frameLimit_eventually | UVVertexRightLimit.lean:57 | The limit on all large circles, from the line form and [R.15a.3.p2.v100h]
+R.15a.3.p2.v242 | DISFact.vertexLeft_frameLimit_exact | UVVertexRightLimit.lean:73 | The limit `δ → 0⁺` for the exact term `b` on `vertexLeft f`
+R.15a.3.p2.v242a | DISFact.vertexLeft_hard_const | UVVertexRightLimit.lean:112 | The constant of line `2` for the terms with `T_{0}` does not vanish
+R.15a.3.p2.v243 | DISFact.vertexLeft_frameLimit_T0 | UVVertexRightLimit.lean:130 | The limit `δ → 0⁺` for `T_{0} b` on `vertexLeft f`
+R.15a.3.p2.v244 | DISFact.vertexLeft_T1_lsub | UVVertexRightLimit.lean:163 | The substitutions of `T_{0,3} b` on `vertexLeft f`
+R.15a.3.p2.v244a | DISFact.vertexLeft_frameLimit_T1 | UVVertexRightLimit.lean:174 | The limit `δ → 0⁺` for `T_{0,3} b` on `vertexLeft f`
+R.15a.3.p2.v244b | DISFact.vertexLeft_T01_lsub | UVVertexRightLimit.lean:202 | The substitutions of `T_{0} T_{0,3} b` on `vertexLeft f`
+R.15a.3.p2.v245 | DISFact.vertexLeft_frameLimit_T01 | UVVertexRightLimit.lean:219 | The limit `δ → 0⁺` for `T_{0} T_{0,3} b` on `vertexLeft f`
+R.15a.3.p2.v246 | DISFact.InputLimits | UVVertexRightLimit.lean:258 | The limits of the input [GE.E30a] of a term at `ε = 0`
+R.15a.3.p2.v246a | DISFact.InputLimits.of | UVVertexRightLimit.lean:264 | From [R.15a.3.p2.v104b] and the limits of the shell value
+R.15a.3.p2.v246b | DISFact.InputLimits.of_mul | UVVertexRightLimit.lean:272 | The same when the shell value vanishes for large `tt`
+R.15a.3.p2.v247 | DISFact.vertexLeft_inputLimits_exact | UVVertexRightLimit.lean:278 | The limits for `b` on `vertexLeft f`
+R.15a.3.p2.v247a | DISFact.vertexLeft_inputLimits_regions | UVVertexRightLimit.lean:295 | The limits for `T_{0} b`, `T_{0,3} b`, `T_{0} T_{0,3} b` on `vertexLeft f`
+R.15a.3.p2.v248 | DISFact.uvBarShell_conj | UVVertexRightLimit.lean:315 | The shell average [GE.E30c] at `σ = 0` of a pointwise input that is a conjuga...
+R.15a.3.p2.v249 | DISFact.uvLogCoeff_conj_of_point | UVVertexRightLimit.lean:346 | `A₀` of a term whose pointwise input is a conjugate at `−v` on large circles...
 R.15a.3.p2.v210 | DISFact.rightPsi | UVVertexRightMirror.lean:19 | The map of attachments `ψ = pair ∘ χ`
 R.15a.3.p2.v210 | DISFact.rightPsi_facts | UVVertexRightMirror.lean:22 | `ψ = pair ∘ χ`, an involution over the vertex map
 R.15a.3.p2.v210 | DISFact.rightPsiEquiv | UVVertexRightMirror.lean:27 | `ψ` as a permutation
@@ -4392,7 +4438,7 @@ R.15a.3.p2.v223c | DISFact.rightSplit_extra | UVVertexRightPre.lean:331 | The sc
 R.15a.3.p2.v223d | DISFact.antiMirror_data_num | UVVertexRightPre.lean:336 | The data of the mirror [R.15a.3.p2.v142c] read by the numerators
 R.15a.3.p2.v224a | DISFact.antiVertexRight_mirror_num | UVVertexRightPre.lean:347 | [R.15a.3.p2.v224], antiquark flow, through the mirror [R.15a.3.p2.v142c] on `...
 R.15a.3.p2.v223e | DISFact.rightMirror_lsub | UVVertexRightPre.lean:385 | The two half-edges of the uncut lines `5`, `2` of the mirror carry equal subs...
-R.15a.3.p2.v225 | DISFact.antiVertexLeft_leftForm_none | UVVertexRightPre.lean:398 | The value of [R.15a.3.p2.v149] as a sum over the assignments of `vertexLeftQ...
+R.15a.3.p2.v237 | DISFact.antiVertexLeft_leftForm_none | UVVertexRightPre.lean:398 | The value of [R.15a.3.p2.v149] as a sum over the assignments of `vertexLeftQ...
 R.15a.3.p2.v225 | DISFact.vertexRight_preIntegrandD_none | UVVertexRightPre.lean:414 | Second lemma of V9.5, no projection, quark flow (`b`)
 R.15a.3.p2.v225a | DISFact.antiVertexRight_preIntegrandD_none | UVVertexRightPre.lean:462 | Second lemma of V9.5, no projection, antiquark flow (`b`)
 R.15a.3.p2.v226a | DISFact.trace_cjM_half | UVVertexRightPre.lean:513 | [R.15a.3.p2.v140] keeps traces against half a slashed vector

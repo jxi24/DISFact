@@ -124,14 +124,14 @@ theorem withHard_eq_update {nf : ℕ} {Γ : CutGraph nf} (u : Fin Γ.g.loops) (b
   · subst h; simp [withHard]
   · simp [withHard, h]
 
-/-- **[R.15a.3.p2.v176] The loop input on `vertexLeft`** (quark, Left), for every routing with the shell centre `κ = 1`
-and `q` on the frame lines as in [R.15a.3.p2.v113k]; `c = iπκ` [R.15a.3.p2.v109f], trees [R.15a.3.p2.v109f]. -/
-theorem vertexLeft_loopInput (hξ : th.gaugeParam = 1) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+/-- **[R.15a.3.p2.v260]** [R.15a.3.p2.v176] for any list of UV subtractions: the inputs do not read it. -/
+theorem vertexLeft_loopInput_uvSub (hξ : th.gaugeParam = 1) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
     (f : Fin th.nf) (i : StructFn) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) {Q : ℝ} (hQ : Q ≠ 0) (μr : ℝ)
     {R : MomentumRouting (CtGraphs.vertexLeft f)} {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : Centre (CtGraphs.vertexLeftQFrame false f) R 1 o u)
-    (hq : R.qCoeff 2 = 0 ∧ R.qCoeff 4 = 0 ∧ R.qCoeff 5 = R.qCoeff 7 ∧ R.qCoeff 7 = 1) {b : Term (CtGraphs.vertexLeft f)}
-    (hb : b = { Term.base (disKin th ct T i x Q μr) R with uvSub := uvSubsOf R }) :
+    (hq : R.qCoeff 2 = 0 ∧ R.qCoeff 4 = 0 ∧ R.qCoeff 5 = R.qCoeff 7 ∧ R.qCoeff 7 = 1) (lu : List (UVSub (CtGraphs.vertexLeft f)))
+    {b : Term (CtGraphs.vertexLeft f)}
+    (hb : b = { Term.base (disKin th ct T i x Q μr) R with uvSub := lu }) :
     LoopInput (vtxTerms (Γ := CtGraphs.vertexLeft f) {0} {0, 3} (.quark 0 1) (.quark 2 1) b) u (vertexLeftC f b)
       (fun z => vertexLeftTree f b o u (withHard u z 0 0))
       (fun z => vertexLeftTreeHard f (vertexLeftT0 f b) o u (withHard u z 0 0)) := by
@@ -182,5 +182,18 @@ theorem vertexLeft_loopInput (hξ : th.gaugeParam = 1) (ct : CounterTerms th.nf)
       ring
     · refine (integral_congr_ae (reg z hz).2).trans ?_
       simp [vtxCoeff]
+
+/-- **[R.15a.3.p2.v176] The loop input on `vertexLeft`** (quark, Left), for every routing with the shell centre `κ = 1`
+and `q` on the frame lines as in [R.15a.3.p2.v113k]; `c = iπκ` [R.15a.3.p2.v109f], trees [R.15a.3.p2.v109f]. -/
+theorem vertexLeft_loopInput (hξ : th.gaugeParam = 1) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (f : Fin th.nf) (i : StructFn) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) {Q : ℝ} (hQ : Q ≠ 0) (μr : ℝ)
+    {R : MomentumRouting (CtGraphs.vertexLeft f)} {o u : Fin (CtGraphs.vertexLeft f).g.loops}
+    (hC : Centre (CtGraphs.vertexLeftQFrame false f) R 1 o u)
+    (hq : R.qCoeff 2 = 0 ∧ R.qCoeff 4 = 0 ∧ R.qCoeff 5 = R.qCoeff 7 ∧ R.qCoeff 7 = 1) {b : Term (CtGraphs.vertexLeft f)}
+    (hb : b = { Term.base (disKin th ct T i x Q μr) R with uvSub := uvSubsOf R }) :
+    LoopInput (vtxTerms (Γ := CtGraphs.vertexLeft f) {0} {0, 3} (.quark 0 1) (.quark 2 1) b) u (vertexLeftC f b)
+      (fun z => vertexLeftTree f b o u (withHard u z 0 0))
+      (fun z => vertexLeftTreeHard f (vertexLeftT0 f b) o u (withHard u z 0 0)) :=
+  vertexLeft_loopInput_uvSub hξ ct T f i hx0 hx1 hQ μr hC hq (uvSubsOf R) hb
 
 end DISFact

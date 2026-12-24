@@ -422,6 +422,8 @@ import DISFact.Assembly.UVVertexRightMirror
 import DISFact.Assembly.UVVertexRightPre
 import DISFact.Assembly.UVVertexRightRegion
 import DISFact.Assembly.UVVertexRightPoint
+import DISFact.Assembly.UVVertexRightLimit
+import DISFact.Assembly.UVVertexRightConj
 import DISFact.Assembly.UVVertexRightRoute
 import DISFact.Assembly.UVVertexSide
 import DISFact.Assembly.UVVertexSideSum

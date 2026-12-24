@@ -67,9 +67,9 @@ theorem vertexLeft_num_quad (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)
   rw [hv, hv, vertexLeftBil]
   ring
 
-/-- **[R.15a.3.p2.v109] V9.3 a: `A₀` of `b` (`θ = 1`) and of `T_{0} b` (`θ = 0`)** at a point `l⁻` where no minus
-component vanishes: the closed form [R.15a.3.E.h2y31f] with the lines in the order `5`, `2`, `4`. -/
-theorem vertexLeft_uvLogCoeff_cross (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+/-- **[R.15a.3.p2.v238]** The two limits behind [R.15a.3.p2.v109]: the shell values of `b` (`θ = 1`) and `T_{0} b` (`θ = 0`) tend to a
+constant, and the rest times `tt` tends to `A₀`. -/
+theorem vertexLeft_tendsto_cross (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) t.route 1 o u)
     (hq2 : t.route.qCoeff 2 = 0) (hq4 : t.route.qCoeff 4 = 0)
@@ -86,12 +86,14 @@ theorem vertexLeft_uvLogCoeff_cross (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
     (hB : LF.circleB B ![1, 1, 1] w = fun v j => GE.lineB t.factorTerm o u ℓ v P 0 (vertexLeftLines j))
     (hN : ∀ v (y : ℝ), (N v).eval (y : ℂ) = F * (vertexLeftKappa f t.factorTerm * φ
       (vertexLeftNumMat f t.factorTerm ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, 0, true⟩ (4 - 2 * 0)))) :
-    uvLogCoeff (GE.uvBarInput t u ℓ 0) = LF.loopA0 (fun n => (ℓ u).1 + ![D + e, D, 0] n)
+    ∃ G₀, Tendsto (LF.shellSum 1 ![2 * (ℓ u).1, 2 * ((ℓ u).1 + D + e), 2 * ((ℓ u).1 + D)] (LF.circleB B ![1, 1, 1] w) N) atTop (𝓝 G₀) ∧
+      Tendsto (fun tt : ℝ => (tt : ℂ) * (LF.shellSum 1 ![2 * (ℓ u).1, 2 * ((ℓ u).1 + D + e), 2 * ((ℓ u).1 + D)]
+        (LF.circleB B ![1, 1, 1] w) N tt - G₀)) atTop (𝓝 (LF.loopA0 (fun n => (ℓ u).1 + ![D + e, D, 0] n)
       ![t.route.loopCoeff 2 u * (t.route.loopCoeff 7 o * P + t.route.qCoeff 7 * t.factorTerm.kin.q.plus),
         t.route.loopCoeff 2 u * (t.route.loopCoeff 7 o * P), 0]
       ![fun i => t.route.loopCoeff 2 u * (θ * t.route.loopCoeff 7 o) * (ℓ o).2 i,
         fun i => t.route.loopCoeff 2 u * (θ * t.route.loopCoeff 7 o) * (ℓ o).2 i, 0]
-      (vertexLeftBil f t.factorTerm F φ p) := by
+      (vertexLeftBil f t.factorTerm F φ p))) := by
   obtain ⟨-, m2, m5⟩ := vertexLeft_frame_moms f t.factorTerm hC hq2 hq4 hq5 θ hl4 hl2 hl2o ℓ P
   replace m5 := m5 hl5 hl5o
   obtain ⟨-, eb⟩ := vertexLeft_cross_denoms f t.factorTerm hC hq2 hq4 hq5 θ hl4 hl2 hl2o hl5 hl5o ℓ P
@@ -163,6 +165,34 @@ theorem vertexLeft_uvLogCoeff_cross (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
     (vertexLeftBil f t.factorTerm F φ p) (a := ![2 * l, 2 * (l + D + e), 2 * (l + D)]) (B := B) (c := ![1, 1, 1])
     (w := w) (N := N) (finRotate 3) (fun n => by fin_cases n <;> simp [r0, r1, r2] <;> ring) hBB hNN h.apart
   rw [Complex.ofReal_one, one_mul] at h1
+  exact ⟨G, h0, h1⟩
+
+/-- **[R.15a.3.p2.v109] V9.3 a: `A₀` of `b` (`θ = 1`) and of `T_{0} b` (`θ = 0`)** at a point `l⁻` where no minus
+component vanishes: the closed form [R.15a.3.E.h2y31f] with the lines in the order `5`, `2`, `4`. -/
+theorem vertexLeft_uvLogCoeff_cross (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    {o u : Fin (CtGraphs.vertexLeft f).g.loops}
+    (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) t.route 1 o u)
+    (hq2 : t.route.qCoeff 2 = 0) (hq4 : t.route.qCoeff 4 = 0)
+    (hq5 : t.route.qCoeff 5 = t.route.qCoeff 7) (θ : ℝ)
+    (hl4 : ∀ L, (t.factorTerm.lsub 4).apply L u = L u) (hl2 : ∀ L, (t.factorTerm.lsub 2).apply L u = L u)
+    (hl2o : ∀ L, (t.factorTerm.lsub 2).apply L o = ⟨(L o).plus, θ * (L o).minus, θ • (L o).perp⟩)
+    (hl5 : ∀ L, (t.factorTerm.lsub 5).apply L u = L u)
+    (hl5o : ∀ L, (t.factorTerm.lsub 5).apply L o = ⟨(L o).plus, θ * (L o).minus, θ • (L o).perp⟩)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) {P D e : ℝ} {p : LC} {F : ℂ} {φ : (Matrix (Fin 4) (Fin 4) ℂ) →ₗ[ℂ] ℂ}
+    (h7 : ∀ v y, t.factorTerm.propMom 7 (GE.frameLoops o u ℓ v P y) = p)
+    (hD : D = θ * vertexLeftDelta f t o u (ℓ o).1) (he : e = vertexLeftE f t u)
+    {B : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]}
+    (h : GE.ShellForm t u ℓ 1 ![2 * (ℓ u).1, 2 * ((ℓ u).1 + D + e), 2 * ((ℓ u).1 + D)] B ![1, 1, 1] w N)
+    (hB : LF.circleB B ![1, 1, 1] w = fun v j => GE.lineB t.factorTerm o u ℓ v P 0 (vertexLeftLines j))
+    (hN : ∀ v (y : ℝ), (N v).eval (y : ℂ) = F * (vertexLeftKappa f t.factorTerm * φ
+      (vertexLeftNumMat f t.factorTerm ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, 0, true⟩ (4 - 2 * 0)))) :
+    uvLogCoeff (GE.uvBarInput t u ℓ 0) = LF.loopA0 (fun n => (ℓ u).1 + ![D + e, D, 0] n)
+      ![t.route.loopCoeff 2 u * (t.route.loopCoeff 7 o * P + t.route.qCoeff 7 * t.factorTerm.kin.q.plus),
+        t.route.loopCoeff 2 u * (t.route.loopCoeff 7 o * P), 0]
+      ![fun i => t.route.loopCoeff 2 u * (θ * t.route.loopCoeff 7 o) * (ℓ o).2 i,
+        fun i => t.route.loopCoeff 2 u * (θ * t.route.loopCoeff 7 o) * (ℓ o).2 i, 0]
+      (vertexLeftBil f t.factorTerm F φ p) := by
+  obtain ⟨_, h0, h1⟩ := vertexLeft_tendsto_cross f t hC hq2 hq4 hq5 θ hl4 hl2 hl2o hl5 hl5o ℓ h7 hD he h hB hN
   exact uvLogCoeff_uvBarInput_zero t u ℓ h.shell h0 h1
 
 /-- **[R.15a.3.p2.v109e]** The functionals do not see `ℓ_u`. -/

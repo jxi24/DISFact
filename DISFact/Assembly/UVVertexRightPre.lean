@@ -394,7 +394,7 @@ theorem rightMirror_lsub (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
 
 /-! ### No projection -/
 
-/-- **[R.15a.3.p2.v225]** The value of [R.15a.3.p2.v149] as a sum over the assignments of `vertexLeftQ true f`. -/
+/-- **[R.15a.3.p2.v237]** The value of [R.15a.3.p2.v149] as a sum over the assignments of `vertexLeftQ true f`. -/
 theorem antiVertexLeft_leftForm_none (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
     (hp : t.pairProj = []) (hpdf : t.kin.pdf = none) (H : GE.HardSplit (CtGraphs.vertexLeftQ true f))
     (hx : H.extra = true) (η : ℝ) (d s : ℂ) (hd : d ≠ 4 ∨ H.lsq = 0) (e e' : GE.GEnd)
