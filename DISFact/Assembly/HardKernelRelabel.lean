@@ -69,7 +69,6 @@ theorem quarkLineD_relab (t : Term Γ) (hins : ∀ h, t.ins h = 1) (H : HardSpli
       GE.fsmul c fone := by intro c; rw [map_fsmul]; rfl
   unfold quarkLineD
   refine key _ ?_
-  dsimp only
   split_ifs
   · rfl
   · split
@@ -108,35 +107,35 @@ def GoodVtx (r : Fin Γ.g.nH) (v : Fin Γ.g.nV) : Prop :=
 
 /-- **[P4.h13.l6]** The vertex line of a relabelled graph. -/
 theorem vertexLineD_unrelabel_lab (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH)) {r : Fin Γ.g.nH}
-    (hr8 : (r : ℕ) = 8) (hn8 : Γ.g.nH ≠ 8) {r' : Fin Γ.g.nH} (hr' : r' = σH r ∨ r' = σH (Γ.g.pair r)) (c : ℂ)
+    (hr8 : (r : ℕ) = 8) (hn8 : Γ.g.nH ≠ 8) {r' : Fin (Γ.relabel σV σH).g.nH} (hr' : r' = σH r ∨ r' = σH (Γ.g.pair r)) (c : ℂ)
     {v : Fin Γ.g.nV} (hv : GoodVtx r v) :
     vertexLineD (Term.base k R) .metric
-        [((r' : Fin (Γ.relabel σV σH).g.nH), (c, .label, .label))] (σV v) =
+        [(r', (c, .label, .label))] (σV v) =
       (vertexLineD (Term.base k R.unrelabel) .metric [(r, (c, .label, .label))] v).map
         (relab (r' : ℕ)) := by
   rcases hv with ⟨f, hk⟩ | ⟨f, g, hk, hf, hg, hn, hu⟩
   · rw [vertexLineD_current (f := f) _ _ hk,
-      vertexLineD_current (f := f) _ _ ((relabel_kind (σV := σV) (σH := σH) v).trans hk), relabel_side]
+      vertexLineD_current (f := f) _ _ ((relabel_kind _ σV σH v).trans hk), relabel_side]
     simp only [List.map_cons, List.map_nil, relab, setLab, hn8, ite_false]
     rfl
   · have hf' : findField (Γ.relabel σV σH) (σV v) .gluon 0 = some (σH g) := by
       rw [findField_unrelabel_of_le v .gluon hu, hf]; rfl
     have hrg : (r == g || Γ.g.pair r == g) = true := by
       rcases hg with rfl | rfl <;> simp
-    have hrg' : ((r' : Fin (Γ.relabel σV σH).g.nH) == σH g ||
-        (Γ.relabel σV σH).g.pair r' == σH g) = true := by
-      rw [Bool.or_eq_true, beq_iff_eq, beq_iff_eq]
+    have hrg' : (r' == (σH g : Fin (Γ.relabel σV σH).g.nH) ||
+        (Γ.relabel σV σH).g.pair r' == (σH g : Fin (Γ.relabel σV σH).g.nH)) = true := by
+      refine (Bool.or_eq_true _ _).mpr ?_
       rcases hr' with rfl | rfl <;> rcases hg with rfl | rfl
-      · exact .inl rfl
-      · exact .inr (relabel_pair _)
-      · refine .inr ((relabel_pair _).trans ?_)
-        rw [Γ.g.pair_invol]
-      · exact .inl rfl
+      · exact .inl (beq_iff_eq.2 rfl)
+      · exact .inr (beq_iff_eq.2 (relabel_pair _ σV σH _))
+      · exact .inr (beq_iff_eq.2 ((relabel_pair _ σV σH _).trans
+          (congrArg σH (Γ.g.pair_invol _))))
+      · exact .inl (beq_iff_eq.2 rfl)
     have hn' : (Γ.relabel σV σH).g.kind ((Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair (σH g))) ≠
         .eikonalG := by
       erw [relabel_pair, relabel_vtx, relabel_kind]; exact hn
     rw [vertexLineD_qqg (f := f) _ c hk hf hrg hn,
-      vertexLineD_qqg (f := f) _ c ((relabel_kind (σV := σV) (σH := σH) v).trans hk) hf' hrg' hn', relabel_side]
+      vertexLineD_qqg (f := f) _ c ((relabel_kind _ σV σH v).trans hk) hf' hrg' hn', relabel_side]
     simp only [List.map_cons, List.map_nil, relab, setLab, hr8, ite_true]
 
 /-- **[P4.h13.l6]** No counterterm line at these vertices. -/
@@ -155,10 +154,10 @@ theorem flatMap_map_congr {α β γ δ : Type*} (s : α → β) (F : α → List
 /-- **[P4.h13.l8] The chain of a relabelled graph** is the chain with the gluon's label changed. -/
 theorem chainLineD_unrelabel_lab (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
     (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) {r : Fin Γ.g.nH} (hr8 : (r : ℕ) = 8) (hn8 : Γ.g.nH ≠ 8)
-    {r' : Fin Γ.g.nH} (hr' : r' = σH r ∨ r' = σH (Γ.g.pair r)) (c : ℂ) (h0 : Fin Γ.g.nH)
+    {r' : Fin (Γ.relabel σV σH).g.nH} (hr' : r' = σH r ∨ r' = σH (Γ.g.pair r)) (c : ℂ) (h0 : Fin Γ.g.nH)
     (hs : List (Fin Γ.g.nH)) (hv : ∀ h ∈ hs, GoodVtx r (Γ.g.vtx h)) :
     chainLineD (Term.base k R) H η .metric (σH h0 :: hs.map σH)
-        [((r' : Fin (Γ.relabel σV σH).g.nH), (c, .label, .label))] =
+        [(r', (c, .label, .label))] =
       (chainLineD (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ η .metric (h0 :: hs)
         [(r, (c, .label, .label))]).map (relab (r' : ℕ)) := by
   have hq : ∀ h, quarkLineD (Term.base k R) H η (σH h) = (quarkLineD (Term.base k R.unrelabel)
@@ -166,7 +165,7 @@ theorem chainLineD_unrelabel_lab (k : Kin nf) (R : MomentumRouting (Γ.relabel �
     rw [quarkLineD_relab _ (fun _ => rfl)]
     exact quarkLineD_base_unrelabel k R H η h
   have hE : chainElemsD (Term.base k R) H η .metric (σH h0 :: hs.map σH)
-        [((r' : Fin (Γ.relabel σV σH).g.nH), (c, .label, .label))] =
+        [(r', (c, .label, .label))] =
       (chainElemsD (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ η .metric (h0 :: hs)
         [(r, (c, .label, .label))]).map (List.map (relab (r' : ℕ))) := by
     simp only [chainElemsD]
@@ -176,10 +175,10 @@ theorem chainLineD_unrelabel_lab (k : Kin nf) (R : MomentumRouting (Γ.relabel �
     refine flatMap_map_congr _ _ _ _ _ fun h hh => ?_
     have hg := hv h (List.mem_reverse.1 hh)
     have e1 : vertexLineD (Term.base k R) .metric
-        [((r' : Fin (Γ.relabel σV σH).g.nH), (c, .label, .label))] ((Γ.relabel σV σH).g.vtx (σH h)) =
+        [(r', (c, .label, .label))] ((Γ.relabel σV σH).g.vtx (σH h)) =
         (vertexLineD (Term.base k R.unrelabel) .metric [(r, (c, .label, .label))] (Γ.g.vtx h)).map
           (relab (r' : ℕ)) :=
-      (congrArg _ (relabel_vtx (σV := σV) (σH := σH) h)).trans
+      (congrArg _ (relabel_vtx _ σV σH h)).trans
         (vertexLineD_unrelabel_lab k R hr8 hn8 hr' c hg)
     have e2 : ctVertexLineD (Term.base k R) H .metric (σH h) = [] :=
       (ctVertexLineD_base_unrelabel k R H .metric h).trans (ctVertexLineD_good _ _ hg)
@@ -410,7 +409,7 @@ theorem numerator_unrelabel {h1 h2 h3 h4 : Fin 12} (D : ChainData f p hp sx sy h
     intro v; fin_cases v <;> simp
   have hoc := D.oc k hk R.unrelabel
   have hoc' := openChain_unrelabel k R (vT := (0 : Fin 5)) (a := (0 : Fin 12)) hT
-    (by simp (config := {decide := true}) [hList, List.finRange_succ])
+    (by simp (config := {decide := true}) [hList, List.finRange_succ, List.filter])
     (fun v g => slots_real v _) hoc
   have hgf : ∀ h : Fin 12, (realG f p hp sx sy).g.field h = .gluon ↔ h = 8 ∨ h = 11 := by
     intro h; fin_cases h <;> simp
@@ -424,16 +423,16 @@ theorem numerator_unrelabel {h1 h2 h3 h4 : Fin 12} (D : ChainData f p hp sx sy h
       · rfl
       · have : (11 : Fin 12) < p 11 := hh.1
         rw [D.p11] at this; exact absurd this (by decide)
-  obtain ⟨r', hr', hgr'⟩ : ∃ r' : Fin (realG f p hp sx sy).g.nH,
+  obtain ⟨r', hr', hgr'⟩ : ∃ r' : Fin ((realG f p hp sx sy).relabel σV σH).g.nH,
       (r' = σH (8 : Fin 12) ∨ r' = σH ((realG f p hp sx sy).g.pair (8 : Fin 12))) ∧
       gluonReps (Γ := (realG f p hp sx sy).relabel σV σH) =
-        [(r' : Fin ((realG f p hp sx sy).relabel σV σH).g.nH)] := by
+        [r'] := by
     have hne : σH (8 : Fin 12) ≠ σH (11 : Fin 12) := fun e => by
       have := σH.injective e; exact absurd this (by simp)
     have p8' : ((realG f p hp sx sy).relabel σV σH).g.pair (σH (8 : Fin 12)) = σH (11 : Fin 12) :=
-      (relabel_pair _).trans (congrArg σH D.p8)
+      (relabel_pair _ σV σH _).trans (congrArg σH D.p8)
     have p11' : ((realG f p hp sx sy).relabel σV σH).g.pair (σH (11 : Fin 12)) = σH (8 : Fin 12) :=
-      (relabel_pair _).trans (congrArg σH D.p11)
+      (relabel_pair _ σV σH _).trans (congrArg σH D.p11)
     have fl : ∀ h : Fin (realG f p hp sx sy).g.nH, ((realG f p hp sx sy).relabel σV σH).g.field (σH h) = .gluon ↔
         h = (8 : Fin 12) ∨ h = (11 : Fin 12) := fun h => by
       rw [relabel_field]; exact hgf h
@@ -460,8 +459,8 @@ theorem numerator_unrelabel {h1 h2 h3 h4 : Fin 12} (D : ChainData f p hp sx sy h
         · rfl
   have hcutr : Canon.isCut ((realG f p hp sx sy).relabel σV σH) r' = true := by
     rcases hr' with rfl | rfl
-    · exact (isCut_relabel _).trans hcut8
-    · refine (isCut_relabel _).trans ?_
+    · exact (isCut_relabel _ σV σH _).trans hcut8
+    · refine (isCut_relabel _ σV σH _).trans ?_
       rw [show (realG f p hp sx sy).g.pair (8 : Fin 12) = (11 : Fin 12) from D.p8]; exact hcut11
   have hgt := gluonTermsD_cut (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ 0 hcut8 fun _ => rfl
   have hgt' := gluonTermsD_cut (Term.base k R) H 0 hcutr fun _ => rfl
@@ -469,7 +468,7 @@ theorem numerator_unrelabel {h1 h2 h3 h4 : Fin 12} (D : ChainData f p hp sx sy h
   obtain ⟨w1, w2⟩ := hw (r' : ℕ) (by have := r'.isLt; exact ne_of_lt this)
   have hL' : Lead (chainLineD (Term.base k R) H 0 .metric
       [σH (0 : Fin 12), σH h1, σH h2, σH h3, σH h4]
-      [((r' : Fin ((realG f p hp sx sy).relabel σV σH).g.nH), (-1, .label, .label))]) C
+      [(r', (-1, .label, .label))]) C
       (w.map (setLab (r' : ℕ))) := by
     have e := chainLineD_unrelabel_lab k R H 0 (r := (8 : Fin 12)) rfl (by simp) hr' (-1) (0 : Fin 12)
       [h1, h2, h3, h4] fun h hh => goodVtx_real D.p8 D.p11 h (D.off h hh).1 (D.off h hh).2
@@ -480,7 +479,7 @@ theorem numerator_unrelabel {h1 h2 h3 h4 : Fin 12} (D : ChainData f p hp sx sy h
     (fun v g => slots_real v (.quark g)) D.acyc)
   rw [quarkDISNumerator_eq _ H 0 d hoc' hgr' hgt' hL', quarkDISNumerator_eq _ _ 0 d hoc hgr hgt hL, hz, hz']
   have e4 : ((realG f p hp sx sy).relabel σV σH).g.pair (σH h4) = σH (1 : Fin 12) :=
-    (relabel_pair _).trans (congrArg σH D.p4)
+    (relabel_pair _ σV σH _).trans (congrArg σH D.p4)
   have e4' : (realG f p hp sx sy).g.pair h4 = (1 : Fin 12) := D.p4
   have hcon := quarkContraction_unrelabel (σV := σV) (σH := σH) (Term.base k R.unrelabel) (Term.base k R) rfl
     (fun v => by fin_cases v <;> rfl) (fun v => by fin_cases v <;> simp) (fun v g => slots_real v g)

@@ -16,6 +16,10 @@ open Complex Set MeasureTheory _root_.DISFact.GE _root_.DISFact.PartonicEval _ro
 
 variable {nf : ℕ}
 
+/-- **[P4.h13.n0]** Equal words. -/
+theorem Lead.congr_word {V : Type*} {ts : List (Chain.FTerm V)} {a : ℂ} {w w' : List (Chain.Atom V)}
+    (h : PartonicEval.Lead ts a w) (e : w' = w) : PartonicEval.Lead ts a w' := e ▸ h
+
 /-- **[P4.h13.n1]** [P4.h13.y2] at `1 − y`. -/
 theorem endpointRegAny_yInt_reflect {Q2 z : ℝ} (hQ : 0 < Q2) (hz0 : 0 < z) (hz1 : z < 1) {ε : ℂ} (h0 : ε ≠ 0)
     (h1 : ‖ε‖ < 1) (c0 c1 c2 : ℂ) {g : ℝ → ℂ}
@@ -165,6 +169,7 @@ theorem lineMomentum_gluon {f : Fin nf} {p : Fin 12 → Fin 12} {hp : ∀ h, p (
   · simp only [sub_mul, Finset.sum_sub_distrib]; ring
   · simp only [sub_smul, Finset.sum_sub_distrib]; module
 
+set_option maxHeartbeats 6400000 in
 /-- **[P4.h13.n5] The value of any labelling:** the plus part [G.37.E33] of `Γ.relabel σ` is that of [P4.h13.v3]. -/
 theorem disOneLoop_plus_relabel (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool} {e e' : Fin 12} {tab : Fin 12 → ℤ × ℤ}
@@ -211,19 +216,11 @@ theorem disOneLoop_plus_relabel (th : QCDTheory) (ct : CounterTerms th.nf) (f : 
       [σH e1, σH e2] ∧ (e1 = e ∨ e1 = e') := by
     have hperm := cutReps_relabel_perm (Γ := realG f p hp sx sy) (σV := σV) (σH := σH)
     rw [D.cut] at hperm
-    have hnd : (cutReps (Γ := (realG f p hp sx sy).relabel σV σH)).Nodup := (List.nodup_finRange _).filter _
     obtain ⟨x, y, hxy⟩ := List.length_eq_two.1 hperm.length_eq
-    rw [hxy] at hperm hnd ⊢
-    have hx := (hperm.mem_iff (a := x)).1 (by simp)
-    have hy := (hperm.mem_iff (a := y)).1 (by simp)
-    simp only [List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at hx hy
-    have hne : x ≠ y := by
-      rintro rfl; simp at hnd
-    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
-    · exact absurd rfl hne
-    · exact ⟨e, e', rfl, .inl rfl⟩
-    · exact ⟨e', e, rfl, .inr rfl⟩
-    · exact absurd rfl hne
+    rw [hxy] at hperm ⊢
+    obtain ⟨a, ha, hxa⟩ := List.mem_map.1 ((hperm.mem_iff (a := x)).1 (by simp))
+    obtain ⟨b, hb, hyb⟩ := List.mem_map.1 ((hperm.mem_iff (a := y)).1 (by simp))
+    exact ⟨a, b, by rw [← hxa, ← hyb]; rfl, by simpa using ha⟩
   have hTwo := disOneLoop_two ct f hR hD' hlegs hext hon hcut hshape' μ hQ ε
   refine ⟨hTwo.1, fun z hz0 hz1 X0 X1 X2 Y0 Y1 Y2 hnum => ?_⟩
   obtain ⟨L, hL, hL0, hLp⟩ := hr.externalPoint D.s0 D.s1 (photonMom 1 0 z Q) (by rw [photonMom_eq])
@@ -233,24 +230,27 @@ theorem disOneLoop_plus_relabel (th : QCDTheory) (ct : CounterTerms th.nf) (f : 
         .target ↔ h = σH (0 : Fin 12) ∨ h = σH (1 : Fin 12) := by
       intro h
       obtain ⟨h, rfl⟩ := σH.surjective h
-      erw [relabel_vtx, relabel_kind]
-      rw [hT h, σH.injective.eq_iff, σH.injective.eq_iff]
+      have e : ((realG f p hp sx sy).relabel σV σH).g.kind
+          (((realG f p hp sx sy).relabel σV σH).g.vtx (σH h)) =
+          (realG f p hp sx sy).g.kind ((realG f p hp sx sy).g.vtx h) := by
+        rw [relabel_vtx, relabel_kind]
+      rw [e]
+      exact (hT h).trans (or_congr σH.injective.eq_iff.symm σH.injective.eq_iff.symm)
     have hfind : ∃ k, (List.finRange (realG f p hp sx sy).g.loops).find? (fun k =>
         R.unrelabel.loopCoeff (0 : Fin 12) k == 1 || R.unrelabel.loopCoeff (0 : Fin 12) k == -1) = some k ∧
         L = pinExternal R.unrelabel (photonMom 1 0 z Q) (momentum 1) (0 : Fin 12) k fun _ => ⟨0, 0, 0⟩ := by
       rcases hf : (List.finRange (realG f p hp sx sy).g.loops).find? (fun k =>
           R.unrelabel.loopCoeff (0 : Fin 12) k == 1 || R.unrelabel.loopCoeff (0 : Fin 12) k == -1) with _ | k
       · exfalso
-        have hT0 : (List.finRange (realG f p hp sx sy).g.nH).filter (fun h =>
-            (realG f p hp sx sy).g.kind ((realG f p hp sx sy).g.vtx h) == .target) =
-            [(0 : Fin 12), (1 : Fin 12)] := by
-          simp (config := {decide := true}) [List.finRange_succ]
-        have hnone : PartonicEval.externalPoint R.unrelabel (photonMom 1 0 z Q) = none := by
-          simp only [PartonicEval.externalPoint]
-          rw [hT0]
-          erw [hf]
-          cases ([(0 : Fin 12), (1 : Fin 12)].find? _) <;> cases ([(0 : Fin 12), (1 : Fin 12)].find? _) <;> rfl
-        rw [hnone] at hL; cases hL
+        obtain ⟨hdet, b0, b1⟩ := hr.det
+        rw [List.find?_eq_none] at hf
+        have f0 := hf i0 (List.mem_finRange _)
+        have f1 := hf i1 (List.mem_finRange _)
+        simp only [Bool.or_eq_true, beq_iff_eq, not_or] at f0 f1
+        have z0 : R.unrelabel.loopCoeff (0 : Fin 12) i0 = 0 := by omega
+        have z1 : R.unrelabel.loopCoeff (0 : Fin 12) i1 = 0 := by omega
+        rw [z0, z1] at hdet
+        omega
       · refine ⟨k, rfl, ?_⟩
         have h := externalPoint_unique R.unrelabel (photonMom 1 0 z Q) hT D.s0 D.s1 hf
         rw [hL] at h
@@ -269,7 +269,7 @@ theorem disOneLoop_plus_relabel (th : QCDTheory) (ct : CounterTerms th.nf) (f : 
       (2 * z / (2 - 2 * ε), 8 * (3 - 2 * ε) * z ^ 3 / (Q ^ 2 * (2 - 2 * ε))) := by
     rw [hq]; exact photonSplit_F2 hz0 hQ h1
   have hctc : ctCoeff (Term.base kin R) ε = 1 := by
-    rw [ctCoeff_relabel (Term.base kin R) (Term.base kin R.unrelabel) rfl]
+    rw [ctCoeff_relabel _ σV σH (Term.base kin R) (Term.base kin R.unrelabel) rfl]
     simp [ctCoeff, Fin.prod_univ_succ, VertexKind.ctOrder]
   have hcto : ctOrderSum (Γ := (realG f p hp sx sy).relabel σV σH) = 0 := by
     rw [ctOrderSum_relabel]
@@ -339,8 +339,14 @@ theorem disOneLoop_plus_relabel (th : QCDTheory) (ct : CounterTerms th.nf) (f : 
       have hy' := hy0.ne'
       have h1y' : (1 - y) ≠ 0 := (sub_pos.2 hy1).ne'
       have h := hnumR H hH (1 - y) (by linarith) (by linarith) hk0
-        (by rw [hg]; simp only [lcAdd, lcZsmul, hq, photonMom_eq, momentum, g1]; push_cast; ring)
-        (by rw [hg]; simp only [lcAdd, lcZsmul, hq, photonMom_eq, momentum, g2]; push_cast; field_simp; ring)
+        (by
+          rw [hg]
+          generalize lineMomentum R.unrelabel kin.q e1 H.loops = l at g1 ⊢
+          simp only [lcAdd, lcZsmul, hq, photonMom_eq, momentum, g1]; push_cast; ring)
+        (by
+          rw [hg]
+          generalize lineMomentum R.unrelabel kin.q e1 H.loops = l at g2 ⊢
+          simp only [lcAdd, lcZsmul, hq, photonMom_eq, momentum, g2]; push_cast; field_simp; ring)
         (by
           rw [hg]
           have : (lcAdd (lcAdd (momentum 1) (lcZsmul 1 kin.q))
@@ -422,14 +428,18 @@ theorem chain_ladder (f : Fin nf) : ChainData f ![7, 9, 5, 6, 10, 2, 3, 0, 11, 1
       (lead_current t H _ (ho := (4 : Fin 12)) (f := f) rfl)
       (lead_qqg t H (ho := (9 : Fin 12)) (hg := (11 : Fin 12)) (r := (8 : Fin 12)) (f := f) (-1) rfl
           (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) rfl (by simp))
-    refine ⟨_, _, hL, fun m hm => ?_⟩
+    refine ⟨_, [.idx 8, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8],
+      Lead.congr_word hL (by rfl), fun m hm => ?_⟩
+    have e1 : ([.idx 8, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8] : List (Chain.Atom (Fin 4 → ℂ))).map (setLab m) =
+        [.idx m, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx m] := by simp [setLab]
+    have e2 : ([.idx m, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx m] : List (Chain.Atom (Fin 4 → ℂ))).map (photonSub 12) =
+        [.idx m, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .vec (cvec (momentum 1)), .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .vec (cvec (momentum 1)), .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx m] := by simp [photonSub, hm]
+    have e3 : ([.idx 8, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8] : List (Chain.Atom (Fin 4 → ℂ))).map (photonSub 12) =
+        [.idx 8, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .vec (cvec (momentum 1)), .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .vec (cvec (momentum 1)), .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8] := by simp [photonSub]
+    rw [e1, e2, e3]
     refine ⟨?_, ?_⟩
-    · change flatMatD H d [(_, [.idx m, _, .idx 12, _, .idx 12, _, .idx m])] =
-        flatMatD H d [(_, [.idx 8, _, .idx 12, _, .idx 12, _, .idx 8])]
-      rw [flatMatD_nested H d _ _ _ _ hm, flatMatD_nested H d _ _ _ _ (by decide)]
-    · change flatMatD H d [(_, [.idx m, _, .vec _, _, .vec _, _, .idx m])] =
-        flatMatD H d [(_, [.idx 8, _, .vec _, _, .vec _, _, .idx 8])]
-      rw [flatMatD_rung, flatMatD_rung]
+    · rw [flatMatD_nested H d _ _ _ _ hm, flatMatD_nested H d _ _ _ _ (by decide)]
+    · rw [flatMatD_rung, flatMatD_rung]
 
 set_option maxHeartbeats 1600000 in
 /-- **[P4.h13.n8] Every labelling of `ladderG` has the value of `ladderG`**, `δ` part included. -/
@@ -530,11 +540,17 @@ theorem chain_outerLeft (f : Fin nf) : ChainData f ![7, 4, 10, 6, 1, 9, 3, 0, 11
       (lead_qqg t H (ho := (9 : Fin 12)) (hg := (11 : Fin 12)) (r := (8 : Fin 12)) (f := f) (-1) rfl
           (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) rfl (by simp))
       (lead_current t H _ (ho := (4 : Fin 12)) (f := f) rfl)
-    refine ⟨_, _, hL, fun m hm => ?_⟩
+    refine ⟨_, [.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8],
+      Lead.congr_word hL (by rfl), fun m hm => ?_⟩
+    have e1 : ([.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8] : List (Chain.Atom (Fin 4 → ℂ))).map (setLab m) =
+        [.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx m] := by simp [setLab]
+    have e2 : ([.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx m] : List (Chain.Atom (Fin 4 → ℂ))).map (photonSub 12) =
+        [.vec (cvec (momentum 1)), .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .vec (cvec (momentum 1)), .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx m] := by simp [photonSub, hm]
+    have e3 : ([.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8] : List (Chain.Atom (Fin 4 → ℂ))).map (photonSub 12) =
+        [.vec (cvec (momentum 1)), .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .vec (cvec (momentum 1)), .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8] := by simp [photonSub]
+    rw [e1, e2, e3]
     refine ⟨?_, ?_⟩
-    · change flatMatD H d [(_, [.idx 12, _, .idx m, _, .idx 12, _, .idx m])] =
-        flatMatD H d [(_, [.idx 12, _, .idx 8, _, .idx 12, _, .idx 8])]
-      rw [flatMatD_crossed H d _ _ _ _ hm.symm, flatMatD_crossed H d _ _ _ _ (by decide)]
+    · rw [flatMatD_crossed H d _ _ _ _ hm.symm, flatMatD_crossed H d _ _ _ _ (by decide)]
     · exact label_left H d _ _ _ _ _ _ m
 
 set_option maxHeartbeats 1600000 in
@@ -646,11 +662,17 @@ theorem chain_outerRight (f : Fin nf) : ChainData f ![3, 6, 10, 0, 7, 9, 1, 4, 1
       (lead_current t H _ (ho := (4 : Fin 12)) (f := f) rfl)
       (lead_qqg t H (ho := (6 : Fin 12)) (hg := (8 : Fin 12)) (r := (8 : Fin 12)) (f := f) (-1) rfl
           (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) rfl (by simp))
-    refine ⟨_, _, hL, fun m hm => ?_⟩
+    refine ⟨_, [.idx 8, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12],
+      Lead.congr_word hL (by rfl), fun m hm => ?_⟩
+    have e1 : ([.idx 8, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12] : List (Chain.Atom (Fin 4 → ℂ))).map (setLab m) =
+        [.idx m, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12] := by simp [setLab]
+    have e2 : ([.idx m, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12] : List (Chain.Atom (Fin 4 → ℂ))).map (photonSub 12) =
+        [.idx m, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .vec (cvec (momentum 1)), .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .vec (cvec (momentum 1))] := by simp [photonSub, hm]
+    have e3 : ([.idx 8, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12] : List (Chain.Atom (Fin 4 → ℂ))).map (photonSub 12) =
+        [.idx 8, .vec (cvec (t.propMom (4 : Fin 12) H.loops)), .vec (cvec (momentum 1)), .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .vec (cvec (momentum 1))] := by simp [photonSub]
+    rw [e1, e2, e3]
     refine ⟨?_, ?_⟩
-    · change flatMatD H d [(_, [.idx m, _, .idx 12, _, .idx m, _, .idx 12])] =
-        flatMatD H d [(_, [.idx 8, _, .idx 12, _, .idx 8, _, .idx 12])]
-      rw [flatMatD_crossed H d _ _ _ _ hm, flatMatD_crossed H d _ _ _ _ (by decide)]
+    · rw [flatMatD_crossed H d _ _ _ _ hm, flatMatD_crossed H d _ _ _ _ (by decide)]
     · exact label_right H d _ _ _ _ _ _ m
 
 set_option maxHeartbeats 1600000 in
@@ -761,12 +783,18 @@ theorem chain_struck (f : Fin nf) : ChainData f ![3, 4, 7, 0, 1, 9, 10, 2, 11, 5
       (lead_qqg t H (ho := (9 : Fin 12)) (hg := (11 : Fin 12)) (r := (8 : Fin 12)) (f := f) (-1) rfl
           (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) rfl (by simp))
       (lead_current t H _ (ho := (4 : Fin 12)) (f := f) rfl)
-    refine ⟨_, _, hL, fun m hm => ?_⟩
+    refine ⟨_, [.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12],
+      Lead.congr_word hL (by rfl), fun m hm => ?_⟩
+    have e1 : ([.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12] : List (Chain.Atom (Fin 4 → ℂ))).map (setLab m) =
+        [.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12] := by simp [setLab]
+    have e2 : ([.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12] : List (Chain.Atom (Fin 4 → ℂ))).map (photonSub 12) =
+        [.vec (cvec (momentum 1)), .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx m, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .vec (cvec (momentum 1))] := by simp [photonSub, hm]
+    have e3 : ([.idx 12, .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .idx 12] : List (Chain.Atom (Fin 4 → ℂ))).map (photonSub 12) =
+        [.vec (cvec (momentum 1)), .vec (cvec (t.propMom (9 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (6 : Fin 12) H.loops)), .idx 8, .vec (cvec (t.propMom (2 : Fin 12) H.loops)), .vec (cvec (momentum 1))] := by simp [photonSub]
+    rw [e1, e2, e3]
     refine ⟨?_, ?_⟩
-    · change flatMatD H d [(_, [.idx 12, _, .idx m, _, .idx m, _, .idx 12])] =
-        flatMatD H d [(_, [.idx 12, _, .idx 8, _, .idx 8, _, .idx 12])]
-      rw [flatMatD_nested H d _ _ _ _ hm.symm, flatMatD_nested H d _ _ _ _ (by decide)]
-    · exact label_struck H d _ _ _ 0 _ m
+    · rw [flatMatD_nested H d _ _ _ _ hm.symm, flatMatD_nested H d _ _ _ _ (by decide)]
+    · exact label_struck H d _ _ _ _ 0 _ m
 
 set_option maxHeartbeats 1600000 in
 /-- **[P4.h13.n8] Every labelling of `struckG` has the value of `struckG`**, `δ` part included. -/
