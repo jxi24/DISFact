@@ -66,7 +66,6 @@ theorem disOneLoop_eq_zero {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin t
         rcases hS : hardShape R with _ | ⟨j, c⟩ | _
         · rfl
         · refine key _ fun z => ?_
-          dsimp only
           split_ifs with hz
           · split
             · rw [disTwoBody_zero _ f (fun H d => ?_), zero_div]
@@ -105,7 +104,6 @@ theorem openChain_cover {t : Term Γ} {hs : List (Fin Γ.g.nH)} (hoc : openChain
     simpa [hList] using this
   obtain ⟨g, hg⟩ : ∃ g, Γ.g.field h0 = .quark g := by
     have h := List.find?_some hh0
-    dsimp only at h
     split at h
     · exact ⟨_, by assumption⟩
     · cases h
@@ -189,9 +187,11 @@ def IsReal (n : Fin 4 → Fin 5) (sx sy : Bool) : Prop :=
 instance (n : Fin 4 → Fin 5) (sx sy : Bool) : Decidable (IsReal n sx sy) := by
   unfold IsReal; infer_instance
 
-/-- **[P4.h13.x9] Finite check:** a single chain from a left leg to a right leg with two cut lines. -/
+/-- **[P4.h13.x9] Finite check:** a single chain from a left leg to a right leg with two cut lines.
+The first vertex `w` is fed by the target (`skelPrev = 0`); without this closed cycles pass. -/
 theorem cutCount_shape : ∀ (a b c d w : Fin 5) (sx sy : Bool),
     (![true, true, false, sx, sy] : Fin 5 → Bool) w = true →
+    (∀ i : Fin 4, w = i.succ → skelPrev ![a, b, c, d] i = 0) →
     (∀ i : Fin 4, (![a, b, c, d] : Fin 4 → Fin 5) i = 0 →
       (![true, true, false, sx, sy] : Fin 5 → Bool) i.succ = false) →
     (∀ i j : Fin 4, (![a, b, c, d] : Fin 4 → Fin 5) i = ![a, b, c, d] j → ![a, b, c, d] i ≠ 0 → i = j) →
@@ -296,8 +296,9 @@ theorem length_cutReps_skel (hD : Γ.IsDIS) {V : Fin 5 → Fin Γ.g.nV} {F : Fin
       (∑ h ∈ Γ.g.halfEdgesAt (V i.succ), c i (Γ.g.field h)) = (sig.map (c i)).sum := by
     intro sig hs
     obtain ⟨-, -, -, hp, -⟩ := skel_sig F i
-    rw [← map_field_eq hwf (v := V i.succ) (by rw [H.kind]; exact hs) (fun a => by rw [H.kind]; exact hp a),
-      Multiset.map_map]
+    have e := map_field_eq hwf (v := V i.succ) (sig := sig) (by rw [H.kind]; exact hs)
+      (fun a => by rw [H.kind]; exact hp a)
+    rw [← e, Multiset.map_map]
     rfl
   fin_cases i <;> rw [hsig _ rfl] <;> cases sx <;> cases sy <;> simp [c, s, add_comm, add_left_comm]
 
@@ -306,9 +307,11 @@ theorem length_cutReps_skel (hD : Γ.IsDIS) {V : Fin 5 → Fin Γ.g.nV} {F : Fin
 /-- **[P4.h13.x12]** Relabelling keeps the number of cut lines. -/
 theorem length_cutReps_of_mem {Γ₀ : CutGraph nf} (h : Γ ∈ labellings Γ₀) :
     (cutReps (Γ := Γ)).length = (cutReps (Γ := Γ₀)).length := by
+  classical
   obtain ⟨σ, -, rfl⟩ := Finset.mem_image.mp h
-  rw [cutReps_relabel_perm.length_eq, List.length_map]
+  exact (cutReps_relabel_perm (Γ := Γ₀) (σV := σ.1) (σH := σ.2)).length_eq.trans (List.length_map ..)
 
+set_option maxHeartbeats 6400000 in
 /-- **[P4.h13.x13] Two-cut graphs of a quark target with an open chain** are the labellings of the four
 representatives. -/
 theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ := Γ)).length = 2) {f : Fin nf}
@@ -354,12 +357,8 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
   · exfalso
     have hkeep : Keep Γ := by
       rw [keep_iff]
-      intro s a b ha hb
-      simp only [CutGraph.targetLegs, Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
-      intros
-      first
-      | exact L2 a b ha.1 hb.1 (ha.2.trans hb.2.symm)
-      | exact L2 a b (by tauto) (by tauto) (by simp_all)
+      rintro s a ⟨⟨a1, a2⟩, -⟩ b ⟨⟨b1, b2⟩, -⟩
+      exact L2 a b a1 b1 (a2.trans b2.symm)
     obtain ⟨v, hv, hpow⟩ := ctVertex_of_mem_disGraphs_two hΓ hct
     have hone : ∀ {Γ₀ : CutGraph nf}, (cutReps (Γ := Γ₀)).length = 1 → Γ ∉ labellings Γ₀ := by
       intro Γ₀ h1 hm
@@ -479,6 +478,24 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
     · rw [hg0] at h; cases h
   have hside0 : (![true, true, false, Γ.side x, Γ.side y] : Fin 5 → Bool) w0 = true := by
     rw [← H.side, hw0]; exact hf0.2
+  have hstart : ∀ i : Fin 4, w0 = i.succ → skelPrev n i = 0 := by
+    rintro i rfl
+    obtain ⟨sig, hs, -, hp, -, -, -, hall⟩ := skel_sig F i
+    have hd : Γ.g.field (Γ.g.pair h0) = .antiquark f := by rw [hD.wf.dual, hf0.1]; rfl
+    have hm := field_mem hD.wf (v := V i.succ) (by rw [H.kind]; exact hs)
+      (fun a => by rw [H.kind]; exact hp a) hw0.symm
+    have hF : Γ.g.field (Γ.g.pair h0) = .antiquark (F i) := by
+      rcases hall _ hm with h | h | ⟨h, -⟩
+      · rw [hd] at h; cases h
+      · exact h
+      · rw [hd] at h; cases h
+    have ha := H.anti i _ hw0.symm hF
+    rw [pinv] at ha
+    by_contra h0'
+    obtain ⟨k, hk⟩ := Fin.exists_succ_eq.2 h0'
+    rw [← hk] at ha
+    rw [ha, H.kind] at hT0
+    exact skelKind_succ_ne F k hT0
   have hend : ∀ i : Fin 4, n i = 0 → (![true, true, false, Γ.side x, Γ.side y] : Fin 5 → Bool) i.succ = false := by
     intro i hi
     obtain ⟨sig, hs, -, hp, hqs, -⟩ := skel_sig F i
@@ -504,8 +521,9 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
           (Γ.g.halfEdgesAt (V i.succ)).card = Multiset.card sig := by
         intro sig hs
         obtain ⟨-, -, -, hp, -⟩ := skel_sig F i
-        rw [← map_field_eq hD.wf (v := V i.succ) (by rw [H.kind]; exact hs)
-          (fun a => by rw [H.kind]; exact hp a), Multiset.card_map]
+        have e := map_field_eq hD.wf (v := V i.succ) (sig := sig) (by rw [H.kind]; exact hs)
+          (fun a => by rw [H.kind]; exact hp a)
+        rw [← e, Multiset.card_map]
         rfl
       fin_cases i <;> rw [hs _ rfl] <;> rfl
     have ht : (Γ.g.halfEdgesAt (V 0)).card ≤ 2 := by
@@ -531,8 +549,8 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
     exact ⟨⟨j, hj.trans_le hnH⟩, H.bij.injective (hv.symm.trans he)⟩
   have hnv : n = ![n 0, n 1, n 2, n 3] := by funext i; fin_cases i <;> rfl
   have hfin : IsReal n (Γ.side x) (Γ.side y) ∨ IsReal (swapNext n) (Γ.side y) (Γ.side x) := by
-    rw [hnv] at hend hn hreach hc2 ⊢
-    exact cutCount_shape _ _ _ _ w0 _ _ hside0 hend hn hreach hc2
+    rw [hnv] at hstart hend hn hreach hc2 ⊢
+    exact cutCount_shape _ _ _ _ w0 _ _ hside0 hstart hend hn hreach hc2
   -- the flavour
   have hflav : ∃ i, F i = f := by
     obtain ⟨i, rfl⟩ := Fin.exists_succ_eq.2 hw0T
@@ -570,10 +588,10 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
     obtain ⟨e1, e2, e3, e4⟩ := graph_eq f (F' 3)
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hS
     rcases hS with rfl | rfl | rfl | rfl
-    · exact .inl (e1 ▸ hm)
-    · exact .inr (.inl (e2 ▸ hm))
-    · exact .inr (.inr (.inl (e3 ▸ hm)))
-    · exact .inr (.inr (.inr (e4 ▸ hm)))
+    · rw [e1] at hm; exact .inl hm
+    · rw [e2] at hm; exact .inr (.inl hm)
+    · rw [e3] at hm; exact .inr (.inr (.inl hm))
+    · rw [e4] at hm; exact .inr (.inr (.inr hm))
   rcases hfin with h | h
   · exact finish H hF hflav h
   · refine finish (H.swap hn) (fun i k hik => ?_) ?_ h
@@ -605,6 +623,7 @@ def nbKind (Γ : CutGraph nf) (left : Bool) (φ : Bool) : Prop :=
 /-- **[P4.h13.x15]** Invariance. -/
 theorem nbKind_of_mem {Γ₀ : CutGraph nf} (h : Γ ∈ labellings Γ₀) (left φ : Bool) :
     nbKind Γ left φ ↔ nbKind Γ₀ left φ := by
+  classical
   obtain ⟨σ, -, rfl⟩ := Finset.mem_image.mp h
   unfold nbKind
   constructor
@@ -621,6 +640,13 @@ theorem nbKind_of_mem {Γ₀ : CutGraph nf} (h : Γ ∈ labellings Γ₀) (left 
     · simpa only [relabel_vtx, relabel_side] using h2
     · simpa only [relabel_field] using h3
     · simpa only [relabel_pair, relabel_vtx, relabel_kind] using h4
+
+/-- **[P4.h13.x15]** Classes with different neighbours are disjoint. -/
+theorem disjoint_of_nbKind {Γ₁ Γ₂ : CutGraph nf} (left φ : Bool) (h1 : ¬ nbKind Γ₁ left φ)
+    (h2 : nbKind Γ₂ left φ) : Disjoint (labellings Γ₁) (labellings Γ₂) := by
+  classical
+  exact Finset.disjoint_left.2 fun _ h h' =>
+    h1 ((nbKind_of_mem h _ _).1 ((nbKind_of_mem h' _ _).2 h2))
 
 /-- **[P4.h13.x15]** Values on the representatives: whether the left current is next to the left leg, and the right
 current next to the right leg. -/
@@ -639,6 +665,8 @@ theorem nbKind_real (f : Fin nf) :
   · exact ⟨(3 : Fin 12), ⟨f, rfl⟩, rfl, ⟨f, rfl⟩, rfl⟩
   · exact ⟨(4 : Fin 12), ⟨f, rfl⟩, rfl, ⟨f, rfl⟩, rfl⟩
 
+set_option maxHeartbeats 3200000 in
+set_option maxRecDepth 8192 in
 /-- **[P4.h13.x1]** The two-cut order-two DIS graphs of a quark target: the sum of the pairings is `5! 12!` times the
 sum over the four representatives. -/
 theorem sum_twoCut (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q : ℝ} (μ : ℝ) {ε : ℂ}
@@ -673,18 +701,12 @@ theorem sum_twoCut (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q
   have s3 := hsub (outerRightG f) (isDIS_real f).2.2.1 hgp (by rw [(data_outerRight f).cut]; rfl)
   have s4 := hsub (struckG f) (isDIS_real f).2.2.2 hgp (by rw [(data_struck f).cut]; rfl)
   obtain ⟨⟨a1, b1⟩, ⟨a2, b2⟩, ⟨a3, b3⟩, a4, b4⟩ := nbKind_real f
-  have d12 : Disjoint (labellings (ladderG f)) (labellings (outerLeftG f)) := Finset.disjoint_left.2
-    fun Γ h h' => b1 ((nbKind_of_mem h _ _).1 ((nbKind_of_mem h' _ _).2 b2))
-  have d13 : Disjoint (labellings (ladderG f)) (labellings (outerRightG f)) := Finset.disjoint_left.2
-    fun Γ h h' => a1 ((nbKind_of_mem h _ _).1 ((nbKind_of_mem h' _ _).2 a3))
-  have d14 : Disjoint (labellings (ladderG f)) (labellings (struckG f)) := Finset.disjoint_left.2
-    fun Γ h h' => a1 ((nbKind_of_mem h _ _).1 ((nbKind_of_mem h' _ _).2 a4))
-  have d23 : Disjoint (labellings (outerLeftG f)) (labellings (outerRightG f)) := Finset.disjoint_left.2
-    fun Γ h h' => a2 ((nbKind_of_mem h _ _).1 ((nbKind_of_mem h' _ _).2 a3))
-  have d24 : Disjoint (labellings (outerLeftG f)) (labellings (struckG f)) := Finset.disjoint_left.2
-    fun Γ h h' => a2 ((nbKind_of_mem h _ _).1 ((nbKind_of_mem h' _ _).2 a4))
-  have d34 : Disjoint (labellings (outerRightG f)) (labellings (struckG f)) := Finset.disjoint_left.2
-    fun Γ h h' => b3 ((nbKind_of_mem h _ _).1 ((nbKind_of_mem h' _ _).2 b4))
+  have d12 := disjoint_of_nbKind (Γ₁ := ladderG f) (Γ₂ := outerLeftG f) false true b1 b2
+  have d13 := disjoint_of_nbKind (Γ₁ := ladderG f) (Γ₂ := outerRightG f) true false a1 a3
+  have d14 := disjoint_of_nbKind (Γ₁ := ladderG f) (Γ₂ := struckG f) true false a1 a4
+  have d23 := disjoint_of_nbKind (Γ₁ := outerLeftG f) (Γ₂ := outerRightG f) true false a2 a3
+  have d24 := disjoint_of_nbKind (Γ₁ := outerLeftG f) (Γ₂ := struckG f) true false a2 a4
+  have d34 := disjoint_of_nbKind (Γ₁ := outerRightG f) (Γ₂ := struckG f) false true b3 b4
   have hU : (∑ Γ ∈ s, g Γ) = ∑ Γ ∈ labellings (ladderG f) ∪ (labellings (outerLeftG f) ∪
       (labellings (outerRightG f) ∪ labellings (struckG f))), g Γ := by
     symm
