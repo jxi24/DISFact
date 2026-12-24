@@ -696,12 +696,80 @@ theorem gaussTarget_holder_on (nf : ℕ) (legs : List (FieldKind nf × Bool))
         mul_le_mul_of_nonneg_left (add_le_add w1 w2) hK
     _ = _ := by ring
 
-/-- **[H3.1.b]** `gaussTarget` obeys H3 (`CollinearScaling`): support, per-leg support, momentum
+/-- **[H3.b1] The clauses of [H3] without `spacelike`** (Q-TIMELIKE, project lead 2026-12-24): support,
+per-leg support, conservation, decay and the two Hölder clauses, with the texts of [H3]. Used for the
+Gaussian targets [H3.1.d1], [H3.1.d3], whose support contains timelike momenta. -/
+structure TargetSubgraph.CollinearScalingBase {nf : ℕ} (T : TargetSubgraph nf) : Prop where
+  /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
+  `(0, 1]` of `P⁺` -/
+  support : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    0 < (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1
+  /-- per-leg support: every leg of a nonzero amplitude has `|k⁺| ≤ P⁺` (momentum conservation
+  in the infinite-momentum frame; decision 2026-12-02, B10) -/
+  leg_support : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    ∀ j, |(ks j).plus| ≤ T.Pplus
+  /-- momentum conservation: the total momentum leaving `T` on the left of the cut equals the total
+  momentum entering `T` on the right (componentwise; decision 2026-12-02, B10) -/
+  conservation : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    (∑ j with (legs.get j).2 = true, (ks j).plus) =
+        ∑ j with (legs.get j).2 = false, (ks j).plus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).minus) =
+        ∑ j with (legs.get j).2 = false, (ks j).minus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).perp) =
+        ∑ j with (legs.get j).2 = false, (ks j).perp
+  /-- decay in the leg virtualities and `k_T` on the collinear scale, faster than any power
+  (decision of the project lead, 2026-12-02, B10), with an integrable growth at small `k⁺`
+  (decision of the project lead, 2026-12-03, condition 4 option (b), marked REVISIT): one exponent
+  `η ∈ (0, 1]`, and for each leg configuration and **every** `N` a constant `C` with
+  `∏ⱼ |kⱼ⁺/P⁺|^{1−η} · |amp| ≤ C ∏ⱼ (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}`, i.e.
+  `|amp| ≤ C ∏ⱼ |kⱼ⁺/P⁺|^{η−1} (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}` away from `kⱼ⁺ = 0` -/
+  decay : ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧ ∀ legs spins colors, ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
+    (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤
+      C * T.decayWeight N ks
+  /-- Hölder continuity in the interior of the support, in collinear units (decision of the
+  project lead, 2026-12-03, B19, option (A); Collins §11.2.1): one exponent `α ∈ (0, 1]`, and for
+  every margin `δ > 0` and power `N` a constant `C` with
+  `|amp ks − amp ks'| ≤ C · dist(ks, ks')^α · (w_N(ks) + w_N(ks'))` on interior momentum-conserving
+  configurations -/
+  holder : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ, ∃ C : ℝ,
+    ∀ ks ks', T.InteriorConserving δ legs ks → T.InteriorConserving δ legs ks' →
+      ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
+        C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+  /-- Hölder continuity across zero gluon plus momentum (decision of the project lead, 2026-12-18,
+  B82, option (A′)): the same estimate, two-sided and with no jump at `kᵢ⁺ = 0`, for pairs of
+  configurations in the gluon-endpoint neighbourhood [H3.d3g] of a gluon leg `i` (the zero-plus
+  configuration itself included) -/
+  holder_gluon : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ,
+    ∃ C : ℝ, ∀ (i : Fin legs.length) ks ks', T.GluonEndpointConserving δ legs i ks →
+      T.GluonEndpointConserving δ legs i ks' →
+      ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
+        C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+
+/-- **[H3.b2]** H3 contains the clauses [H3.b1]. -/
+theorem TargetSubgraph.CollinearScaling.toBase {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScaling) : T.CollinearScalingBase :=
+  ⟨hT.support, hT.leg_support, hT.conservation, hT.decay, hT.holder, hT.holder_gluon⟩
+
+/-- **[H3.b3]** The clauses [H3.b1] and `spacelike` give H3. -/
+theorem TargetSubgraph.CollinearScalingBase.toCollinearScaling {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScalingBase)
+    (hs : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+      LC.dot
+        ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
+          ∑ j with (legs.get j).2 = true, (ks j).perp⟩
+        ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
+          ∑ j with (legs.get j).2 = true, (ks j).perp⟩ ≤ 0) : T.CollinearScaling :=
+  ⟨hT.support, hT.leg_support, hT.conservation, hT.decay, hT.holder, hT.holder_gluon, hs⟩
+
+/-- **[H3.1.b]** `gaussTarget` obeys the clauses [H3.b1] of H3 (all but `spacelike`; old → new, Q-TIMELIKE,
+project lead 2026-12-24: `CollinearScaling` → `CollinearScalingBase`, since its support contains timelike
+momenta): support, per-leg support, momentum
 conservation, decay faster than any power with `η = 1` and `C = (2^M e ⌈M⌉!)^{#legs}`,
 `M = max N 0` ([H3.1.c9]; condition 4 option (b), 2026-12-03), and Hölder continuity in the
 interior of the support with exponent `α = 1` and `C = 2 (2 e ⌈M + 1⌉!)^{#legs} (2^M)^{#legs}`
 ([H3.1.c7]; decision B19, option (A), 2026-12-03). -/
-theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScaling where
+theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScalingBase where
   support legs ks spins colors h := by
     simp only [gaussTarget] at h ⊢
     split_ifs at h with hc
@@ -758,21 +826,6 @@ theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScal
       fun _ ⟨_, _, h1, h2, h3, _, h4⟩ => ⟨h1, h2, h3, h4⟩
     exact ⟨C, fun i ks ks' h h' => hC ks ks' ⟨i, h⟩ ⟨i, h'⟩⟩⟩
 
-/-- **[H3.1] H3 is not vacuous:** some target subgraph with a nonzero two-quark amplitude
-satisfies collinear scaling, including per-leg support, momentum conservation and decay faster
-than any power, and Hölder continuity in the interior of the support (witness [H3.1.d1]
-`gaussTarget`). -/
-theorem exists_collinearScaling_nontrivial (nf : ℕ) (f : Fin nf) :
-    ∃ T : TargetSubgraph nf, T.CollinearScaling ∧
-      ∃ ks spins colors, T.amp [(.quark f, true), (.antiquark f, false)] ks spins colors ≠ 0 := by
-  refine ⟨gaussTarget nf, gaussTarget_collinearScaling nf, ![⟨1, 0, 0⟩, ⟨1, 0, 0⟩],
-    Fin.cons (0 : Fin 4) (Fin.cons (0 : Fin 4) finZeroElim),
-    Fin.cons (0 : Fin 3) (Fin.cons (0 : Fin 3) finZeroElim), ?_⟩
-  simp only [gaussTarget]
-  split_ifs with hc
-  · exact Complex.ofReal_ne_zero.2 (Finset.prod_pos fun j _ => Real.exp_pos _).ne'
-  · exact absurd (by simp [Finset.sum_filter, Fin.sum_univ_two, Fin.forall_fin_two, gaussLegs_quarkPair]) hc
-
 /-! ### Joint non-vacuity: a quark-only witness (decision of the project lead, 2026-12-03)
 
 The main theorems are non-vacuous only if one target satisfies H3, H1 finiteness, H4 and H5 at
@@ -811,16 +864,16 @@ def TargetSubgraph.mulWeight {nf : ℕ} (T : TargetSubgraph nf)
     amp := fun legs ks spins colors => w legs spins colors * T.amp legs ks spins colors
     amp_exchange := T.weighted_amp_exchange _ hw }
 
-/-- **[H3.2] H3 is preserved by a bounded momentum-independent weight:** if `T` obeys H3 and
-`w` is permutation-invariant with `‖w‖ ≤ B`, then the reweighted target obeys H3 with the same
+/-- **[H3.2.b] The clauses [H3.b1] are preserved by a bounded momentum-independent weight:** if `T` obeys them and
+`w` is permutation-invariant with `‖w‖ ≤ B`, then the reweighted target obeys them with the same
 exponents `η` and `α` and constants multiplied by `B`. -/
-theorem TargetSubgraph.CollinearScaling.mulWeight {nf : ℕ} {T : TargetSubgraph nf}
-    (hT : T.CollinearScaling)
+theorem TargetSubgraph.CollinearScalingBase.mulWeight {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScalingBase)
     (w : (legs : List (FieldKind nf × Bool)) → ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
       ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ)
     (hw : TargetLegAmplitude.ExchangeLaw (fun legs _ => w legs) (fun _ => 1))
     {B : ℝ} (hB0 : 0 ≤ B) (hB : ∀ legs spins colors, ‖w legs spins colors‖ ≤ B) :
-    (T.mulWeight w hw).CollinearScaling where
+    (T.mulWeight w hw).CollinearScalingBase where
   support legs ks spins colors h := hT.support legs ks spins colors (right_ne_zero_of_mul h)
   leg_support legs ks spins colors h := hT.leg_support legs ks spins colors (right_ne_zero_of_mul h)
   conservation legs ks spins colors h :=
@@ -873,6 +926,19 @@ theorem TargetSubgraph.CollinearScaling.mulWeight {nf : ℕ} {T : TargetSubgraph
           mul_le_mul (hB legs spins colors) h1 (norm_nonneg _) hB0
       _ = B * C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks') := by
           ring
+
+/-- **[H3.2] H3 is preserved by a bounded momentum-independent weight:** if `T` obeys H3 and
+`w` is permutation-invariant with `‖w‖ ≤ B`, then the reweighted target obeys H3 with the same
+exponents `η` and `α` and constants multiplied by `B`. -/
+theorem TargetSubgraph.CollinearScaling.mulWeight {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScaling)
+    (w : (legs : List (FieldKind nf × Bool)) → ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
+      ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ)
+    (hw : TargetLegAmplitude.ExchangeLaw (fun legs _ => w legs) (fun _ => 1))
+    {B : ℝ} (hB0 : 0 ≤ B) (hB : ∀ legs spins colors, ‖w legs spins colors‖ ≤ B) :
+    (T.mulWeight w hw).CollinearScaling :=
+  (hT.toBase.mulWeight w hw hB0 hB).toCollinearScaling fun legs ks spins colors h =>
+    hT.spacelike legs ks spins colors (right_ne_zero_of_mul h)
 
 /-- **[H3.1.d2] Weight of the quark-only witness** for flavor `f`: on the leg pair
 `[(.quark f, true), (.antiquark f, false)]` it is `(γ⁻)_{ij} δ_{cc'}`, the leading-twist Dirac
@@ -928,9 +994,11 @@ amplitude, `(γ⁻)_{ij} δ_{cc'} exp(−(|k⁻| + |k_T|²))` on the support. -/
 noncomputable def gaussQuarkTarget (nf : ℕ) (f : Fin nf) : TargetSubgraph nf :=
   (gaussTarget nf).mulWeight (quarkPairWeight f) (quarkPairWeight_exchange f)
 
-/-- **[H3.1.e]** The quark-only witness obeys H3 ([H3.2] with [H3.1.b] and [H3.1.c11]). -/
+/-- **[H3.1.e]** The quark-only Gaussian obeys the clauses [H3.b1] of H3 ([H3.2.b] with [H3.1.b] and
+[H3.1.c11]). Old → new (Q-TIMELIKE, project lead 2026-12-24): `CollinearScaling` →
+`CollinearScalingBase`; its support contains timelike momenta. -/
 theorem gaussQuarkTarget_collinearScaling (nf : ℕ) (f : Fin nf) :
-    (gaussQuarkTarget nf f).CollinearScaling :=
+    (gaussQuarkTarget nf f).CollinearScalingBase :=
   (gaussTarget_collinearScaling nf).mulWeight _ (quarkPairWeight_exchange f)
     (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
     (norm_quarkPairWeight_le f)
@@ -970,13 +1038,5 @@ theorem gaussQuarkTarget_treeQuarkDensity (nf : ℕ) (f : Fin nf) :
   simp only [TargetSubgraph.treeQuarkDensity, hamp, Finset.sum_const, Finset.card_univ,
     Fintype.card_fin, trace_half_gammaPlus_mul_gammaMinus, nsmul_eq_mul]
   norm_num
-
-/-- **[H3.1.g] Quark-only witness, summary:** for every flavor `f` there is a target obeying H3
-whose only nonzero amplitude is the flavor-`f` quark pair and whose tree-level quark density is
-nonzero. It is the intended witness of the joint statement [P5.V]. -/
-theorem exists_collinearScaling_quarkDensity_ne_zero (nf : ℕ) (f : Fin nf) :
-    ∃ T : TargetSubgraph nf, T.CollinearScaling ∧ ∃ k, T.treeQuarkDensity f k ≠ 0 :=
-  ⟨gaussQuarkTarget nf f, gaussQuarkTarget_collinearScaling nf f, ⟨1 / 2, 0, 0⟩, by
-    rw [gaussQuarkTarget_treeQuarkDensity]; norm_num⟩
 
 end DISFact
