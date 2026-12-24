@@ -49,7 +49,12 @@ theorem selfEnergyCutLeft_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
   exact
-  { wf :=
+  { no_target_leg := CutGraph.noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
+      (l := (5 : Fin 12)) (l' := (7 : Fin 12)) (m := (4 : Fin 12)) (by simp)
+      (by intro v hv; fin_cases v <;> simp [CutGraph.LegVertexOK] at hv ⊢) (by simp) (by simp)
+      rfl rfl rfl rfl (by simp) (by simp) (by simp [CutGraph.LegVertexOK])
+      (by simp [CutGraph.LegVertexOK])
+    wf :=
       { no_external := by intro h; fin_cases h <;> simp
         dual := by intro h; fin_cases h <;> rfl
         no_target_selfloop := by intro h; fin_cases h <;> simp
@@ -71,10 +76,6 @@ theorem selfEnergyCutLeft_mem_disGraphs (f : Fin nf) :
     no_eikonal := by intro v; fin_cases v <;> simp
     no_pdfOp := by intro v a; fin_cases v <;> simp
     cut_ok := by intro h _; fin_cases h <;> trivial
-    no_target_leg := fun X hX => by
-      obtain ⟨h, hh, ht⟩ := hX.target_line
-      have hv := hX.vertex_ok _ hh
-      fin_cases h <;> simp_all [CutGraph.LegVertexOK]
     target_side := by intro v hv; fin_cases v <;> simp_all
     target_cut := by
       intro v hv s; fin_cases v <;> simp at hv
@@ -95,7 +96,12 @@ theorem selfEnergyCutRight_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
   exact
-  { wf :=
+  { no_target_leg := CutGraph.noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
+      (l := (5 : Fin 12)) (l' := (7 : Fin 12)) (m := (4 : Fin 12)) (by simp)
+      (by intro v hv; fin_cases v <;> simp [CutGraph.LegVertexOK] at hv ⊢) (by simp) (by simp)
+      rfl rfl rfl rfl (by simp) (by simp) (by simp [CutGraph.LegVertexOK])
+      (by simp [CutGraph.LegVertexOK])
+    wf :=
       { no_external := by intro h; fin_cases h <;> simp
         dual := by intro h; fin_cases h <;> rfl
         no_target_selfloop := by intro h; fin_cases h <;> simp
@@ -117,10 +123,6 @@ theorem selfEnergyCutRight_mem_disGraphs (f : Fin nf) :
     no_eikonal := by intro v; fin_cases v <;> simp
     no_pdfOp := by intro v a; fin_cases v <;> simp
     cut_ok := by intro h _; fin_cases h <;> trivial
-    no_target_leg := fun X hX => by
-      obtain ⟨h, hh, ht⟩ := hX.target_line
-      have hv := hX.vertex_ok _ hh
-      fin_cases h <;> simp_all [CutGraph.LegVertexOK]
     target_side := by intro v hv; fin_cases v <;> simp_all
     target_cut := by
       intro v hv s; fin_cases v <;> simp at hv
@@ -649,12 +651,10 @@ theorem antiSelfEnergyCutLeft_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     selfEnergyCutLeft_mem_disGraphs f : (selfEnergyCutLeft f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_, no_target_leg := ?_ }, h.2⟩
-  rotate_left 2
-  · intro X hX
-    obtain ⟨h, hh, ht⟩ := hX.target_line
-    have hv := hX.vertex_ok _ hh
-    fin_cases h <;> simp_all [CutGraph.LegVertexOK]
+  refine ⟨{ h.1 with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.1.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl
@@ -681,12 +681,10 @@ theorem antiSelfEnergyCutRight_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     selfEnergyCutRight_mem_disGraphs f : (selfEnergyCutRight f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_, no_target_leg := ?_ }, h.2⟩
-  rotate_left 2
-  · intro X hX
-    obtain ⟨h, hh, ht⟩ := hX.target_line
-    have hv := hX.vertex_ok _ hh
-    fin_cases h <;> simp_all [CutGraph.LegVertexOK]
+  refine ⟨{ h.1 with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.1.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl

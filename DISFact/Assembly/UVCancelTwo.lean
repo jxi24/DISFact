@@ -91,6 +91,50 @@ theorem uvSubtraction_congr_of_tendsto {F G : ℂ → ℝ → ℂ} {L A : ℂ �
     simp only [uvCompensator, hcF, hcG]
   simp only [uvSubtraction, hlF, hlG, hcF, hcG, hC]
 
+/-- **[R.15a.3.p3.h5d] `Re ε < 1` form** (B62 "After #194", decided by lead: (A)): with the
+three limits only for `Re ε < 1` (an open set around `0`), the compensator `∂_ε A_ε|_{ε=0}` still
+agrees, so the subtraction terms agree at every `ε` with `Re ε < 1`. -/
+theorem uvSubtraction_congr_of_tendsto_re_lt_one {F G : ℂ → ℝ → ℂ} {L A : ℂ → ℂ}
+    (hL : ∀ ε : ℂ, ε.re < 1 → Tendsto (F ε) atTop (𝓝 (L ε)))
+    (hA : ∀ ε : ℂ, ε.re < 1 → Tendsto (fun t : ℝ => (t : ℂ) * (F ε t - L ε)) atTop (𝓝 (A ε)))
+    (hFG : ∀ ε : ℂ, ε.re < 1 → Tendsto (fun t : ℝ => (t : ℂ) * (F ε t - G ε t)) atTop (𝓝 0))
+    (μ : ℝ) {ε : ℂ} (hε : ε.re < 1) (t : ℝ) :
+    uvSubtraction F μ ε t = uvSubtraction G μ ε t := by
+  have hinv : Tendsto (fun t : ℝ => ((t : ℂ))⁻¹) atTop (𝓝 0) := by
+    have h := (Complex.continuous_ofReal.tendsto 0).comp (tendsto_inv_atTop_zero (𝕜 := ℝ))
+    simpa [Function.comp_def] using h
+  have hG : ∀ e : ℂ, e.re < 1 → Tendsto (G e) atTop (𝓝 (L e)) := by
+    intro e he
+    have h0 : Tendsto (fun t : ℝ => F e t - G e t) atTop (𝓝 0) := by
+      have h := hinv.mul (hFG e he)
+      rw [zero_mul] at h
+      refine h.congr' ?_
+      filter_upwards [eventually_ne_atTop 0] with t ht
+      have : (t : ℂ) ≠ 0 := by exact_mod_cast ht
+      field_simp
+    simpa using (hL e he).sub h0
+  have hGA : ∀ e : ℂ, e.re < 1 →
+      Tendsto (fun t : ℝ => (t : ℂ) * (G e t - L e)) atTop (𝓝 (A e)) := by
+    intro e he
+    have h := (hA e he).sub (hFG e he)
+    rw [sub_zero] at h
+    exact h.congr fun t => by ring
+  have hlF : ∀ e : ℂ, e.re < 1 → uvLead (F e) = L e := fun e he => (hL e he).limUnder_eq
+  have hlG : ∀ e : ℂ, e.re < 1 → uvLead (G e) = L e := fun e he => (hG e he).limUnder_eq
+  have hcF : ∀ e : ℂ, e.re < 1 → uvLogCoeff (F e) = A e := fun e he => by
+    rw [uvLogCoeff, hlF e he]; exact (hA e he).limUnder_eq
+  have hcG : ∀ e : ℂ, e.re < 1 → uvLogCoeff (G e) = A e := fun e he => by
+    rw [uvLogCoeff, hlG e he]; exact (hGA e he).limUnder_eq
+  have hU : ∀ᶠ e in 𝓝 (0 : ℂ), e.re < 1 :=
+    (isOpen_lt Complex.continuous_re continuous_const).mem_nhds (by simp)
+  have hC : uvCompensator F = uvCompensator G := by
+    simp only [uvCompensator]
+    refine Filter.EventuallyEq.deriv_eq ?_
+    filter_upwards [hU] with e he
+    rw [hcF e he, hcG e he]
+  have h0 : (0 : ℂ).re < 1 := by simp
+  simp only [uvSubtraction, hlF ε hε, hlG ε hε, hcF 0 h0, hcG 0 h0, hC]
+
 /-- **[R.15a.3.p3.h5e] Congruence of one UV subtraction value by UV coefficients:** two terms of
 the same graph with the same scale `μ` and pinned plus components [GE.E31a], whose [GE.E30a] inputs
 on loop `u` have, at every `ℓ`, the same UV coefficients in the sense of [R.15a.3.p3.h5d], have the

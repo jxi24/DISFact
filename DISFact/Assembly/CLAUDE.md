@@ -4,7 +4,7 @@ Look things up in the `INDEX.md` of each folder (all small: 7, 41, 27, 8 declara
 
 ## Assembly (ch. 8)
 - `Coefficient.lean` [A.1–A.3]: `coeff` (TODO-def), `coeff_regular`, `coeff_zero_gluon`.
-- `Factorize.lean`: `regionTermValue` [P4.d1], `F_eq_remainder_add_regionTerms` [R.15] (restated, B12),
+- `FactorizeRemainder.lean`: `regionTermValue` [P4.d1], first part of [R.15a.3]. `Factorize.lean`: `F_eq_remainder_add_regionTerms` [R.15] (restated, B12),
   `tendsto_sum_regionTermValue` [P4], `oneLoop_bound_of_R15_P4_P3` [P5.1a]. `DISFact/Main.lean`: `dis_factorization`
   [P5], `dis_factorization_feynmanGauge` [P5.F], `dis_factorization_oneLoop` [P5.1] (the milestone).
 

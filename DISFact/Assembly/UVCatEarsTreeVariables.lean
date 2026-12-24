@@ -76,7 +76,7 @@ theorem termEvalAt_base_of_noCut (k : Kin nf) (R : MomentumRouting Γ)
     termEvalAt (Term.base k R) ℓ η = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
       ∫ m : Fin Γ.g.loops → ℝ, preIntegrand (Term.base k R) (freeAllMinus ℓ m) η := by
   haveI : IsEmpty (Fin (cutReps (Γ := Γ)).length) := by rw [hc, List.length_nil]; infer_instance
-  have hs : solveLoops (Term.base k R) = [] := by simp [solveLoops_of_noCut _ hc]
+  have hs : solveLoops (Term.base k R) = [] := solveLoops_of_noCut _ hc
   have hcl : ∀ j, cutLoop (Term.base k R) j = false := fun j => by simp [cutLoop, hs]
   have hJ : cutJacMinus (Term.base k R) ℓ = 1 := by
     simp [cutJacMinus, Matrix.det_isEmpty]
