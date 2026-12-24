@@ -441,6 +441,9 @@ import DISFact.Assembly.UVStruckForm
 import DISFact.Assembly.UVStruckFour
 import DISFact.Assembly.UVStruckInput
 import DISFact.Assembly.UVStruckKernel
+import DISFact.Assembly.UVStruckLabelGraph
+import DISFact.Assembly.UVStruckLabelRes
+import DISFact.Assembly.UVStruckLabelTerm
 import DISFact.Assembly.UVStruckLeft
 import DISFact.Assembly.UVStruckLeftExact
 import DISFact.Assembly.UVStruckLeftHard

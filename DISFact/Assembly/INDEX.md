@@ -4445,6 +4445,27 @@ R.15a.3.p3.s05 | DISFact.GE.uvBarInput_of_pole | UVStruckKernel.lean:226 | `η �
 R.15a.3.p3.s06 | DISFact.GE.uvLogCoeff_struckLoop | UVStruckKernel.lean:261 | `A₀` of the struck-line loop , `0 < l⁻ < P⁻`
 R.15a.3.p3.s07 | DISFact.GE.uvLogCoeff_struckLoop_outside | UVStruckKernel.lean:371 | Outside `0 < l⁻ < P⁻` the loop does not see `v`, so `A₀ = 0`
 R.15a.3.p3.s08 | DISFact.GE.integral_uvLogCoeff_struckLoop | UVStruckKernel.lean:382 | The `l⁻` integral of `A₀` of the struck-line loop
+R.15a.3.p3.s130 | DISFact.preIntegrandD_withRes_unrelabel | UVStruckLabelGraph.lean:20 | `hpre` for residue terms of the class [R.15a.3.p2.v64], pair projection on th...
+R.15a.3.p3.s131 | DISFact.StruckLab | UVStruckLabelGraph.lean:36 | What the value of a virtual cut of the struck line reads of a graph
+R.15a.3.p3.s132 | DISFact.StruckLab.labellings | UVStruckLabelGraph.lean:61 | The UV value of every labelling from the value on the graph itself, for the r...
+R.15a.3.p3.s133 | DISFact.seG | UVStruckLabelGraph.lean:107 | Common form of the four virtual cuts of the struck line
+R.15a.3.p3.s133 | DISFact.seStruck_eq | UVStruckLabelGraph.lean:113 | The four graphs [R.15a.3.p3.s150]
+R.15a.3.p3.s134 | DISFact.seG_chain | UVStruckLabelGraph.lean:117 | The chain of the four graphs, with its gluon line `6`–`9` (as [R.15a.3.p2.v60])
+R.15a.3.p3.s135 | DISFact.seG_region | UVStruckLabelGraph.lean:159 | `{0}` is the only region of the four graphs
+R.15a.3.p3.s65 | DISFact.GE.quarkLineD_unrelabel_res | UVStruckLabelRes.lean:18 | The quark line [GE.E22] of any term transports
+R.15a.3.p3.s66 | DISFact.GE.quarkLineMat_unrelabel_res | UVStruckLabelRes.lean:35 | The line matrix [GE.E10a] of any term transports
+R.15a.3.p3.s67 | DISFact.GE.chainElemsD_rel_res | UVStruckLabelRes.lean:49 | The chain factors [GE.E24f] transport (as [R.15a.3.p2.v59p])
+R.15a.3.p3.s69 | DISFact.GE.chainMats_unrelabel_res | UVStruckLabelRes.lean:97 | The chain matrix [GE.E24l] and the matrix of its hard part [GE.E24x] transpor...
+R.15a.3.p3.s70 | DISFact.GE.preIntegrandD_unrelabel_res | UVStruckLabelRes.lean:132 | The pre-integrand [GE.E26] of an unprojected term transports (as [R.15a.3.p2....
+R.15a.3.p3.s66 | DISFact.GE.pairSpinFactor_unrelabel_res | UVStruckLabelRes.lean:193 | The spin part of the pair projection [GE.E24v] transports (as [R.15a.3.p2i.r1...
+R.15a.3.p3.s71 | DISFact.GE.preIntegrandPPT_unrelabel_res | UVStruckLabelRes.lean:204 | The target-line pre-integrand [GE.E26d] transports (as [R.15a.3.p2.v61c])
+R.15a.3.p3.s71 | DISFact.GE.preIntegrandD_unrelabel_res_pair | UVStruckLabelRes.lean:256 | The pre-integrand of a term with a pair projection on the target lines transp...
+R.15a.3.p3.s72 | DISFact.vertexLegs_relabel | UVStruckLabelTerm.lean:23 | The legs of a quark-gluon vertex in the relabelled graph
+R.15a.3.p3.s72 | DISFact.struckGraph_relabel | UVStruckLabelTerm.lean:39 | A relabelled struck-line graph is a struck-line graph [P5.V.d2]
+R.15a.3.p3.s73 | DISFact.struckSE_of_basis | UVStruckLabelTerm.lean:88 | The residue term [GE.E27s] on a `StruckBasis`, for any struck-line graph
+R.15a.3.p3.s73 | DISFact.struckSE_unrelabel | UVStruckLabelTerm.lean:101 | The residue term commutes with the pull-back
+R.15a.3.p3.s74 | DISFact.termUVValueD_unrelabel_struck | UVStruckLabelTerm.lean:133 | The UV value of a term with a residue term transports (as [R.15a.3.p2.v56], o...
+R.15a.3.p3.s75 | DISFact.remainderUVValueDAt_eq_two | UVStruckLabelTerm.lean:163 | With one region the remainder is `Γ − T₀Γ`; on an on-shell insertion both val...
 R.15a.3.p3.s18 | DISFact.slash_components | UVStruckLeft.lean:21 | The slashed momentum in light-cone components
 R.15a.3.p3.s18 | DISFact.slashCoeff | UVStruckLeft.lean:32 | The coefficients of a linear functional of `k̸` in light-cone components
 R.15a.3.p3.s18 | DISFact.slashCoeff_apply | UVStruckLeft.lean:37 | 
