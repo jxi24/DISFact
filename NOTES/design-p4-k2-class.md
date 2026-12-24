@@ -121,7 +121,10 @@ The PDF ladder [P4.h11.d2] has the vertices and the pairing of the DIS ladder; t
 | P4.h10.s, .r | sum over classes, regions = contents | proved |
 | P4.h11.d2, .a1–.a6 | PDF ladder, in `pdfGraphs`, number of labellings | proved |
 | P4.h11.b1–.b4 | `{T,x,y}` is the region with 3 vertices, `C_R = T_R` | proved |
-| P4.h11.c1 | relabelling invariance of `T_{T,x,y}` | TODO |
+| P4.h11.b5 | `limCont (C w) = C limCont w`; only `Re ε < 0` is needed | proved |
+| P4.h11.c0a, .c0b | both values as a continued limit of [GE.E29n] integrals | proved |
+| P4.h11.c1a–.c1f | every labelling: loop coordinates are the gluon or a target leg, never the cut quark line | proved |
+| P4.h11.c1 | relabelling invariance of `T_{T,x,y}`; missing: `hardShape`, transport of the term, change of variables | TODO |
 | P4.h11.c2 | relabelling invariance of the PDF ladder | TODO |
 | P4.h11.c3 | representatives: `T_{T,x,y}` = weight × Born × PDF ladder | TODO |
 | P4.h11.c | class sum of the ladder | proved from c1–c3 |

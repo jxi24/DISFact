@@ -37,3 +37,8 @@
   - **(C)** Leave everything and add H5 to [P4]. No new physics input, but the k = 2 proofs must derive "no pinch" from the failure of integrability.
 
   **Recommendation: (A).** It matches the physics, and it also removes the ring singularities of B15 on target legs. Not checked: gluon legs, and rungs at `k > 2`.
+
+  **Lead decision (2026-12-24): option (A), on the total momentum.** New clause of H3 `CollinearScaling`: if the amplitude is nonzero, the total momentum
+  leaving `T` on the left of the cut (the sum over the legs with `(legs.get j).2 = true`, as in `support` and `conservation`) has square `≤ 0`. Not leg by leg:
+  with several target legs a single leg may be timelike even for a stable target. For two-leg amplitudes, quark, antiquark or gluon, the two forms agree by
+  `conservation`. Physical reason: a stable target with spectator mass `M_X ≥ M`. The H3.1 witness `gaussQuarkTarget` is replaced by `spacelikeQuarkTarget`.
