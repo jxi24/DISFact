@@ -312,6 +312,7 @@ theorem length_cutReps_of_mem {Γ₀ : CutGraph nf} (h : Γ ∈ labellings Γ₀
   exact (cutReps_relabel_perm (Γ := Γ₀) (σV := σ.1) (σH := σ.2)).length_eq.trans (List.length_map ..)
 
 set_option maxHeartbeats 6400000 in
+set_option maxRecDepth 16384 in
 /-- **[P4.h13.x13] Two-cut graphs of a quark target with an open chain** are the labellings of the four
 representatives. -/
 theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ := Γ)).length = 2) {f : Fin nf}
@@ -585,13 +586,14 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
       rw [hfl, hj, hs]; exact H'
     have hm := mem_labellings_of_hasSkel hwf hD.wf H₀ H''
     rw [hF2] at hm
+    have key : ∀ {G G' : CutGraph nf}, G = G' → Γ ∈ labellings G → Γ ∈ labellings G' := fun h m => h ▸ m
     obtain ⟨e1, e2, e3, e4⟩ := graph_eq f (F' 3)
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hS
     rcases hS with rfl | rfl | rfl | rfl
-    · rw [e1] at hm; exact .inl hm
-    · rw [e2] at hm; exact .inr (.inl hm)
-    · rw [e3] at hm; exact .inr (.inr (.inl hm))
-    · rw [e4] at hm; exact .inr (.inr (.inr hm))
+    · exact .inl (key e1 hm)
+    · exact .inr (.inl (key e2 hm))
+    · exact .inr (.inr (.inl (key e3 hm)))
+    · exact .inr (.inr (.inr (key e4 hm)))
   rcases hfin with h | h
   · exact finish H hF hflav h
   · refine finish (H.swap hn) (fun i k hik => ?_) ?_ h
@@ -727,6 +729,7 @@ theorem sum_twoCut (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q
         rw [dite_eq_left hQ, ite_eq_right fun h => hl h.2]
     change FR.pair _ φ = 0
     rw [hval Γ hg, hz]
+    change FR.pair (⟨0, 0, 0⟩ : CoeffFn) φ = 0
     simp [FR.pair]
   have hcl : ∀ Γ₀ : CutGraph th.nf, (labellings Γ₀).card = Nat.factorial 5 * Nat.factorial 12 →
       (∀ σV σH, g (Γ₀.relabel σV σH) = g Γ₀) →
