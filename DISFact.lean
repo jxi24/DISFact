@@ -26,6 +26,8 @@ import DISFact.DimReg.SplitIsotropic
 import DISFact.DimReg.SplitLebesgue
 import DISFact.DimReg.LebesgueProof
 import DISFact.DimReg.LebesgueProofIR
+import DISFact.DimReg.LebesgueProofInf
+import DISFact.DimReg.LebesgueProofInfGen
 import DISFact.DimReg.LebesgueProofMargin
 import DISFact.DimReg.LebesgueProofTail
 import DISFact.DimReg.SplitNeg
