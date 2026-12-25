@@ -82,7 +82,8 @@ theorem preIntegrandD_ctQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
       (fun v => (ctQuarkLeft f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl : closedFermionLoops (Γ := ctQuarkLeft f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hi : innerGluonReps (Γ := ctQuarkLeft f) = [] := by
     simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ]
@@ -219,7 +220,8 @@ theorem preIntegrandD_ctQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
       (fun v => (ctQuarkRight f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl : closedFermionLoops (Γ := ctQuarkRight f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hi : innerGluonReps (Γ := ctQuarkRight f) = [] := by
     simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ]

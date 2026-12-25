@@ -196,10 +196,9 @@ theorem numerator_uncut_unrelabel {f : Fin nf} {p : Fin 12 → Fin 12} {hp : ∀
       [h1, h2, h3, h4] fun h hh => goodVtx_real D.p8 D.p11 h (D.off h hh).1 (D.off h hh).2
     have h := hL.map (List.map (setLab (r' : ℕ)))
     exact e ▸ h
-  have hz := closedFermionLoops_zero (G := realG f p hp s s) D.acyc
-  have hz' := closedFermionLoops_zero (acyclic_relabel (σV := σV) (σH := σH)
-    (fun v g => slots_real v (.quark g)) D.acyc)
-  rw [quarkDISNumerator_eq_uncut _ H η d hoc' hgr' hgt' hL', quarkDISNumerator_eq_uncut _ _ η d hoc hgr hgt hL, hz, hz']
+  have hz' := closedFermionLoops_relabel_of_acyclic σV σH (acyclic_relabel (σV := σV) (σH := σH)
+    (fun v g => slots_real v (.quark g)) D.acyc) D.acyc
+  rw [quarkDISNumerator_eq_uncut _ H η d hoc' hgr' hgt' hL', quarkDISNumerator_eq_uncut _ _ η d hoc hgr hgt hL, hz']
   have e4 : ((realG f p hp s s).relabel σV σH).g.pair (σH h4) = σH (1 : Fin 12) :=
     (relabel_pair _ σV σH _).trans (congrArg σH D.p4)
   have e4' : (realG f p hp s s).g.pair h4 = (1 : Fin 12) := D.p4

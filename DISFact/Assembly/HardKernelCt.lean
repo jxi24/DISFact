@@ -613,7 +613,8 @@ theorem endpoint_ctCurrentLeft (R : MomentumRouting (ctCurrentLeft f)) :
   · simp (config := {decide := true}) [openChain, hList, walkQuark, nextQuark, findField,
       List.finRange_succ, List.find?, List.filter, ht, disTerm, Term.base, disKin]
   · simp (config := {decide := true}) [gluonReps, List.finRange_succ]
-  · simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+  · refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
   · refine quarkContraction_line t f (by simp) (fun h => by fin_cases h <;> simp)
       (fun h => by fin_cases h <;> simp) (fun σ hσ => ?_) (fun σ hσ => ?_)
@@ -694,7 +695,8 @@ theorem endpoint_ctCurrentRight (R : MomentumRouting (ctCurrentRight f)) :
   · simp (config := {decide := true}) [openChain, hList, walkQuark, nextQuark, findField,
       List.finRange_succ, List.find?, List.filter, ht, disTerm, Term.base, disKin]
   · simp (config := {decide := true}) [gluonReps, List.finRange_succ]
-  · simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+  · refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
   · refine quarkContraction_line t f (by simp) (fun h => by fin_cases h <;> simp)
       (fun h => by fin_cases h <;> simp) (fun σ hσ => ?_) (fun σ hσ => ?_)
@@ -830,7 +832,8 @@ theorem endpoint_ctCutLeft (R : MomentumRouting (ctCutLeft f)) :
   · simp (config := {decide := true}) [openChain, hList, walkQuark, nextQuark, findField,
       List.finRange_succ, List.find?, List.filter, ht0, disTerm, Term.base, disKin, Term.withRes]
   · simp (config := {decide := true}) [gluonReps, List.finRange_succ]
-  · simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+  · refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
   · refine quarkContraction_line (t0.withRes r) f (by simp) (fun h => by fin_cases h <;> simp)
       (fun h => by fin_cases h <;> simp) (fun σ hσ => ?_) (fun σ hσ => ?_)
@@ -1005,7 +1008,8 @@ theorem endpoint_ctCutRight (R : MomentumRouting (ctCutRightG f)) :
   · simp (config := {decide := true}) [openChain, hList, walkQuark, nextQuark, findField,
       List.finRange_succ, List.find?, List.filter, ht0, disTerm, Term.base, disKin, Term.withRes]
   · simp (config := {decide := true}) [gluonReps, List.finRange_succ]
-  · simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+  · refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
   · refine quarkContraction_line (t0.withRes r) f (by simp) (fun h => by fin_cases h <;> simp)
       (fun h => by fin_cases h <;> simp) (fun σ hσ => ?_) (fun σ hσ => ?_)

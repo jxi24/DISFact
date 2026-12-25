@@ -149,7 +149,8 @@ theorem numerator_vertexR (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none) (h
   have hgr : gluonReps (Γ := vertexRG f) = [(8 : Fin 12)] := by
     simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   have hcl : closedFermionLoops (Γ := vertexRG f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
   obtain ⟨e1, e2, hgt⟩ := gluonTermsD_uncut t H η (h := (8 : Fin 12)) rfl (fun _ => rfl) hG
   have hsq : sqD t H (8 : Fin 12) = (lam : ℝ) := by

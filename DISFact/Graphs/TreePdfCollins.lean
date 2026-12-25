@@ -1,5 +1,6 @@
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.RelabelValue
+import DISFact.Graphs.QuarkReturns
 import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.GraphExprExamples
 import DISFact.Regions.Hypotheses
@@ -454,7 +455,8 @@ theorem preIntegrandD_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : �
       (fun v => (pdfTree (.quark f)).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]
   have hcl : closedFermionLoops (Γ := pdfTree (.quark f)) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark, nextQuark]
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, List.finRange_succ, walkQuark, nextQuark]
   have he : eikLinesD (Term.base k R) H η = 1 := by
     simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
       Parton.toField, FieldKind.dual]
@@ -695,7 +697,8 @@ theorem preIntegrandD_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ
       (fun v => (pdfTree (.antiquark f)).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]
   have hcl : closedFermionLoops (Γ := pdfTree (.antiquark f)) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark, nextQuark]
+    refine closedFermionLoops_of_uncut (a := true) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, List.finRange_succ, walkQuark, nextQuark]
   have he : eikLinesD (Term.base k R) H η = 1 := by
     simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
       Parton.toField, FieldKind.dual]
@@ -1320,19 +1323,35 @@ theorem pdfChain_relabel_pdfTree_antiquark (f : Fin nf) (k : Kin nf) (ξ : ℝ)
   erw [relabelT_kind, isPdfOp_relabelT]
   fin_cases z <;> rfl
 
+/-- **[GE.E33ab.t22a]** The tree graph has no uncut closed fermion loop [GE.E12b1]. -/
+theorem uncutFermionLoops_pdfTree (b : Parton nf) : uncutFermionLoops (Γ := pdfTree b) = 0 := by
+  cases b <;>
+  simp (config := {decide := true}) [uncutFermionLoops, List.finRange_succ, walkQuark,
+    nextQuark, Parton.toField, FieldKind.dual]
+
+/-- **[GE.E33ab.t22b]** The exponent [GE.E12b] of the tree graph is `0`. -/
+theorem closedFermionLoops_pdfTree (b : Parton nf) : closedFermionLoops (Γ := pdfTree b) = 0 := by
+  cases b
+  · exact closedFermionLoops_of_uncut (a := false) rfl (uncutFermionLoops_pdfTree _)
+  · exact closedFermionLoops_of_uncut (a := true) rfl (uncutFermionLoops_pdfTree _)
+  · exact closedFermionLoops_of_uncut (a := true) rfl (uncutFermionLoops_pdfTree _)
+
 /-- **[GE.E33ab.t23]** A labelling of the tree graph has no closed fermion loop [GE.E12b]. -/
 theorem closedFermionLoops_relabelT (b : Parton nf) :
     closedFermionLoops (Γ := (pdfTree b).relabel σV σH) = 0 := by
-  unfold closedFermionLoops
-  rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
-  intro y _
-  obtain ⟨z, rfl⟩ := σH.surjective y
-  have hw : walkQuark (Γ := (pdfTree b).relabel σV σH) ((pdfTree b).relabel σV σH).g.nH (σH z) =
-      [] := by
-    change walkQuark (Γ := (pdfTree b).relabel σV σH) (5 + 1) (σH z) = []
-    simp only [walkQuark, nextQuark_relabelT]
-  have hc : ([] : List (Fin ((pdfTree b).relabel σV σH).g.nH)).contains (σH z) = false := rfl
-  simp [hw, hc]
+  have hu : uncutFermionLoops (Γ := (pdfTree b).relabel σV σH) = 0 := by
+    refine uncutFermionLoops_eq_zero fun y => ?_
+    obtain ⟨z, rfl⟩ := σH.surjective y
+    have hw : walkQuark (Γ := (pdfTree b).relabel σV σH) ((pdfTree b).relabel σV σH).g.nH (σH z) =
+        [] := by
+      change walkQuark (Γ := (pdfTree b).relabel σV σH) (5 + 1) (σH z) = []
+      simp only [walkQuark, nextQuark_relabelT]
+    rw [hw]
+    exact List.not_mem_nil
+  have hr : closedFermionLoops (Γ := (pdfTree b).relabel σV σH) =
+      closedFermionLoops (Γ := pdfTree b) :=
+    closedFermionLoops_relabel_of_uncut (Γ := pdfTree b) σV σH (hu.trans (uncutFermionLoops_pdfTree b).symm)
+  exact hr.trans (closedFermionLoops_pdfTree b)
 
 /-- **[GE.E33ab.t24]** The eikonal propagators [GE.E32d] of a labelling of the tree graph: its
 only eikonal line is cut, so the factor is `1`. -/
@@ -1695,10 +1714,7 @@ theorem preIntegrandD_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (k : K
   have hT : (List.finRange (pdfTree b).g.nV).find?
       (fun v => (pdfTree b).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]
-  have hcl : closedFermionLoops (Γ := pdfTree b) = 0 := by
-    cases b <;>
-    simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark,
-      nextQuark, Parton.toField, FieldKind.dual]
+  have hcl := closedFermionLoops_pdfTree b
   rw [findTarget_relabelT, hT]
   have hthree : pdfGluonLegTarget (Γ := (pdfTree b).relabel σV σH) (σV 0) = false := by
     have hlen : (hList ((pdfTree b).relabel σV σH) (σV 0)).length = 2 :=

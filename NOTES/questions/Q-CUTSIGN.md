@@ -16,3 +16,19 @@
   Cut loops with four cut lines at order two have a photon alone on one side and vanish (`q² < 0`).
   Options: (a) add `r` (open chains) and `r − 1` (cut loops) to the exponent in all evaluators, hadronic and partonic together, so
   that [P4] stays consistent; about 60 files mention the exponent; (b) document the restriction. Recommendation: (a), own PR.
+
+  **Status (2026-12-25, branch agent-cutsign):** (a) implemented in `closedFermionLoops` [GE.E12b] = `uncutFermionLoops` [GE.E12b1]
+  (the old count) + `openReturns` [GE.E12b2] + `loopReturns` [GE.E12b3]. Definitions in `GraphExpr.lean`.
+  - The walk follows `signNext` [GE.E11h]. Side changes are counted on each non-target line and at the jump between the PDF
+    operators ([GE.E12b5]). A closed line is a set of half-edges ([GE.E12b6]), so no least label is needed.
+  - Criterion: if the quark lines cross the cut in one direction only (`noSideStep`, [GE.E12b7]), the exponent is the old count
+    ([GE.E12b14]).
+  - The returns are independent of the labels on every graph ([GE.E12b19], [GE.E12b21]); the exponent is, if no non-target vertex
+    has two outgoing quark half-edges of a flavour ([GE.E12b30]).
+  - The example above has exponent `1`, old count `0` ([GE.E12b25]). `scripts/qidferm_check.py` also checks closed loops.
+  - "No closed quark walk ⟹ exponent 0" is false now (the example is a counterexample).
+  - The struck-line graph (order `T, x, p, q, y, T`) with `x`, `q` left and `p`, `y` right has exponent `1` ([GE.E12b31]), so its
+    prefactor is not the same on every cut; it is on the cuts without a return ([P5.V.d2c]).
+  - Statements corrected with this (approved by the project lead, 2026-12-25): the four "acyclic ⟹ exponent 0" lemmas
+    ([P4.h13.l12], [R.15a.3.p3.s89c], [R.15a.3.E.h2n13b] twice) take `noSideStep`; ten lemmas on the struck-line graph
+    ([P5.V.d2], [P5.V.d2b], [P5.V.d2c]) take cuts without a return, or equal prefactors.

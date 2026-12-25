@@ -330,7 +330,9 @@ theorem seG_struckChain {nf : ℕ} (f : Fin nf) (left a : Bool) :
     StruckChain (seG f left a) (0 : Fin 5) (6 : Fin 12) (0 : Fin 12) (1 : Fin 12) (cond a 0 1 : Fin 12) (cond a 1 0 : Fin 12)
       (cond a 10 3 : Fin 12) (seChain a) where
   line := (seG_chain f left a).line
-  pref := by rw [(seG_struckGraph f left a).closedFermionLoops_eq_zero, pow_zero, mul_one, struckPref]
+  pref := by
+    rw [closedFermionLoops_of_uncut (a := !a) (by cases left <;> cases a <;> rfl)
+      (seG_struckGraph f left a).uncutFermionLoops_eq_zero, pow_zero, mul_one, struckPref]
   chain t hp hpdf := by
     cases a <;> simp (config := {decide := true}) [seChain, openChain, hList, walkQuark, nextQuark,
       findField, List.finRange_succ, List.find?, List.filter, hp, hpdf, FieldKind.dual]

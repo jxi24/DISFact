@@ -1,3 +1,4 @@
+import DISFact.Graphs.QuarkReturns
 import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.CtHandbagRelabelApproxEval
 
@@ -63,14 +64,11 @@ private theorem closedFermionLoops_born_relabel {nf : ℕ} (f : Fin nf) {Γ : Cu
     intro hm
     obtain ⟨b, hb, he⟩ := List.mem_map.mp hm
     exact hacyclic a (σH.injective he ▸ hb)
-  have hzero (G : CutGraph nf) (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) :
-      closedFermionLoops (Γ := G) = 0 := by
-    unfold closedFermionLoops
-    rw [filter_eq_nil_of_none]
-    · rfl
-    · intro h _
-      simp [ha h]
-  exact ⟨hzero _ hacyclic', hzero _ hacyclic⟩
+  have hz : closedFermionLoops (Γ := Γ) = 0 := by
+    rcases hΓ with rfl | rfl
+    · exact closedFermionLoops_eq_zero_of_oneWay (a := false) hacyclic rfl
+    · exact closedFermionLoops_eq_zero_of_oneWay (a := true) hacyclic rfl
+  exact ⟨(closedFermionLoops_relabel_of_acyclic σV σH hacyclic' hacyclic).trans hz, hz⟩
 
 /-- **[P4.h7.h66]** Both Born handbags preserve the colour factor under vertex and
 half-edge relabelling, with the assignment transported by the half-edge permutation. -/
