@@ -106,6 +106,85 @@ P4.h7.h75 | DISFact.evalD_target_bornAntiHandbag_relabel | AssemblyBornRelabel.l
 P4.h7.h76.h1 | DISFact.targetFinset_relabel_singleton | AssemblyBornRelabel.lean:490 | A unique target vertex maps to the unique target of a relabelled graph
 P4.h7.h76 | DISFact.sum_evalD_target_bornHandbag_labellings | AssemblyBornRelabel.lean:510 | Summing the projected Born quark handbag over its labellings cancels the grap...
 P4.h7.h77 | DISFact.sum_evalD_target_bornAntiHandbag_labellings | AssemblyBornRelabel.lean:554 | Summing the projected Born antiquark handbag over its labellings cancels the...
+H.B1.h41 | DISFact.CtGraphs.LX | BornCatEarsLimit.lean:20 | The coordinates `(k⁺, (k⁻, k_T))` of one loop
+H.B1.h41 | DISFact.CtGraphs.isAddHaar_LX | BornCatEarsLimit.lean:23 | Lebesgue measure on the coordinates of one loop is translation invariant
+H.B1.h41 | DISFact.CtGraphs.lcX | BornCatEarsLimit.lean:29 | The coordinates of a light-cone vector
+H.B1.h42 | DISFact.CtGraphs.smallPlus | BornCatEarsLimit.lean:32 | Small-`k⁺` growth `|s|^e` on the support `|s| ≤ P`
+H.B1.h42 | DISFact.CtGraphs.legB | BornCatEarsLimit.lean:35 | Bound of one target leg by H3 `decay` at `N = 4` and `leg_support`
+H.B1.h42 | DISFact.CtGraphs.chainU | BornCatEarsLimit.lean:38 | Weight of `(k⁻, k_T)` for a leg with `|k⁺| ≥ δ`
+H.B1.h42 | DISFact.CtGraphs.chainF | BornCatEarsLimit.lean:43 | One-chain majorant in the shifted variable `z = (k⁺ + y⁺, k⁻, k_T)`
+H.B1.h42 | DISFact.CtGraphs.smallPlus_nonneg | BornCatEarsLimit.lean:47 | `smallPlus` is nonnegative
+H.B1.h42 | DISFact.CtGraphs.chainU_nonneg | BornCatEarsLimit.lean:51 | `chainU` is nonnegative
+H.B1.h42 | DISFact.CtGraphs.legB_nonneg | BornCatEarsLimit.lean:55 | `legB` is nonnegative
+H.B1.h42 | DISFact.CtGraphs.measurable_smallPlus | BornCatEarsLimit.lean:59 | `smallPlus` is measurable
+H.B1.h42 | DISFact.CtGraphs.measurable_legW | BornCatEarsLimit.lean:63 | `legW` is measurable
+H.B1.h42 | DISFact.CtGraphs.integrable_smallPlus_chainU | BornCatEarsLimit.lean:67 | The fixed majorant `smallPlus · chainU` is integrable for `−1 < e`, `δ > 0`
+H.B1.h43 | DISFact.CtGraphs.legB_le | BornCatEarsLimit.lean:80 | A leg with `|k⁺| ≥ δ` is bounded by `δ^e` times the fixed weight in `(k⁻, k_T)`
+H.B1.h44 | DISFact.CtGraphs.legB_mul_le | BornCatEarsLimit.lean:98 | Pointwise bound of the two legs of one chain by two shifted majorants, for `2...
+H.B1.h45 | DISFact.CtGraphs.integrable_chainF | BornCatEarsLimit.lean:124 | The one-chain majorant is integrable
+H.B1.h45 | DISFact.CtGraphs.tendsto_integral_chainF | BornCatEarsLimit.lean:137 | The one-chain majorant vanishes as `|y⁻| → ∞` (dominated convergence off `k⁺...
+H.B1.h46 | DISFact.CtGraphs.integrable_chainPair | BornCatEarsLimit.lean:175 | The product of the two leg bounds of one chain is integrable
+H.B1.h46 | DISFact.CtGraphs.tendsto_integral_chainPair | BornCatEarsLimit.lean:189 | One chain vanishes
+H.B1.h47 | DISFact.CtGraphs.DecayAt | BornCatEarsLimit.lean:213 | The bound in the clause `decay` of [H3] at a fixed exponent `η`
+H.B1.h47 | DISFact.CtGraphs.norm_amp_le_prod | BornCatEarsLimit.lean:218 | H3 bound of the target amplitude by leg bounds , off `kⱼ⁺ = 0`
+H.B1.h48 | DISFact.CtGraphs.legB_zsmul | BornCatEarsLimit.lean:250 | The leg bound is even
+H.B1.h48 | DISFact.CtGraphs.norm_targetFactorOn_le | BornCatEarsLimit.lean:261 | H3 bound of the ordered target amplitude [GE.E11] of base terms
+H.B1.h49 | DISFact.CtGraphs.lineMomentum_tree | BornCatEarsLimit.lean:309 | Leg momenta of tree cut 1 for every routing
+H.B1.h50 | DISFact.CtGraphs.earsMaj | BornCatEarsLimit.lean:332 | The product of the four leg bounds, in the momenta of [H.B1.h49]
+H.B1.h51 | DISFact.CtGraphs.xNachtmann_bounds | BornCatEarsLimit.lean:336 | Photon momentum at large `Q`
+H.B1.h51 | DISFact.CtGraphs.exists_photonMom_bounds | BornCatEarsLimit.lean:351 | `|q⁺|` is bounded below and `|q⁻| → ∞` as `Q → ∞`
+H.B1.h52 | DISFact.CtGraphs.projector_bounds | BornCatEarsLimit.lean:372 | Projector invariants at large `Q`
+H.B1.h52 | DISFact.CtGraphs.exists_projector_bound | BornCatEarsLimit.lean:418 | The projector weights at `d = 4` and the ratio `r` are bounded as `Q → ∞`
+H.B1.h53 | DISFact.CtGraphs.norm_preIntegrandD_tree_le | BornCatEarsLimit.lean:475 | Pre-integrand bound at `d = 4`
+H.B1.h54 | DISFact.CtGraphs.tendsto_integral_preIntegrandD_tree | BornCatEarsLimit.lean:523 | The `d = 4` value of tree cut 1 vanishes as `Q → ∞`, for every routing
+H.B1.h55 | DISFact.CtGraphs.preIntegrandD_tree_lin | BornCatEarsLimit.lean:594 | Dimension dependence of tree cut 1
+H.B1.h56 | DISFact.CtGraphs.tendsto_integral_preIntegrandD_tree_d | BornCatEarsLimit.lean:631 | The dim-reg integral of tree cut 1 vanishes as `Q → ∞`, at every `d`
+H.B1.h40 | DISFact.CtGraphs.tendsto_evalD_catEarsFG | BornCatEarsLimit.lean:666 | The order-zero cat's ears vanish as `Q → ∞` (B130, step 2)
+H.B1.h83 | DISFact.CtGraphs.onShellInsertion_handbag | BornCheckAssembly.lean:20 | The bare Born quark handbag has no on-shell insertion
+H.B1.h84 | DISFact.CtGraphs.evalD_disExpr_handbag_relabel | BornCheckAssembly.lean:31 | The bare quark Born handbag has the same dim-reg value on every labelling (qu...
+H.B1.h85 | DISFact.CtGraphs.sum_evalD_bornLabellings | BornCheckAssembly.lean:90 | Sum of the bare values over the two Born labelling classes of flavour `f`
+H.B1.h86 | DISFact.CtGraphs.bornClass | BornCheckAssembly.lean:103 | The Born labelling classes (quark and antiquark) of all flavours
+H.B1.h87 | DISFact.CtGraphs.mem_bornClass | BornCheckAssembly.lean:108 | Membership in [H.B1.h86]
+H.B1.h88 | DISFact.CtGraphs.bornClass_subset | BornCheckAssembly.lean:113 | The Born classes are order-zero DIS graphs
+H.B1.h89 | DISFact.CtGraphs.sum_bornClass | BornCheckAssembly.lean:121 | A sum over the Born classes splits into flavours and species, since the class...
+H.B1.h90 | DISFact.CtGraphs.pdfBare_zero_eq_collins | BornCheckAssembly.lean:150 | Bare order-zero PDFs as the lowest-order Collins definitions ([GE.E33ad], [GE...
+H.B1.h91 | DISFact.CtGraphs.factorial_mul_bornTreeT | BornCheckAssembly.lean:162 | Constants
+H.B1.h81 | DISFact.BornCheck.born_check_of_catEars | BornCheckAssembly.lean:180 | Born normalization check [H.B1] from the cat's-ears limit
+H.B1 | DISFact.BornCheck.born_check | BornCheckLimit.lean:32 | Born normalization check (Q-G5, Q-G8)
+H.B1.h82 | DISFact.born_current_pair | BornClassifyCatEars.lean:23 | The quark and the antiquark half-edge of a current whose lines all end at the...
+H.B1.h80 | DISFact.mem_disGraphs_zero | BornClassifyCatEars.lean:37 | Classification of the order-zero DIS graphs
+H.B1.h18 | DISFact.CtGraphs.legAmp | BornHandbagLimit.lean:19 | Two-leg target amplitude as a function of the common leg momentum
+H.B1.h19 | DISFact.CtGraphs.weights_le_of_decay | BornHandbagLimit.lean:26 | Decay in `k⁻` and `k_T` from decay in `k²` and `k_T`, for `k⁺ ≥ A₀ > 0`
+H.B1.h20 | DISFact.CtGraphs.bornAmp_of_H3 | BornHandbagLimit.lean:60 | [H3] gives [H.B1.h5] for a two-leg amplitude
+H.B1.h21 | DISFact.CtGraphs.slashEntry | BornHandbagLimit.lean:143 | Matrix entry of `v̸` as a functional of `v`
+H.B1.h22 | DISFact.CtGraphs.momEntry | BornHandbagLimit.lean:147 | Matrix entry of `P̸ v̸ P̸` as a functional of `v`
+H.B1.h23 | DISFact.CtGraphs.bornFunctional | BornHandbagLimit.lean:154 | The `F2` Born functional at `Q`
+H.B1.h24 | DISFact.CtGraphs.handbagMat_entry_F2 | BornHandbagLimit.lean:159 | [H.B1.h23] is the entry of the Born matrix
+H.B1.h25 | DISFact.CtGraphs.tendsto_f2Ratio_disKin | BornHandbagLimit.lean:179 | The projector ratio tends to `2x`
+H.B1.h26 | DISFact.CtGraphs.tendsto_photonSplit_snd | BornHandbagLimit.lean:196 | The momentum part of the projector tends to `0`
+H.B1.h27 | DISFact.CtGraphs.tendsto_bornFunctional | BornHandbagLimit.lean:219 | Limit of the Born functional
+H.B1.h28 | DISFact.CtGraphs.tendsto_xNachtmann | BornHandbagLimit.lean:228 | The Nachtmann variable tends to `x`
+H.B1.h29 | DISFact.CtGraphs.tendsto_integral_legs | BornHandbagLimit.lean:240 | Limit of the bare handbag integral for either leg order, `idx` the Dirac labe...
+H.B1.h1 | DISFact.CtGraphs.tendsto_bornSum_F2 | BornHandbagLimit.lean:311 | The `Q → ∞` limit of the bare Born handbags from H3 only
+H.B1.h2 | DISFact.CtGraphs.TPlane | BornHandbagLimitCore.lean:19 | Transverse plane
+H.B1.h3 | DISFact.CtGraphs.bornCutFun | BornHandbagLimitCore.lean:23 | Cut integrand of a handbag with target amplitude `a x (k⁺, k⁻, k_T)`, Born fu...
+H.B1.h4 | DISFact.CtGraphs.bornPull | BornHandbagLimitCore.lean:28 | The integrand [H.B1.h3] in the variables `z = (k⁻, k_T)`, including the Jacobian
+H.B1.h5 | DISFact.CtGraphs.BornAmp | BornHandbagLimitCore.lean:35 | What is used of the target amplitude
+H.B1.h6 | DISFact.CtGraphs.integral_bornCutFun_slice | BornHandbagLimitCore.lean:45 | Change of variables `p⁺ = k_T²/(2(k⁻ + s))` at fixed `k_T ≠ 0`
+H.B1.h7 | DISFact.CtGraphs.integral_bornCutFun_eq | BornHandbagLimitCore.lean:92 | Integrated form of [H.B1.h6]
+H.B1.h8 | DISFact.CtGraphs.continuous_cvec_comps | BornHandbagLimitCore.lean:102 | The photon-vector components are jointly continuous in the light-cone components
+H.B1.h9 | DISFact.CtGraphs.cvec_real_smul | BornHandbagLimitCore.lean:115 | Homogeneity of the photon vector
+H.B1.h10 | DISFact.CtGraphs.exists_bornPull_bound | BornHandbagLimitCore.lean:126 | Common bound
+H.B1.h11 | DISFact.CtGraphs.bornDom | BornHandbagLimitCore.lean:177 | Dominating function for `u ≥ 1`
+H.B1.h11a | DISFact.CtGraphs.integrable_bornDom | BornHandbagLimitCore.lean:180 | [H.B1.h11] is integrable
+H.B1.h12 | DISFact.CtGraphs.bornEdge | BornHandbagLimitCore.lean:187 | Dominating function for `u < 1`
+H.B1.h12b | DISFact.CtGraphs.bornEdge_nonneg | BornHandbagLimitCore.lean:191 | [H.B1.h12] is non-negative
+H.B1.h12a | DISFact.CtGraphs.integrable_bornEdge | BornHandbagLimitCore.lean:198 | [H.B1.h12] is integrable
+H.B1.h13 | DISFact.CtGraphs.exists_bornPull_dom | BornHandbagLimitCore.lean:250 | The two bounds
+H.B1.h14 | DISFact.CtGraphs.aestronglyMeasurable_bornPull | BornHandbagLimitCore.lean:305 | Measurability of [H.B1.h4]
+H.B1.h15 | DISFact.CtGraphs.bornLim | BornHandbagLimitCore.lean:366 | Limit integrand
+H.B1.h16 | DISFact.CtGraphs.tendsto_bornPull | BornHandbagLimitCore.lean:370 | Pointwise limit of [H.B1.h4]
+H.B1.h17 | DISFact.CtGraphs.tendsto_integral_bornCutFun | BornHandbagLimitCore.lean:411 | Limit of the handbag integral from support, continuity and decay of the targe...
 R.15c.1.m1 | DISFact.flipFun | BornVariables.lean:21 | `(p⁺, p_T) ↦ (p_T²/(2p⁺), p_T)`, the identity at `p_T = 0` (a null set), so t...
 R.15c.1.m2 | DISFact.flipFun_flipFun | BornVariables.lean:25 | [R.15c.1.m1] is an involution
 R.15c.1.m3 | DISFact.measurable_flipFun | BornVariables.lean:34 | [R.15c.1.m1] is measurable

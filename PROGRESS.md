@@ -130,6 +130,85 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7.h76.h1 | `DISFact.targetFinset_relabel_singleton` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
 | P4.h7.h76 | `DISFact.sum_evalD_target_bornHandbag_labellings` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
 | P4.h7.h77 | `DISFact.sum_evalD_target_bornAntiHandbag_labellings` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| H.B1.h41 | `DISFact.CtGraphs.LX` | `DISFact/Assembly/BornCatEarsLimit.lean` | abbrev | def |  |
+| H.B1.h41 | `DISFact.CtGraphs.isAddHaar_LX` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h41 | `DISFact.CtGraphs.lcX` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
+| H.B1.h42 | `DISFact.CtGraphs.smallPlus` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
+| H.B1.h42 | `DISFact.CtGraphs.legB` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
+| H.B1.h42 | `DISFact.CtGraphs.chainU` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
+| H.B1.h42 | `DISFact.CtGraphs.chainF` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
+| H.B1.h42 | `DISFact.CtGraphs.smallPlus_nonneg` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h42 | `DISFact.CtGraphs.chainU_nonneg` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h42 | `DISFact.CtGraphs.legB_nonneg` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h42 | `DISFact.CtGraphs.measurable_smallPlus` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h42 | `DISFact.CtGraphs.measurable_legW` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h42 | `DISFact.CtGraphs.integrable_smallPlus_chainU` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h43 | `DISFact.CtGraphs.legB_le` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h44 | `DISFact.CtGraphs.legB_mul_le` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | Pointwise bound of the two legs of one chain |
+| H.B1.h45 | `DISFact.CtGraphs.integrable_chainF` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h45 | `DISFact.CtGraphs.tendsto_integral_chainF` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | The one-chain majorant vanishes |
+| H.B1.h46 | `DISFact.CtGraphs.integrable_chainPair` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h46 | `DISFact.CtGraphs.tendsto_integral_chainPair` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | One chain vanishes |
+| H.B1.h47 | `DISFact.CtGraphs.DecayAt` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
+| H.B1.h47 | `DISFact.CtGraphs.norm_amp_le_prod` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | H3 bound of the target amplitude by leg bounds |
+| H.B1.h48 | `DISFact.CtGraphs.legB_zsmul` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h48 | `DISFact.CtGraphs.norm_targetFactorOn_le` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h49 | `DISFact.CtGraphs.lineMomentum_tree` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | Leg momenta of tree cut 1 |
+| H.B1.h50 | `DISFact.CtGraphs.earsMaj` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
+| H.B1.h51 | `DISFact.CtGraphs.xNachtmann_bounds` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | Photon momentum at large `Q` |
+| H.B1.h51 | `DISFact.CtGraphs.exists_photonMom_bounds` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h52 | `DISFact.CtGraphs.projector_bounds` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | Projector invariants at large `Q` |
+| H.B1.h52 | `DISFact.CtGraphs.exists_projector_bound` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
+| H.B1.h53 | `DISFact.CtGraphs.norm_preIntegrandD_tree_le` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | Pre-integrand bound at `d = 4` |
+| H.B1.h54 | `DISFact.CtGraphs.tendsto_integral_preIntegrandD_tree` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | The `d = 4` value of tree cut 1 vanishes |
+| H.B1.h55 | `DISFact.CtGraphs.preIntegrandD_tree_lin` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | Dimension dependence of tree cut 1 |
+| H.B1.h56 | `DISFact.CtGraphs.tendsto_integral_preIntegrandD_tree_d` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | The dim-reg integral of tree cut 1 vanishes |
+| H.B1.h40 | `DISFact.CtGraphs.tendsto_evalD_catEarsFG` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | The order-zero cat's ears vanish as `Q → ∞` |
+| H.B1.h83 | `DISFact.CtGraphs.onShellInsertion_handbag` | `DISFact/Assembly/BornCheckAssembly.lean` | theorem | proved |  |
+| H.B1.h84 | `DISFact.CtGraphs.evalD_disExpr_handbag_relabel` | `DISFact/Assembly/BornCheckAssembly.lean` | theorem | proved | The bare quark Born handbag has the same dim-reg value on every labelling |
+| H.B1.h85 | `DISFact.CtGraphs.sum_evalD_bornLabellings` | `DISFact/Assembly/BornCheckAssembly.lean` | theorem | proved |  |
+| H.B1.h86 | `DISFact.CtGraphs.bornClass` | `DISFact/Assembly/BornCheckAssembly.lean` | def | def |  |
+| H.B1.h87 | `DISFact.CtGraphs.mem_bornClass` | `DISFact/Assembly/BornCheckAssembly.lean` | theorem | proved |  |
+| H.B1.h88 | `DISFact.CtGraphs.bornClass_subset` | `DISFact/Assembly/BornCheckAssembly.lean` | theorem | proved |  |
+| H.B1.h89 | `DISFact.CtGraphs.sum_bornClass` | `DISFact/Assembly/BornCheckAssembly.lean` | theorem | proved |  |
+| H.B1.h90 | `DISFact.CtGraphs.pdfBare_zero_eq_collins` | `DISFact/Assembly/BornCheckAssembly.lean` | theorem | proved | Bare order-zero PDFs |
+| H.B1.h91 | `DISFact.CtGraphs.factorial_mul_bornTreeT` | `DISFact/Assembly/BornCheckAssembly.lean` | theorem | proved |  |
+| H.B1.h81 | `DISFact.BornCheck.born_check_of_catEars` | `DISFact/Assembly/BornCheckAssembly.lean` | theorem | proved | Born normalization check [H.B1] from the cat's-ears limit |
+| H.B1 | `DISFact.BornCheck.born_check` | `DISFact/Assembly/BornCheckLimit.lean` | theorem | proved | Born normalization check (Q-G5, Q-G8) |
+| H.B1.h82 | `DISFact.born_current_pair` | `DISFact/Assembly/BornClassifyCatEars.lean` | theorem | proved |  |
+| H.B1.h80 | `DISFact.mem_disGraphs_zero` | `DISFact/Assembly/BornClassifyCatEars.lean` | theorem | proved | Classification of the order-zero DIS graphs |
+| H.B1.h18 | `DISFact.CtGraphs.legAmp` | `DISFact/Assembly/BornHandbagLimit.lean` | def | def |  |
+| H.B1.h19 | `DISFact.CtGraphs.weights_le_of_decay` | `DISFact/Assembly/BornHandbagLimit.lean` | theorem | proved |  |
+| H.B1.h20 | `DISFact.CtGraphs.bornAmp_of_H3` | `DISFact/Assembly/BornHandbagLimit.lean` | theorem | proved |  |
+| H.B1.h21 | `DISFact.CtGraphs.slashEntry` | `DISFact/Assembly/BornHandbagLimit.lean` | def | def |  |
+| H.B1.h22 | `DISFact.CtGraphs.momEntry` | `DISFact/Assembly/BornHandbagLimit.lean` | def | def |  |
+| H.B1.h23 | `DISFact.CtGraphs.bornFunctional` | `DISFact/Assembly/BornHandbagLimit.lean` | def | def |  |
+| H.B1.h24 | `DISFact.CtGraphs.handbagMat_entry_F2` | `DISFact/Assembly/BornHandbagLimit.lean` | theorem | proved |  |
+| H.B1.h25 | `DISFact.CtGraphs.tendsto_f2Ratio_disKin` | `DISFact/Assembly/BornHandbagLimit.lean` | theorem | proved |  |
+| H.B1.h26 | `DISFact.CtGraphs.tendsto_photonSplit_snd` | `DISFact/Assembly/BornHandbagLimit.lean` | theorem | proved |  |
+| H.B1.h27 | `DISFact.CtGraphs.tendsto_bornFunctional` | `DISFact/Assembly/BornHandbagLimit.lean` | theorem | proved |  |
+| H.B1.h28 | `DISFact.CtGraphs.tendsto_xNachtmann` | `DISFact/Assembly/BornHandbagLimit.lean` | theorem | proved |  |
+| H.B1.h29 | `DISFact.CtGraphs.tendsto_integral_legs` | `DISFact/Assembly/BornHandbagLimit.lean` | theorem | proved |  |
+| H.B1.h1 | `DISFact.CtGraphs.tendsto_bornSum_F2` | `DISFact/Assembly/BornHandbagLimit.lean` | theorem | proved | The `Q → ∞` limit of the bare Born handbags |
+| H.B1.h2 | `DISFact.CtGraphs.TPlane` | `DISFact/Assembly/BornHandbagLimitCore.lean` | abbrev | def |  |
+| H.B1.h3 | `DISFact.CtGraphs.bornCutFun` | `DISFact/Assembly/BornHandbagLimitCore.lean` | def | def |  |
+| H.B1.h4 | `DISFact.CtGraphs.bornPull` | `DISFact/Assembly/BornHandbagLimitCore.lean` | def | def |  |
+| H.B1.h5 | `DISFact.CtGraphs.BornAmp` | `DISFact/Assembly/BornHandbagLimitCore.lean` | structure | def |  |
+| H.B1.h6 | `DISFact.CtGraphs.integral_bornCutFun_slice` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h7 | `DISFact.CtGraphs.integral_bornCutFun_eq` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h8 | `DISFact.CtGraphs.continuous_cvec_comps` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h9 | `DISFact.CtGraphs.cvec_real_smul` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h10 | `DISFact.CtGraphs.exists_bornPull_bound` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h11 | `DISFact.CtGraphs.bornDom` | `DISFact/Assembly/BornHandbagLimitCore.lean` | def | def |  |
+| H.B1.h11a | `DISFact.CtGraphs.integrable_bornDom` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h12 | `DISFact.CtGraphs.bornEdge` | `DISFact/Assembly/BornHandbagLimitCore.lean` | def | def |  |
+| H.B1.h12b | `DISFact.CtGraphs.bornEdge_nonneg` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h12a | `DISFact.CtGraphs.integrable_bornEdge` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h13 | `DISFact.CtGraphs.exists_bornPull_dom` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h14 | `DISFact.CtGraphs.aestronglyMeasurable_bornPull` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h15 | `DISFact.CtGraphs.bornLim` | `DISFact/Assembly/BornHandbagLimitCore.lean` | def | def |  |
+| H.B1.h16 | `DISFact.CtGraphs.tendsto_bornPull` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved |  |
+| H.B1.h17 | `DISFact.CtGraphs.tendsto_integral_bornCutFun` | `DISFact/Assembly/BornHandbagLimitCore.lean` | theorem | proved | Limit of the handbag integral |
 | R.15c.1.m1 | `DISFact.flipFun` | `DISFact/Assembly/BornVariables.lean` | def | def |  |
 | R.15c.1.m2 | `DISFact.flipFun_flipFun` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
 | R.15c.1.m3 | `DISFact.measurable_flipFun` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
@@ -7427,7 +7506,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.B1 | `DISFact.BornCheck.flatMatD_born_metric` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.born_metric_eq_pdf_junction` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.born_metric_eq_pdf_after_cut` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
-| H.B1 | `DISFact.BornCheck.born_check` | `DISFact/Graphs/BornCheck.lean` | theorem | sorry | (TODO) Born normalization check (Q-G5, Q-G8) |
 | R.15c.1.h134 | `DISFact.GE.spin0` | `DISFact/Graphs/BridgeColor.lean` | def | def | Zero spin label |
 | R.15c.1.h134 | `DISFact.GE.spin4_eq_zero_iff` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
 | R.15c.1.h134 | `DISFact.GE.spin4_spin0` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
