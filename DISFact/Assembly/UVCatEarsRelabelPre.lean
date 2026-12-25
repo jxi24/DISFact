@@ -1,5 +1,6 @@
 import DISFact.Assembly.CtHandbagRelabelRouting
 import DISFact.Assembly.UVCatEarsFreeLoop
+import DISFact.Graphs.FermionOrder
 
 /-!
 # Several-chain pre-integrand under relabelling ([R.15a.3.E.h2p1]–[R.15a.3.E.h2p8])
@@ -591,10 +592,11 @@ theorem targetFactor_unrelabel_of_keys (k : Kin nf) (R : MomentumRouting (Γ.rel
       targetLegOrderKey a = targetLegOrderKey b → a = b) :
     targetFactor (Term.base k R) (fun h' => σ (σH.symm h') : Assign (Γ.relabel σV σH)) L
         (σV vT) = targetFactor (Term.base k R.unrelabel) σ L vT := by
+  have he := targetFactorEdges_relabel_ge_three σV σH (Term.base k R.unrelabel) (Term.base k R) vT
+    hlen hkey
   unfold targetFactor
-  rw [targetFactorEdges_relabel_ge_three σV σH (Term.base k R.unrelabel) (Term.base k R) vT
-    hlen hkey]
-  exact targetFactorOn_base_unrelabel_map k R σ L _
+  rw [fermionOrderSign_relabel σV σH _ _ vT he, he]
+  exact congrArg (_ * ·) (targetFactorOn_base_unrelabel_map k R σ L _)
 
 /-- **[R.15a.3.E.h2p13] `hpre` from slot facts**: for a graph with a unique target, no gluon, unique
 species slots off the target, no PDF operator or eikonal vertex, acyclic quark walks, four or more

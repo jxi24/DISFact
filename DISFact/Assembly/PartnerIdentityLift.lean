@@ -183,8 +183,7 @@ theorem sum_ctCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
           Term.base, hk] <;> rfl
-      unfold targetFactor
-      rw [he]
+      rw [targetFactor_eq_on_of_edges he (by simp)]
       dsimp only [targetFactorOn]
       congr 1
       · funext j
@@ -258,8 +257,7 @@ theorem sum_ctCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
           Term.base, hk] <;> rfl
-      unfold targetFactor
-      rw [he]
+      rw [targetFactor_eq_on_of_edges he (by simp)]
       dsimp only [targetFactorOn]
       congr 1
       · funext j
@@ -332,8 +330,7 @@ theorem sum_ctQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
           Term.base, hk] <;> rfl
-      unfold targetFactor
-      rw [he]
+      rw [targetFactor_eq_on_of_edges he (by simp)]
       dsimp only [targetFactorOn]
       congr 1
       · funext j
@@ -410,8 +407,7 @@ theorem sum_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
           Term.base, hk] <;> rfl
-      unfold targetFactor
-      rw [he]
+      rw [targetFactor_eq_on_of_edges he (by simp)]
       dsimp only [targetFactorOn]
       congr 1
       · funext j

@@ -549,11 +549,11 @@ theorem bornHandbag_targetFactor (f : Fin nf) (t : Term (handbag f)) (u : Term (
   have hu' : targetFactorEdges u 0 = [0, 1] := by
     simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
   constructor
-  · rw [targetFactor, ht']
+  · rw [targetFactor_eq_on_of_edges ht' (by simp)]
     simp only [targetFactorOn, ht, reduceCtorEq, ↓reduceIte]
     congr 1
     all_goals funext j; fin_cases j <;> rfl
-  · rw [targetFactor, hu']
+  · rw [targetFactor_eq_on_of_edges hu' (by simp)]
     simp only [targetFactorOn, hu, reduceCtorEq, ↓reduceIte]
     congr 1
     all_goals funext j; fin_cases j <;> rfl

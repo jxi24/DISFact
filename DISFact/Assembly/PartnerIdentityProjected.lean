@@ -198,8 +198,9 @@ theorem targetFactor_congr {Γ : CutGraph nf} (t t' : Term Γ) (σ : Assign Γ) 
   have he : targetFactorEdges t vT = targetFactorEdges t' vT := by
     simp only [targetFactorEdges, hk]
   unfold targetFactor targetFactorOn
-  rw [he, hk, hb]
+  rw [fermionOrderSign_congr he, he, hk, hb]
   dsimp only
+  refine congrArg (_ * ·) ?_
   congr 1
   funext j
   rw [hv _ (hmem _ (List.get_mem _ _))]

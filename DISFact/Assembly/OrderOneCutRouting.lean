@@ -501,7 +501,8 @@ theorem preIntegrandD_congr_momenta {Γ : CutGraph nf} {hT hH : Fin Γ.g.nH}
     have he : targetFactorEdges t vT = targetFactorEdges t' vT := by
       unfold targetFactorEdges; rw [hkin]
     unfold targetFactor
-    rw [he]
+    rw [fermionOrderSign_congr he, he]
+    refine congrArg (_ * ·) ?_
     unfold targetFactorOn
     simp only [hv, hb, hkin]
   have hco : ∀ σ, colorFactorD t.factorTerm σ = colorFactorD t'.factorTerm σ := by

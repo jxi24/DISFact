@@ -194,8 +194,7 @@ theorem targetFactor_vLExt (f : Fin nf) (t : Term (vertexLeft f)) (t' : Term (ha
     simp only [targetFactorEdges, hl]
     simp
     rfl
-  unfold targetFactor
-  rw [e1, e2]
+  rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]
   congr 1

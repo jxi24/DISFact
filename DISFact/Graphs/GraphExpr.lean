@@ -2599,11 +2599,172 @@ noncomputable def targetFactorOn (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop 
     (fun j => cast (congrArg FieldKind.colorIdx (species j).symm)
       (toColorIdx _ (σ (edge j)).2))
 
+/-- **[GE.E11f] One step of an open quark chain, for the ordering sign** (Q-IDFERM (a), project lead
+2026-12-25): `h'` is an outgoing quark half-edge of the flavour of the outgoing quark half-edge
+`h`, at the
+far vertex of `h`; if the far vertex is a PDF operator, at another operator vertex (the chain
+continues through the operator pair). No step starts at a line that ends at a target. -/
+def signStep (h h' : Fin Γ.g.nH) : Bool :=
+  let w := Γ.g.vtx (Γ.g.pair h)
+  Γ.g.kind w != .target &&
+  (match Γ.g.field h with | .quark _ => true | _ => false) &&
+  (if isPdfOp w then isPdfOp (Γ.g.vtx h') && Γ.g.vtx h' != w else Γ.g.vtx h' == w) &&
+  decide (Γ.g.field h' = Γ.g.field h)
+
+/-- **[GE.E11g]** The element of a one-element list, `none` for every other list. -/
+def uniqElem {α : Type*} : List α → Option α
+  | [x] => some x
+  | _ => none
+
+/-- **[GE.E11h] Next quark half-edge for the ordering sign:** the half-edge reached by a step
+[GE.E11f], if it is unique. Off the PDF operators this is `nextQuark` [GE.E12] on every graph with
+at
+most one outgoing quark half-edge of a flavour per vertex, so on all well-formed graphs
+([GE.E11h1]);
+it is chosen by uniqueness, not by the least label, so that it does not depend on the labels on any
+graph. -/
+def signNext (h : Fin Γ.g.nH) : Option (Fin Γ.g.nH) :=
+  uniqElem ((List.finRange Γ.g.nH).filter (signStep h))
+
+/-- **[GE.E11i]** Last quark half-edge of the chain through `h`, after at most `n` steps. -/
+def signEnd : ℕ → Fin Γ.g.nH → Fin Γ.g.nH
+  | 0, h => h
+  | n + 1, h => match signNext h with
+    | some h' => signEnd n h'
+    | none => h
+
+/-- **[GE.E11j] Open quark chains of the target** `vT`: for each target half-edge where a quark
+leaves the
+target, the pair of it and the target half-edge where its flow returns. Chains that do not return
+to `vT` are left out. -/
+def legChains (vT : Fin Γ.g.nV) : List (Fin Γ.g.nH × Fin Γ.g.nH) :=
+  (((hList Γ vT).filter fun h => match Γ.g.field h with | .quark _ => true | _ => false).map
+    fun h => (h, Γ.g.pair (signEnd Γ.g.nH h))).filter fun c => Γ.g.vtx c.2 = vT
+
+/-- **[GE.E11k]** The slot intervals of the chains `c`, `c'` in the slot order `hs` interleave, `c`
+first. -/
+def chainsCross {α : Type*} [DecidableEq α] (hs : List α) (c c' : α × α) : Bool :=
+  decide (min (hs.idxOf c.1) (hs.idxOf c.2) < min (hs.idxOf c'.1) (hs.idxOf c'.2) ∧
+    min (hs.idxOf c'.1) (hs.idxOf c'.2) < max (hs.idxOf c.1) (hs.idxOf c.2) ∧
+    max (hs.idxOf c.1) (hs.idxOf c.2) < max (hs.idxOf c'.1) (hs.idxOf c'.2))
+
+/-- **[GE.E11l] Number of crossings** of the chains `cs` in the slot order `hs`. Each unordered
+pair counts
+once, since [GE.E11k] holds in at most one of its two orders. -/
+def chainCrossings {α : Type*} [DecidableEq α] (hs : List α) (cs : List (α × α)) : ℕ :=
+  ((cs.product cs).filter fun x => chainsCross hs x.1 x.2).length
+
+/-- **[GE.E11m] Fermion-ordering sign** of the target factor (Q-IDFERM (a), project lead
+2026-12-25): `(−1)^c`, with
+`c` the number of crossings [GE.E11l] of the open quark chains [GE.E11j] in the slot order
+[GE.E11]. -/
+noncomputable def fermionOrderSign (t : Term Γ) (vT : Fin Γ.g.nV) : ℂ :=
+  (-1) ^ chainCrossings (targetFactorEdges t vT) (legChains vT)
+
 /-- **[GE.E11] Target factor:** the target amplitude evaluated in the order of
-`targetFactorEdges`. -/
+`targetFactorEdges`, times the fermion-ordering sign [GE.E11m] of the open quark chains.
+Old → new (Q-IDFERM (a), project lead 2026-12-25): `targetFactorOn …` → `fermionOrderSign t vT *
+targetFactorOn …`. The sign is `+1` for a single chain, so for every target with two or three legs
+([GE.E11n5], [GE.E11n7]). With it the exchange of the labels of two identical legs, which changes the
+sign of `T.amp` ([G.29g]), leaves the value unchanged ([GE.E11u]). -/
 noncomputable def targetFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (vT : Fin Γ.g.nV) :
     ℂ :=
-  targetFactorOn t σ ℓ (targetFactorEdges t vT)
+  fermionOrderSign t vT * targetFactorOn t σ ℓ (targetFactorEdges t vT)
+
+/-- **[GE.E11n]** The ordering sign depends on the term only through the slot order. -/
+theorem fermionOrderSign_congr {t t' : Term Γ} {vT : Fin Γ.g.nV}
+    (h : targetFactorEdges t vT = targetFactorEdges t' vT) :
+    fermionOrderSign t vT = fermionOrderSign t' vT := by
+  rw [fermionOrderSign, h, fermionOrderSign]
+
+/-- **[GE.E11n1]** The ordering sign has norm one. -/
+theorem norm_fermionOrderSign (t : Term Γ) (vT : Fin Γ.g.nV) : ‖fermionOrderSign t vT‖ = 1 := by
+  simp [fermionOrderSign]
+
+/-- **[GE.E11n2]** The ordering sign is not zero. -/
+theorem fermionOrderSign_ne_zero (t : Term Γ) (vT : Fin Γ.g.nV) : fermionOrderSign t vT ≠ 0 := by
+  simp [fermionOrderSign]
+
+/-- **[GE.E11n3]** The square of the ordering sign is one. -/
+theorem fermionOrderSign_sq (t : Term Γ) (vT : Fin Γ.g.nV) : fermionOrderSign t vT ^ 2 = 1 := by
+  rw [fermionOrderSign, ← pow_mul, mul_comm, pow_mul, neg_one_sq, one_pow]
+
+/-- **[GE.E11n4]** A single chain crosses nothing. -/
+theorem chainCrossings_of_length_le_one {α : Type*} [DecidableEq α] (hs : List α)
+    (cs : List (α × α)) (h : cs.length ≤ 1) : chainCrossings hs cs = 0 := by
+  match cs, h with
+  | [], _ => rfl
+  | [c], _ => simp [chainCrossings, chainsCross, List.product]
+
+/-- **[GE.E11n5]** The ordering sign is `+1` if at most one target half-edge emits a quark. -/
+theorem fermionOrderSign_eq_one (t : Term Γ) (vT : Fin Γ.g.nV)
+    (h : ((hList Γ vT).filter fun h =>
+      match Γ.g.field h with | .quark _ => true | _ => false).length ≤ 1) :
+    fermionOrderSign t vT = 1 := by
+  rw [fermionOrderSign, chainCrossings_of_length_le_one, pow_zero]
+  exact (List.length_filter_le _ _).trans ((List.length_map _).trans_le h)
+
+/-- **[GE.E11n6]** The ends of the chains [GE.E11j] are target half-edges. -/
+theorem mem_hList_of_mem_legChains {vT : Fin Γ.g.nV} {c : Fin Γ.g.nH × Fin Γ.g.nH}
+    (h : c ∈ legChains vT) : c.1 ∈ hList Γ vT ∧ c.2 ∈ hList Γ vT := by
+  obtain ⟨h1, h2⟩ := List.mem_filter.mp h
+  obtain ⟨a, ha, rfl⟩ := List.mem_map.mp h1
+  exact ⟨(List.mem_filter.mp ha).1, by simpa [hList] using h2⟩
+
+/-- **[GE.E11n7]** The ordering sign is `+1` for at most three target slots: two crossing chains need
+four. -/
+theorem fermionOrderSign_eq_one_of_edges (t : Term Γ) (vT : Fin Γ.g.nV)
+    (hl : (targetFactorEdges t vT).length ≤ 3) : fermionOrderSign t vT = 1 := by
+  have h0 : chainCrossings (targetFactorEdges t vT) (legChains vT) = 0 := by
+    refine List.length_eq_zero_iff.mpr (List.filter_eq_nil_iff.mpr fun x hx => ?_)
+    obtain ⟨c, c'⟩ := x
+    obtain ⟨hc, hc'⟩ := List.pair_mem_product.mp hx
+    have lt : ∀ y ∈ hList Γ vT, (targetFactorEdges t vT).idxOf y < 3 := fun y hy =>
+      (List.idxOf_lt_length_iff.mpr ((mem_targetFactorEdges t vT y).mpr hy)).trans_le hl
+    have a1 := lt _ (mem_hList_of_mem_legChains hc).1
+    have a2 := lt _ (mem_hList_of_mem_legChains hc).2
+    have b1 := lt _ (mem_hList_of_mem_legChains hc').1
+    have b2 := lt _ (mem_hList_of_mem_legChains hc').2
+    simp only [chainsCross, decide_eq_true_eq]
+    omega
+  rw [fermionOrderSign, h0, pow_zero]
+
+/-- **[GE.E11n7a]** The ordering sign is `+1` for a target with at most three legs. -/
+theorem fermionOrderSign_eq_one_of_length (t : Term Γ) (vT : Fin Γ.g.nV)
+    (h : (hList Γ vT).length ≤ 3) : fermionOrderSign t vT = 1 := by
+  have hl : (targetFactorEdges t vT).length ≤ 3 := by
+    refine (List.Subperm.length_le ?_).trans h
+    refine List.subperm_of_subset ?_ fun x hx => (mem_targetFactorEdges t vT x).mp hx
+    have hn : (hList Γ vT).Nodup := (List.nodup_finRange _).filter _
+    dsimp only [targetFactorEdges]
+    split
+    · exact (List.mergeSort_perm _ _).nodup_iff.mpr hn
+    · split
+      · refine (hn.filter _).append (hn.filter _) fun x hx hy => ?_
+        have h1 := (List.mem_filter.mp hx).2
+        have h2 := (List.mem_filter.mp hy).2
+        simp_all
+      · exact hn
+  exact fermionOrderSign_eq_one_of_edges t vT hl
+
+/-- **[GE.E11n8]** The target factor without its sign, for at most one quark-emitting leg. -/
+theorem targetFactor_eq_on (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (vT : Fin Γ.g.nV)
+    (h : ((hList Γ vT).filter fun h =>
+      match Γ.g.field h with | .quark _ => true | _ => false).length ≤ 1) :
+    targetFactor t σ ℓ vT = targetFactorOn t σ ℓ (targetFactorEdges t vT) := by
+  rw [targetFactor, fermionOrderSign_eq_one t vT h, one_mul]
+
+/-- **[GE.E11n9]** The target factor without its sign, for at most three target legs. -/
+theorem targetFactor_eq_on_of_length (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ)
+    (vT : Fin Γ.g.nV) (h : (hList Γ vT).length ≤ 3) :
+    targetFactor t σ ℓ vT = targetFactorOn t σ ℓ (targetFactorEdges t vT) := by
+  rw [targetFactor, fermionOrderSign_eq_one_of_length t vT h, one_mul]
+
+/-- **[GE.E11n10]** The target factor on a known slot list with at most three slots. -/
+theorem targetFactor_eq_on_of_edges {t : Term Γ} {vT : Fin Γ.g.nV} {hs : List (Fin Γ.g.nH)}
+    (he : targetFactorEdges t vT = hs) (hl : hs.length ≤ 3) (σ : Assign Γ) (ℓ : FullLoop Γ) :
+    targetFactor t σ ℓ vT = targetFactorOn t σ ℓ hs := by
+  rw [targetFactor, fermionOrderSign_eq_one_of_edges t vT (he ▸ hl), one_mul, he]
 
 /-- **[GE.E12] Next quark line** along the fermion flow: from the outgoing half-edge `ho` (field
 `quark`), the outgoing quark half-edge at the next vertex (`none` at the target or if none). -/
@@ -3834,8 +3995,10 @@ matrix [GE.E24q] of chain `c`, the target gluon labels read from `σ` as in [GE.
   `d` dimensions inside that chain (as [GE.E26]).
 * Metric part, the photon joins two chains: `Σ_{ρ ∈ Fin 4} η^{ρρ} ∏_c M_c(ρ)`, the photon index
   summed over four dimensions (Q-B60-4q (b)); the `d`-dependence is in `a, b` and inside each chain.
-No fermion-ordering sign beyond [GE.E26]'s closed-loop sign: the four-dimensional [GE.E13]
-contracts the Dirac indices with `T.amp` in the same way. -/
+No fermion-ordering sign here beyond [GE.E26]'s closed-loop sign: the sign of the open chains
+[GE.E11m] is in `targetFactor` [GE.E11], for this amplitude and for the four-dimensional [GE.E13],
+which contracts the Dirac indices with `T.amp` in the same way (docstring only; Q-IDFERM (a), project
+lead 2026-12-25). -/
 noncomputable def multiChainAmpD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hss : List (List (Fin Γ.g.nH))) (σ : Assign Γ) : ℂ :=
   let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
