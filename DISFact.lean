@@ -134,6 +134,8 @@ import DISFact.DimReg.WilsonProof
 import DISFact.DimReg.WilsonScalingProof
 import DISFact.DimReg.OpenTasks
 import DISFact.Graphs.SchemeConstants
+import DISFact.Graphs.OneGluonBlob
+import DISFact.Graphs.OneGluonColor
 import DISFact.Graphs.OpenTasks
 import DISFact.Graphs.TargetGluonD
 import DISFact.Graphs.MultiChainD
