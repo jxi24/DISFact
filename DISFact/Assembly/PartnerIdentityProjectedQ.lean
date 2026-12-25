@@ -44,14 +44,15 @@ noncomputable abbrev pairTermLeft (f : Fin nf) (k : Kin nf) (R : MomentumRouting
 /-- **[R.15a.3.p2j.h181]** The pieces of `T_{03}Γ` of the left `ctQuark` handbag have closed Lorentz
 labels [GE.E24z3] (the two photon labels sit in the hard piece). -/
 theorem labelsPaired_ctQuarkLeft (f : Fin nf) (t : Term (ctQuarkLeft f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (ctQuarkLeft f)) (hH : H.dir = 0) (η : ℝ)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (ctQuarkLeft f)) (hH : H.dir = 0) (η : ℝ)
     (pm : PhotonMode) :
     (pairPieceLines t H η pm [0, 6, 2, 4] [(1, 3)] []).all labelsPaired = true := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   cases pm <;>
   simp (config := {decide := true}) [pairPieceLines, elemSlice, labelsPaired,
-    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine,
+    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine,
     hl, Canon.isCut, findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj,
     gPlusLine]
 
@@ -81,7 +82,8 @@ theorem preIntegrandD_ctQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
       (fun v => (ctQuarkLeft f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl : closedFermionLoops (Γ := ctQuarkLeft f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hi : innerGluonReps (Γ := ctQuarkLeft f) = [] := by
     simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ]
@@ -92,14 +94,14 @@ theorem preIntegrandD_ctQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
     Term.vertexMom_eq_propMom _ 6 (by simp [addPair, kGluonsExcept, onShellHard, momProj,
       Term.base, Term.factorTerm]) H.loops
   have hP : ∀ pm, (pairPieceLines (pairTermLeft f k R).factorTerm H η pm [0, 6, 2, 4] [(1, 3)] []).all
-      labelsPaired = true := fun pm => labelsPaired_ctQuarkLeft f _ rfl H hH η pm
+      labelsPaired = true := fun pm => labelsPaired_ctQuarkLeft f _ rfl (fun _ => rfl) H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
       (pairPieceLines (pairTermLeft f k R).factorTerm H η pm [0, 6, 2, 4] [(1, 3)] []) a b =
         projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec (factorKin k).projectorP)
             (cvec ((pairTermLeft f k R).factorTerm.propMom 2 H.loops)) pm) *
           (-selfRatio true ((pairTermLeft f k R).factorTerm.propMom 6 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=
-    fun pm a b => pairNestAmpD_ctQuarkLeft f _ rfl H hH hv η d pm a b
+    fun pm a b => pairNestAmpD_ctQuarkLeft f _ rfl (fun _ => rfl) H hH hv η d pm a b
   have hp4 : (ctQuarkLeft f).g.pair 4 = 1 := rfl
   have e4 : (![7, 4, 5, 6, 1, 2, 3, 0] : Fin 8 → Fin 8) 4 = 1 := rfl
   have hkin : (pairTermLeft f k R).factorTerm.kin = factorKin k := rfl
@@ -163,14 +165,15 @@ noncomputable abbrev pairTermRight (f : Fin nf) (k : Kin nf) (R : MomentumRoutin
 /-- **[R.15a.3.p2j.h185]** The pieces of `T_{03}Γ` of the right `ctQuark` handbag have closed
 Lorentz labels [GE.E24z3] (as [R.15a.3.p2j.h181]). -/
 theorem labelsPaired_ctQuarkRight (f : Fin nf) (t : Term (ctQuarkRight f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (ctQuarkRight f)) (hH : H.dir = 0) (η : ℝ)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (ctQuarkRight f)) (hH : H.dir = 0) (η : ℝ)
     (pm : PhotonMode) :
     (pairPieceLines t H η pm [0, 2, 4, 6] [(0, 2)] []).all labelsPaired = true := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   cases pm <;>
   simp (config := {decide := true}) [pairPieceLines, elemSlice, labelsPaired,
-    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine,
+    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine,
     hl, Canon.isCut, findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj,
     gPlusLine]
 
@@ -217,7 +220,8 @@ theorem preIntegrandD_ctQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
       (fun v => (ctQuarkRight f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl : closedFermionLoops (Γ := ctQuarkRight f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hi : innerGluonReps (Γ := ctQuarkRight f) = [] := by
     simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ]
@@ -225,14 +229,14 @@ theorem preIntegrandD_ctQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
     simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ]
   have hfac : (pairTermRight f k R).factorTerm = pairTermRight f (factorKin k) R := rfl
   have hP : ∀ pm, (pairPieceLines (pairTermRight f k R).factorTerm H η pm [0, 2, 4, 6] [(0, 2)]
-      []).all labelsPaired = true := fun pm => labelsPaired_ctQuarkRight f _ rfl H hH η pm
+      []).all labelsPaired = true := fun pm => labelsPaired_ctQuarkRight f _ rfl (fun _ => rfl) H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
       (pairPieceLines (pairTermRight f k R).factorTerm H η pm [0, 2, 4, 6] [(0, 2)] []) a b =
         projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec (factorKin k).projectorP)
             (cvec ((pairTermRight f k R).factorTerm.propMom 2 H.loops)) pm) *
           (-selfRatio false ((pairTermRight f k R).factorTerm.propMom 4 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=
-    fun pm a b => pairNestAmpD_ctQuarkRight f _ rfl H hH
+    fun pm a b => pairNestAmpD_ctQuarkRight f _ rfl (fun _ => rfl) H hH
       (by rw [hfac]; exact vertexMom_pairTermRight f (factorKin k) R H.loops) η d pm a b
   have hp6 : (ctQuarkRight f).g.pair 6 = 1 := rfl
   have e6 : (![3, 6, 5, 0, 7, 2, 1, 4] : Fin 8 → Fin 8) 6 = 1 := rfl

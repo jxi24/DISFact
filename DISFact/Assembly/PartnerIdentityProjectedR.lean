@@ -20,7 +20,8 @@ open GE
 direction `0`: `Q_f²` times the photon matrix of the cut momentum (as [R.15a.3.p2j.h31], for any
 term with unit insertions, e.g. the projected `T_{0}Γ`). -/
 theorem pairHardMatD_ctCurrentRight (f : Fin nf) (t : Term (ctCurrentRight f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (ctCurrentRight f)) (hH : H.dir = 0) (η : ℝ)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (ctCurrentRight f)) (hH : H.dir = 0) (η : ℝ)
     (d : ℂ) (pm : PhotonMode) (μT : Fin 6 → Fin 4) :
     pairHardMatD t H η d pm [0, 2, 4] μT =
       ((t.kin.charge f : ℂ) ^ 2) •
@@ -33,7 +34,7 @@ theorem pairHardMatD_ctCurrentRight (f : Fin nf) (t : Term (ctCurrentRight f))
     simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ]
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj] <;>
   first
   | rw [flatMatD_metric_lT, photonChainMat, smul_smul]
@@ -116,9 +117,10 @@ theorem preIntegrandD_ctCurrentRight_target (f : Fin nf) (k : Kin nf) (hk : k.pd
       (fun v => (ctCurrentRight f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]
   have hcl : closedFermionLoops (Γ := ctCurrentRight f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
-  have hM := pairHardMatD_ctCurrentRight f (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl H hH η d
+  have hM := pairHardMatD_ctCurrentRight f (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl (fun _ => rfl) H hH η d
   have hcol : ∀ σ, colorFactorD (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm σ = colorFactorD (Term.base k R) σ :=
     fun σ => (colorFactorD_factorTerm _ σ).trans (colorFactorD_congr _ _ σ rfl)
   have hMM : ∀ μ μ' : Fin 6 → Fin 4,

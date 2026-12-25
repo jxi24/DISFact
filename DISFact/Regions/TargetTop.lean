@@ -22,7 +22,7 @@ variable {Γ : CutGraph nf}
 
 /-- **[RG.T1]** In a DIS graph, the species of a half-edge at a vertex with a signature belongs to
 that signature. -/
-theorem IsDIS.field_mem_sig (hD : Γ.IsDIS) {e : Fin Γ.g.nH} {x : Fin Γ.g.nV}
+theorem IsDISBase.field_mem_sig (hD : Γ.IsDISBase) {e : Fin Γ.g.nH} {x : Fin Γ.g.nV}
     (hx : Γ.g.vtx e = x) {sig : Multiset (FieldKind nf)}
     (hsig : (Γ.g.kind x).signature = some sig) : Γ.g.field e ∈ sig := by
   rcases hD.wf.signature x sig hsig with h | ⟨a, ha, _⟩
@@ -32,7 +32,7 @@ theorem IsDIS.field_mem_sig (hD : Γ.IsDIS) {e : Fin Γ.g.nH} {x : Fin Γ.g.nV}
 
 /-- **[RG.T2]** In a DIS graph, the number of half-edges of species `φ` at a vertex is at most the
 multiplicity of `φ` in its signature. -/
-theorem IsDIS.card_le_count (hD : Γ.IsDIS) {x : Fin Γ.g.nV} {sig : Multiset (FieldKind nf)}
+theorem IsDISBase.card_le_count (hD : Γ.IsDISBase) {x : Fin Γ.g.nV} {sig : Multiset (FieldKind nf)}
     (hsig : (Γ.g.kind x).signature = some sig) (φ : FieldKind nf) {S : Finset (Fin Γ.g.nH)}
     (hS : ∀ e ∈ S, Γ.g.vtx e = x ∧ Γ.g.field e = φ) : S.card ≤ sig.count φ := by
   classical
@@ -53,7 +53,7 @@ theorem gPower_add_le {x y : Fin Γ.g.nV} (hxy : x ≠ y) :
 
 /-- **[RG.T4]** In a DIS graph, an inner vertex has a line to a non-target vertex (the first step
 of its path to a photon vertex, `photon_reach`). -/
-theorem IsDIS.exists_step_of_inner (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
+theorem IsDISBase.exists_step_of_inner (hD : Γ.IsDISBase) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
     ∃ e, Γ.g.vtx e = x ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair e)) ≠ .target := by
   obtain ⟨w, f, hw, hp⟩ := hD.photon_reach x hx.1
   rcases hp.cases_head with rfl | ⟨c, ⟨_, hc, e, he, he'⟩, _⟩
@@ -62,7 +62,7 @@ theorem IsDIS.exists_step_of_inner (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.In
 
 /-- **[RG.T5]** If a DIS graph has an inner vertex, some inner vertex has a quark-like half-edge
 (the last inner vertex on a path to a photon vertex, [RG.D12a]). -/
-theorem IsDIS.exists_inner_quark (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
+theorem IsDISBase.exists_inner_quark (hD : Γ.IsDISBase) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
     ∃ y e, Γ.Inner y ∧ Γ.g.vtx e = y ∧ isQuarkLike (Γ.g.field e) := by
   obtain ⟨w, f, hw, hp⟩ := hD.photon_reach x hx.1
   obtain ⟨a, b, ⟨_, hb, e, he, he'⟩, ha, hnb⟩ := exists_boundary_step hp Γ.Inner hx
@@ -72,7 +72,7 @@ theorem IsDIS.exists_inner_quark (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.Inne
   · exact ⟨a, e, ha, he, isQuarkLike_of_photon hD.wf hpf he'⟩
 
 /-- **[RG.T6]** A gluon leg of the target ends at an inner vertex, on a gluon half-edge. -/
-theorem IsDIS.inner_of_gluon_leg (hD : Γ.IsDIS) {e : Fin Γ.g.nH}
+theorem IsDISBase.inner_of_gluon_leg (hD : Γ.IsDISBase) {e : Fin Γ.g.nH}
     (he : Γ.g.kind (Γ.g.vtx e) = .target) (hg : Γ.g.field e = .gluon) :
     Γ.Inner (Γ.g.vtx (Γ.g.pair e)) ∧ Γ.g.field (Γ.g.pair e) = .gluon := by
   refine ⟨⟨hD.wf.no_target_selfloop e he, ?_⟩, by rw [hD.wf.dual, hg]; rfl⟩
@@ -83,7 +83,7 @@ theorem IsDIS.inner_of_gluon_leg (hD : Γ.IsDIS) {e : Fin Γ.g.nH}
     simp [isQuarkLike] at this
 
 /-- **[RG.T6a]** A leg of the target in a DIS graph is not an eikonal line. -/
-theorem IsDIS.leg_ne_eikonal (hD : Γ.IsDIS) {e : Fin Γ.g.nH}
+theorem IsDISBase.leg_ne_eikonal (hD : Γ.IsDISBase) {e : Fin Γ.g.nH}
     (he : Γ.g.kind (Γ.g.vtx e) = .target) : Γ.g.field e ≠ .eikonal := by
   intro hfe
   have hvt := hD.wf.no_target_selfloop e he
@@ -100,7 +100,7 @@ theorem IsDIS.leg_ne_eikonal (hD : Γ.IsDIS) {e : Fin Γ.g.nH}
 /-- **[RG.T7a]** At `gPower ≤ 2`, with a `qqg` vertex `y`, three target gluon legs `a, b, c`
 whose other ends `z` (of `b` and `c`) differ from `y`, and the end of `a` at `y` or `z`, are
 impossible. -/
-theorem IsDIS.no_three_gluon_legs_aux (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {y : Fin Γ.g.nV}
+theorem IsDISBase.no_three_gluon_legs_aux (hD : Γ.IsDISBase) (hk : Γ.g.gPower ≤ 2) {y : Fin Γ.g.nV}
     (hy : Γ.Inner y) {f : Fin nf} (hyf : Γ.g.kind y = .qqg f) {a b c : Fin Γ.g.nH}
     (hta : Γ.g.kind (Γ.g.vtx a) = .target) (htb : Γ.g.kind (Γ.g.vtx b) = .target)
     (htc : Γ.g.kind (Γ.g.vtx c) = .target) (hga : Γ.g.field a = .gluon)
@@ -204,7 +204,7 @@ theorem IsDIS.no_three_gluon_legs_aux (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {
 
 /-- **[RG.T7] At `gPower ≤ 2` the target has at most two gluon legs**: three distinct gluon legs
 of the target are impossible. -/
-theorem IsDIS.no_three_gluon_legs (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {h₁ h₂ h₃ : Fin Γ.g.nH}
+theorem IsDISBase.no_three_gluon_legs (hD : Γ.IsDISBase) (hk : Γ.g.gPower ≤ 2) {h₁ h₂ h₃ : Fin Γ.g.nH}
     (ht₁ : Γ.g.kind (Γ.g.vtx h₁) = .target) (ht₂ : Γ.g.kind (Γ.g.vtx h₂) = .target)
     (ht₃ : Γ.g.kind (Γ.g.vtx h₃) = .target) (hg₁ : Γ.g.field h₁ = .gluon)
     (hg₂ : Γ.g.field h₂ = .gluon) (hg₃ : Γ.g.field h₃ = .gluon) (h12 : h₁ ≠ h₂)
@@ -252,7 +252,7 @@ theorem IsDIS.no_three_gluon_legs (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {h₁
       intro p q hip hiq hpy hqy
       by_contra hpq
       exact hD.not_three_inner hk hy hip hiq (Ne.symm hpy) (Ne.symm hqy) (Ne.symm hpq)
-    have aux := @IsDIS.no_three_gluon_legs_aux _ _ hD hk y hy f hyf
+    have aux := @IsDISBase.no_three_gluon_legs_aux _ _ hD hk y hy f hyf
     by_cases hv₁ : Γ.g.vtx (Γ.g.pair h₁) = y
     · have hv₂ : Γ.g.vtx (Γ.g.pair h₂) ≠ y := fun h => h12 (hy1 _ _ hv₁ h hp₁ hp₂)
       have hv₃ : Γ.g.vtx (Γ.g.pair h₃) ≠ y := fun h => h13 (hy1 _ _ hv₁ h hp₁ hp₃)
@@ -278,15 +278,259 @@ theorem IsDIS.no_three_gluon_legs (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {h₁
     rw [hp₁] at hm
     simp at hm
 
-/-- **[RG.T8] `{T}` is a region given a region and the hard-part clause [RG.5a].** The
+/-- **[RG.T7b]** An inner vertex with `g_s` power `1` has at most three half-edges. -/
+theorem IsDISBase.not_four_halfEdges (hD : Γ.IsDISBase) {x : Fin Γ.g.nV} (hx : Γ.Inner x)
+    (hp : (Γ.g.kind x).gPower = 1) {a b c d : Fin Γ.g.nH} (ha : Γ.g.vtx a = x) (hb : Γ.g.vtx b = x)
+    (hc : Γ.g.vtx c = x) (hd : Γ.g.vtx d = x) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) : False := by
+  classical
+  have hcard : ({a, b, c, d} : Finset (Fin Γ.g.nH)).card = 4 := by
+    rw [Finset.card_insert_of_notMem (by simp [hab, hac, had]),
+      Finset.card_insert_of_notMem (by simp [hbc, hbd]), Finset.card_pair hcd]
+  have hsub : ({a, b, c, d} : Finset (Fin Γ.g.nH)) ⊆ Γ.g.halfEdgesAt x := by
+    intro e he
+    simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    rcases he with rfl | rfl | rfl | rfl <;> simp [FGraph.halfEdgesAt, *]
+  have h4 := Finset.card_le_card hsub
+  rw [hcard] at h4
+  have key : ∀ sig, (Γ.g.kind x).signature = some sig → 4 ≤ sig.card := by
+    intro sig hs
+    rcases hD.wf.signature x sig hs with h | ⟨p, hp', _⟩
+    · rw [← h, Multiset.card_map]; exact h4
+    · exact absurd hp' (hD.no_pdfOp x p)
+  have hct := hD.wf.ct_pos x
+  cases hk : Γ.g.kind x <;> rw [hk] at hp key hct <;>
+    first
+    | exact hx.1 hk
+    | exact hD.no_eikonal x hk
+    | exact hD.no_pdfOp x _ hk
+    | (have := key _ rfl; simp at this; done)
+    | (have := hct _ rfl; simp only [VertexKind.gPower] at hp; omega)
+    | (simp only [VertexKind.gPower] at hp; omega)
+
+/-- **[RG.T7b1]** The dual of a parton that is not quark-like is a gluon. -/
+theorem dual_eq_gluon_of_parton {φ : FieldKind nf} (h : isParton φ) (hq : ¬ isQuarkLike φ) :
+    φ.dual = .gluon := by
+  cases φ <;> first | rfl | exact h.elim | exact absurd trivial hq
+
+/-- **[RG.T7b2]** No QCD vertex kind with `g_s` power `1` has two gluon slots and a quark slot. -/
+theorem not_two_gluons_and_quark {κ : VertexKind nf} {φ : FieldKind nf} (h1 : κ ≠ .target)
+    (h2 : κ ≠ .eikonalG) (h3 : ∀ a, κ ≠ .pdfOp a) (hct : ∀ j, κ.ctOrder = some j → 1 ≤ j)
+    (hp : κ.gPower = 1) (hg : ∀ sig, κ.signature = some sig → 2 ≤ sig.count .gluon)
+    (hm : ∀ sig, κ.signature = some sig → φ ∈ sig) (hq : isQuarkLike φ) : False := by
+  cases κ <;>
+    first
+    | exact h1 rfl
+    | exact h2 rfl
+    | exact h3 _ rfl
+    | (simp only [VertexKind.gPower] at hp; omega)
+    | (have := hct _ rfl; simp only [VertexKind.gPower] at hp; omega)
+    | (have := hg _ rfl; simp at this; done)
+    | (have := hm _ rfl; simp at this; subst this; exact hq)
+
+/-- **[RG.T7c] `{T}` satisfies the clause [RG.5b] if a region exists**, for a DIS graph with
+`gPower ≤ 2`. A piece on one side of the cut without a photon vertex would be a single vertex `v` in
+`A(R)`, joined to the target and to one vertex `w` across the cut; then `v` or `{v, w}` is a
+correction on a single target leg [G.20c], or `v` and `w` have too many half-edges. It uses `IsDIS`:
+for [G.20d] it is false (two target gluons that merge into one cut gluon). -/
+theorem IsDIS.hardPhoton_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {t : Fin Γ.g.nV}
+    (ht : ∀ v, Γ.g.kind v = .target ↔ v = t) (R : Region Γ) : Γ.HardPhoton {t} := by
+  classical
+  intro v hv
+  by_contra hno
+  have htR : t ∈ R.A := R.2.target_mem t ((ht t).2 rfl)
+  have hvt : v ≠ t := by simpa using hv
+  set r := fun a b => (a ∉ ({t} : Finset (Fin Γ.g.nV)) ∧ Γ.side a = Γ.side v) ∧
+    (b ∉ ({t} : Finset (Fin Γ.g.nV)) ∧ Γ.side b = Γ.side v) ∧
+      ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b with hr
+  have hph : ∀ u, Relation.ReflTransGen r v u → (Γ.g.kind u).photonFlavor = none := by
+    intro u hu
+    cases hf : (Γ.g.kind u).photonFlavor with
+    | none => rfl
+    | some f => exact absurd ⟨u, by rw [hf]; rfl, hu⟩ hno
+  -- the piece of `v` lies in `A(R)`
+  have hA : ∀ u, Γ.side u = Γ.side v → Relation.ReflTransGen r v u → u ∈ R.A := by
+    intro u hs hu
+    by_contra hun
+    obtain ⟨w, hw, hp⟩ := R.2.H_photon u hun
+    have := hph w (hu.trans (Relation.ReflTransGen.mono (by
+      rintro a b ⟨⟨ha, ha'⟩, ⟨hb, hb'⟩, hab⟩
+      have hm : ∀ z, z ∉ R.A → z ∉ ({t} : Finset (Fin Γ.g.nV)) := fun z hz h =>
+        hz (Finset.mem_singleton.1 h ▸ htR)
+      exact ⟨⟨hm a ha, ha'.trans hs⟩, ⟨hm b hb, hb'.trans hs⟩, hab⟩) _ _ hp))
+    rw [this] at hw
+    simp at hw
+  -- no line from the piece to a photon vertex
+  have hnp : ∀ u, u ≠ t → Γ.side u = Γ.side v → Relation.ReflTransGen r v u →
+      ∀ e, Γ.g.vtx e = u → (Γ.g.kind (Γ.g.vtx (Γ.g.pair e))).photonFlavor = none := by
+    intro u hut hs hu e he
+    cases hf : (Γ.g.kind (Γ.g.vtx (Γ.g.pair e))).photonFlavor with
+    | none => rfl
+    | some f =>
+      exfalso
+      have hyt : Γ.g.vtx (Γ.g.pair e) ≠ t := fun h => by
+        rw [(ht _).2 h] at hf; simp at hf
+      by_cases hsy : Γ.side (Γ.g.vtx (Γ.g.pair e)) = Γ.side v
+      · have := hph _ (hu.tail ⟨⟨by simpa using hut, hs⟩, ⟨by simpa using hyt, hsy⟩, e, he, rfl⟩)
+        rw [hf] at this; simp at this
+      · refine R.2.attach_not_cut (Γ.side (Γ.g.vtx (Γ.g.pair e))) e ?_
+          (isQuarkLike_of_photon hD.wf hf rfl) ?_
+        · simp only [attachments, Finset.mem_filter, Finset.mem_univ, true_and, and_true]
+          exact ⟨he ▸ hA u hs hu, R.2.current_not_mem _ f hf⟩
+        · refine ⟨fun h => hut (he ▸ (ht _).1 h), fun h => hyt ((ht _).1 h), ?_⟩
+          rw [he, hs]; exact fun h => hsy h.symm
+  have hvi : Γ.Inner v := ⟨fun h => hvt ((ht v).1 h), hph v .refl⟩
+  have hvA : v ∈ R.A := hA v rfl .refl
+  have hvn := hnp v hvt rfl .refl
+  obtain ⟨x, f, hx, hpx⟩ := hD.photon_reach v hvi.1
+  -- a second inner vertex `w`, across the cut, with a line to a photon vertex
+  obtain ⟨v', w, ⟨_, hwt, e₀, he₀, he₀'⟩, hv', hwv⟩ := exists_boundary_step hpx (fun y => y = v) rfl
+    (fun h => by rw [h, hvi.2] at hx; simp at hx)
+  replace he₀ : Γ.g.vtx e₀ = v := he₀.trans hv'
+  have hwi : Γ.Inner w := ⟨hwt, he₀' ▸ hvn e₀ he₀⟩
+  have hin : ∀ y, Γ.Inner y → y = v ∨ y = w := by
+    intro y hy
+    by_contra h
+    push Not at h
+    exact hD.not_three_inner hk hvi hwi hy (Ne.symm hwv) (Ne.symm h.1) (Ne.symm h.2)
+  have hwt' : w ≠ t := fun h => hwt ((ht w).2 h)
+  obtain ⟨a, b, ⟨_, hbt, e₁, he₁, he₁'⟩, ha, hnb⟩ := exists_boundary_step hpx Γ.Inner hvi
+    (fun h => by rw [h.2] at hx; simp at hx)
+  have hbp : (Γ.g.kind b).photonFlavor ≠ none := fun h => hnb ⟨hbt, h⟩
+  have haw : a = w := by
+    rcases hin a ha with h | h
+    · exact absurd (he₁' ▸ hvn e₁ (he₁.trans h)) hbp
+    · exact h
+  subst haw
+  have hside : Γ.side a ≠ Γ.side v := fun hs =>
+    hbp (he₁' ▸ hnp a hwt' hs (.single ⟨⟨by simpa using hvt, rfl⟩, ⟨by simpa using hwt', hs⟩,
+      e₀, he₀, he₀'⟩) e₁ he₁)
+  have hpv := hD.one_le_gPower_of_inner hvi
+  have hpa := hD.one_le_gPower_of_inner hwi
+  have hpow := (gPower_add_le (Γ := Γ) hwv).trans hk
+  have hpa1 : (Γ.g.kind a).gPower = 1 := by omega
+  have hok : ∀ y, Γ.Inner y → Γ.LegVertexOK y := fun y hy =>
+    ⟨hy.1, hy.2, hD.no_pdfOp y, hD.no_eikonal y⟩
+  have hppi : ∀ p q : Fin Γ.g.nH, Γ.g.pair p = Γ.g.pair q → p = q := fun p q h => by
+    simpa [Γ.g.pair_invol] using congrArg Γ.g.pair h
+  -- lines leaving `{v}` end at `a`
+  have hva : ∀ e, Γ.g.vtx e = v → Γ.g.vtx (Γ.g.pair e) ≠ v →
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair e)) ≠ .target → Γ.g.vtx (Γ.g.pair e) = a := fun e he h1 h2 =>
+    (hin _ ⟨h2, hvn e he⟩).resolve_left h1
+  -- if `v` has a target line, two lines join `v` to `a`
+  have htwo : (∃ h, Γ.g.vtx h = v ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target) →
+      ∃ g₁ g₂, g₁ ≠ g₂ ∧ (Γ.g.vtx g₁ = v ∧ Γ.g.vtx (Γ.g.pair g₁) = a) ∧
+        (Γ.g.vtx g₂ = v ∧ Γ.g.vtx (Γ.g.pair g₂) = a) := by
+    rintro ⟨h, h1, h2⟩
+    by_contra hcon
+    push Not at hcon
+    refine hD.no_target_leg {v}
+      { vertex_ok := fun y hy => by rw [Finset.mem_singleton.1 hy]; exact hok v hvi
+        connected := ⟨v, Finset.mem_singleton_self v, fun y hy => by
+          rw [Finset.mem_singleton.1 hy]⟩
+        target_line := ⟨h, Finset.mem_singleton.2 h1, h2⟩
+        one_line := ?_ }
+    rintro p q ⟨p1, p2, p3⟩ ⟨q1, q2, q3⟩
+    rw [Finset.mem_singleton] at p1 p2 q1 q2
+    by_contra hpq
+    exact hcon p q hpq ⟨p1, hva p p1 p2 p3⟩ q1 (hva q q1 q2 q3)
+  have hconn := R.2.A_connected v hvA t htR
+  by_cases haA : a ∈ R.A
+  · -- `A(R) = {T, v, a}`: `{v, a}` would be a correction on a target leg
+    obtain ⟨p, q, ⟨_, hqA, eT, heT, heT'⟩, hp, hq⟩ := exists_boundary_step hconn
+      (fun y => y = v ∨ y = a) (.inl rfl) (by rintro (h | h); exacts [hvt h.symm, hwt' h.symm])
+    have hqt : Γ.g.kind q = .target := by
+      by_contra hqt
+      refine hq (hin q ⟨hqt, ?_⟩)
+      cases hf : (Γ.g.kind q).photonFlavor with
+      | none => rfl
+      | some f' => exact absurd hqA (R.2.current_not_mem q f' hf)
+    have hpA : Γ.g.vtx (Γ.g.pair e₀) = a := he₀'
+    have hpp₀ : Γ.g.vtx (Γ.g.pair (Γ.g.pair e₀)) = v := by rw [Γ.g.pair_invol]; exact he₀
+    refine hD.no_target_leg {v, a}
+      { vertex_ok := fun y hy => ?_
+        connected := ⟨a, by simp, fun y hy => ?_⟩
+        target_line := ⟨eT, ?_, by rw [heT']; exact hqt⟩
+        one_line := ?_ }
+    · rcases Finset.mem_insert.1 hy with rfl | h
+      · exact hok _ hvi
+      · rw [Finset.mem_singleton.1 h]; exact hok a hwi
+    · rcases Finset.mem_insert.1 hy with rfl | h
+      · exact .single ⟨by simp, by simp, e₀, he₀, he₀'⟩
+      · rw [Finset.mem_singleton.1 h]
+    · rw [heT]; simpa using hp
+    rintro h h' ⟨h1, h2, h3⟩ ⟨h1', h2', h3'⟩
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at h1 h2 h1' h2'
+    have hloc : ∀ e, (Γ.g.vtx e = v ∨ Γ.g.vtx e = a) → Γ.g.vtx (Γ.g.pair e) ≠ v →
+        Γ.g.vtx (Γ.g.pair e) ≠ a → Γ.g.kind (Γ.g.vtx (Γ.g.pair e)) ≠ .target →
+        Γ.g.vtx e = a := fun e h1 h2 h3 h4 =>
+      h1.resolve_left fun he => h3 (hva e he h2 h4)
+    have ha1 := hloc h h1 h2.1 h2.2 h3
+    have ha1' := hloc h' h1' h2'.1 h2'.2 h3'
+    by_contra hne
+    have hT : ∀ e e' : Fin Γ.g.nH, Γ.g.vtx (Γ.g.pair e) ≠ Γ.g.vtx (Γ.g.pair e') → e ≠ e' :=
+      fun e e' h he => h (by rw [he])
+    rcases hp with hp | hp
+    · obtain ⟨g₁, g₂, hg, ⟨g1, g1'⟩, g2, g2'⟩ := htwo ⟨eT, heT.trans hp, by rw [heT']; exact hqt⟩
+      have q1 : Γ.g.vtx (Γ.g.pair (Γ.g.pair g₁)) = v := by rw [Γ.g.pair_invol]; exact g1
+      have q2 : Γ.g.vtx (Γ.g.pair (Γ.g.pair g₂)) = v := by rw [Γ.g.pair_invol]; exact g2
+      exact hD.not_four_halfEdges hwi hpa1 ha1 ha1' g1' g2' hne
+        (hT _ _ (by rw [q1]; exact h2.1)) (hT _ _ (by rw [q2]; exact h2.1))
+        (hT _ _ (by rw [q1]; exact h2'.1)) (hT _ _ (by rw [q2]; exact h2'.1))
+        (fun h => hg (hppi _ _ h))
+    · refine hD.not_four_halfEdges hwi hpa1 ha1 ha1' (heT.trans hp) hpA hne
+        (fun h => h3 ?_) (hT _ _ (by rw [hpp₀]; exact h2.1)) (fun h => h3' ?_)
+        (hT _ _ (by rw [hpp₀]; exact h2'.1)) (hT _ _ ?_)
+      · rw [h, heT']; exact hqt
+      · rw [h, heT']; exact hqt
+      · rw [hpp₀, heT']; rintro rfl; exact hvi.1 hqt
+  · -- `A(R) = {T, v}`: the two lines from `v` to `a` are cut gluons, and `a` also has a quark line
+    obtain ⟨p, q, ⟨_, hqA, eT, heT, heT'⟩, hp, hq⟩ := exists_boundary_step hconn (fun y => y = v) rfl
+      (fun h => hvt h.symm)
+    replace heT : Γ.g.vtx eT = v := heT.trans hp
+    have hqt : Γ.g.kind q = .target := by
+      by_contra hqt
+      have := hva eT heT (by rw [heT']; exact hq) (by rw [heT']; exact hqt)
+      rw [heT'] at this
+      exact haA (this ▸ hqA)
+    obtain ⟨g₁, g₂, hg, ⟨g1, g1'⟩, g2, g2'⟩ := htwo ⟨eT, heT, by rw [heT']; exact hqt⟩
+    have hgl : ∀ g, Γ.g.vtx g = v → Γ.g.vtx (Γ.g.pair g) = a →
+        Γ.g.field (Γ.g.pair g) = .gluon := by
+      intro g h1 h2
+      have hm : g ∈ Γ.attachments R.A (Γ.side a) := by
+        simp only [attachments, Finset.mem_filter, Finset.mem_univ, true_and]
+        exact ⟨h1 ▸ hvA, h2 ▸ haA, by rw [h2]⟩
+      have hc : Γ.IsCut g :=
+        ⟨by rw [h1]; exact hvi.1, by rw [h2]; exact hwt, by rw [h1, h2]; exact hside.symm⟩
+      have hpt := R.2.attach_parton _ g hm
+      have hqk : ¬ isQuarkLike (Γ.g.field g) := fun h => R.2.attach_not_cut _ g hm h hc
+      rw [hD.wf.dual]
+      exact dual_eq_gluon_of_parton hpt hqk
+    have hq1 : isQuarkLike (Γ.g.field e₁) := by
+      obtain ⟨f', hf'⟩ := Option.ne_none_iff_exists'.1 hbp
+      exact isQuarkLike_of_photon hD.wf hf' he₁'
+    have hS : ∀ e ∈ ({Γ.g.pair g₁, Γ.g.pair g₂} : Finset (Fin Γ.g.nH)),
+        Γ.g.vtx e = a ∧ Γ.g.field e = .gluon := by
+      intro e he
+      rcases Finset.mem_insert.1 he with rfl | he
+      · exact ⟨g1', hgl _ g1 g1'⟩
+      · rw [Finset.mem_singleton.1 he]; exact ⟨g2', hgl _ g2 g2'⟩
+    have hcard := Finset.card_pair fun h => hg (hppi g₁ g₂ h)
+    refine not_two_gluons_and_quark hwt (hD.no_eikonal a) (hD.no_pdfOp a) (hD.wf.ct_pos a) hpa1
+      (fun sig hs => ?_) (fun sig hs => hD.field_mem_sig he₁ hs) hq1
+    exact hcard ▸ hD.card_le_count hs .gluon hS
+
+/-- **[RG.T8] `{T}` is a region given a region and the clauses [RG.5a], [RG.5b].** The
 target legs satisfy the attachment clauses by the target condition of [RG.5], and the
 complement of `T` is connected because every vertex reaches a photon vertex (`photon_reach`) and
 `H(R)` joins the two photon vertices.
 Old → new (B65 (c), lead 2026-12-14): a region alone → a region and
-`Γ.NoTargetSelfEnergy {t}`. -/
-theorem IsDIS.isRegion_target (hD : Γ.IsDIS) {t : Fin Γ.g.nV}
+`Γ.NoTargetSelfEnergy {t}`.
+Old → new (B107 (A), project lead 2026-12-23): also `Γ.HardPhoton {t}`, the new clause [RG.5b]; at
+`gPower ≤ 2` it follows from [RG.T7c]. -/
+theorem IsDISBase.isRegion_target (hD : Γ.IsDISBase) {t : Fin Γ.g.nV}
     (ht : ∀ v, Γ.g.kind v = .target ↔ v = t) (R : Region Γ)
-    (hSE : Γ.NoTargetSelfEnergy {t}) : Γ.IsRegion {t} := by
+    (hSE : Γ.NoTargetSelfEnergy {t}) (hP : Γ.HardPhoton {t}) : Γ.IsRegion {t} := by
   classical
   have htt : Γ.g.kind t = .target := (ht t).2 rfl
   have hA : ∀ s, Γ.attachments {t} s = Γ.targetLegs s := by
@@ -321,7 +565,8 @@ theorem IsDIS.isRegion_target (hD : Γ.IsDIS) {t : Fin Γ.g.nV}
       rw [hA] at hh; exact hc.1 (Finset.mem_filter.1 hh).2.1
     target_one_quark := R.2.target_one_quark
     target_no_ghost := R.2.target_no_ghost
-    no_target_selfEnergy := hSE }
+    no_target_selfEnergy := hSE
+    H_photon := hP }
   -- `H_connected`
   intro v hv w hw
   set r := fun a b => a ∈ ({t}ᶜ : Finset (Fin Γ.g.nV)) ∧ b ∈ ({t}ᶜ : Finset (Fin Γ.g.nV)) ∧
@@ -357,7 +602,7 @@ theorem IsDIS.isRegion_target (hD : Γ.IsDIS) {t : Fin Γ.g.nV}
   exact (hpv.trans hmid).trans (hsymm _ _ hpw)
 
 /-- **[RG.T9] The target vertex** of a DIS graph. -/
-theorem IsDIS.exists_target (hD : Γ.IsDIS) : ∃ t, ∀ v, Γ.g.kind v = .target ↔ v = t := by
+theorem IsDISBase.exists_target (hD : Γ.IsDISBase) : ∃ t, ∀ v, Γ.g.kind v = .target ↔ v = t := by
   obtain ⟨t, ht⟩ := Finset.card_eq_one.1 hD.one_target
   exact ⟨t, fun v => by simpa [verticesOfKind] using Finset.ext_iff.1 ht v⟩
 
@@ -366,8 +611,10 @@ graph with `gPower ≤ 2` that has a region, `{T}` is a region, it is the top re
 approximation is a single term (`h1` of [P4.d1.17]): either the target has a quark-like leg, or
 it has only gluon legs and then exactly one on each side [RG.T7].
 Old → new (B65 (c), lead 2026-12-14): existence of a region → existence of a region
-plus the hard-part clause [RG.5a] at the singleton target. -/
-theorem IsDIS.exists_top_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) (R : Region Γ)
+plus the hard-part clause [RG.5a] at the singleton target.
+Old → new (B107 (A), project lead 2026-12-23): `Γ.IsDISBase` → `Γ.IsDIS` ([RG.T7c] needs [G.20c]);
+the name is unchanged. -/
+theorem IsDISBase.exists_top_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) (R : Region Γ)
     (hSE : ∀ t, Γ.g.kind t = .target → Γ.NoTargetSelfEnergy {t}) :
     ∃ H : Region Γ, IsTop H ∧ (∀ v ∈ H.A, Γ.g.kind v = .target) ∧
       ((quarkAttach Γ H.A true).Nonempty ∨ (quarkAttach Γ H.A false).Nonempty ∨
@@ -383,7 +630,7 @@ theorem IsDIS.exists_top_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) (R : Re
     · rintro ⟨h1, _, h3⟩; exact ⟨(ht _).2 h1, h3⟩
     · rintro ⟨h1, h3⟩
       exact ⟨(ht _).1 h1, fun h2 => hD.wf.no_target_selfloop h h1 ((ht _).2 h2), h3⟩
-  refine ⟨(⟨{t}, hD.isRegion_target ht R (hSE t htt)⟩ : Region Γ), fun R' => ?_, fun v hv => ?_, ?_⟩
+  refine ⟨(⟨{t}, hD.isRegion_target ht R (hSE t htt) (hD.hardPhoton_target hk ht R)⟩ : Region Γ), fun R' => ?_, fun v hv => ?_, ?_⟩
   · refine (Region.le_iff R' _).2 ?_
     intro v hv
     rw [Finset.mem_singleton.1 hv]

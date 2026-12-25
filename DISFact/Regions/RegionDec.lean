@@ -221,6 +221,21 @@ instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.NoTargetSelfEnergy A) := by
   unfold NoTargetSelfEnergy
   exact Fintype.decidableForallFintype
 
+/-- **[RG.D7b]** The clause [RG.5b] is decidable, by the reachability test [RG.D5] on the vertices
+of `Aᶜ` on one side of the cut. -/
+instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.HardPhoton A) :=
+  decidable_of_iff (∀ v, v ∉ A → ∃ w, (Γ.g.kind w).photonFlavor.isSome ∧
+      reach Γ (fun u => decide (u ∉ A ∧ Γ.side u = Γ.side v)) v Γ.g.nV w = true) <| by
+    have hR : ∀ v, Γ.relIn (fun u => decide (u ∉ A ∧ Γ.side u = Γ.side v)) =
+        (fun a b => (a ∉ A ∧ Γ.side a = Γ.side v) ∧ (b ∉ A ∧ Γ.side b = Γ.side v) ∧
+          ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b) := by
+      intro v; funext x y; simp [relIn]
+    refine forall_congr' fun v => imp_congr_right fun hv => exists_congr fun w =>
+      and_congr_right fun _ => ⟨fun h => ?_, fun h => ?_⟩
+    · have := reach_sound (by simpa using hv) _ _ h
+      rwa [hR] at this
+    · exact reach_complete (by rwa [hR])
+
 set_option synthInstance.maxSize 512 in
 /-- **[RG.D7] The region condition is decidable** (by [RG.D6a] for its connectedness clauses). -/
 instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.IsRegion A) :=
@@ -236,9 +251,9 @@ instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.IsRegion A) :=
       (∀ s, ∀ h ∈ Γ.targetLegs s, ∀ h' ∈ Γ.targetLegs s,
         isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h') ∧
       (∀ s, ∀ h ∈ Γ.targetLegs s, ¬ isGhostLike (Γ.g.field h)) ∧
-      Γ.NoTargetSelfEnergy A)
-    ⟨fun ⟨a, b, c, d, e, f, g, i, j, l, m⟩ => ⟨a, b, c, d, e, f, g, i, j, l, m⟩,
-      fun ⟨a, b, c, d, e, f, g, i, j, l, m⟩ => ⟨a, b, c, d, e, f, g, i, j, l, m⟩⟩
+      Γ.NoTargetSelfEnergy A ∧ Γ.HardPhoton A)
+    ⟨fun ⟨a, b, c, d, e, f, g, i, j, l, m, n⟩ => ⟨a, b, c, d, e, f, g, i, j, l, m, n⟩,
+      fun ⟨a, b, c, d, e, f, g, i, j, l, m, n⟩ => ⟨a, b, c, d, e, f, g, i, j, l, m, n⟩⟩
 
 variable (Γ)
 
@@ -292,7 +307,7 @@ theorem Adj.symm {a b : Fin Γ.g.nV} (h : Γ.Adj a b) : Γ.Adj b a := by
   exact ⟨Γ.g.pair e, he', by rw [Γ.g.pair_invol]; exact he⟩
 
 /-- **[RG.D11]** In a DIS graph an inner vertex carries at least one power of `g_s`. -/
-theorem IsDIS.one_le_gPower_of_inner (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
+theorem IsDISBase.one_le_gPower_of_inner (hD : Γ.IsDISBase) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
     1 ≤ (Γ.g.kind x).gPower := by
   have hct := hD.wf.ct_pos x
   have heik := hD.no_eikonal x
@@ -301,7 +316,7 @@ theorem IsDIS.one_le_gPower_of_inner (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.
   cases hk : Γ.g.kind x <;> simp_all [VertexKind.gPower, VertexKind.ctOrder] <;> omega
 
 /-- **[RG.D12]** A DIS graph with `gPower ≤ 2` has at most two inner vertices. -/
-theorem IsDIS.not_three_inner (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {a b c : Fin Γ.g.nV}
+theorem IsDISBase.not_three_inner (hD : Γ.IsDISBase) (hk : Γ.g.gPower ≤ 2) {a b c : Fin Γ.g.nV}
     (ha : Γ.Inner a) (hb : Γ.Inner b) (hc : Γ.Inner c) (hab : a ≠ b) (hac : a ≠ c)
     (hbc : b ≠ c) : False := by
   have hsum : ∑ y ∈ ({a, b, c} : Finset (Fin Γ.g.nV)), (Γ.g.kind y).gPower ≤ Γ.g.gPower :=
@@ -359,7 +374,7 @@ neighbour `x` in `H(R₀)`; both are inner, `u ≠ x` (no inner vertex is adjace
 the only inner vertices [RG.D12], and the path in `H(R₀)` forces the line `u – x`. If `u ∈ A(R)`
 for some `R`, then `v`'s only possible neighbour in `H(R)` would be `x`, which is not adjacent to
 `v`; so `H(R)` would not be connected. Symmetrically for `x`. -/
-theorem IsDIS.photon_path_avoids (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {v w : Fin Γ.g.nV}
+theorem IsDISBase.photon_path_avoids (hD : Γ.IsDISBase) (hk : Γ.g.gPower ≤ 2) {v w : Fin Γ.g.nV}
     {f f' : Fin nf} (hv : (Γ.g.kind v).photonFlavor = some f)
     (hw : (Γ.g.kind w).photonFlavor = some f') :
     Relation.ReflTransGen (Γ.relIn fun x => decide (x ∉ Γ.regionUnion)) v w := by

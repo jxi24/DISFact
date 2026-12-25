@@ -74,7 +74,8 @@ theorem chainMatTD_antiCtCurrentRight (f : Fin nf) (k : Kin nf) (R : MomentumRou
 /-- **[R.15a.3.p2m.h30]** The projected left antiquark current-counterterm handbag
 has the Born hard matrix along the reversed flow. -/
 theorem pairHardMatD_antiCtCurrentLeft (f : Fin nf) (t : Term (antiCtCurrentLeft f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (antiCtCurrentLeft f)) (hH : H.dir = 0) (η : ℝ)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (antiCtCurrentLeft f)) (hH : H.dir = 0) (η : ℝ)
     (d : ℂ) (pm : PhotonMode) (μT : Fin 6 → Fin 4) :
     pairHardMatD t H η d pm [1, 5, 3] μT =
       ((t.kin.charge f : ℂ) ^ 2) •
@@ -87,7 +88,7 @@ theorem pairHardMatD_antiCtCurrentLeft (f : Fin nf) (t : Term (antiCtCurrentLeft
     simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ, FieldKind.dual]
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj] <;>
   first
   | rw [flatMatD_metric_lT, photonChainMat, smul_smul]
@@ -101,7 +102,8 @@ theorem pairHardMatD_antiCtCurrentLeft (f : Fin nf) (t : Term (antiCtCurrentLeft
 /-- **[R.15a.3.p2m.h31]** The projected right antiquark current-counterterm handbag
 has the Born hard matrix along the reversed flow. -/
 theorem pairHardMatD_antiCtCurrentRight (f : Fin nf) (t : Term (antiCtCurrentRight f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (antiCtCurrentRight f)) (hH : H.dir = 0) (η : ℝ)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (antiCtCurrentRight f)) (hH : H.dir = 0) (η : ℝ)
     (d : ℂ) (pm : PhotonMode) (μT : Fin 6 → Fin 4) :
     pairHardMatD t H η d pm [1, 5, 3] μT =
       ((t.kin.charge f : ℂ) ^ 2) •
@@ -114,7 +116,7 @@ theorem pairHardMatD_antiCtCurrentRight (f : Fin nf) (t : Term (antiCtCurrentRig
     simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ, FieldKind.dual]
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj] <;>
   first
   | rw [flatMatD_metric_lT, photonChainMat, smul_smul]
@@ -128,7 +130,8 @@ theorem pairHardMatD_antiCtCurrentRight (f : Fin nf) (t : Term (antiCtCurrentRig
 /-- **[R.15a.3.p2m.h32]** The left antiquark quark-counterterm hard matrix vanishes
 when the vertex and propagator see the same lightlike momentum along the fermion flow. -/
 theorem pairHardMatD_antiCtQuarkLeft_eq_zero (f : Fin nf) (t : Term (antiCtQuarkLeft f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (antiCtQuarkLeft f)) (hH : H.dir = 0)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (antiCtQuarkLeft f)) (hH : H.dir = 0)
     (hw : LC.dot (t.propMom 3 H.loops) (t.propMom 3 H.loops) = 0)
     (hv : t.vertexMom 7 H.loops = t.propMom 3 H.loops) (η : ℝ) (d : ℂ)
     (pm : PhotonMode) (μT : Fin 8 → Fin 4) :
@@ -146,7 +149,7 @@ theorem pairHardMatD_antiCtQuarkLeft_eq_zero (f : Fin nf) (t : Term (antiCtQuark
     rw [DiracModel4.slash_mul_self, g_cvec, hw]; simp
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj, hsq, hv] <;>
   first
   | rw [flatMatD_metric_ctR_lT]
@@ -159,7 +162,8 @@ theorem pairHardMatD_antiCtQuarkLeft_eq_zero (f : Fin nf) (t : Term (antiCtQuark
 /-- **[R.15a.3.p2m.h33]** The right antiquark quark-counterterm hard matrix vanishes
 when the vertex and propagator see the same lightlike momentum along the fermion flow. -/
 theorem pairHardMatD_antiCtQuarkRight_eq_zero (f : Fin nf) (t : Term (antiCtQuarkRight f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (antiCtQuarkRight f)) (hH : H.dir = 0)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (antiCtQuarkRight f)) (hH : H.dir = 0)
     (hw : LC.dot (t.propMom 7 H.loops) (t.propMom 7 H.loops) = 0)
     (hv : t.vertexMom 7 H.loops = t.propMom 7 H.loops) (η : ℝ) (d : ℂ)
     (pm : PhotonMode) (μT : Fin 8 → Fin 4) :
@@ -177,7 +181,7 @@ theorem pairHardMatD_antiCtQuarkRight_eq_zero (f : Fin nf) (t : Term (antiCtQuar
     rw [DiracModel4.slash_mul_self, g_cvec, hw]; simp
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj, hsq, hv] <;>
   first
   | rw [flatMatD_metric_ct_lT]
@@ -266,7 +270,7 @@ theorem preIntegrandD_antiCtQuarkLeft_target (f : Fin nf) (k : Kin nf) (hk : k.p
     rw [lineMomentum_congr R (factorKin k).q 7 3 (congrFun hl) hq']
     simp (config := {decide := true})
   have hM : ∀ pm μT, pairHardMatD t.factorTerm H η d pm [1, 5, 3, 7] μT = 0 :=
-    fun pm μT => pairHardMatD_antiCtQuarkLeft_eq_zero f t.factorTerm rfl H hH hw hv η d pm μT
+    fun pm μT => pairHardMatD_antiCtQuarkLeft_eq_zero f t.factorTerm rfl (fun _ => rfl) H hH hw hv η d pm μT
   change preIntegrandD t H η d = 0
   rw [preIntegrandD_eq_PPD _ hk (List.cons_ne_nil _ _)]
   unfold preIntegrandPPD
@@ -316,7 +320,7 @@ theorem preIntegrandD_antiCtQuarkRight_target (f : Fin nf) (k : Kin nf) (hk : k.
   have hv : t.factorTerm.vertexMom 7 H.loops = t.factorTerm.propMom 7 H.loops := Term.vertexMom_eq_propMom _ 7 (by
     simp [t, addPair, kGluonsExcept, onShellHard, momProj, Term.base, Term.factorTerm]) H.loops
   have hM : ∀ pm μT, pairHardMatD t.factorTerm H η d pm [1, 7, 5, 3] μT = 0 :=
-    fun pm μT => pairHardMatD_antiCtQuarkRight_eq_zero f t.factorTerm rfl H hH hw hv η d pm μT
+    fun pm μT => pairHardMatD_antiCtQuarkRight_eq_zero f t.factorTerm rfl (fun _ => rfl) H hH hw hv η d pm μT
   change preIntegrandD t H η d = 0
   rw [preIntegrandD_eq_PPD _ hk (List.cons_ne_nil _ _)]
   unfold preIntegrandPPD
@@ -334,9 +338,8 @@ theorem evalD_target_antiCtQuarkLeft (D : DimReg) {th : QCDTheory} (ct : Counter
     evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
       (disExpr th ct T (antiCtQuarkLeft f) i x Q μr)) ε = 0 := by
   obtain ⟨R, hR, hS⟩ := routing_antiCtQuarkLeft f
-  have hD := antiCtQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := antiCtQuarkLeft_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h7 : R.qCoeff 7 = 0 := by
     refine hA 7 ((CutGraph.mem_regionUnion _).mpr
       ⟨⟨{0, 3}, (CutGraph.isRegion_dual_fields (ctQuarkLeft f) _).mpr
@@ -364,9 +367,8 @@ theorem evalD_target_antiCtQuarkRight (D : DimReg) {th : QCDTheory} (ct : Counte
     evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
       (disExpr th ct T (antiCtQuarkRight f) i x Q μr)) ε = 0 := by
   obtain ⟨R, hR, hS⟩ := routing_antiCtQuarkRight f
-  have hD := antiCtQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := antiCtQuarkRight_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h7 : R.qCoeff 7 = 0 := by
     refine hA 7 ((CutGraph.mem_regionUnion _).mpr
       ⟨⟨{0, 3}, (CutGraph.isRegion_dual_fields (ctQuarkRight f) _).mpr

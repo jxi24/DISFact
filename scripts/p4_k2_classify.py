@@ -7,7 +7,9 @@ DISFact/Graphs/{Graph,CutGraph}.lean ([G.7], [G.8], [G.16], [G.20], [G.21]), the
 [GE.E24u], [GE.E24g1], [GE.E27g], [GE.E27b], [GE.E32]). DIS region classes are paired with PDF classes
 through their collinear content (see `content`).
 
-Usage: python3 scripts/p4_k2_classify.py [k ...] | --contents | --ward   (default 0 1 2; standard library only)
+Usage: python3 scripts/p4_k2_classify.py [k ...] | --contents | --ward | --full-blob-compare   (default 0 1 2; standard library only)
+Option --full-blob (with any of the above): drop the corrections on one target leg, see `leg_correction`
+(NOTES/design-target-legs.md). A study option: it is not the current [G.20]/[G.21].
 
 Fields: q<f>, Q<f> (antiquark), g, c, C (antighost), e (eikonal). Vertex 0 is the target.
 A graph is (kinds, sides, edges), an edge is ((v, field), (w, field)).
@@ -135,6 +137,29 @@ def target_sides(g):
     return [g.sides[w] for (v, _), (w, _) in g.edges if v == 0]
 
 
+FULL_BLOB = False
+
+
+def leg_correction(g, cut_ok=True, need_leg=True):
+    """Candidate full-blob rule: a non-empty connected set X without target, currents, operators or
+    eikonal vertices, joined to the target by at least one line, such that at most ONE line leaves X to a
+    vertex other than the target.  Returns (X, number of such lines) or None.
+    cut_ok=False: the one leaving line must be uncut.  need_leg=False: also tadpoles (no target line)."""
+    inner = [v for v in range(1, g.n) if g.kinds[v] not in PHOTON | {OP, EIK}]
+    for r in range(1, len(inner) + 1):
+        for X in itertools.combinations(inner, r):
+            if len(g.reach(X[0], lambda e: True, lambda v: v in X)) < r:
+                continue
+            leave = [e for e in g.edges if (e[0][0] in X) != (e[1][0] in X)]
+            up = [e for e in leave if 0 not in (e[0][0], e[1][0])]
+            if len(up) > 1 or (need_leg and len(up) == len(leave)):
+                continue
+            if not cut_ok and any(g.cut(e) for e in up):
+                continue
+            return X, len(up)
+    return None
+
+
 def is_dis(g):
     if not connected(g) or len(set(target_sides(g))) < 2:  # target_cut
         return False
@@ -215,7 +240,8 @@ def enumerate_graphs(k, dis, op=None):
                         hs += [(v, f) for f in signature(x, fm.get(v), o)]
                 for m in matchings(hs):
                     g = G(kinds, sides, m)
-                    if (is_dis(g) if dis else connected(g) and wilson_ok(g)):
+                    if (is_dis(g) if dis else connected(g) and wilson_ok(g)) and not (
+                            FULL_BLOB and leg_correction(g)):
                         key = canon(g, flav=dis) if dis or op == 'g' else canon_fixed0(g)
                         found.setdefault(key, g)
     return found
@@ -275,7 +301,18 @@ def region_fail(g, A):
             return 'target_one_quark'
         if any(f[0] in 'cC' for f in tl):
             return 'target_no_ghost'
-    return None if no_target_se(g, A) else 'no_target_selfEnergy'
+    if not no_target_se(g, A):
+        return 'no_target_selfEnergy'
+    return None if not RG5B or h_photon(g, A) else 'H_photon'
+
+
+RG5B = True      # clause [RG.5b] of [RG.5] (B107 (A), project lead 2026-12-23); False = the region condition before it
+
+
+def h_photon(g, A):
+    """[RG.5b]: every piece of the hard part joined by uncut lines contains a photon vertex."""
+    H = {v for v in range(g.n) if v not in A}
+    return all(any(g.kinds[u] in PHOTON for u in g.reach(v, lambda e: not g.cut(e), lambda u: u in H)) for v in H)
 
 
 def attachments(g, A):
@@ -366,10 +403,10 @@ def pdf_chain(g, op):
     if op == 'g':
         return None
     legs = tlegs(g)
-    k = sum(POWER[x] for x in g.kinds)
-    three = (k == 1 and len(legs) == 3 and any(f[0] == 'q' for f, _, _ in legs)
-             and any(f[0] == 'Q' for f, _, _ in legs) and any(f == 'g' for f, _, _ in legs))
-    if not (len(legs) == 2 or three):
+    # [GE.E32] pdfGluonLegTarget (B94 item 1 (A)): one quark, one antiquark, all gluons at the Wilson line
+    wilson = (len(legs) >= 3 and sum(f[0] == 'q' for f, _, _ in legs) == 1 and sum(f[0] == 'Q' for f, _, _ in legs) == 1
+              and all(f[0] in 'qQ' or (f == 'g' and g.kinds[w] == EIK) for f, _, w in legs))
+    if not (len(legs) == 2 or wilson):
         return None
     q = [(f, w) for f, _, w in legs if f[0] == 'q']
     if not q:
@@ -418,13 +455,15 @@ def labelled(g, rng):
     return vp, vtx, fld, pair, kinds, sides
 
 
-def route(L, S=frozenset(), quark_first=False):
+def route(L, S=frozenset(), quark_first=False, root_off=False):
     vp, vtx, fld, pair, kinds, sides = L
     nH, nV = len(vtx), len(kinds)
     tgt = lambda h: kinds[vtx[h]] == T or kinds[vtx[pair[h]]] == T
     iscut = lambda h: not tgt(h) and sides[vtx[h]] != sides[vtx[pair[h]]]
     cw = lambda h: iscut(h) and fld[h] == 'e'
     ph = [v for v in range(nV) if kinds[v] in PHOTON]
+    if root_off:  # [GE.7a'] since 2026-12-23 (B127): photon vertices with a line off the target first
+        ph = [v for v in ph if any(vtx[h] == v and not tgt(h) for h in range(nH))] or ph
     root = ph[0] if ph else 0
 
     def bfs(allowed, vis):
@@ -739,7 +778,87 @@ def contents(k):
         print('  %-14s| %-14s| %s | %d %d %d | %d %d %d | x%d' % (t + (n,)))
 
 
+def rg5b_check():
+    """What the clause [RG.5b] removes, whether the PDF partners survive, and whether {T} is still the top region."""
+    global RG5B
+    for k in (0, 1, 2):
+        for scope in ('kept',):
+            dis = [g for g in enumerate_graphs(k, True).values() if scope == 'all' or not leg_correction(g)]
+            pk = defaultdict(int)
+            for op in ('q0', 'Q0', 'g'):
+                for g in enumerate_graphs(k, False, op).values():
+                    if scope == 'all' or not leg_correction(g):
+                        pk[content(g, frozenset(v for v in range(g.n) if g.kinds[v] not in (OP, EIK)))] += 1
+            RG5B = False
+            old = [regions(g) for g in dis]
+            RG5B = True
+            new = [regions(g) for g in dis]
+            tab, lost, bad = Counter(), defaultdict(list), []
+            for g, o, n in zip(dis, old, new):
+                assert set(n) <= set(o)
+                for A in o:
+                    att = attachments(g, A)
+                    nk = sum(f == 'g' for f, _, _ in att) - (0 if any(isq(f) for f, _, _ in att) else 2)
+                    if sum(POWER[g.kinds[v]] for v in range(g.n) if v not in A) == nk:
+                        lost[content(g, A)].append(A in n)
+                    if A not in n:
+                        tab['nonzero' if dis_chain(g) and not wall_zero(g) else 'zero: ' + (wall_zero(g) or 'scope')] += 1
+                if n and frozenset((0,)) not in n and no_target_se(g, frozenset((0,))):
+                    bad.append((show(g)[0], [sorted(A) for A in n]))
+            print('k = %d, %s graphs %d: region terms %d -> %d, removed %s; graphs with a region %d -> %d' % (
+                k, scope, len(dis), sum(map(len, old)), sum(map(len, new)), dict(tab), sum(map(bool, old)), sum(map(bool, new))))
+            print('   tree-H contents: %d; without PDF graph before / after: %d / %d; contents that lose every DIS term: %d, of these with a PDF graph: %d' % (
+                len(lost), sum(c not in pk for c in lost), sum(any(l) and c not in pk for c, l in lost.items()),
+                sum(not any(l) for l in lost.values()), sum(not any(l) and c in pk for c, l in lost.items())))
+            print('   [RG.T8]: graphs with a region, {T} passes [RG.5a], {T} not a region: %d' % len(bad))
+            for b in bad:
+                print('      ', *b)
+
+
+def full_blob_compare():
+    """Counts with and without the full-blob rule, and the variants of its wording."""
+    for k in (0, 1, 2):
+        for name in ('dis', 'q0', 'g'):
+            gs = list((enumerate_graphs(k, True) if name == 'dis' else enumerate_graphs(k, False, name)).values())
+            out = [g for g in gs if leg_correction(g)]
+            keep = [g for g in gs if not leg_correction(g)]
+            uncut = sum(not leg_correction(g, cut_ok=False) for g in out)
+            tad = [g for g in keep if leg_correction(g, need_leg=False)]
+            print('k=%d %-3s all %d  removed %d  kept %d | removed only through a cut leaving line %d (nonzero by '
+                  'support/colour %d) | kept tadpoles %d (nonzero %d)' % (
+                      k, name, len(gs), len(out), len(keep), uncut,
+                      sum(not leg_correction(g, cut_ok=False) and not wall_zero(g) for g in out),
+                      len(tad), sum(not wall_zero(g) for g in tad)))
+            if name != 'dis':
+                sc = Counter((bool(leg_correction(g)), pdf_chain(g, name) is not None) for g in gs)
+                print('      PDF kept: in scope %d, out %d; removed: in scope %d, out %d' % (
+                    sc[False, True], sc[False, False], sc[True, True], sc[True, False]))
+                left = Counter(('+'.join(sorted(x for x in g.kinds if x not in (T, OP))) or 'tree', legname(g))
+                               for g in keep if pdf_chain(g, name) is None and not wall_zero(g))
+                print('      kept, out of scope, nonzero:', dict(left))
+                continue
+            for lab, h in (('all', gs), ('kept', keep)):
+                rt = [(g, A) for g in h for A in regions(g)]
+                typ = Counter()
+                for g, A in rt:
+                    hp = sum(POWER[g.kinds[v]] for v in range(g.n) if v not in A)
+                    att = attachments(g, A)
+                    nk = sum(f == 'g' for f, _, _ in att) - (0 if any(isq(f) for f, _, _ in att) else 2)
+                    typ['C1f0' if hp - nk == 2 else 'C0f'] += 1
+                only_c = sum(region_fail(g, A) == 'no_target_selfEnergy' for g in h for A in subsets(g))
+                print('      %-4s with region %d, region terms %d %s; subsets failing only clause (c): %d' % (
+                    lab, len({id(g) for g, _ in rt}), len(rt), dict(typ), only_c))
+
+
 if __name__ == '__main__':
+    FULL_BLOB = '--full-blob' in sys.argv
+    if '--full-blob-compare' in sys.argv:
+        full_blob_compare()
+        sys.exit()
+    if '--rg5b' in sys.argv:
+        FULL_BLOB = True
+        rg5b_check()
+        sys.exit()
     if '--ward' in sys.argv:
         ward_check()
         sys.exit()

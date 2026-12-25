@@ -33,7 +33,14 @@ theorem targetLoop_congr_route {Γ : CutGraph nf} {t t' : GE.Term Γ} (h : t'.ro
   have hstep (taken : List (Fin Γ.g.loops)) : GE.solveStep t' taken = GE.solveStep t taken := by
     funext acc c
     simp only [GE.solveStep, hcoord, h]
-  simp only [targetLoop, GE.solveLoops, hcoord, hstep, GE.tgtLoop, h]
+  have hmat : GE.solveMat t' = GE.solveMat t := by
+    funext l i i'
+    simp only [GE.solveMat, h]
+  have hgr : GE.solveLoopsGreedy t' = GE.solveLoopsGreedy t := by
+    simp only [GE.solveLoopsGreedy, hcoord, hstep]
+  have hcand : GE.solveCands t' = GE.solveCands t := by
+    simp only [GE.solveCands, h]
+  simp only [targetLoop, GE.solveLoops, hgr, hcand, hmat, GE.tgtLoop, h]
 
 /-- **[RG.11.d13b]** The on-shell hard map [RG.11.d13] is idempotent. -/
 @[simp] theorem onShellHard_onShellHard {Γ : CutGraph nf} (t : GE.Term Γ) :
@@ -72,6 +79,12 @@ theorem approxTerm_support_fields {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) 
   obtain ⟨hr, hh, hk, hs, hc, -⟩ := approxTerm_support_kinematics A t u hu
   exact ⟨hr, hh, hk, hs, hc⟩
 
+/-- **[R.15a.3.p3.h5m0] Approximated terms are at leading power:** every term of `approxTerm A t`
+has `leadingPower = true` ([RG.11] after B68 (A)). -/
+theorem approxTerm_support_leadingPower {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+    (t : GE.Term Γ) : ∀ u ∈ (approxTerm A t).support, u.leadingPower = true :=
+  fun u hu => (approxTerm_support_kinematics A t u hu).2.2.2.2.2
+
 /-- **[RG.11.d13d] `T_H` keeps the on-shell hard map** (B21 (c2.iii)): for a term `u` of
 `approxTerm A t` (e.g. `C_c Γ`) and a term `u'` of `approxTerm A' u` (e.g. `T_H C_c Γ`), the
 second approximation puts the same loop on shell, `u'.hardPlus = u.hardPlus`, with the same
@@ -105,7 +118,9 @@ with `ρ(ε) = A_ε` its `t⁻¹` coefficient [G.35s.d6], the compensated subtra
 MS-bar counterterm entry, [G.35s.5], as soon as `ε ↦ A_ε` is differentiable at `0`. The lemma
 does not look at the kinematics: it holds verbatim for the on-shell terms of `approxTerm`
 (`hardPlus` set, `k̂⁺` from [GE.E14m], B24 (a) mapping (d)), where the kinematics enter only
-through the differentiability hypothesis. For `K̂⁺ > 0` the hard map is smooth near `l_T = ∞`;
+through the differentiability hypothesis. Since 2026-12-23 (B105) the subtraction [G.35s.d8] has the
+first-order coefficient `A₀ + ε C` instead of `A_ε`; this lemma, for the full `A_ε`, stays true and
+shows that both have the same limit. For `K̂⁺ > 0` the hard map is smooth near `l_T = ∞`;
 B21's zero mode (the failure of differentiability) arose only at `K̂⁺ = 0`, which mapping (d)
 avoids. -/
 theorem tendsto_uvBarInput_compensated {Γ : CutGraph nf} (u : GE.Term Γ) (j : Fin Γ.g.loops)

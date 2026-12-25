@@ -2,6 +2,7 @@ import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.Model.Rules
 import DISFact.Graphs.WilsonLine
 import DISFact.DimReg.Endpoint
+import DISFact.DimReg.LimitCont
 import DISFact.Graphs.FeynmanHelpers
 import DISFact.Graphs.Uncross
 import DISFact.Graphs.CDREps
@@ -135,12 +136,30 @@ def isCut (h : Fin Γ.g.nH) : Bool :=
   Γ.g.kind (Γ.g.vtx h) != .target && Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target &&
     Γ.side (Γ.g.vtx h) != Γ.side (Γ.g.vtx (Γ.g.pair h))
 
-/-- **[GE.7a'] Root of the spanning tree:** the photon vertex of smallest index if there is one
-(so that `q` takes a shortest path between the photon vertices, away from the target where
-possible; interface Q-I6), else vertex `0`. It does not depend on the cut (B25, project lead
-2026-12-04: one routing per forward graph). (Old: the photon vertex left of the cut.) -/
+/-- **[GE.7a5]** A line with an end at the target. -/
+def atTarget (h : Fin Γ.g.nH) : Bool :=
+  Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target
+
+/-- **[GE.7a9] A vertex with a line off the target:** some half-edge at `v` belongs to a line with no
+end at the target ([GE.7a5]). It does not depend on the cut. -/
+def hasOffTargetLine (v : Fin Γ.g.nV) : Bool :=
+  (List.finRange Γ.g.nH).any fun h => Γ.g.vtx h == v && !atTarget Γ h
+
+/-- **[GE.7a'] Root of the spanning tree:** the photon vertex of smallest index among those with a
+line off the target [GE.7a9]; if there is none, the photon vertex of smallest index; if there is no
+photon vertex (PDF graphs), vertex `0`. So `q` takes a shortest path between the photon vertices,
+away from the target where possible (interface Q-I6). It does not depend on the cut (B25, project
+lead 2026-12-04: one routing per forward graph).
+Old → new (B127 (A), project lead 2026-12-23): the photon vertex of smallest index → the one of
+smallest index among those with a line off the target. Reason: in the cat's-ears graphs with a vertex
+correction at one photon vertex, the other photon vertex has both lines at the target. As the root it
+made the tree enter the vertex correction through the target, and on 19/60 of the labellings
+[GE.19a] then had no entry for it, so the UV subtraction was missing.
+(Before 2026-12-04: the photon vertex left of the cut.) -/
 def isRoot (v : Fin Γ.g.nV) : Bool :=
-  match (List.finRange Γ.g.nV).find? (fun u => (Γ.g.kind u).photonFlavor.isSome) with
+  match ((List.finRange Γ.g.nV).find? fun u =>
+      (Γ.g.kind u).photonFlavor.isSome && hasOffTargetLine Γ u).or
+    ((List.finRange Γ.g.nV).find? fun u => (Γ.g.kind u).photonFlavor.isSome) with
   | some r => v == r
   | none => v.val == 0
 
@@ -154,10 +173,6 @@ def bfsFrom (allowed : Fin Γ.g.nH → Bool) (init : Fin Γ.g.nV → Option (Opt
 /-- **[GE.7b'] The root alone.** -/
 def rootInit : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
   fun v => if isRoot Γ v then some none else none
-
-/-- **[GE.7a5]** A line with an end at the target. -/
-def atTarget (h : Fin Γ.g.nH) : Bool :=
-  Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target
 
 /-- **[GE.7a6]** Computable test for a cut Wilson-line half-edge [G.21a]. -/
 def cutWilson (h : Fin Γ.g.nH) : Bool :=
@@ -178,16 +193,33 @@ theorem cutWilson_pair (hwf : Γ.g.WellFormed) (h : Fin Γ.g.nH) :
 def hasCutWilson : Bool :=
   (List.finRange Γ.g.nH).any (cutWilson Γ)
 
-/-- **[GE.7b6]** Initial spanning-tree passes. For a PDF cut Wilson line, both passes
-omit that line. The first pass prefers lines away from the target. -/
+/-- **[GE.7a8]** A quark or antiquark line. -/
+def isQuarkLine (h : Fin Γ.g.nH) : Bool :=
+  match Γ.g.field h with
+  | .quark _ | .antiquark _ => true
+  | _ => false
+
+/-- **[GE.7b7] Quark-line pass:** the search from the root through the quark lines off the target
+(B94 item 4 (A), project lead 2026-12-22). It does not depend on the cut. -/
+def quarkSeed : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
+  bfsFrom Γ (fun h => isQuarkLine Γ h && !atTarget Γ h) (rootInit Γ) Γ.g.nV
+
+/-- **[GE.7b6]** Initial spanning-tree passes. Without a cut Wilson line (all DIS graphs): first the
+quark lines off the target [GE.7b7], then all lines off the target. A gluon joining two vertices of
+one quark line is then a chord, so with a cut gluon the target momentum passes the cut through the
+cut quark ([GE.E14n] `hardCut`; B94 item 4 (A)). For a PDF cut Wilson line, both passes omit that
+line, the first one prefers lines away from the target, and there is no quark pass: PDF terms have
+no hard cut line, and B35/B39 stay as they are.
+(Old: no quark pass, so the target momentum could be routed through the cut gluon.) -/
 def bfsSeed : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
   if hasCutWilson Γ then
     bfsFrom Γ (fun h => !cutWilson Γ h)
       (bfsFrom Γ (fun h => !atTarget Γ h && !cutWilson Γ h) (rootInit Γ) Γ.g.nV) Γ.g.nV
   else
-    bfsFrom Γ (fun h => !atTarget Γ h) (rootInit Γ) Γ.g.nV
+    bfsFrom Γ (fun h => !atTarget Γ h) (quarkSeed Γ) Γ.g.nV
 
-/-- **[GE.7b''] The spanning-tree search.** First prefer lines away from the target.
+/-- **[GE.7b''] The spanning-tree search.** First prefer lines away from the target, and among
+these the quark lines ([GE.7b6]; B94 item 4 (A)).
 For PDF graphs, search without the cut Wilson line before admitting it (B35/B39).
 For DIS, the final pass follows all lines, preserving one tree per forward graph (B25). -/
 def bfs : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
@@ -966,7 +998,7 @@ theorem isTree_of_inv (F : VisMap Γ) (hI : BfsInv Γ F)
 theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
     IsTree Γ (up Γ) r := by
   have h1 : BfsInv Γ (bfsSeed Γ) := by
-    unfold bfsSeed
+    unfold bfsSeed quarkSeed
     split <;> repeat' apply bfsFrom_inv
     all_goals exact rootInit_inv
   have hr1 : bfsSeed Γ r ≠ none := by
@@ -976,7 +1008,9 @@ theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot 
     · rw [bfsFrom_mono _ _ _ r (by rw [bfsFrom_mono _ _ _ r hroot]; exact hroot),
         bfsFrom_mono _ _ _ r hroot]
       exact hroot
-    · rwa [bfsFrom_mono _ _ _ r hroot]
+    · have hq : quarkSeed Γ r ≠ none := by
+        unfold quarkSeed; rwa [bfsFrom_mono _ _ _ r hroot]
+      rwa [bfsFrom_mono _ _ _ r hq]
   exact isTree_of_inv _ (bfsFrom_inv _ _ h1 Γ.g.nV)
     (bfsFrom_all _ (fun _ => rfl) hwf.connected _ r hr1) r hr
 
@@ -1363,7 +1397,7 @@ theorem MomentumRouting.QAvoids.mono {Γ : CutGraph nf} {R : MomentumRouting Γ}
 with `gPower ≤ 2`, any routing `R₀` gives one whose `q` avoids `⋃_R A(R)` [RG.D8]: keep the loop
 coefficients and coordinates of `R₀`, and let `q` flow along the photon–photon path of [RG.D14]
 (the unit flow of [RG.D15], from the photon vertex left of the cut to the one right of it). -/
-theorem MomentumRouting.exists_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS)
+theorem MomentumRouting.exists_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDISBase)
     (hk : Γ.g.gPower ≤ 2) (R₀ : MomentumRouting Γ) :
     ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion := by
   obtain ⟨g₁, g₂, v₀, w₀, hvw₀, hv₀, hw₀, hsv, hsw, huniq⟩ := hD.currents
@@ -1414,7 +1448,7 @@ def MomentumRouting.orientWilson {Γ : CutGraph nf} (R : MomentumRouting Γ) : M
       simp [h, R.pair_loop, R.coord_loop, sign, Pi.single_apply, e]
 
 /-- **[GE.7.w2]** DIS has no cut Wilson line by the cut-species condition. -/
-theorem Canon.hasCutWilson_eq_false_of_isDIS {Γ : CutGraph nf} (hD : Γ.IsDIS) :
+theorem Canon.hasCutWilson_eq_false_of_isDIS {Γ : CutGraph nf} (hD : Γ.IsDISBase) :
     Canon.hasCutWilson Γ = false := by
   apply Bool.eq_false_iff.mpr
   intro h
@@ -1445,7 +1479,7 @@ noncomputable def routing (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
 
 /-- **[GE.7u] Q-I6: `q` avoids every collinear subgraph.** For a DIS cut graph with `gPower ≤ 2`,
 the routing [GE.7] carries no `q` on any half-edge at a vertex of `⋃_R A(R)` [RG.D8]. -/
-theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) :
+theorem routing_qAvoids_regionUnion_base {Γ : CutGraph nf} (hD : Γ.IsDISBase) (hk : Γ.g.gPower ≤ 2) :
     ∀ Rt ∈ routing Γ, Rt.QAvoids Γ.regionUnion := by
   intro Rt hRt
   unfold routing at hRt
@@ -1460,6 +1494,11 @@ theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.
       exact h.choose_spec
     · rename_i h
       exact (h (MomentumRouting.exists_qAvoids_regionUnion hD hk Rt)).elim
+
+/-- **[GE.7u]** `routing_qAvoids_regionUnion_base` for a DIS cut graph [G.20]. -/
+theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) :
+    ∀ Rt ∈ routing Γ, Rt.QAvoids Γ.regionUnion :=
+  routing_qAvoids_regionUnion_base hD.toIsDISBase hk
 
 /-- **[GE.7v] Q-I6 for every region** (decision Q-I6, project lead 2026-12-04, amended): for every
 graph in `disGraphs nf k` with `k ≤ 2` and every region `R`, the routing [GE.7] satisfies
@@ -1623,6 +1662,21 @@ structure UVSub (Γ : CutGraph nf) where
   /-- its kind -/
   kind : UVKind
 
+/-- **[GE.11g] Residue rule of a quark line** next to an on-shell insertion (B93 (A), B94-2, project
+lead 2026-12-22; `NOTES/design-struck-line.md`). With `p` the on-shell momentum along the fermion
+flow, `p̸ (i c p̸) (i p̸/p²) = −c p̸` and `p̸ (p̸ − l̸) p̸/p² = l̸ + p̸ ((p−l)² − l²)/p²`, the last bracket
+giving scaleless tadpoles. So on the insertion's three quark lines the numerator over denominator
+[GE.E22] is replaced by:
+* `cut`: the sign `±1` of the cut numerator relative to the flow momentum (`+` if the flow crosses the
+  cut from left to right, B49);
+* `prop`: the `i` of the on-shell propagator, conjugated right of the cut;
+* `num g`: the numerator is the slash of the momentum of half-edge `g` (the loop's gluon), over the
+  line's own denominator. -/
+inductive LineRes (Γ : CutGraph nf)
+  | cut
+  | prop
+  | num (g : Fin Γ.g.nH)
+
 /-- **[GE.12] A factorized term** of a graph expression (B18, S1): kinematic data, a routing, a
 momentum substitution for each vertex factor (`vsub`) and for the propagator on the line of each
 half-edge (`lsub`; the two half-edges of a line should agree), a Dirac operator inserted on each
@@ -1662,6 +1716,9 @@ structure Term (Γ : CutGraph nf) where
   hardPlus : Option (Fin Γ.g.loops) := none
   /-- B68 (A): use leading-power kinematics in the factors; the exact cut still uses [GE.11b]. -/
   leadingPower : Bool := false
+  /-- B93 (A), B94-2: residue rules [GE.11g] of quark lines (by outgoing half-edge). `none` on every
+  term of an expression; set only by the evaluators, [GE.E27r], [GE.E27s]. -/
+  res : Fin Γ.g.nH → Option (LineRes Γ) := fun _ => none
 
 /-- **[GE.12a] The unmodified term** of a cut graph: identity substitutions, no insertions,
 Feynman-gauge gluon numerators, no PDF counterterm. -/
@@ -1677,6 +1734,14 @@ def Term.base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) : Term Γ
   uvSub := []
   blobMap := none
   hardPlus := none
+
+/-- **[GE.12a]** A base term has no residue rules [GE.11g]. -/
+@[simp] theorem Term.base_res {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ)
+    (h : Fin Γ.g.nH) : (Term.base k R).res h = none := rfl
+
+/-- **[GE.12r]** The term with the residue rules [GE.11g] `r` (B93 (A), B94-2). -/
+def Term.withRes {Γ : CutGraph nf} (t : Term Γ) (r : Fin Γ.g.nH → Option (LineRes Γ)) : Term Γ :=
+  { t with res := r }
 
 /-- **[GE.12.h1]** The term used in the factors. The original term supplies the exact cut data. -/
 def Term.factorTerm {Γ : CutGraph nf} (t : Term Γ) : Term Γ :=
@@ -1911,15 +1976,15 @@ def solveStep (t : Term Γ) (taken : List (Fin Γ.g.loops)) (acc : List (Fin Γ.
     | some j => acc ++ [j]
     | none => acc
 
-/-- **[GE.E14g] Solve loops** (B25, project lead 2026-12-04: one routing per forward graph, so a
+/-- **[GE.E14g5] Greedy solve loops** (B25, project lead 2026-12-04: one routing per forward graph, so a
 cut line need not be a loop coordinate): for each cut line in turn, the loop whose minus component
 its `δ⁺` fixes. It is the line's coordinate loop [GE.E14g'] if there is one (so that the old rule,
 cut lines as coordinates, is kept where it applies), else the first loop with a nonzero coefficient
 on the line that is not taken yet, is no cut line's coordinate loop, and is not the eikonal-cut
-loop. A cut line with no such loop adds nothing; the cut matrix [GE.E14h] is then singular and the
-value `0`. (Old: one pass, so a cut line that is not a coordinate could take a later cut line's
+loop. A cut line with no such loop adds nothing. This was [GE.E14g] before B106 (A); it can fail although
+the cut lines are independent, because an earlier line can take the only loop left for a later one. (Old: one pass, so a cut line that is not a coordinate could take a later cut line's
 coordinate loop, leaving that line without a solve loop and the cut matrix singular.) -/
-def solveLoops (t : Term Γ) : List (Fin Γ.g.loops) :=
+def solveLoopsGreedy (t : Term Γ) : List (Fin Γ.g.loops) :=
   (cutReps (Γ := Γ)).foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) []
 
 /-- **[GE.E14g3]** A solve step appends at most one loop, not yet in the list. -/
@@ -1940,10 +2005,10 @@ theorem solveStep_cases (t : Term Γ) (taken acc : List (Fin Γ.g.loops)) (h : F
       exact this.1.1.2
     · exact Or.inl rfl
 
-/-- **[GE.E14g4] The solve loops are distinct, at most one per cut line.** -/
-theorem solveLoops_nodup_length (t : Term Γ) :
-    (solveLoops t).Nodup ∧ (solveLoops t).length ≤ (cutReps (Γ := Γ)).length := by
-  unfold solveLoops
+/-- **[GE.E14g4a]** The greedy solve loops are distinct, at most one per cut line. -/
+theorem solveLoopsGreedy_nodup_length (t : Term Γ) :
+    (solveLoopsGreedy t).Nodup ∧ (solveLoopsGreedy t).length ≤ (cutReps (Γ := Γ)).length := by
+  unfold solveLoopsGreedy
   suffices H : ∀ (l : List (Fin Γ.g.nH)) (acc : List (Fin Γ.g.loops)), acc.Nodup →
       (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).Nodup ∧
         (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).length ≤
@@ -1973,6 +2038,121 @@ theorem solveLoops_nodup_length (t : Term Γ) :
       have h2 := this.2
       simp only [List.length_cons, List.length_append, List.length_nil] at h2 ⊢
       omega
+
+/-- **[GE.E14g6] Cut matrix of a list of loops:** the integer coefficient of the `i'`-th loop of `l`
+in the `i`-th cut line [GE.E14f]; a missing loop gives a zero column. For `l = solveLoops t` it is the
+cut matrix [GE.E14h] over the integers. -/
+def solveMat (t : Term Γ) (l : List (Fin Γ.g.loops)) :
+    Matrix (Fin (cutReps (Γ := Γ)).length) (Fin (cutReps (Γ := Γ)).length) ℤ :=
+  fun i i' => match l[(i' : ℕ)]? with
+    | some j => t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j
+    | none => 0
+
+/-- **[GE.E14g7] Candidate solve loops:** the lists of as many loops as there are cut lines, in
+increasing order, without the eikonal-cut loop, in the fixed order of `List.sublistsLen`. A
+coordinate loop of a cut line is in every candidate with an invertible matrix [GE.E14g6] as soon as
+the line depends on no other loop. -/
+def solveCands (t : Term Γ) : List (List (Fin Γ.g.loops)) :=
+  ((List.finRange Γ.g.loops).filter fun j => !eikCoord t.route j).sublistsLen
+    (cutReps (Γ := Γ)).length
+
+/-- **[GE.E14g14] Choice of the solve loops** from the matrices `M`, the candidates and the greedy list
+`g`: `g` if `M g` is invertible, else the first candidate with an invertible matrix, else `g`. -/
+def pickLoops {n L : ℕ} (M : List (Fin L) → Matrix (Fin n) (Fin n) ℤ) (cands : List (List (Fin L)))
+    (g : List (Fin L)) : List (Fin L) :=
+  if (M g).det ≠ 0 then g else (cands.find? fun l => decide ((M l).det ≠ 0)).getD g
+
+/-- **[GE.E14g] Solve loops:** the loops whose minus components the cut `δ⁺` fix. The greedy list
+[GE.E14g5] if its cut matrix [GE.E14g6] is invertible; else the first candidate [GE.E14g7] with an
+invertible cut matrix; else the greedy list (the cut lines are then dependent, the cut matrix is
+singular and the value `0`).
+Old → new (B106 (A), project lead 2026-12-23): the greedy list → this. Which loop component solves
+for a cut line is a choice of variables; the greedy choice failed for some labellings of `k = 2`
+graphs. Nothing changes where the greedy list works ([GE.E14g8]), in particular with at most one cut
+line ([GE.E14g9]). -/
+def solveLoops (t : Term Γ) : List (Fin Γ.g.loops) :=
+  pickLoops (solveMat t) (solveCands t) (solveLoopsGreedy t)
+
+/-- **[GE.E14g8]** The solve loops are the greedy list wherever it gives an invertible cut matrix. -/
+theorem solveLoops_eq_greedy (t : Term Γ) (h : (solveMat t (solveLoopsGreedy t)).det ≠ 0) :
+    solveLoops t = solveLoopsGreedy t := by
+  unfold solveLoops pickLoops
+  exact if_pos h
+
+/-- **[GE.E14g4b]** The solve loops are the greedy list or a candidate [GE.E14g7]. -/
+theorem solveLoops_cases (t : Term Γ) :
+    solveLoops t = solveLoopsGreedy t ∨ solveLoops t ∈ solveCands t := by
+  unfold solveLoops pickLoops
+  split
+  · exact Or.inl rfl
+  · cases h : (solveCands t).find? fun l => decide ((solveMat t l).det ≠ 0) with
+    | none => exact Or.inl rfl
+    | some l => exact Or.inr (List.mem_of_find?_eq_some h)
+
+/-- **[GE.E14g4] The solve loops are distinct, at most one per cut line.** -/
+theorem solveLoops_nodup_length (t : Term Γ) :
+    (solveLoops t).Nodup ∧ (solveLoops t).length ≤ (cutReps (Γ := Γ)).length := by
+  rcases solveLoops_cases t with h | h
+  · rw [h]; exact solveLoopsGreedy_nodup_length t
+  · obtain ⟨h1, h2⟩ := List.mem_sublistsLen.1 h
+    exact ⟨h1.nodup ((List.nodup_finRange _).filter _), h2.le⟩
+
+/-- **[GE.E14g9a]** Without cut lines there are no solve loops. -/
+theorem solveLoops_of_noCut (t : Term Γ) (hc : cutReps (Γ := Γ) = []) : solveLoops t = [] :=
+  List.length_eq_zero_iff.1 (by have := (solveLoops_nodup_length t).2; rw [hc] at this; simpa using this)
+
+/-- **[GE.E14g9]** With one cut line the solve loops are the greedy list: if the greedy step finds no
+loop, there is no loop to find. -/
+theorem solveLoops_of_oneCut (t : Term Γ) {c : Fin Γ.g.nH} (hc : cutReps (Γ := Γ) = [c]) :
+    solveLoops t = solveStep t ([c].filterMap (coordLoop t)) [] c := by
+  have hg : solveLoopsGreedy t = solveStep t ([c].filterMap (coordLoop t)) [] c := by
+    simp only [solveLoopsGreedy, hc, List.foldl_cons, List.foldl_nil]
+  have hlen : (cutReps (Γ := Γ)).length = 1 := by rw [hc]; rfl
+  have hget : ∀ i : Fin (cutReps (Γ := Γ)).length, (cutReps (Γ := Γ)).get i = c := fun i =>
+    List.mem_singleton.1 (hc ▸ List.get_mem _ i)
+  have hdet : ∀ j, (solveMat t [j]).det = t.route.loopCoeff c j := by
+    intro j
+    rw [Matrix.det_eq_elem_of_card_eq_one (by simp [hlen]) ⟨0, by omega⟩]
+    simp only [solveMat, hget]
+    rfl
+  rw [← hg]
+  by_cases hd : (solveMat t (solveLoopsGreedy t)).det ≠ 0
+  · exact solveLoops_eq_greedy t hd
+  have hnone : (solveCands t).find? (fun l => decide ((solveMat t l).det ≠ 0)) = none := by
+    rw [List.find?_eq_none]
+    intro l hl
+    obtain ⟨h1, h2⟩ := List.mem_sublistsLen.1 hl
+    obtain ⟨j, rfl⟩ := List.length_eq_one_iff.1 (h2.trans hlen)
+    have hj := List.mem_filter.1 (h1.subset (List.mem_singleton_self j))
+    simp only [ne_eq, decide_not, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not,
+      not_not]
+    rw [hdet]
+    by_contra hcj
+    apply hd
+    rw [hg]
+    unfold solveStep
+    cases hco : coordLoop t c with
+    | some i =>
+      have h := List.find?_some hco
+      simp only [Bool.and_eq_true, bne_iff_ne] at h
+      simpa [hdet] using h.1.1
+    | none =>
+      simp only [List.filterMap_cons, hco, List.filterMap_nil]
+      split
+      · rename_i i hi
+        have h := List.find?_some hi
+        simp only [Bool.and_eq_true, bne_iff_ne] at h
+        simpa [hdet] using h.1.1.1
+      · rename_i hn
+        have h := List.find?_eq_none.1 hn j (List.mem_finRange j)
+        have := hj.2
+        simp_all
+  unfold solveLoops pickLoops
+  rw [if_neg hd, hnone]
+  rfl
+
+-- Definitional unfolding must not evaluate the determinants when two terms are compared.
+attribute [irreducible] pickLoops
 
 /-- **[GE.E8] Loop classes:** a loop whose minus component a cut `δ⁺` fixes [GE.E14g] ([LF.9]); a
 target-leg loop, one that runs through the target (a target half-edge depends on it; Lebesgue
@@ -2121,7 +2301,9 @@ noncomputable def vertexFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ
 `ins(pair ho) · N · ins(ho)`, rows at the incoming end `pair ho` (see [GE.E10]).
 Cut numerator, old → new (B49 extension to [GE.E10a], project lead 2026-12-13): the slash of the
 outgoing-quark momentum `propMom ho` → the slash of the positive-energy momentum of the left
-half-edge [GE.E14f], whatever the fermion-flow orientation, as in [GE.E22]. -/
+half-edge [GE.E14f], whatever the fermion-flow orientation, as in [GE.E22].
+Old → new (B93 (A), B94-2, project lead 2026-12-22): a line with a residue rule `t.res ho` [GE.11g]
+takes that rule; unchanged without one. -/
 noncomputable def quarkLineMat (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     Matrix (Fin 4) (Fin 4) ℂ :=
   let hi := Γ.g.pair ho
@@ -2132,9 +2314,17 @@ noncomputable def quarkLineMat (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (ho 
   let pp : LC := t.propMom ho ℓ
   let N : Matrix (Fin 4) (Fin 4) ℂ :=
     if tgt then 1
-    else if cut then D4.γ (cvec (t.propMom hc ℓ))
-    else (Chain.sideConj left Complex.I /
-        Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec pp)
+    else if cut then
+      match t.res ho with
+      | some .cut => (if left then (1 : ℂ) else -1) • 1
+      | _ => D4.γ (cvec (t.propMom hc ℓ))
+    else
+      match t.res ho with
+      | some .prop => Chain.sideConj left Complex.I • 1
+      | some (.num g) => (Chain.sideConj left Complex.I /
+          Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec (t.propMom g ℓ))
+      | _ => (Chain.sideConj left Complex.I /
+          Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec pp)
   t.ins hi * N * t.ins ho
 
 /-- **[GE.E10b] Numerator-over-denominator of a gluon line** of half-edge `h`, with Lorentz label
@@ -2179,6 +2369,42 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
         (DiracModel4.g (Chain.basisSlot μ) (Chain.basisSlot ν) -
           (1 - (t.kin.gaugeParam : ℂ)) * (cvec k μ * cvec k ν) / den) / den
 
+/-- **[GE.E32d]** The operator-side half-edge of a Wilson-line segment. -/
+def eikNearEnd (h : Fin Γ.g.nH) : Fin Γ.g.nH := if eikNear h then h else Γ.g.pair h
+
+/-- **[GE.E32d]** The emissions seen by a Wilson-line segment: the gluon half-edges at the `eikonalG`
+vertices from this segment outwards to the cut, on the segment's side (the cut segment ends the
+walk and adds nothing). -/
+def eikOuterGluons (h : Fin Γ.g.nH) : List (Fin Γ.g.nH) :=
+  (eikChain Γ.g.nH (eikNearEnd h)).filterMap fun e =>
+    let v := Γ.g.vtx (Γ.g.pair e)
+    if Canon.isCut Γ e then none
+    else if Γ.g.kind v == .eikonalG then findField Γ v .gluon 0 else none
+
+/-- **[GE.E32d]** The half-edges whose plus momenta add up to the uncut Wilson propagator's: one for every
+gluon seen by the segment [GE.E32d] `eikOuterGluons`, whatever its other end. On the left it is the
+half-edge at the Wilson line (minus the plus momentum flowing into the line), on the right the one at
+the gluon's other end, the Fourier sign of the Wilson integral (B76 (A), Q7). For `g` out of the target
+this is `−g⁺` on the left and `g⁺` on the right. A gluon with both ends on the Wilson line has value `0`
+by `n² = 0` [GE.E32b].
+
+Old → new (B94, project lead 2026-12-22): only if every gluon comes from a target [GE.E32]
+`pdfGluonLegTarget`, else empty → every gluon, also from the quark chain (Collins (9.11), (9.14)).
+Before that (B94 item 1 (A)): `eikPropagatorEnd`, the single gluon of a three-leg target. -/
+def eikEmissions (h : Fin Γ.g.nH) : List (Fin Γ.g.nH) :=
+  (eikOuterGluons h).map fun hg => if Γ.side (Γ.g.vtx hg) then hg else Γ.g.pair hg
+
+/-- **[GE.E32d]** The plus component in the Q7 Wilson denominator at the loop momenta `ℓ`: the sum over
+the gluons absorbed between this segment and the cut [GE.E32d] `eikEmissions`, as in Collins
+(7.49)–(7.51) (the segment next to the operator carries all of them); without gluons the routed plus
+momentum at the near end.
+
+Old → new (B94, project lead 2026-12-22): part of `eikPropagatorPlus` → its own definition, shared with
+the four-dimensional line factor [GE.E10]. -/
+noncomputable def eikPlusAt (t : Term Γ) (ℓ : FullLoop Γ) (h : Fin Γ.g.nH) : ℝ :=
+  if (eikEmissions h).isEmpty then (t.propMom (eikNearEnd h) ℓ).plus
+  else ((eikEmissions h).map fun k => (t.propMom k ℓ).plus).sum
+
 /-- **[GE.E10] Line factor** of the line of half-edge `h` (used for the representative
 `h < pair h`), at `i0 = η`:
 * target-leg lines carry no propagator (proposal Q-G4: `T.amp` is unamputated): identity in the
@@ -2191,7 +2417,9 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
   marked half-edge) or the transverse `g_T^{μν}`, each times `−i/(k² + iη)` (conjugated right),
   or `−g^{μν}` on a cut line;
 * ghost lines: `i/(k² + iη)`, or `1` on a cut line (ghost cuts kept, Q6; sign convention to be
-  checked); colour `δ` throughout. Eikonal lines give `0` (DIS graphs have none). -/
+  checked); colour `δ` throughout;
+* eikonal lines (PDF graphs only): `δ` in colour if cut, else also `±i/(p⁺ ± iη)`. Old → new (B94, project
+  lead 2026-12-22): `p⁺` = routed plus momentum at the near end → [GE.E32d] `eikPlusAt`, gluon momenta. -/
 noncomputable def lineFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ)
     (h : Fin Γ.g.nH) : ℂ :=
   let h' := Γ.g.pair h
@@ -2216,9 +2444,7 @@ noncomputable def lineFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
     -- the cut eikonal line carries `δ(k⁺ − ξP⁺)` (the `∫dw⁻/(2π)` of Q7, no `2π`, no `1/(2k⁺)`),
     -- imposed by the integration stage; an uncut line is `±i/(n·p ± i0)`, `p` towards `∞` (Q7)
     if cut then col
-    else
-      let hn := if eikNear h then h else h'
-      Model.SM.eikonalProp left (LC.dot wilsonDir (t.propMom hn ℓ)) η * col
+    else Model.SM.eikonalProp left (eikPlusAt t ℓ h) η * col
 
 /-- **[GE.E10c.h1] Fermion-flow orientation of a pair projection** (Q-B61-antiq (a), project lead
 2026-12-11): a quark projection `.quark hL hR` whose left `A` end `hL` is an antiquark half-edge
@@ -2373,11 +2599,172 @@ noncomputable def targetFactorOn (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop 
     (fun j => cast (congrArg FieldKind.colorIdx (species j).symm)
       (toColorIdx _ (σ (edge j)).2))
 
+/-- **[GE.E11f] One step of an open quark chain, for the ordering sign** (Q-IDFERM (a), project lead
+2026-12-25): `h'` is an outgoing quark half-edge of the flavour of the outgoing quark half-edge
+`h`, at the
+far vertex of `h`; if the far vertex is a PDF operator, at another operator vertex (the chain
+continues through the operator pair). No step starts at a line that ends at a target. -/
+def signStep (h h' : Fin Γ.g.nH) : Bool :=
+  let w := Γ.g.vtx (Γ.g.pair h)
+  Γ.g.kind w != .target &&
+  (match Γ.g.field h with | .quark _ => true | _ => false) &&
+  (if isPdfOp w then isPdfOp (Γ.g.vtx h') && Γ.g.vtx h' != w else Γ.g.vtx h' == w) &&
+  decide (Γ.g.field h' = Γ.g.field h)
+
+/-- **[GE.E11g]** The element of a one-element list, `none` for every other list. -/
+def uniqElem {α : Type*} : List α → Option α
+  | [x] => some x
+  | _ => none
+
+/-- **[GE.E11h] Next quark half-edge for the ordering sign:** the half-edge reached by a step
+[GE.E11f], if it is unique. Off the PDF operators this is `nextQuark` [GE.E12] on every graph with
+at
+most one outgoing quark half-edge of a flavour per vertex, so on all well-formed graphs
+([GE.E11h1]);
+it is chosen by uniqueness, not by the least label, so that it does not depend on the labels on any
+graph. -/
+def signNext (h : Fin Γ.g.nH) : Option (Fin Γ.g.nH) :=
+  uniqElem ((List.finRange Γ.g.nH).filter (signStep h))
+
+/-- **[GE.E11i]** Last quark half-edge of the chain through `h`, after at most `n` steps. -/
+def signEnd : ℕ → Fin Γ.g.nH → Fin Γ.g.nH
+  | 0, h => h
+  | n + 1, h => match signNext h with
+    | some h' => signEnd n h'
+    | none => h
+
+/-- **[GE.E11j] Open quark chains of the target** `vT`: for each target half-edge where a quark
+leaves the
+target, the pair of it and the target half-edge where its flow returns. Chains that do not return
+to `vT` are left out. -/
+def legChains (vT : Fin Γ.g.nV) : List (Fin Γ.g.nH × Fin Γ.g.nH) :=
+  (((hList Γ vT).filter fun h => match Γ.g.field h with | .quark _ => true | _ => false).map
+    fun h => (h, Γ.g.pair (signEnd Γ.g.nH h))).filter fun c => Γ.g.vtx c.2 = vT
+
+/-- **[GE.E11k]** The slot intervals of the chains `c`, `c'` in the slot order `hs` interleave, `c`
+first. -/
+def chainsCross {α : Type*} [DecidableEq α] (hs : List α) (c c' : α × α) : Bool :=
+  decide (min (hs.idxOf c.1) (hs.idxOf c.2) < min (hs.idxOf c'.1) (hs.idxOf c'.2) ∧
+    min (hs.idxOf c'.1) (hs.idxOf c'.2) < max (hs.idxOf c.1) (hs.idxOf c.2) ∧
+    max (hs.idxOf c.1) (hs.idxOf c.2) < max (hs.idxOf c'.1) (hs.idxOf c'.2))
+
+/-- **[GE.E11l] Number of crossings** of the chains `cs` in the slot order `hs`. Each unordered
+pair counts
+once, since [GE.E11k] holds in at most one of its two orders. -/
+def chainCrossings {α : Type*} [DecidableEq α] (hs : List α) (cs : List (α × α)) : ℕ :=
+  ((cs.product cs).filter fun x => chainsCross hs x.1 x.2).length
+
+/-- **[GE.E11m] Fermion-ordering sign** of the target factor (Q-IDFERM (a), project lead
+2026-12-25): `(−1)^c`, with
+`c` the number of crossings [GE.E11l] of the open quark chains [GE.E11j] in the slot order
+[GE.E11]. -/
+noncomputable def fermionOrderSign (t : Term Γ) (vT : Fin Γ.g.nV) : ℂ :=
+  (-1) ^ chainCrossings (targetFactorEdges t vT) (legChains vT)
+
 /-- **[GE.E11] Target factor:** the target amplitude evaluated in the order of
-`targetFactorEdges`. -/
+`targetFactorEdges`, times the fermion-ordering sign [GE.E11m] of the open quark chains.
+Old → new (Q-IDFERM (a), project lead 2026-12-25): `targetFactorOn …` → `fermionOrderSign t vT *
+targetFactorOn …`. The sign is `+1` for a single chain, so for every target with two or three legs
+([GE.E11n5], [GE.E11n7]). With it the exchange of the labels of two identical legs, which changes the
+sign of `T.amp` ([G.29g]), leaves the value unchanged ([GE.E11u]). -/
 noncomputable def targetFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (vT : Fin Γ.g.nV) :
     ℂ :=
-  targetFactorOn t σ ℓ (targetFactorEdges t vT)
+  fermionOrderSign t vT * targetFactorOn t σ ℓ (targetFactorEdges t vT)
+
+/-- **[GE.E11n]** The ordering sign depends on the term only through the slot order. -/
+theorem fermionOrderSign_congr {t t' : Term Γ} {vT : Fin Γ.g.nV}
+    (h : targetFactorEdges t vT = targetFactorEdges t' vT) :
+    fermionOrderSign t vT = fermionOrderSign t' vT := by
+  rw [fermionOrderSign, h, fermionOrderSign]
+
+/-- **[GE.E11n1]** The ordering sign has norm one. -/
+theorem norm_fermionOrderSign (t : Term Γ) (vT : Fin Γ.g.nV) : ‖fermionOrderSign t vT‖ = 1 := by
+  simp [fermionOrderSign]
+
+/-- **[GE.E11n2]** The ordering sign is not zero. -/
+theorem fermionOrderSign_ne_zero (t : Term Γ) (vT : Fin Γ.g.nV) : fermionOrderSign t vT ≠ 0 := by
+  simp [fermionOrderSign]
+
+/-- **[GE.E11n3]** The square of the ordering sign is one. -/
+theorem fermionOrderSign_sq (t : Term Γ) (vT : Fin Γ.g.nV) : fermionOrderSign t vT ^ 2 = 1 := by
+  rw [fermionOrderSign, ← pow_mul, mul_comm, pow_mul, neg_one_sq, one_pow]
+
+/-- **[GE.E11n4]** A single chain crosses nothing. -/
+theorem chainCrossings_of_length_le_one {α : Type*} [DecidableEq α] (hs : List α)
+    (cs : List (α × α)) (h : cs.length ≤ 1) : chainCrossings hs cs = 0 := by
+  match cs, h with
+  | [], _ => rfl
+  | [c], _ => simp [chainCrossings, chainsCross, List.product]
+
+/-- **[GE.E11n5]** The ordering sign is `+1` if at most one target half-edge emits a quark. -/
+theorem fermionOrderSign_eq_one (t : Term Γ) (vT : Fin Γ.g.nV)
+    (h : ((hList Γ vT).filter fun h =>
+      match Γ.g.field h with | .quark _ => true | _ => false).length ≤ 1) :
+    fermionOrderSign t vT = 1 := by
+  rw [fermionOrderSign, chainCrossings_of_length_le_one, pow_zero]
+  exact (List.length_filter_le _ _).trans ((List.length_map _).trans_le h)
+
+/-- **[GE.E11n6]** The ends of the chains [GE.E11j] are target half-edges. -/
+theorem mem_hList_of_mem_legChains {vT : Fin Γ.g.nV} {c : Fin Γ.g.nH × Fin Γ.g.nH}
+    (h : c ∈ legChains vT) : c.1 ∈ hList Γ vT ∧ c.2 ∈ hList Γ vT := by
+  obtain ⟨h1, h2⟩ := List.mem_filter.mp h
+  obtain ⟨a, ha, rfl⟩ := List.mem_map.mp h1
+  exact ⟨(List.mem_filter.mp ha).1, by simpa [hList] using h2⟩
+
+/-- **[GE.E11n7]** The ordering sign is `+1` for at most three target slots: two crossing chains need
+four. -/
+theorem fermionOrderSign_eq_one_of_edges (t : Term Γ) (vT : Fin Γ.g.nV)
+    (hl : (targetFactorEdges t vT).length ≤ 3) : fermionOrderSign t vT = 1 := by
+  have h0 : chainCrossings (targetFactorEdges t vT) (legChains vT) = 0 := by
+    refine List.length_eq_zero_iff.mpr (List.filter_eq_nil_iff.mpr fun x hx => ?_)
+    obtain ⟨c, c'⟩ := x
+    obtain ⟨hc, hc'⟩ := List.pair_mem_product.mp hx
+    have lt : ∀ y ∈ hList Γ vT, (targetFactorEdges t vT).idxOf y < 3 := fun y hy =>
+      (List.idxOf_lt_length_iff.mpr ((mem_targetFactorEdges t vT y).mpr hy)).trans_le hl
+    have a1 := lt _ (mem_hList_of_mem_legChains hc).1
+    have a2 := lt _ (mem_hList_of_mem_legChains hc).2
+    have b1 := lt _ (mem_hList_of_mem_legChains hc').1
+    have b2 := lt _ (mem_hList_of_mem_legChains hc').2
+    simp only [chainsCross, decide_eq_true_eq]
+    omega
+  rw [fermionOrderSign, h0, pow_zero]
+
+/-- **[GE.E11n7a]** The ordering sign is `+1` for a target with at most three legs. -/
+theorem fermionOrderSign_eq_one_of_length (t : Term Γ) (vT : Fin Γ.g.nV)
+    (h : (hList Γ vT).length ≤ 3) : fermionOrderSign t vT = 1 := by
+  have hl : (targetFactorEdges t vT).length ≤ 3 := by
+    refine (List.Subperm.length_le ?_).trans h
+    refine List.subperm_of_subset ?_ fun x hx => (mem_targetFactorEdges t vT x).mp hx
+    have hn : (hList Γ vT).Nodup := (List.nodup_finRange _).filter _
+    dsimp only [targetFactorEdges]
+    split
+    · exact (List.mergeSort_perm _ _).nodup_iff.mpr hn
+    · split
+      · refine (hn.filter _).append (hn.filter _) fun x hx hy => ?_
+        have h1 := (List.mem_filter.mp hx).2
+        have h2 := (List.mem_filter.mp hy).2
+        simp_all
+      · exact hn
+  exact fermionOrderSign_eq_one_of_edges t vT hl
+
+/-- **[GE.E11n8]** The target factor without its sign, for at most one quark-emitting leg. -/
+theorem targetFactor_eq_on (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (vT : Fin Γ.g.nV)
+    (h : ((hList Γ vT).filter fun h =>
+      match Γ.g.field h with | .quark _ => true | _ => false).length ≤ 1) :
+    targetFactor t σ ℓ vT = targetFactorOn t σ ℓ (targetFactorEdges t vT) := by
+  rw [targetFactor, fermionOrderSign_eq_one t vT h, one_mul]
+
+/-- **[GE.E11n9]** The target factor without its sign, for at most three target legs. -/
+theorem targetFactor_eq_on_of_length (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ)
+    (vT : Fin Γ.g.nV) (h : (hList Γ vT).length ≤ 3) :
+    targetFactor t σ ℓ vT = targetFactorOn t σ ℓ (targetFactorEdges t vT) := by
+  rw [targetFactor, fermionOrderSign_eq_one_of_length t vT h, one_mul]
+
+/-- **[GE.E11n10]** The target factor on a known slot list with at most three slots. -/
+theorem targetFactor_eq_on_of_edges {t : Term Γ} {vT : Fin Γ.g.nV} {hs : List (Fin Γ.g.nH)}
+    (he : targetFactorEdges t vT = hs) (hl : hs.length ≤ 3) (σ : Assign Γ) (ℓ : FullLoop Γ) :
+    targetFactor t σ ℓ vT = targetFactorOn t σ ℓ hs := by
+  rw [targetFactor, fermionOrderSign_eq_one_of_edges t vT (he ▸ hl), one_mul, he]
 
 /-- **[GE.E12] Next quark line** along the fermion flow: from the outgoing half-edge `ho` (field
 `quark`), the outgoing quark half-edge at the next vertex (`none` at the target or if none). -/
@@ -2395,14 +2782,271 @@ def walkQuark : ℕ → Fin Γ.g.nH → List (Fin Γ.g.nH)
     | some h' => h' :: walkQuark n h'
     | none => []
 
-/-- **[GE.E12b] Number of uncut closed fermion loops.** Old → new (B49 review decision, 2026-12-08):
-all closed cycles → cycles with no `Canon.isCut` line, counted by their least outgoing quark half-edge. -/
-def closedFermionLoops : ℕ :=
+/-- **[GE.E12b1] Number of uncut closed fermion loops:** closed cycles with no `Canon.isCut` line,
+counted by their least outgoing quark half-edge (B49 review decision, 2026-12-08). This is
+`closedFermionLoops` [GE.E12b] before Q-CUTSIGN (a). -/
+def uncutFermionLoops : ℕ :=
   ((List.finRange Γ.g.nH).filter fun h =>
     (match Γ.g.field h with | .quark _ => true | _ => false) &&
     Γ.g.kind (Γ.g.vtx h) != .target &&
     (let w := walkQuark Γ.g.nH h
      w.contains h && w.all fun h' => decide (h ≤ h') && !Canon.isCut Γ h')).length
+
+/-- **[GE.E12b4]** The quark half-edges passed from `h` on, `h` first, at most `n` of them, by the
+steps [GE.E11h] of the ordering sign (which pass from one PDF operator vertex to the other). -/
+def signWalk : ℕ → Fin Γ.g.nH → List (Fin Γ.g.nH)
+  | 0, _ => []
+  | n + 1, h => h :: match signNext h with
+    | some h' => signWalk n h'
+    | none => []
+
+/-- **[GE.E12b5] Side changes at the half-edge `h`** from the side `a` to the side `!a` (`true` is
+left of the cut), along the flow: on the line of `h`, if neither end is a target, and in the passage
+from its far vertex to the vertex of the next half-edge, which is another vertex only at a PDF
+operator. -/
+def sideSteps (a : Bool) (h : Fin Γ.g.nH) : ℕ :=
+  let v := Γ.g.vtx h
+  let w := Γ.g.vtx (Γ.g.pair h)
+  (if Γ.g.kind v != .target && Γ.g.kind w != .target && Γ.side v == a && Γ.side w == !a
+    then 1 else 0) +
+  match signNext h with
+  | some h' => if Γ.side w == a && Γ.side (Γ.g.vtx h') == !a then 1 else 0
+  | none => 0
+
+/-- **[GE.E12b2] Returns of the open quark chains** (Q-CUTSIGN (a), project lead 2026-12-25): for
+each quark half-edge at a target, the smaller one of the numbers of left-to-right and of
+right-to-left steps between the vertices visited strictly between the target ends. -/
+def openReturns : ℕ :=
+  (((List.finRange Γ.g.nH).filter fun h =>
+    (match Γ.g.field h with | .quark _ => true | _ => false) &&
+    Γ.g.kind (Γ.g.vtx h) == .target).map fun h =>
+      min ((signWalk Γ.g.nH h).map (sideSteps true)).sum
+        ((signWalk Γ.g.nH h).map (sideSteps false)).sum).sum
+
+/-- **[GE.E12b6a]** The steps [GE.E11h] from `h` return to `h`. -/
+def onClosedLine (h : Fin Γ.g.nH) : Bool :=
+  (signNext h).any fun h' => (signWalk Γ.g.nH h').contains h
+
+/-- **[GE.E12b6] Closed quark lines** under the steps [GE.E11h], each as the set of its quark
+half-edges. No step starts at a line that ends at a target, so they do not pass through one. -/
+def closedLines : Finset (Finset (Fin Γ.g.nH)) :=
+  (Finset.univ.filter fun h => onClosedLine h = true).image fun h => (signWalk Γ.g.nH h).toFinset
+
+/-- **[GE.E12b6b]** Membership in the closed lines. -/
+theorem mem_closedLines {s : Finset (Fin Γ.g.nH)} :
+    s ∈ closedLines (Γ := Γ) ↔
+      ∃ h, onClosedLine h = true ∧ (signWalk Γ.g.nH h).toFinset = s := by
+  simp [closedLines]
+
+/-- **[GE.E12b3] Returns of the closed quark lines** (Q-CUTSIGN (a), project lead 2026-12-25): the
+number of right-to-left steps minus one, `0` for an uncut line. -/
+def loopReturns : ℕ :=
+  ∑ s ∈ closedLines (Γ := Γ), (∑ h ∈ s, sideSteps false h - 1)
+
+/-- **[GE.E12b] Exponent of the quark-line sign** in every evaluator: the number of uncut closed
+fermion loops [GE.E12b1] plus the number of returns of the open chains [GE.E12b2] and of the closed
+lines [GE.E12b3] across the cut.
+Old → new (B49 review decision, 2026-12-08): all closed cycles → cycles with no `Canon.isCut` line.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): `uncutFermionLoops` → `uncutFermionLoops +
+openReturns + loopReturns`. The cut numerators use the positive-energy momentum ([GE.E10a]), so each
+right-to-left cut line of the flow lacks a `−1`. One per line is absorbed by convention (the
+antiquark correlator, the missing loop sign of a cut loop); the returns are the others. -/
+def closedFermionLoops : ℕ :=
+  uncutFermionLoops (Γ := Γ) + openReturns (Γ := Γ) + loopReturns (Γ := Γ)
+
+/-- **[GE.E12b7] No step of a quark line from the side `a` to the side `!a`:** no quark line between
+non-target vertices goes that way, and quark lines reach PDF operators on the side `!a` only. -/
+def noSideStep (Γ : CutGraph nf) (a : Bool) : Bool :=
+  (List.finRange Γ.g.nH).all fun h =>
+    match Γ.g.field h with
+    | .quark _ =>
+      !(Γ.g.kind (Γ.g.vtx h) != .target && Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target &&
+        Γ.side (Γ.g.vtx h) == a && Γ.side (Γ.g.vtx (Γ.g.pair h)) == !a) &&
+      (!isPdfOp (Γ.g.vtx (Γ.g.pair h)) || Γ.side (Γ.g.vtx (Γ.g.pair h)) == !a)
+    | _ => true
+
+/-- **[GE.E12b8]** A next half-edge [GE.E11h] is reached by a step [GE.E11f]. -/
+theorem signStep_of_signNext {h h' : Fin Γ.g.nH} (e : signNext h = some h') :
+    signStep h h' = true := by
+  unfold signNext at e
+  generalize hl : (List.finRange Γ.g.nH).filter (signStep h) = l at e
+  match l, e with
+  | [y], e =>
+    have hy : y = h' := by simpa [uniqElem] using e
+    have := hl ▸ List.mem_singleton_self y
+    exact hy ▸ (List.mem_filter.mp this).2
+
+/-- **[GE.E12b8]** The passage to the next half-edge: from a quark half-edge, along a line that does
+not end at a target, to a quark half-edge at the same vertex or from a PDF operator to another. -/
+theorem signNext_facts {h h' : Fin Γ.g.nH} (e : signNext h = some h') :
+    (∃ f, Γ.g.field h = .quark f ∧ Γ.g.field h' = .quark f) ∧
+    Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target ∧ Γ.g.kind (Γ.g.vtx h') ≠ .target ∧
+    (Γ.g.vtx h' = Γ.g.vtx (Γ.g.pair h) ∨ isPdfOp (Γ.g.vtx (Γ.g.pair h)) = true) := by
+  have hs := signStep_of_signNext e
+  simp only [signStep, Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] at hs
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hs
+  have hq : ∃ f, Γ.g.field h = .quark f := by
+    cases hf : Γ.g.field h <;> simp_all
+  obtain ⟨f, hf⟩ := hq
+  refine ⟨⟨f, hf, h4.trans hf⟩, h1, ?_⟩
+  split at h3
+  · rename_i hop
+    rw [Bool.and_eq_true] at h3
+    refine ⟨fun hk => ?_, .inr hop⟩
+    have := h3.1
+    simp [isPdfOp, hk] at this
+  · have hv := beq_iff_eq.mp h3
+    exact ⟨hv ▸ h1, .inl hv⟩
+
+/-- **[GE.E12b9]** Without steps from the side `a`, the count [GE.E12b5] vanishes on quark
+half-edges. -/
+theorem sideSteps_eq_zero {a : Bool} (hc : noSideStep Γ a = true) {h : Fin Γ.g.nH} {f : Fin nf}
+    (hf : Γ.g.field h = .quark f) : sideSteps a h = 0 := by
+  have h0 := List.all_eq_true.mp hc h (List.mem_finRange _)
+  simp only [hf, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_true] at h0
+  obtain ⟨h1, h2⟩ := h0
+  unfold sideSteps
+  simp only
+  rw [ite_eq_right (by rw [h1]; exact Bool.false_ne_true), zero_add]
+  cases e : signNext h with
+  | none => rfl
+  | some h' =>
+    refine ite_eq_right fun hx => ?_
+    rw [Bool.and_eq_true, beq_iff_eq, beq_iff_eq] at hx
+    rcases (signNext_facts e).2.2.2 with hv | hop
+    · rw [hv, hx.1] at hx; cases a <;> simp at hx
+    · rcases h2 with h2 | h2
+      · rw [hop] at h2; cases h2
+      · rw [hx.1] at h2; cases a <;> simp at h2
+
+/-- **[GE.E12b10]** A half-edge on a walk [GE.E12b4] is reached by steps, and is a quark half-edge
+if the first one is. -/
+theorem mem_signWalk {n : ℕ} {h k : Fin Γ.g.nH} (hk : k ∈ signWalk n h) :
+    Relation.ReflTransGen (fun x y => signNext x = some y) h k ∧
+      ∀ f, Γ.g.field h = .quark f → Γ.g.field k = .quark f := by
+  induction n generalizing h with
+  | zero => simp [signWalk] at hk
+  | succ n ih =>
+    unfold signWalk at hk
+    rcases List.mem_cons.mp hk with rfl | hk
+    · exact ⟨.refl, fun _ e => e⟩
+    · cases e : signNext h with
+      | none => simp [e] at hk
+      | some h' =>
+        rw [e] at hk
+        obtain ⟨i1, i2⟩ := ih hk
+        refine ⟨.head e i1, fun f hf => i2 f ?_⟩
+        obtain ⟨f', h1, h2⟩ := (signNext_facts e).1
+        rw [h2, ← h1, hf]
+
+/-- **[GE.E12b11]** On a closed line each half-edge is reached from each other one. -/
+theorem reach_back {h k : Fin Γ.g.nH}
+    (hc : Relation.TransGen (fun x y => signNext x = some y) h h)
+    (hk : Relation.ReflTransGen (fun x y => signNext x = some y) h k) :
+    Relation.TransGen (fun x y => signNext x = some y) k h := by
+  induction hk with
+  | refl => exact hc
+  | tail _ e ih =>
+    obtain ⟨c, e', hr⟩ := Relation.TransGen.head'_iff.mp ih
+    rw [e] at e'
+    cases e'
+    rcases Relation.reflTransGen_iff_eq_or_transGen.mp hr with rfl | ht
+    · exact hc
+    · exact ht
+
+/-- **[GE.E12b12]** Without left-to-right steps, a walk that starts on the left stays there. -/
+theorem side_of_reach (hc : noSideStep Γ true = true) {h k : Fin Γ.g.nH}
+    (hk : Relation.ReflTransGen (fun x y => signNext x = some y) h k)
+    (hn : Γ.g.kind (Γ.g.vtx h) ≠ .target) (hs : Γ.side (Γ.g.vtx h) = true) :
+    Γ.g.kind (Γ.g.vtx k) ≠ .target ∧ Γ.side (Γ.g.vtx k) = true := by
+  induction hk with
+  | refl => exact ⟨hn, hs⟩
+  | tail _ e ih =>
+    obtain ⟨⟨f, hf, _⟩, h1, h2, _⟩ := signNext_facts e
+    have h0 := sideSteps_eq_zero hc hf
+    unfold sideSteps at h0
+    simp only [e, ih.2, bne_iff_ne.mpr ih.1, bne_iff_ne.mpr h1, Bool.true_and, beq_self_eq_true] at h0
+    refine ⟨h2, ?_⟩
+    revert h0
+    cases Γ.side (Γ.g.vtx (Γ.g.pair _)) <;> cases Γ.side (Γ.g.vtx _) <;> simp
+
+/-- **[GE.E12b13] No returns** if the quark lines cross the cut in one direction only. -/
+theorem returns_eq_zero {a : Bool} (hc : noSideStep Γ a = true) :
+    openReturns (Γ := Γ) = 0 ∧ loopReturns (Γ := Γ) = 0 := by
+  constructor
+  · refine List.sum_eq_zero fun x hx => ?_
+    obtain ⟨h, hh, rfl⟩ := List.mem_map.mp hx
+    have hf : ∃ f, Γ.g.field h = .quark f := by
+      have := (List.mem_filter.mp hh).2
+      cases hf : Γ.g.field h <;> simp_all
+    obtain ⟨f, hf⟩ := hf
+    have h0 : ((signWalk Γ.g.nH h).map (sideSteps a)).sum = 0 :=
+      List.sum_eq_zero fun y hy => by
+        obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hy
+        exact sideSteps_eq_zero hc ((mem_signWalk hk).2 f hf)
+    cases a
+    · rw [h0, Nat.min_zero]
+    · rw [h0, Nat.zero_min]
+  · refine Finset.sum_eq_zero fun s hs => ?_
+    obtain ⟨h, hh, rfl⟩ := Finset.mem_image.mp hs
+    have hh := (Finset.mem_filter.mp hh).2
+    unfold onClosedLine at hh
+    cases e : signNext h with
+    | none => rw [e] at hh; cases hh
+    | some h' =>
+      rw [e, Option.any_some] at hh
+      have hcyc : Relation.TransGen (fun x y => signNext x = some y) h h :=
+        .head' e (mem_signWalk (List.contains_iff_mem.mp hh)).1
+      obtain ⟨f, hf, -⟩ := (signNext_facts e).1
+      rw [Finset.sum_eq_zero, Nat.zero_sub]
+      intro k hk
+      obtain ⟨hr, hq⟩ := mem_signWalk (List.mem_toFinset.mp hk)
+      cases a with
+      | false => exact sideSteps_eq_zero hc (hq f hf)
+      | true =>
+        have hkc := reach_back hcyc hr
+        obtain ⟨k', e', hr'⟩ := Relation.TransGen.head'_iff.mp (hkc.trans_left hr)
+        obtain ⟨m, _, em⟩ := Relation.TransGen.tail'_iff.mp (hkc.trans_left hr)
+        have hkt := (signNext_facts em).2.2.1
+        have hk't := (signNext_facts e').2.2.1
+        have h0 := sideSteps_eq_zero hc (hq f hf)
+        by_contra hne
+        have hl : Γ.side (Γ.g.vtx k') = true → Γ.side (Γ.g.vtx k) = true := fun hs =>
+          (side_of_reach hc hr' hk't hs).2
+        unfold sideSteps at h0 hne
+        simp only [e', bne_iff_ne.mpr hkt, bne_iff_ne.mpr (signNext_facts e').2.1,
+          Bool.true_and] at h0 hne
+        revert h0 hne hl
+        cases Γ.side (Γ.g.vtx k) <;> cases Γ.side (Γ.g.vtx (Γ.g.pair k)) <;>
+          cases Γ.side (Γ.g.vtx k') <;> simp
+
+/-- **[GE.E12b14]** The exponent is the old count [GE.E12b1] if the quark lines cross the cut in one
+direction only. -/
+theorem closedFermionLoops_eq_uncut {a : Bool} (hc : noSideStep Γ a = true) :
+    closedFermionLoops (Γ := Γ) = uncutFermionLoops (Γ := Γ) := by
+  rw [closedFermionLoops, (returns_eq_zero hc).1, (returns_eq_zero hc).2]
+  rfl
+
+/-- **[GE.E12b15]** Without closed quark walks there is no uncut closed loop. -/
+theorem uncutFermionLoops_eq_zero (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h) :
+    uncutFermionLoops (Γ := Γ) = 0 := by
+  unfold uncutFermionLoops
+  rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
+  intro h _
+  simp [ha h]
+
+/-- **[GE.E12b16]** The exponent is `0` without closed quark walks if the quark lines cross the cut
+in one direction only. -/
+theorem closedFermionLoops_eq_zero_of_oneWay {a : Bool}
+    (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h) (hc : noSideStep Γ a = true) :
+    closedFermionLoops (Γ := Γ) = 0 :=
+  (closedFermionLoops_eq_uncut hc).trans (uncutFermionLoops_eq_zero ha)
+
+/-- **[GE.E12b16a]** The exponent is `0` without uncut loops if the quark lines cross the cut in one
+direction only. -/
+theorem closedFermionLoops_of_uncut {a : Bool} (hc : noSideStep Γ a = true)
+    (h : uncutFermionLoops (Γ := Γ) = 0) : closedFermionLoops (Γ := Γ) = 0 :=
+  (closedFermionLoops_eq_uncut hc).trans h
 
 /-- **[GE.E13b] Sign of the antiquark operator rule** (decision Q-G8, project lead 2026-12-04). It
 is fixed by the tree-level normalization `f⁽⁰⁾_{q̄/q̄} = δ(1 − ξ)`, not by hand. With the
@@ -2552,32 +3196,6 @@ noncomputable def cutMat (t : Term Γ) :
     | some j => (t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j : ℝ)
     | none => 0
 
-/-- **[GE.E14j] The solved minus components.** The cut lines' minus components are linear in the
-solve loops' ones: `pᵢ⁻ = pᵢ⁻(free part) + Σ_{i'} A i i' m_{i'}`. So the cut `δ⁺` fix
-`m = A⁻¹ (p⁻_on − p⁻(free part))` [GE.E14], [GE.E14i] (`A⁻¹ = 0` if `A` is singular). -/
-noncomputable def cutSolve (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
-    (m : FreeLoop t → ℝ) : Fin (cutReps (Γ := Γ)).length → ℝ :=
-  let L0 := freePart t ℓ m
-  Matrix.mulVec (cutMat t)⁻¹ fun i =>
-    cutTarget t dir lsq L0 ((cutReps (Γ := Γ)).get i) -
-      (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) L0).minus
-
-/-- **[GE.E14c] Full loop momenta in `d` dimensions** (and in four dimensions at `dir = 0`,
-`lsq = 0`): the light-front variables, the free minus components, and the solved ones
-[GE.E14j]. (Old: each cut coordinate's minus component from its own `δ⁺`; the two agree when every
-cut line is a coordinate with coefficient `1` and the cut lines share no loop.) -/
-noncomputable def assembleD (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
-    (m : FreeLoop t → ℝ) : FullLoop Γ :=
-  fun j => ⟨(ℓ j).1,
-    if h : cutLoop t j = true then
-      (if hi : (solveLoops t).idxOf j < (cutReps (Γ := Γ)).length then
-        cutSolve t dir lsq ℓ m ⟨_, hi⟩ else 0)
-    else m ⟨j, by simpa using h⟩, (ℓ j).2⟩
-
-/-- **[GE.E14d] Four-dimensional full loop momenta:** [GE.E14c] at `dir = 0`, `lsq = 0`. -/
-noncomputable def assemble (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
-  assembleD t 0 0 ℓ m
-
 /-- **[GE.E14n] The hard cut line** of a term with `hardPlus = some k` [GE.E14m]: the index of the
 unique cut line [GE.E14f] whose substituted momentum (`lsub`) depends on `ℓₖ⁺`, provided no other
 cut line's exact momentum depends on loop `k`; `none` otherwise. -/
@@ -2596,15 +3214,94 @@ without `hardPlus`. -/
 noncomputable def hardCutOf (t : Term Γ) : Option (Fin (cutReps (Γ := Γ)).length) :=
   t.hardPlus.bind (hardCut t)
 
+/-- **[GE.E14u] The term whose photon momentum a cut line reads** in its on-shell condition and its Jacobian
+(B126 (B), project lead 2026-12-23). In a term with a hard cut line [GE.E14q] every other cut line reads the factor term
+[GE.12.h1], so the cut conditions and the hard factors use one photon momentum `q̂`; lines of the collinear part carry no
+`q` ([GE.7v]), so no rule for them is needed. The hard cut line keeps `t`: its on-shell condition with `q̂` is in [GE.E14m],
+[GE.E15m6], and its exact solve is only the coordinate map `ℓₖ⁺ ↦ k⁻` of [GE.E14m]. Without a hard cut line (exact graphs,
+PDF graphs) it is `t`. -/
+noncomputable def cutTerm (t : Term Γ) (i : Fin (cutReps (Γ := Γ)).length) : Term Γ :=
+  { t with kin := match hardCutOf t with
+      | none => t.kin
+      | some i' => if i = i' then t.kin else t.factorTerm.kin }
+
+/-- **[GE.E14u1]** Without a hard cut line every cut line reads the term itself: nothing changes for exact terms. -/
+theorem cutTerm_of_none (t : Term Γ) (h : hardCutOf t = none) (i : Fin (cutReps (Γ := Γ)).length) :
+    cutTerm t i = t := by
+  unfold cutTerm
+  rw [h] <;> rfl
+
+/-- **[GE.E14u2]** A term without `hardPlus` has no hard cut line. -/
+theorem cutTerm_of_hardPlus_none (t : Term Γ) (h : t.hardPlus = none) (i : Fin (cutReps (Γ := Γ)).length) :
+    cutTerm t i = t :=
+  cutTerm_of_none t (by simp [hardCutOf, h]) i
+
+/-- **[GE.E14u3]** The hard cut line reads the term itself. -/
+theorem cutTerm_of_hard (t : Term Γ) {i : Fin (cutReps (Γ := Γ)).length} (h : hardCutOf t = some i) :
+    cutTerm t i = t := by
+  unfold cutTerm
+  rw [h]
+  dsimp only
+  rw [ite_eq_left rfl] <;> rfl
+
+/-- **[GE.E14u4]** With a single cut line nothing changes: it is the hard one, or there is none (`k ≤ 1`). -/
+theorem cutTerm_of_subsingleton [Subsingleton (Fin (cutReps (Γ := Γ)).length)] (t : Term Γ)
+    (i : Fin (cutReps (Γ := Γ)).length) : cutTerm t i = t := by
+  cases h : hardCutOf t with
+  | none => exact cutTerm_of_none t h i
+  | some i' => exact cutTerm_of_hard t (by rw [h, Subsingleton.elim i i'])
+
+/-- **[GE.E14u6]** [GE.E14u4] from the number of cut lines. -/
+theorem cutTerm_of_length_le_one (t : Term Γ) (h : (cutReps (Γ := Γ)).length ≤ 1)
+    (i : Fin (cutReps (Γ := Γ)).length) : cutTerm t i = t := by
+  haveI : Subsingleton (Fin (cutReps (Γ := Γ)).length) := ⟨fun a b => Fin.ext (by omega)⟩
+  exact cutTerm_of_subsingleton t i
+
+/-- **[GE.E14u5]** The other cut lines of a term with a hard cut line read the factor term. -/
+theorem cutTerm_of_ne (t : Term Γ) {i i' : Fin (cutReps (Γ := Γ)).length} (h : hardCutOf t = some i') (hne : i ≠ i') :
+    cutTerm t i = t.factorTerm := by
+  unfold cutTerm
+  rw [h]
+  dsimp only
+  rw [ite_eq_right hne] <;> rfl
+
+/-- **[GE.E14j] The solved minus components.** The cut lines' minus components are linear in the
+solve loops' ones: `pᵢ⁻ = pᵢ⁻(free part) + Σ_{i'} A i i' m_{i'}`. So the cut `δ⁺` fix
+`m = A⁻¹ (p⁻_on − p⁻(free part))` [GE.E14], [GE.E14i] (`A⁻¹ = 0` if `A` is singular). Old → new (B126 (B),
+project lead 2026-12-23): photon momentum of row `i`, `t.kin.q` → `(cutTerm t i).kin.q` [GE.E14u]. -/
+noncomputable def cutSolve (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (m : FreeLoop t → ℝ) : Fin (cutReps (Γ := Γ)).length → ℝ :=
+  let L0 := freePart t ℓ m
+  Matrix.mulVec (cutMat t)⁻¹ fun i =>
+    cutTarget (cutTerm t i) dir lsq L0 ((cutReps (Γ := Γ)).get i) -
+      (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) L0).minus
+
+/-- **[GE.E14c] Full loop momenta in `d` dimensions** (and in four dimensions at `dir = 0`,
+`lsq = 0`): the light-front variables, the free minus components, and the solved ones
+[GE.E14j]. (Old: each cut coordinate's minus component from its own `δ⁺`; the two agree when every
+cut line is a coordinate with coefficient `1` and the cut lines share no loop.) -/
+noncomputable def assembleD (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (m : FreeLoop t → ℝ) : FullLoop Γ :=
+  fun j => ⟨(ℓ j).1,
+    if h : cutLoop t j = true then
+      (if hi : (solveLoops t).idxOf j < (cutReps (Γ := Γ)).length then
+        cutSolve t dir lsq ℓ m ⟨_, hi⟩ else 0)
+    else m ⟨j, by simpa using h⟩, (ℓ j).2⟩
+
+/-- **[GE.E14d] Four-dimensional full loop momenta:** [GE.E14c] at `dir = 0`, `lsq = 0`. -/
+noncomputable def assemble (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
+  assembleD t 0 0 ℓ m
+
 /-- **[GE.E14a] Cut Jacobian:** `∏ᵢ 2π δ⁺(pᵢ²)` integrated against the solve loops' minus
 components leaves `∏ᵢ π θ(pᵢ⁺)/pᵢ⁺ / |det A|` ([LF.10]; `pᵢ` flows from the left of the cut to the
 right), with `A` the cut matrix [GE.E14h]. It is `0` if `A` is singular. The hard cut line
 [GE.E14q] of a `hardPlus` term is left out of the product: its factor, without the exact `θ(p⁺)`,
 is in [GE.E14m] (tail decision, project lead 2026-12-06 on #40). (Old: `∏ⱼ π θ(p⁺)/p⁺` over
-the cut coordinate lines; before 2026-12-06 the hard cut line's `π θ(p⁺)/p⁺` was in the product.) -/
+the cut coordinate lines; before 2026-12-06 the hard cut line's `π θ(p⁺)/p⁺` was in the product.)
+Old → new (B126 (B), project lead 2026-12-23): photon momentum `t.kin.q` → `(cutTerm t i).kin.q` [GE.E14u]. -/
 noncomputable def cutJac (t : Term Γ) (ℓ : LoopMomenta Γ) : ℝ :=
   (∏ i, if hardCutOf t = some i then 1 else LF.cutFactor
-      (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus) *
+      (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus) *
     |(cutMat t).det|⁻¹
 
 /-- **[GE.E14l] Slope of the exact solve in a plus component:** `∂m_{i'}/∂ℓₖ⁺` of the solved minus
@@ -2690,25 +3387,133 @@ noncomputable def ctCoeff (t : Term Γ) (ε : ℂ) : ℂ :=
 order `j` carries `g_s^{2j}` in [G.8] but no bare-coupling factor `μ^{2jε}` ([H.1], Q-H1). -/
 def ctOrderSum : ℕ := ∑ v, ((Γ.g.kind v).ctOrder.getD 0)
 
-/-- **[GE.E15] The `d = 4` value at finite `i0 = η`:** `(2π)^{−4·loops}`, the cut Jacobian
+/-- **[GE.E15p] The `d = 4` value at finite `i0 = η` in the variables `(ℓ⁺, ℓ_T)`** (the body of
+[GE.E15] before B99 (A), project lead 2026-12-22; kept because it is the `ε = 0` value of [GE.E29],
+[R.15c.1.h85]): `(2π)^{−4·loops}`, the cut Jacobian
 [GE.E14a], and the virtual-loop value [LF.27a] over the free minus components (virtual loops
 [GE.E29g] damped; B37 (a2) and h85 (i), project lead 2026-12-14) of the pre-integrand at the
 solved momenta [GE.E14d], with the on-shell hard kinematics and its Jacobian factor for a term with
 `hardPlus` [GE.E14m] (B24 (a)). For an integrable integrand it is the Lebesgue integral
 ([LF.27e]). -/
-noncomputable def termEvalAt (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ) : ℂ :=
+noncomputable def termEvalPlusAt (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ) : ℂ :=
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJac t ℓ : ℂ) *
     LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
       ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η
 
-/-- **[GE.E15a]** If the integrand over the free minus components is integrable, [GE.E15] is the
+/-- **[GE.E15p1]** If the integrand over the free minus components is integrable, [GE.E15p] is the
+Lebesgue integral ([LF.27e]). -/
+theorem termEvalPlusAt_of_integrable (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ)
+    (hint : MeasureTheory.Integrable fun m : FreeLoop t → ℝ =>
+      ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η) :
+    termEvalPlusAt t ℓ η = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJac t ℓ : ℂ) *
+      ∫ m : FreeLoop t → ℝ,
+        ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η := by
+  rw [termEvalPlusAt, LF.minusValue_eq_integral _ hint]
+
+/-! ### The four-dimensional value in the variables `(ℓ⁻, ℓ_T)` (B99 (A), 4-d side)
+
+Project lead 2026-12-22, `NOTES/design-region-variables.md` §7. The coordinate `(ℓ j).1` of a 4-d DIS
+integrand is `ℓⱼ⁻`; cut lines fix plus components, and the free plus components of virtual loops are
+integrated by [LF.27a]. The dim-reg values [GE.15] stay in `(ℓ⁺, ℓ_T)`. -/
+
+/-- **[GE.E15m1] Momenta before the cut step in `(ℓ⁻, ℓ_T)`:** the coordinates, the free plus
+components `m`, and `0` for the plus components of the solve loops [GE.E14g]. Old → new
+(B99 (A), project lead 2026-12-22): [GE.E14i] `(ℓ⁺, m, ℓ_T)` → `(m, ℓ⁻, ℓ_T)`. -/
+noncomputable def freePartMinus (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) :
+    FullLoop Γ :=
+  fun j => ⟨if h : cutLoop t j = true then 0 else m ⟨j, by simpa using h⟩, (ℓ j).1, (ℓ j).2⟩
+
+/-- **[GE.E15m2] On-shell plus component of a cut line** in `d` dimensions:
+`p⁺ = (p_T² − c² l_reg²)/(2p⁻)`, notation as in [GE.E14]. Old → new (B99 (A), project lead
+2026-12-22): [GE.E14] `p⁻ = (p_T² − c² l_reg²)/(2p⁺)` → this. -/
+noncomputable def cutTargetPlus (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (L : FullLoop Γ)
+    (h : Fin Γ.g.nH) : ℝ :=
+  let p := lineMomentum t.route t.kin.q h L
+  LF.onShellMinus p.minus p.perp - (ltCoeff t dir h).re ^ 2 * lsq / (2 * p.minus)
+
+/-- **[GE.E15m3] The solved plus components** `A⁻¹ (p⁺_on − p⁺(free part))`, with the cut matrix
+[GE.E14h] (the same for both components). The row of the hard cut line [GE.E14q] is set to `0`: its
+loop's plus component is `k̂⁺` [GE.E15m6], and no other cut line contains that loop [GE.E14n]. Old →
+new (B99 (A), project lead 2026-12-22): [GE.E14j] for the minus components → this. Old → new (B126 (B),
+project lead 2026-12-23): photon momentum of row `i`, `t.kin.q` → `(cutTerm t i).kin.q` [GE.E14u]. -/
+noncomputable def cutSolvePlus (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : Fin (cutReps (Γ := Γ)).length → ℝ :=
+  let L0 := freePartMinus t ℓ m
+  Matrix.mulVec (cutMat t)⁻¹ fun i =>
+    if hardCutOf t = some i then 0 else
+      cutTargetPlus (cutTerm t i) dir lsq L0 ((cutReps (Γ := Γ)).get i) -
+        (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) L0).plus
+
+/-- **[GE.E15m4] Full loop momenta from `(ℓ⁻, ℓ_T)`:** the free plus components and the solved ones
+[GE.E15m3]. Old → new (B99 (A), project lead 2026-12-22): [GE.E14c] → this. -/
+noncomputable def assembleMinusD (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
+  fun j => ⟨if h : cutLoop t j = true then
+      (if hi : (solveLoops t).idxOf j < (cutReps (Γ := Γ)).length then
+        cutSolvePlus t dir lsq ℓ m ⟨_, hi⟩ else 0)
+    else m ⟨j, by simpa using h⟩, (ℓ j).1, (ℓ j).2⟩
+
+/-- **[GE.E15m5] Cut Jacobian in `(ℓ⁻, ℓ_T)`:** `∏ᵢ π θ(pᵢ⁻)/pᵢ⁻ / |det A|`, without the hard cut
+line [GE.E14q], whose factor is in [GE.E15m6]. Old → new (B99 (A), project lead 2026-12-22):
+[GE.E14a] `∏ᵢ π θ(pᵢ⁺)/pᵢ⁺ / |det A|` → this. Old → new (B126 (B), project lead 2026-12-23): photon momentum
+`t.kin.q` → `(cutTerm t i).kin.q` [GE.E14u]. -/
+noncomputable def cutJacMinus (t : Term Γ) (ℓ : LoopMomenta Γ) : ℝ :=
+  (∏ i, if hardCutOf t = some i then 1 else LF.cutFactor
+      (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) (freePartMinus t ℓ 0)).minus) *
+    |(cutMat t).det|⁻¹
+
+/-- **[GE.E15m6] On-shell hard kinematics in `(ℓ⁻, ℓ_T)`:** as [GE.E14m], with the same `k̂⁺` from
+`p̂² + c² l_reg² = 0` of the hard cut line, and the blob at `(k̂⁺, k⁻, k_T)`, where `k⁻` is the
+coordinate. So the factor has no slope: `|a| π θ(p̂⁻)/(|α| |p̂⁻|)`, and `∫ dk⁻` is the outer integral.
+Old → new (B99 (A), project lead 2026-12-22): `|a| π θ(p̂⁻) |∂k⁻_exact/∂ℓₖ⁺| / (|α| |p̂⁻|)` at the
+exact momenta [GE.E14c] → this. [GE.E14m] itself stays for the dim-reg values [GE.15]. -/
+noncomputable def hardMapMinus (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ × ℝ :=
+  let L := assembleMinusD t dir lsq ℓ m
+  match t.hardPlus with
+  | none => (L, 1)
+  | some k =>
+    match hardCut t k with
+    | none => (L, 0)
+    | some i =>
+      let h := (cutReps (Γ := Γ)).get i
+      let L0 : FullLoop Γ := Function.update L k ⟨0, (L k).minus, (L k).perp⟩
+      let p0 := t.factorTerm.propMom h L0
+      let α := plusCoeff t k h
+      let khat : ℝ :=
+        ((‖p0.perp‖ ^ 2 - (ltCoeff t dir h).re ^ 2 * lsq) / (2 * p0.minus) - p0.plus) / α
+      (Function.update L k ⟨khat, (L k).minus, (L k).perp⟩,
+        if cutLoop t k then
+          |(t.route.loopCoeff h k : ℝ)| * Real.pi * (if 0 < p0.minus then 1 else 0) /
+            (|α| * |p0.minus|)
+        else 0)
+
+/-- **[GE.E15m7]** Without `hardPlus`, [GE.E15m6] is the exact solve [GE.E15m4] with factor `1`. -/
+theorem hardMapMinus_of_none (t : Term Γ) (h : t.hardPlus = none) (dir : Fin Γ.g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) :
+    hardMapMinus t dir lsq ℓ m = (assembleMinusD t dir lsq ℓ m, 1) := by
+  simp [hardMapMinus, h]
+
+/-- **[GE.E15] The `d = 4` value at finite `i0 = η`**, in the variables `(ℓ⁻, ℓ_T)`, i.e. `(ℓ j).1` is
+`ℓⱼ⁻`: `(2π)^{−4·loops}`, the cut Jacobian [GE.E15m5], and the virtual-loop value [LF.27a] over the
+free plus components (virtual loops [GE.E29g] damped) of the pre-integrand at the momenta
+[GE.E15m6]. For an integrable integrand it is the Lebesgue integral ([LF.27e]).
+Old → new (B99 (A), project lead 2026-12-22): the value [GE.E15p] in `(ℓ⁺, ℓ_T)`, cut lines fixing
+minus components and `ℓ⁻` integrated → this. Reason: real and virtual cuts of the region terms meet
+at a common `ℓ⁻`, not at a common `ℓ⁺` (B99). -/
+noncomputable def termEvalAt (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ) : ℂ :=
+  ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJacMinus t ℓ : ℂ) *
+    LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
+      ((hardMapMinus t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMapMinus t 0 0 ℓ m).1 η
+
+/-- **[GE.E15a]** If the integrand over the free plus components is integrable, [GE.E15] is the
 Lebesgue integral ([LF.27e]). -/
 theorem termEvalAt_of_integrable (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ)
     (hint : MeasureTheory.Integrable fun m : FreeLoop t → ℝ =>
-      ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η) :
-    termEvalAt t ℓ η = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJac t ℓ : ℂ) *
+      ((hardMapMinus t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMapMinus t 0 0 ℓ m).1 η) :
+    termEvalAt t ℓ η = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJacMinus t ℓ : ℂ) *
       ∫ m : FreeLoop t → ℝ,
-        ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η := by
+        ((hardMapMinus t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMapMinus t 0 0 ℓ m).1 η := by
   rw [termEvalAt, LF.minusValue_eq_integral _ hint]
 
 /-! ### The `d`-dimensional chain layer of [GE.15]
@@ -2804,7 +3609,8 @@ theorem ltCoeff_eq_sum (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.
 * Otherwise `N = i p̸/(p² + iη)`, conjugated right of the cut, with `p²` from [GE.E21c].
 * Virtual-loop lines [GE.E8b] keep the full off-shell numerator `p̸` (B40, project lead
   2026-12-07; old: the on-shell numerator `p⁻ = (p_T² − c² l_reg²)/(2p⁺)`, Q-G2).
--/
+* Old → new (B93 (A), B94-2, project lead 2026-12-22): a line with a residue rule `t.res ho`
+  [GE.11g] takes that rule; unchanged without one. -/
 noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     List (Chain.FTerm (Fin 4 → ℂ)) :=
   let hi := Γ.g.pair ho
@@ -2814,9 +3620,17 @@ noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : F
   let hc := if left then ho else hi
   let N : List (Chain.FTerm (Fin 4 → ℂ)) :=
     if tgt then fone
-    else if cut then momLine t H hc (t.propMom hc H.loops)
-    else fsmul (Chain.sideConj left Complex.I /
-        Model.SM.feynmanDenom left (sqD t H ho) η) (momLine t H ho (t.propMom ho H.loops))
+    else if cut then
+      match t.res ho with
+      | some .cut => fsmul (if left then 1 else -1) fone
+      | _ => momLine t H hc (t.propMom hc H.loops)
+    else
+      match t.res ho with
+      | some .prop => fsmul (Chain.sideConj left Complex.I) fone
+      | some (.num g) => fsmul (Chain.sideConj left Complex.I /
+          Model.SM.feynmanDenom left (sqD t H ho) η) (momLine t H g (t.propMom g H.loops))
+      | _ => fsmul (Chain.sideConj left Complex.I /
+          Model.SM.feynmanDenom left (sqD t H ho) η) (momLine t H ho (t.propMom ho H.loops))
   fmul (matLine (t.ins hi)) (fmul N (matLine (t.ins ho)))
 
 /-- **[GE.E23] End of a gluon numerator term:** a Lorentz label shared with the other end
@@ -3107,17 +3921,22 @@ noncomputable def chainMatTD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : �
 
 /-! ### PDF terms in `d` dimensions (quark and antiquark operators; Q7, Q-G8, B22 (a)) -/
 
-/-- **[GE.E32]** The additional target supported at order one has a quark, an antiquark
-and one gluon attached outside the target (B74 (A)). -/
-def pdfThreeLegTarget (vT : Fin Γ.g.nV) : Bool :=
+/-- **[GE.E32]** A target with one quark leg, one antiquark leg and at least one gluon leg, every
+gluon ending on the Wilson line (an `eikonalG` vertex), at any order.
+
+Old → new (B94 item 1 (A), project lead 2026-12-22, as reduced by Q-TLEG): `pdfThreeLegTarget`, i.e.
+`gPower = 1` and exactly three legs `q, q̄, g` with the gluon ending off the target (B74 (A)) → any
+number of gluons, all at `eikonalG` vertices. A target gluon on the quark chain at order one is a
+correction on a target leg, which Q-TLEG excludes from the PDF graphs. -/
+def pdfGluonLegTarget (vT : Fin Γ.g.nV) : Bool :=
   let hs := hList Γ vT
-  Γ.g.gPower == 1 && hs.length == 3 &&
+  decide (3 ≤ hs.length) &&
     hs.all (fun h => match Γ.g.field h with
-      | .quark _ | .antiquark _ | .gluon => true
+      | .quark _ | .antiquark _ => true
+      | .gluon => Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .eikonalG
       | _ => false) &&
-    hs.any (fun h => match Γ.g.field h with | .quark _ => true | _ => false) &&
-    hs.any (fun h => match Γ.g.field h with | .antiquark _ => true | _ => false) &&
-    hs.any (fun h => Γ.g.field h == .gluon && Γ.g.vtx (Γ.g.pair h) != vT)
+    hs.countP (fun h => match Γ.g.field h with | .quark _ => true | _ => false) == 1 &&
+    hs.countP (fun h => match Γ.g.field h with | .antiquark _ => true | _ => false) == 1
 
 /-- **[GE.E32] The quark chain of a PDF term:** `(hs₁, hs₂, s)`.
 * `hs₁` is the fermion flow from the target's quark leg to the first operator vertex `v₁` it
@@ -3131,7 +3950,7 @@ The operator's `γ⁺/2` joins the two pieces [GE.E32c] as
 `(γ⁺/2)[row at v₂'s outgoing quark, column at the quark entering v₁]`. This is [GE.E13a]'s
 `(γ⁺/2)[hR, hL]` for a quark and `s · (γ⁺/2)[hL, hR]` for an antiquark.
 `none` outside the scope: not a PDF term, the gluon operator (TODO), a target with neither two legs
-nor the order-one shape [GE.E32] `pdfThreeLegTarget`, pair projections, other than two operator vertices,
+nor the shape [GE.E32] `pdfGluonLegTarget` (B94 item 1 (A)), pair projections, other than two operator vertices,
 walks that do not end at an operator of
 parton `a` and at the target, or a vertex that is neither the target, an operator, an eikonal
 vertex, nor a `qqg` vertex on the chain. -/
@@ -3159,7 +3978,7 @@ def pdfChain (t : Term Γ) : Option (List (Fin Γ.g.nH) × List (Fin Γ.g.nH) ×
             match Γ.g.kind v with
             | .qqg _ => true
             | _ => false
-          if ((hList Γ vT).length == 2 || pdfThreeLegTarget vT) &&
+          if ((hList Γ vT).length == 2 || pdfGluonLegTarget vT) &&
               t.pairProj.isEmpty && ops.length == 2 &&
               Γ.g.kind v1 == .pdfOp a && Γ.g.kind v2 == .pdfOp a &&
               Γ.g.kind (Γ.g.vtx (Γ.g.pair (hs2.getLast?.getD g0))) == .target &&
@@ -3203,27 +4022,13 @@ noncomputable def eikVertexD (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) 
 noncomputable def pdfJunction (s : ℂ) : List (Chain.FTerm (Fin 4 → ℂ)) :=
   [(s / 2, [Chain.Atom.vec (cvec ⟨0, 1, 0⟩)])]
 
-/-- **[GE.E32d]** The half-edge supplying the plus component of the uncut Wilson propagator.
-For one emission from a three-leg target (B76 (A), Q7), use the gluon momentum with the
-Fourier sign of the Wilson integral: `−g⁺` on the left and `g⁺` on the right for `g` flowing
-out of the target. Otherwise use the near end of the Wilson segment. -/
-def eikPropagatorEnd (h : Fin Γ.g.nH) : Fin Γ.g.nH :=
-  let near := if eikNear h then h else Γ.g.pair h
-  let v := Γ.g.vtx (Γ.g.pair near)
-  if Γ.g.kind v == .eikonalG then
-    match findField Γ v .gluon 0 with
-    | some hg =>
-      let hT := Γ.g.pair hg
-      let vT := Γ.g.vtx hT
-      if Γ.g.kind vT == .target && pdfThreeLegTarget vT then
-        if Γ.side v then hg else hT
-      else near
-    | none => near
-  else near
+/-- **[GE.E32d]** The plus component in the Q7 Wilson denominator of a PDF term, [GE.E32d] `eikPlusAt` at
+the loop momenta of `H`.
 
-/-- **[GE.E32d]** The plus component in the Q7 Wilson denominator. -/
+Old → new (B94, project lead 2026-12-22): sum over the target gluons, routed momentum if any gluon comes
+from elsewhere → sum over all gluons seen by the segment. The same value for target gluons. -/
 noncomputable def eikPropagatorPlus (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) : ℝ :=
-  (t.propMom (eikPropagatorEnd h) H.loops).plus
+  eikPlusAt t H.loops h
 
 /-- **[GE.E32d] Eikonal propagators** of a PDF term (Q7, [N.W2]): `±i/(p⁺ ± iη)` on each uncut
 eikonal line, with `p⁺` from `eikPropagatorPlus`, and `1` on the cut eikonal line (its
@@ -3252,8 +4057,8 @@ noncomputable def pdfMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
   flatMatD H d (((gluonReps (Γ := Γ)).map fun h =>
       (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (pdfLineD t H η hs₁ hs₂ s))
 
-/-- **[GE.E26a]** The three-leg PDF matrix uses the unamputated target gluon slot in both
-the quark-gluon and Wilson-line vertices (Q-G4, Q7, B74 (A)). -/
+/-- **[GE.E26a]** The PDF matrix with target gluon legs [GE.E32] `pdfGluonLegTarget` uses the unamputated target gluon slot in both
+the quark-gluon and Wilson-line vertices (Q-G4, Q7, B74 (A), B94 item 1 (A)). -/
 noncomputable def pdfTargetMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ) (μT : Fin Γ.g.nH → Fin 4) :
     Matrix (Fin 4) (Fin 4) ℂ :=
@@ -3326,7 +4131,7 @@ instance (σ : Assign Γ) : Decidable (tgtSpinOnly σ) := by
 the labelling factor, the sign of closed fermion loops, the eikonal propagators [GE.E32d], and the
 sum over colour assignments and the target's Dirac indices of
 `colour × T.amp × M[row at the end of hs₂, column at the start of hs₁]`, `M` the PDF chain
-[GE.E32f], using the same assignment's unamputated gluon slot on the three-leg target. As in four
+[GE.E32f], using the same assignment's unamputated gluon slots on a target with gluon legs. As in four
 dimensions ([GE.E13]): no `1/(4π)` and no photon weights (Agent H's Born
 ledger). `0` outside the scope of [GE.E32]. -/
 noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
@@ -3340,7 +4145,7 @@ noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (
       let hT := Γ.g.pair hk
       label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * eikLinesD t H η *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          let M := if pdfThreeLegTarget vT then
+          let M := if pdfGluonLegTarget vT then
               pdfTargetMatD t H η d hs₁ hs₂ s (fun h => spin4 (Γ.g.field h) (σ h).1)
             else pdfMatD t H η d hs₁ hs₂ s
           colorFactorD t σ * targetFactor tE σ H.loops vT *
@@ -3447,8 +4252,10 @@ matrix [GE.E24q] of chain `c`, the target gluon labels read from `σ` as in [GE.
   `d` dimensions inside that chain (as [GE.E26]).
 * Metric part, the photon joins two chains: `Σ_{ρ ∈ Fin 4} η^{ρρ} ∏_c M_c(ρ)`, the photon index
   summed over four dimensions (Q-B60-4q (b)); the `d`-dependence is in `a, b` and inside each chain.
-No fermion-ordering sign beyond [GE.E26]'s closed-loop sign: the four-dimensional [GE.E13]
-contracts the Dirac indices with `T.amp` in the same way. -/
+No fermion-ordering sign here beyond [GE.E26]'s closed-loop sign: the sign of the open chains
+[GE.E11m] is in `targetFactor` [GE.E11], for this amplitude and for the four-dimensional [GE.E13],
+which contracts the Dirac indices with `T.amp` in the same way (docstring only; Q-IDFERM (a), project
+lead 2026-12-25). -/
 noncomputable def multiChainAmpD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hss : List (List (Fin Γ.g.nH))) (σ : Assign Γ) : ℂ :=
   let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
@@ -3978,32 +4785,53 @@ inductive HardShape (n : ℕ)
 def targetRows {Γ : CutGraph nf} (R : MomentumRouting Γ) : Matrix (Fin Γ.g.nH) (Fin Γ.g.loops) ℚ :=
   fun h k => if Γ.g.kind (Γ.g.vtx h) = .target then (R.loopCoeff h k : ℚ) else 0
 
+/-- **[GE.E27g1]** Some target leg carries a loop momentum, i.e. the graph has a blob variable
+(false for the target tadpole). -/
+def tgtCarriesLoop {Γ : CutGraph nf} (R : MomentumRouting Γ) : Bool :=
+  (List.finRange Γ.g.nH).any fun h => Γ.g.kind (Γ.g.vtx h) == .target &&
+    (List.finRange Γ.g.loops).any fun i => R.loopCoeff h i != 0
+
 /-- **[GE.E27g] The shape of a routing** [GE.E27e]: one hard direction when there is exactly one
-candidate [GE.E27d], integrated along its first loop with a nonzero entry that is not the
-eikonal-cut loop of a PDF graph (whose plus component is pinned, [GE.E31]); a tree when there is
+candidate [GE.E27d], integrated along the eikonal-cut loop [GE.E8c] of a PDF graph if the direction
+has a nonzero entry there, else along its first loop with a nonzero entry; a tree when there is
 none and the target rows have full rank (no direction at all avoids the target); otherwise
-`other`. (Old: the first loop with a nonzero entry; the same for DIS graphs, which have no eikonal
-lines.)
+`other`.
+Old → new (B102, B104, project lead 2026-12-22/23): the eikonal-cut loop, whose plus component is
+pinned [GE.E31], was never used, so a direction along it alone gave `other` → it is preferred
+([GE.E29n] integrates its transverse momentum at fixed target legs). It is still not used when no
+target leg carries a loop momentum (the target tadpole, no blob variable): value `0` as before.
+DIS graphs have no eikonal lines; nothing changes for them.
 
 **All-orders:** two or more hard loops give `.other` (value `0`) (#50). -/
 noncomputable def hardShape {Γ : CutGraph nf} (R : MomentumRouting Γ) : HardShape Γ.g.loops :=
   match hardDirs R with
   | [c] =>
-    match (List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k) with
+    match ((List.finRange Γ.g.loops).find? (fun k => c k != 0 && eikCoord R k &&
+        tgtCarriesLoop R)).or
+        ((List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k)) with
     | some j => .one j c
     | none => .other
   | [] => open Classical in if (targetRows R).rank = Γ.g.loops then .tree else .other
   | _ => .other
 
 /-- **[GE.E27h]** A single candidate gives one hard direction, integrated along its first nonzero
-entry off the eikonal-cut loop. -/
+entry, if that direction does not touch the eikonal-cut loop. Old → new (B102, project lead
+2026-12-22): hypothesis `he` added, since a direction that touches that loop is now integrated along
+it [GE.E27g]. -/
 theorem hardShape_of_hardDirs {Γ : CutGraph nf} (R : MomentumRouting Γ) (c : Fin Γ.g.loops → ℤ)
-    (j : Fin Γ.g.loops) (hc : hardDirs R = [c])
+    (j : Fin Γ.g.loops) (hc : hardDirs R = [c]) (he : ∀ k, c k ≠ 0 → eikCoord R k = false)
     (hj : (List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k) = some j) :
     hardShape R = .one j c := by
+  have hn : (List.finRange Γ.g.loops).find? (fun k => c k != 0 && eikCoord R k &&
+      tgtCarriesLoop R) = none := by
+    rw [List.find?_eq_none]
+    intro k _ hk
+    simp only [Bool.and_eq_true, bne_iff_ne] at hk
+    rw [he k hk.1.1] at hk
+    exact absurd hk.1.2 (by simp)
   unfold hardShape
   rw [hc]
-  simp only [hj]
+  simp only [hn, hj, Option.none_or]
 
 /-- **[GE.E27b] On-shell insertion** (LSZ, decision Q-G1). An uncut, non-target line routed exactly
 like a cut line (the same loop and `q` coefficients, up to orientation) carries the cut line's
@@ -4025,6 +4853,59 @@ def onShellInsertion {Γ : CutGraph nf} (t : Term Γ) : Bool :=
       Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target && Γ.g.field h != .eikonal &&
       (List.finRange Γ.g.nH).any fun h' => Canon.isCut Γ h' && Γ.g.field h' != .eikonal &&
         (same h h' || same h (Γ.g.pair h'))
+
+/-- **[GE.E27q] Struck lines of an on-shell insertion** at `gPower = 2` (B93 (A), B94-2, project lead
+2026-12-22): the pairs `(c, u)` of outgoing quark half-edges (along the fermion flow) with `c` cut, `u`
+uncut, neither line at the target, and the same routing. Empty at other orders, where [GE.E27b]
+keeps the value `0`. -/
+def struckLines {Γ : CutGraph nf} (t : Term Γ) : List (Fin Γ.g.nH × Fin Γ.g.nH) :=
+  let R := t.route
+  let atT : Fin Γ.g.nH → Bool := fun h =>
+    Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target
+  let outs := (List.finRange Γ.g.nH).filter fun h =>
+    (match Γ.g.field h with | .quark _ => true | _ => false) && !atT h
+  if Γ.g.gPower = 2 then
+    (outs.filter (Canon.isCut Γ)).flatMap fun c =>
+      (outs.filter fun u => !Canon.isCut Γ u && R.qCoeff u == R.qCoeff c &&
+        (List.finRange Γ.g.loops).all fun j => R.loopCoeff u j == R.loopCoeff c j).map fun u => (c, u)
+  else []
+
+/-- **[GE.E27r] Residue term of a cut-line `ctQuark` graph** (B94-2, project lead 2026-12-22): for a
+single struck pair [GE.E27q] joined by a `ctQuark` vertex, the term with the residue rules [GE.11g] on
+the cut and the on-shell line, so that the chain is `−1 ×` the chain with the bare cut line. -/
+def struckCt {Γ : CutGraph nf} (t : Term Γ) : Option (Term Γ) :=
+  match struckLines t with
+  | [(c, u)] =>
+    let isCt : Fin Γ.g.nV → Bool := fun v =>
+      match Γ.g.kind v with | .ctQuark _ _ => true | _ => false
+    if (Γ.g.vtx c == Γ.g.vtx (Γ.g.pair u) && isCt (Γ.g.vtx c)) ||
+        (Γ.g.vtx u == Γ.g.vtx (Γ.g.pair c) && isCt (Γ.g.vtx u)) then
+      some (t.withRes fun h => if h = c then some .cut else if h = u then some .prop else none)
+    else none
+  | _ => none
+
+/-- **[GE.E27s] Residue term of a struck-line self-energy** (B93 (A), project lead 2026-12-22): for a
+single struck pair `(c, u)` [GE.E27q] joined by a quark line `s` and a gluon line `g`, both uncut and
+from the same first to the same second vertex of the flow, the term with the residue rules [GE.11g]:
+the loop quark's numerator is the slash of the gluon's momentum. The result is regular in `p²`. -/
+def struckSE {Γ : CutGraph nf} (t : Term Γ) : Option (Term Γ) :=
+  match struckLines t with
+  | [(c, u)] =>
+    let cand : List (Fin Γ.g.nH × Fin Γ.g.nH) := (List.finRange Γ.g.nH).flatMap fun s =>
+      ((List.finRange Γ.g.nH).filter fun g =>
+        (match Γ.g.field s with | .quark _ => true | _ => false) && Γ.g.field g == .gluon &&
+          !Canon.isCut Γ s && !Canon.isCut Γ g &&
+          Γ.g.vtx g == Γ.g.vtx s && Γ.g.vtx (Γ.g.pair g) == Γ.g.vtx (Γ.g.pair s) &&
+          ((Γ.g.vtx (Γ.g.pair u) == Γ.g.vtx s && Γ.g.vtx c == Γ.g.vtx (Γ.g.pair s)) ||
+            (Γ.g.vtx (Γ.g.pair c) == Γ.g.vtx s && Γ.g.vtx u == Γ.g.vtx (Γ.g.pair s)))).map
+        fun g => (s, g)
+    match cand with
+    | [(s, g)] =>
+      some (t.withRes fun h =>
+        if h = c then some .cut else if h = u then some .prop
+        else if h = s then some (.num g) else none)
+    | _ => none
+  | _ => none
 
 /-- **[GE.8b]** The minus component of a line momentum is linear in the loops' minus components. -/
 theorem lineMomentum_minus {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC) (h : Fin Γ.g.nH)
@@ -4065,9 +4946,11 @@ theorem sum_dite_mem_nodup {α : Type*} [Fintype α] [DecidableEq α] (S : List 
 invertible and the solve loops [GE.E14g] are distinct, one per cut line, then every cut line `i`
 without momentum substitution and with `p⁺ ≠ 0` has squared momentum [GE.E21c] `0` at the assembled
 momenta [GE.E14c], for every regulated direction `dir` and every `l_reg²`. (Old, B25: the statement
-was for the coordinate line of a cut loop, with each cut minus component solved separately.) -/
+was for the coordinate line of a cut loop, with each cut minus component solved separately.) Old → new (B126 (B),
+project lead 2026-12-23): hypothesis `hu` added, the line reads the photon momentum of `t` [GE.E14u]. -/
 theorem sqD_cut {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
     (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) (extra : Bool) (i : Fin (cutReps (Γ := Γ)).length)
+    (hu : cutTerm t i = t)
     (hl : t.lsub ((cutReps (Γ := Γ)).get i) = MomSub.id Γ) (hA : (cutMat t).det ≠ 0)
     (hnd : (solveLoops t).Nodup) (hlen : (solveLoops t).length = (cutReps (Γ := Γ)).length)
     (hp : (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus ≠ 0) :
@@ -4104,10 +4987,10 @@ theorem sqD_cut {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) 
       cutTarget t dir lsq (freePart t ℓ m) ((cutReps (Γ := Γ)).get i) -
         (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)).minus := by
     have := congrFun (Matrix.mulVec_mulVec (fun i =>
-      cutTarget t dir lsq (freePart t ℓ m) ((cutReps (Γ := Γ)).get i) -
-        (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)).minus)
+      cutTarget (cutTerm t i) dir lsq (freePart t ℓ m) ((cutReps (Γ := Γ)).get i) -
+        (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)).minus)
       (cutMat t) (cutMat t)⁻¹) i
-    rw [Matrix.mul_nonsing_inv _ hunit, Matrix.one_mulVec] at this
+    rw [Matrix.mul_nonsing_inv _ hunit, Matrix.one_mulVec, hu] at this
     rw [← this]
     simp only [cutSolve, Matrix.mulVec, dotProduct]
   -- the minus component of the cut line at the assembled momenta is on shell
@@ -4340,8 +5223,8 @@ theorem termEvalDAt_of_virtFree {Γ : CutGraph nf} (t : Term Γ) (hard : Bool)
   rw [termEvalDAt, LF.minusValue_of_forall_false _ hv]
 
 /-- **[GE.E30] Input `F` of the ray subtraction** [G.35s.d9] for the `uvSub` entry on loop `u`:
-the term's 4-dimensional integrand at fixed light-front variables `ℓ` (all minus components
-integrated, `i0 → 0⁺`), as a function of loop `u`'s transverse momentum `v`. -/
+the term's 4-dimensional integrand at fixed light-front variables `ℓ` (plus components fixed or
+integrated, `i0 → 0⁺`; old → new, B99 (A), project lead 2026-12-22: fixed `ℓ⁺` → fixed `ℓ⁻`), as a function of loop `u`'s transverse momentum `v`. -/
 noncomputable def uvRayInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loops)
     (ℓ : LoopMomenta Γ) : EuclideanSpace ℝ (Fin 2) → ℂ := fun v =>
   limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => termEvalAt t (Function.update ℓ u ((ℓ u).1, v)) η
@@ -4351,15 +5234,17 @@ noncomputable def uvRayInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
 momentum `v ∈ ℝ²` and the `−2ε` extra part `l_ε` of its transverse momentum, `l_ε² = −lsq`, in the
 `r = 2` pipeline (`HardSplit.extra = true`, [N.E2]); all lines see `v`, so the denominators keep the
 cross terms `−2κ·v`. The free minus components are integrated by the virtual-loop value [LF.27a]
-(B37 (a2)); numerators in `d = 4 − 2ε`; the 4-dimensional measure factors of [GE.E15]. -/
+(B37 (a2)); numerators in `d = 4 − 2ε`; the 4-dimensional measure factors of [GE.E15]. Old → new
+(B99 (A), project lead 2026-12-22): at fixed `ℓ⁺`, with [GE.E14a], [GE.E14m], free minus components →
+at fixed `ℓ⁻`, with [GE.E15m5], [GE.E15m6], free plus components. -/
 noncomputable def uvBarPoint {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loops)
     (ℓ : LoopMomenta Γ) (ε : ℂ) (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (η : ℝ) : ℂ :=
   let ℓv : LoopMomenta Γ := Function.update ℓ u ((ℓ u).1, v)
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
-    (cutJac t ℓv : ℂ) *
+    (cutJacMinus t ℓv : ℂ) *
     LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
-      ((hardMap t (Pi.single u 1) lsq ℓv m).2 : ℂ) *
-        preIntegrandD t ⟨Pi.single u 1, (hardMap t (Pi.single u 1) lsq ℓv m).1, lsq, true⟩ η
+      ((hardMapMinus t (Pi.single u 1) lsq ℓv m).2 : ℂ) *
+        preIntegrandD t ⟨Pi.single u 1, (hardMapMinus t (Pi.single u 1) lsq ℓv m).1, lsq, true⟩ η
           (4 - 2 * ε)
 
 /-- **[GE.E30c] Shell average** `G(σ)` of [GE.E30a] (B87): at `l_T,u² = tt`, the part `σ tt` in the
@@ -4388,8 +5273,26 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
       ε * ∫ σ in (0 : ℝ)..1,
         (σ : ℂ) ^ (-1 - ε) * (uvBarShell t u ℓ ε tt η σ - uvBarShell t u ℓ ε tt η 0)
 
+/-- **[GE.14r] 4-d value of an on-shell insertion** (B93 (A), project lead 2026-12-22): for a
+struck-line self-energy [GE.E27s] in Feynman gauge (`gaugeParam = 1`), half (one factor `√R` per side
+of the cut, Q-G1) of the residue integrand, minus its `uvSub` ray subtractions as in [GE.14]. In the
+loop variables shared by the cuts it cancels the real cut's `1/P²` at `l_T = z p_T`. `0` for every
+other insertion (counterterm graphs count on the UV side, [R.15a.d1b]), for PDF terms and for
+`gaugeParam ≠ 1` (the gauge terms are scaleless `1/(l²)²` tadpoles with support at `l⁺ = 0`, which this
+form does not see). Old value: `0` always. -/
+noncomputable def struckEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fun ℓ =>
+  open Classical in
+  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || decide (t.kin.gaugeParam ≠ 1) then 0
+  else match struckSE t with
+    | none => 0
+    | some t' => (1 / 2 : ℂ) *
+        (limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => termEvalAt t' ℓ η) -
+          (t'.uvSub.map fun u => uvSubtractionRay (uvRayInput t' u.loop ℓ) (uvBarInput t' u.loop ℓ)
+            t'.kin.μ (ℓ u.loop).2).sum)
+
 /-- **[GE.14] TODO-def (partial). Four-dimensional evaluation of one term**
-(`NOTES/design-graph-values.md` §1–§4, §7). At light-front loop variables `(k⁺, k_T)`, the
+(`NOTES/design-graph-values.md` §1–§4, §7). At light-front loop variables `(k⁻, k_T)` (old: `(k⁺, k_T)`;
+B99 (A), project lead 2026-12-22, `NOTES/design-region-variables.md` §7), the
 `i0 → 0⁺` limit (taken last) of [GE.E15]:
 1. the open indices are contracted with the Feynman rules of the model layer (Agent N,
    `Model/Rules.lean`; Q4–Q7, Q-H1) in `d = 4`, by an explicit sum over index assignments
@@ -4399,12 +5302,12 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
    projector of `kin.i` [GE.E7], the labelling factor, `(−1)^{#closed fermion loops}`
    ([GE.E13]); counterterm graphs, PDF-counterterm terms and on-shell insertions [GE.E27b]
    (amputated, Q-G1, as in [GE.15d]; B33 (a), project lead 2026-12-07) give `0`;
-2. each cut coordinate's minus component is fixed by its `δ⁺` with the Jacobian `π θ(p⁺)/p⁺`
-   ([GE.E14]); the other minus components (virtual loops, whose Lebesgue integral is the residue
+2. each solve loop's plus component is fixed by a cut `δ⁺` with the Jacobian `π θ(p⁻)/p⁻`
+   ([GE.E15m5]); the other plus components (virtual loops, whose Lebesgue integral is the residue
    sum [LF.20]; target-leg loops, Q-G3) are integrated by Lebesgue at finite `η`.
 The collinear pair projections `pairProj` [GE.11d] replace their lines by [GE.E10c].
 A term with `hardPlus` (B24 (a)) is evaluated at the on-shell hard kinematics, the blob at
-`(k̂⁺, k⁻_exact, k_T)`, with the Jacobian factor of [GE.E14m].
+`(k̂⁺, k⁻, k_T)`, with the Jacobian factor of [GE.E15m6].
 PDF terms (`kin.pdf ≠ none`) give `0` here: PDF graph values are dim-reg values (G.36 =
 `evalD D pdfExpr`), and a four-dimensional PDF integrand would carry the cut eikonal line's
 `δ(k⁺ − ξP⁺)` in an integration variable; their rules (operator `γ⁺/2` [GE.E13a], eikonal vertices
@@ -4416,9 +5319,11 @@ family [GE.E30a] (B87) for the compensator, at `μ = kin.μ` (the renormalizatio
 for `disIntegrand` only: `termEvalD` ignores `uvSub` ([GE.15]; B21 (b)).
 **Not yet included (hence still TODO-def):** the B15 (b′) detour near non-pinch ring zeros ([LF.25], [LF.26]); the overall
 normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
-is to be fixed by the Born check (Agent H). -/
+is to be fixed by the Born check (Agent H).
+**On-shell insertions**, old → new (B93 (A), project lead 2026-12-22): value `0` → [GE.14r], which is
+nonzero only for the struck-line self-energy at `gPower = 2`, `gaugeParam = 1`. -/
 noncomputable def termEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fun ℓ =>
-  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
+  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || onShellInsertion t then struckEval t ℓ
   else limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => termEvalAt t ℓ η) -
     (t.uvSub.map fun u => uvSubtractionRay (uvRayInput t u.loop ℓ) (uvBarInput t u.loop ℓ)
       t.kin.μ (ℓ u.loop).2).sum
@@ -4514,23 +5419,117 @@ noncomputable def hardValue {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : F
   ((bps.zip bps.tail).map fun ab =>
     DR.endpointDR (fun ε' x => hardPlusIntegrand D t j c b η ε' (ab.1 + x)) (ab.2 - ab.1) ε).sum
 
+/-- **[GE.E29k] On-shell hard kinematics at a given blob `k⁻`** (B104 (A), project lead 2026-12-23): as
+[GE.E14m], but the coordinate `(ℓ k).1` of the `hardPlus` loop `k` is `k⁻`, as in [GE.E15m6]; the other
+loops keep their plus components. `k̂⁺` is the same, and the blob is at `(k̂⁺, k⁻, k_T)`, so the factor
+`|a| π θ(p̂⁻)/(|α| |p̂⁻|)` has no slope `|∂k⁻_exact/∂ℓₖ⁺|`. No other cut line contains loop `k` [GE.E14n], so
+the other solved minus components [GE.E14c] do not depend on `(ℓ k).1`. `0` outside the scope of
+[GE.E14m]; without `hardPlus`, [GE.E14m] itself. -/
+noncomputable def hardMapBlob (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ × ℝ :=
+  let L := assembleD t dir lsq ℓ m
+  match t.hardPlus with
+  | none => (L, 1)
+  | some k =>
+    match hardCut t k with
+    | none => (L, 0)
+    | some i =>
+      let h := (cutReps (Γ := Γ)).get i
+      let p0 := t.factorTerm.propMom h (Function.update L k ⟨0, (ℓ k).1, (ℓ k).2⟩)
+      let α := plusCoeff t k h
+      let khat : ℝ :=
+        ((‖p0.perp‖ ^ 2 - (ltCoeff t dir h).re ^ 2 * lsq) / (2 * p0.minus) - p0.plus) / α
+      (Function.update L k ⟨khat, (ℓ k).1, (ℓ k).2⟩,
+        if cutLoop t k then
+          |(t.route.loopCoeff h k : ℝ)| * Real.pi * (if 0 < p0.minus then 1 else 0) /
+            (|α| * |p0.minus|)
+        else 0)
+
+/-- **[GE.E29l]** [GE.E29] with the momenta and the factor of [GE.E29k], i.e. at a given blob `k⁻` for a
+`hardPlus` term (B104 (A), project lead 2026-12-23). -/
+noncomputable def termEvalDBlobAt {Γ : CutGraph nf} (t : Term Γ) (hard : Bool)
+    (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) : ℂ :=
+  ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+    (if hard then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) * (cutJac t ℓ : ℂ) *
+    LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
+      ((hardMapBlob t dir lsq ℓ m).2 : ℂ) *
+        preIntegrandD t ⟨dir, (hardMapBlob t dir lsq ℓ m).1, lsq, true⟩ η (4 - 2 * ε)
+
+/-- **[GE.E29m] Loop momenta along the hard direction** (B102, project lead 2026-12-22): the hard loop `j`
+is at `(lp, v)`, every other loop is moved by `c_j c_k (lp, v)` from its blob variable `b k`. As `c`
+avoids the target legs [GE.E27d] and `c_j = ±1`, the target legs do not depend on `(lp, v)`. -/
+def withHardDir {Γ : CutGraph nf} (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → ℤ)
+    (b : {k // k ≠ j} → LF.Momentum) (lp : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : LoopMomenta Γ :=
+  fun k => if h : k = j then (lp, v) else
+    b ⟨k, h⟩ + (((c j * c k : ℤ) : ℝ) * lp, ((c j * c k : ℤ) : ℝ) • v)
+
+/-- **[GE.E29n] The hard loop's value at fixed blob variables** and `i0 = η`, by the kind of term
+(B102, B104 (A), project lead 2026-12-22/23; `NOTES/design-dimreg-limit.md`, sections 2 and 5).
+* **Pinned hard loop** `j` (PDF graph with a real gluon, `pinPlus t j = some x₀` [GE.E31]): `j` is the
+  cut Wilson line `p`, `p⁺ = x₀`, and `l = k − p`, so `δ(k⁺ − l⁺ − ξP⁺)` fixes `l⁺`. Only `l_T` is
+  integrated, by `D.integral (2 − 2ε) 2` at fixed target legs [GE.E29m]. Old: value `0`.
+* **`hardPlus` term** (DIS region term): the blob variables are `(k⁻, k_T)` [GE.E29l], and `l⁺` is
+  integrated over `ℝ` by Lebesgue. Old: [GE.E29d], which holds `ℓₖ⁺` fixed, so that the outer integral
+  diverges for `Re ε ≤ 0`, and takes the breakpoints at `ℓₖ⁺` instead of `k̂⁺`.
+* **Every other term** (exact DIS graphs, virtual PDF graphs): [GE.E29d], unchanged. -/
+noncomputable def hardValueOne {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) : ℂ :=
+  match pinPlus t j with
+  | some x₀ => D.integral (FR.transverseDim ε) 2 fun v ρ =>
+      termEvalDAt t true c (-ρ ^ 2) (withHardDir j c b x₀ v) η ε
+  | none =>
+    match t.hardPlus with
+    | some _ => ∫ lp : ℝ, D.integral (FR.transverseDim ε) 2 fun v ρ =>
+        termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε
+    | none => hardValue D t j c b η ε
+
+/-- **[GE.E29o]** For a term without `hardPlus` whose hard loop is not pinned, [GE.E29n] is the old
+value [GE.E29d]. -/
+theorem hardValueOne_of_none {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ)
+    (hp : pinPlus t j = none) (hh : t.hardPlus = none) :
+    hardValueOne D t j c b η ε = hardValue D t j c b η ε := by
+  simp only [hardValueOne, hp, hh]
+
+/-- **[GE.15r] Dim-reg value of an on-shell insertion** (B94-2, B93 (A), project lead 2026-12-22):
+for a cut-line `ctQuark` graph [GE.E27r], half (one factor `√R` per graph, Q-G1) of the tree value of
+the residue term, i.e. `−½ ct(ctQuark f 1) ×` the Born value; the coefficient and coupling prefactors
+are those of [GE.15d]. Feynman gauge only for now: `0` for `gaugeParam ≠ 1`, as its partner [GE.14r].
+`0` for every other insertion: the struck-line self-energy is scaleless. Old value: `0` always. -/
+noncomputable def struckValueD {Γ : CutGraph nf} (t : Term Γ) (ε : ℂ) : ℂ :=
+  open Classical in
+  if t.pdfCt.isSome || t.kin.pdf.isSome || decide (t.kin.gaugeParam ≠ 1) then 0
+  else match struckCt t with
+    | none => 0
+    | some t' => (1 / 2 : ℂ) * (ctCoeff t' ε *
+        FR.couplingFactor t'.kin.μ ε (Γ.g.gPower - 2 * ctOrderSum (Γ := Γ)) *
+        match hardShape t'.route with
+        | .tree => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+            ∫ ℓ : LoopMomenta Γ, termEvalDAt t' false 0 0 ℓ η ε ∂pinMeasure (pinPlus t')
+        | _ => 0)
+
 /-- **[GE.15d] The value of [GE.15] without the PDF-counterterm branch** (B30; the body of [GE.15]
 before the branch was added): `0` on PDF-counterterm terms and on-shell insertions, else the bare
 dim-reg value described in [GE.15]. A counterterm graph is evaluated with unit counterterm
 coefficients in the chain ([GE.E24i]) times their product [GE.E14r], and its bare-coupling factor
 counts only the `g_s` that are not part of a counterterm coefficient ([GE.E14s]; Q-H1, [H.1]). [GE.15] uses it for every term
 without a `pdfCt` replacement, and the PDF-counterterm branch [GE.E33o] uses it for the tree PDF
-[GE.E33n] (so that [GE.15] is not defined by recursion on itself). -/
+[GE.E33n] (so that [GE.15] is not defined by recursion on itself).
+Old → new (B94-2, project lead 2026-12-22): on-shell insertions `0` → [GE.15r], nonzero only for the
+cut-line `ctQuark` graphs (`−½ δ₂ ×` Born each).
+Old → new (B102 (E), B104 (A), project lead 2026-12-22/23), only for terms with a hard loop (`.one`):
+`lim_{η→0⁺} ∫ hardValue` at each `ε` → `DR.limCont` [P0.d41], the limit at `Re ε < 0` continued
+meromorphically to a ball around `ε = 0`, of the integral of [GE.E29n]. Tree terms are unchanged. -/
 noncomputable def termEvalDBare {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
-  if t.pdfCt.isSome || onShellInsertion t then 0
+  if t.pdfCt.isSome || onShellInsertion t then struckValueD t ε
   else
     ctCoeff t ε * FR.couplingFactor t.kin.μ ε (Γ.g.gPower - 2 * ctOrderSum (Γ := Γ)) *
     match hardShape t.route with
     | .tree => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
         ∫ ℓ : LoopMomenta Γ, termEvalDAt t false 0 0 ℓ η ε ∂pinMeasure (pinPlus t)
-    | .one j c => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
-        ∫ b : {k // k ≠ j} → LF.Momentum, hardValue D t j c b η ε
-          ∂pinMeasure fun k : {k // k ≠ j} => pinPlus t k.1
+    | .one j c => DR.limCont (fun (η : ℝ) (ε' : ℂ) =>
+        ∫ b : {k // k ≠ j} → LF.Momentum, hardValueOne D t j c b η ε'
+          ∂pinMeasure fun k : {k // k ≠ j} => pinPlus t k.1) ε
     | .other => 0
 
 

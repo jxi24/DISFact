@@ -56,7 +56,8 @@ theorem isRegion_ctCurrentLeft (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p2j.h127]** `A = {target}` is a region of the right `ctCurrent` handbag. -/
 theorem isRegion_ctCurrentRight (f : Fin nf) :
@@ -96,7 +97,8 @@ theorem isRegion_ctCurrentRight (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p2j.h128] The left quark-counterterm handbag excludes the target-only region.**
 Old → new (B65 (c), lead 2026-12-14):
@@ -149,7 +151,8 @@ theorem isRegion_ctQuarkLeft_pair (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p2j.h130] The right quark-counterterm handbag excludes the target-only region.**
 Old → new (B65 (c), lead 2026-12-14):
@@ -202,7 +205,8 @@ theorem isRegion_ctQuarkRight_pair (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p2j.h132]** The regions of the left `ctCurrent` handbag: only `A = {target}`
 (the target is in `A`, the photon vertices are not). -/
@@ -477,14 +481,15 @@ theorem preIntegrandD_eq_zero_of_pairChain {Γ : CutGraph nf} (w : Term Γ)
 dim-reg value [GE.15] `0`. -/
 theorem termEvalD_eq_zero_of_preIntegrandD {Γ : CutGraph nf} (D : DimReg) (w : Term Γ)
     (hct : w.pdfCt = none) (hS : hardShape w.route = .tree)
-    (h0 : ∀ H η d, preIntegrandD w H η d = 0) (ε : ℂ) : termEvalD D w ε = 0 := by
+    (hr : ∀ r H η d, preIntegrandD (w.withRes r) H η d = 0) (ε : ℂ) : termEvalD D w ε = 0 := by
+  have h0 : ∀ H η d, preIntegrandD w H η d = 0 := hr w.res
   rw [termEvalD_of_pdfCt_none _ _ hct]
   have hA : ∀ ℓ η, termEvalDAt w false 0 0 ℓ η ε = 0 := by
     intro ℓ η; simp [termEvalDAt, h0]
   have hl : limUnder (𝓝[>] (0 : ℝ)) (fun _ : ℝ => (0 : ℂ)) = 0 := tendsto_const_nhds.limUnder_eq
   unfold termEvalDBare
   rw [hS]
-  simp [hA, hl]
+  simp [hA, hl, struckValueD_eq_zero_of_preIntegrandD w hr]
 
 end CtGraphs
 

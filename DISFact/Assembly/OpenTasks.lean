@@ -88,9 +88,9 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
   by_cases hbub : G.PhotonBubble
   · -- Bubble: `Tr tᵃ = 0` [R.15c.1.h82] and gluon projections on gluon lines [R.15c.1.h84].
     refine tendsto_term_photonBubble hk hΓ hbub hpdf hct hhas hos (huv.trans huv0)
-      (GE.termEval_eq_zero_of_preIntegrand u (huv.trans huv0) fun L η => ?_)
+      (GE.termEval_eq_zero_of_preIntegrand u (huv.trans huv0) fun r L η => ?_)
     have hw := regionRemainderExpr_pairGluonWF th ren.ct T _ i x Q μr hR u hu
-    refine GE.preIntegrand_eq_zero_of_photonBubble hdis hlow hbub u hpdf
+    refine GE.preIntegrand_eq_zero_of_photonBubble hdis hlow hbub (u.withRes r) hpdf
       (fun hL hR' h => ?_) L η
     obtain ⟨h1, h2⟩ := hw hL hR' h
     have h1' : G.field hL = .gluon := h1
@@ -141,7 +141,7 @@ theorem dimRegContinuity_counterterm (ren : MSbarScheme th radialDimReg) (hren :
       refine Finset.sum_eq_zero fun s _ => ?_
       have ht : ∀ t : GE.Term (⟨G, s⟩ : CutGraph th.nf), GE.termEval t = 0 := fun t => by
         funext ℓ
-        simp [GE.termEval, hct' s]
+        simp [GE.termEval, hct' s, GE.struckEval_of_hasCt t (hct' s)]
       simp [regionRemainder, GE.eval, Finsupp.linearCombination_apply, ht]
     rw [h0]
     simp

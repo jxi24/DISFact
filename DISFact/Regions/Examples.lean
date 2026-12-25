@@ -115,6 +115,8 @@ theorem handbag_isDIS (f : Fin nf) : (handbag f).IsDIS where
     · simp at hv
     · exact ⟨1, f, rfl, .refl⟩
     · exact ⟨2, f, rfl, .refl⟩
+  no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+    fin_cases v <;> simp [CutGraph.LegVertexOK] at hv
 
 /-- **[G.43b]** The handbag graph carries `g_s^0` (decision Q-D6, 2026-12-02: graphs are indexed
 by their power of `g_s`). -/
@@ -180,6 +182,11 @@ theorem realEmission_isDIS (f : Fin nf) : (realEmission f).IsDIS where
     · exact ⟨2, f, rfl, .refl⟩
     · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 6, rfl, rfl⟩⟩
     · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 10, rfl, rfl⟩⟩
+  no_target_leg := CutGraph.noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
+    (l := (6 : Fin 12)) (l' := (10 : Fin 12)) (m := (8 : Fin 12)) (by simp)
+    (by intro v hv; fin_cases v <;> simp [CutGraph.LegVertexOK] at hv ⊢) (by simp) (by simp)
+    rfl rfl rfl rfl (by simp) (by simp) (by simp [CutGraph.LegVertexOK])
+    (by simp [CutGraph.LegVertexOK])
 
 /-- **[G.44b]** The real-emission graph carries `g_s^2` (one loop; decision Q-D6, 2026-12-02). -/
 theorem realEmission_gPower (f : Fin nf) : (realEmission f).g.gPower = 2 := by
@@ -252,7 +259,8 @@ theorem realEmission_isRegion_hard (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[RG.ex2b] `{T, a}` is a region** of the real-emission graph (B29 option (a), decision of the
 project lead, 2026-12-06; old statement: `{T, a}` is not a region, by Q-D3): the cut gluon runs
@@ -300,7 +308,8 @@ theorem realEmission_isRegion_left (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[RG.ex2b']** Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old
 statement: not a region). -/
@@ -346,7 +355,8 @@ theorem realEmission_isRegion_right (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[RG.ex2c]** The collinear region `A = {target, both quark–gluon vertices}` of the
 real-emission graph. -/
@@ -390,7 +400,8 @@ theorem realEmission_isRegion_coll (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[RG.ex2] Regions of the real-emission graph** (decision Q-D3, 2026-12-02, relaxed by B29 (a),
 2026-12-06): every region is `{T}`, `{T, a}`, `{T, b}` or `{T, a, b}` (old statement: `{T}` or
@@ -466,7 +477,8 @@ theorem handbag_isRegion (f : Fin nf) : (handbag f).IsRegion ({0} : Finset (Fin 
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[RG.ex3]** The handbag graph has exactly one region, `A = {target}`. -/
 theorem handbag_region_unique (f : Fin nf) (R : Region (handbag f)) :
@@ -529,7 +541,9 @@ theorem catEars_mem_disGraphs (f : Fin nf) : catEars f ∈ disGraphs nf 0 := by
       intro v hv; fin_cases v
       · simp at hv
       · exact ⟨1, f, rfl, .refl⟩
-      · exact ⟨2, f, rfl, .refl⟩ }
+      · exact ⟨2, f, rfl, .refl⟩
+    no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK] at hv }
 
 /-- **[RG.ex1]** The cat's-ears graph has no region: on the left of the cut both legs of the
 current vertex attach to `A ∋ target`, and both are quark-like. -/
@@ -633,7 +647,8 @@ theorem targetTadpole_isRegion (f : Fin nf) :
       cases s <;> simp only [hLT, hLF, Finset.mem_insert, Finset.mem_singleton] at hh
       · subst hh; simp [CutGraph.isGhostLike]
       · rcases hh with rfl | rfl | rfl <;> simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[RG.ex5] The target tadpole has exactly one region, `A = {target, counterterm vertex}`**
 (B32): the counterterm vertex reaches the photon vertices only through the target, so it lies in

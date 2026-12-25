@@ -31,107 +31,110 @@ RG.11.5 | DISFact.momProj_vsub_of_mem | Approximator.lean:324 | The momentum pro
 RG.11.6 | DISFact.hardSub_apply | Approximator.lean:329 | The hard-part substitution projects the inflow loops and fixes the others
 RG.11.7' | DISFact.vertexMom_momProj_attach_of_qAvoids | Approximator.lean:341 | The approximator projects every inflow exactly, given `QAvoids A` (Q-I6)
 RG.11.7 | DISFact.vertexMom_momProj_attach | Approximator.lean:383 | The approximator projects every inflow exactly (Q-I6)
-RG.12.d1 | DISFact.lineLF | Approximator.lean:394 | Light-front momentum of a line of a cut graph with routing `ρ`, at light-fron...
-RG.12.d2 | DISFact.scaleLines | Approximator.lean:401 | Lines measured by the region scale
-RG.12 | DISFact.regionScale | Approximator.lean:417 | Region scale `λ_R(ℓ)`, one per region (decision Q-RG17/D4 option 1, 2026-12-0...
-RG.12.1 | DISFact.regionScale_nonneg | Approximator.lean:426 | Region scales are nonnegative
-RG.12.2 | DISFact.regionScale_anti | Approximator.lean:433 | Monotonicity in the region
-RG.12a | DISFact.collinearScale | Approximator.lean:445 | Collinear scale `λ*(ℓ)` of a graph (decision Q-RG17/D4 option 1, 2026-12-02)
-RG.12b | DISFact.forwardGraphs | Approximator.lean:460 | Forward graphs with `gPower = k`
-RG.12c | DISFact.cutsOf | Approximator.lean:465 | Cuts of a forward graph `G`
-RG.12d | DISFact.FwdLoop | Approximator.lean:470 | Loop variables of a forward graph , shared by all its cuts (`LoopMomenta ⟨G,...
-RG.12e | DISFact.fwdMeasure | Approximator.lean:474 | Measure on the loop variables of a forward graph
-RG.12f | DISFact.cutMeasure_mk | Approximator.lean:478 | The cut measure of a cut of `G` is the measure of the forward graph
-RG.12g | DISFact.sumCuts | Approximator.lean:483 | Sum over the cuts of a forward graph `G` of a function of the cut graph, at t...
-RG.12i | DISFact.sum_disGraphs_eq_sum_forwardGraphs | Approximator.lean:489 | Regrouping by forward graph
-RG.12h | DISFact.fwdCollinearScale | Approximator.lean:514 | Collinear scale of a forward graph `λ*_G(ℓ)` (B25 option (i))
-RG.13.d1 | DISFact.regionTermExpr | Approximator.lean:524 | Subtraction terms of a DIS cut graph as graph expressions
-RG.15.d1 | DISFact.regionRemainderExpr | Approximator.lean:531 | Remainder of a DIS cut graph as a graph expression
-RG.13 | DISFact.regionTerm | Approximator.lean:541 | Subtraction terms of a DIS cut graph
-RG.14 | DISFact.regionBefore | Approximator.lean:548 | What remains of `Γ` before `R` is subtracted
-RG.15 | DISFact.regionRemainder | Approximator.lean:556 | Remainder of a DIS cut graph
-RG.15.1 | DISFact.regionRemainder_eq | Approximator.lean:563 | The remainder is the integrand minus the region terms
-RG.15a | DISFact.collinearSubtracted | Approximator.lean:571 | Collinear-subtracted integrand `Γ − ∑_{R not maximal} C_R Γ` (multi-scale H5,...
-RG.15b | DISFact.maximalTerms | Approximator.lean:580 | Maximal-region terms `∑_{R maximal} C_R Γ` (multi-scale H5, decision Q-RG17/D...
-RG.15c | DISFact.regionRemainder_eq_sub | Approximator.lean:588 | The remainder is the collinear-subtracted integrand minus the maximal-region...
+RG.12.d1 | DISFact.lineLF | Approximator.lean:396 | Light-front momentum of a line of a cut graph with routing `ρ`, at the loop v...
+RG.12.d2 | DISFact.scaleLines | Approximator.lean:403 | Lines measured by the region scale
+RG.12 | DISFact.regionScale | Approximator.lean:419 | Region scale `λ_R(ℓ)`, one per region (decision Q-RG17/D4 option 1, 2026-12-0...
+RG.12.1 | DISFact.regionScale_nonneg | Approximator.lean:428 | Region scales are nonnegative
+RG.12.2 | DISFact.regionScale_anti | Approximator.lean:435 | Monotonicity in the region
+RG.12a | DISFact.collinearScale | Approximator.lean:447 | Collinear scale `λ*(ℓ)` of a graph (decision Q-RG17/D4 option 1, 2026-12-02)
+RG.12b | DISFact.forwardGraphs | Approximator.lean:462 | Forward graphs with `gPower = k`
+RG.12c | DISFact.cutsOf | Approximator.lean:467 | Cuts of a forward graph `G`
+RG.12d | DISFact.FwdLoop | Approximator.lean:473 | Loop variables of a forward graph , shared by all its cuts (`LoopMomenta ⟨G,...
+RG.12e | DISFact.fwdMeasure | Approximator.lean:477 | Measure on the loop variables of a forward graph
+RG.12f | DISFact.cutMeasure_mk | Approximator.lean:481 | The cut measure of a cut of `G` is the measure of the forward graph
+RG.12g | DISFact.sumCuts | Approximator.lean:486 | Sum over the cuts of a forward graph `G` of a function of the cut graph, at t...
+RG.12i | DISFact.sum_disGraphs_eq_sum_forwardGraphs | Approximator.lean:492 | Regrouping by forward graph
+RG.12h | DISFact.fwdCollinearScale | Approximator.lean:517 | Collinear scale of a forward graph `λ*_G(ℓ)` (B25 option (i))
+RG.13.d1 | DISFact.regionTermExpr | Approximator.lean:527 | Subtraction terms of a DIS cut graph as graph expressions
+RG.15.d1 | DISFact.regionRemainderExpr | Approximator.lean:534 | Remainder of a DIS cut graph as a graph expression
+RG.13 | DISFact.regionTerm | Approximator.lean:544 | Subtraction terms of a DIS cut graph
+RG.14 | DISFact.regionBefore | Approximator.lean:551 | What remains of `Γ` before `R` is subtracted
+RG.15 | DISFact.regionRemainder | Approximator.lean:559 | Remainder of a DIS cut graph
+RG.15.1 | DISFact.regionRemainder_eq | Approximator.lean:566 | The remainder is the integrand minus the region terms
+RG.15a | DISFact.collinearSubtracted | Approximator.lean:574 | Collinear-subtracted integrand `Γ − ∑_{R not maximal} C_R Γ` (multi-scale H5,...
+RG.15b | DISFact.maximalTerms | Approximator.lean:583 | Maximal-region terms `∑_{R maximal} C_R Γ` (multi-scale H5, decision Q-RG17/D...
+RG.15c | DISFact.regionRemainder_eq_sub | Approximator.lean:591 | The remainder is the collinear-subtracted integrand minus the maximal-region...
 G.42a | DISFact.FGraph.adj_symm | Examples.lean:31 | The propagator relation on vertices is symmetric (propagators are undirected)
 G.42b | DISFact.FGraph.connected_of_root | Examples.lean:38 | A graph is connected if every vertex is reachable from one root
 G.42c | DISFact.FGraph.inducedConnected_of_root | Examples.lean:55 | A vertex set induces a connected subgraph if every member is reachable from o...
 G.43 | DISFact.handbag | Examples.lean:76 | Tree-level handbag graph for quark flavor `f`
 G.43a | DISFact.handbag_isDIS | Examples.lean:88 | The handbag graph is a DIS cut graph
-G.43b | DISFact.handbag_gPower | Examples.lean:121 | The handbag graph carries `g_s^0` (decision Q-D6, 2026-12-02
-G.43c | DISFact.handbag_loops | Examples.lean:125 | The handbag graph has one loop (the momentum of the target's quark legs)
-G.43d | DISFact.handbag_mem_disGraphs | Examples.lean:129 | Non-vacuity of [G.25] at `k = 0`
-G.44 | DISFact.realEmission | Examples.lean:138 | One-loop real-emission graph for quark flavor `f`
-G.44a | DISFact.realEmission_isDIS | Examples.lean:151 | The real-emission graph is a DIS cut graph
-G.44b | DISFact.realEmission_gPower | Examples.lean:185 | The real-emission graph carries `g_s^2` (one loop; decision Q-D6, 2026-12-02)
-G.44c | DISFact.realEmission_loops | Examples.lean:189 | The real-emission graph has two loops (target-leg momentum and gluon momentum)
-G.44d | DISFact.realEmission_mem_disGraphs | Examples.lean:193 | Non-vacuity of [G.25] at `k = 2`
-G.43e | DISFact.handbagFlip | Examples.lean:199 | The handbag graph with the (physically irrelevant) side of the target blob fl...
-G.43f | DISFact.handbagFlip_not_isDIS | Examples.lean:203 | No double counting in [G.25] (decision Q-D1b, 2026-12-02)
-G.43g | DISFact.handbagFlip_not_mem_disGraphs | Examples.lean:208 | The flipped handbag graph is not in `disGraphs nf 0`
-RG.ex2a | DISFact.realEmission_isRegion_hard | Examples.lean:215 | The hard region `A = {target}` of the real-emission graph
-RG.ex2b | DISFact.realEmission_isRegion_left | Examples.lean:260 | `{T, a}` is a region of the real-emission graph (B29 option (a), decision of...
-RG.ex2b' | DISFact.realEmission_isRegion_right | Examples.lean:307 | Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old...
-RG.ex2c | DISFact.realEmission_isRegion_coll | Examples.lean:353 | The collinear region `A = {target, both quark–gluon vertices}` of the real-em...
-RG.ex2 | DISFact.realEmission_regions | Examples.lean:398 | Regions of the real-emission graph (decision Q-D3, 2026-12-02, relaxed by B29...
-RG.ex3a | DISFact.handbag_isRegion | Examples.lean:433 | `A = {target}` is a region of the handbag graph
-RG.ex3 | DISFact.handbag_region_unique | Examples.lean:472 | The handbag graph has exactly one region, `A = {target}`
-G.45 | DISFact.catEars | Examples.lean:489 | "Cat's ears" graph for flavor `f`
-G.45a | DISFact.catEars_mem_disGraphs | Examples.lean:502 | The cat's-ears graph is a DIS cut graph with `gPower = 0`
-RG.ex1 | DISFact.catEars_isEmpty_region | Examples.lean:536 | The cat's-ears graph has no region
-G.46 | DISFact.targetTadpole | Examples.lean:554 | Target tadpole for flavor `f`
-G.46a | DISFact.targetTadpole_not_isDIS | Examples.lean:570 | The target tadpole is not a DIS graph (B32 (e), decision of the project lead,...
-G.46b | DISFact.targetTadpole_not_mem_disGraphs | Examples.lean:586 | The target tadpole is not in `disGraphs nf 2` (B32 (e))
-RG.ex5a | DISFact.targetTadpole_isRegion | Examples.lean:591 | `A = {target, counterterm vertex}` is a region of the target tadpole
-RG.ex5 | DISFact.targetTadpole_region_unique | Examples.lean:643 | The target tadpole has exactly one region, `A = {target, counterterm vertex}`...
-RG.ex4 | DISFact.exists_disGraph_without_topRegion | Examples.lean:670 | A DIS graph without a top region (formerly the RG.17 counterexamples; RG.17 w...
-H4.d1 | DISFact.powerScale | Hypotheses.lean:38 | Power-suppressed error scale `(m/Q)^p log^k(Q/m)`
-H4.d2 | DISFact.accuracyWeight | Hypotheses.lean:43 | Accuracy weight at collinear scale `λ*`
-H4 | DISFact.LeadingRegions.InclusiveDIS | Hypotheses.lean:59 | Leading regions and power counting for one target `T` (one loop, `gPower ≤ 2`...
-R.15a.d1a | DISFact.uvSubValueD | Hypotheses.lean:88 | Dim-reg value of one UV subtraction of a term (B21 (c2.0), decision of the pr...
-R.15a.d1b | DISFact.termUVValueD | Hypotheses.lean:108 | Dim-reg value of the UV subtractions of a term (B21 (c2.0); decision of the p...
-R.15a.d1 | DISFact.remainderUVValueD | Hypotheses.lean:122 | Dim-reg value of the UV subtractions of a remainder (B21 (c2.0), decision of...
-R.15a.d2 | DISFact.remainderValueDExt | Hypotheses.lean:129 | Dim-reg value of the `d`-extended remainder `DR[r_d]` (B21 (c2.0))
-R.15a.d1c | DISFact.termUVValueD_of_uvSub_nil | Hypotheses.lean:135 | A term on which [GE.14] is not identically `0` and which has no `uvSub` entri...
-R.15a.d1d | DISFact.termUVValueD_of_hasCt | Hypotheses.lean:144 | On a counterterm graph the UV-subtraction value [R.15a.d1b] of a term is its...
-R.15a.d2a | DISFact.remainderValueDExt_of_hasCt | Hypotheses.lean:151 | On a counterterm graph the `d`-extended remainder [R.15a.d2] is `0`, as is it...
-R.15a.d3 | DISFact.transverseValueD | Hypotheses.lean:161 | Transverse dim-reg value in `2 − 2ε` transverse dimensions of a radial integr...
-R.15a.d4 | DISFact.DimRegContinuityAt | Hypotheses.lean:178 | Dim-reg continuity of the remainder of one forward graph (B21 (c2.0), the H5...
-H5 | DISFact.ApproximatorBounds | Hypotheses.lean:226 | Approximator accuracy for one target `T` (one loop, `gPower ≤ 2`; decisions 2...
-H3.1.d1a | DISFact.GaussLegs | Hypotheses.lean:251 | Where the index-independent Gaussian can have a nonzero amplitude
-H3.1.d1b | DISFact.noSwap_quarkPair | Hypotheses.lean:255 | A quark on the left and an antiquark on the right admit no identical-leg swap
-H3.1.d1c | DISFact.gaussLegs_quarkPair | Hypotheses.lean:264 | The Gaussian accepts the quark-pair leg list
-H3.1.d1d | DISFact.TargetLegSwap.sum_side | Hypotheses.lean:269 | Side-restricted sums are invariant under swapping identical same-side legs
-H3.1.d1 | DISFact.gaussTarget | Hypotheses.lean:283 | Witness target for H3.1
-H3.1.a | DISFact.exp_neg_le_mul_rpow | Hypotheses.lean:319 | A Gaussian falls faster than any power
-H3.1.c1 | DISFact.one_add_sum_le_prod_one_add | Hypotheses.lean:339 | `1 + Σ xⱼ ≤ ∏ (1 + xⱼ)` for nonnegative `xⱼ`
-H3.1.c2 | DISFact.exp_neg_sub_exp_neg_le | Hypotheses.lean:353 | `|e^{−U} − e^{−V}| ≤ (e^{−U} + e^{−V}) · min(|U − V|, 1)`
-H3.1.c3 | DISFact.one_add_mul_exp_neg_le | Hypotheses.lean:384 | `(1 + u) e^{−u} ≤ e · ⌈N + 1⌉! · (1 + u)^{−N}` for `u ≥ 0` (from [H3.1.a])
-H3.1.c4 | DISFact.sq_norm_sub_sq_norm_le | Hypotheses.lean:398 | `|‖p‖² − ‖q‖²| ≤ ‖p − q‖ (2‖p‖ + ‖p − q‖)`
-H3.1.c5 | DISFact.gauss_exponent_diff_le | Hypotheses.lean:410 | Change of the Gaussian exponent `U = Σⱼ (|aⱼ| + ‖pⱼ‖²)` between two configura...
-H3.1.c6 | DISFact.gauss_weight_le | Hypotheses.lean:449 | `(1 + Σⱼ ‖pⱼ‖) e^{−U} ≤ (2 e ⌈N + 1⌉!)ⁿ ∏ⱼ (1 + |aⱼ| + ‖pⱼ‖²)^{−N}`
-H3.1.c7 | DISFact.gauss_holder_aux | Hypotheses.lean:481 | Lipschitz bound for a product of Gaussians in `aⱼ` and `pⱼ`, with constant `2...
-H3.1.c8 | DISFact.lc_weight_le | Hypotheses.lean:526 | Old decay weight against the virtuality weight (condition 4 option (b), 2026-...
-H3.1.c9 | DISFact.lc_prod_weight_le | Hypotheses.lean:563 | Product form of [H3.1.c8]
-H3.1.c10 | DISFact.gaussTarget_leg_le | Hypotheses.lean:572 | A nonzero `gaussTarget` amplitude has every leg with `|kⱼ⁺| ≤ P⁺ = 1`
-H3.1.a1 | DISFact.gaussTarget_norm_amp_le | Hypotheses.lean:583 | Pointwise bound of `gaussTarget`
-H3.1.c18 | DISFact.gaussTarget_holder_on | Hypotheses.lean:599 | Hölder core of `gaussTarget`
-H3.1.b | DISFact.gaussTarget_collinearScaling | Hypotheses.lean:674 | `gaussTarget` obeys H3 (`CollinearScaling`)
-H3.1 | DISFact.exists_collinearScaling_nontrivial | Hypotheses.lean:735 | H3 is not vacuous
-H3.d5 | DISFact.gammaPlus | Hypotheses.lean:756 | Light-cone Dirac matrices `γ^± = (γ⁰ ± γ³)/√2` (contravariant components, the...
-H3.d5a | DISFact.gammaMinus | Hypotheses.lean:760 | `γ⁻ = (γ⁰ − γ³)/√2`
-H3.d4 | DISFact.TargetSubgraph.treeQuarkDensity | Hypotheses.lean:768 | Integrand of the tree-level quark density of flavor `f` at leg momentum `k`
-H3.d6 | DISFact.TargetSubgraph.mulWeight | Hypotheses.lean:776 | Target with a reweighted amplitude
-H3.2 | DISFact.TargetSubgraph.CollinearScaling.mulWeight | Hypotheses.lean:787 | H3 is preserved by a bounded momentum-independent weight
-H3.1.d2 | DISFact.quarkPairWeight | Hypotheses.lean:851 | Weight of the quark-only witness for flavor `f`
-H3.1.d2a | DISFact.quarkPairWeight_exchange | Hypotheses.lean:863 | The quark-pair weight is invariant under identical same-side swaps
-H3.1.c11 | DISFact.norm_quarkPairWeight_le | Hypotheses.lean:878 | The quark-only weight is bounded by `Σᵢⱼ ‖(γ⁻)ᵢⱼ‖`
-H3.1.d3 | DISFact.gaussQuarkTarget | Hypotheses.lean:898 | Quark-only witness target of flavor `f`
-H3.1.e | DISFact.gaussQuarkTarget_collinearScaling | Hypotheses.lean:902 | The quark-only witness obeys H3 ([H3.2] with [H3.1.b] and [H3.1.c11])
-H3.1.c12 | DISFact.trace_half_gammaPlus_mul_gammaMinus | Hypotheses.lean:909 | `tr[(γ⁺/2) γ⁻] = 2` (`tr(γ⁺γ⁻) = 4 g^{+−} = 4`)
-H3.1.f | DISFact.gaussQuarkTarget_treeQuarkDensity | Hypotheses.lean:923 | The witness has a nonzero tree-level quark density
-H3.1.g | DISFact.exists_collinearScaling_quarkDensity_ne_zero | Hypotheses.lean:947 | Quark-only witness, summary
+G.43b | DISFact.handbag_gPower | Examples.lean:123 | The handbag graph carries `g_s^0` (decision Q-D6, 2026-12-02
+G.43c | DISFact.handbag_loops | Examples.lean:127 | The handbag graph has one loop (the momentum of the target's quark legs)
+G.43d | DISFact.handbag_mem_disGraphs | Examples.lean:131 | Non-vacuity of [G.25] at `k = 0`
+G.44 | DISFact.realEmission | Examples.lean:140 | One-loop real-emission graph for quark flavor `f`
+G.44a | DISFact.realEmission_isDIS | Examples.lean:153 | The real-emission graph is a DIS cut graph
+G.44b | DISFact.realEmission_gPower | Examples.lean:192 | The real-emission graph carries `g_s^2` (one loop; decision Q-D6, 2026-12-02)
+G.44c | DISFact.realEmission_loops | Examples.lean:196 | The real-emission graph has two loops (target-leg momentum and gluon momentum)
+G.44d | DISFact.realEmission_mem_disGraphs | Examples.lean:200 | Non-vacuity of [G.25] at `k = 2`
+G.43e | DISFact.handbagFlip | Examples.lean:206 | The handbag graph with the (physically irrelevant) side of the target blob fl...
+G.43f | DISFact.handbagFlip_not_isDIS | Examples.lean:210 | No double counting in [G.25] (decision Q-D1b, 2026-12-02)
+G.43g | DISFact.handbagFlip_not_mem_disGraphs | Examples.lean:215 | The flipped handbag graph is not in `disGraphs nf 0`
+RG.ex2a | DISFact.realEmission_isRegion_hard | Examples.lean:222 | The hard region `A = {target}` of the real-emission graph
+RG.ex2b | DISFact.realEmission_isRegion_left | Examples.lean:268 | `{T, a}` is a region of the real-emission graph (B29 option (a), decision of...
+RG.ex2b' | DISFact.realEmission_isRegion_right | Examples.lean:316 | Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old...
+RG.ex2c | DISFact.realEmission_isRegion_coll | Examples.lean:363 | The collinear region `A = {target, both quark–gluon vertices}` of the real-em...
+RG.ex2 | DISFact.realEmission_regions | Examples.lean:409 | Regions of the real-emission graph (decision Q-D3, 2026-12-02, relaxed by B29...
+RG.ex3a | DISFact.handbag_isRegion | Examples.lean:444 | `A = {target}` is a region of the handbag graph
+RG.ex3 | DISFact.handbag_region_unique | Examples.lean:484 | The handbag graph has exactly one region, `A = {target}`
+G.45 | DISFact.catEars | Examples.lean:501 | "Cat's ears" graph for flavor `f`
+G.45a | DISFact.catEars_mem_disGraphs | Examples.lean:514 | The cat's-ears graph is a DIS cut graph with `gPower = 0`
+RG.ex1 | DISFact.catEars_isEmpty_region | Examples.lean:550 | The cat's-ears graph has no region
+G.46 | DISFact.targetTadpole | Examples.lean:568 | Target tadpole for flavor `f`
+G.46a | DISFact.targetTadpole_not_isDIS | Examples.lean:584 | The target tadpole is not a DIS graph (B32 (e), decision of the project lead,...
+G.46b | DISFact.targetTadpole_not_mem_disGraphs | Examples.lean:600 | The target tadpole is not in `disGraphs nf 2` (B32 (e))
+RG.ex5a | DISFact.targetTadpole_isRegion | Examples.lean:605 | `A = {target, counterterm vertex}` is a region of the target tadpole
+RG.ex5 | DISFact.targetTadpole_region_unique | Examples.lean:658 | The target tadpole has exactly one region, `A = {target, counterterm vertex}`...
+RG.ex4 | DISFact.exists_disGraph_without_topRegion | Examples.lean:685 | A DIS graph without a top region (formerly the RG.17 counterexamples; RG.17 w...
+H4.d1 | DISFact.powerScale | Hypotheses.lean:39 | Power-suppressed error scale `(m/Q)^p log^k(Q/m)`
+H4.d2 | DISFact.accuracyWeight | Hypotheses.lean:44 | Accuracy weight at collinear scale `λ*`
+H4 | DISFact.LeadingRegions.InclusiveDIS | Hypotheses.lean:60 | Leading regions and power counting for one target `T` (one loop, `gPower ≤ 2`...
+R.15a.d1a | DISFact.uvSubValueD | Hypotheses.lean:91 | Dim-reg value of one UV subtraction of a term (B21 (c2.0), decision of the pr...
+R.15a.d1r | DISFact.struckUVValueD | Hypotheses.lean:102 | Dim-reg value of the UV subtractions of a struck-line self-energy (B93 (A), p...
+R.15a.d1b | DISFact.termUVValueD | Hypotheses.lean:124 | Dim-reg value of the UV subtractions of a term (B21 (c2.0); decision of the p...
+R.15a.d1 | DISFact.remainderUVValueD | Hypotheses.lean:138 | Dim-reg value of the UV subtractions of a remainder (B21 (c2.0), decision of...
+R.15a.d2 | DISFact.remainderValueDExt | Hypotheses.lean:145 | Dim-reg value of the `d`-extended remainder `DR[r_d]` (B21 (c2.0))
+R.15a.d1c | DISFact.termUVValueD_of_uvSub_nil | Hypotheses.lean:151 | A term on which [GE.14] is not identically `0` and which has no `uvSub` entri...
+R.15a.d1d | DISFact.termUVValueD_of_hasCt | Hypotheses.lean:170 | On a counterterm graph the UV-subtraction value [R.15a.d1b] of a term is its...
+R.15a.d2a | DISFact.remainderValueDExt_of_hasCt | Hypotheses.lean:177 | On a counterterm graph the `d`-extended remainder [R.15a.d2] is `0`, as is it...
+R.15a.d3 | DISFact.transverseValueD | Hypotheses.lean:187 | Transverse dim-reg value in `2 − 2ε` transverse dimensions of a radial integr...
+R.15a.d4 | DISFact.DimRegContinuityAt | Hypotheses.lean:204 | Dim-reg continuity of the remainder of one forward graph (B21 (c2.0), the H5...
+H5 | DISFact.ApproximatorBounds | Hypotheses.lean:256 | Approximator accuracy for one target `T` (one loop, `gPower ≤ 2`; decisions 2...
+H3.1.d1a | DISFact.GaussLegs | Hypotheses.lean:281 | Where the index-independent Gaussian can have a nonzero amplitude
+H3.1.d1b | DISFact.noSwap_quarkPair | Hypotheses.lean:285 | A quark on the left and an antiquark on the right admit no identical-leg swap
+H3.1.d1c | DISFact.gaussLegs_quarkPair | Hypotheses.lean:294 | The Gaussian accepts the quark-pair leg list
+H3.1.d1d | DISFact.TargetLegSwap.sum_side | Hypotheses.lean:299 | Side-restricted sums are invariant under swapping identical same-side legs
+H3.1.d1 | DISFact.gaussTarget | Hypotheses.lean:313 | Witness target for H3.1
+H3.1.a | DISFact.exp_neg_le_mul_rpow | Hypotheses.lean:349 | A Gaussian falls faster than any power
+H3.1.c1 | DISFact.one_add_sum_le_prod_one_add | Hypotheses.lean:369 | `1 + Σ xⱼ ≤ ∏ (1 + xⱼ)` for nonnegative `xⱼ`
+H3.1.c2 | DISFact.exp_neg_sub_exp_neg_le | Hypotheses.lean:383 | `|e^{−U} − e^{−V}| ≤ (e^{−U} + e^{−V}) · min(|U − V|, 1)`
+H3.1.c3 | DISFact.one_add_mul_exp_neg_le | Hypotheses.lean:414 | `(1 + u) e^{−u} ≤ e · ⌈N + 1⌉! · (1 + u)^{−N}` for `u ≥ 0` (from [H3.1.a])
+H3.1.c4 | DISFact.sq_norm_sub_sq_norm_le | Hypotheses.lean:428 | `|‖p‖² − ‖q‖²| ≤ ‖p − q‖ (2‖p‖ + ‖p − q‖)`
+H3.1.c5 | DISFact.gauss_exponent_diff_le | Hypotheses.lean:440 | Change of the Gaussian exponent `U = Σⱼ (|aⱼ| + ‖pⱼ‖²)` between two configura...
+H3.1.c6 | DISFact.gauss_weight_le | Hypotheses.lean:479 | `(1 + Σⱼ ‖pⱼ‖) e^{−U} ≤ (2 e ⌈N + 1⌉!)ⁿ ∏ⱼ (1 + |aⱼ| + ‖pⱼ‖²)^{−N}`
+H3.1.c7 | DISFact.gauss_holder_aux | Hypotheses.lean:511 | Lipschitz bound for a product of Gaussians in `aⱼ` and `pⱼ`, with constant `2...
+H3.1.c8 | DISFact.lc_weight_le | Hypotheses.lean:556 | Old decay weight against the virtuality weight (condition 4 option (b), 2026-...
+H3.1.c9 | DISFact.lc_prod_weight_le | Hypotheses.lean:593 | Product form of [H3.1.c8]
+H3.1.c10 | DISFact.gaussTarget_leg_le | Hypotheses.lean:602 | A nonzero `gaussTarget` amplitude has every leg with `|kⱼ⁺| ≤ P⁺ = 1`
+H3.1.a1 | DISFact.gaussTarget_norm_amp_le | Hypotheses.lean:613 | Pointwise bound of `gaussTarget`
+H3.1.c18 | DISFact.gaussTarget_holder_on | Hypotheses.lean:629 | Hölder core of `gaussTarget`
+H3.b1 | DISFact.TargetSubgraph.CollinearScalingBase | Hypotheses.lean:702 | The clauses of [H3] without `spacelike` (Q-TIMELIKE, project lead 2026-12-24)
+H3.b2 | DISFact.TargetSubgraph.CollinearScaling.toBase | Hypotheses.lean:750 | H3 contains the clauses [H3.b1]
+H3.b3 | DISFact.TargetSubgraph.CollinearScalingBase.toCollinearScaling | Hypotheses.lean:755 | The clauses [H3.b1] and `spacelike` give H3
+H3.1.b | DISFact.gaussTarget_collinearScaling | Hypotheses.lean:772 | `gaussTarget` obeys the clauses [H3.b1] of H3 (all but `spacelike`; old → new...
+H3.d5 | DISFact.gammaPlus | Hypotheses.lean:839 | Light-cone Dirac matrices `γ^± = (γ⁰ ± γ³)/√2` (contravariant components, the...
+H3.d5a | DISFact.gammaMinus | Hypotheses.lean:843 | `γ⁻ = (γ⁰ − γ³)/√2`
+H3.d4 | DISFact.TargetSubgraph.treeQuarkDensity | Hypotheses.lean:851 | Integrand of the tree-level quark density of flavor `f` at leg momentum `k`
+H3.d6 | DISFact.TargetSubgraph.mulWeight | Hypotheses.lean:859 | Target with a reweighted amplitude
+H3.2.b | DISFact.TargetSubgraph.CollinearScalingBase.mulWeight | Hypotheses.lean:870 | The clauses [H3.b1] are preserved by a bounded momentum-independent weight
+H3.2 | DISFact.TargetSubgraph.CollinearScaling.mulWeight | Hypotheses.lean:933 | H3 is preserved by a bounded momentum-independent weight
+H3.1.d2 | DISFact.quarkPairWeight | Hypotheses.lean:947 | Weight of the quark-only witness for flavor `f`
+H3.1.d2a | DISFact.quarkPairWeight_exchange | Hypotheses.lean:959 | The quark-pair weight is invariant under identical same-side swaps
+H3.1.c11 | DISFact.norm_quarkPairWeight_le | Hypotheses.lean:974 | The quark-only weight is bounded by `Σᵢⱼ ‖(γ⁻)ᵢⱼ‖`
+H3.1.d3 | DISFact.gaussQuarkTarget | Hypotheses.lean:994 | Quark-only witness target of flavor `f`
+H3.1.e | DISFact.gaussQuarkTarget_collinearScaling | Hypotheses.lean:1000 | The quark-only Gaussian obeys the clauses [H3.b1] of H3 ([H3.2.b] with [H3.1....
+H3.1.c12 | DISFact.trace_half_gammaPlus_mul_gammaMinus | Hypotheses.lean:1007 | `tr[(γ⁺/2) γ⁻] = 2` (`tr(γ⁺γ⁻) = 4 g^{+−} = 4`)
+H3.1.f | DISFact.gaussQuarkTarget_treeQuarkDensity | Hypotheses.lean:1021 | The witness has a nonzero tree-level quark density
 RG.1 | DISFact.FGraph.InducedConnected | Region.lean:27 | The vertex set `S` induces a connected subgraph
 RG.2 | DISFact.CutGraph.attachments | Region.lean:39 | Half-edges on the `A` end of `A`–`H` propagators whose `H` end is on side `s`...
 RG.3 | DISFact.CutGraph.isParton | Region.lean:44 | A species is a parton (quark, antiquark or gluon)
@@ -139,12 +142,13 @@ RG.4 | DISFact.CutGraph.isQuarkLike | Region.lean:49 | A species is a quark or a
 RG.4a | DISFact.CutGraph.isGhostLike | Region.lean:54 | A species is a ghost or antighost
 RG.4b | DISFact.CutGraph.targetLegs | Region.lean:60 | Target legs on side `s`
 RG.5a | DISFact.CutGraph.NoTargetSelfEnergy | Region.lean:68 | Hard-part exclusion of target-leg self-energies
-RG.5 | DISFact.CutGraph.IsRegion | Region.lean:92 | Region condition on the collinear vertex set `A`
-RG.6 | DISFact.Region | Region.lean:110 | Region of a cut graph
-RG.7 | DISFact.Region.A | Region.lean:117 | The collinear subgraph `A(R)`
-RG.8 | (instance) | Region.lean:120 | Region order
-RG.9 | DISFact.Region.le_iff | Region.lean:124 | Unfolding the region order
-RG.10 | (instance) | Region.lean:127 | Finitely many regions
+RG.5b | DISFact.CutGraph.HardPhoton | Region.lean:82 | One hard scattering
+RG.5 | DISFact.CutGraph.IsRegion | Region.lean:107 | Region condition on the collinear vertex set `A`
+RG.6 | DISFact.Region | Region.lean:126 | Region of a cut graph
+RG.7 | DISFact.Region.A | Region.lean:133 | The collinear subgraph `A(R)`
+RG.8 | (instance) | Region.lean:136 | Region order
+RG.9 | DISFact.Region.le_iff | Region.lean:140 | Unfolding the region order
+RG.10 | (instance) | Region.lean:143 | Finitely many regions
 RG.D0 | DISFact.CutGraph.relIn | RegionDec.lean:31 | The induced-subgraph relation of [RG.1] for the vertex predicate `a`
 RG.D1 | DISFact.CutGraph.reachStep | RegionDec.lean:36 | One reachability sweep within the vertex predicate `a`
 RG.D2 | DISFact.CutGraph.reach | RegionDec.lean:41 | Vertices reached from `v` within `a` after `n` sweeps
@@ -154,47 +158,57 @@ RG.D5 | DISFact.CutGraph.reach_complete | RegionDec.lean:147 | Completeness
 RG.D6 | DISFact.CutGraph.connB | RegionDec.lean:158 | Connectedness test
 RG.D6a | DISFact.CutGraph.connB_iff | RegionDec.lean:166 | The test [RG.D6] decides [RG.1] for the vertex set `S`
 RG.D7a | (instance) | RegionDec.lean:220 | The hard-part clause [RG.5a] is decidable by finite enumeration
-RG.D7 | (instance) | RegionDec.lean:226 | The region condition is decidable (by [RG.D6a] for its connectedness clauses)
-RG.D8 | DISFact.CutGraph.regionUnion | RegionDec.lean:247 | Union of the collinear subgraphs of all regions (interface Q-I6)
-RG.D8a | DISFact.CutGraph.mem_regionUnion | RegionDec.lean:253 | Membership in [RG.D8]
-RG.D8b | DISFact.CutGraph.A_subset_regionUnion | RegionDec.lean:259 | Every region's collinear subgraph lies in [RG.D8]
-RG.D9 | DISFact.CutGraph.exists_boundary_step | RegionDec.lean:266 | Boundary step
-RG.D10 | DISFact.CutGraph.Adj | RegionDec.lean:282 | Adjacency in the graph
-RG.D10a | DISFact.CutGraph.Inner | RegionDec.lean:285 | Inner vertex
-RG.D11 | DISFact.CutGraph.IsDIS.one_le_gPower_of_inner | RegionDec.lean:295 | In a DIS graph an inner vertex carries at least one power of `g_s`
-RG.D12 | DISFact.CutGraph.IsDIS.not_three_inner | RegionDec.lean:304 | A DIS graph with `gPower ≤ 2` has at most two inner vertices
-RG.D12a | DISFact.CutGraph.isQuarkLike_of_photon | RegionDec.lean:318 | In a well-formed graph, a line ending at a photon vertex carries a quark or a...
-RG.D13 | DISFact.CutGraph.Region.not_adj_photon_other_side | RegionDec.lean:336 | No vertex of a collinear subgraph `A(R)` other than the target is joined to a...
-RG.D14 | DISFact.CutGraph.IsDIS.photon_path_avoids | RegionDec.lean:362 | Q-I6 path lemma
-RG.D15 | DISFact.CutGraph.exists_walk_flow | RegionDec.lean:508 | A walk carries a unit flow (interface Q-I6)
-H3.d7 | DISFact.TargetSubgraph.mulMomWeight | SpacelikeWitness.lean:28 | Target with a momentum-dependent weight
-H3.3.a | DISFact.le_max_mul_rpow_mul_of_le | SpacelikeWitness.lean:40 | Lowering a Hölder exponent
-H3.3.b | DISFact.TargetSubgraph.interior_prod_plus_ge | SpacelikeWitness.lean:57 | Interior lower bound of the small-`k⁺` factor
-H3.3.c | DISFact.TargetSubgraph.CollinearScaling.interior_amp_le | SpacelikeWitness.lean:71 | Interior bound of an H3 amplitude
-H3.3 | DISFact.TargetSubgraph.CollinearScaling.mulMomWeight | SpacelikeWitness.lean:99 | H3 is preserved by a bounded Hölder momentum-dependent weight
-H3.3.d | DISFact.abs_prod_sub_prod_le_sum | SpacelikeWitness.lean:253 | For factors with `|aⱼ|, |bⱼ| ≤ 1`, `|∏ⱼ aⱼ − ∏ⱼ bⱼ| ≤ Σⱼ |aⱼ − bⱼ|`
-H3.1.d5 | DISFact.spacelikeCutoff | SpacelikeWitness.lean:280 | Spacelike cutoff `ψ(u) = min(1, max(0, −u))`
-H3.1.c13 | DISFact.abs_spacelikeCutoff_le | SpacelikeWitness.lean:283 | `0 ≤ ψ ≤ 1`, so `|ψ(u)| ≤ 1`
-H3.1.c14 | DISFact.abs_spacelikeCutoff_sub_le | SpacelikeWitness.lean:289 | `ψ` is 1-Lipschitz
-H3.1.c15 | DISFact.neg_of_spacelikeCutoff_ne_zero | SpacelikeWitness.lean:299 | `ψ(u) ≠ 0` implies `u < 0`
-H3.1.c16 | DISFact.spacelikeCutoff_neg_one | SpacelikeWitness.lean:307 | `ψ(−1) = 1`
-H3.1.d6 | DISFact.spacelikeWeight | SpacelikeWitness.lean:312 | Spacelike weight
-H3.1.d6a | DISFact.spacelikeWeight_exchange | SpacelikeWitness.lean:318 | The spacelike weight is invariant under identical same-side swaps
-H3.1.d4 | DISFact.spacelikeQuarkTarget | SpacelikeWitness.lean:329 | Spacelike quark-only witness target of flavor `f` (decision of the project le...
-H3.1.c17 | DISFact.eq_of_quarkPairWeight_ne_zero | SpacelikeWitness.lean:334 | The quark-only weight [H3.1.d2] vanishes on every leg list other than the qua...
-H3.1.h | DISFact.spacelikeQuarkTarget_collinearScaling | SpacelikeWitness.lean:348 | The spacelike witness obeys H3 ([H3.3] with [H3.1.e]
-H3.1.i | DISFact.spacelikeQuarkTarget_leg_spacelike | SpacelikeWitness.lean:382 | Every leg on the support of the spacelike witness is spacelike
-H3.1.j | DISFact.spacelikeQuarkTarget_treeQuarkDensity | SpacelikeWitness.lean:419 | The spacelike witness has a nonzero tree-level quark density
-H3.1.k | DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero | SpacelikeWitness.lean:455 | Spacelike witness, summary
-RG.T1 | DISFact.CutGraph.IsDIS.field_mem_sig | TargetTop.lean:25 | In a DIS graph, the species of a half-edge at a vertex with a signature belon...
-RG.T2 | DISFact.CutGraph.IsDIS.card_le_count | TargetTop.lean:35 | In a DIS graph, the number of half-edges of species `φ` at a vertex is at mos...
+RG.D7b | (instance) | RegionDec.lean:226 | The clause [RG.5b] is decidable, by the reachability test [RG.D5] on the vert...
+RG.D7 | (instance) | RegionDec.lean:241 | The region condition is decidable (by [RG.D6a] for its connectedness clauses)
+RG.D8 | DISFact.CutGraph.regionUnion | RegionDec.lean:262 | Union of the collinear subgraphs of all regions (interface Q-I6)
+RG.D8a | DISFact.CutGraph.mem_regionUnion | RegionDec.lean:268 | Membership in [RG.D8]
+RG.D8b | DISFact.CutGraph.A_subset_regionUnion | RegionDec.lean:274 | Every region's collinear subgraph lies in [RG.D8]
+RG.D9 | DISFact.CutGraph.exists_boundary_step | RegionDec.lean:281 | Boundary step
+RG.D10 | DISFact.CutGraph.Adj | RegionDec.lean:297 | Adjacency in the graph
+RG.D10a | DISFact.CutGraph.Inner | RegionDec.lean:300 | Inner vertex
+RG.D11 | DISFact.CutGraph.IsDISBase.one_le_gPower_of_inner | RegionDec.lean:310 | In a DIS graph an inner vertex carries at least one power of `g_s`
+RG.D12 | DISFact.CutGraph.IsDISBase.not_three_inner | RegionDec.lean:319 | A DIS graph with `gPower ≤ 2` has at most two inner vertices
+RG.D12a | DISFact.CutGraph.isQuarkLike_of_photon | RegionDec.lean:333 | In a well-formed graph, a line ending at a photon vertex carries a quark or a...
+RG.D13 | DISFact.CutGraph.Region.not_adj_photon_other_side | RegionDec.lean:351 | No vertex of a collinear subgraph `A(R)` other than the target is joined to a...
+RG.D14 | DISFact.CutGraph.IsDISBase.photon_path_avoids | RegionDec.lean:377 | Q-I6 path lemma
+RG.D15 | DISFact.CutGraph.exists_walk_flow | RegionDec.lean:523 | A walk carries a unit flow (interface Q-I6)
+H3.d7 | DISFact.TargetSubgraph.mulMomWeight | SpacelikeWitness.lean:31 | Target with a momentum-dependent weight
+H3.3.a | DISFact.le_max_mul_rpow_mul_of_le | SpacelikeWitness.lean:43 | Lowering a Hölder exponent
+H3.3.b | DISFact.TargetSubgraph.interior_prod_plus_ge | SpacelikeWitness.lean:60 | Interior lower bound of the small-`k⁺` factor
+H3.3.f | DISFact.TargetSubgraph.CollinearScalingBase.interior_amp_le | SpacelikeWitness.lean:74 | Interior bound from the clauses [H3.b1]
+H3.3.c | DISFact.TargetSubgraph.CollinearScaling.interior_amp_le | SpacelikeWitness.lean:99 | Interior bound of an H3 amplitude
+H3.3.e | DISFact.TargetSubgraph.CollinearScalingBase.mulMomWeight | SpacelikeWitness.lean:114 | The clauses [H3.b1] are preserved by a bounded Hölder momentum-dependent weight
+H3.3 | DISFact.TargetSubgraph.CollinearScaling.mulMomWeight | SpacelikeWitness.lean:273 | H3 is preserved by a bounded Hölder momentum-dependent weight
+H3.3.d | DISFact.abs_prod_sub_prod_le_sum | SpacelikeWitness.lean:295 | For factors with `|aⱼ|, |bⱼ| ≤ 1`, `|∏ⱼ aⱼ − ∏ⱼ bⱼ| ≤ Σⱼ |aⱼ − bⱼ|`
+H3.1.d5 | DISFact.spacelikeCutoff | SpacelikeWitness.lean:322 | Spacelike cutoff `ψ(u) = min(1, max(0, −u))`
+H3.1.c13 | DISFact.abs_spacelikeCutoff_le | SpacelikeWitness.lean:325 | `0 ≤ ψ ≤ 1`, so `|ψ(u)| ≤ 1`
+H3.1.c14 | DISFact.abs_spacelikeCutoff_sub_le | SpacelikeWitness.lean:331 | `ψ` is 1-Lipschitz
+H3.1.c15 | DISFact.neg_of_spacelikeCutoff_ne_zero | SpacelikeWitness.lean:341 | `ψ(u) ≠ 0` implies `u < 0`
+H3.1.c16 | DISFact.spacelikeCutoff_neg_one | SpacelikeWitness.lean:349 | `ψ(−1) = 1`
+H3.1.d6 | DISFact.spacelikeWeight | SpacelikeWitness.lean:354 | Spacelike weight
+H3.1.d6a | DISFact.spacelikeWeight_exchange | SpacelikeWitness.lean:360 | The spacelike weight is invariant under identical same-side swaps
+H3.1.d4 | DISFact.spacelikeQuarkTarget | SpacelikeWitness.lean:371 | Spacelike quark-only witness target of flavor `f` (decision of the project le...
+H3.1.c17 | DISFact.eq_of_quarkPairWeight_ne_zero | SpacelikeWitness.lean:376 | The quark-only weight [H3.1.d2] vanishes on every leg list other than the qua...
+H3.1.h1 | DISFact.spacelikeQuarkTarget_collinearScalingBase | SpacelikeWitness.lean:390 | The spacelike witness obeys the clauses [H3.b1] ([H3.3.e] with [H3.1.e]
+H3.1.i | DISFact.spacelikeQuarkTarget_leg_spacelike | SpacelikeWitness.lean:424 | Every leg on the support of the spacelike witness is spacelike
+H3.1.h | DISFact.spacelikeQuarkTarget_collinearScaling | SpacelikeWitness.lean:460 | The spacelike witness obeys H3
+H3.1.j | DISFact.spacelikeQuarkTarget_treeQuarkDensity | SpacelikeWitness.lean:481 | The spacelike witness has a nonzero tree-level quark density
+H3.1.k | DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero | SpacelikeWitness.lean:517 | Spacelike witness, summary
+H3.1 | DISFact.exists_collinearScaling_nontrivial | SpacelikeWitness.lean:534 | H3 is not vacuous
+H3.1.g | DISFact.exists_collinearScaling_quarkDensity_ne_zero | SpacelikeWitness.lean:547 | Quark-only witness, summary
+RG.T1 | DISFact.CutGraph.IsDISBase.field_mem_sig | TargetTop.lean:25 | In a DIS graph, the species of a half-edge at a vertex with a signature belon...
+RG.T2 | DISFact.CutGraph.IsDISBase.card_le_count | TargetTop.lean:35 | In a DIS graph, the number of half-edges of species `φ` at a vertex is at mos...
 RG.T3 | DISFact.CutGraph.gPower_add_le | TargetTop.lean:48 | Two distinct vertices carry at most the total `g_s` power
-RG.T4 | DISFact.CutGraph.IsDIS.exists_step_of_inner | TargetTop.lean:56 | In a DIS graph, an inner vertex has a line to a non-target vertex (the first...
-RG.T5 | DISFact.CutGraph.IsDIS.exists_inner_quark | TargetTop.lean:65 | If a DIS graph has an inner vertex, some inner vertex has a quark-like half-e...
-RG.T6 | DISFact.CutGraph.IsDIS.inner_of_gluon_leg | TargetTop.lean:75 | A gluon leg of the target ends at an inner vertex, on a gluon half-edge
-RG.T6a | DISFact.CutGraph.IsDIS.leg_ne_eikonal | TargetTop.lean:86 | A leg of the target in a DIS graph is not an eikonal line
-RG.T7a | DISFact.CutGraph.IsDIS.no_three_gluon_legs_aux | TargetTop.lean:103 | At `gPower ≤ 2`, with a `qqg` vertex `y`, three target gluon legs `a, b, c` w...
-RG.T7 | DISFact.CutGraph.IsDIS.no_three_gluon_legs | TargetTop.lean:207 | At `gPower ≤ 2` the target has at most two gluon legs
-RG.T8 | DISFact.CutGraph.IsDIS.isRegion_target | TargetTop.lean:287 | `{T}` is a region given a region and the hard-part clause [RG.5a]
-RG.T9 | DISFact.CutGraph.IsDIS.exists_target | TargetTop.lean:360 | The target vertex of a DIS graph
-RG.T10 | DISFact.CutGraph.IsDIS.exists_top_target | TargetTop.lean:370 | B32 (g)
+RG.T4 | DISFact.CutGraph.IsDISBase.exists_step_of_inner | TargetTop.lean:56 | In a DIS graph, an inner vertex has a line to a non-target vertex (the first...
+RG.T5 | DISFact.CutGraph.IsDISBase.exists_inner_quark | TargetTop.lean:65 | If a DIS graph has an inner vertex, some inner vertex has a quark-like half-e...
+RG.T6 | DISFact.CutGraph.IsDISBase.inner_of_gluon_leg | TargetTop.lean:75 | A gluon leg of the target ends at an inner vertex, on a gluon half-edge
+RG.T6a | DISFact.CutGraph.IsDISBase.leg_ne_eikonal | TargetTop.lean:86 | A leg of the target in a DIS graph is not an eikonal line
+RG.T7a | DISFact.CutGraph.IsDISBase.no_three_gluon_legs_aux | TargetTop.lean:103 | At `gPower ≤ 2`, with a `qqg` vertex `y`, three target gluon legs `a, b, c` w...
+RG.T7 | DISFact.CutGraph.IsDISBase.no_three_gluon_legs | TargetTop.lean:207 | At `gPower ≤ 2` the target has at most two gluon legs
+RG.T7b | DISFact.CutGraph.IsDISBase.not_four_halfEdges | TargetTop.lean:282 | An inner vertex with `g_s` power `1` has at most three half-edges
+RG.T7b1 | DISFact.CutGraph.dual_eq_gluon_of_parton | TargetTop.lean:312 | The dual of a parton that is not quark-like is a gluon
+RG.T7b2 | DISFact.CutGraph.not_two_gluons_and_quark | TargetTop.lean:317 | No QCD vertex kind with `g_s` power `1` has two gluon slots and a quark slot
+RG.T7c | DISFact.CutGraph.IsDIS.hardPhoton_target | TargetTop.lean:336 | `{T}` satisfies the clause [RG.5b] if a region exists , for a DIS graph with...
+RG.T8 | DISFact.CutGraph.IsDISBase.isRegion_target | TargetTop.lean:531 | `{T}` is a region given a region and the clauses [RG.5a], [RG.5b]
+RG.T9 | DISFact.CutGraph.IsDISBase.exists_target | TargetTop.lean:605 | The target vertex of a DIS graph
+RG.T10 | DISFact.CutGraph.IsDISBase.exists_top_target | TargetTop.lean:617 | B32 (g)

@@ -62,9 +62,13 @@ theorem breakpoints_length_le_one {Γ : CutGraph nf} (k : Kin nf) (R : MomentumR
     rw [neg_div]
 
 /-- **[P4.h8.s2.z23]** Criterion for a vanishing dim-reg value [GE.15] with an arbitrary
-functional `D`: the pre-integrand is `0` and a hard loop has at most one breakpoint. -/
+functional `D`, for a PDF term: the pre-integrand is `0`, and a hard loop is not the eikonal-cut loop
+and has at most one breakpoint. Old → new (B102, project lead 2026-12-22): hypotheses `hhp`, `hpin` added,
+since [GE.E29n] integrates `hardPlus` terms and pinned loops without breakpoints. -/
 theorem termEvalD_eq_zero_of_breakpoints {Γ : CutGraph nf} (D : DimReg) (t : Term Γ)
-    (hct : t.pdfCt = none) (h0 : ∀ H η d, preIntegrandD t H η d = 0)
+    (hct : t.pdfCt = none) (hpdf : t.kin.pdf.isSome = true) (hhp : t.hardPlus = none)
+    (hpin : ∀ j c, hardShape t.route = .one j c → eikCoord t.route j = false)
+    (h0 : ∀ H η d, preIntegrandD t H η d = 0)
     (hb : ∀ j c, hardShape t.route = .one j c → ∀ ℓ, (breakpoints t j ℓ).length ≤ 1) (ε : ℂ) :
     termEvalD D t ε = 0 := by
   rw [termEvalD_of_pdfCt_none _ _ hct]
@@ -73,13 +77,19 @@ theorem termEvalD_eq_zero_of_breakpoints {Γ : CutGraph nf} (D : DimReg) (t : Te
   have hl : limUnder (𝓝[>] (0 : ℝ)) (fun _ : ℝ => (0 : ℂ)) = 0 := tendsto_const_nhds.limUnder_eq
   unfold termEvalDBare
   split_ifs
-  · rfl
+  · simp [struckValueD, hpdf]
   · cases hs : hardShape t.route with
     | tree => simp [hA, hl]
     | other => simp
     | one j c =>
-      have hv : ∀ b η, hardValue D t j c b η ε = 0 := by
-        intro b η
+      have hv : ∀ b η ε, hardValueOne D t j c b η ε = 0 := by
+        intro b η ε
+        have hp : pinPlus t j = none := by
+          unfold pinPlus
+          split
+          · simp [hpin j c hs]
+          · rfl
+        rw [hardValueOne_of_none D t j c b η ε hp hhp]
         have hlen := hb j c hs (withHard j b 0 0)
         unfold hardValue
         dsimp only
@@ -88,13 +98,15 @@ theorem termEvalD_eq_zero_of_breakpoints {Γ : CutGraph nf} (D : DimReg) (t : Te
         | [], _ => rfl
         | [_], _ => rfl
         | _ :: _ :: _, h => simp at h
-      simp [hv, hl]
+      simp [hv, DR.limCont_zero]
 
-/-- **[P4.h8.s2.z24]** A hard loop [GE.E27g] is not the eikonal-cut loop, and its regulated
-direction has a nonzero entry on it and avoids the target. -/
+/-- **[P4.h8.s2.z24]** The regulated direction of a hard loop [GE.E27g] has a nonzero entry on it and
+avoids the target; the loop is the eikonal-cut loop only if a target leg carries a loop momentum.
+Old → new (B102, project lead 2026-12-22): "is not the eikonal-cut loop" → the last clause. -/
 theorem hardShape_one_spec {Γ : CutGraph nf} {R : MomentumRouting Γ} {j : Fin Γ.g.loops}
     {c : Fin Γ.g.loops → ℤ} (h : hardShape R = .one j c) :
-    annihTarget R c = true ∧ c j ≠ 0 ∧ eikCoord R j = false := by
+    annihTarget R c = true ∧ c j ≠ 0 ∧
+      (eikCoord R j = false ∨ ∃ h, Γ.g.kind (Γ.g.vtx h) = .target ∧ R.loopCoeff h ≠ 0) := by
   unfold hardShape at h
   split at h
   · next c' hc' =>
@@ -102,12 +114,55 @@ theorem hardShape_one_spec {Γ : CutGraph nf} {R : MomentumRouting Γ} {j : Fin 
     · next j' hj' =>
       cases h
       have hm : c ∈ hardDirs R := by rw [hc']; simp
-      have hf := List.find?_some hj'
-      simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_true'] at hf
-      exact ⟨(List.mem_filter.1 hm).2, hf.1, hf.2⟩
+      refine ⟨(List.mem_filter.1 hm).2, ?_⟩
+      rcases Option.or_eq_some_iff.1 hj' with hf | ⟨-, hf⟩
+      · have hf := List.find?_some hf
+        simp only [Bool.and_eq_true, bne_iff_ne, ne_eq] at hf
+        have ht := hf.2
+        unfold tgtCarriesLoop at ht
+        obtain ⟨h, -, hh⟩ := List.any_eq_true.1 ht
+        simp only [Bool.and_eq_true, beq_iff_eq] at hh
+        obtain ⟨i, -, hi⟩ := List.any_eq_true.1 hh.2
+        refine ⟨hf.1.1, .inr ⟨h, hh.1, fun h0 => ?_⟩⟩
+        rw [h0] at hi
+        simp at hi
+      · have hf := List.find?_some hf
+        simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_true'] at hf
+        exact ⟨hf.1, .inl hf.2⟩
     · cases h
   · split_ifs at h
   · cases h
+
+/-- **[P4.h8.s2.z24a]** A loop that runs through a single line is not the eikonal-cut loop: momentum
+conservation at an end of its coordinate line needs a second line there (B102). -/
+theorem eikCoord_eq_false_of_single_line {Γ : CutGraph nf} {R : MomentumRouting Γ}
+    {j : Fin Γ.g.loops} (a : Fin Γ.g.nH)
+    (h : ∀ e, R.loopCoeff e j ≠ 0 → e = a ∨ e = Γ.g.pair a) : eikCoord R j = false := by
+  classical
+  rw [Bool.eq_false_iff]
+  intro he
+  have hcut : Canon.isCut Γ (R.coord j) = true := by
+    unfold eikCoord at he
+    exact ((Bool.and_eq_true _ _).mp he).1
+  have hside : Γ.side (Γ.g.vtx (R.coord j)) ≠ Γ.side (Γ.g.vtx (Γ.g.pair (R.coord j))) := by
+    unfold Canon.isCut at hcut
+    simpa using ((Bool.and_eq_true _ _).mp hcut).2
+  have h1 : R.loopCoeff (R.coord j) j = 1 := by rw [R.coord_loop]; simp
+  have hcons := congrFun (R.cons_loop (Γ.g.vtx (R.coord j))) j
+  rw [Finset.sum_apply, Finset.sum_eq_single (R.coord j)] at hcons
+  · rw [h1] at hcons; simp at hcons
+  · intro e hev hne
+    by_contra h0
+    have hv : Γ.g.vtx e = Γ.g.vtx (R.coord j) := by simpa [FGraph.halfEdgesAt] using hev
+    have hpe : e = Γ.g.pair (R.coord j) := by
+      rcases h e h0 with e1 | e1 <;> rcases h (R.coord j) (by rw [h1]; exact one_ne_zero) with e2 | e2
+      · exact absurd (e1.trans e2.symm) hne
+      · rw [e2, Γ.g.pair_invol, e1]
+      · rw [e1, e2]
+      · exact absurd (e1.trans e2.symm) hne
+    exact hside (by rw [← hpe, hv])
+  · intro hn
+    exact absurd (by simp [FGraph.halfEdgesAt]) hn
 
 /-- **[P4.h8.s2.z25]** If every line except that of `a` carries, up to orientation, the momentum
 of a target leg, then a hard loop runs through the line of `a` only. -/
@@ -195,7 +250,10 @@ theorem pdfGraphValue_eq_zero_of_single_line {th : QCDTheory} (D : DimReg)
   split_ifs
   · simp
   · simp only [evalD, Finsupp.linearCombination_single, one_smul]
-    refine termEvalD_eq_zero_of_breakpoints D _ rfl (fun H η d => ?_) (fun j c hs ℓ => ?_) ε
+    refine termEvalD_eq_zero_of_breakpoints D _ rfl rfl rfl (fun j c hs => ?_) (fun H η d => ?_)
+      (fun j c hs ℓ => ?_) ε
+    · obtain ⟨b, hb'⟩ := hb R ⟨i, h, hi, hw⟩ j c hs
+      exact eikCoord_eq_false_of_single_line b hb'
     · unfold preIntegrandD
       rw [if_pos (by rfl)]
       exact h0 _ H η d

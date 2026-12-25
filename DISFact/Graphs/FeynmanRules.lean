@@ -134,7 +134,18 @@ antiquark leaving `T` on the left of the cut. After `w = −z` this is Collins (
 `f_q̄(ξ) = ∫ dw⁻/(2π) e^{−iξP⁺w⁻} Tr[(γ⁺/2) ⟨P| ψ(w) ψ̄(0) |P⟩]`, with the same field order and
 Fourier sign. The two leg orders are independent data in `amp`. The Wilson
 line of the gauge-invariant definition (§7.5) comes from the explicit eikonal lines of the PDF
-graphs, not from `T`. -/
+graphs, not from `T`.
+
+Old → new (docstring only; Q-TLEG, project lead 2026-12-22): "the full blob is the correlator `Φ`" →
+`amp` is Collins's `B` (Collins 2011, (8.67) and Fig. 8.12): full propagators on its legs, so all
+corrections on a single target leg are inside `amp` and excluded from the graphs ([G.20c]), but no
+ladder rungs. The correlator `Φ` written above also contains the rungs, which the graphs keep
+([G.20], [G.21]); it fixes the orientation, field order and normalization of `amp`, not its
+diagram content.
+
+Old → new (docstring only; Q-IDFERM (a), project lead 2026-12-25): for four or more quark legs `amp` is
+the correlator with its fields in reverse slot order, the right side of the cut first, as written above
+for one pair. The evaluators carry the matching sign of the open quark chains [GE.E11m]. -/
 structure TargetSubgraph (nf : ℕ) where
   /-- the target's plus momentum -/
   Pplus : ℝ
@@ -255,7 +266,14 @@ For `conv` [R.8], the proof route uses PDF Hölder estimates at `x` and kernel b
 CT18 and NNPDF3.x found no jumps or kinks (`NOTES/blockers.md` B19).
 
 **All-orders:** boost covariance (Q11), the small-`k⁺` option (b) and the Hölder option (A) are
-marked REVISIT for multi-leg blobs (#60). -/
+marked REVISIT for multi-leg blobs (#60).
+
+Spacelike total momentum (decision of the project lead, 2026-12-24, Q-TIMELIKE, option (A)), old → new:
+no condition on the sign of the square → new clause `spacelike`, the total momentum leaving `T` on the
+left of the cut has square `≤ 0`. Reason: a stable target. If the spectator system has mass `M_X ≥ M`,
+the total momentum `k` with `ξ = k⁺/P⁺` has `k² = ξM² − (ξM_X² + k_T²)/(1 − ξ) ≤ −ξ²M²/(1 − ξ) < 0`. For
+`k² > 0` the two propagators of the order-two ladder pinch at `η → 0`. The condition is not imposed leg by
+leg: with several target legs one leg may be timelike. The other clauses are unchanged. -/
 structure CollinearScaling : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
   `(0, 1]` of `P⁺` -/
@@ -302,6 +320,14 @@ structure CollinearScaling : Prop where
       T.GluonEndpointConserving δ legs i ks' →
       ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
         C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+  /-- spacelike total momentum: the total momentum leaving `T` on the left of the cut has square
+  `≤ 0` (stable target; decision of the project lead, 2026-12-24, Q-TIMELIKE, option (A)) -/
+  spacelike : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    LC.dot
+      ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
+        ∑ j with (legs.get j).2 = true, (ks j).perp⟩
+      ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
+        ∑ j with (legs.get j).2 = true, (ks j).perp⟩ ≤ 0
 
 end TargetSubgraph
 
@@ -309,7 +335,10 @@ end TargetSubgraph
 loop ([LF.6]). Each loop's `k⁻` integral is done first: by residues for a virtual loop ([G.35b]),
 or by the cut `δ⁺` for a loop through a cut line ([LF.9], [LF.10]). Changed from
 `Fin Γ.g.loops → Mink` by the approved light-front design (`NOTES/design-lightfront.md` §1, project
-lead 2026-12-02 and 2026-12-03). -/
+lead 2026-12-02 and 2026-12-03).
+Meaning of the coordinate, old → new (B99 (A), project lead 2026-12-22; type unchanged): for the 4-d
+DIS integrands [GE.14] `(ℓ j).1` is `ℓⱼ⁻`, and the plus components are fixed by the cuts or integrated
+([GE.E15]); for the dim-reg integrands [GE.15] and the PDF side it is `ℓⱼ⁺`, as described above. -/
 abbrev LoopMomenta {nf : ℕ} (Γ : CutGraph nf) : Type := Fin Γ.g.loops → LF.Momentum
 
 /-- **[G.32] Integrands** on the loop-momentum space of a cut graph. -/
@@ -321,7 +350,9 @@ been integrated against its `k⁻` (or solved for the component that is not an i
 amendment of 2026-12-03), and the leftover factor `2π θ(k⁺)/(2k⁺)` ([LF.10]) lives in the
 integrand [G.35]. So all the cut structure is in `disIntegrand`. Integrands are integrated, and
 bounded almost everywhere, with respect to this measure (H4, H5, [R.15], [P3]). Formerly a
-TODO-def (decision Q-D1, 2026-12-02). -/
+TODO-def (decision Q-D1, 2026-12-02).
+For the 4-d DIS integrands the variables are `(ℓ⁻, ℓ_T)` and the leftover factor is `2π θ(k⁻)/(2k⁻)`
+([GE.E15m5]; B99 (A), project lead 2026-12-22); the measure is the same. -/
 noncomputable def cutMeasure {nf : ℕ} (Γ : CutGraph nf) : Measure (LoopMomenta Γ) :=
   volume
 

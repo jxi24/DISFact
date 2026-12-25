@@ -39,7 +39,8 @@ theorem isRegion_dual_fields (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) :
       target_one_quark := fun s e he e' he' eq eq' =>
         h.target_one_quark s e he e' he' ((hq e).mpr eq) ((hq e').mpr eq')
       target_no_ghost := fun s e he eg => h.target_no_ghost s e he ((hg e).mpr eg)
-      no_target_selfEnergy := h.no_target_selfEnergy }
+      no_target_selfEnergy := h.no_target_selfEnergy
+      H_photon := h.H_photon }
   · exact {
       target_mem := h.target_mem
       current_not_mem := h.current_not_mem
@@ -53,7 +54,8 @@ theorem isRegion_dual_fields (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) :
       target_one_quark := fun s e he e' he' eq eq' =>
         h.target_one_quark s e he e' he' ((hq e).mp eq) ((hq e').mp eq')
       target_no_ghost := fun s e he eg => h.target_no_ghost s e he ((hg e).mp eg)
-      no_target_selfEnergy := h.no_target_selfEnergy }
+      no_target_selfEnergy := h.no_target_selfEnergy
+      H_photon := h.H_photon }
 
 /-- **[R.15a.3.p2m.h17]** The geometric quark attachments do not depend on fermion-flow
 orientation. -/
@@ -94,8 +96,9 @@ theorem cut_data_antiCtCurrent (f : Fin nf) :
     closedFermionLoops (Γ := antiCtCurrentLeft f) = 0 ∧
       closedFermionLoops (Γ := antiCtCurrentRight f) = 0 ∧
       cutReps (Γ := antiCtCurrentLeft f) = [2] ∧ cutReps (Γ := antiCtCurrentRight f) = [2] := by
-  refine ⟨?_, ?_, rfl, rfl⟩ <;>
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField,
+  refine ⟨closedFermionLoops_of_uncut (a := true) rfl ?_,
+    closedFermionLoops_of_uncut (a := true) rfl ?_, rfl, rfl⟩ <;>
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField,
       hList, List.finRange_succ, List.find?, List.filter, Canon.isCut, FieldKind.dual]
 
 /-- **[R.15a.3.p2m.h5]** Neither antiquark quark-counterterm handbag has a closed fermion loop
@@ -104,8 +107,9 @@ theorem cut_data_antiCtQuark (f : Fin nf) :
     closedFermionLoops (Γ := antiCtQuarkLeft f) = 0 ∧
       closedFermionLoops (Γ := antiCtQuarkRight f) = 0 ∧
       cutReps (Γ := antiCtQuarkLeft f) = [2] ∧ cutReps (Γ := antiCtQuarkRight f) = [2] := by
-  refine ⟨?_, ?_, rfl, rfl⟩ <;>
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField,
+  refine ⟨closedFermionLoops_of_uncut (a := true) rfl ?_,
+    closedFermionLoops_of_uncut (a := true) rfl ?_, rfl, rfl⟩ <;>
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField,
       hList, List.finRange_succ, List.find?, List.filter, Canon.isCut, FieldKind.dual]
 
 /-- **[R.15a.3.p2m.h8]** A routing on a graph with dual fields gives a routing with the same
@@ -150,8 +154,7 @@ theorem routing_antiCtCurrentRight (f : Fin nf) :
 in its DIS routing. -/
 theorem routing_antiCtQuarkLeft (f : Fin nf) :
     ∃ R, routing (antiCtQuarkLeft f) = some R ∧ hardShape R = .tree := by
-  have hD := antiCtQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := antiCtQuarkLeft_isDISBase f
   obtain ⟨R, hR⟩ := exists_routing_of_canonical (antiCtQuarkLeft f) rfl
     (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
   refine ⟨R, hR, hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl (fun j => ?_)⟩
@@ -162,8 +165,7 @@ theorem routing_antiCtQuarkLeft (f : Fin nf) :
 in its DIS routing. -/
 theorem routing_antiCtQuarkRight (f : Fin nf) :
     ∃ R, routing (antiCtQuarkRight f) = some R ∧ hardShape R = .tree := by
-  have hD := antiCtQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := antiCtQuarkRight_isDISBase f
   obtain ⟨R, hR⟩ := exists_routing_of_canonical (antiCtQuarkRight f) rfl
     (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
   refine ⟨R, hR, hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl (fun j => ?_)⟩

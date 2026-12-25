@@ -33,9 +33,8 @@ theorem qCoeff_two_ctCurrentRight (f : Fin nf) (R : MomentumRouting (ctCurrentRi
 `q` once. -/
 theorem qCoeff_two_ctQuarkRight (f : Fin nf) (R : MomentumRouting (ctQuarkRight f))
     (hR : routing (ctQuarkRight f) = some R) : R.qCoeff 2 = 1 := by
-  have hD := ctQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := ctQuarkRight_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
     ⟨⟨{0, 3}, isRegion_ctQuarkRight_pair f⟩, by simp [Region.A]⟩)
   have := (coeff_ctQuarkRight f R).2.2.2.1
@@ -724,9 +723,8 @@ theorem qCoeff_two_ctCurrentLeft (f : Fin nf) (R : MomentumRouting (ctCurrentLef
 `q` once. -/
 theorem qCoeff_two_ctQuarkLeft (f : Fin nf) (R : MomentumRouting (ctQuarkLeft f))
     (hR : routing (ctQuarkLeft f) = some R) : R.qCoeff 2 = 1 := by
-  have hD := ctQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := ctQuarkLeft_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
     ⟨⟨{0, 3}, isRegion_ctQuarkLeft_pair f⟩, by simp [Region.A]⟩)
   have := (coeff_ctQuarkLeft f R).2.2.2.1

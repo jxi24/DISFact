@@ -93,6 +93,11 @@ theorem vertexCorrLeft_isDIS (f : Fin nf) : (vertexCorrLeft f).IsDIS where
     · exact ⟨2, f, rfl, .refl⟩
     · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 0, rfl, rfl⟩⟩
     · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 9, rfl, rfl⟩⟩
+  no_target_leg := CutGraph.noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
+    (l := (0 : Fin 12)) (l' := (9 : Fin 12)) (m := (10 : Fin 12)) (by simp)
+    (by intro v hv; fin_cases v <;> simp [CutGraph.LegVertexOK] at hv ⊢) (by simp) (by simp)
+    rfl rfl rfl rfl (by simp) (by simp) (by simp [CutGraph.LegVertexOK])
+    (by simp [CutGraph.LegVertexOK])
 
 /-- **[GE.25b]** It is in `disGraphs nf 2`. -/
 theorem vertexCorrLeft_mem_disGraphs (f : Fin nf) : vertexCorrLeft f ∈ disGraphs nf 2 := by
@@ -140,7 +145,8 @@ theorem vertexCorrLeft_isRegion (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[GE.25d] The canonical routing violates Q-I6 here:** it exists, and it puts `q` on a
 half-edge at the target, so it does not avoid the region `A = {target}` [GE.25c]. The canonical
@@ -246,7 +252,9 @@ theorem pdfTree_isPDF (a : Parton nf) (ha : a ≠ .gluon) : (pdfTree a).IsPDF a 
           · rfl
           · exact .single ⟨2, rfl, rfl, fun h => h.1.2.1 rfl⟩
           · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩
-        wilson_paths := pdfTree_wilson_paths _ }
+        wilson_paths := pdfTree_wilson_paths _
+        no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+          fin_cases v <;> simp [CutGraph.LegVertexOK] at hv }
 
 /-- **[GE.27b] The quark tree graph is in `pdfGraphs nf (.quark f) 0`** (decision B22 (a)). -/
 theorem pdfTree_quark_mem (f : Fin nf) : pdfTree (.quark f) ∈ pdfGraphs nf (.quark f) 0 := by
@@ -294,7 +302,9 @@ theorem pdfTree_gluon_isPDF : (pdfTree (nf := nf) .gluon).IsPDF .gluon :=
       · rfl
       · exact .single ⟨2, rfl, rfl, fun h => h.1.2.1 rfl⟩
       · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩
-    wilson_paths := pdfTree_wilson_paths .gluon }
+    wilson_paths := pdfTree_wilson_paths .gluon
+    no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK] at hv }
 
 /-- **[GE.27i] The gluon tree graph is in `pdfGraphs nf .gluon 0`.** -/
 theorem pdfTree_gluon_mem : pdfTree (nf := nf) .gluon ∈ pdfGraphs nf .gluon 0 := by

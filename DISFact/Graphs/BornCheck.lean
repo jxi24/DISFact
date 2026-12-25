@@ -59,7 +59,10 @@ private abbrev antiHandbag {nf : ℕ} (f : Fin nf) : CutGraph nf :=
 theorem antiHandbag_mem_disGraphs {nf : ℕ} (f : Fin nf) : antiHandbag f ∈ disGraphs nf 0 := by
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := handbag_isDIS f
-  refine ⟨{ h with wf := ?_, cut_ok := ?_ }, handbag_gPower f⟩
+  refine ⟨{ h with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, handbag_gPower f⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl
@@ -87,9 +90,11 @@ theorem handbag_chain_orientations {nf : ℕ} (f : Fin nf) (k : Kin nf) (hk : k.
     targetFactorEdges (Term.base k R) 0 = [0, 1] ∧
     targetFactorEdges (Term.base k S) 0 = [0, 1] ∧
     closedFermionLoops (Γ := handbag f) = 0 ∧ closedFermionLoops (Γ := antiHandbag f) = 0 := by
+  rw [closedFermionLoops_eq_uncut (Γ := handbag f) (a := false) rfl,
+    closedFermionLoops_eq_uncut (Γ := antiHandbag f) (a := true) rfl]
   simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark, findField,
     List.finRange_succ, List.find?, List.filter, hk, cutReps, Canon.isCut, targetFactorEdges,
-    closedFermionLoops, FieldKind.dual]
+    uncutFermionLoops, FieldKind.dual]
   exact ⟨rfl, rfl⟩
 
 /-- **[H.B1]** The two half-edge momenta of the antiquark cut are opposite by [GE.6].

@@ -1,5 +1,6 @@
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.RelabelValue
+import DISFact.Graphs.QuarkReturns
 import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.GraphExprExamples
 import DISFact.Regions.Hypotheses
@@ -69,7 +70,8 @@ theorem up_pdfTree : Canon.up (pdfTree a) = ![none, some 2, some 4] := by
   funext v
   fin_cases v <;>
   simp (config := {decide := true}) [Canon.up, Canon.bfs, Canon.bfsFrom, Canon.bfsStep,
-    Canon.rootInit, Canon.isRoot, Canon.atTarget, Canon.bfsSeed, Canon.hasCutWilson,
+    Canon.rootInit, Canon.isRoot, Canon.atTarget, Canon.bfsSeed, Canon.quarkSeed,
+    Canon.isQuarkLine, Canon.hasCutWilson,
     Canon.cutWilson, Canon.isCut, List.finRange_succ, Function.update] <;>
   cases a <;> rfl
 /-- **[GE.E33w.h2] The chord of the tree graph** [GE.7e] is the cut Wilson line `3`–`5`. -/
@@ -263,7 +265,7 @@ theorem cutReps_pdfTree : cutReps (Γ := pdfTree a) = [] := by
 /-- **[GE.E33w.h17]** No loop of the tree graph is a solve loop [GE.E8]. -/
 theorem cutLoop_pdfTree (t : Term (pdfTree a)) (j : Fin (pdfTree a).g.loops) :
     cutLoop t j = false := by
-  simp [cutLoop, solveLoops, cutReps_pdfTree]
+  simp [cutLoop, solveLoops_of_noCut t (cutReps_pdfTree a)]
 /-- **[GE.E33w.h18]** The cut Jacobian [GE.E14a] of the tree graph is `1`. -/
 theorem cutJac_pdfTree (t : Term (pdfTree a)) (ℓ : LoopMomenta (pdfTree a)) : cutJac t ℓ = 1 := by
   have : IsEmpty (Fin (cutReps (Γ := pdfTree a)).length) := by
@@ -311,8 +313,7 @@ theorem targetFactor_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R : Mom
     targetFactor (Term.base k R) σ L 0 = k.T.amp [(.quark f, true), (.antiquark f, false)]
       ![L default, L default] (Fin.cons (σ 0).1 (Fin.cons (σ 1).1 finZeroElim))
       (Fin.cons (σ 0).2 (Fin.cons (σ 1).2 finZeroElim)) := by
-  unfold targetFactor
-  rw [targetFactorEdges_pdfTree (.quark f) (Term.base k R)]
+  rw [targetFactor_eq_on_of_edges (targetFactorEdges_pdfTree (.quark f) (Term.base k R)) (by simp)]
   dsimp only [targetFactorOn]
   have hm : ∀ h, (Term.base k R).vertexMom h L = lineMomentum R k.q h L := fun h => by
     simp [Term.vertexMom, Term.base, MomSub.id_apply]
@@ -454,11 +455,12 @@ theorem preIntegrandD_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : �
       (fun v => (pdfTree (.quark f)).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]
   have hcl : closedFermionLoops (Γ := pdfTree (.quark f)) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark, nextQuark]
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, List.finRange_succ, walkQuark, nextQuark]
   have he : eikLinesD (Term.base k R) H η = 1 := by
     simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
       Parton.toField, FieldKind.dual]
-  simp only [hT, show pdfThreeLegTarget (Γ := pdfTree (.quark f)) 0 = false from rfl,
+  simp only [hT, show pdfGluonLegTarget (Γ := pdfTree (.quark f)) 0 = false from rfl,
     Bool.false_eq_true, ite_false, List.head?_cons, List.getLast?_singleton, hcl, he,
     pdfMatD_pdfTree_quark f k R H η d 1, gamma_cvec_n_eq_gammaPlus, pow_zero, mul_one]
   rw [← sum_pdfTree_quark f k R hc hq H.loops]
@@ -554,8 +556,7 @@ theorem targetFactor_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R :
     targetFactor (Term.base k R) σ L 0 = k.T.amp [(.antiquark f, true), (.quark f, false)]
       ![L default, L default] (Fin.cons (σ 0).1 (Fin.cons (σ 1).1 finZeroElim))
       (Fin.cons (σ 0).2 (Fin.cons (σ 1).2 finZeroElim)) := by
-  unfold targetFactor
-  rw [targetFactorEdges_pdfTree (.antiquark f) (Term.base k R)]
+  rw [targetFactor_eq_on_of_edges (targetFactorEdges_pdfTree (.antiquark f) (Term.base k R)) (by simp)]
   dsimp only [targetFactorOn]
   have hm : ∀ h, (Term.base k R).vertexMom h L = lineMomentum R k.q h L := fun h => by
     simp [Term.vertexMom, Term.base, MomSub.id_apply]
@@ -696,11 +697,12 @@ theorem preIntegrandD_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ
       (fun v => (pdfTree (.antiquark f)).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]
   have hcl : closedFermionLoops (Γ := pdfTree (.antiquark f)) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark, nextQuark]
+    refine closedFermionLoops_of_uncut (a := true) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, List.finRange_succ, walkQuark, nextQuark]
   have he : eikLinesD (Term.base k R) H η = 1 := by
     simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
       Parton.toField, FieldKind.dual]
-  simp only [hT, show pdfThreeLegTarget (Γ := pdfTree (.antiquark f)) 0 = false from rfl,
+  simp only [hT, show pdfGluonLegTarget (Γ := pdfTree (.antiquark f)) 0 = false from rfl,
     Bool.false_eq_true, ite_false, List.head?_cons, List.getLast?_singleton, hcl, he,
     pdfMatD_pdfTree_antiquark f k R H η d antiquarkOpSign, gamma_cvec_n_eq_gammaPlus, pow_zero,
     mul_one]
@@ -934,7 +936,7 @@ theorem cutReps_relabel_pdfTree : cutReps (Γ := (pdfTree b).relabel σV σH) = 
 /-- **[GE.E33ab.t5]** No loop of a labelling of the tree graph is a solve loop [GE.E8]. -/
 theorem cutLoop_relabel_pdfTree (t : Term ((pdfTree b).relabel σV σH))
     (j : Fin ((pdfTree b).relabel σV σH).g.loops) : cutLoop t j = false := by
-  simp [cutLoop, solveLoops, cutReps_relabel_pdfTree]
+  simp [cutLoop, solveLoops_of_noCut t (cutReps_relabel_pdfTree b σV σH)]
 
 /-- **[GE.E33ab.t6]** The cut Jacobian [GE.E14a] of a labelling of the tree graph is `1`. -/
 theorem cutJac_relabel_pdfTree (t : Term ((pdfTree b).relabel σV σH))
@@ -1321,19 +1323,35 @@ theorem pdfChain_relabel_pdfTree_antiquark (f : Fin nf) (k : Kin nf) (ξ : ℝ)
   erw [relabelT_kind, isPdfOp_relabelT]
   fin_cases z <;> rfl
 
+/-- **[GE.E33ab.t22a]** The tree graph has no uncut closed fermion loop [GE.E12b1]. -/
+theorem uncutFermionLoops_pdfTree (b : Parton nf) : uncutFermionLoops (Γ := pdfTree b) = 0 := by
+  cases b <;>
+  simp (config := {decide := true}) [uncutFermionLoops, List.finRange_succ, walkQuark,
+    nextQuark, Parton.toField, FieldKind.dual]
+
+/-- **[GE.E33ab.t22b]** The exponent [GE.E12b] of the tree graph is `0`. -/
+theorem closedFermionLoops_pdfTree (b : Parton nf) : closedFermionLoops (Γ := pdfTree b) = 0 := by
+  cases b
+  · exact closedFermionLoops_of_uncut (a := false) rfl (uncutFermionLoops_pdfTree _)
+  · exact closedFermionLoops_of_uncut (a := true) rfl (uncutFermionLoops_pdfTree _)
+  · exact closedFermionLoops_of_uncut (a := true) rfl (uncutFermionLoops_pdfTree _)
+
 /-- **[GE.E33ab.t23]** A labelling of the tree graph has no closed fermion loop [GE.E12b]. -/
 theorem closedFermionLoops_relabelT (b : Parton nf) :
     closedFermionLoops (Γ := (pdfTree b).relabel σV σH) = 0 := by
-  unfold closedFermionLoops
-  rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
-  intro y _
-  obtain ⟨z, rfl⟩ := σH.surjective y
-  have hw : walkQuark (Γ := (pdfTree b).relabel σV σH) ((pdfTree b).relabel σV σH).g.nH (σH z) =
-      [] := by
-    change walkQuark (Γ := (pdfTree b).relabel σV σH) (5 + 1) (σH z) = []
-    simp only [walkQuark, nextQuark_relabelT]
-  have hc : ([] : List (Fin ((pdfTree b).relabel σV σH).g.nH)).contains (σH z) = false := rfl
-  simp [hw, hc]
+  have hu : uncutFermionLoops (Γ := (pdfTree b).relabel σV σH) = 0 := by
+    refine uncutFermionLoops_eq_zero fun y => ?_
+    obtain ⟨z, rfl⟩ := σH.surjective y
+    have hw : walkQuark (Γ := (pdfTree b).relabel σV σH) ((pdfTree b).relabel σV σH).g.nH (σH z) =
+        [] := by
+      change walkQuark (Γ := (pdfTree b).relabel σV σH) (5 + 1) (σH z) = []
+      simp only [walkQuark, nextQuark_relabelT]
+    rw [hw]
+    exact List.not_mem_nil
+  have hr : closedFermionLoops (Γ := (pdfTree b).relabel σV σH) =
+      closedFermionLoops (Γ := pdfTree b) :=
+    closedFermionLoops_relabel_of_uncut (Γ := pdfTree b) σV σH (hu.trans (uncutFermionLoops_pdfTree b).symm)
+  exact hr.trans (closedFermionLoops_pdfTree b)
 
 /-- **[GE.E33ab.t24]** The eikonal propagators [GE.E32d] of a labelling of the tree graph: its
 only eikonal line is cut, so the factor is `1`. -/
@@ -1592,8 +1610,8 @@ theorem targetFactor_relabelT (b : Parton nf) (k : Kin nf) (hpdf : k.pdf.isSome 
   have hs1 : ((pdfTree b).relabel σV σH).side (((pdfTree b).relabel σV σH).g.vtx
       (((pdfTree b).relabel σV σH).g.pair (σH 1))) = false := by
     erw [relabelT_pair, side_vtx_relabel]; rfl
-  unfold targetFactor
-  rw [targetFactorEdges_relabelT _ (Term.base k R) hpdf]
+  refine (targetFactor_eq_on_of_edges (targetFactorEdges_relabelT _ (Term.base k R) hpdf)
+    (Nat.le_succ 2) _ L).trans ?_
   refine (targetFactorOn_pair k R _ L _ _).trans ?_
   refine key _ _ _ _ _ (σH.symm_apply_apply 0) (σH.symm_apply_apply 1) hs0 hs1 ?_
   funext j
@@ -1696,16 +1714,13 @@ theorem preIntegrandD_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (k : K
   have hT : (List.finRange (pdfTree b).g.nV).find?
       (fun v => (pdfTree b).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]
-  have hcl : closedFermionLoops (Γ := pdfTree b) = 0 := by
-    cases b <;>
-    simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark,
-      nextQuark, Parton.toField, FieldKind.dual]
+  have hcl := closedFermionLoops_pdfTree b
   rw [findTarget_relabelT, hT]
-  have hthree : pdfThreeLegTarget (Γ := (pdfTree b).relabel σV σH) (σV 0) = false := by
+  have hthree : pdfGluonLegTarget (Γ := (pdfTree b).relabel σV σH) (σV 0) = false := by
     have hlen : (hList ((pdfTree b).relabel σV σH) (σV 0)).length = 2 :=
       (hList_relabel_perm (pdfTree b) σV σH 0).length_eq.trans rfl
-    simp [pdfThreeLegTarget, hlen]
-  have hthree₀ : pdfThreeLegTarget (Γ := pdfTree b) 0 = false := by
+    simp [pdfGluonLegTarget, hlen]
+  have hthree₀ : pdfGluonLegTarget (Γ := pdfTree b) 0 = false := by
     cases b <;> rfl
   cases b with
   | quark f =>
@@ -1979,11 +1994,11 @@ private theorem pdfChain_none_of_target_eikonal {Γ : CutGraph nf} (s : Term Γ)
     | none => simp [pdfChain, hk]
     | some k =>
       obtain ⟨a, ξ⟩ := k
-      have hthree : pdfThreeLegTarget t = false := by
-        cases h : pdfThreeLegTarget t
+      have hthree : pdfGluonLegTarget t = false := by
+        cases h : pdfGluonLegTarget t
         · rfl
-        · simp only [pdfThreeLegTarget, Bool.and_eq_true] at h
-          have hallowed := List.all_eq_true.mp h.1.1.1.2 e (by simp [hList, he])
+        · simp only [pdfGluonLegTarget, Bool.and_eq_true] at h
+          have hallowed := List.all_eq_true.mp h.1.1.2 e (by simp [hList, he])
           simp [heik] at hallowed
       simp only [pdfChain, hk, htfind]
       split

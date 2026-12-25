@@ -1,36 +1,16 @@
-import DISFact.Assembly.AssemblyBornClassify
-import DISFact.Assembly.AssemblyBornRelabel
-import DISFact.Assembly.Coefficient
-import DISFact.Assembly.CtGraphs
-import DISFact.Assembly.CtClassify
-import DISFact.Assembly.CtClassifyLegs
-import DISFact.Assembly.CtGraphsRegroup
-import DISFact.Assembly.CtHandbagRelabelApproxEval
-import DISFact.Assembly.CtHandbagRelabelRegion
-import DISFact.Assembly.CtHandbagRelabelValue
-import DISFact.Assembly.CtKeep
-import DISFact.Assembly.OrderOneClassify
-import DISFact.Assembly.OrderOnePdf
-import DISFact.Assembly.OrderOneTargetOnly
-import DISFact.Assembly.OrderOneWard
-import DISFact.Assembly.PartnerIdentity
-import DISFact.Assembly.PartnerIdentityAntiProjectedHi
-import DISFact.Assembly.PartnerIdentityIntegrable
-import DISFact.Assembly.PartnerIdentityLimit
-import DISFact.Assembly.PartnerIdentityProjectedHi
-import DISFact.Assembly.PartnerIdentityValues
-import DISFact.Assembly.UVCancel
-import DISFact.Assembly.UVCancelNonCt
-import DISFact.Subtraction.Remainder
-import DISFact.Regions.TargetTop
+import DISFact.Assembly.FactorizeRemainder
+import DISFact.Assembly.UVStruckLabelSide
+import DISFact.Assembly.UVVertexRightInput
+import DISFact.Assembly.UVVertexTreeValue
 
 /-!
-# Chapter 8 — PDFs and coefficient functions: assembly (P4)
+# Chapter 8 — PDFs and coefficient functions: assembly (P4), second part
 
 After the Ward identity (P1), the sum of the subtraction terms `C_R Γ` over all DIS cut graphs
 with `gPower = k` and their regions reorganizes into `∑_{j ≤ k/2} ∑_a C^{(j)}_{i,a} ⊗
 f^{(k−2j)}_{a}`, with the target-independent coefficients of [A.1] (powers of `a_s`) and the
-MS-bar PDFs of [R.11] (powers of `g_s/(4π)`; decision Q-D6, 2026-12-02).
+MS-bar PDFs of [R.11] (powers of `g_s/(4π)`; decision Q-D6, 2026-12-02). From [R.15a.3.p2] on; the
+first part is `FactorizeRemainder.lean`.
 -/
 
 namespace DISFact
@@ -39,1118 +19,82 @@ open Filter Set Topology MeasureTheory Asymptotics
 
 variable {th : QCDTheory} {D : DimReg}
 
-/-- **[P4.d1.d3] Parton of a field label** (quark and antiquark keep their flavor; every other
-species is mapped to the gluon). -/
-def partonOfField {nf : ℕ} : FieldKind nf → Parton nf
-  | .quark f => .quark f
-  | .antiquark f => .antiquark f
-  | _ => .gluon
-
-/-- **[P4.d1.d4] Parton entering `H` from `A`**: the species at the `A` end of a quark or
-antiquark attachment on the left of the cut, if there is one, else the gluon (field label read at
-the `A` end, convention to be matched with [GE.14], asked of Agent G on PR #14). -/
-noncomputable def partonIn (Γ : CutGraph th.nf) (A : Finset (Fin Γ.g.nV)) : Parton th.nf :=
-  open Classical in
-  match ((Γ.attachments A true).filter fun h => CutGraph.isQuarkLike (Γ.g.field h)).toList with
-  | h :: _ => partonOfField (Γ.g.field h)
-  | [] => .gluon
-
-/-- **[P4.d1.d5] Order of the collinear subgraph** in powers of `a_s`: half the `g_s` power of its
-vertices. -/
-def collinearOrder (Γ : CutGraph th.nf) (A : Finset (Fin Γ.g.nV)) : ℕ :=
-  (∑ v ∈ A, (Γ.g.kind v).gPower) / 2
-
-/-- **[P4.d1.d6] Scaled kernel** `c · Z` of a coefficient function. -/
-def CoeffFn.scale (c : ℂ) (Z : CoeffFn) : CoeffFn :=
-  ⟨c * Z.delta, fun z => c * Z.plus z, fun z => c * Z.reg z⟩
-
-/-- **[P4.d1.d12] Target-leg self-energy vertices** of a cut graph: the vertices of the sets `W`
-that violate the hard-part clause [RG.5a] for the collinear set of the target vertices, i.e. a set
-of non-target vertices without a photon vertex, joined to the rest of the graph only by uncut lines
-to the target and by one uncut hard line `h` (a self-energy on a target leg). Introduced with the
-change of [P4.d1.d7] (B65 P4.d1.2 (B), project lead 2026-12-14). -/
-noncomputable def targetSelfEnergyVertices (Γ : CutGraph th.nf) : Finset (Fin Γ.g.nV) :=
-  open Classical in
-  let A₀ : Finset (Fin Γ.g.nV) := Finset.univ.filter fun v => Γ.g.kind v = .target
-  Finset.univ.filter fun v => ∃ h W, Γ.g.vtx h ∉ A₀ ∧ Γ.g.vtx (Γ.g.pair h) ∉ A₀ ∧ ¬ Γ.IsCut h ∧
-    W ⊆ A₀ᶜ ∧ Γ.g.vtx h ∈ W ∧ Γ.g.vtx (Γ.g.pair h) ∉ W ∧
-    (∀ e, e ≠ h → e ≠ Γ.g.pair h → Γ.g.vtx e ∈ W →
-      Γ.g.vtx (Γ.g.pair e) ∉ A₀ → Γ.g.vtx (Γ.g.pair e) ∈ W) ∧
-    ¬ ((∃ u ∈ W, (Γ.g.kind u).photonFlavor.isSome) ∨
-        (∃ e, Γ.g.vtx e ∈ W ∧ Γ.g.vtx (Γ.g.pair e) ∈ A₀ ∧ Γ.IsCut e)) ∧
-    v ∈ W
-
-/-- **[P4.d1.d7] MS-bar PDF counterterm of one term** for the collinear vertex set `A` at the
-factorization scale `μf` (Collins (2011) §10.1.4; [H2.d4] `pdfRenEps`): for `A` of order
-`m = collinearOrder A ≥ 1`, the sum over partons `b` of the term with `A` replaced by
-`[a_s(μf)^m]_{a_s(μr)^m} · Z^{(m)}_{ab}(ε)` convolved with the tree-level `A_b` ([GE.11c]); `a` is
-the parton entering `H` [P4.d1.d4]. `0` if `A` has no QCD vertex. The lower-order pieces
-`0 < j < m` of `pdfRenEps` do not occur at one loop (`m ≤ 1`).
-Old → new (B65 P4.d1.2 (B), project lead 2026-12-14): `m = collinearOrder A` →
-`m = collinearOrder (A \ targetSelfEnergyVertices)` [P4.d1.d12], the collinear order of `A`
-without the target-leg self-energy vertices. -/
-noncomputable def pdfCtTerm (ren : MSbarScheme th D) (Γ : CutGraph th.nf)
-    (A : Finset (Fin Γ.g.nV)) (μr μf : ℝ) (t : GE.Term Γ) : GE.GraphExpr Γ :=
-  if collinearOrder Γ (A \ targetSelfEnergyVertices Γ) = 0 then 0 else
-    ∑ b : Parton th.nf, Finsupp.single
-      { t with pdfCt := some ⟨A, b, fun ε => CoeffFn.scale
-          (ren.couplingPow (collinearOrder Γ (A \ targetSelfEnergyVertices Γ))
-            (collinearOrder Γ (A \ targetSelfEnergyVertices Γ)) ε (μf / μr))
-          (ren.Z (collinearOrder Γ (A \ targetSelfEnergyVertices Γ)) (partonIn Γ A) b ε)⟩ } 1
-
-/-- **[P4.d1.d8] PDF-counterterm map** `K_R` of region `R`: the linear extension of
-[P4.d1.d7] for `A(R)`. -/
-noncomputable def pdfCtMap (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
-    (μr μf : ℝ) : GE.GraphExpr Γ →ₗ[ℂ] GE.GraphExpr Γ :=
-  Finsupp.linearCombination ℂ (pdfCtTerm ren Γ R.A μr μf)
-
-/-- **[P4.d1.d9] Region term with the renormalizing approximator** `T_R + K_R` (Collins (2011)
-§10.1.4: "we define the approximator to include such renormalization"):
-`C_R^ren Γ = (T_R + K_R)(Γ − ∑_{R'<R} C_{R'}^ren Γ)`. -/
-noncomputable def regionTermExprRen (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) : GE.GraphExpr Γ :=
-  Subtraction.subtractionTerm
-    (fun R' => (approx T Γ R' x Q + pdfCtMap ren Γ R' μr μf).toAddMonoidHom)
-    (GE.disExpr th ren.ct T Γ i x Q μr) R
-
-/-- **[P4.d1.1] MS-bar PDF counterterm of a region term** at the factorization scale `μf`
-(Collins (2011) §10.1.4: the approximator includes the renormalization of the collinear factor):
-`evalD D (C_R − C_R^ren) ε`, with `C_R` built with `approx` [RG.13.d1] and `C_R^ren` with the
-renormalizing approximator `T_R + K_R` [P4.d1.d9]. So `regionTermValue = evalD D C_R^ren`. -/
-noncomputable def regionPdfCt (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) (ε : ℂ) : ℂ :=
-  GE.evalD D (regionTermExpr th ren.ct T Γ i x Q μr R -
-    regionTermExprRen ren T Γ i x Q μr μf R) ε
-
-/-- **[P4.d1] Dim-reg value of a subtraction term.** The value at `d = 4 − 2ε` of
-`C_R Γ` integrated with the dim-reg functional `D`, with the approximator including the MS-bar
-renormalization of the parton densities at the factorization scale `μf` (Collins (2011)
-§10.1.4: "we define the approximator to include such renormalization"). Needs a `d`-dimensional
-extension of the integrands of [G.35] (`NOTES/blockers.md` B1).
-
-`C_R Γ` is built from the same integrand as the remainder: the `d`-dimensional extension of
-`disIntegrand` [G.35] with its integrand-level UV subtractions (decision of the project lead,
-2026-12-03, B12 option (iii)). Old → new (B65 (c), lead 2026-12-14): the subtraction identity
-and PDF-counterterm cancellation per graph → the corresponding identities summed
-over the cut graphs at a fixed order [P4.d1.2], [P4.d1.3].
-
-**Body** (decision of the project lead, 2026-12-03, B18 option S1): the dim-reg evaluation
-[GE.17] of the region term's graph expression [RG.13.d1], minus the PDF counterterm
-[P4.d1.1]; equivalently the dim-reg value of the region term built with the renormalizing
-approximator ([P4.d1.4]). The identity above is [P4.d1.3]. -/
-noncomputable def regionTermValue (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) (ε : ℂ) : ℂ :=
-  GE.evalD D (regionTermExpr th ren.ct T Γ i x Q μr R) ε -
-    regionPdfCt ren T Γ i x Q μr μf R ε
-
-/-- **[P4.d1.d2] Dim-reg value of the remainder** `DR[Γ − ∑_R C_R Γ]`: the dim-reg evaluation
-[GE.17] of the remainder's graph expression [RG.15.d1]. -/
-noncomputable def regionRemainderValue (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) : ℂ :=
-  GE.evalD D (regionRemainderExpr th ren.ct T Γ i x Q μr) ε
-
-/-- **[P4.d1.4]** The region value is the dim-reg value of the region term built with the
-renormalizing approximator. -/
-theorem regionTermValue_eq_ren (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) (ε : ℂ) :
-    regionTermValue ren T Γ i x Q μr μf R ε =
-      GE.evalD D (regionTermExprRen ren T Γ i x Q μr μf R) ε := by
-  simp [regionTermValue, regionPdfCt, map_sub]
-
-/-- **[P4.d1.d10] PDF-counterterm terms:** graph expressions all of whose terms carry a
-PDF-counterterm replacement ([GE.11c]). -/
-def pdfCtExprs (Γ : CutGraph th.nf) : Submodule ℂ (GE.GraphExpr Γ) :=
-  Finsupp.supported ℂ ℂ {t : GE.Term Γ | t.pdfCt.isSome}
-
-/-- **[P4.d1.5]** The approximator maps PDF-counterterm terms to PDF-counterterm terms: it never
-changes a term's `pdfCt`. -/
-theorem approx_mem_pdfCtExprs (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (R : Region Γ)
-    (x Q : ℝ) {e : GE.GraphExpr Γ} (he : e ∈ pdfCtExprs Γ) :
-    approx T Γ R x Q e ∈ pdfCtExprs Γ := by
-  have hterm : ∀ t : GE.Term Γ, t.pdfCt.isSome → approxTerm R.A t ∈ pdfCtExprs Γ := by
-    intro t ht
-    unfold approxTerm
-    split
-    · exact Finsupp.single_mem_supported ℂ _
-        (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
-    · split_ifs
-      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
-          Finsupp.single_mem_supported ℂ _
-            (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
-      · exact Finsupp.single_mem_supported ℂ _ (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
-    · exact Finsupp.single_mem_supported ℂ _ (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
-  rw [approx, Finsupp.linearCombination_apply]
-  exact Submodule.finsuppSum_mem _ _ _ _ fun t ht =>
-    Submodule.smul_mem _ _ (hterm t ((Finsupp.mem_supported ℂ e).mp he (Finsupp.mem_support_iff.mpr ht)))
-
-/-- **[P4.d1.6]** The PDF-counterterm map lands in the PDF-counterterm terms. -/
-theorem pdfCtMap_mem_pdfCtExprs (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
-    (μr μf : ℝ) (e : GE.GraphExpr Γ) : pdfCtMap ren Γ R μr μf e ∈ pdfCtExprs Γ := by
-  have hterm : ∀ t : GE.Term Γ, pdfCtTerm ren Γ R.A μr μf t ∈ pdfCtExprs Γ := by
-    intro t
-    unfold pdfCtTerm
-    split
-    · exact Submodule.zero_mem _
-    · exact Submodule.sum_mem _ fun _ _ => Finsupp.single_mem_supported ℂ _ (by simp)
-  rw [pdfCtMap, Finsupp.linearCombination_apply]
-  exact Submodule.finsuppSum_mem _ _ _ _ fun t _ => Submodule.smul_mem _ _ (hterm t)
-
-/-- **[P4.d1.19] No PDF counterterm at collinear order `0`:** if `A(R)` without the target-leg
-self-energy vertices [P4.d1.d12] has collinear order `0`, then `K_R = 0`. -/
-theorem pdfCtMap_eq_zero_of_order (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
-    (μr μf : ℝ) (h0 : collinearOrder Γ (R.A \ targetSelfEnergyVertices Γ) = 0) :
-    pdfCtMap ren Γ R μr μf = 0 := by
-  have ht : pdfCtTerm ren Γ R.A μr μf = 0 := by
-    funext t
-    simp [pdfCtTerm, h0]
-  rw [pdfCtMap, ht]
-  exact Finsupp.linearCombination_zero _ _ _
-
-/-- **[P4.d1.9] No PDF counterterm for the all-hard region:** if `A(R)` consists of target
-vertices only, `collinearOrder A(R) = 0` and `K_R = 0` (hypothesis `hK` of [P4.d1.8]). -/
-theorem pdfCtMap_eq_zero_of_target (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
-    (μr μf : ℝ) (hR : ∀ v ∈ R.A, Γ.g.kind v = .target) : pdfCtMap ren Γ R μr μf = 0 := by
-  refine pdfCtMap_eq_zero_of_order ren Γ R μr μf ?_
-  unfold collinearOrder
-  rw [Finset.sum_eq_zero fun v hv => by rw [hR v (Finset.mem_sdiff.mp hv).1]; rfl, Nat.zero_div]
-
-/-- **[P4.d1.10]** Composing with the hard-part substitution [RG.11.d4] keeps the plus part
-[GE.E33l] of a substitution: the plus entries of `hardSub` are those of the identity. -/
-theorem plusPart_hardSub_comp {Γ : CutGraph th.nf} (ρ : GE.MomentumRouting Γ)
-    (A : Finset (Fin Γ.g.nV)) (τ : GE.MomSub Γ) :
-    ((hardSub ρ A).comp τ).plusPart = τ.plusPart := by
-  funext j k
-  simp only [GE.MomSub.plusPart, GE.MomSub.comp]
-  congr 1
-  rw [Finset.sum_eq_single j]
-  · simp only [hardSub]
-    split_ifs <;> simp [GE.CompScale.collinear]
-  · intro m _ hm
-    simp [hardSub, Ne.symm hm]
-  · simp
-
-/-- **[P4.d1.11] One approximated piece of a PDF-counterterm term has the term's value**
-([GE.15h]): if `A ⊆ p.A` for the term's PDF-counterterm replacement `p`, the momentum projection
-[RG.11.d5], the on-shell hard kinematics [RG.11.d13] and the K-gluons [RG.11.d6] of `A` keep the
-dim-reg value. -/
-theorem termEvalD_kGluonsExcept_momProj {Γ : CutGraph th.nf} (A : Finset (Fin Γ.g.nV))
-    (S : Finset (Fin Γ.g.nH)) (t : GE.Term Γ) {p : GE.PdfCt Γ} (hp : t.pdfCt = some p)
-    (hA : A ⊆ p.A) :
-    GE.termEvalD D (kGluonsExcept A S (onShellHard (momProj A t))) = GE.termEvalD D t := by
-  classical
-  refine GE.termEvalD_eq_of_hard D (by simp [hp]) rfl rfl rfl ?_ (fun _ _ _ _ => rfl) ?_
-  · intro p' _ h _
-    simp only [kGluonsExcept, onShellHard, momProj]
-    split_ifs
-    · exact plusPart_hardSub_comp _ _ _
-    · rfl
-  · intro p' hp' h hh
-    obtain rfl : p = p' := Option.some_injective _ (hp.symm.trans hp')
-    simp only [kGluonsExcept, onShellHard, momProj]
-    split_ifs with hc
-    · exfalso
-      obtain ⟨hmem, -, -⟩ := hc
-      simp only [hardAttach, Finset.mem_filter, Finset.mem_univ, true_and] at hmem
-      exact hh.2 (hA hmem.2)
-    · rfl
-
-/-- **[P4.d1.12]** A collinear pair projection [RG.11.d7] does not change the dim-reg value of a
-PDF-counterterm term ([GE.15h]: pair projections are not read). -/
-theorem termEvalD_addPair {Γ : CutGraph th.nf} (q : GE.PairProj Γ) (u : GE.Term Γ)
-    (hu : u.pdfCt.isSome) : GE.termEvalD D (addPair q u) = GE.termEvalD D u :=
-  GE.termEvalD_eq_of_hard D hu rfl rfl rfl (fun _ _ _ _ => rfl) (fun _ _ _ _ => rfl)
-    (fun _ _ _ _ => rfl)
-
-/-- **[P4.d1.13] `T_R` keeps the value of a PDF-counterterm term** ((iii) of [P4.d1.8], per term):
-if `A ⊆ p.A` for the term's replacement `p`, and the approximation [RG.11.d8] of `A` is a single
-term with coefficient `1` (a quark or antiquark attachment on some side, or exactly one uncut
-gluon attachment on each side), then `evalD (approxTerm A t) = evalD t`. -/
-theorem evalD_approxTerm_eq {Γ : CutGraph th.nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ)
-    {p : GE.PdfCt Γ} (hp : t.pdfCt = some p) (hA : A ⊆ p.A)
-    (h1 : (quarkAttach Γ A true).Nonempty ∨ (quarkAttach Γ A false).Nonempty ∨
-      ((physGluonAttach Γ A true).card = 1 ∧ (physGluonAttach Γ A false).card = 1)) :
-    GE.evalD D (approxTerm A t) = GE.termEvalD D t := by
-  have hs : ∀ S, (kGluonsExcept A S (onShellHard (momProj A t))).pdfCt.isSome := by
-    intro S; simp [kGluonsExcept, onShellHard, momProj, hp]
-  unfold approxTerm
-  split
-  · rw [GE.evalD_single, one_smul, termEvalD_addPair _ _ (hs _),
-      termEvalD_kGluonsExcept_momProj A _ t hp hA]
-  · rename_i hl hr
-    have hl' : quarkAttach Γ A true = ∅ := Finset.toList_eq_nil.mp hl
-    have hr' : quarkAttach Γ A false = ∅ := Finset.toList_eq_nil.mp hr
-    rcases h1 with h | h | ⟨hgl, hgr⟩
-    · simp [hl'] at h
-    · simp [hr'] at h
-    · split_ifs
-      · obtain ⟨gl, hgl⟩ := Finset.card_eq_one.mp hgl
-        obtain ⟨gr, hgr⟩ := Finset.card_eq_one.mp hgr
-        rw [hgl, hgr, Finset.sum_singleton, Finset.sum_singleton, GE.evalD_single, one_smul,
-          termEvalD_addPair _ _ (hs _), termEvalD_kGluonsExcept_momProj A _ t hp hA]
-      · rw [GE.evalD_single, one_smul, termEvalD_kGluonsExcept_momProj A _ t hp hA]
-  · rw [GE.evalD_single, one_smul, termEvalD_kGluonsExcept_momProj A _ t hp hA]
-
-/-- **[P4.d1.d11] PDF-counterterm terms above `A`:** graph expressions all of whose terms carry
-a PDF-counterterm replacement ([GE.11c]) whose replaced vertex set contains `A`. -/
-def pdfCtExprsAbove (Γ : CutGraph th.nf) (A : Finset (Fin Γ.g.nV)) :
-    Submodule ℂ (GE.GraphExpr Γ) :=
-  Finsupp.supported ℂ ℂ {t : GE.Term Γ | ∃ p, t.pdfCt = some p ∧ A ⊆ p.A}
-
-/-- **[P4.d1.14]** The approximator maps PDF-counterterm terms above `A` to such terms (as
-[P4.d1.5]: it never changes a term's `pdfCt`). -/
-theorem approx_mem_pdfCtExprsAbove (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (R : Region Γ)
-    (x Q : ℝ) (A : Finset (Fin Γ.g.nV)) {e : GE.GraphExpr Γ} (he : e ∈ pdfCtExprsAbove Γ A) :
-    approx T Γ R x Q e ∈ pdfCtExprsAbove Γ A := by
-  have hterm : ∀ t : GE.Term Γ, (∃ p, t.pdfCt = some p ∧ A ⊆ p.A) →
-      approxTerm R.A t ∈ pdfCtExprsAbove Γ A := by
-    intro t ht
-    unfold approxTerm
-    split
-    · exact Finsupp.single_mem_supported ℂ _
-        (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
-    · split_ifs
-      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
-          Finsupp.single_mem_supported ℂ _
-            (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
-      · exact Finsupp.single_mem_supported ℂ _
-          (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
-    · exact Finsupp.single_mem_supported ℂ _
-        (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
-  rw [approx, Finsupp.linearCombination_apply]
-  exact Submodule.finsuppSum_mem _ _ _ _ fun t ht =>
-    Submodule.smul_mem _ _ (hterm t
-      ((Finsupp.mem_supported ℂ e).mp he (Finsupp.mem_support_iff.mpr ht)))
-
-/-- **[P4.d1.15]** The PDF-counterterm map of `R` lands in the PDF-counterterm terms above any
-`A ⊆ A(R)`. -/
-theorem pdfCtMap_mem_pdfCtExprsAbove (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
-    (μr μf : ℝ) {A : Finset (Fin Γ.g.nV)} (hA : A ⊆ R.A) (e : GE.GraphExpr Γ) :
-    pdfCtMap ren Γ R μr μf e ∈ pdfCtExprsAbove Γ A := by
-  have hterm : ∀ t : GE.Term Γ, pdfCtTerm ren Γ R.A μr μf t ∈ pdfCtExprsAbove Γ A := by
-    intro t
-    unfold pdfCtTerm
-    split
-    · exact Submodule.zero_mem _
-    · exact Submodule.sum_mem _ fun _ _ => Finsupp.single_mem_supported ℂ _ ⟨_, rfl, hA⟩
-  rw [pdfCtMap, Finsupp.linearCombination_apply]
-  exact Submodule.finsuppSum_mem _ _ _ _ fun t _ => Submodule.smul_mem _ _ (hterm t)
-
-/-- **[P4.d1.16]** At a top region `H`, `C_R − C_R^ren` consists of PDF-counterterm terms above
-`A(H)` (as [P4.d1.7]; every `A(R')` contains `A(H)`). -/
-theorem regionTermExpr_sub_ren_mem_above (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) {H : Region Γ} (hH : IsTop H)
-    (R : Region Γ) :
-    regionTermExpr th ren.ct T Γ i x Q μr R - regionTermExprRen ren T Γ i x Q μr μf R ∈
-      pdfCtExprsAbove Γ H.A := by
-  have := Subtraction.subtractionTerm_sub_add_mem
-    (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (fun R' => (pdfCtMap ren Γ R' μr μf).toAddMonoidHom) (pdfCtExprsAbove Γ H.A).toAddSubgroup
-    (fun R' e he => approx_mem_pdfCtExprsAbove T Γ R' x Q H.A he)
-    (fun R' e => pdfCtMap_mem_pdfCtExprsAbove ren Γ R' μr μf (hH R') e)
-    (GE.disExpr th ren.ct T Γ i x Q μr) R
-  have heq : (fun R' => (approx T Γ R' x Q + pdfCtMap ren Γ R' μr μf).toAddMonoidHom) =
-      fun R' => (approx T Γ R' x Q).toAddMonoidHom + (pdfCtMap ren Γ R' μr μf).toAddMonoidHom := by
-    funext R'
-    ext e
-    rfl
-  rw [regionTermExpr, regionTermExprRen, heq]
-  exact this
-
-/-- **[P4.d1.17] (iii) of [P4.d1.8] from [P4.d1.13]:** if the approximation of `A` is a single
-term with coefficient `1` (hypothesis `h1` of [P4.d1.13]), then `evalD ∘ T_R = evalD` on the
-PDF-counterterm terms above `A(R)`. -/
-theorem evalD_approx_eq_of_above (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (R : Region Γ)
-    (x Q : ℝ)
-    (h1 : (quarkAttach Γ R.A true).Nonempty ∨ (quarkAttach Γ R.A false).Nonempty ∨
-      ((physGluonAttach Γ R.A true).card = 1 ∧ (physGluonAttach Γ R.A false).card = 1))
-    {e : GE.GraphExpr Γ} (he : e ∈ pdfCtExprsAbove Γ R.A) :
-    GE.evalD D (approx T Γ R x Q e) = GE.evalD D e := by
-  conv_rhs => rw [← Finsupp.sum_single e]
-  rw [approx, Finsupp.linearCombination_apply, map_finsuppSum, map_finsuppSum]
-  refine Finsupp.sum_congr fun t ht => ?_
-  obtain ⟨p, hp, hA⟩ := (Finsupp.mem_supported ℂ e).mp he (Finset.mem_coe.mpr ht)
-  rw [map_smul, evalD_approxTerm_eq R.A t hp hA h1, GE.evalD_single]
-
-/-- **[P4.d1.7] The PDF counterterm of a region term is the value of PDF-counterterm terms only:**
-`C_R − C_R^ren` lies in [P4.d1.d10] ([I.5] with [P4.d1.5], [P4.d1.6]). So [P4.d1.2] is a statement
-about the dim-reg evaluation of PDF-counterterm terms alone. -/
-theorem regionTermExpr_sub_ren_mem (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) :
-    regionTermExpr th ren.ct T Γ i x Q μr R - regionTermExprRen ren T Γ i x Q μr μf R ∈
-      pdfCtExprs Γ := by
-  have := Subtraction.subtractionTerm_sub_add_mem
-    (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (fun R' => (pdfCtMap ren Γ R' μr μf).toAddMonoidHom) (pdfCtExprs Γ).toAddSubgroup
-    (fun R' e he => approx_mem_pdfCtExprs T Γ R' x Q he)
-    (fun R' e => pdfCtMap_mem_pdfCtExprs ren Γ R' μr μf e) (GE.disExpr th ren.ct T Γ i x Q μr) R
-  have heq : (fun R' => (approx T Γ R' x Q + pdfCtMap ren Γ R' μr μf).toAddMonoidHom) =
-      fun R' => (approx T Γ R' x Q).toAddMonoidHom + (pdfCtMap ren Γ R' μr μf).toAddMonoidHom := by
-    funext R'
-    ext e
-    rfl
-  rw [regionTermExpr, regionTermExprRen, heq]
-  exact this
-
-/-- **[P4.d1.8] Reduction of [P4.d1.2] to the top region** (region-terms agent, 2026-12-06): if
-the regions of `Γ` have a top element `H` (the all-hard region), its PDF-counterterm map vanishes
-(`K_H = 0`), and the dim-reg value of PDF-counterterm terms is invariant under `T_H`, then the PDF
-counterterms cancel over the regions. With `E_R = C_R − C_R^ren`: `E_H = −T_H(∑_{R<H} E_R)`, and
-`∑_{R<H} E_R` consists of PDF-counterterm terms [P4.d1.7]. -/
-theorem sum_regionPdfCt_eq_zero_of_isTop (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) {H : Region Γ} (hH : IsTop H)
-    (hK : pdfCtMap ren Γ H μr μf = 0)
-    (hT : ∀ e ∈ pdfCtExprsAbove Γ H.A, GE.evalD D (approx T Γ H x Q e) ε = GE.evalD D e ε) :
-    ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
-  classical
-  set E : Region Γ → GE.GraphExpr Γ := fun R =>
-    regionTermExpr th ren.ct T Γ i x Q μr R - regionTermExprRen ren T Γ i x Q μr μf R with hEdef
-  have hE : E H = -approx T Γ H x Q (∑ R ∈ Finset.univ.filter (· < H), E R) := by
-    simp only [hEdef, regionTermExpr, regionTermExprRen]
-    rw [Subtraction.subtractionTerm_eq, Subtraction.subtractionTerm_eq, Subtraction.beforeRegion,
-      Subtraction.beforeRegion]
-    simp only [LinearMap.toAddMonoidHom_coe, LinearMap.add_apply, hK, LinearMap.zero_apply,
-      add_zero, Finset.sum_sub_distrib, map_sub]
-    abel
-  have hmem : ∑ R ∈ Finset.univ.filter (· < H), E R ∈ pdfCtExprsAbove Γ H.A :=
-    Submodule.sum_mem _ fun R _ => regionTermExpr_sub_ren_mem_above ren T Γ i x Q μr μf hH R
-  have hfilt : Finset.univ.filter (· < H) = Finset.univ.erase H := by
-    ext R
-    simp [lt_iff_le_and_ne, hH R]
-  calc ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε
-      = ∑ R : Region Γ, GE.evalD D (E R) ε := rfl
-    _ = GE.evalD D (E H) ε + ∑ R ∈ Finset.univ.erase H, GE.evalD D (E R) ε :=
-        (Finset.add_sum_erase _ _ (Finset.mem_univ H)).symm
-    _ = 0 := by
-        rw [hE, map_neg, Pi.neg_apply, hT _ hmem, hfilt, map_sum, Finset.sum_apply,
-          neg_add_cancel]
-
-/-- **[P4.d1.18] [P4.d1.2] at a target-only top region with one parton per side:** if the
-regions of `Γ` have a top element `H` whose `A(H)` consists of target vertices ([P4.d1.9]: `K_H = 0`)
-and whose approximation is a single term ([P4.d1.17]), the PDF counterterms cancel over the
-regions. If `Γ` has no region at all, the sum is empty. -/
-theorem sum_regionPdfCt_eq_zero_of_top_target (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) {H : Region Γ} (hH : IsTop H)
-    (htgt : ∀ v ∈ H.A, Γ.g.kind v = .target)
-    (h1 : (quarkAttach Γ H.A true).Nonempty ∨ (quarkAttach Γ H.A false).Nonempty ∨
-      ((physGluonAttach Γ H.A true).card = 1 ∧ (physGluonAttach Γ H.A false).card = 1)) :
-    ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 :=
-  sum_regionPdfCt_eq_zero_of_isTop ren T Γ i x Q μr μf ε hH
-    (pdfCtMap_eq_zero_of_target ren Γ H μr μf htgt)
-    fun e he => congrFun (evalD_approx_eq_of_above T Γ H x Q h1 he) ε
-
-/-- **[P4.d1.20] No PDF counterterm in any region:** if `K_R = 0` for every region, then
-`C_R = C_R^ren` and every PDF counterterm [P4.d1.1] vanishes. -/
-theorem regionPdfCt_eq_zero_of_pdfCtMap (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ)
-    (hK : ∀ R : Region Γ, pdfCtMap ren Γ R μr μf = 0) (R : Region Γ) :
-    regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
-  have heq : (fun R' => (approx T Γ R' x Q + pdfCtMap ren Γ R' μr μf).toAddMonoidHom) =
-      fun R' => (approx T Γ R' x Q).toAddMonoidHom := by
-    funext R'
-    rw [hK R', add_zero]
-  rw [regionPdfCt, regionTermExprRen, heq, regionTermExpr, sub_self, map_zero]
-  rfl
-
-/-- **[P4.d1.21] A target-leg self-energy carries most of the `g_s` power:** in a DIS graph
-with `gPower ≤ 2` whose singleton target fails the hard-part clause [RG.5a], every `A(R)` without
-the target-leg self-energy vertices [P4.d1.d12] has collinear order `0`, so `K_R = 0`. -/
-theorem pdfCtMap_eq_zero_of_targetSelfEnergy (ren : MSbarScheme th D) {Γ : CutGraph th.nf}
-    (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {t : Fin Γ.g.nV}
-    (ht : ∀ v, Γ.g.kind v = .target ↔ v = t) (hSE : ¬ Γ.NoTargetSelfEnergy {t})
-    (μr μf : ℝ) (R : Region Γ) : pdfCtMap ren Γ R μr μf = 0 := by
-  classical
-  have hm : ∀ v, v ∈ ({t} : Finset (Fin Γ.g.nV)) ↔ Γ.g.kind v = .target := fun v => by
-    simp [ht v]
-  -- a target-leg self-energy vertex with positive `g_s` power
-  obtain ⟨v₀, hv₀, hp⟩ : ∃ v₀ ∈ targetSelfEnergyVertices Γ, 1 ≤ (Γ.g.kind v₀).gPower := by
-    by_contra hcon
-    refine hSE fun h h1 h2 h3 W hW h4 h5 h6 => ?_
-    by_contra hC
-    refine hcon ⟨Γ.g.vtx h, ?_, ?_⟩
-    · simp only [targetSelfEnergyVertices, Finset.mem_filter, Finset.mem_univ, true_and]
-      simp only [hm] at h1 h2 h6 hC
-      refine ⟨h, W, h1, h2, h3, fun u hu => ?_, h4, h5, h6, hC, h4⟩
-      have := hW hu
-      simp only [Finset.mem_compl, hm] at this
-      simpa using this
-    · have hnt : Γ.g.vtx h ≠ t := by simpa using h1
-      have hnp : ¬ ((Γ.g.kind (Γ.g.vtx h)).photonFlavor.isSome) := fun hp =>
-        hC (Or.inl ⟨_, h4, hp⟩)
-      have hct := hD.wf.ct_pos (Γ.g.vtx h)
-      have hpdf := hD.no_pdfOp (Γ.g.vtx h)
-      have htg : Γ.g.kind (Γ.g.vtx h) ≠ .target := fun he => hnt ((ht _).1 he)
-      cases hk' : Γ.g.kind (Γ.g.vtx h) <;>
-        simp_all [VertexKind.gPower, VertexKind.ctOrder, VertexKind.photonFlavor] <;> omega
-  refine pdfCtMap_eq_zero_of_order ren Γ R μr μf (Nat.div_eq_of_lt ?_)
-  have hsub : R.A \ targetSelfEnergyVertices Γ ⊆ Finset.univ.erase v₀ := fun v hv =>
-    Finset.mem_erase.mpr ⟨fun he => (Finset.mem_sdiff.mp hv).2 (he ▸ hv₀), Finset.mem_univ _⟩
-  have htot := Finset.add_sum_erase Finset.univ (fun v => (Γ.g.kind v).gPower) (Finset.mem_univ v₀)
-  have hle := Finset.sum_le_sum_of_subset (f := fun v => (Γ.g.kind v).gPower) hsub
-  have hG : Γ.g.gPower = ∑ v, (Γ.g.kind v).gPower := rfl
-  omega
-
-/-- **[P4.d1.2] PDF counterterm cancellation.** Old → new (B65 (c), lead
-2026-12-14): cancellation over the regions of a single graph → cancellation over
-the regions and cut graphs of a fixed order. Proof graph by graph: a graph without regions has an
-empty sum; if the singleton target satisfies the hard-part clause [RG.5a], the top region is
-target-only ([RG.T10], [P4.d1.18]); otherwise the graph has a target-leg self-energy and every
-`K_R = 0` ([P4.d1.21], [P4.d1.20]; this uses [P4.d1.d7] as changed by B65 P4.d1.2 (B)). -/
-theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
-    ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
-  classical
-  refine Finset.sum_eq_zero fun Γ hΓ => ?_
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
-  obtain ⟨hD, hkΓ⟩ := hΓ
-  have hk2 : Γ.g.gPower ≤ 2 := hkΓ ▸ hk
-  obtain ⟨t, ht⟩ := hD.exists_target
-  by_cases hSE : Γ.NoTargetSelfEnergy {t}
-  · rcases isEmpty_or_nonempty (Region Γ) with hR | hR
-    · simp
-    obtain ⟨R⟩ := hR
-    obtain ⟨H, hH, htgt, h1⟩ := hD.exists_top_target hk2 R fun t' ht' => by
-      rw [(ht t').1 ht']; exact hSE
-    exact sum_regionPdfCt_eq_zero_of_top_target ren T Γ i x Q μr μf ε hH htgt h1
-  · exact Finset.sum_eq_zero fun R _ => regionPdfCt_eq_zero_of_pdfCtMap ren T Γ i x Q μr μf ε
-      (pdfCtMap_eq_zero_of_targetSelfEnergy ren hD hk2 ht hSE μr μf) R
-
-/-- **[P4.d1.3] One-loop subtraction identity.** Old → new (B65 (c), lead 2026-12-14):
-the region values and remainder reproduce the graph value per graph → they
-reproduce the DIS sum at fixed order. The bare identity holds graph by graph by
-[I.1] and linearity of [GE.17]. The PDF counterterms cancel by [P4.d1.2]. -/
-theorem sum_regionTermValue_add_remainderValue (ren : MSbarScheme th D)
-    (T : TargetSubgraph th.nf) {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
-    (∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) +
-      (∑ Γ ∈ disGraphs th.nf k, regionRemainderValue ren T Γ i x Q μr ε) =
-        ren.disSum T k i x Q μr ε := by
-  have h (Γ : CutGraph th.nf) :
-      (∑ R : Region Γ, GE.evalD D (regionTermExpr th ren.ct T Γ i x Q μr R) ε) +
-        regionRemainderValue ren T Γ i x Q μr ε =
-          disGraphValue th D ren.ct T Γ i x Q μr ε := by
-    simpa [regionRemainderValue, regionTermExpr, regionRemainderExpr, disGraphValue] using
-      Subtraction.sum_map_subtractionTerm_add_map_remainder
-        (fun R => (approx T Γ R x Q).toAddMonoidHom) (GE.disExpr th ren.ct T Γ i x Q μr)
-        ((Pi.evalAddMonoidHom (fun _ : ℂ => ℂ) ε).comp (GE.evalD D).toAddMonoidHom)
-  simp only [regionTermValue, Finset.sum_sub_distrib, sum_regionPdfCt_eq_zero ren T hk,
-    sub_zero, ← Finset.sum_add_distrib, MSbarScheme.disSum]
-  exact Finset.sum_congr rfl fun Γ _ => h Γ
-
-/-- **[R.15a.1] (c2.0) Dim-reg continuity of the remainder of one forward graph** (B21 (c2.0)):
-from [R.15a.d4] (the H5 clause `dimReg`), for all large `Q` the `d`-extended remainders
-[R.15a.d2] of the cuts of `G` tend, as `ε → 0`, to the 4-d remainder integral [RG.15] of `G`.
-Dominated convergence on the outer variables; pointwise, the transverse values converge by the
-continuity of the family, of `Ω_{2−2ε}` ([P0.6a]-type analyticity, `analyticAt_sphereArea`) and by
-[P0.3] at `ε = 0`. -/
-theorem tendsto_sum_remainderValueDExt_of_dimReg {ren : MSbarScheme th D}
-    {T : TargetSubgraph th.nf} {k : ℕ} {i : StructFn} {x : Ioo (0 : ℝ) 1} {μr : ℝ}
-    {G : FGraph th.nf} (h : DimRegContinuityAt ren T k i x μr G) :
-    ∀ᶠ Q in atTop,
-      Tendsto (fun ε => ∑ s ∈ cutsOf th.nf k G, remainderValueDExt D th ren.ct T ⟨G, s⟩ i x Q μr ε)
-        (𝓝[≠] 0)
-        (𝓝 (∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
-          ∂fwdMeasure G)) := by
-  filter_upwards [h] with Q ⟨Ω, _, ν, f, A, g, hg, hae, hbd, heq, h0⟩
-  rw [h0]
-  refine Tendsto.congr' (heq.mono fun ε hε => hε.symm) ?_
-  refine tendsto_integral_filter_of_dominated_convergence g (hbd.mono fun ε h => h.1)
-    (hbd.mono fun ε h => h.2) hg ?_
-  filter_upwards [hae] with ω ⟨hT, _, hint⟩
-  rw [← DR.radialDR_eq_radialIntegral (A 0 ω) one_pos hint]
-  unfold transverseValueD
-  refine Tendsto.mul ?_ hT
-  have hc : ContinuousAt (fun ε : ℂ => DR.sphereArea (2 - 2 * ε)) 0 := by
-    have := (DR.analyticAt_sphereArea (2 - 2 * 0)).continuousAt
-    exact this.comp (f := fun ε : ℂ => 2 - 2 * ε) (by fun_prop)
-  have := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ))
-  simpa using this
-
-/-- **[R.15a.2] (c2.0) summed over graphs:** for all large `Q`, the `d`-extended remainders
-[R.15a.d2], summed over the DIS cut graphs with `gPower = k ≤ 2`, tend to the sum over forward
-graphs of the 4-d remainder integrals; from H5 `dimReg` and [R.15a.1], regrouped by [RG.12i]. -/
-theorem tendsto_sum_remainderValueDExt {ren : MSbarScheme th D} {T : TargetSubgraph th.nf}
-    {hLR : LeadingRegions.InclusiveDIS ren T} (hPC : ApproximatorBounds ren T hLR) {k : ℕ}
-    (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
-      Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, remainderValueDExt D th ren.ct T Γ i x Q μr ε)
-        (𝓝[≠] 0)
-        (𝓝 (∑ G ∈ forwardGraphs th.nf k,
-          ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
-            ∂fwdMeasure G)) := by
-  have hall : ∀ᶠ Q in atTop, ∀ G ∈ forwardGraphs th.nf k,
-      Tendsto (fun ε => ∑ s ∈ cutsOf th.nf k G,
-          remainderValueDExt D th ren.ct T ⟨G, s⟩ i x Q μr ε) (𝓝[≠] 0)
-        (𝓝 (∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
-          ∂fwdMeasure G)) :=
-    (Filter.eventually_all_finset _).2 fun G hG =>
-      tendsto_sum_remainderValueDExt_of_dimReg (hPC.dimReg k hk i x μr hμr G hG)
-  filter_upwards [hall] with Q hQ
-  simp_rw [sum_disGraphs_eq_sum_forwardGraphs th.nf k]
-  exact tendsto_finsetSum _ hQ
-
-/-- **[R.15a.3.p2d] A counterterm graph has `gPower ≥ 2`** (B54): a counterterm vertex has order
-`j ≥ 1` ([G.14] `ct_pos`) and coupling power `2j` or more ([G.9]). So for `k < 2` no DIS cut graph
-with `gPower = k` has a counterterm vertex. -/
-theorem two_le_of_mem_disGraphs_hasCt {nf k : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k)
-    (hct : GE.hasCt (Γ := Γ) = true) : 2 ≤ k := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
-  obtain ⟨hD, rfl⟩ := hΓ
-  simp only [GE.hasCt, List.any_eq_true, List.mem_finRange, true_and] at hct
-  obtain ⟨v, hv⟩ := hct
-  obtain ⟨j, hj⟩ := Option.isSome_iff_exists.mp hv
-  have h1 := hD.wf.ct_pos v j hj
-  have hv2 : 2 ≤ (Γ.g.kind v).gPower := by
-    cases hk : Γ.g.kind v <;> simp_all [VertexKind.ctOrder, VertexKind.gPower] <;> omega
-  calc 2 ≤ (Γ.g.kind v).gPower := hv2
-    _ ≤ Γ.g.gPower := by
-      unfold FGraph.gPower
-      exact Finset.single_le_sum (f := fun w => (Γ.g.kind w).gPower)
-        (fun _ _ => Nat.zero_le _) (Finset.mem_univ v)
-
-/-- **[R.15a.3.p2k] Dim-reg value of the region terms of a DIS cut graph** (B61, decision (i) for
-[R.15a.3.p2e], project lead 2026-12-09): `∑_R DR[C_R Γ]`, the dim-reg values [GE.17] of the
-subtraction terms [RG.13.d1] summed over the regions of `Γ`. Since B61 (a) the pair-projected
-terms have the `d`-dimensional value [GE.E26c], so this is no longer `0` for the counterterm
-handbags (`ctCurrent`: `δ₁ ×` the projected Born term). -/
-noncomputable def regionValueD (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) : ℂ :=
-  ∑ R, GE.evalD radialDimReg (regionTermExpr th ct T Γ i x Q μr R) ε
-
-/-- **[R.15a.3.keep.h7]** A graph failing `Keep` has no region [RG.5], so its region-term value
-[R.15a.3.p2k] is `0`. -/
-theorem regionValueD_eq_zero_of_not_keep (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
-    {Γ : CutGraph th.nf} (hk : ¬ Keep Γ) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
-    regionValueD ct T Γ i x Q μr ε = 0 := by
-  haveI : IsEmpty (Region Γ) := ⟨fun R => hk (keep_of_region R)⟩
-  simp [regionValueD]
-
-/-- **[R.15a.3.p2l] The UV value of a counterterm graph's remainder** (B61, decision (i) for
-[R.15a.3.p2e]): for a DIS cut graph with a counterterm vertex, [R.15a.d1b] is the whole dim-reg
-value of every term, so the UV value [R.15a.d1] of its remainder is its own dim-reg value [GE.17]
-minus the region-term value [R.15a.3.p2k] (by [I.3]). -/
-theorem remainderUVValueD_ct_eq (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
-    {Γ : CutGraph th.nf} (hct : GE.hasCt (Γ := Γ) = true) (i : StructFn) (x Q μr : ℝ)
-    (ε : ℂ) :
-    remainderUVValueD radialDimReg th ct T Γ i x Q μr ε =
-      GE.evalD radialDimReg (GE.disExpr th ct T Γ i x Q μr) ε -
-        regionValueD ct T Γ i x Q μr ε := by
-  have h1 : termUVValueD (th := th) radialDimReg (Γ := Γ) = GE.termEvalD radialDimReg := by
-    funext t ε'
-    simp [termUVValueD, hct]
-  have h2 : remainderUVValueD radialDimReg th ct T Γ i x Q μr =
-      GE.evalD radialDimReg (regionRemainderExpr th ct T Γ i x Q μr) := by
-    rw [remainderUVValueD, h1]
-    rfl
-  have h3 := Subtraction.map_remainder_eq (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (GE.disExpr th ct T Γ i x Q μr) (GE.evalD radialDimReg (Γ := Γ)).toAddMonoidHom
-  simp only [LinearMap.toAddMonoidHom_coe] at h3
-  rw [h2, regionRemainderExpr, h3]
-  simp [regionValueD, regionTermExpr, Finset.sum_apply]
-
-set_option maxHeartbeats 1000000 in
-/-- **[R.15a.3.p2h] Classification of the counterterm graphs at `gPower = 2`** (B54, step 1):
-a DIS cut graph with a counterterm vertex and `gPower = 2` that is not a labelling [R.15a.3.c9] of
-one of the eight counterterm handbags [R.15a.3.c1]–[R.15a.3.c4], [R.15a.3.c10]–[R.15a.3.c13] has
-dim-reg value `0`: outside the
-chain scope [GE.E24] (`ctGluon`, `ctGhost`, four target legs), or an on-shell insertion [GE.E27b]
-(`ctQuark` on the cut line). Precedent: [GE.E33ac]. The same holds for its region terms
-[R.15a.3.p2k] (B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09; old statement: only
-the graph's own value `= 0`). The antiquark-flow handbags [R.15a.3.c10]–[c13] were added to `hnot`
-by B63, decision (A), project lead 2026-12-14 (old `hnot`: the quark-flow [c1]–[c4] only).
-`hkeep` ([R.15a.3.keep], at most one quark-like target leg per side) was added by B67, Codex
-proposal approved by the project lead 2026-12-14 (the four-target-leg current-counterterm graphs are
-higher twist and enter [R.15a]/[R.15] through [R.15a.3.E]). -/
-theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimReg)
-    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 2)
-    (hct : GE.hasCt (Γ := Γ) = true) (hkeep : Keep Γ)
-    (hnot : ∀ f, Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentLeft f) ∧
-      Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentRight f) ∧
-      Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkLeft f) ∧
-      Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkRight f) ∧
-      Γ ∉ CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f) ∧
-      Γ ∉ CtGraphs.labellings (CtGraphs.antiCtCurrentRight f) ∧
-      Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f) ∧
-      Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkRight f))
-    (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
-    GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 ∧
-      regionValueD ren.ct T Γ i x Q μr ε = 0 := by
-  -- the unique counterterm vertex [R.15a.3.p2h.h7]
-  obtain ⟨v, hv, hpow⟩ := CtGraphs.ctVertex_of_mem_disGraphs_two hΓ hct
-  rcases hv with ⟨f, hvf⟩ | hvg
-  · -- `ctCurrent` / `ctQuark`: `target_cut` and `hkeep` give one quark-like target leg per
-    -- side [R.15a.3.p2h.h12]; the classification leaves the eight handbags (excluded by `hnot`)
-    -- and the cut-line insertion [R.15a.3.p2h.h2]
-    obtain ⟨hD, -⟩ := (Set.Finite.mem_toFinset _).mp hΓ
-    rcases hvf with hvc | hvq
-    · exfalso
-      rcases CtGraphs.mem_labellings_of_ctCurrent hD hkeep v f hvc hpow with h | h | h | h
-      exacts [(hnot f).1 h, (hnot f).2.1 h, (hnot f).2.2.2.2.1 h, (hnot f).2.2.2.2.2.1 h]
-    · rcases CtGraphs.ctQuark_cases hD hkeep v f hvq hpow with h | h | h | h | h
-      · exact ((hnot f).2.2.1 h).elim
-      · exact ((hnot f).2.2.2.1 h).elim
-      · exact ((hnot f).2.2.2.2.2.2.1 h).elim
-      · exact ((hnot f).2.2.2.2.2.2.2 h).elim
-      · have hos := CtGraphs.evalD_disExpr_and_regions_of_onShellInsertion ren.ct T i x Q μr ε
-          (fun R _ => h (GE.disKin th ren.ct T i x Q μr) R)
-        exact hos
-  · -- `ctGluon` / `ctGhost`: outside every chain construction [R.15a.3.p2h.h4]
-    exact CtGraphs.evalD_disExpr_and_regions_of_ctGluon_or_ctGhost ren.ct T i x Q μr ε v 1 hvg
-
-/-- **[R.15a.3.p2i.r1] Relabelling invariance of the counterterm handbags' region
-terms** (second conjunct of [R.15a.3.p2i]; B61 decision (i), B63 (A)): each labelling of a
-counterterm handbag has the region sum [R.15a.3.p2k] of the representative. Route: the
-bijection `Region Γ ≃ Region (Γ.relabel σV σH)` and compatibility of the approximators. -/
-theorem regionValueD_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
-    (T : TargetSubgraph th.nf) (f : Fin th.nf) {Γ₀ : CutGraph th.nf}
-    (h₀ : Γ₀ = CtGraphs.ctCurrentLeft f ∨ Γ₀ = CtGraphs.ctCurrentRight f ∨
-      Γ₀ = CtGraphs.ctQuarkLeft f ∨ Γ₀ = CtGraphs.ctQuarkRight f ∨
-      Γ₀ = CtGraphs.antiCtCurrentLeft f ∨ Γ₀ = CtGraphs.antiCtCurrentRight f ∨
-      Γ₀ = CtGraphs.antiCtQuarkLeft f ∨ Γ₀ = CtGraphs.antiCtQuarkRight f)
-    (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
-    (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
-    regionValueD ren.ct T (Γ₀.relabel σV σH) i x Q μr ε =
-      regionValueD ren.ct T Γ₀ i x Q μr ε := by
-  -- both region sums are single approximated terms ([R.15a.3.p2i.r1.h14])
-  obtain ⟨A₀, hA₀, h1, h2⟩ :=
-    CtGraphs.sum_regionTerm_ctHandbag_relabel radialDimReg ren.ct T f h₀ σV σH i x Q μr ε
-  unfold regionValueD
-  rw [h1, h2]
-  -- the dim-reg value of `T_{σV A₀}` of the labelling is that of `T_{A₀}Γ₀`
-  -- ([R.15a.3.p2i.r1.h65] with [R.15a.3.p2i.r1.h66], per handbag [R.15a.3.p2i.r1.h67]–[h70])
-  rcases h₀ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentLeft f ⟨A₀, hA₀⟩
-    subst hA
-    exact CtGraphs.evalD_approx_relabel_ctCurrentLeft radialDimReg ren.ct T f σV σH i x Q μr ε
-  · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentRight f ⟨A₀, hA₀⟩
-    subst hA
-    exact CtGraphs.evalD_approx_relabel_ctCurrentRight radialDimReg ren.ct T f σV σH i x Q μr ε
-  · have hA : A₀ = {0, 3} := CtGraphs.region_A_ctQuarkLeft f ⟨A₀, hA₀⟩
-    subst hA
-    exact CtGraphs.evalD_approx_relabel_ctQuarkLeft radialDimReg ren.ct T f σV σH i x Q μr ε
-  · have hA : A₀ = {0, 3} := CtGraphs.region_A_ctQuarkRight f ⟨A₀, hA₀⟩
-    subst hA
-    exact CtGraphs.evalD_approx_relabel_ctQuarkRight radialDimReg ren.ct T f σV σH i x Q μr ε
-  · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentLeft f
-      ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctCurrentLeft f) A₀).mp hA₀⟩
-    subst hA
-    exact CtGraphs.evalD_approx_relabel_antiCtCurrentLeft radialDimReg ren.ct T f σV σH i x Q μr ε
-  · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentRight f
-      ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctCurrentRight f) A₀).mp hA₀⟩
-    subst hA
-    exact CtGraphs.evalD_approx_relabel_antiCtCurrentRight radialDimReg ren.ct T f σV σH i x Q μr ε
-  · have hA : A₀ = {0, 3} := CtGraphs.region_A_ctQuarkLeft f
-      ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctQuarkLeft f) A₀).mp hA₀⟩
-    subst hA
-    exact CtGraphs.evalD_approx_relabel_antiCtQuarkLeft radialDimReg ren.ct T f σV σH i x Q μr ε
-  · have hA : A₀ = {0, 3} := CtGraphs.region_A_ctQuarkRight f
-      ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctQuarkRight f) A₀).mp hA₀⟩
-    subst hA
-    exact CtGraphs.evalD_approx_relabel_antiCtQuarkRight radialDimReg ren.ct T f σV σH i x Q μr ε
-
-/-- **[R.15a.3.p2i] Relabelling invariance of the counterterm handbags' values** (B54,
-step 2): each labelling [R.15a.3.c9] of a counterterm handbag has the dim-reg value of the
-representative, and so has the sum of its region terms [R.15a.3.p2k] (B61, decision (i) for
-[R.15a.3.p2e], project lead 2026-12-09; old statement: only the graph's own value).
-Precedent: [GE.E33ab] `pdfTreeLabellings_value`. `h₀` covers the antiquark-flow handbags
-[R.15a.3.c10]–[c13] since B63, decision (A), project lead 2026-12-14 (old: [c1]–[c4] only). -/
-theorem evalD_disExpr_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
-    (T : TargetSubgraph th.nf) (f : Fin th.nf) {Γ₀ : CutGraph th.nf}
-    (h₀ : Γ₀ = CtGraphs.ctCurrentLeft f ∨ Γ₀ = CtGraphs.ctCurrentRight f ∨
-      Γ₀ = CtGraphs.ctQuarkLeft f ∨ Γ₀ = CtGraphs.ctQuarkRight f ∨
-      Γ₀ = CtGraphs.antiCtCurrentLeft f ∨ Γ₀ = CtGraphs.antiCtCurrentRight f ∨
-      Γ₀ = CtGraphs.antiCtQuarkLeft f ∨ Γ₀ = CtGraphs.antiCtQuarkRight f)
-    (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
-    (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
-    GE.evalD radialDimReg (GE.disExpr th ren.ct T (Γ₀.relabel σV σH) i x Q μr) ε =
-      GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ₀ i x Q μr) ε ∧
-    regionValueD ren.ct T (Γ₀.relabel σV σH) i x Q μr ε =
-      regionValueD ren.ct T Γ₀ i x Q μr ε :=
-  ⟨CtGraphs.evalD_disExpr_ctHandbag_relabel_eq radialDimReg ren.ct T f h₀ σV σH i x Q μr ε,
-    regionValueD_ctHandbag_relabel ren T f h₀ σV σH i x Q μr ε⟩
-
-/-- **[R.15a.3.p2j] The partner identity** (B53 route (i), B54 steps 3–4): for a valid
-MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` and `ε` near `0`, the
-labelling class of the `ctCurrent` handbag and that of its `ctQuark` partner (same side) have
-opposite summed values. Route: the chain of the `ctQuark` graph is `−k²/(k² + iη)` times the
-`ctCurrent` chain at fixed `η` (target legs amputated, [GE.E22]); `δ₁ = δ₂` ([H2.w]); the
-`η → 0` limit by [R.15a.3.p2g], with the tree integrand integrable by the [H3] decay bound.
-The same partner identity holds for the region terms [R.15a.3.p2k] (B61, decision (i) for
-[R.15a.3.p2e], project lead 2026-12-09; old statement: the first two conjuncts only): the
-`ctCurrent` handbag has the single region `A = {target}`, value `δ₁ ×` the projected Born term;
-its `ctQuark` partner has just `A = {target, ctQuark}`, with collinear factor
-`−δ₂ k²/(k² + iη) ×` the target, hence `−δ₂ ×` the projected Born term after `η → 0`
-([GE.E26e], [GE.15.pex3]). Old → new (B65 (c), lead 2026-12-14): the target-only
-region and the nested term in the `ctQuark` proof are replaced by the single
-`{target, ctQuark}` region. The identity has the same four conjuncts. -/
-theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f : Fin th.nf)
-    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      ((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctCurrentLeft f) i x Q μr) ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkLeft f)).card *
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr) ε
-          = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.ctCurrentRight f)).card *
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr) ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr) ε
-          = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
-          regionValueD ren.ct T (CtGraphs.ctCurrentLeft f) i x Q μr ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkLeft f)).card *
-          regionValueD ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr ε = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.ctCurrentRight f)).card *
-          regionValueD ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
-          regionValueD ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr ε = 0) := by
-  -- The first two conjuncts follow from [R.15a.3.p2j.h104] and the integrability
-  -- [R.15a.3.p2j.h125]; the last two use the single region on each graph.
-  suffices hI : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      ((∀ R' : GE.MomentumRouting (CtGraphs.ctCurrentLeft f), Integrable
-            (fun ℓ' => GE.termEvalDAt (GE.Term.base (GE.disKin th ren.ct T i x Q μr) R') false 0 0
-              ℓ' 0 ε)
-            (GE.pinMeasure (GE.pinPlus (GE.Term.base (GE.disKin th ren.ct T i x Q μr) R')))) ∧
-        (∀ R' : GE.MomentumRouting (CtGraphs.ctCurrentRight f), Integrable
-            (fun ℓ' => GE.termEvalDAt (GE.Term.base (GE.disKin th ren.ct T i x Q μr) R') false 0 0
-              ℓ' 0 ε)
-            (GE.pinMeasure (GE.pinPlus (GE.Term.base (GE.disKin th ren.ct T i x Q μr) R'))))) ∧
-      (((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
-          regionValueD ren.ct T (CtGraphs.ctCurrentLeft f) i x Q μr ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkLeft f)).card *
-          regionValueD ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr ε = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.ctCurrentRight f)).card *
-          regionValueD ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
-          regionValueD ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr ε = 0)) by
-    filter_upwards [CtGraphs.partner_sum_eventually_of_integrable radialDimReg ren.ct T f i μr
-      x.2.1 (hren.ct_ward f) (hI.mono fun _ hQ => hQ.mono fun _ h => h.1), hI] with Q h12 h34
-    filter_upwards [h12, h34] with ε h h'
-    exact ⟨h.1, h.2, h'.2.1, h'.2.2⟩
-  -- (i) integrability: [R.15a.3.p2j.h125] from [H3] `hT`, for every `Q` and `ε`.
-  suffices h34 : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      ((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
-          regionValueD ren.ct T (CtGraphs.ctCurrentLeft f) i x Q μr ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkLeft f)).card *
-          regionValueD ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr ε = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.ctCurrentRight f)).card *
-          regionValueD ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
-          regionValueD ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr ε = 0) by
-    filter_upwards [h34] with Q hQ
-    filter_upwards [hQ] with ε hε
-    exact ⟨CtGraphs.integrable_ctCurrent_dis ren.ct T hT f i x.2.1 Q μr ε, hε⟩
-  -- (ii) Rewrite each graph's region sum using [h138]–[h141].
-  suffices hR : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      ((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
-            (GE.disExpr th ren.ct T (CtGraphs.ctCurrentLeft f) i x Q μr)) ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkLeft f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-              (GE.disExpr th ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr)) ε = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.ctCurrentRight f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
-            (GE.disExpr th ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr)) ε +
-        (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-              (GE.disExpr th ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr)) ε = 0) by
-    filter_upwards [hR] with Q hQ
-    filter_upwards [hQ] with ε hε
-    unfold regionValueD
-    rw [CtGraphs.sum_regionTerm_ctCurrentLeft, CtGraphs.sum_regionTerm_ctCurrentRight,
-      CtGraphs.sum_regionTerm_ctQuarkLeft, CtGraphs.sum_regionTerm_ctQuarkRight]
-    exact hε
-  -- (iii) the partner identity of the projected terms ([R.15a.3.p2j.h242], [h243]) with the
-  -- integrability of `T_{0}Γ_cur` ([R.15a.3.p2j.h252], [h255]) and `δ₁ = δ₂` ([H2.w]).
-  obtain ⟨Rl, hRl, -⟩ := CtGraphs.routing_ctQuarkLeft f
-  obtain ⟨Rr, hRr, -⟩ := CtGraphs.routing_ctQuarkRight f
-  obtain ⟨Rl', hRl', -⟩ := CtGraphs.routing_ctCurrentLeft f
-  obtain ⟨Rr', hRr', -⟩ := CtGraphs.routing_ctCurrentRight f
-  filter_upwards [eventually_ne_atTop (0 : ℝ)] with Q hQ
-  filter_upwards [hren.ct_ward f] with ε hw
-  obtain ⟨hA, hAP⟩ := CtGraphs.factorKin_neg_q_plus_mem (GE.disKin th ren.ct T i x Q μr)
-    x.2.1 x.2.2
-  exact ⟨CtGraphs.partner_sum_projected_left_of_integrable radialDimReg ren.ct T f i μr ε x.2.1 hQ
-      hw hRl hRl' (CtGraphs.integrable_termEvalDAt_target_ctCurrentLeft f _ rfl hT Rl' hRl' rfl hA
-        hAP ε),
-    CtGraphs.partner_sum_projected_right_of_integrable radialDimReg ren.ct T f i μr ε x.2.1 hQ
-      hw hRr hRr' (CtGraphs.integrable_termEvalDAt_target_ctCurrentRight f _ rfl hT Rr' hRr' rfl hA
-        hAP ε)⟩
-
-/-- **[R.15a.3.p2m] The antiquark-flow partner identity** (B63, decision (A), project lead
-2026-12-14): [R.15a.3.p2j] for the antiquark-flow handbags [R.15a.3.c10]–[R.15a.3.c13]. Same route
-as [R.15a.3.p2j]; the open chain is the antiquark one (`[1, 5, 3]`-type, as [H.B1]), the B49 sign
-decision applies. -/
-theorem ctHandbag_partner_sum_eq_zero_anti (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f : Fin th.nf)
-    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
-          GE.evalD radialDimReg
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr) ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr) ε
-          = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
-          GE.evalD radialDimReg
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr) ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr) ε
-          = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
-          regionValueD ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
-          regionValueD ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr ε = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
-          regionValueD ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
-          regionValueD ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr ε = 0) := by
-  suffices h : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
-          GE.evalD radialDimReg
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr) ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
-          GE.evalD radialDimReg
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr) ε = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
-          GE.evalD radialDimReg
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr) ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
-          GE.evalD radialDimReg
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr) ε = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr)) ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr)) ε = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr)) ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr)) ε = 0) by
-    filter_upwards [h] with Q hQ
-    filter_upwards [hQ] with ε hε
-    unfold regionValueD
-    rw [CtGraphs.sum_regionTerm_antiCtCurrentLeft, CtGraphs.sum_regionTerm_antiCtCurrentRight,
-      CtGraphs.sum_regionTerm_antiCtQuarkLeft, CtGraphs.sum_regionTerm_antiCtQuarkRight]
-    exact hε
-  have hP : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr)) ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr)) ε = 0) ∧
-      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr)) ε +
-        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
-          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr)) ε = 0) := by
-    obtain ⟨RL, hRL, _⟩ := CtGraphs.routing_antiCtQuarkLeft f
-    obtain ⟨RR, hRR, _⟩ := CtGraphs.routing_antiCtQuarkRight f
-    obtain ⟨RCL, hRCL, _⟩ := CtGraphs.routing_antiCtCurrentLeft f
-    obtain ⟨RCR, hRCR, _⟩ := CtGraphs.routing_antiCtCurrentRight f
-    filter_upwards [eventually_gt_atTop (0 : ℝ)] with Q hQ
-    filter_upwards [hren.ct_ward f] with ε hw
-    obtain ⟨hA, hAP⟩ := CtGraphs.factorKin_neg_q_plus_mem (GE.disKin th ren.ct T i x Q μr)
-      x.2.1 x.2.2
-    exact ⟨CtGraphs.partner_sum_projected_anti_left_of_integrable radialDimReg ren.ct T f i μr ε
-        x.2.1 hQ.ne' hw hRL hRCL
-        (CtGraphs.integrable_termEvalDAt_target_antiCtCurrentLeft f _ rfl hT RCL hRCL rfl hA hAP ε),
-      CtGraphs.partner_sum_projected_anti_right_of_integrable radialDimReg ren.ct T f i μr ε
-        x.2.1 hQ.ne' hw hRR hRCR
-        (CtGraphs.integrable_termEvalDAt_target_antiCtCurrentRight f _ rfl hT RCR hRCR rfl hA hAP ε)⟩
-  filter_upwards [hP, eventually_gt_atTop (0 : ℝ)] with Q hQ hQ0
-  filter_upwards [hQ, hren.ct_ward f] with ε hε hw
-  have hm := CtGraphs.disKin_q_minus_ne_zero ren.ct T i μr x.2.1 hQ0.ne'
-  have hA := CtGraphs.disKin_q_plus_neg ren.ct T i Q μr x.2.1
-  exact ⟨CtGraphs.partner_sum_bare_anti_left_of_integrable radialDimReg ren.ct T f i x Q μr ε hw hm
-      (fun R' => CtGraphs.integrable_termEvalDAt_antiCtCurrentLeft f _ rfl hT hA rfl R' ε),
-    CtGraphs.partner_sum_bare_anti_right_of_integrable radialDimReg ren.ct T f i x Q μr ε hw hm
-      (fun R' => CtGraphs.integrable_termEvalDAt_antiCtCurrentRight f _ rfl hT hA rfl R' ε),
-    hε.1, hε.2⟩
-
-/-- **[R.15a.3.p2f] The counterterm graphs' own values and region terms cancel** (B53 route
-(i), B54; region terms added by B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09, old
-statement: the first conjunct only): for a
-valid MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` the dim-reg values
-[GE.17] of the DIS cut graphs with a counterterm vertex and `gPower = 2` sum to `0` near `ε = 0`.
-Route (B54 "Remaining work"): classification up to relabelling (handbag with `ctCurrent` at a
-photon vertex, `ctQuark` on a `k` line, `ctQuark` on the cut line with value `0` [GE.E27b], all
-others outside [GE.E24]); relabelling invariance of the value; the chain of the `ctQuark` graph is
-`−k²/(k² + iη)` times that of its `ctCurrent` partner at fixed `η`; `δ₁ = δ₂` ([H2.w]); dominated
-convergence in `η → 0` with `|k²/(k² + iη)| ≤ 1` and the [H3] decay bound. Remaining step: regroup
-the sum by [R.15a.3.p2h] (other graphs `0`), [R.15a.3.p2i] (each labelling class is `card × value`)
-and [R.15a.3.p2j], [R.15a.3.p2m] (partners cancel); the labelling sets are disjoint (different
-counterterm legs). Eight classes per flavor since B63 (A) (proof only; statement unchanged).
-The second conjunct, the region terms [R.15a.3.p2k], regroups the same way.
-Restricted to the `Keep` graphs [R.15a.3.keep] by B67 (Codex proposal approved by the project
-lead 2026-12-14; old statement: both sums over all counterterm graphs at `gPower = 2`). -/
-theorem sum_ctGraphs_evalD_eq_zero (ren : MSbarScheme th radialDimReg)
-    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      (∑ Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => Keep Γ)).filter
-          (fun Γ => GE.hasCt (Γ := Γ) = true),
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0) ∧
-      ∑ Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => Keep Γ)).filter
-          (fun Γ => GE.hasCt (Γ := Γ) = true),
-          regionValueD ren.ct T Γ i x Q μr ε = 0 := by
-  classical
-  have hJ := Filter.eventually_all.mpr fun f => ctHandbag_partner_sum_eq_zero ren hren T hT f i x hμr
-  have hJa := Filter.eventually_all.mpr fun f =>
-    ctHandbag_partner_sum_eq_zero_anti ren hren T hT f i x hμr
-  filter_upwards [hJ, hJa] with Q hQ hQa
-  filter_upwards [Filter.eventually_all.mpr hQ, Filter.eventually_all.mpr hQa] with ε hε hεa
-  have hnot (Γ : CutGraph th.nf) (h : ∀ f c, Γ ∉ CtGraphs.labellings (CtGraphs.repAll f c)) (f) :
-      Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentLeft f) ∧
-        Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentRight f) ∧
-        Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkLeft f) ∧
-        Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkRight f) ∧
-        Γ ∉ CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f) ∧
-        Γ ∉ CtGraphs.labellings (CtGraphs.antiCtCurrentRight f) ∧
-        Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f) ∧
-        Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkRight f) :=
-    ⟨h f 0, h f 1, h f 2, h f 3, h f 4, h f 5, h f 6, h f 7⟩
-  have hrel (f : Fin th.nf) (c : Fin 8) {Γ : CutGraph th.nf}
-      (hΓ : Γ ∈ CtGraphs.labellings (CtGraphs.repAll f c)) :
-      ∃ σV σH, Γ = (CtGraphs.repAll f c).relabel σV σH := by
-    obtain ⟨σ, -, rfl⟩ := Finset.mem_image.mp hΓ
-    exact ⟨σ.1, σ.2, rfl⟩
-  rw [sum_filter_keep_filter, sum_filter_keep_filter]
-  refine ⟨CtGraphs.sum_filter_eq_zero_of_pairs_repAll _ ?_ ?_ ?_,
-    CtGraphs.sum_filter_eq_zero_of_pairs_repAll _ ?_ ?_ ?_⟩
-  · intro Γ hΓ h
-    obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
-    split_ifs with hk
-    · exact (evalD_disExpr_ct_of_not_mem_labellings ren T hm hc hk (hnot Γ h) i x Q μr ε).1
-    · rfl
-  · intro f c Γ hΓ
-    rw [if_pos (keep_of_mem_labellings_repAll hΓ), if_pos (keep_repAll f c)]
-    obtain ⟨σV, σH, rfl⟩ := hrel f c hΓ
-    exact (evalD_disExpr_ctHandbag_relabel ren T f (CtGraphs.repAll_cases f c) σV σH i x Q μr ε).1
-  · simp only [keep_repAll, if_true]
-    exact fun f => ⟨⟨(hε f).1, (hε f).2.1⟩, (hεa f).1, (hεa f).2.1⟩
-  · intro Γ hΓ h
-    obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
-    split_ifs with hk
-    · exact (evalD_disExpr_ct_of_not_mem_labellings ren T hm hc hk (hnot Γ h) i x Q μr ε).2
-    · rfl
-  · intro f c Γ hΓ
-    rw [if_pos (keep_of_mem_labellings_repAll hΓ), if_pos (keep_repAll f c)]
-    obtain ⟨σV, σH, rfl⟩ := hrel f c hΓ
-    exact (evalD_disExpr_ctHandbag_relabel ren T f (CtGraphs.repAll_cases f c) σV σH i x Q μr ε).2
-  · simp only [keep_repAll, if_true]
-    exact fun f => ⟨⟨(hε f).2.2.1, (hε f).2.2.2⟩, (hεa f).2.2.1, (hεa f).2.2.2⟩
-
-/-- **[R.15a.3.p2e] The region terms of the counterterm graphs cancel in the sum** (B54; restated
-by B61, decision (i), project lead 2026-12-09): for a valid MS-bar scheme and a target with [H3]
-collinear scaling, for all large `Q` and `ε` near `0`, the UV values [R.15a.d1] of the
-remainders of the DIS cut graphs with a counterterm vertex and `gPower = 2`, region terms
-included, sum to the sum of the graphs' own dim-reg values [GE.17]. Old statement (TODO, false
-after B61 (a)): for each such graph separately, the UV value of its remainder is its own value
-(its region terms total `0`); the `ctCurrent` handbag's region term is `δ₁ ×` the projected Born
-term, which cancels only against the `ctQuark` partner's ([R.15a.3.p2j]). Proof: [R.15a.3.p2l]
-for each graph and the second conjunct of [R.15a.3.p2f]. -/
-theorem sum_ctGraphs_remainderUVValueD_eq_sum_evalD (ren : MSbarScheme th radialDimReg)
-    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε =
-        ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε := by
-  filter_upwards [sum_ctGraphs_evalD_eq_zero ren hren T hT i x hμr] with Q hQ
-  filter_upwards [hQ] with ε hε
-  rw [← sub_eq_zero, ← Finset.sum_sub_distrib]
-  have key : ∀ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
-      remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε -
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε =
-        -regionValueD ren.ct T Γ i x Q μr ε := by
-    intro Γ hΓ
-    rw [remainderUVValueD_ct_eq ren.ct T (Finset.mem_filter.mp hΓ).2]
-    ring
-  classical
-  have hrv : ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
-      regionValueD ren.ct T Γ i x Q μr ε = 0 := by
-    rw [← hε.2, sum_filter_keep_filter]
-    refine Finset.sum_congr rfl fun Γ _ => ?_
-    split_ifs with hk
-    · rfl
-    · exact regionValueD_eq_zero_of_not_keep ren.ct T hk i x Q μr ε
-  rw [Finset.sum_congr rfl key, Finset.sum_neg_distrib, hrv, neg_zero]
-
-/-- **[R.15a.3.p2] Counterterm graphs cancel pairwise** (B53 item 2, route (i)): for a
-valid MS-bar scheme and all large `Q`, the dim-reg UV-subtraction values [R.15a.d1] of the DIS cut
-graphs with a counterterm vertex, which are their whole dim-reg values ([R.15a.d1b]), sum to `0` on
-a punctured neighbourhood of `ε = 0`. Proof route: the `ctQuark` insertion on the uncut target
-line is `−δ₂ ×` the tree chain ([R.15a.3.p1]), the `ctCurrent` graph `+δ₁ ×` the same chain, the
-insertion on the cut line is an on-shell insertion (value `0`, [GE.E27b]), and `δ₁ = δ₂` ([H2.w]);
-the partners are paired on labeled-graph classes with their multiplicities (label factor
-`1/(nV! nH!)`), also for the approximated terms of [RG.15.d1]. The target's [H3] collinear
-scaling `hT` is needed (B54, decision (A) of the lead, 2026-12-08): the pairs cancel only after
-`η → 0` under the integral. Proof: no counterterm graph for `k < 2` ([R.15a.3.p2d]); for `k = 2`
-[R.15a.3.p2e] (region terms cancel between the graphs, B61 (i)) and [R.15a.3.p2f].
-Restricted to the `Keep` graphs [R.15a.3.keep] by B67 (Codex proposal approved by the project
-lead 2026-12-14; old statement: the sum over all counterterm graphs at `gPower = k`). -/
-theorem sum_ctGraphs_remainderUVValueD_eq_zero (ren : MSbarScheme th radialDimReg)
-    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hLR : LeadingRegions.InclusiveDIS ren T)
-    {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-      ∑ Γ ∈ ((disGraphs th.nf k).filter (fun Γ => Keep Γ)).filter
-          (fun Γ => GE.hasCt (Γ := Γ) = true),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε = 0 := by
-  rcases Nat.lt_or_ge k 2 with hk2 | hk2
-  · refine Eventually.of_forall fun Q => Eventually.of_forall fun ε => ?_
-    refine Finset.sum_eq_zero fun Γ hΓ => ?_
-    obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
-    exact absurd (two_le_of_mem_disGraphs_hasCt (Finset.mem_filter.mp hm).1 hc) (by omega)
-  obtain rfl : k = 2 := le_antisymm hk hk2
-  filter_upwards [sum_ctGraphs_evalD_eq_zero ren hren T hT i x hμr] with Q hQ
-  filter_upwards [hQ] with ε hε
-  -- [R.15a.3.p2e] on the `Keep` graphs: [R.15a.3.p2l] for each graph, then [R.15a.3.p2f]
-  have key : ∀ Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => Keep Γ)).filter
-      (fun Γ => GE.hasCt (Γ := Γ) = true),
-      remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε =
-        GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε -
-          regionValueD ren.ct T Γ i x Q μr ε := fun Γ hΓ =>
-    remainderUVValueD_ct_eq ren.ct T (Finset.mem_filter.mp hΓ).2 i x Q μr ε
-  rw [Finset.sum_congr rfl key, Finset.sum_sub_distrib, hε.1, hε.2, sub_zero]
-
-/-- **[R.15a.3.p3] (TODO) The UV subtractions of the graphs without counterterm vertices cancel in
-the limit** (B53 items 1, 3 and route (ii)): for the hypotheses of [R.15a] and all large `Q`, the
-values [R.15a.d1] summed over the DIS cut graphs with `gPower = k` and no counterterm vertex tend
-to `0`. Proof route: each `uvSub` entry is `P(ε)/ε ∫A₀ + o(1)` ([R.15a.3.h13]; exact where `A_ε`
-is affine in `ε`, [R.15a.3.h10]), and the `l⁺`-integrated vertex and self-energy coefficients
-`½γ^μ`, `−½p̸` (B38, 2026-12-08) cancel between partner graphs at each outer point (Ward
-identity), also for the approximated terms of [RG.15.d1]. Restricted to the `Keep` graphs
-[R.15a.3.keep] by B67 (Codex proposal approved by the project lead 2026-12-14; old statement: the
-sum over all graphs without counterterm vertex at `gPower = k`). -/
-theorem tendsto_sum_nonCtGraphs_remainderUVValueD (ren : MSbarScheme th radialDimReg)
+/-- **[R.15a.3.p2] Each vertex `uvSub` cancels its `ctCurrent` graph in the limit**
+(B95 (A) and Q-TLEG, project lead 2026-12-22): for the hypotheses of [R.15a] and all large
+`Q`, the UV values [R.15a.d1] of the `Keep` graphs [R.15a.3.keep] with `gPower = k` outside the
+struck-line class [R.15a.3.struck] sum to a function that tends to a power-suppressed limit `L Q`,
+`L = O((m/Q)^p log^N(Q/m))`. At `k = 2` these are the
+`ctCurrent` handbags, value `δ₁ (Born − T₀ Born)`, and the vertex graphs, whose `uvSub` has the
+value `−δ₁ (Born − T₀ Born) + o(1)` ([G.35s.5a]); the other graphs of the class have neither. The
+regrouping of the counterterm graphs is [R.15a.3.p2h], [R.15a.3.p2i], [R.15a.3.p2f.h29]. Paper
+check: `NOTES/design-target-legs.md` §3.
+Old → new: `∑ = 0` near `ε = 0` over the counterterm graphs alone, by the pairs
+`ctCurrent`/`ctQuark` on a target leg → this limit. The `ctQuark` graphs on target legs are no longer
+DIS graphs ([R.15a.3.c18]), so the old statement is false (`2δ₁ (Born − T₀ Born)` is left).
+Old → new (project lead, 2026-12-23; B62, B100 case 3): limit `0` → power-suppressed `L Q`, and new
+hypothesis `ξ = 1` (`th.gaugeParam = 1`), as in [R.15a.3.E]. The poles cancel, but the `ε`-slope of the
+photon projector [GE.E23b] in the `ctCurrent` graphs leaves a finite rest of relative size `O(m²/Q²)`
+that the subtraction side does not have; for `ξ ≠ 1` a pole is left too (paper argument). A
+treatment of the power-suppressed terms themselves is a later extension (project lead). -/
+theorem tendsto_sum_vertexClass_remainderUVValueD (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ ((disGraphs th.nf k).filter (fun Γ => Keep Γ)).filter
-          (fun Γ => ¬ GE.hasCt (Γ := Γ) = true),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+          (fun Γ => ¬ StruckClass Γ),
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
   rcases Nat.lt_or_ge k 2 with hk2 | hk2
-  · -- `k ≤ 1`: no `uvSub` entry, each term is `0` for every `ε` [R.15a.3.p3.h3]
-    refine Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_
+  · refine ⟨fun _ => 0, ⟨1, one_pos, 0, isBigO_zero _ _⟩,
+      Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_⟩
     refine (Finset.sum_eq_zero fun Γ hΓ => ?_).symm
-    obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
-    rw [remainderUVValueD_eq_zero_of_uvSubsOf_nil radialDimReg ren.ct T i x Q μr
-      (by simpa using hc) fun R _ => uvSubsOf_eq_nil_of_lowOrder (by omega)
-        (Finset.mem_filter.mp hm).1 R]
+    rw [remainderUVValueD_eq_zero_of_lowOrder radialDimReg ren.ct T (by omega)
+      (Finset.mem_filter.mp (Finset.mem_filter.mp hΓ).1).1 i x Q μr]
     rfl
   obtain rfl : k = 2 := le_antisymm hk hk2
-  -- `k = 2`: the vertex and self-energy poles cancel between partner graphs (B62);
-  -- closed form of each graph's value: [R.15a.3.p3.h2]
-  sorry
+  -- `k = 2`: vertex `uvSub` against `ctCurrent` ([R.15a.3.p2.v138]) from the four vertex inputs ([R.15a.3.p2.v269b])
+  refine CtGraphs.tendsto_sum_vertexClass_of_vertexSide hξ ren hren T hT hfin hLR hPC i x hμr
+    (CtGraphs.vertexSide_of_input ren T i x hμr ?_)
+  filter_upwards [eventually_ne_atTop 0] with Q hQ f
+  exact CtGraphs.vertexInput_all hξ ren.ct T f i x.2.1 x.2.2 hQ μr
+
+/-- **[R.15a.3.p3] The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the
+limit** (B95 (A) and Q-TLEG, project lead 2026-12-22): for the hypotheses of [R.15a] and
+all large `Q`, the UV values [R.15a.d1] of the `Keep` graphs with `gPower = k` in the struck-line
+class [R.15a.3.struck] sum to a function that tends to a power-suppressed limit `L Q`,
+`L = O((m/Q)^p log^N(Q/m))`. At `k = 2` each of the two cut-line
+`ctQuark` graphs has the value `−½ δ₂ (Born − T₀ Born)` (B94 item 2 (A)) and the `uvSub` of each
+virtual struck-line cut `+½ δ₂ (Born − T₀ Born)` at `ε = 0` up to `o(1)` (B93 (A)); the real cut has
+neither. For `ξ ≠ 1` all of these values are `0`, so `L = 0`. Check: last section of B95.
+Old → new: the graphs without counterterm vertex (vertex against leg self-energy `uvSub`s) → the
+struck-line class. The leg self-energies are no longer DIS graphs; the vertex graphs moved to
+[R.15a.3.p2]. The two classes together are the same set of graphs as before.
+Old → new (project lead, 2026-12-24; B95): limit `0` → power-suppressed `L Q`. At `ξ = 1` the poles
+cancel, but the `ε`-slope of the photon projector [GE.E23b] in the `ctQuark` graphs leaves a finite
+rest, `−½` times that of [R.15a.3.p2] (numerics and paper argument). -/
+theorem tendsto_sum_struckClass_remainderUVValueD (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ Γ ∈ ((disGraphs th.nf k).filter (fun Γ => Keep Γ)).filter
+          (fun Γ => StruckClass Γ),
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
+  rcases Nat.lt_or_ge k 2 with hk2 | hk2
+  · refine ⟨fun _ => 0, ⟨1, one_pos, 0, isBigO_zero _ _⟩,
+      Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_⟩
+    refine (Finset.sum_eq_zero fun Γ hΓ => ?_).symm
+    rw [remainderUVValueD_eq_zero_of_lowOrder radialDimReg ren.ct T (by omega)
+      (Finset.mem_filter.mp (Finset.mem_filter.mp hΓ).1).1 i x Q μr]
+    rfl
+  obtain rfl : k = 2 := le_antisymm hk hk2
+  -- `k = 2`: struck-line `uvSub` against cut-line `ctQuark`; `ξ ≠ 1`: [R.15a.3.p3.s157], `ξ = 1`: [R.15a.3.p3.s140]
+  exact CtStruck.tendsto_sum_struckClass_two ren hren T hT hfin hLR hPC i x hμr fun hξ => struckSide hξ ren T i x hμr
 
 /-- **[R.15a.3] B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in
 the sum over graphs.** For the hypotheses of [R.15a] and all large `Q`, the dim-reg values
@@ -1160,25 +104,26 @@ the sum over graphs.** For the hypotheses of [R.15a] and all large `Q`, the dim-
 [G.35s.5a] at the real and on-shell kinematics, (c2.iii) `T_H`-invariance of `s_c`.
 Restricted to the `Keep` graphs [R.15a.3.keep] by B67 (Codex proposal approved by the project
 lead 2026-12-14; old statement: the sum over all DIS cut graphs at `gPower = k`); the other graphs
-are [R.15a.3.E]. -/
-theorem tendsto_sum_remainderUVValueD (ren : MSbarScheme th radialDimReg)
+are [R.15a.3.E].
+Old → new (project lead, 2026-12-23): limit `0` → a power-suppressed limit `L Q`, and `ξ = 1`; `L` is
+the sum of the limits of [R.15a.3.p2] and [R.15a.3.p3] (2026-12-24). -/
+theorem tendsto_sum_remainderUVValueD (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => Keep Γ),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
-  filter_upwards [sum_ctGraphs_remainderUVValueD_eq_zero ren hren T hT hLR hk i x hμr,
-    tendsto_sum_nonCtGraphs_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr]
-    with Q h2 h3
-  have h2' : Tendsto (fun ε => ∑ Γ ∈ ((disGraphs th.nf k).filter (fun Γ => Keep Γ)).filter
-      (fun Γ => GE.hasCt (Γ := Γ) = true),
-        remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) :=
-    tendsto_const_nhds.congr' (h2.mono fun ε h => h.symm)
-  have := h2'.add h3
-  rw [add_zero] at this
-  refine this.congr fun ε => ?_
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
+  obtain ⟨L₃, ⟨p₃, hp₃, N₃, hL₃⟩, h₃⟩ :=
+    tendsto_sum_struckClass_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr
+  obtain ⟨L₂, ⟨p₂, hp₂, N₂, hL₂⟩, h₂⟩ :=
+    tendsto_sum_vertexClass_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
+  refine ⟨fun Q => L₃ Q + L₂ Q, isBigO_add_powerScale T.m_pos hp₃ hp₂ hL₃ hL₂, ?_⟩
+  filter_upwards [h₃, h₂] with Q h h'
+  refine (h.add h').congr fun ε => ?_
   exact Finset.sum_filter_add_sum_filter_not _ _ _
 
 /-- **[R.15a.3.E.h1] The low-order case of [R.15a.3.E]** (B67): at `gPower = k ≤ 1` a DIS cut
@@ -1199,43 +144,84 @@ theorem sum_notKeep_remainderUVValueD_lowOrder (D : DimReg) (ct : CounterTerms t
     fun R _ => uvSubsOf_eq_nil_of_lowOrder hk hm R]
   rfl
 
-/-- **[R.15a.3.E.h2] (TODO) The order-two case of [R.15a.3.E]** (B67, "Scope of E"): for the
-hypotheses of [R.15a] and all large `Q`, the values [R.15a.d1] summed over the DIS cut graphs with
-`gPower = 2` failing [R.15a.3.keep] tend to `0`. These are the four-leg cat's-ears family [G.45]
-with a current vertex loop or a target-leg self-energy (ordinary graphs) or a `ctCurrent`/`ctQuark`
-insertion (counterterm graphs, nonzero pole by B67); the poles cancel only jointly, per UV
-subgraph, not identically. -/
-theorem tendsto_sum_notKeep_remainderUVValueD_two (ren : MSbarScheme th radialDimReg)
+/-- **[R.15a.3.E.h2n] The order-two non-`Keep` UV values tend to a multiple of the
+two-flavour cat's-ears tree values** ((A-pw), project lead 2026-12-21, B67, section "E.h2p route";
+two-flavour form: lead decision 2026-12-22, B67 "E.h2 S9" fix (a)): for the hypotheses of [R.15a]
+there are coefficients `c f g = O(1)` such that, for all large `Q`, the values [R.15a.d1] summed
+over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] tend to
+`Σ_{f,g} c f g Q · V_{fg}(Q)`, `V_{fg}` the `k = 0` two-flavour cat's-ears tree value
+[R.15a.3.E.h2v7] at `F1` (`V_{ff}` = [R.15a.3.E.h2v], [R.15a.3.E.h2v8]; ordered pairs: the
+skeletons for `(f, g)` and `(g, f)` are disjoint classes, [R.15a.3.E.h2s11]).
+**Proof** ([R.15a.3.E.h2n18]): the poles of the N1 graphs and of the `ctCurrent` graphs cancel ([R.15a.3.E.h2n16]),
+since every labelling of N1 has its [GE.19a] entry ([R.15a.3.E.h2n17], with the root rule [GE.7a'] of B127 (A)). The
+coefficients are `c f g = −C_F · 3!8!` for `F1` and `−C_F · 3!8! · r(Q)` for `F2`, with `r = P·q/(P² + (P·q)²/Q²)`
+([R.15a.3.E.h2w82]), `|r| ≤ 2x`; `3!8!` is the number of labellings of a tree graph.
+Old → new (B103 (D), project lead 2026-12-23): new hypothesis `ξ = 1` (`th.gaugeParam = 1`), as in
+[P5.1]; general `ξ` is deferred (#57). -/
+theorem tendsto_sum_notKeep_remainderUVValueD_two_catEars (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
-      Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
-  sorry
+    ∃ c : Fin th.nf → Fin th.nf → ℝ → ℂ, (∀ f g, c f g =O[atTop] (fun _ => (1 : ℝ))) ∧
+      ∀ᶠ Q in atTop,
+        Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
+            remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0)
+          (𝓝 (∑ f, ∑ g, c f g Q * catEarsTreeValueFG th ren.ct T f g .F1 x Q μr)) := by
+  exact CtGraphs.exists_coeff_tendsto_sum_notKeep hξ ren hren T hT hfin i x.2.1 x.2.2 hμr
 
-/-- **[R.15a.3.E] The UV values of the graphs failing `Keep` vanish in the limit** (B67,
-Codex proposal approved by the project lead 2026-12-14, "Full-sum bridge"): for the hypotheses of
-[R.15a] and all large `Q`, the values [R.15a.d1] summed over the DIS cut graphs with `gPower = k`
-and more than one quark-like target leg on some side (the complement of [R.15a.3.keep]) tend to
-`0`. **Proof:** `0` for every `ε` at `k ≤ 1` ([R.15a.3.E.h1]); `k = 2` is [R.15a.3.E.h2] (TODO,
-planned route: joint UV matching of the omitted counterterm graphs and the ordinary four-leg graphs;
-fallback, per the decision: a power bound carried into [P5.1a] via [P3]). -/
-theorem tendsto_sum_notKeep_remainderUVValueD (ren : MSbarScheme th radialDimReg)
+/-- **[R.15a.3.E.h2] The order-two case of [R.15a.3.E]** ((A-pw), project lead 2026-12-21, B67;
+restated from the limit `0`): for the hypotheses of [R.15a] and all large `Q`, the values
+[R.15a.d1] summed over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] tend to a
+power-suppressed limit `L Q` (`−C_F · 3!8! · c_i(Q) Σ_{f,g} V_{fg}^{F1}(Q)`, `c_{F1} = 1`,
+`c_{F2} = f2Ratio`; [R.15a.3.E.h2n]); the poles cancel per UV subgraph (h2l). These are the four-leg cat's-ears family
+[G.45] with a current vertex loop (ordinary graphs) or a `ctCurrent` insertion (counterterm graphs).
+(Q-TLEG, 2026-12-22: the graphs with a target-leg self-energy or `ctQuark` are no longer DIS
+graphs.) **Proof:** `L Q := Σ_{f,g} c f g Q · V_{fg}(Q)`
+of [R.15a.3.E.h2n], power suppressed by [R.15a.3.E.h2pFG].
+Old → new (B103 (D), project lead 2026-12-23): new hypothesis `ξ = 1` (`th.gaugeParam = 1`), as in
+[P5.1]; general `ξ` is deferred (#57). -/
+theorem tendsto_sum_notKeep_remainderUVValueD_two (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
+        Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) :=
+  let ⟨c, hc, ht⟩ :=
+    tendsto_sum_notKeep_remainderUVValueD_two_catEars hξ ren hren T hT hfin hLR hPC i x hμr
+  ⟨_, isBigO_sum_catEarsTreeValueFG hPC x hμr c hc, ht⟩
+
+/-- **[R.15a.3.E] The UV values of the graphs failing `Keep` tend to a power-suppressed limit**
+((A-pw), project lead 2026-12-21, B67; restated from the limit `0` of the Codex proposal approved
+2026-12-14, "Full-sum bridge"): for the hypotheses of [R.15a] and all large `Q`, the values
+[R.15a.d1] summed over the DIS cut graphs with `gPower = k` and more than one quark-like target leg
+on some side (the complement of [R.15a.3.keep]) tend to `L Q` with `L = O((m/Q)^p log^N(Q/m))`.
+**Proof:** `L = 0`, the values being `0` for every `ε` at `k ≤ 1` ([R.15a.3.E.h1]); `k = 2` is
+[R.15a.3.E.h2]. The bound is carried into [P5.1a] next to [P3].
+Old → new (B103 (D), project lead 2026-12-23): new hypothesis `ξ = 1` (`th.gaugeParam = 1`), as in
+[P5.1]; general `ξ` is deferred (#57). -/
+theorem tendsto_sum_notKeep_remainderUVValueD (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
-      Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
+        Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
+            remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
   rcases Nat.lt_or_ge k 2 with hk2 | hk2
-  · refine Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_
+  · refine ⟨fun _ => 0, ⟨1, one_pos, 0, isBigO_zero _ _⟩,
+      Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_⟩
     exact (sum_notKeep_remainderUVValueD_lowOrder radialDimReg ren.ct T (by omega) i x Q μr
       ε).symm
   · obtain rfl : k = 2 := le_antisymm hk hk2
-    exact tendsto_sum_notKeep_remainderUVValueD_two ren hren T hT hfin hLR hPC i x hμr
+    exact tendsto_sum_notKeep_remainderUVValueD_two hξ ren hren T hT hfin hLR hPC i x hμr
 
 /-- **[R.15a] B21 condition 2: the dim-reg remainders tend to the 4-d remainders.** For a
 target obeying H3, H1 finiteness, H4 and H5, `k ≤ 2` and all large `Q`: the dim-reg values
@@ -1259,24 +245,28 @@ its parent's.
 
 B67 (Codex proposal approved by the project lead 2026-12-14, "Full-sum bridge"): the summed
 source carries `− E ε`, `E` the UV values of the graphs failing [R.15a.3.keep] ([R.15a.3.E]); old
-statement: the source without `− E ε`. -/
-theorem tendsto_sum_regionRemainderValue (ren : MSbarScheme th radialDimReg)
+statement: the source without `− E ε`.
+Old → new (project lead, 2026-12-23): the limit has the extra power-suppressed term `L Q` of
+[R.15a.3], and `ξ = 1`. -/
+theorem tendsto_sum_regionRemainderValue (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, regionRemainderValue ren T Γ i x Q μr ε -
           ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
             remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε)
         (𝓝[≠] 0)
-        (𝓝 (∑ G ∈ forwardGraphs th.nf k,
+        (𝓝 ((∑ G ∈ forwardGraphs th.nf k,
           ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
-            ∂fwdMeasure G)) := by
-  filter_upwards [tendsto_sum_remainderValueDExt hPC hk i x hμr,
-    tendsto_sum_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr] with Q h1 h2
+            ∂fwdMeasure G) + L Q)) := by
+  obtain ⟨L, hL, hE⟩ := tendsto_sum_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
+  refine ⟨L, hL, ?_⟩
+  filter_upwards [tendsto_sum_remainderValueDExt hPC hk i x hμr, hE] with Q h1 h2
   have := h1.add h2
-  rw [add_zero] at this
   refine this.congr fun ε => ?_
   rw [eq_sub_iff_add_eq, add_assoc, Finset.sum_filter_add_sum_filter_not,
     ← Finset.sum_add_distrib]
@@ -1321,27 +311,35 @@ B67 (Codex proposal approved by the project lead 2026-12-14, "Full-sum bridge"):
 source carries `+ E ε`, `E` the UV values of the graphs failing [R.15a.3.keep] ([R.15a.3.E]); old
 statement: the source without `+ E ε`.
 
+Old → new (project lead, 2026-12-23): the limit has the extra power-suppressed term `− L Q` of
+[R.15a], and `ξ = 1`; [P5.1a] adds it to the bound of [P3].
+
 **All-orders:** one-loop split with a 4-d remainder (#48); restate without `k ≤ 2` once H4/H5 do
 (#53). -/
-theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
+theorem F_eq_remainder_add_regionTerms (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
-    ∀ᶠ Q in atTop,
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
       Tendsto (fun ε => (∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ,
           regionTermValue ren T Γ i x Q μr μf R ε) +
           ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
             remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0)
         (𝓝 (F ren T k i x Q μr -
-          ∑ G ∈ forwardGraphs th.nf k,
+          (∑ G ∈ forwardGraphs th.nf k,
             ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
-              ∂fwdMeasure G)) := by
-  filter_upwards [tendsto_sum_regionRemainderValue ren hren T hT hfin hLR hPC hk i x hμr,
+              ∂fwdMeasure G) - L Q)) := by
+  obtain ⟨L, hL, hE⟩ := tendsto_sum_regionRemainderValue hξ ren hren T hT hfin hLR hPC hk i x hμr
+  refine ⟨L, hL, ?_⟩
+  filter_upwards [hE,
     eventually_gt_atTop (0 : ℝ)] with Q hrem hQ
   obtain ⟨L, hL⟩ := hfin.dis_finite k hk i x Q μr x.2.1 x.2.2 hQ hμr
   have hF : Tendsto (ren.disSum T k i x Q μr) (𝓝[≠] 0) (𝓝 (F ren T k i x Q μr)) :=
     tendsto_nhds_limUnder ⟨L, hL⟩
+  rw [sub_sub]
   refine (hF.sub hrem).congr fun ε => ?_
   rw [← sum_regionTermValue_add_remainderValue ren T hk i x Q μr μf ε]
   ring
@@ -1467,23 +465,24 @@ theorem tendsto_sum_regionTermValue_one_of_ward (ren : MSbarScheme th D) (hren :
   filter_upwards [hQ] with ε hε
   rw [conv_coeff_tree_pdfRenEps_one ren hren T i x μf μr (μr / Q) (μf / Q) ε, hε]
 
-/-- **[P4.h8.s1.z7] (TODO) Target-only insertions vanish.** An order-one DIS graph with a
+/-- **[P4.h8.s1.z7] Target-only insertions vanish.** An order-one DIS graph with a
 target-only insertion [P4.h8.s1.z1] has a vanishing region sum for large `Q` and small nonzero
-`ε`. **Looks false, stopped (B90):** the only region has the collinear set `{target, qqg vertex}`
-([P4.h8.s1.z17]), so the gluon is no K-gluon and the B76 lightlikeness argument does not apply. -/
+`ε`: there is no such graph, by [G.20c] ([P4.h8.s1.z18]). Old → new (Q-TLEG, project lead 2026-12-22;
+B90 superseded): TODO that looked false → empty class, proved. -/
 theorem sum_regionTermValue_one_eq_zero_of_targetOnly (ren : MSbarScheme th D)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 1)
     (hins : IsTargetOnlyInsertion Γ) :
     ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε = 0 := by
-  sorry
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  exact absurd hins (not_isTargetOnlyInsertion hΓ.1.wf hΓ.1.no_target_leg)
 
 /-- **[P4.h8.s1.z] Order-one DIS graphs outside the cut-adjacent classes.** An
 order-one DIS graph that is no relabelling of a cut-adjacent representative [P4.h8.d1] has a
 vanishing region sum for large `Q` and small nonzero `ε`: without a region the sum is empty;
-otherwise the graph is a target-only insertion ([P4.h8.s1.z2], TODO), whose region terms vanish
-([P4.h8.s1.z7], TODO). -/
+otherwise the graph is a target-only insertion ([P4.h8.s1.z2]), and there is none
+([P4.h8.s1.z7]). -/
 theorem sum_regionTermValue_one_eq_zero_of_not_adjacent (ren : MSbarScheme th D)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 1)
@@ -1500,7 +499,7 @@ theorem sum_regionTermValue_one_eq_zero_of_not_adjacent (ren : MSbarScheme th D)
 the sum over the labelling classes of the cut-adjacent representatives [P4.h8.d1], indexed by
 flavour, fermion orientation and emission side. The classes lie in `disGraphs nf 1`
 ([P4.h8.s1.m10]) and are disjoint ([P4.h8.s1.m9]); every other graph contributes `0`
-([P4.h8.s1.z], TODO). -/
+([P4.h8.s1.z]). -/
 theorem sum_regionTermValue_one_eq_adjacent (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) :
@@ -1561,14 +560,13 @@ theorem sum_born_pdfBare_one_eq_wilson (ren : MSbarScheme th D) (hren : ren.Vali
   rw [sum_parton_eq, sum_disTree_eq_sum_bornLabellings th .gluon i]
   simp only [bornLabellings, Finset.sum_empty, zero_mul, zero_add]
   refine Finset.sum_congr rfl fun p _ => ?_
-  rw [MSbarScheme.pdfBare, hε p]
+  rw [MSbarScheme.pdfBare_of_ne_two ren T (by decide), hε p]
 
-/-- **[P4.h8.s3] (TODO) Family matching at order one.** For each flavour and fermion
+/-- **[P4.h8.s3] Family matching at order one.** For each flavour and fermion
 orientation, the cut-adjacent region terms, summed over both emission sides, equal the weight
-times the Born coefficient times the one-emission Wilson graphs. Remaining work: labelling
-orbits [P4.h8.h4]/[P4.h8.h5], region [P4.h8.h6], colour [P4.h8.h9]/[P4.h8.h10], cut weights
-[P4.h8.h11]/[P4.h8.h12], contraction [P4.h8.h13]/[P4.h8.h14], and the regulator limits: DIS
-side by the rescaling [P4.h8.h15], Wilson side by [P4.h8.w17] with [P4.h8.w12]. -/
+times the Born coefficient times the one-emission Wilson graphs. The class sums are the number of
+labellings times the representatives ([P4.h8.r1], [P4.h8.r2], [P4.h8.m13], [P4.h8.m14]). Rests on the
+Ward step of the representatives at a fixed emission side, [P4.h8.m15]. -/
 theorem sum_regionTermValue_adjacent_eq_wilson (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (f : Fin th.nf) (anti : Bool) :
@@ -1581,7 +579,36 @@ theorem sum_regionTermValue_adjacent_eq_wilson (ren : MSbarScheme th D) (hren : 
             ∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneWilsonGraph f left anti),
               pdfGraphValue th D ren.ct T
                 (if anti then Parton.antiquark f else Parton.quark f) Γ x μr ε) := by
-  sorry
+  classical
+  have hεev : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), (4 - 2 * ε : ℂ) ≠ 2 := by
+    have hc : ContinuousAt (fun ε : ℂ => (4 - 2 * ε : ℂ)) 0 := by fun_prop
+    exact (hc.eventually_ne (by norm_num)).filter_mono nhdsWithin_le_nhds
+  filter_upwards [eventually_ne_atTop (0 : ℝ)] with Q hQ
+  filter_upwards [hεev] with ε hε
+  have hB : (∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th
+      (if anti then Parton.antiquark f else Parton.quark f) Γ i).delta) =
+      (th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1) := by
+    rw [sum_disTree_eq_sum_bornLabellings]
+    cases anti
+    · exact (sum_bornHandbagLabellings_delta th f i).1
+    · exact (sum_bornHandbagLabellings_delta th f i).2
+  rw [hB, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun left _ => ?_
+  have hreg : ∀ Γ ∈ CtGraphs.labellings (orderOneAdjacentGraph f left anti),
+      (∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) =
+        GE.evalD D (Finsupp.linearCombination ℂ (approxTerm ({0} : Finset (Fin 4)))
+          (GE.disExpr th ren.ct T (orderOneAdjacentGraph f left anti) i x Q μr)) ε := by
+    intro Γ hΓ
+    have hp : Γ.g.gPower < 2 := by
+      have h := orderOneAdjacentLabellings_subset f left anti hΓ
+      simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at h
+      omega
+    simp only [regionTermValue, regionPdfCt_eq_zero_of_gPower_lt_two ren T hp, sub_zero]
+    exact OrderOne.sum_regionTerm_adjacent D ren.ct T f left anti hΓ i x.2.1 hQ μr ε
+  rw [Finset.sum_congr rfl hreg, Finset.sum_const, card_orderOneAdjacentLabellings, nsmul_eq_mul,
+    OrderOne.sum_pdfGraphValue_wilson,
+    OrderOne.evalD_adjacent_eq_wilson D ren.ct T hT f left anti i x μr hQ hε]
+  ring
 
 /-- **[P4.h8] Labelled order-one Ward matching.** At order one the region sum of the
 DIS graphs equals the Born pairing with the bare order-one PDF, `i.weight x · Σ_a Bᵢₐ
@@ -1643,11 +670,15 @@ finiteness, H4 and H5, one `k ≤ 2`, `i`, `x` and positive scales, the structur
 `i.weight x · ∑_j ∑_a coeff ⊗ pdf` ([G.3a], B26) is `O((m/Q)^p log^N(Q/m))`. The two
 `ε`-limits ([R.15], restated by
 decision of the project lead, 2026-12-03, and [P4]) agree by uniqueness of limits, and [P3]
-bounds the remainder. What P5.1 adds: the choice `C := coeff ren` before the target, and
-`CoeffFn.Regular`.
+bounds the remainder; the power-suppressed limit of the graphs failing `Keep` ([R.15a.3.E], (A-pw),
+project lead 2026-12-21) is added with [P3.f]. What P5.1 adds: the choice `C := coeff ren` before
+the target, and `CoeffFn.Regular`.
 
-**All-orders:** `k ≤ 2` and `FiniteFor T 2` only because H4/H5 and R.15 are one-loop (#53). -/
-theorem oneLoop_bound_of_R15_P4_P3 (ren : MSbarScheme th radialDimReg)
+**All-orders:** `k ≤ 2` and `FiniteFor T 2` only because H4/H5 and R.15 are one-loop (#53).
+Old → new (B103 (D), project lead 2026-12-23): new hypothesis `ξ = 1` (`th.gaugeParam = 1`), passed
+from [P5.1] to [R.15a.3.E]; general `ξ` is deferred (#57). -/
+theorem oneLoop_bound_of_R15_P4_P3 (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2) (i : StructFn)
@@ -1658,12 +689,17 @@ theorem oneLoop_bound_of_R15_P4_P3 (ren : MSbarScheme th radialDimReg)
               conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   obtain ⟨p, hp, N, hO⟩ := remainder_bound ren T hLR hPC hk i x hμr
-  refine ⟨p, hp, N, hO.congr' ?_ (EventuallyEq.refl _ _)⟩
-  filter_upwards [F_eq_remainder_add_regionTerms ren hren T hT hfin hLR hPC hk i x hμr hμf,
-    tendsto_sum_regionTermValue ren hren T hT hfin hk i x hμr hμf,
-    tendsto_sum_notKeep_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr] with Q h1 h2 h3
+  obtain ⟨L, ⟨p', hp', N', hL⟩, hE⟩ :=
+    tendsto_sum_notKeep_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
+  obtain ⟨L₂, ⟨p₂, hp₂, N₂, hL₂⟩, hF⟩ :=
+    F_eq_remainder_add_regionTerms hξ ren hren T hT hfin hLR hPC hk i x hμr hμf
+  obtain ⟨q₁, hq₁, M₁, hO₁⟩ := isBigO_add_powerScale T.m_pos hp hp' hO hL
+  obtain ⟨q, hq, M, hO'⟩ := isBigO_add_powerScale T.m_pos hq₁ hp₂ hO₁ hL₂
+  refine ⟨q, hq, M, hO'.congr' ?_ (Eventually.of_forall fun Q => rfl)⟩
+  filter_upwards [hF,
+    tendsto_sum_regionTermValue ren hren T hT hfin hk i x hμr hμf, hE] with Q h1 h2 h3
   have h1' := h1.sub h3
-  simp only [add_sub_cancel_right, sub_zero] at h1'
+  simp only [add_sub_cancel_right] at h1'
   linear_combination -(tendsto_nhds_unique h1' h2)
 
 end DISFact

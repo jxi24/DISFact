@@ -58,17 +58,18 @@ theorem approxTerm_pairProj_ne_nil {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
   exact (Finsupp.mem_supported ℂ _).mp hs hu
 
 /-- **[R.15a.3.h7]** At fixed outer variables, the continued transverse subtraction in [R.15a.d1a]
-is a linear combination of two tadpoles. The exceptional dimensions are independent of the
+is a linear combination of two tadpoles, the first with the first-order coefficient `A₀ + ε C`
+([G.35s.d8], 2026-12-23; old: `A_ε`). The exceptional dimensions are independent of the
 input family, so this formula applies when the input itself varies with `ε`. -/
 theorem radialDimReg_uvSubtraction_apply (F : ℂ → ℝ → ℂ) {μ : ℝ} (hμ : 0 < μ)
     (ε : ℂ) {s : ℂ} (h₁ : s ∉ DR.propagatorPoles 0 1) (h₂ : s ∉ DR.propagatorPoles 0 2) :
     radialDimReg.integral s 0 (fun _ ρ => uvSubtraction F μ ε (ρ ^ 2)) =
-      uvLogCoeff (F ε) * DR.tadpoleC s 1 ((μ : ℂ) ^ 2) -
+      (uvLogCoeff (F 0) + ε * uvCompensator F) * DR.tadpoleC s 1 ((μ : ℂ) ^ 2) -
         (Real.pi : ℂ) * uvCompensator F * ((μ ^ 2 / Real.pi : ℝ) : ℂ) *
           DR.tadpoleC s 2 ((μ : ℂ) ^ 2) := by
   let m : ℂ := (μ : ℂ) ^ 2
   let f (b : ℂ) := DR.propagatorIntegrandC 0 0 m b
-  let A := uvLogCoeff (F ε)
+  let A := uvLogCoeff (F 0) + ε * uvCompensator F
   let C := -((Real.pi : ℂ) * uvCompensator F) * ((μ ^ 2 / Real.pi : ℝ) : ℂ)
   let c := uvLead (F ε)
   have hm : m ∈ slitPlane := DR.sq_mem_slitPlane hμ
@@ -116,11 +117,13 @@ theorem radialDimReg_uvSubtraction_apply (F : ℂ → ℝ → ℂ) {μ : ℝ} (h
   dsimp [A, C, m]
   ring
 
+set_option linter.unusedVariables false in
 /-- **[R.15a.3.h8]** With the measures in [R.15a.d1a], the transverse subtraction tends to its
 MS-bar value: with the compensator normalized by the angular factor `π` (B38 fallback, project lead
 2026-12-07) no finite term is left. (Old statement, for the compensator without `π`: the
 finite limit `(π − 1) C`.) The factor `W` carries the analytic scale and loop-measure factors
-and tends to `1`. -/
+and tends to `1`. The hypothesis `hF` is no longer needed since [G.35s.d8] has the first-order
+coefficient (2026-12-23); it is kept so that the statement does not change. -/
 theorem tendsto_uvSubtraction_sub_msbar (F : ℂ → ℝ → ℂ) {μ : ℝ} (hμ : 0 < μ)
     (hF : DifferentiableAt ℂ (fun ε => uvLogCoeff (F ε)) 0) :
     let W := fun ε : ℂ => (2 * Real.pi : ℂ) ^ (2 * ε) * (Real.pi : ℂ) ^ (-ε) *
@@ -132,8 +135,8 @@ theorem tendsto_uvSubtraction_sub_msbar (F : ℂ → ℝ → ℂ) {μ : ℝ} (h�
       (𝓝[≠] 0) (𝓝 0) := by
   intro W
   let B := fun ε : ℂ => (4 * Real.pi : ℂ) ^ ε * Gamma (1 + ε)
-  let A := fun ε => uvLogCoeff (F ε)
   let C := uvCompensator F
+  let A := fun ε : ℂ => uvLogCoeff (F 0) + ε * C
   let m : ℂ := (μ : ℂ) ^ 2
   have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   have hm : m ≠ 0 := pow_ne_zero _ (by exact_mod_cast hμ.ne')
@@ -155,9 +158,13 @@ theorem tendsto_uvSubtraction_sub_msbar (F : ℂ → ℝ → ℂ) {μ : ℝ} (h�
         (by norm_num)).continuousAt
     have hb : ContinuousAt B 0 := (continuousAt_const_cpow hp₄).mul hg
     simpa [B] using hb.tendsto.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ))
-  have hG := tendsto_compensated_sub_msbar hF.hasDerivAt hB
+  have hA : HasDerivAt A C 0 := by
+    simpa [A] using ((hasDerivAt_id (0 : ℂ)).mul_const C).const_add (uvLogCoeff (F 0))
+  have hA0 : A 0 = uvLogCoeff (F 0) := by simp [A]
+  have hG := tendsto_compensated_sub_msbar hA hB
   change Tendsto (fun ε => (4 * Real.pi : ℂ) ^ ε * Gamma ε * A ε - C * B ε -
     msbarFactor ε * A 0 / ε) (𝓝[≠] 0) (𝓝 0) at hG
+  rw [hA0] at hG
   have hlim := hW.mul (hG.const_mul (Real.pi : ℂ))
   simp only [mul_zero] at hlim
   refine hlim.congr' ?_
@@ -196,8 +203,9 @@ theorem tendsto_uvSubtraction_sub_msbar (F : ℂ → ℝ → ℂ) {μ : ℝ} (h�
 
 /-- **[R.15a.3.h9]** Closed form of the continued transverse subtraction at one dimension: with the
 compensator normalized by `π` (B38 fallback), the value is
-`W(ε) π (4π)^ε Γ(1 + ε) (A_ε − ε C)/ε`. When `ε ↦ A_ε` is affine, `A_ε − ε C = A₀`, so the
-compensator cancels the `O(ε)` part of `A_ε` before any outer integration (B40's `l⁺` endpoint). -/
+`W(ε) π (4π)^ε Γ(1 + ε) A₀/ε`. The compensator cancels the `O(ε)` part of the coefficient
+`A₀ + ε C` of [G.35s.d8] exactly, before any outer integration (B40's `l⁺` endpoint).
+Old → new (2026-12-23, [G.35s.d8]): `(A_ε − ε C)/ε` → `A₀/ε`; equal when `A_ε` is affine in `ε`. -/
 theorem uvSubtraction_transverse_eq (F : ℂ → ℝ → ℂ) {μ : ℝ} (hμ : 0 < μ) {ε : ℂ} (hε : ε ≠ 0)
     (h₁ : FR.transverseDim ε ∉ DR.propagatorPoles 0 1)
     (h₂ : FR.transverseDim ε ∉ DR.propagatorPoles 0 2) :
@@ -205,7 +213,7 @@ theorem uvSubtraction_transverse_eq (F : ℂ → ℝ → ℂ) {μ : ℝ} (hμ : 
         radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ => uvSubtraction F μ ε (ρ ^ 2)) =
       (2 * Real.pi : ℂ) ^ (2 * ε) * (Real.pi : ℂ) ^ (-ε) * ((μ : ℂ) ^ 2) ^ (-ε) *
         (Real.pi : ℂ) * Gamma (1 + ε) *
-        ((uvLogCoeff (F ε) - ε * uvCompensator F) / ε) := by
+        (uvLogCoeff (F 0) / ε) := by
   have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   set m : ℂ := (μ : ℂ) ^ 2 with hm_def
   have hm : m ≠ 0 := pow_ne_zero _ (by exact_mod_cast hμ.ne')
@@ -230,18 +238,19 @@ theorem uvSubtraction_transverse_eq (F : ℂ → ℝ → ℂ) {μ : ℝ} (hμ : 
   simp only [hm_def]
   push_cast
   field_simp [hMc, hp, hε]
+  ring
 
 /-- **[R.15a.3.h10]** The dim-reg value [R.15a.d1a] of one UV subtraction, near `ε = 0`
-(punctured), is the analytic prefactor of [R.15a.3.h9] times the outer integral of
-`A_ε − ε C` (the transverse value pulled out of the outer integrals; no integrability needed). -/
+(punctured), is the analytic prefactor of [R.15a.3.h9] times the outer integral of `A₀`
+(the transverse value pulled out of the outer integrals; no integrability needed).
+Old → new (2026-12-23, [G.35s.d8]): integrand `A_ε − ε C` → `A₀`. -/
 theorem uvSubValueD_radialDimReg_eventually {Γ : CutGraph th.nf} (t : GE.Term Γ)
     (u : Fin Γ.g.loops) (hμ : 0 < t.kin.μ) :
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ), uvSubValueD radialDimReg t u ε =
       (2 * Real.pi : ℂ) ^ (2 * ε) * (Real.pi : ℂ) ^ (-ε) * ((t.kin.μ : ℂ) ^ 2) ^ (-ε) *
         (Real.pi : ℂ) * Gamma (1 + ε) / ε *
         ∫ b : {k // k ≠ u} → LF.Momentum, ∫ lp : ℝ,
-          (uvLogCoeff (GE.uvBarInput t u (GE.withHard u b lp 0) ε) -
-            ε * uvCompensator (GE.uvBarInput t u (GE.withHard u b lp 0)))
+          uvLogCoeff (GE.uvBarInput t u (GE.withHard u b lp 0) 0)
           ∂MeasureTheory.volume ∂GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1 := by
   have hd : Tendsto FR.transverseDim (𝓝[≠] 0) (𝓝[≠] (2 : ℂ)) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
@@ -261,7 +270,7 @@ theorem uvSubValueD_radialDimReg_eventually {Γ : CutGraph th.nf} (t : GE.Term �
   have hpt' (F : ℂ → ℝ → ℂ) :
       radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ => uvSubtraction F t.kin.μ ε (ρ ^ 2)) =
         (Real.pi : ℂ) ^ (-ε) * ((t.kin.μ : ℂ) ^ 2) ^ (-ε) * (Real.pi : ℂ) * Gamma (1 + ε) / ε *
-          (uvLogCoeff (F ε) - ε * uvCompensator F) := by
+          uvLogCoeff (F 0) := by
     have h2 : (2 * Real.pi : ℂ) ^ (2 * ε) ≠ 0 :=
       cpow_ne_zero_iff.mpr (Or.inl (mul_ne_zero two_ne_zero (by exact_mod_cast Real.pi_ne_zero)))
     apply mul_left_cancel₀ h2
@@ -340,11 +349,14 @@ instance pinMeasure_sFinite {ι : Type*} [Fintype ι] (pin : ι → Option ℝ) 
   unfold GE.pinMeasure
   infer_instance
 
+set_option linter.unusedVariables false in
 /-- **[R.15a.3.h13]** The dim-reg value [R.15a.d1a] of one UV subtraction is the pole
 `P(ε)/ε · ∫ A₀` of [R.15a.3.h10] up to `o(1)` as `ε → 0`, where `A_ε` is the UV coefficient of
 [G.35s.d6] on the outer variables `(b, l⁺)` (product of the pinned measure [GE.E31a] and Lebesgue
 on `l⁺`), given dominated convergence of the difference quotients `(A_ε − A₀)/ε − C`
-([R.15a.3.h11]). When `A_ε` is affine in `ε` (B40 "Done") the quotient is `0` and `g = 0`. -/
+([R.15a.3.h11]). Since [G.35s.d8] has the first-order coefficient (2026-12-23) the difference is
+exactly `0` near `ε = 0` and only `hint` is used; `hmeas`, `hCmeas`, `hdiff`, `hg`, `hbd` are kept so
+that the statement does not change. -/
 theorem uvSubValueD_sub_pole_tendsto {Γ : CutGraph th.nf} (t : GE.Term Γ) (u : Fin Γ.g.loops)
     (hμ : 0 < t.kin.μ) (g : ({k // k ≠ u} → LF.Momentum) × ℝ → ℝ)
     (hint : MeasureTheory.Integrable
@@ -372,24 +384,9 @@ theorem uvSubValueD_sub_pole_tendsto {Γ : CutGraph th.nf} (t : GE.Term Γ) (u :
           ∫ z, uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) 0)
             ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume)
       (𝓝[≠] 0) (𝓝 0) := by
-  have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  have hm : ((t.kin.μ : ℂ) ^ 2) ≠ 0 := pow_ne_zero _ (by exact_mod_cast hμ.ne')
-  have h2 : (2 * Real.pi : ℂ) ≠ 0 := mul_ne_zero two_ne_zero hp
-  have hP : ContinuousAt (fun ε : ℂ => (2 * Real.pi : ℂ) ^ (2 * ε) * (Real.pi : ℂ) ^ (-ε) *
-      ((t.kin.μ : ℂ) ^ 2) ^ (-ε) * (Real.pi : ℂ) * Gamma (1 + ε)) 0 := by
-    have hΓ : ContinuousAt (fun ε : ℂ => Gamma (1 + ε)) 0 := by
-      have := (Complex.differentiableAt_Gamma (1 + 0) (fun m => by
-        intro h; have := congrArg Complex.re h; simp at this
-        linarith [(m.cast_nonneg : (0:ℝ) ≤ m)])).continuousAt
-      exact this.comp (f := fun ε : ℂ => 1 + ε) (by fun_prop)
-    refine ContinuousAt.mul (ContinuousAt.mul ?_ continuousAt_const) hΓ
-    refine ContinuousAt.mul (ContinuousAt.mul ?_ ?_) ?_
-    · exact (Continuous.const_cpow (f := fun ε : ℂ => 2 * ε) (by fun_prop) (Or.inl h2)).continuousAt
-    · exact (Continuous.const_cpow (f := fun ε : ℂ => -ε) (by fun_prop) (Or.inl hp)).continuousAt
-    · exact (Continuous.const_cpow (f := fun ε : ℂ => -ε) (by fun_prop) (Or.inl hm)).continuousAt
-  exact tendsto_sub_pole_of_dominated _ _
-    (fun ε b lp => uvLogCoeff (GE.uvBarInput t u (GE.withHard u b lp 0) ε)) _ _ hP g
-    (uvSubValueD_radialDimReg_eventually t u hμ) hint hmeas hCmeas hdiff hg hbd
+  refine tendsto_const_nhds.congr' ?_
+  filter_upwards [uvSubValueD_radialDimReg_eventually t u hμ] with ε hε
+  rw [hε, MeasureTheory.integral_prod _ hint, sub_self]
 
 /-- **[R.15a.3.p1] The quark-field counterterm insertion on a line** (B53 route (i)): in any Dirac
 algebra, `k̸ (c k̸) k̸ = c k² k̸`, so the `ctQuark` vertex [N.CT1] between two propagators `k̸/k²`
@@ -418,11 +415,12 @@ theorem openChain_of_pairProj_ne_nil {Γ : CutGraph nf} (t : GE.Term Γ) (h : t.
 dim-reg value [GE.15d] `0` (B54). -/
 theorem termEvalDBare_of_preIntegrandD_eq_zero {Γ : CutGraph nf} (D : DimReg) (t : GE.Term Γ)
     (htree : GE.hardShape t.route = .tree)
-    (h0 : ∀ H η d, GE.preIntegrandD t H η d = 0) (ε : ℂ) :
+    (hr : ∀ r H η d, GE.preIntegrandD (t.withRes r) H η d = 0) (ε : ℂ) :
     GE.termEvalDBare D t ε = 0 := by
+  have h0 : ∀ H η d, GE.preIntegrandD t H η d = 0 := hr t.res
   unfold GE.termEvalDBare
   split_ifs
-  · rfl
+  · exact GE.struckValueD_eq_zero_of_preIntegrandD t hr ε
   · rw [htree]
     simp only [GE.termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero, LF.minusValue_zero]
     rw [tendsto_const_nhds.limUnder_eq, mul_zero]
