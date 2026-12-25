@@ -556,13 +556,13 @@ variable (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q : ℝ} (�
 include hQ h1
 
 set_option maxHeartbeats 3200000 in
-/-- **[P4.h13.z11] The left current counterterm:** `ct(ctCurrent f 1) ×` Born. -/
-theorem disOneLoop_ctCurrentLeft :
-    disOneLoop th radialDimReg ct (.quark f) (ctCurrentLeft f) .F2 Q μ ε =
-      partonicTreeDelta (ctCurrentLeft f) (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2) := by
-  have hD : (ctCurrentLeft f).IsDIS := ((Set.Finite.mem_toFinset _).1 (ctCurrentLeft_mem_disGraphs f)).1
-  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCurrentLeft f) rfl
-    (canonicalRouting_isSome _ hD.wf (Nat.zero_lt_succ 2) (by simp [qSource, Fin.sum_univ_succ]))
+/-- **[P4.h13.z11a]** The same for every routing, before the case distinction of [G.37.E33]. -/
+theorem endpoint_ctCurrentLeft (R : MomentumRouting (ctCurrentLeft f)) :
+    ∃ L : FullLoop (ctCurrentLeft f), PartonicEval.externalPoint R (photonMom 1 0 1 Q) = some (0, 1, L) ∧
+      partonicTreeLegs (ctCurrentLeft f) (.quark f) ∧ cutReps (Γ := ctCurrentLeft f) = [2] ∧ externalInsertion R = false ∧
+      (∀ t : Term (ctCurrentLeft f), t.route = R → onShellInsertion t = false) ∧ hardShape R = .tree ∧
+      disEndpoint radialDimReg (disTerm th ct R .F2 Q μ 1 hQ one_pos) L ε =
+        partonicTreeDelta (ctCurrentLeft f) (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2) := by
   have hpm := fun j h => loopCoeff_pm_ctCurrentLeft f R j h
   have htree : hardShape R = .tree := hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl
     fun j => loopCoeff_ne_zero_of_pm R j 0 (hpm j)
@@ -574,7 +574,7 @@ theorem disOneLoop_ctCurrentLeft :
     fin_cases u <;> simp [Canon.isCut]
   have hcut : cutReps (Γ := ctCurrentLeft f) = [2] := by
     simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]
-  rw [disOneLoop_one ct f hR hD (legs_of hT rfl rfl rfl rfl) hext hon hcut μ hQ ε hL]
+  refine ⟨L, hL, legs_of hT rfl rfl rfl rfl, hcut, hext, hon, htree, ?_⟩
   set t := disTerm th ct R .F2 Q μ 1 hQ one_pos with ht
   have hq : t.kin.q = photonMom 1 0 1 Q := disTerm_q th ct R .F2 Q μ 1 hQ one_pos
   have hK : t.propMom 2 L = lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q)) := by
@@ -626,14 +626,24 @@ theorem disOneLoop_ctCurrentLeft :
       obtain ⟨x1, x2, x3, x4, x5⟩ := hc
       intro h; fin_cases h <;> grind
 
-set_option maxHeartbeats 3200000 in
-/-- **[P4.h13.z12] The right current counterterm:** `ct(ctCurrent f 1) ×` Born. -/
-theorem disOneLoop_ctCurrentRight :
-    disOneLoop th radialDimReg ct (.quark f) (ctCurrentRight f) .F2 Q μ ε =
-      partonicTreeDelta (ctCurrentRight f) (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2) := by
-  have hD : (ctCurrentRight f).IsDIS := ((Set.Finite.mem_toFinset _).1 (ctCurrentRight_mem_disGraphs f)).1
-  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCurrentRight f) rfl
+/-- **[P4.h13.z11] The left current counterterm:** `ct(ctCurrent f 1) ×` Born. -/
+theorem disOneLoop_ctCurrentLeft :
+    disOneLoop th radialDimReg ct (.quark f) (ctCurrentLeft f) .F2 Q μ ε =
+      partonicTreeDelta (ctCurrentLeft f) (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2) := by
+  have hD : (ctCurrentLeft f).IsDIS := ((Set.Finite.mem_toFinset _).1 (ctCurrentLeft_mem_disGraphs f)).1
+  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCurrentLeft f) rfl
     (canonicalRouting_isSome _ hD.wf (Nat.zero_lt_succ 2) (by simp [qSource, Fin.sum_univ_succ]))
+  obtain ⟨L, hL, hlegs, hcut, hext, hon, -, hv⟩ := endpoint_ctCurrentLeft th ct f μ hQ h1 R
+  exact (disOneLoop_one ct f hR hD hlegs hext hon hcut μ hQ ε hL).trans hv
+
+set_option maxHeartbeats 3200000 in
+/-- **[P4.h13.z12a]** The same for every routing, before the case distinction of [G.37.E33]. -/
+theorem endpoint_ctCurrentRight (R : MomentumRouting (ctCurrentRight f)) :
+    ∃ L : FullLoop (ctCurrentRight f), PartonicEval.externalPoint R (photonMom 1 0 1 Q) = some (0, 1, L) ∧
+      partonicTreeLegs (ctCurrentRight f) (.quark f) ∧ cutReps (Γ := ctCurrentRight f) = [2] ∧ externalInsertion R = false ∧
+      (∀ t : Term (ctCurrentRight f), t.route = R → onShellInsertion t = false) ∧ hardShape R = .tree ∧
+      disEndpoint radialDimReg (disTerm th ct R .F2 Q μ 1 hQ one_pos) L ε =
+        partonicTreeDelta (ctCurrentRight f) (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2) := by
   have hpm := fun j h => loopCoeff_pm_ctCurrentRight f R j h
   have htree : hardShape R = .tree := hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl
     fun j => loopCoeff_ne_zero_of_pm R j 0 (hpm j)
@@ -645,7 +655,7 @@ theorem disOneLoop_ctCurrentRight :
     fin_cases u <;> simp [Canon.isCut]
   have hcut : cutReps (Γ := ctCurrentRight f) = [2] := by
     simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]
-  rw [disOneLoop_one ct f hR hD (legs_of hT rfl rfl rfl rfl) hext hon hcut μ hQ ε hL]
+  refine ⟨L, hL, legs_of hT rfl rfl rfl rfl, hcut, hext, hon, htree, ?_⟩
   set t := disTerm th ct R .F2 Q μ 1 hQ one_pos with ht
   have hq : t.kin.q = photonMom 1 0 1 Q := disTerm_q th ct R .F2 Q μ 1 hQ one_pos
   have hK : t.propMom 2 L = lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q)) := by
@@ -697,14 +707,24 @@ theorem disOneLoop_ctCurrentRight :
       obtain ⟨x1, x2, x3, x4, x5⟩ := hc
       intro h; fin_cases h <;> grind
 
+/-- **[P4.h13.z12] The right current counterterm:** `ct(ctCurrent f 1) ×` Born. -/
+theorem disOneLoop_ctCurrentRight :
+    disOneLoop th radialDimReg ct (.quark f) (ctCurrentRight f) .F2 Q μ ε =
+      partonicTreeDelta (ctCurrentRight f) (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2) := by
+  have hD : (ctCurrentRight f).IsDIS := ((Set.Finite.mem_toFinset _).1 (ctCurrentRight_mem_disGraphs f)).1
+  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCurrentRight f) rfl
+    (canonicalRouting_isSome _ hD.wf (Nat.zero_lt_succ 2) (by simp [qSource, Fin.sum_univ_succ]))
+  obtain ⟨L, hL, hlegs, hcut, hext, hon, -, hv⟩ := endpoint_ctCurrentRight th ct f μ hQ h1 R
+  exact (disOneLoop_one ct f hR hD hlegs hext hon hcut μ hQ ε hL).trans hv
+
 set_option maxHeartbeats 3200000 in
-/-- **[P4.h13.z18] The cut-line `ctQuark` left of the cut:** `−½ ct(ctQuark f 1) ×` Born. -/
-theorem disOneLoop_ctCutLeft (hG : th.gaugeParam = 1) :
-    disOneLoop th radialDimReg ct (.quark f) (ctCutLeft f) .F2 Q μ ε =
-      partonicTreeDelta (ctCutLeft f) (1 / 2 * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2)) := by
-  have hD := ctCutLeft_isDIS f
-  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCutLeft f) rfl
-    (canonicalRouting_isSome _ hD.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
+/-- **[P4.h13.z18a]** The endpoint value of the residue term for every routing, before the case distinction of [G.37.E33]. -/
+theorem endpoint_ctCutLeft (R : MomentumRouting (ctCutLeft f)) :
+    ∃ L : FullLoop (ctCutLeft f), PartonicEval.externalPoint R (photonMom 1 0 1 Q) = some (0, 1, L) ∧
+      partonicTreeLegs (ctCutLeft f) (.quark f) ∧ cutReps (Γ := ctCutLeft f) = [6] ∧ externalInsertion R = false ∧
+      (∀ t : Term (ctCutLeft f), t.route = R → onShellInsertion t = true) ∧ hardShape R = .tree ∧
+      disEndpoint radialDimReg ((disTerm th ct R .F2 Q μ 1 hQ one_pos).withRes (ctCutLeftRes f)) L ε =
+        partonicTreeDelta (ctCutLeft f) (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2) := by
   have eqs : ∀ j, R.loopCoeff 1 j = -R.loopCoeff 0 j ∧ R.loopCoeff 3 j = -R.loopCoeff 0 j ∧
       R.loopCoeff 2 j = R.loopCoeff 0 j ∧ R.loopCoeff 7 j = -R.loopCoeff 0 j ∧
       R.loopCoeff 6 j = R.loopCoeff 0 j ∧ R.loopCoeff 5 j = -R.loopCoeff 0 j ∧
@@ -771,8 +791,7 @@ theorem disOneLoop_ctCutLeft (hG : th.gaugeParam = 1) :
       hl62.symm hq62.symm
   have hcut : cutReps (Γ := ctCutLeft f) = [6] := by
     simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]
-  refine disOneLoop_cutCt ct f hR hD (legs_of hT rfl rfl rfl rfl) hext hon hG hcut μ hQ ε hL
-    (struckCt_ctCutLeft f _) ?_
+  refine ⟨L, hL, legs_of hT rfl rfl rfl rfl, hcut, hext, hon, htree, ?_⟩
   set t0 := disTerm th ct R .F2 Q μ 1 hQ one_pos with ht0
   have hq : t0.kin.q = photonMom 1 0 1 Q := disTerm_q th ct R .F2 Q μ 1 hQ one_pos
   have hK : t0.vertexMom 6 L = lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q)) := by
@@ -848,14 +867,39 @@ theorem disOneLoop_ctCutLeft (hG : th.gaugeParam = 1) :
       simp at x0 x1 x2 x5
       intro h; fin_cases h <;> grind
 
-set_option maxHeartbeats 3200000 in
-/-- **[P4.h13.z19] The cut-line `ctQuark` right of the cut:** `−½ ct(ctQuark f 1) ×` Born. -/
-theorem disOneLoop_ctCutRight (hG : th.gaugeParam = 1) :
-    disOneLoop th radialDimReg ct (.quark f) (ctCutRightG f) .F2 Q μ ε =
-      partonicTreeDelta (ctCutRightG f) (1 / 2 * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2)) := by
-  have hD := ctCutRightG_isDIS f
-  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCutRightG f) rfl
+/-- **[P4.h13.z18] The cut-line `ctQuark` left of the cut:** `−½ ct(ctQuark f 1) ×` Born. -/
+theorem disOneLoop_ctCutLeft (hG : th.gaugeParam = 1) :
+    disOneLoop th radialDimReg ct (.quark f) (ctCutLeft f) .F2 Q μ ε =
+      partonicTreeDelta (ctCutLeft f) (1 / 2 * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2)) := by
+  have hD := ctCutLeft_isDIS f
+  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCutLeft f) rfl
     (canonicalRouting_isSome _ hD.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
+  obtain ⟨L, hL, hlegs, hcut, hext, hon, -, hv⟩ := endpoint_ctCutLeft th ct f μ hQ h1 R
+  exact disOneLoop_cutCt ct f hR hD hlegs hext hon hG hcut μ hQ ε hL (struckCt_ctCutLeft f _) hv
+
+omit hQ h1 in
+/-- **[P4.h13.z16a]** The two lines at the right cut-line counterterm have the same routing. -/
+theorem coeff_two_six_ctCutRightG (R : MomentumRouting (ctCutRightG f)) :
+    R.loopCoeff 6 = R.loopCoeff 2 ∧ R.qCoeff 6 = R.qCoeff 2 := by
+  refine ⟨?_, ?_⟩
+  · funext j
+    have e3 := congrFun (R.cons_loop 3) j
+    have p2 := congrFun (R.pair_loop 2) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e3 p2
+    omega
+  · have e3 := R.cons_q 3
+    have p2 := R.pair_q 2
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at e3 p2
+    omega
+
+set_option maxHeartbeats 3200000 in
+/-- **[P4.h13.z19a]** The endpoint value of the residue term for every routing, before the case distinction of [G.37.E33]. -/
+theorem endpoint_ctCutRight (R : MomentumRouting (ctCutRightG f)) :
+    ∃ L : FullLoop (ctCutRightG f), PartonicEval.externalPoint R (photonMom 1 0 1 Q) = some (0, 1, L) ∧
+      partonicTreeLegs (ctCutRightG f) (.quark f) ∧ cutReps (Γ := ctCutRightG f) = [2] ∧ externalInsertion R = false ∧
+      (∀ t : Term (ctCutRightG f), t.route = R → onShellInsertion t = true) ∧ hardShape R = .tree ∧
+      disEndpoint radialDimReg ((disTerm th ct R .F2 Q μ 1 hQ one_pos).withRes (fun h => if h = 2 then some .cut else if h = 6 then some .prop else none)) L ε =
+        partonicTreeDelta (ctCutRightG f) (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2) := by
   have eqs : ∀ j, R.loopCoeff 1 j = -R.loopCoeff 0 j ∧ R.loopCoeff 3 j = -R.loopCoeff 0 j ∧
       R.loopCoeff 2 j = R.loopCoeff 0 j ∧ R.loopCoeff 7 j = -R.loopCoeff 0 j ∧
       R.loopCoeff 6 j = R.loopCoeff 0 j ∧ R.loopCoeff 5 j = -R.loopCoeff 0 j ∧
@@ -922,8 +966,7 @@ theorem disOneLoop_ctCutRight (hG : th.gaugeParam = 1) :
       hl62 hq62
   have hcut : cutReps (Γ := ctCutRightG f) = [2] := by
     simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]
-  refine disOneLoop_cutCt ct f hR hD (legs_of hT rfl rfl rfl rfl) hext hon hG hcut μ hQ ε hL
-    (struckCt_ctCutRightG f _ hl62 hq62) ?_
+  refine ⟨L, hL, legs_of hT rfl rfl rfl rfl, hcut, hext, hon, htree, ?_⟩
   set t0 := disTerm th ct R .F2 Q μ 1 hQ one_pos with ht0
   have hq : t0.kin.q = photonMom 1 0 1 Q := disTerm_q th ct R .F2 Q μ 1 hQ one_pos
   have hK : t0.vertexMom 6 L = lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q)) := by
@@ -998,6 +1041,20 @@ theorem disOneLoop_ctCutRight (hG : th.gaugeParam = 1) :
         (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) (hV 3 (Finset.mem_univ _))
       simp at x0 x1 x2 x5
       intro h; fin_cases h <;> grind
+
+/-- **[P4.h13.z19] The cut-line `ctQuark` right of the cut:** `−½ ct(ctQuark f 1) ×` Born. -/
+theorem disOneLoop_ctCutRight (hG : th.gaugeParam = 1) :
+    disOneLoop th radialDimReg ct (.quark f) (ctCutRightG f) .F2 Q μ ε =
+      partonicTreeDelta (ctCutRightG f) (1 / 2 * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2)) := by
+  have hD := ctCutRightG_isDIS f
+  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCutRightG f) rfl
+    (canonicalRouting_isSome _ hD.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
+  obtain ⟨L, hL, hlegs, hcut, hext, hon, -, hv⟩ := endpoint_ctCutRight th ct f μ hQ h1 R
+  have hsc : struckCt (disTerm th ct R .F2 Q μ 1 hQ one_pos) = some ((disTerm th ct R .F2 Q μ 1 hQ one_pos).withRes
+      (fun h => if h = 2 then some .cut else if h = 6 then some .prop else none)) := by
+    obtain ⟨e1, e2⟩ := coeff_two_six_ctCutRightG th f R
+    exact struckCt_ctCutRightG f _ e1 e2
+  exact disOneLoop_cutCt ct f hR hD hlegs hext hon hG hcut μ hQ ε hL hsc hv
 
 end Current
 

@@ -356,13 +356,18 @@ theorem mem_real_of_skel (hD : Γ.IsDIS) {f : Fin nf} {V' : Fin 5 → Fin Γ.g.n
 
 set_option maxHeartbeats 6400000 in
 set_option maxRecDepth 16384 in
-/-- **[P4.h13.x13] Two-cut graphs of a quark target with an open chain** are the labellings of the four
-representatives. -/
-theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ := Γ)).length = 2) {f : Fin nf}
-    (hlegs : partonicTreeLegs Γ (.quark f)) {t : Term Γ} {hs : List (Fin Γ.g.nH)}
-    (hoc : openChain t = some hs) :
-    Γ ∈ labellings (ladderG f) ∨ Γ ∈ labellings (outerLeftG f) ∨ Γ ∈ labellings (outerRightG f) ∨
-      Γ ∈ labellings (struckG f) := by
+/-- **[P4.h13.x16] The skeleton of an order-two graph** of a quark target with an open chain and without counterterms:
+one quark line of flavour `f` from the left leg (first vertex `w0`) to the right leg, through both currents and both
+quark–gluon vertices, whose gluons are joined. -/
+theorem skel_of_openChain (hΓ : Γ ∈ disGraphs nf 2) {f : Fin nf} (hlegs : partonicTreeLegs Γ (.quark f)) {t : Term Γ}
+    {hs : List (Fin Γ.g.nH)} (hoc : openChain t = some hs) (hct : ¬ hasCt (Γ := Γ) = true) :
+    ∃ (V : Fin 5 → Fin Γ.g.nV) (F : Fin 4 → Fin nf) (n : Fin 4 → Fin 5) (a b : Bool) (w0 : Fin 5),
+      HasSkel Γ V F n true ![true, true, false, a, b] ∧ (∀ i j : Fin 4, n i = n j → n i ≠ 0 → i = j) ∧
+      (∀ i k : Fin 4, n i = k.succ → F i = F k) ∧ (∃ i, F i = f) ∧
+      (![true, true, false, a, b] : Fin 5 → Bool) w0 = true ∧
+      (∀ i : Fin 4, w0 = i.succ → skelPrev n i = 0) ∧
+      (∀ i : Fin 4, n i = 0 → (![true, true, false, a, b] : Fin 5 → Bool) i.succ = false) ∧
+      (∀ i : Fin 4, ∃ j : Fin 12, i.succ = stepn n j w0) := by
   classical
   obtain ⟨hD, h2⟩ : Γ.IsDIS ∧ Γ.g.gPower = 2 := (Set.Finite.mem_toFinset _).mp hΓ
   have pinv := Γ.g.pair_invol
@@ -397,28 +402,6 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
     · rw [b, b'] at he; cases he
     · rw [b, b'] at he; cases he
     · rw [a, b, a', b']
-  by_cases hct : hasCt (Γ := Γ) = true
-  · exfalso
-    have hkeep : Keep Γ := by
-      rw [keep_iff]
-      rintro s a ⟨⟨a1, a2⟩, -⟩ b ⟨⟨b1, b2⟩, -⟩
-      exact L2 a b a1 b1 (a2.trans b2.symm)
-    obtain ⟨v, hv, hpow⟩ := ctVertex_of_mem_disGraphs_two hΓ hct
-    have hone : ∀ {Γ₀ : CutGraph nf}, (cutReps (Γ := Γ₀)).length = 1 → Γ ∉ labellings Γ₀ := by
-      intro Γ₀ h1 hm
-      rw [length_cutReps_of_mem hm, h1] at hc2
-      exact absurd hc2 (by decide)
-    rcases hv with ⟨g, hv | hv⟩ | hv
-    · rcases mem_labellings_of_ctCurrent hD hkeep v g hv hpow with h | h | h | h
-      all_goals
-        refine hone ?_ h
-        simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ, FieldKind.dual]
-    · obtain ⟨left, anti, h⟩ := mem_labellings_ctStruck hD hkeep v g hv hpow
-      refine hone ?_ h
-      cases left <;> cases anti <;>
-        simp (config := {decide := true}) [ctStruck, cutReps, Canon.isCut, List.finRange_succ, FieldKind.dual]
-    · have hk := (hcov v (by rcases hv with h | h <;> rw [h] <;> simp)).2
-      rcases hv with h | h <;> rw [h] at hk <;> simp at hk
   -- two quark-gluon vertices
   have hkinds : ∀ v, Γ.g.kind v = .target ∨ (∃ g, Γ.g.kind v = .current g) ∨ ∃ g, Γ.g.kind v = .qqg g := by
     intro v
@@ -510,7 +493,6 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
       have hd : Γ.g.field (Γ.g.pair h) = .gluon := by rw [hD.wf.dual, hf]; rfl
       rcases L1 _ hk with ⟨a, -⟩ | ⟨a, -⟩ <;> rw [hd] at a <;> cases a
   subst hJ
-  rw [length_cutReps_skel hD H] at hc2
   -- the first vertex of the chain
   obtain ⟨w0, hw0⟩ := H.bij.surjective (Γ.g.vtx (Γ.g.pair h0))
   have hw0T : w0 ≠ 0 := by
@@ -591,10 +573,6 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
     obtain ⟨h, hh, hv⟩ := (hcov _ hk).1
     obtain ⟨j, hj, he⟩ := walk_vertices hD.wf H _ h0 g0 w0 hg0 hw0.symm h hh
     exact ⟨⟨j, hj.trans_le hnH⟩, H.bij.injective (hv.symm.trans he)⟩
-  have hnv : n = ![n 0, n 1, n 2, n 3] := by funext i; fin_cases i <;> rfl
-  have hfin : IsReal n (Γ.side x) (Γ.side y) ∨ IsReal (swapNext n) (Γ.side y) (Γ.side x) := by
-    rw [hnv] at hstart hend hn hreach hc2 ⊢
-    exact cutCount_shape _ _ _ _ w0 _ _ hside0 hstart hend hn hreach hc2
   -- the flavour
   have hflav : ∃ i, F i = f := by
     obtain ⟨i, rfl⟩ := Fin.exists_succ_eq.2 hw0T
@@ -607,6 +585,80 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
     · cases h
     · exact (FieldKind.antiquark.inj h).symm
     · cases h
+  exact ⟨V, F, n, Γ.side x, Γ.side y, w0, H, hn, hF, hflav, hside0, hstart, hend, hreach⟩
+
+set_option maxHeartbeats 6400000 in
+set_option maxRecDepth 16384 in
+/-- **[P4.h13.x13] Two-cut graphs of a quark target with an open chain** are the labellings of the four
+representatives. -/
+theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ := Γ)).length = 2) {f : Fin nf}
+    (hlegs : partonicTreeLegs Γ (.quark f)) {t : Term Γ} {hs : List (Fin Γ.g.nH)}
+    (hoc : openChain t = some hs) :
+    Γ ∈ labellings (ladderG f) ∨ Γ ∈ labellings (outerLeftG f) ∨ Γ ∈ labellings (outerRightG f) ∨
+      Γ ∈ labellings (struckG f) := by
+  classical
+  obtain ⟨hD, h2⟩ : Γ.IsDIS ∧ Γ.g.gPower = 2 := (Set.Finite.mem_toFinset _).mp hΓ
+  have pinv := Γ.g.pair_invol
+  obtain ⟨h0, g0, hT0, hg0, hcov⟩ := openChain_cover hoc
+  -- the target legs
+  have hl := hlegs
+  unfold partonicTreeLegs at hl
+  dsimp only at hl
+  have hmem : ∀ h, Γ.g.kind (Γ.g.vtx h) = .target →
+      h ∈ (List.finRange Γ.g.nH).filter fun h => Γ.g.kind (Γ.g.vtx h) == .target := fun h hh =>
+    List.mem_filter.2 ⟨List.mem_finRange _, by simpa using hh⟩
+  have L1 : ∀ h, Γ.g.kind (Γ.g.vtx h) = .target →
+      (Γ.g.field h = .quark f ∧ Γ.side (Γ.g.vtx (Γ.g.pair h)) = true) ∨
+      (Γ.g.field h = .antiquark f ∧ Γ.side (Γ.g.vtx (Γ.g.pair h)) = false) := by
+    intro h hh
+    have hm : (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h))) ∈
+        ({((Parton.quark f).toField, true), ((Parton.quark f).toField.dual, false)} :
+          Multiset (FieldKind nf × Bool)) := by
+      rw [← hl]
+      exact Multiset.mem_coe.2 (List.mem_map.2 ⟨h, hmem h hh, rfl⟩)
+    simpa [Parton.toField, FieldKind.dual, Prod.ext_iff] using hm
+  have L2 : ∀ h h', Γ.g.kind (Γ.g.vtx h) = .target → Γ.g.kind (Γ.g.vtx h') = .target →
+      Γ.side (Γ.g.vtx (Γ.g.pair h)) = Γ.side (Γ.g.vtx (Γ.g.pair h')) → h = h' := by
+    intro h h' hh hh' he
+    have hnd : (((List.finRange Γ.g.nH).filter fun h => Γ.g.kind (Γ.g.vtx h) == .target).map
+        fun h => (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))).Nodup := by
+      rw [← Multiset.coe_nodup, hl]
+      simp
+    refine List.inj_on_of_nodup_map hnd (hmem h hh) (hmem h' hh') ?_
+    rcases L1 h hh with ⟨a, b⟩ | ⟨a, b⟩ <;> rcases L1 h' hh' with ⟨a', b'⟩ | ⟨a', b'⟩
+    · rw [a, b, a', b']
+    · rw [b, b'] at he; cases he
+    · rw [b, b'] at he; cases he
+    · rw [a, b, a', b']
+  by_cases hct : hasCt (Γ := Γ) = true
+  · exfalso
+    have hkeep : Keep Γ := by
+      rw [keep_iff]
+      rintro s a ⟨⟨a1, a2⟩, -⟩ b ⟨⟨b1, b2⟩, -⟩
+      exact L2 a b a1 b1 (a2.trans b2.symm)
+    obtain ⟨v, hv, hpow⟩ := ctVertex_of_mem_disGraphs_two hΓ hct
+    have hone : ∀ {Γ₀ : CutGraph nf}, (cutReps (Γ := Γ₀)).length = 1 → Γ ∉ labellings Γ₀ := by
+      intro Γ₀ h1 hm
+      rw [length_cutReps_of_mem hm, h1] at hc2
+      exact absurd hc2 (by decide)
+    rcases hv with ⟨g, hv | hv⟩ | hv
+    · rcases mem_labellings_of_ctCurrent hD hkeep v g hv hpow with h | h | h | h
+      all_goals
+        refine hone ?_ h
+        simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ, FieldKind.dual]
+    · obtain ⟨left, anti, h⟩ := mem_labellings_ctStruck hD hkeep v g hv hpow
+      refine hone ?_ h
+      cases left <;> cases anti <;>
+        simp (config := {decide := true}) [ctStruck, cutReps, Canon.isCut, List.finRange_succ, FieldKind.dual]
+    · have hk := (hcov v (by rcases hv with h | h <;> rw [h] <;> simp)).2
+      rcases hv with h | h <;> rw [h] at hk <;> simp at hk
+  obtain ⟨V, F, n, a, b, w0, H, hn, hF, hflav, hside0, hstart, hend, hreach⟩ :=
+    skel_of_openChain hΓ hlegs hoc hct
+  rw [length_cutReps_skel hD H] at hc2
+  have hnv : n = ![n 0, n 1, n 2, n 3] := by funext i; fin_cases i <;> rfl
+  have hfin : IsReal n a b ∨ IsReal (swapNext n) b a := by
+    rw [hnv] at hstart hend hn hreach hc2 ⊢
+    exact cutCount_shape _ _ _ _ w0 _ _ hside0 hstart hend hn hreach hc2
   rcases hfin with h | h
   · exact mem_real_of_skel hD H hF hflav h
   · refine mem_real_of_skel hD (H.swap hn) (fun i k hik => ?_) ?_ h
