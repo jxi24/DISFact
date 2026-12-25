@@ -1421,8 +1421,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c1.r8 | `DISFact.OrderTwo.ladderRoute_of_coord` | `DISFact/Assembly/OrderTwoLadderRoute.lean` | theorem | proved | Two loops |
 | P4.h11.c1.r9 | `DISFact.OrderTwo.exists_ladderRoute` | `DISFact/Assembly/OrderTwoLadderRoute.lean` | theorem | proved | Every routing [GE.7] of a labelling of the ladder |
 | P4.h11.c1.r10 | `DISFact.OrderTwo.ladder_hardShape` | `DISFact/Assembly/OrderTwoLadderRoute.lean` | theorem | proved | One hard direction |
-| P4.h11.c3 | `DISFact.OrderTwo.evalD_ladder_top_eq_pdfLadder` | `DISFact/Assembly/OrderTwoLadderSum.lean` | theorem | sorry | (TODO) Matching of the representatives |
-| P4.h11.c | `DISFact.OrderTwo.sum_ladder_top_eq_pdfLadder` | `DISFact/Assembly/OrderTwoLadderSum.lean` | theorem | proved | Matching of the ladder class |
 | P4.h11.c1.t1 | `DISFact.GE.solveLoops_two_cut` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |
 | P4.h11.c1.t2 | `DISFact.GE.momSub_comp_id` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |
 | P4.h11.c1.t3 | `DISFact.GE.hardSub_apply_of_all` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |

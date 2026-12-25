@@ -4,7 +4,7 @@ import DISFact.Assembly.OrderTwoLadderPdf
 # [P4.h11.c1], [P4.h11.c2], [P4.h11.c4] The two classes of the ladder region `{T, x, y}`
 
 The region term on the DIS ladder and the PDF ladder have one value each on all labellings. The matching of
-the two values [P4.h11.c3] is in `OrderTwoLadderSum.lean`.
+the two values [P4.h11.c3] is open.
 -/
 
 namespace DISFact

@@ -137,6 +137,9 @@ The PDF ladder [P4.h11.d2] has the vertices and the pairing of the DIS ladder; t
 | P4.h11.c | class sum of the ladder | proved from c1–c3, so it rests on the `sorry` of c3 |
 | P4.h10.c | classification of the PDF graphs at k = 2 | not started |
 
+The statements of c3 (`sorry`) and of the class sum c are in `DISFact/Assembly/OrderTwoLadderSum.lean` at commit 242f5cb, not on `main` (CI rejects a new
+`sorry`). To resume: `git checkout 242f5cb -- DISFact/Assembly/OrderTwoLadderSum.lean`.
+
 Steps left for c3, i.e. for the hypothesis `hI` of `evalD_ladder_top_of_integral`:
 
 1. Integrand: `topInt = C ·` (integrand of `pdfInt`) at the change of variables above. Needs the pieces [GE.E24z2] of `ladderChain` at the cuts `(1, 3)`,
