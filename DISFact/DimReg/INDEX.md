@@ -467,17 +467,32 @@ P0a.4.9d | DISFact.DR.TailContinues | LebesgueProofIR.lean:50 | Tail continuatio
 P0a.4.9e | DISFact.DR.TailContinues.mono | LebesgueProofIR.lean:58 | A tail continuation from `H` is one from every `H' ⊆ H`
 P0a.4.9f | DISFact.DR.norm_cpow_mul_le_of_le_one | LebesgueProofIR.lean:65 | One-sided power bound on `(0, 1]`
 P0a.4.9g | DISFact.DR.integrable_cpow_mul_of_ge | LebesgueProofIR.lean:75 | One-sided interpolation on `(0, 1]`
-P0a.4.9h | DISFact.DR.meromorphicAt_pieceIntegral_of_tail | LebesgueProofIR.lean:97 | (IR) The piece is meromorphic past the margin
-P0a.4.9i | DISFact.DR.radialDimReg_eq_lebesgue_of_tail | LebesgueProofIR.lean:170 | [P0a.4.8b] with a tail continuation
-P0a.4.10 | DISFact.DR.exists_weightedLift_margin | LebesgueProofIR.lean:210 | (M) Margin
-P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofIR.lean:226 | [TODO-def] (UV) Outer piece continued past `r + m`
-P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:237 | Tail regularity of admissible integrands
-P0a.4.27 | DISFact.DR.integrableOn_weightedLift_of_lift_cpow | LebesgueProofMargin.lean:24 | Weighted lift at `r + m + τ` from the weighted lift to `ℝʳ × ℝᵐ`
-P0a.4.28 | DISFact.DR.exists_lift_margin | LebesgueProofMargin.lean:44 | [TODO-def] Margin in the lift space
-P0a.4.29a | DISFact.DR.norm_intervalIntegral_exp_mul_I_le | LebesgueProofMargin.lean:57 | Oscillating exponentials have bounded primitives
-P0a.4.29 | DISFact.DR.coeff_eq_zero_of_integrableOn_trigPoly | LebesgueProofMargin.lean:75 | A trigonometric polynomial integrable on a half-line vanishes
-P0a.4.30 | DISFact.DR.coeff_eq_zero_of_integrableOn_expPoly | LebesgueProofMargin.lean:138 | One-dimensional margin (rung 10.2, exponential variable)
-P0a.4.31 | DISFact.DR.lintegral_eq_lintegral_toSphere | LebesgueProofMargin.lean:248 | Polar coordinates for non-radial functions (rung 10.1)
+P0a.4.35a | DISFact.DR.setIntegral_prod_volume | LebesgueProofIR.lean:95 | Fubini on `A × I` for functions on `ℝʳ × ℝ`
+P0a.4.35b | DISFact.DR.integrableOn_weightedLift_Ioc | LebesgueProofIR.lean:108 | If the weighted lift is integrable on `A × (0, 1]` at `σ₁`, it is integrable...
+P0a.4.35c | DISFact.DR.analyticAt_lowPart | LebesgueProofIR.lean:118 | If the weighted lift is integrable on `A × (0, 1]` at `σ₁`, the part `ρ ≤ 1`...
+P0a.4.35 | DISFact.DR.pieceIntegral_eq_add_of_tail | LebesgueProofIR.lean:149 | The piece splits at `ρ = 1`
+P0a.4.9h | DISFact.DR.meromorphicAt_pieceIntegral_of_tail | LebesgueProofIR.lean:172 | (IR) The piece is meromorphic past the margin
+P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofIR.lean:195 | [TODO-def] (UV) Outer piece near `r + m`
+P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:207 | Tail regularity of admissible integrands
+P0a.4.32 | DISFact.DR.tendsto_nhdsNE_of_tendsto_comp | LebesgueProofLimit.lean:27 | A limit along a path is a punctured limit
+P0a.4.32a | DISFact.DR.tendsto_ofReal_nhdsGT | LebesgueProofLimit.lean:38 | The real ray from the right into `σ`
+P0a.4.32b | DISFact.DR.tendsto_ofReal_nhdsLT | LebesgueProofLimit.lean:45 | The real ray from the left into `σ`
+P0a.4.32c | DISFact.DR.eventually_eq_of_codiscreteWithin | LebesgueProofLimit.lean:54 | Identity theorem up to a boundary point
+P0a.4.33a | DISFact.DR.integrableOn_weightedLift_of_bound | LebesgueProofLimit.lean:69 | The weighted lift is integrable where it has an integrable bound
+P0a.4.33 | DISFact.DR.tendsto_sphereArea_mul_setIntegral | LebesgueProofLimit.lean:80 | Dominated convergence in the dimension
+P0a.4.33b | DISFact.DR.norm_cpow_mul_le_of_one_le | LebesgueProofLimit.lean:100 | One-sided power bound on `[1, ∞)`
+P0a.4.34 | DISFact.DR.uvPart_eq_integral | LebesgueProofLimit.lean:111 | Where `r^{s−1} f` is integrable on `(ρ, ∞)`, the continued UV piece is the in...
+P0a.4.34a | DISFact.DR.radialTail_eq_integral | LebesgueProofLimit.lean:124 | The radial tail is the literal integral over `(1, ∞)` where that converges
+P0a.4.36 | DISFact.DR.integral_tail_eq | LebesgueProofLimit.lean:133 | The tail part of a piece where it converges
+P0a.4.36a | DISFact.DR.pieceIntegral_eq_setIntegral | LebesgueProofLimit.lean:149 | A piece where the weighted lift is integrable is the literal integral `sphere...
+P0a.4.37 | DISFact.DR.tendsto_of_continuesPiece_rightHalf | LebesgueProofLimit.lean:167 | Limit of the ball piece, without a margin
+P0a.4.38 | DISFact.DR.tendsto_of_continuesPiece_leftHalf | LebesgueProofLimit.lean:227 | Limit of the outer piece from the left
+P0a.4.39a | DISFact.DR.splitDR_apply_of_tendsto | LebesgueProofLimit.lean:266 | The regulated value from punctured limits
+P0a.4.39 | DISFact.DR.radialDimReg_eq_lebesgue_of_outer | LebesgueProofLimit.lean:284 | Agreement with Lebesgue integration from the outer piece alone
+P0a.4.29a | DISFact.DR.norm_intervalIntegral_exp_mul_I_le | LebesgueProofMargin.lean:20 | Oscillating exponentials have bounded primitives
+P0a.4.29 | DISFact.DR.coeff_eq_zero_of_integrableOn_trigPoly | LebesgueProofMargin.lean:38 | A trigonometric polynomial integrable on a half-line vanishes
+P0a.4.30 | DISFact.DR.coeff_eq_zero_of_integrableOn_expPoly | LebesgueProofMargin.lean:101 | One-dimensional margin (rung 10.2, exponential variable)
+P0a.4.31 | DISFact.DR.lintegral_eq_lintegral_toSphere | LebesgueProofMargin.lean:211 | Polar coordinates for non-radial functions (rung 10.1)
 P0a.4.13 | DISFact.DR.TailExp | LebesgueProofTail.lean:26 | Uniform tail expansion of order `N` on `A`
 P0a.4.13a | DISFact.DR.TailRegular | LebesgueProofTail.lean:45 | Tail regular on `A`
 P0a.4.13b | DISFact.DR.tailRegular_zero | LebesgueProofTail.lean:51 | The zero integrand is tail regular

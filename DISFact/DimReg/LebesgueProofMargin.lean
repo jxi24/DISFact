@@ -1,14 +1,12 @@
 import DISFact.DimReg.LebesgueProof
 
 /-!
-# P0a.4: the margin rung (M)
+# P0a.4: vanishing of critical terms, one-dimensional core and polar coordinates
 
-Lemma ladder: `NOTES/blockers/B98.md` (rungs 10.x). The weighted lift at `σ = r + m + τ` is the
-lift of `|k|^τ f(v, |k|)` to `ℝʳ × ℝᵐ` ([P0a.4.27]), so the margin [P0a.4.10] is a statement in
-the lift space: `|k|^{±δ} f(v, |k|)` integrable for some `δ > 0` ([P0a.4.28]). The analytic core of
-the cancellation argument is the one-dimensional fact that a trigonometric polynomial with distinct
-frequencies is integrable on a half-line only if all coefficients vanish ([P0a.4.29]): this kills
-the critical homogeneous terms `|x|^{−(r+m) + i t_j} h_j(x/|x|)` of the combined expansion.
+Lemma ladder: `NOTES/blockers/B98.md` (rungs 10.x and step B of the shorter route). The analytic
+core of the cancellation argument is the one-dimensional fact that a trigonometric polynomial with
+distinct frequencies is integrable on a half-line only if all coefficients vanish ([P0a.4.29]): this
+kills the critical homogeneous terms `|x|^{−(r+m) + i t_j} h_j(x/|x|)` of the expansion at infinity.
 -/
 
 namespace DISFact
@@ -16,41 +14,6 @@ namespace DISFact
 open Complex MeasureTheory Set Filter Topology DR
 
 namespace DR
-
-/-- **[P0a.4.27] Weighted lift at `r + m + τ` from the weighted lift to `ℝʳ × ℝᵐ`.** If
-`(v, ρ) ↦ f(v, ρ)` is measurable and `(v, k) ↦ |k|^τ f(v, |k|)` is integrable on `ℝʳ × ℝᵐ`
-(`m ≥ 1`), the weighted lift at `σ = r + m + τ` is integrable on `ℝʳ × (0, ∞)` ([P0a.4.3] applied
-to `ρ^τ f`). -/
-theorem integrableOn_weightedLift_of_lift_cpow {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand r}
-    (hmeas : Measurable fun x : EuclideanSpace ℝ (Fin r) × ℝ => f x.1 x.2) (τ : ℝ)
-    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
-      (‖x.2‖ : ℂ) ^ (τ : ℂ) * f x.1 ‖x.2‖) :
-    IntegrableOn (weightedLift r f ((((r + m : ℕ) : ℝ) + τ : ℝ) : ℂ)) (univ ×ˢ Ioi 0) := by
-  have hg : Measurable fun x : EuclideanSpace ℝ (Fin r) × ℝ => (x.2 : ℂ) ^ (τ : ℂ) * f x.1 x.2 :=
-    ((Complex.measurable_ofReal.comp measurable_snd).pow_const _).mul hmeas
-  have h := integrableOn_weightedLift_natCast (f := fun v ρ => (ρ : ℂ) ^ (τ : ℂ) * f v ρ) hm
-    hg.aestronglyMeasurable hint
-  refine h.congr_fun (fun x hx => ?_) (MeasurableSet.univ.prod measurableSet_Ioi)
-  have hx2 : (x.2 : ℂ) ≠ 0 := ofReal_ne_zero.mpr (ne_of_gt hx.2)
-  simp only [weightedLift, ← mul_assoc, ← cpow_add _ _ hx2]
-  congr 2
-  push_cast
-  ring
-
-/-- **[P0a.4.28] (TODO) Margin in the lift space.** For admissible `f` with integrable lift,
-`|k|^{±δ} f(v, |k|)` is integrable on `ℝʳ × ℝᵐ` for some `δ > 0`. Route (B98, rungs 10.x):
-homogeneous expansions of the combined integrand at each singular point `(p, 0)` and at infinity;
-integrability kills every critical term ([P0a.4.29]); finitely many exponents give `δ`. -/
-theorem exists_lift_margin {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand r}
-    (hf : f ∈ radialDimReg.admissible r)
-    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
-      f x.1 ‖x.2‖) :
-    ∃ δ : ℝ, 0 < δ ∧
-      (Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
-        (‖x.2‖ : ℂ) ^ (δ : ℂ) * f x.1 ‖x.2‖) ∧
-      Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
-        (‖x.2‖ : ℂ) ^ ((-δ : ℝ) : ℂ) * f x.1 ‖x.2‖ := by
-  sorry
 
 /-- **[P0a.4.29a] Oscillating exponentials have bounded primitives.** For `a ≠ 0`,
 `|∫ₓʸ e^{i a u} du| ≤ 2 / |a|`. -/

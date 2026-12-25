@@ -9,7 +9,7 @@ import DISFact.DimReg.SplitMasslessCore
 import DISFact.DimReg.WilsonProof
 import DISFact.DimReg.WilsonScalingProof
 import DISFact.DimReg.WilsonTranslationProof
-import DISFact.DimReg.LebesgueProofIR
+import DISFact.DimReg.LebesgueProofLimit
 
 /-!
 # Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
@@ -149,11 +149,8 @@ theorem radialDimReg_eq_lebesgue (r m : ℕ) (hm : 1 ≤ m) (f : DRIntegrand r)
       f x.1 ‖x.2‖) :
     radialDimReg.integral ((r + m : ℕ) : ℂ) r f =
       ∫ x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m), f x.1 ‖x.2‖ := by
-  obtain ⟨⟨R₀, hst⟩, hadm⟩ := DR.splitGood_of_mem_admissible hf
-  obtain ⟨σ₁, σ₂, hσ₁, hσ₂, h₁, h₂⟩ := DR.exists_weightedLift_margin hm hf hint
-  obtain ⟨G₁, hT⟩ := DR.exists_tailContinues_of_mem_admissible hf R₀
-  obtain ⟨σUV, hUV, G₂, hG₂⟩ := DR.exists_continuesPiece_outer hm hf hint hst
-  exact DR.radialDimReg_eq_lebesgue_of_tail r m hm hst hadm hσ₁ hσ₂ (by linarith : σ₁ < σ₂)
-    (by linarith : σ₁ < σUV) (hT.mono (subset_univ _)) hG₂ h₁ h₂ hint
+  obtain ⟨⟨R₀, hst⟩, -⟩ := DR.splitGood_of_mem_admissible hf
+  obtain ⟨σ₁, σUV, hσ₁, hUV, ⟨G₂, hG₂⟩, h₁⟩ := DR.exists_continuesPiece_outer hm hf hint hst
+  exact DR.radialDimReg_eq_lebesgue_of_outer r m hm hf hint hst hσ₁ hUV hG₂ h₁
 
 end DISFact
