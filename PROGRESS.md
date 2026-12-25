@@ -8615,15 +8615,53 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | N.F2c | `DISFact.Chain.Clifford.expand` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | Completeness of the Clifford basis |
 | N.F3 | `DISFact.Chain.Clifford.ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | def | def | The Dirac word of a 4 × 4 matrix |
 | N.F4 | `DISFact.Chain.Clifford.eval_ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | `ofMatrix` is exact in every dimension |
+| GE.CZ3.h1 | `DISFact.GE.nextQuark_quark` | `DISFact/Graphs/OneGluonBlob.lean` | theorem | proved |  |
+| GE.CZ3.h2 | `DISFact.GE.walkQuark_notMem_of_last` | `DISFact/Graphs/OneGluonBlob.lean` | theorem | proved | A quark walk that ends outside `S` never meets `S` |
+| GE.CZ3.h3 | `DISFact.GE.openChain_eq_none_of_noQuarkExit` | `DISFact/Graphs/OneGluonBlob.lean` | theorem | proved |  |
+| GE.CZ3.h4 | `DISFact.GE.openChains_eq_none_of_noQuarkExit` | `DISFact/Graphs/OneGluonBlob.lean` | theorem | proved |  |
+| GE.CZ3.h5 | `DISFact.GE.pairChain_eq_none_of_noQuarkExit` | `DISFact/Graphs/OneGluonBlob.lean` | theorem | proved |  |
+| GE.CZ3.h6 | `DISFact.GE.openChainG_eq_none_of_noQuarkExit` | `DISFact/Graphs/OneGluonBlob.lean` | theorem | proved |  |
+| GE.CZ3.h7 | `DISFact.GE.preIntegrandD_eq_zero_of_noQuarkExit` | `DISFact/Graphs/OneGluonBlob.lean` | theorem | proved |  |
+| GE.CZ1.h1 | `DISFact.GE.act` | `DISFact/Graphs/OneGluonColor.lean` | def | def | One-place action |
+| GE.CZ1.h1 | `DISFact.GE.Indep` | `DISFact/Graphs/OneGluonColor.lean` | def | def |  |
+| GE.CZ1.h1 | `DISFact.GE.act_mul_right` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h2 | `DISFact.GE.sum_act_mul` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | Summation by parts |
+| GE.CZ1.h3 | `DISFact.GE.sum_act_prod` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | A product of invariant local factors is invariant |
+| GE.CZ1.h4 | `DISFact.GE.network_sum_eq_zero` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | An invariant network with one open adjoint leg vanishes |
+| GE.CZ1.h5 | `DISFact.GE.structConst_swap_right` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h6 | `DISFact.GE.gen_vertex_inv` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | Invariance of `T^a_{ij}` |
+| GE.CZ1.h7 | `DISFact.GE.structConst_jacobi` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | Jacobi identity |
+| GE.CZ1.h8 | `DISFact.GE.gen` | `DISFact/Graphs/OneGluonColor.lean` | def | def | Colour generator |
+| GE.CZ1.h8 | `DISFact.GE.genL` | `DISFact/Graphs/OneGluonColor.lean` | def | def |  |
+| GE.CZ1.h9 | `DISFact.GE.IsGen` | `DISFact/Graphs/OneGluonColor.lean` | def | def |  |
+| GE.CZ1.h9 | `DISFact.GE.isGen_quark` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h9 | `DISFact.GE.isGen_antiquark` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h9 | `DISFact.GE.isGen_gluon` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h10 | `DISFact.GE.act_spinDiag` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h10 | `DISFact.GE.act_genL` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h11 | `DISFact.GE.genL_casimir` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | Adjoint Casimir |
+| GE.CZ1.h12 | `DISFact.GE.fieldList` | `DISFact/Graphs/OneGluonColor.lean` | def | def |  |
+| GE.CZ1.h12 | `DISFact.GE.mem_fieldList` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h12 | `DISFact.GE.map_field_eq` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h12 | `DISFact.GE.fieldList_length` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h12 | `DISFact.GE.fieldList_single` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h12 | `DISFact.GE.sum_vertex` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h13 | `DISFact.GE.vertexColorFactor_congr` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | Locality of the vertex colour factor |
+| GE.CZ1.h14 | `DISFact.GE.vertexColorFactor_inv` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | Invariance of the vertices |
+| GE.CZ1.h15 | `DISFact.GE.delta_inv` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | Invariance of a `δ` |
+| GE.CZ1.h15 | `DISFact.GE.pairColorFactor_inv` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | Invariance of the lines |
+| GE.CZ1.h16 | `DISFact.GE.pairColorFactor_indep` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved |  |
+| GE.CZ1.h17 | `DISFact.GE.colorFactorD_sum_eq_zero_of_blob` | `DISFact/Graphs/OneGluonColor.lean` | theorem | proved | Vanishing for a blob of `qqg`, `ggg` and `current` vertices |
 | GE.CZ0 | `DISFact.GE.OneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | def | def | A vertex set joined to the rest of the graph by exactly one gluon line |
-| GE.CZ1 | `DISFact.GE.colorFactorD_sum_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A blob joined by one gluon has vanishing colour factor |
 | GE.CZ2.h1 | `DISFact.GE.colorFactorD_eq_zero_of_ghost` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved |  |
+| GE.CZ1.h18 | `DISFact.GE.colorFactorD_eq_zero_of_gggg` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.colorFactorD_sum_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved | A blob joined by one gluon has vanishing colour factor |
 | GE.CZ4.h1 | `DISFact.GE.openChain_eq_none_of_ghost` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved |  |
 | GE.CZ6.h1 | `DISFact.GE.termEvalDBare_eq_zero_of_preIntegrandD` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved |  |
 | GE.CZ2 | `DISFact.GE.colorFactorD_sum_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved | A ghost tadpole has vanishing colour factor |
-| GE.CZ3 | `DISFact.GE.preIntegrandD_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) The pre-integrand of a DIS term vanishes for a one-gluon blob |
+| GE.CZ3 | `DISFact.GE.preIntegrandD_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved | The pre-integrand of a DIS term vanishes for a one-gluon blob |
 | GE.CZ4 | `DISFact.GE.preIntegrandD_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved | The pre-integrand of a DIS term vanishes for a ghost tadpole |
-| GE.CZ5 | `DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A DIS graph with a one-gluon blob has expression value `0` |
+| GE.CZ5 | `DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved | A DIS graph with a one-gluon blob has expression value `0` |
 | GE.CZ6 | `DISFact.GE.evalD_disExpr_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved | A DIS graph with a ghost tadpole has expression value `0` |
 | GE.E33ab.v′ | `DISFact.GE.pdfGraphValue_bridge_eq_zero` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved |  |
 | GE.15.pp1 | `DISFact.GE.pairFactor_quark_eq` | `DISFact/Graphs/PairChainD.lean` | theorem | proved |  |

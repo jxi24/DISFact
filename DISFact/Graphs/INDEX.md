@@ -1342,17 +1342,55 @@ N.F2b | DISFact.Chain.Clifford.dualMat_eq | OfMatrix.lean:102 | The dual matrice
 N.F2c | DISFact.Chain.Clifford.expand | OfMatrix.lean:110 | Completeness of the Clifford basis
 N.F3 | DISFact.Chain.Clifford.ofMatrix | OfMatrix.lean:118 | The Dirac word of a 4 × 4 matrix , `Σ_I ¼ tr(Γ̃_I M) Γ_I`
 N.F4 | DISFact.Chain.Clifford.eval_ofMatrix | OfMatrix.lean:122 | `ofMatrix` is exact in every dimension
-GE.CZ0 | DISFact.GE.OneGluonBlob | OpenTasks.lean:29 | A vertex set joined to the rest of the graph by exactly one gluon line
-GE.CZ1 | DISFact.GE.colorFactorD_sum_eq_zero_of_oneGluonBlob | OpenTasks.lean:42 | [TODO-def] A blob joined by one gluon has vanishing colour factor (covers the...
-GE.CZ2.h1 | DISFact.GE.colorFactorD_eq_zero_of_ghost | OpenTasks.lean:52 | The colour factor [GE.E25] of an index assignment vanishes when the graph has...
-GE.CZ4.h1 | DISFact.GE.openChain_eq_none_of_ghost | OpenTasks.lean:61 | A DIS term whose graph has a ghost vertex is outside the chain scope [GE.E24]
-GE.CZ6.h1 | DISFact.GE.termEvalDBare_eq_zero_of_preIntegrandD | OpenTasks.lean:78 | A term with tree hard shape whose pre-integrand [GE.E26] vanishes has bare di...
-GE.CZ2 | DISFact.GE.colorFactorD_sum_eq_zero_of_ghostTadpole | OpenTasks.lean:94 | A ghost tadpole has vanishing colour factor (`f^{abb} = 0`)
-GE.CZ3 | DISFact.GE.preIntegrandD_eq_zero_of_oneGluonBlob | OpenTasks.lean:107 | [TODO-def] The pre-integrand of a DIS term vanishes for a one-gluon blob
-GE.CZ4 | DISFact.GE.preIntegrandD_eq_zero_of_ghostTadpole | OpenTasks.lean:118 | The pre-integrand of a DIS term vanishes for a ghost tadpole
-GE.CZ5 | DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob | OpenTasks.lean:131 | [TODO-def] A DIS graph with a one-gluon blob has expression value `0` (tree h...
-GE.CZ6 | DISFact.GE.evalD_disExpr_eq_zero_of_ghostTadpole | OpenTasks.lean:142 | A DIS graph with a ghost tadpole has expression value `0` (tree hard shape)
-GE.E33ab.v′ | DISFact.GE.pdfGraphValue_bridge_eq_zero | OpenTasks.lean:161 | A PDF cut graph whose cut Wilson line is a bridge has value `0` for `ξ > 0` (...
+GE.CZ3.h1 | DISFact.GE.nextQuark_quark | OneGluonBlob.lean:23 | A step of the quark walk [GE.E12] ends on a quark half-edge at the vertex of...
+GE.CZ3.h2 | DISFact.GE.walkQuark_notMem_of_last | OneGluonBlob.lean:32 | A quark walk that ends outside `S` never meets `S` , if no quark line leaves `S`
+GE.CZ3.h3 | DISFact.GE.openChain_eq_none_of_noQuarkExit | OneGluonBlob.lean:64 | A vertex set `S` of non-target vertices, not empty, that no quark line leaves...
+GE.CZ3.h4 | DISFact.GE.openChains_eq_none_of_noQuarkExit | OneGluonBlob.lean:95 | As [GE.CZ3.h3] for the several-chain scope [GE.E24n]
+GE.CZ3.h5 | DISFact.GE.pairChain_eq_none_of_noQuarkExit | OneGluonBlob.lean:126 | As [GE.CZ3.h3] for the pair-projected scope [GE.E24u]
+GE.CZ3.h6 | DISFact.GE.openChainG_eq_none_of_noQuarkExit | OneGluonBlob.lean:138 | As [GE.CZ3.h3] for the scope [GE.E24g1], if at most one half-edge leaves `S`
+GE.CZ3.h7 | DISFact.GE.preIntegrandD_eq_zero_of_noQuarkExit | OneGluonBlob.lean:186 | The `d`-dimensional pre-integrand [GE.E26] of a DIS term is `0` if the graph...
+GE.CZ1.h1 | DISFact.GE.act | OneGluonColor.lean:27 | One-place action of a matrix `m` on the label at `h`
+GE.CZ1.h1 | DISFact.GE.Indep | OneGluonColor.lean:31 | `F` does not depend on the label at `h`
+GE.CZ1.h1 | DISFact.GE.act_mul_right | OneGluonColor.lean:36 | A factor independent of `h` passes through the action at `h`
+GE.CZ1.h2 | DISFact.GE.sum_act_mul | OneGluonColor.lean:42 | Summation by parts
+GE.CZ1.h3 | DISFact.GE.sum_act_prod | OneGluonColor.lean:56 | A product of invariant local factors is invariant
+GE.CZ1.h4 | DISFact.GE.network_sum_eq_zero | OneGluonColor.lean:78 | An invariant network with one open adjoint leg vanishes
+GE.CZ1.h5 | DISFact.GE.structConst_swap_right | OneGluonColor.lean:135 | Antisymmetry of `f^{eac}` in the last two indices
+GE.CZ1.h6 | DISFact.GE.gen_vertex_inv | OneGluonColor.lean:141 | Invariance of `T^a_{ij}`
+GE.CZ1.h7 | DISFact.GE.structConst_jacobi | OneGluonColor.lean:151 | Jacobi identity
+GE.CZ1.h8 | DISFact.GE.gen | OneGluonColor.lean:182 | Colour generator `e` on the colour label of a species
+GE.CZ1.h8 | DISFact.GE.genL | OneGluonColor.lean:189 | The generator on a full label (identity on the spin)
+GE.CZ1.h9 | DISFact.GE.IsGen | OneGluonColor.lean:193 | In terms of the label `r` (a bijection) the generator on `f` is `m`
+GE.CZ1.h9 | DISFact.GE.isGen_quark | OneGluonColor.lean:197 | The generator on quarks
+GE.CZ1.h9 | DISFact.GE.isGen_antiquark | OneGluonColor.lean:202 | The generator on antiquarks
+GE.CZ1.h9 | DISFact.GE.isGen_gluon | OneGluonColor.lean:207 | The generator on gluons
+GE.CZ1.h10 | DISFact.GE.act_spinDiag | OneGluonColor.lean:212 | The action of a spin-diagonal matrix is a sum over colour labels
+GE.CZ1.h10 | DISFact.GE.act_genL | OneGluonColor.lean:223 | Action of the generator at a half-edge (on vertices)
+GE.CZ1.h11 | DISFact.GE.genL_casimir | OneGluonColor.lean:230 | Adjoint Casimir of the generators at a gluon half-edge
+GE.CZ1.h12 | DISFact.GE.fieldList | OneGluonColor.lean:257 | The half-edges of species `f` at `v` (the list behind `findField`)
+GE.CZ1.h12 | DISFact.GE.mem_fieldList | OneGluonColor.lean:261 | Members of `fieldList`
+GE.CZ1.h12 | DISFact.GE.map_field_eq | OneGluonColor.lean:266 | The species at a well-formed vertex other than an operator
+GE.CZ1.h12 | DISFact.GE.fieldList_length | OneGluonColor.lean:272 | The number of half-edges of a species is its multiplicity
+GE.CZ1.h12 | DISFact.GE.fieldList_single | OneGluonColor.lean:280 | A species of multiplicity one has a single half-edge
+GE.CZ1.h12 | DISFact.GE.sum_vertex | OneGluonColor.lean:287 | A sum over the half-edges at a vertex, species by species
+GE.CZ1.h13 | DISFact.GE.vertexColorFactor_congr | OneGluonColor.lean:300 | Locality of the vertex colour factor
+GE.CZ1.h14 | DISFact.GE.vertexColorFactor_inv | OneGluonColor.lean:349 | Invariance of the vertices
+GE.CZ1.h15 | DISFact.GE.delta_inv | OneGluonColor.lean:414 | Invariance of a `δ` between two half-edges in dual representations
+GE.CZ1.h15 | DISFact.GE.pairColorFactor_inv | OneGluonColor.lean:428 | Invariance of the lines
+GE.CZ1.h16 | DISFact.GE.pairColorFactor_indep | OneGluonColor.lean:445 | The line factor reads only the labels at its two ends
+GE.CZ1.h17 | DISFact.GE.colorFactorD_sum_eq_zero_of_blob | OneGluonColor.lean:452 | Vanishing for a blob of `qqg`, `ggg` and `current` vertices joined to the res...
+GE.CZ0 | DISFact.GE.OneGluonBlob | OpenTasks.lean:31 | A vertex set joined to the rest of the graph by exactly one gluon line
+GE.CZ2.h1 | DISFact.GE.colorFactorD_eq_zero_of_ghost | OpenTasks.lean:39 | The colour factor [GE.E25] of an index assignment vanishes when the graph has...
+GE.CZ1.h18 | DISFact.GE.colorFactorD_eq_zero_of_gggg | OpenTasks.lean:48 | The colour factor [GE.E25] vanishes when the graph has a `gggg` vertex, which...
+GE.CZ1 | DISFact.GE.colorFactorD_sum_eq_zero_of_oneGluonBlob | OpenTasks.lean:65 | A blob joined by one gluon has vanishing colour factor (covers the closed qua...
+GE.CZ4.h1 | DISFact.GE.openChain_eq_none_of_ghost | OpenTasks.lean:82 | A DIS term whose graph has a ghost vertex is outside the chain scope [GE.E24]
+GE.CZ6.h1 | DISFact.GE.termEvalDBare_eq_zero_of_preIntegrandD | OpenTasks.lean:99 | A term with tree hard shape whose pre-integrand [GE.E26] vanishes has bare di...
+GE.CZ2 | DISFact.GE.colorFactorD_sum_eq_zero_of_ghostTadpole | OpenTasks.lean:115 | A ghost tadpole has vanishing colour factor (`f^{abb} = 0`)
+GE.CZ3 | DISFact.GE.preIntegrandD_eq_zero_of_oneGluonBlob | OpenTasks.lean:128 | The pre-integrand of a DIS term vanishes for a one-gluon blob
+GE.CZ4 | DISFact.GE.preIntegrandD_eq_zero_of_ghostTadpole | OpenTasks.lean:140 | The pre-integrand of a DIS term vanishes for a ghost tadpole
+GE.CZ5 | DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob | OpenTasks.lean:153 | A DIS graph with a one-gluon blob has expression value `0` (tree hard shape)
+GE.CZ6 | DISFact.GE.evalD_disExpr_eq_zero_of_ghostTadpole | OpenTasks.lean:172 | A DIS graph with a ghost tadpole has expression value `0` (tree hard shape)
+GE.E33ab.v′ | DISFact.GE.pdfGraphValue_bridge_eq_zero | OpenTasks.lean:191 | A PDF cut graph whose cut Wilson line is a bridge has value `0` for `ξ > 0` (...
 GE.15.pp1 | DISFact.GE.pairFactor_quark_eq | PairChainD.lean:32 | The four-dimensional quark pair-projection factor [GE.E10c] is the spin part...
 GE.15.pp2 | DISFact.GE.pairChain_of_pairProj_nil | PairChainD.lean:44 | A term without pair projection is outside the scope of [GE.E24u]
 GE.15.pp3 | DISFact.GE.openChain_congr | PairChainD.lean:49 | [GE.E24] reads a term only through its pair projections and its PDF kinematics
