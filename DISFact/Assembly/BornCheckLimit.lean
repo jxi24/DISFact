@@ -1,5 +1,5 @@
-import DISFact.Graphs.BornCheck
-import DISFact.Assembly.UVCtCurrentSlope
+import DISFact.Assembly.BornCheckAssembly
+import DISFact.Assembly.BornCatEarsLimit
 
 /-!
 # [H.B1]: the Born normalization check
@@ -14,7 +14,7 @@ open Complex MeasureTheory Set Filter Topology
 
 namespace BornCheck
 
-/-- **[H.B1] (TODO) Born normalization check (Q-G5, Q-G8).** The integrand check uses
+/-- **[H.B1] Born normalization check (Q-G5, Q-G8).** The integrand check uses
 [GE.E22] with the B49 cut rule. At `g_s⁰` the DIS sum is, at leading power,
 `F₂⁽⁰⁾ = x Σ_f e_f² (f_q + f_q̄)` with the bare tree-level PDFs of [H2.d3] (Q9 at lowest order,
 Q-G29 for the quark-left legs, Q-G8 for the antiquark-left legs).
@@ -34,8 +34,9 @@ theorem born_check {th : QCDTheory} (ren : MSbarScheme th radialDimReg)
     (hμr : 0 < μr) (ε : ℂ) (hε : ε ≠ 1) :
     Tendsto (fun Q => ren.disSum T 0 .F2 x Q μr ε) atTop
       (𝓝 ((x : ℂ) * ∑ f, ((th.charge f : ℝ) : ℂ) ^ 2 *
-        (ren.pdfBare T 0 (.quark f) μr ε x + ren.pdfBare T 0 (.antiquark f) μr ε x))) := by
-  sorry
+        (ren.pdfBare T 0 (.quark f) μr ε x + ren.pdfBare T 0 (.antiquark f) μr ε x))) :=
+  born_check_of_catEars ren T hT hx₀ hx₁ hμr ε hε fun f g Γ hΓ =>
+    CtGraphs.tendsto_evalD_catEarsFG radialDimReg ren.ct T hT f g .F2 hx₀ hx₁ μr ε Γ hΓ
 
 end BornCheck
 
