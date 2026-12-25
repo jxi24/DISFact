@@ -112,8 +112,7 @@ theorem StruckGraph.targetFactor_eq (S : StruckGraph Γ f T p q x y a b c g l r)
     (σ : Assign Γ) : targetFactor t σ L T = t.kin.T.amp [(Γ.g.field l, true), (Γ.g.field (Γ.g.pair r), false)]
       ![t.vertexMom l L, t.vertexMom l L] (Fin.cons (σ l).1 (Fin.cons (σ (Γ.g.pair r)).1 finZeroElim))
       (Fin.cons (toColorIdx _ (σ l).2) (Fin.cons (toColorIdx _ (σ (Γ.g.pair r)).2) finZeroElim)) := by
-  unfold targetFactor
-  rw [targetFactorEdges_struck S t sx sy, targetFactorOn_pair_of t hb]
+  rw [targetFactor_eq_on_of_edges (targetFactorEdges_struck S t sx sy) (by simp), targetFactorOn_pair_of t hb]
   have e1 : Γ.side (Γ.g.vtx (Γ.g.pair l)) = true := by rw [S.lx, sx]
   have e2 : Γ.side (Γ.g.vtx (Γ.g.pair (Γ.g.pair r))) = false := by rw [Γ.g.pair_invol, S.ry, sy]
   have key : ∀ (b0 b1 : Bool) (m : Fin 2 → LC), b0 = true → b1 = false → m = ![t.vertexMom l L, t.vertexMom l L] →

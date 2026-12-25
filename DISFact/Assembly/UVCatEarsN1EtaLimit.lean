@@ -120,7 +120,7 @@ theorem abs_plus_le_of_targetFactor (k : Kin nf) (R : MomentumRouting Γ) (hT : 
     (e : Fin Γ.g.nH) (he : e ∈ targetFactorEdges (Term.base k R) vT) :
     |((Term.base k R).vertexMom e L).plus| ≤ k.T.Pplus := by
   obtain ⟨j, hj⟩ := List.mem_iff_get.1 he
-  have h1 := hT.leg_support _ _ _ _ h (Fin.cast (List.length_map _).symm j)
+  have h1 := hT.leg_support _ _ _ _ (right_ne_zero_of_mul h) (Fin.cast (List.length_map _).symm j)
   have hb : (Term.base k R).blobMap = none := rfl
   simp only [hb, reduceCtorEq, ite_false] at h1
   have h2 : (targetFactorEdges (Term.base k R) vT).get (Fin.cast (List.length_map _)

@@ -169,8 +169,10 @@ theorem integrable_targetFactor_twoLeg {Γ : CutGraph nf} (k : Kin nf) (R : Mome
       intro h
       apply htot
       rcases hs with rfl | rfl <;> push_cast at h ⊢ <;> linarith)
-  refine ((hΦ u).integrable_comp_of_integrable hI).congr (Eventually.of_forall fun z => ?_)
+  refine (((hΦ u).integrable_comp_of_integrable hI).const_mul
+    (fermionOrderSign (Term.base k R) vT)).congr (Eventually.of_forall fun z => ?_)
   simp only [Function.comp_apply, targetFactor, targetFactorOn]
+  refine congrArg (_ * ·) ?_
   congr 1
   funext j
   have hG : G (u + (((L z a).plus, ((L z a).minus, (L z a).perp)), ((L z b).plus, ((L z b).minus, (L z b).perp)))) j

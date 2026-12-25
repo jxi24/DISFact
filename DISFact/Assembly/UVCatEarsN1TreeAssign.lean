@@ -1,3 +1,4 @@
+import DISFact.Assembly.FermionOrderCatEars
 import DISFact.Assembly.UVCatEarsN1Born
 import DISFact.Assembly.UVCatEarsTreeSum
 import DISFact.Foundations.ColorSU3
@@ -265,7 +266,8 @@ theorem targetFactor_n1LExt (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (ca
     rw [ite_eq_left_of_eq_true _ _ (by simp)]
     exact List.mergeSort_of_pairwise (by simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, List.Pairwise.nil, and_true, targetLegOrderKey]; simp; first | done | omega | (refine ⟨⟨by omega, by omega⟩, ?_, ?_⟩ <;> nlinarith))
   unfold targetFactor
-  rw [e1, e2]
+  rw [fermionOrderSign_catEarsVertexLeftFG f g _ e1, fermionOrderSign_catEarsFGCut1 f g _ e2, e1, e2]
+  refine congrArg (fun z : ℂ => 1 * z) ?_
   unfold targetFactorOn
   have k1 : (Term.base k R).kin = k := rfl
   have k2 : (Term.base k R').kin = k := rfl
@@ -467,7 +469,8 @@ theorem targetFactor_n1RExt (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (ca
     rw [ite_eq_left_of_eq_true _ _ (by simp)]
     exact List.mergeSort_of_pairwise (by simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, List.Pairwise.nil, and_true, targetLegOrderKey]; simp; first | done | omega | (refine ⟨⟨by omega, by omega⟩, ?_, ?_⟩ <;> nlinarith))
   unfold targetFactor
-  rw [e1, e2]
+  rw [fermionOrderSign_catEarsVertexRightFG f g _ e1, fermionOrderSign_catEarsFGCut1 g f _ e2, e1, e2]
+  refine congrArg (fun z : ℂ => 1 * z) ?_
   unfold targetFactorOn
   have k1 : (Term.base k R).kin = k := rfl
   have k2 : (Term.base k R').kin = k := rfl

@@ -185,8 +185,7 @@ theorem targetFactor_vRExt (f : Fin nf) (t : Term (vertexRight f)) (t' : Term (h
     simp only [targetFactorEdges, hl]
     simp
     rfl
-  unfold targetFactor
-  rw [e1, e2]
+  rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]
   congr 1
@@ -390,8 +389,7 @@ theorem targetFactor_aLExt (f : Fin nf) (t : Term (antiVertexLeft f)) (t' : Term
     simp only [targetFactorEdges, hl]
     simp
     rfl
-  unfold targetFactor
-  rw [e1, e2]
+  rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]
   congr 1
@@ -595,8 +593,7 @@ theorem targetFactor_aRExt (f : Fin nf) (t : Term (antiVertexRight f)) (t' : Ter
     simp only [targetFactorEdges, hl]
     simp
     rfl
-  unfold targetFactor
-  rw [e1, e2]
+  rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]
   congr 1

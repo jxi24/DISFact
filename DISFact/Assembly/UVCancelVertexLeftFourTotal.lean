@@ -73,8 +73,8 @@ theorem GE.targetFactor_congr_term {nf : ℕ} {Γ : CutGraph nf} (t t' : GE.Term
     funext j
     rw [h _ (List.get_mem _ _)]
   unfold GE.targetFactor
-  rw [← hed]
-  refine key _ fun x hx => hm x ?_
+  rw [GE.fermionOrderSign_congr hed.symm, ← hed]
+  refine congrArg (fun z : ℂ => _ * z) (key _ fun x hx => hm x ?_)
   simpa [GE.hList] using (GE.mem_targetFactorEdges t vT x).1 hx
 
 /-- **[R.15a.3.p2.v113e]** `A₀(T_{0} b)` at a point `ℓ'` over the outer point `ℓ`. -/

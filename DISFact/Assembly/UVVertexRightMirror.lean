@@ -376,8 +376,12 @@ theorem targetFactor_rightMirror (a : Bool) (f : Fin nf) (t : Term (vertexRightQ
   have a0 : rightAssign a f σ (0 : Fin 12) = _ := rightAssign_apply a f σ 1
   have a1 : rightAssign a f σ (1 : Fin 12) = _ := rightAssign_apply a f σ 0
   obtain ⟨k0, k1⟩ := rightMirror_legMom a f t ℓ
-  unfold targetFactor
-  rw [ht, hu]
+  rw [show targetFactor t (rightAssign a f σ) ℓ (0 : Fin 5) =
+      targetFactorOn t (rightAssign a f σ) ℓ [(0 : Fin 12), (1 : Fin 12)] from
+      targetFactor_eq_on_of_edges ht (Nat.le_succ 2) _ ℓ,
+    show targetFactor (rightMirror a f t) σ (negL ℓ) (0 : Fin 5) =
+      targetFactorOn (rightMirror a f t) σ (negL ℓ) [(0 : Fin 12), (1 : Fin 12)] from
+      targetFactor_eq_on_of_edges hu (Nat.le_succ 2) σ (negL ℓ)]
   have e1 := targetFactorOn_two (rightMirror a f t) σ (negL ℓ) (0 : Fin 12) (1 : Fin 12)
   have e2 := targetFactorOn_two t (rightAssign a f σ) ℓ (0 : Fin 12) (1 : Fin 12)
   rw [a0, a1] at e2

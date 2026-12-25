@@ -282,8 +282,8 @@ theorem targetFactor_struck_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f 
     (hr : t.vertexMom (G.pair r) L = t'.vertexMom (G.pair r) L')
     (σ : Assign (⟨G, s⟩ : CutGraph nf)) :
     targetFactor t σ L T = targetFactor (Γ := ⟨G, s'⟩) t' σ L' T := by
-  unfold targetFactor
-  rw [targetFactorEdges_struck S t sx sy, targetFactorEdges_struck S' t' sx' sy',
+  rw [targetFactor_eq_on_of_edges (targetFactorEdges_struck S t sx sy) (by simp),
+    targetFactor_eq_on_of_edges (targetFactorEdges_struck S' t' sx' sy') (by simp),
     targetFactorOn_pair_of t hb, targetFactorOn_pair_of t' hb', ← hT]
   have e1 : s (G.vtx (G.pair l)) = s' (G.vtx (G.pair l)) := by
     have : G.vtx (G.pair l) = x := S.lx
