@@ -467,6 +467,18 @@ GE.E11w3a | DISFact.GE.fermionOrderSign_catEarsVertexRightFG | FermionOrderCatEa
 GE.E11w4 | DISFact.GE.legChains_catEarsCtCurrentLeftFG | FermionOrderCatEars.lean:120 | The two open chains of `catEarsCtCurrentLeftFG`
 GE.E11w5 | DISFact.GE.legChains_catEarsCtCurrentRightFG | FermionOrderCatEars.lean:141 | The two open chains of `catEarsCtCurrentRightFG`
 GE.E11u | DISFact.GE.targetFactor_unrelabel_of_complete | FermionOrderRelabel.lean:20 | The target factor of a base term does not depend on the labelling (Q-IDFERM (a))
+GE.E11h3 | DISFact.GE.signNext_spec | FermionOrderWellFormed.lean:10 | What a step to a unique next half-edge says
+GE.E11h4 | DISFact.GE.signNext_eq_some | FermionOrderWellFormed.lean:32 | The next half-edge from a unique candidate
+GE.E11p | DISFact.GE.signIter | FermionOrderWellFormed.lean:54 | The half-edge after exactly `n` steps, if the chain is that long
+GE.E11p1 | DISFact.GE.signIter_succ | FermionOrderWellFormed.lean:59 | The last step taken last
+GE.E11p2 | DISFact.GE.signEnd_spec | FermionOrderWellFormed.lean:72 | The chain end is reached after some number of steps, and the chain stops ther...
+GE.E11s2 | DISFact.GE.legChainsComplete_of_steps | FermionOrderWellFormed.lean:88 | Chains cover the quark legs when every quark line ending off the target has a...
+GE.E11s3 | DISFact.GE.quark_slots_of_wellFormed | FermionOrderWellFormed.lean:230 | Off the target and the PDF operators, a vertex of a well-formed graph has as...
+GE.E11s4 | DISFact.GE.legChainsComplete_of_wellFormed | FermionOrderWellFormed.lean:258 | Chains cover the quark legs of a well-formed graph with one target, if every...
+GE.E11s5 | DISFact.GE.legChainsComplete_of_isDISBase | FermionOrderWellFormed.lean:335 | The chains cover the quark legs of every graph with the clauses [G.20d] of a...
+GE.E11s6 | DISFact.GE.legChainsComplete_of_isPDF | FermionOrderWellFormed.lean:347 | The chains cover the quark legs of every PDF graph [G.21]
+GE.E11u1 | DISFact.GE.targetFactor_unrelabel_of_isDISBase | FermionOrderWellFormed.lean:397 | [GE.E11u] for DIS graphs
+GE.E11u2 | DISFact.GE.targetFactor_unrelabel_of_isPDF | FermionOrderWellFormed.lean:406 | [GE.E11u] for PDF graphs
 P4.h11.c1.p1 | DISFact.GE.ltFlip | FlatParity.lean:18 | `l̸_T → −l̸_T` in one term of a flat line
 P4.h11.c1.p2 | DISFact.GE.flipLT | FlatParity.lean:22 | `l̸_T → −l̸_T` in a flat line
 P4.h11.c1.p3 | DISFact.GE.ltCount_append | FlatParity.lean:26 | The number of `l̸_T` is additive

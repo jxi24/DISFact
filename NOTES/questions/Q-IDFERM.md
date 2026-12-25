@@ -46,5 +46,5 @@
   - The graph above at `f = g`: sign `−1`, after the exchange of the two left labels `+1` ([GE.E11v5]).
   - For three or more target legs `targetFactor` of a base term does not depend on the labelling ([GE.E11u]), also for legs with
     equal keys, under the hypothesis `LegChainsComplete` [GE.E11s]: every quark leg starts and every antiquark leg ends exactly
-    one chain. Deriving it from `IsDISBase` and `IsPDF` is not in the repository yet.
-  - Not covered: Q-CUTSIGN (open), and terms with substitutions or a mapped blob leg (the exchange [GE.E11s1] holds for them too).
+    one chain. It holds for every DIS graph (`IsDISBase`, [GE.E11u1]) and every PDF graph (`IsPDF`, [GE.E11u2]).
+  - Not covered: Q-CUTSIGN (own PR), and terms with substitutions or a mapped blob leg (the exchange [GE.E11s1] holds for them too).

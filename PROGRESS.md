@@ -491,6 +491,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E11w4 | `DISFact.GE.legChains_catEarsCtCurrentLeftFG` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
 | GE.E11w5 | `DISFact.GE.legChains_catEarsCtCurrentRightFG` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
 | GE.E11u | `DISFact.GE.targetFactor_unrelabel_of_complete` | `DISFact/Assembly/FermionOrderRelabel.lean` | theorem | proved | The target factor of a base term does not depend on the labelling |
+| GE.E11h3 | `DISFact.GE.signNext_spec` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved |  |
+| GE.E11h4 | `DISFact.GE.signNext_eq_some` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved |  |
+| GE.E11p | `DISFact.GE.signIter` | `DISFact/Assembly/FermionOrderWellFormed.lean` | def | def |  |
+| GE.E11p1 | `DISFact.GE.signIter_succ` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved |  |
+| GE.E11p2 | `DISFact.GE.signEnd_spec` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved |  |
+| GE.E11s2 | `DISFact.GE.legChainsComplete_of_steps` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved | Chains cover the quark legs |
+| GE.E11s3 | `DISFact.GE.quark_slots_of_wellFormed` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved |  |
+| GE.E11s4 | `DISFact.GE.legChainsComplete_of_wellFormed` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved | Chains cover the quark legs of a well-formed graph |
+| GE.E11s5 | `DISFact.GE.legChainsComplete_of_isDISBase` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved |  |
+| GE.E11s6 | `DISFact.GE.legChainsComplete_of_isPDF` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved |  |
+| GE.E11u1 | `DISFact.GE.targetFactor_unrelabel_of_isDISBase` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved |  |
+| GE.E11u2 | `DISFact.GE.targetFactor_unrelabel_of_isPDF` | `DISFact/Assembly/FermionOrderWellFormed.lean` | theorem | proved |  |
 | P4.h11.c1.p1 | `DISFact.GE.ltFlip` | `DISFact/Assembly/FlatParity.lean` | def | def |  |
 | P4.h11.c1.p2 | `DISFact.GE.flipLT` | `DISFact/Assembly/FlatParity.lean` | def | def |  |
 | P4.h11.c1.p3 | `DISFact.GE.ltCount_append` | `DISFact/Assembly/FlatParity.lean` | theorem | proved |  |

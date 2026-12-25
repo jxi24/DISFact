@@ -367,6 +367,7 @@ import DISFact.Assembly.UVCatEarsRelabelFG
 import DISFact.Assembly.UVCatEarsRelabelPre
 import DISFact.Assembly.FermionOrderCatEars
 import DISFact.Assembly.FermionOrderRelabel
+import DISFact.Assembly.FermionOrderWellFormed
 import DISFact.Assembly.UVCatEarsSplitR0
 import DISFact.Assembly.UVCatEarsSplitR2
 import DISFact.Assembly.UVCatEarsSplitR2Four

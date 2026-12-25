@@ -1,4 +1,4 @@
-- **Q-CUTSIGN: sign of a quark line that crosses the cut and returns. OPEN (raised 2026-12-25, lead agent, while fixing Q-IDFERM).**
+- **Q-CUTSIGN: sign of a quark line that crosses the cut and returns. DECIDED (a), project lead 2026-12-25: own PR after Q-IDFERM (raised the same day by the lead agent).**
   Affects: [GE.E12b] `closedFermionLoops` (exponent in every evaluator, hadronic, PDF and partonic). Found by hand and by
   `scripts/qidferm_check.py`; nothing below is proved in Lean.
 
