@@ -1,3 +1,4 @@
+import DISFact.Assembly.QuarkLoopsRelabel
 import DISFact.Assembly.OrderTwoLadderTop
 import DISFact.Assembly.OrderOneRelabelWilson
 
@@ -195,23 +196,14 @@ theorem eikLinesD_eq_one (t : Term Γ) (H : HardSplit Γ) (η : ℝ)
   refine Finset.prod_eq_one fun h hh => ?_
   rw [if_pos (hc h (by simpa using (Finset.mem_filter.1 hh).2.2))]
 
-/-- **[P4.h11.c2.g7]** No closed fermion loop in any labelling. -/
+/-- **[P4.h11.c2.g7]** No closed fermion loop and no return across the cut [GE.E12b] in any labelling,
+if the quark line crosses the cut in one direction only. -/
 theorem closedFermionLoops_relabel_zero
     (hu : ∀ v f, ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1)
-    (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h) :
-    closedFermionLoops (Γ := Γ.relabel σV σH) = 0 := by
-  have hz : ∀ G : CutGraph nf, (∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) →
-      closedFermionLoops (Γ := G) = 0 := by
-    intro G ha
-    unfold closedFermionLoops
-    rw [List.filter_eq_nil_iff.2 (fun h _ => by simp [ha h])]
-    rfl
-  refine hz _ fun h => ?_
-  obtain ⟨a, rfl⟩ := σH.surjective h
-  erw [walkQuark_unrelabel hu]
-  intro hm
-  obtain ⟨b, hb, he⟩ := List.mem_map.mp hm
-  exact ha a (σH.injective he ▸ hb)
+    (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h) {a : Bool} (hc : noSideStep Γ a = true) :
+    closedFermionLoops (Γ := Γ.relabel σV σH) = 0 :=
+  (closedFermionLoops_relabel σV σH fun v _ f => hu v f).trans
+    (closedFermionLoops_eq_zero_of_oneWay ha hc)
 
 section Route
 
@@ -490,6 +482,7 @@ theorem pdfLadder_pre_eq (k : Kin nf) {ξ : ℝ} (hk : k.pdf = some (ladderParto
     cases anti <;> fin_cases e <;> simp (config := {decide := true}) [Canon.isCut, FieldKind.dual]
   have hF : closedFermionLoops (Γ := (pdfLit f anti).relabel σV σH) = 0 :=
     closedFermionLoops_relabel_zero (fun v g => pdfLit_slots f anti v _) (pdfLit_acyclic f anti)
+      (a := anti) (by cases anti <;> rfl)
   unfold preIntegrandD
   rw [if_pos (by rw [show (Term.base k R).kin = k from rfl, hk]; rfl)]
   unfold pdfPreIntegrandD

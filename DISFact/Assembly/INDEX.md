@@ -1372,32 +1372,32 @@ P4.h11.c2.d7 | DISFact.OrderTwo.pdfKin | OrderTwoLadderPdf.lean:617 | Kinematic 
 P4.h11.c2.v10 | DISFact.OrderTwo.pdfGraphValue_ladder_closed | OrderTwoLadderPdf.lean:625 | The value of the PDF ladder on a labelling as a continued limit of [P4.h11.c2...
 P4.h11.c2.v11 | DISFact.OrderTwo.pdfGraphValue_ladder_relabel_eq | OrderTwoLadderPdf.lean:668 | Two labellings of the PDF ladder have the same value, at every `ε` and for ev...
 P4.h11.c2.v12 | DISFact.OrderTwo.pdfGraphValue_ladder_of_mem | OrderTwoLadderPdf.lean:687 | Relabelling invariance of the PDF ladder , at every `ε`
-P4.h11.c2.g1 | DISFact.GE.gluonReps_eq_inner | OrderTwoLadderPdfPre.lean:23 | Without target gluons every gluon line is an inner one
-P4.h11.c2.g2 | DISFact.GE.pdfMatD_one | OrderTwoLadderPdfPre.lean:35 | The PDF matrix [GE.E32f] with one inner gluon line and no target gluon
-P4.h11.c2.g3 | DISFact.GE.pdfMatD_unrelabel_oneGluon | OrderTwoLadderPdfPre.lean:46 | The PDF matrix [GE.E32f] transports along a relabelling of a graph with one g...
-P4.h11.c2.g4 | DISFact.GE.colorFactorD_unrelabel_pdf | OrderTwoLadderPdfPre.lean:89 | The colour factor [GE.E25] of a PDF graph without Wilson emission transports
-P4.h11.c2.g5 | DISFact.GE.pdfChain_of_walks | OrderTwoLadderPdfPre.lean:118 | The chain [GE.E32] of a PDF graph with a two-leg target, from the two operato...
-P4.h11.c2.g6 | DISFact.GE.eikLinesD_eq_one | OrderTwoLadderPdfPre.lean:192 | Without uncut Wilson lines the eikonal propagators [GE.E32d] are `1`
-P4.h11.c2.g7 | DISFact.GE.closedFermionLoops_relabel_zero | OrderTwoLadderPdfPre.lean:199 | No closed fermion loop in any labelling
-P4.h11.c2.g8 | DISFact.GE.chainElemsD_congr_dir | OrderTwoLadderPdfPre.lean:224 | Chain factors [GE.E24f] at equal line momenta and regulated coefficients
-P4.h11.c2.g9 | DISFact.GE.pdfMatD_congr_dir | OrderTwoLadderPdfPre.lean:237 | The PDF matrix [GE.E32f] at equal line momenta and regulated coefficients
-P4.h11.c2.g10 | DISFact.GE.pdfMatD_neg_dir | OrderTwoLadderPdfPre.lean:255 | The PDF matrix [GE.E32f] with one cut gluon is even in the regulated direction
-P4.h11.c2.d1 | DISFact.OrderTwo.pdfLit | OrderTwoLadderPdfPre.lean:285 | The PDF ladder with its data written out, for the finite checks
-P4.h11.c2.d1a | DISFact.OrderTwo.pdfLit_eq | OrderTwoLadderPdfPre.lean:301 | The literal graph is the PDF ladder
-P4.h11.c2.d2 | DISFact.OrderTwo.pdfEnds | OrderTwoLadderPdfPre.lean:305 | The two pieces of the PDF chain [GE.E32]
-P4.h11.c2.s1 | DISFact.OrderTwo.pdfLit_oneGluonLine | OrderTwoLadderPdfPre.lean:309 | The gluon line of the PDF ladder
-P4.h11.c2.s2 | DISFact.OrderTwo.pdfLit_slots | OrderTwoLadderPdfPre.lean:323 | Each vertex of the PDF ladder carries each species at most once
-P4.h11.c2.s3 | DISFact.OrderTwo.pdfLit_colourSlots | OrderTwoLadderPdfPre.lean:330 | The operator vertices of the PDF ladder carry one Wilson end and one parton
-P4.h11.c2.s4 | DISFact.OrderTwo.pdfLit_colour | OrderTwoLadderPdfPre.lean:346 | The line colour factors of the PDF ladder are symmetric
-P4.h11.c2.s5 | DISFact.OrderTwo.pdfLit_walks | OrderTwoLadderPdfPre.lean:352 | The walks [GE.E12a] of the PDF ladder
-P4.h11.c2.s6 | DISFact.OrderTwo.pdfLit_acyclic | OrderTwoLadderPdfPre.lean:359 | No quark walk of the PDF ladder is closed
-P4.h11.c2.s7 | DISFact.OrderTwo.pdfLit_verts | OrderTwoLadderPdfPre.lean:364 | Vertices and signs along the two pieces of the chain
-P4.h11.c2.s8 | DISFact.OrderTwo.pdfLit_starts | OrderTwoLadderPdfPre.lean:374 | The quark legs from which the two pieces start
-P4.h11.c2.s9 | DISFact.OrderTwo.pdfLit_kinds | OrderTwoLadderPdfPre.lean:385 | The kinds of the vertices of the PDF ladder
-P4.h11.c2.s10 | DISFact.OrderTwo.pdfChain_ladder_relabel | OrderTwoLadderPdfPre.lean:399 | The chain [GE.E32] of a labelling of the PDF ladder
-P4.h11.c2.s11 | DISFact.OrderTwo.pdfLadder_pre_eq | OrderTwoLadderPdfPre.lean:461 | The pre-integrand [GE.E26a] of a labelling of the PDF ladder, term by term
-P4.h11.c2.s12 | DISFact.OrderTwo.pdfLadder_pre_unrelabel | OrderTwoLadderPdfPre.lean:503 | The pre-integrand of the PDF ladder transports along a relabelling
-P4.h11.c2.s13 | DISFact.OrderTwo.pdfLadder_pre_congr | OrderTwoLadderPdfPre.lean:543 | The pre-integrand of the PDF ladder depends on the line momenta only , not on...
+P4.h11.c2.g1 | DISFact.GE.gluonReps_eq_inner | OrderTwoLadderPdfPre.lean:24 | Without target gluons every gluon line is an inner one
+P4.h11.c2.g2 | DISFact.GE.pdfMatD_one | OrderTwoLadderPdfPre.lean:36 | The PDF matrix [GE.E32f] with one inner gluon line and no target gluon
+P4.h11.c2.g3 | DISFact.GE.pdfMatD_unrelabel_oneGluon | OrderTwoLadderPdfPre.lean:47 | The PDF matrix [GE.E32f] transports along a relabelling of a graph with one g...
+P4.h11.c2.g4 | DISFact.GE.colorFactorD_unrelabel_pdf | OrderTwoLadderPdfPre.lean:90 | The colour factor [GE.E25] of a PDF graph without Wilson emission transports
+P4.h11.c2.g5 | DISFact.GE.pdfChain_of_walks | OrderTwoLadderPdfPre.lean:119 | The chain [GE.E32] of a PDF graph with a two-leg target, from the two operato...
+P4.h11.c2.g6 | DISFact.GE.eikLinesD_eq_one | OrderTwoLadderPdfPre.lean:193 | Without uncut Wilson lines the eikonal propagators [GE.E32d] are `1`
+P4.h11.c2.g7 | DISFact.GE.closedFermionLoops_relabel_zero | OrderTwoLadderPdfPre.lean:201 | No closed fermion loop and no return across the cut [GE.E12b] in any labellin...
+P4.h11.c2.g8 | DISFact.GE.chainElemsD_congr_dir | OrderTwoLadderPdfPre.lean:216 | Chain factors [GE.E24f] at equal line momenta and regulated coefficients
+P4.h11.c2.g9 | DISFact.GE.pdfMatD_congr_dir | OrderTwoLadderPdfPre.lean:229 | The PDF matrix [GE.E32f] at equal line momenta and regulated coefficients
+P4.h11.c2.g10 | DISFact.GE.pdfMatD_neg_dir | OrderTwoLadderPdfPre.lean:247 | The PDF matrix [GE.E32f] with one cut gluon is even in the regulated direction
+P4.h11.c2.d1 | DISFact.OrderTwo.pdfLit | OrderTwoLadderPdfPre.lean:277 | The PDF ladder with its data written out, for the finite checks
+P4.h11.c2.d1a | DISFact.OrderTwo.pdfLit_eq | OrderTwoLadderPdfPre.lean:293 | The literal graph is the PDF ladder
+P4.h11.c2.d2 | DISFact.OrderTwo.pdfEnds | OrderTwoLadderPdfPre.lean:297 | The two pieces of the PDF chain [GE.E32]
+P4.h11.c2.s1 | DISFact.OrderTwo.pdfLit_oneGluonLine | OrderTwoLadderPdfPre.lean:301 | The gluon line of the PDF ladder
+P4.h11.c2.s2 | DISFact.OrderTwo.pdfLit_slots | OrderTwoLadderPdfPre.lean:315 | Each vertex of the PDF ladder carries each species at most once
+P4.h11.c2.s3 | DISFact.OrderTwo.pdfLit_colourSlots | OrderTwoLadderPdfPre.lean:322 | The operator vertices of the PDF ladder carry one Wilson end and one parton
+P4.h11.c2.s4 | DISFact.OrderTwo.pdfLit_colour | OrderTwoLadderPdfPre.lean:338 | The line colour factors of the PDF ladder are symmetric
+P4.h11.c2.s5 | DISFact.OrderTwo.pdfLit_walks | OrderTwoLadderPdfPre.lean:344 | The walks [GE.E12a] of the PDF ladder
+P4.h11.c2.s6 | DISFact.OrderTwo.pdfLit_acyclic | OrderTwoLadderPdfPre.lean:351 | No quark walk of the PDF ladder is closed
+P4.h11.c2.s7 | DISFact.OrderTwo.pdfLit_verts | OrderTwoLadderPdfPre.lean:356 | Vertices and signs along the two pieces of the chain
+P4.h11.c2.s8 | DISFact.OrderTwo.pdfLit_starts | OrderTwoLadderPdfPre.lean:366 | The quark legs from which the two pieces start
+P4.h11.c2.s9 | DISFact.OrderTwo.pdfLit_kinds | OrderTwoLadderPdfPre.lean:377 | The kinds of the vertices of the PDF ladder
+P4.h11.c2.s10 | DISFact.OrderTwo.pdfChain_ladder_relabel | OrderTwoLadderPdfPre.lean:391 | The chain [GE.E32] of a labelling of the PDF ladder
+P4.h11.c2.s11 | DISFact.OrderTwo.pdfLadder_pre_eq | OrderTwoLadderPdfPre.lean:453 | The pre-integrand [GE.E26a] of a labelling of the PDF ladder, term by term
+P4.h11.c2.s12 | DISFact.OrderTwo.pdfLadder_pre_unrelabel | OrderTwoLadderPdfPre.lean:496 | The pre-integrand of the PDF ladder transports along a relabelling
+P4.h11.c2.s13 | DISFact.OrderTwo.pdfLadder_pre_congr | OrderTwoLadderPdfPre.lean:536 | The pre-integrand of the PDF ladder depends on the line momenta only , not on...
 P4.h11.c3.a | DISFact.OrderTwo.limCont_const_mul | OrderTwoLadderReduce.lean:22 | The continued limit [P0.d41] of a constant multiple; the constant may be `0`
 P4.h11.c3.b | DISFact.OrderTwo.ladder_ctCoeff | OrderTwoLadderReduce.lean:35 | The ladder and the PDF ladder have no counterterm vertex
 P4.h11.c3.c | DISFact.OrderTwo.ladder_gPower_eq | OrderTwoLadderReduce.lean:49 | Both graphs have the coupling of order two
