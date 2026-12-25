@@ -447,6 +447,129 @@ P0.F1d | DISFact.DR.hasDerivAt_feynDen | FeynmanParam.lean:37 | Derivative of th
 P0.F1e | DISFact.DR.hasDerivAt_feynPrim | FeynmanParam.lean:48 | Antiderivative
 P0.F1f | DISFact.DR.continuousOn_feynIntegrand | FeynmanParam.lean:63 | The integrand `1/(x A + (1 − x) B)²` is continuous on `[0, 1]`
 P0.F1 | DISFact.DR.feynman_two | FeynmanParam.lean:74 | Two-denominator Feynman parametrization (Peskin–Schroeder (A.40))
+P0a.4.0 | DISFact.DR.weightedLift | LebesgueProof.lean:21 | Weighted lift `(v, ρ) ↦ ρ^{s−r−1} f(v, ρ)` on `ℝʳ × ℝ`
+P0a.4.1a | DISFact.DR.norm_cpow_mul_le_add | LebesgueProof.lean:27 | Pointwise interpolation of power weights
+P0a.4.1 | DISFact.DR.integrable_cpow_mul_of_le | LebesgueProof.lean:45 | Interpolation of power weights
+P0a.4.1b | DISFact.DR.weightedLift_eq | LebesgueProof.lean:65 | The weighted lift with exponent `s − (r + 1)`
+P0a.4.2 | DISFact.DR.analyticAt_pieceIntegral_of_weighted | LebesgueProof.lean:73 | A piece integral is analytic where the weighted lift is integrable
+P0a.4.3 | DISFact.DR.integrableOn_weightedLift_natCast | LebesgueProof.lean:129 | The integrable lift gives the weighted lift at `σ = r + m`
+P0a.4.5a | DISFact.DR.measurable_list_prod_uncurry | LebesgueProof.lean:174 | Lists of measurable factors
+P0a.4.5b | DISFact.DR.measurable_uncurry_of_mem_wilsonGen | LebesgueProof.lean:186 | Generators are jointly measurable
+P0a.4.5c | DISFact.DR.measurable_uncurry_of_mem_admissible | LebesgueProof.lean:212 | Admissible integrands are jointly measurable (span induction from [P0a.4.5b])
+P0a.4.3' | DISFact.DR.integrableOn_weightedLift_of_mem_admissible | LebesgueProof.lean:223 | [P0a.4.3] for admissible integrands
+P0a.4.61a | DISFact.DR.infHom_eq_zero_of_ray | LebesgueProofCrit.lean:25 | Critical terms vanish along an integrable ray
+P0a.4.61b | DISFact.DR.infHom_ae_eq_zero | LebesgueProofCrit.lean:71 | Critical terms vanish almost everywhere on `ℝʳ × ℝᵐ` when the lift is integra...
+P0a.4.61c | DISFact.DR.infHom_eq_zero_on_ball | LebesgueProofCrit.lean:161 | Identity theorem step
+P0a.4.61d | DISFact.DR.exists_gap | LebesgueProofCrit.lean:186 | The gap above the critical degree
+P0a.4.61 | DISFact.DR.exists_infDecay | LebesgueProofCrit.lean:207 | Integrable lift implies decay beyond the critical order (step B3)
+P0a.4.60 | DISFact.DR.InfDecay | LebesgueProofDecay.lean:19 | Decay of order `a` at infinity
+P0a.4.9a | DISFact.DR.radialTail | LebesgueProofIR.lean:24 | Radial tail of a profile in dimension `x`
+P0a.4.9b | DISFact.DR.re_add_pos_of_cutoffOrder_le | LebesgueProofIR.lean:29 | The cutoff order exceeds `−Re x`
+P0a.4.9c | DISFact.DR.radialDRAny_eq_integral_add_tail | LebesgueProofIR.lean:38 | Splitting the radial continuation at `ρ = 1`
+P0a.4.9d | DISFact.DR.TailContinues | LebesgueProofIR.lean:49 | Tail continuation over `A` from `H`
+P0a.4.9e | DISFact.DR.TailContinues.mono | LebesgueProofIR.lean:57 | A tail continuation from `H` is one from every `H' ⊆ H`
+P0a.4.9f | DISFact.DR.norm_cpow_mul_le_of_le_one | LebesgueProofIR.lean:64 | One-sided power bound on `(0, 1]`
+P0a.4.9g | DISFact.DR.integrable_cpow_mul_of_ge | LebesgueProofIR.lean:74 | One-sided interpolation on `(0, 1]`
+P0a.4.35a | DISFact.DR.setIntegral_prod_volume | LebesgueProofIR.lean:94 | Fubini on `A × I` for functions on `ℝʳ × ℝ`
+P0a.4.35b | DISFact.DR.integrableOn_weightedLift_Ioc | LebesgueProofIR.lean:107 | If the weighted lift is integrable on `A × (0, 1]` at `σ₁`, it is integrable...
+P0a.4.35c | DISFact.DR.analyticAt_lowPart | LebesgueProofIR.lean:117 | If the weighted lift is integrable on `A × (0, 1]` at `σ₁`, the part `ρ ≤ 1`...
+P0a.4.35 | DISFact.DR.pieceIntegral_eq_add_of_tail | LebesgueProofIR.lean:148 | The piece splits at `ρ = 1`
+P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:172 | Tail regularity of admissible integrands
+P0a.4.40 | DISFact.DR.infDomain | LebesgueProofInf.lean:23 | Domain of the expansion at infinity
+P0a.4.40a | DISFact.DR.infSize | LebesgueProofInf.lean:27 | Size `√(‖v‖² + ‖u‖)`, of degree one under `(v, u) ↦ (t v, t² u)`
+P0a.4.40b | DISFact.DR.infSize_sq | LebesgueProofInf.lean:33 | The square of the size
+P0a.4.40c | DISFact.DR.norm_le_infSize | LebesgueProofInf.lean:37 | `‖v‖` is at most the size
+P0a.4.40d | DISFact.DR.infSize_pos | LebesgueProofInf.lean:41 | The size is positive on the domain
+P0a.4.40e | DISFact.DR.infSize_smul | LebesgueProofInf.lean:50 | The size has degree one
+P0a.4.40f | DISFact.DR.smul_mem_infDomain | LebesgueProofInf.lean:57 | The domain is invariant under `(v, u) ↦ (t v, t² u)`, `t > 0`
+P0a.4.40g | DISFact.DR.mem_infDomain_of_norm_lt | LebesgueProofInf.lean:76 | Points with complex `u`, `‖u‖ < ‖v‖² / 4`, are in the domain
+P0a.4.40h | DISFact.DR.infSize_sq_le_re | LebesgueProofInf.lean:85 | `Re(‖v‖² + u) ≥ n² / 2` on the domain
+P0a.4.41 | DISFact.DR.InfHom | LebesgueProofInf.lean:100 | Homogeneous terms of degree `d ∈ ℂ` (a submodule)
+P0a.4.41a | DISFact.DR.infHom_mul | LebesgueProofInf.lean:124 | Degrees add under products
+P0a.4.41b | DISFact.DR.infHom_one | LebesgueProofInf.lean:138 | Constants have degree zero
+P0a.4.42 | DISFact.DR.InfPoly | LebesgueProofInf.lean:143 | Finite sums of homogeneous terms
+P0a.4.42a | DISFact.DR.infPoly_exists_sum | LebesgueProofInf.lean:146 | Merged form
+P0a.4.42b | DISFact.DR.infPoly_of_infHom | LebesgueProofInf.lean:153 | A homogeneous term is a finite sum of such
+P0a.4.42c | DISFact.DR.infPoly_mul | LebesgueProofInf.lean:157 | Finite sums of homogeneous terms are closed under products
+P0a.4.42d | DISFact.DR.infPoly_pow | LebesgueProofInf.lean:166 | … and under powers
+P0a.4.42e | DISFact.DR.infPoly_bound | LebesgueProofInf.lean:173 | Polynomial bound on the domain for `n ≥ 1`
+P0a.4.43 | DISFact.DR.InfRegular | LebesgueProofInf.lean:194 | Integrands with a homogeneous expansion at infinity
+P0a.4.44 | DISFact.DR.infRegular_zero | LebesgueProofInf.lean:203 | The zero integrand is in the class
+P0a.4.45 | DISFact.DR.infRegular_one | LebesgueProofInf.lean:208 | The constant integrand `1` is in the class
+P0a.4.46 | DISFact.DR.InfRegular.add_smul | LebesgueProofInf.lean:213 | The class is closed under `f, g ↦ c f + g`
+P0a.4.47 | DISFact.DR.InfRegular.mul | LebesgueProofInf.lean:235 | The class is closed under products
+P0a.4.48 | DISFact.DR.infRegular_list_prod | LebesgueProofInf.lean:284 | The class is closed under finite products
+P0a.4.49 | DISFact.DR.infHom_cpow | LebesgueProofInfGen.lean:22 | `Q^e`, `Q = ‖v‖² + u`, is homogeneous of degree `2e`
+P0a.4.49a | DISFact.DR.infHom_linear | LebesgueProofInfGen.lean:72 | A real linear form in `v` is homogeneous of degree one
+P0a.4.49b | DISFact.DR.infPoly_ratio | LebesgueProofInfGen.lean:80 | `w = (ℓ(v) + m) / (a Q)` is a finite sum of homogeneous terms
+P0a.4.50 | DISFact.DR.le_re_base | LebesgueProofInfGen.lean:92 | Growth of the base
+P0a.4.50a | DISFact.DR.re_base_pos | LebesgueProofInfGen.lean:111 | The base has positive real part for `‖v‖` large, `‖u‖ < ‖v‖² / 4`
+P0a.4.51 | DISFact.DR.base_eq | LebesgueProofInfGen.lean:123 | `‖c (v + p) + q‖² + (c ρ)² + μ = a Q + ℓ(v) + m` with `a = c²`, `ℓ(v) = 2c ⟨c...
+P0a.4.52 | DISFact.DR.infRegular_gaussian | LebesgueProofInfGen.lean:136 | The translated, rescaled Gaussian is in the class (no terms)
+P0a.4.53 | DISFact.DR.exists_taylor_one_add_cpow | LebesgueProofInfGen.lean:163 | Taylor expansion of `(1 + w)^{−b}` to order `K`, for small `w`
+P0a.4.53a | DISFact.DR.base_cpow_split | LebesgueProofInfGen.lean:179 | Splitting of the power
+P0a.4.54 | DISFact.DR.infRegular_propagatorC_factor | LebesgueProofInfGen.lean:189 | One propagator factor is in the class , any complex mass and power
+P0a.4.54a | DISFact.DR.infRegular_propagatorProductC | LebesgueProofInfGen.lean:275 | Complex-mass propagator products are in the class
+P0a.4.54b | DISFact.DR.infRegular_of_mem_wilsonGen | LebesgueProofInfGen.lean:283 | The generators are in the class
+P0a.4.55 | DISFact.DR.infRegular_of_mem_admissible | LebesgueProofInfGen.lean:293 | Admissible integrands have a homogeneous expansion at infinity
+P0a.4.32 | DISFact.DR.tendsto_nhdsNE_of_tendsto_comp | LebesgueProofLimit.lean:27 | A limit along a path is a punctured limit
+P0a.4.32a | DISFact.DR.tendsto_ofReal_nhdsGT | LebesgueProofLimit.lean:38 | The real ray from the right into `σ`
+P0a.4.32b | DISFact.DR.tendsto_ofReal_nhdsLT | LebesgueProofLimit.lean:45 | The real ray from the left into `σ`
+P0a.4.32c | DISFact.DR.eventually_eq_of_codiscreteWithin | LebesgueProofLimit.lean:54 | Identity theorem up to a boundary point
+P0a.4.33a | DISFact.DR.integrableOn_weightedLift_of_bound | LebesgueProofLimit.lean:69 | The weighted lift is integrable where it has an integrable bound
+P0a.4.33 | DISFact.DR.tendsto_sphereArea_mul_setIntegral | LebesgueProofLimit.lean:80 | Dominated convergence in the dimension
+P0a.4.33b | DISFact.DR.norm_cpow_mul_le_of_one_le | LebesgueProofLimit.lean:100 | One-sided power bound on `[1, ∞)`
+P0a.4.34 | DISFact.DR.uvPart_eq_integral | LebesgueProofLimit.lean:111 | Where `r^{s−1} f` is integrable on `(ρ, ∞)`, the continued UV piece is the in...
+P0a.4.34a | DISFact.DR.radialTail_eq_integral | LebesgueProofLimit.lean:124 | The radial tail is the literal integral over `(1, ∞)` where that converges
+P0a.4.36 | DISFact.DR.integral_tail_eq | LebesgueProofLimit.lean:133 | The tail part of a piece where it converges
+P0a.4.36a | DISFact.DR.pieceIntegral_eq_setIntegral | LebesgueProofLimit.lean:149 | A piece where the weighted lift is integrable is the literal integral `sphere...
+P0a.4.37 | DISFact.DR.tendsto_of_continuesPiece_rightHalf | LebesgueProofLimit.lean:167 | Limit of the ball piece, without a margin
+P0a.4.38 | DISFact.DR.tendsto_of_continuesPiece_leftHalf | LebesgueProofLimit.lean:227 | Limit of the outer piece from the left
+P0a.4.39a | DISFact.DR.splitDR_apply_of_tendsto | LebesgueProofLimit.lean:266 | The regulated value from punctured limits
+P0a.4.39b | DISFact.DR.StableRadius.mono | LebesgueProofLimit.lean:280 | Every radius beyond a stable radius is stable
+P0a.4.39 | DISFact.DR.radialDimReg_eq_lebesgue_of_outer | LebesgueProofLimit.lean:290 | Agreement with Lebesgue integration from the outer piece alone
+P0a.4.29a | DISFact.DR.norm_intervalIntegral_exp_mul_I_le | LebesgueProofMargin.lean:20 | Oscillating exponentials have bounded primitives
+P0a.4.29 | DISFact.DR.coeff_eq_zero_of_integrableOn_trigPoly | LebesgueProofMargin.lean:38 | A trigonometric polynomial integrable on a half-line vanishes
+P0a.4.30 | DISFact.DR.coeff_eq_zero_of_integrableOn_expPoly | LebesgueProofMargin.lean:101 | One-dimensional margin (rung 10.2, exponential variable)
+P0a.4.31 | DISFact.DR.lintegral_eq_lintegral_toSphere | LebesgueProofMargin.lean:211 | Polar coordinates for non-radial functions (rung 10.1)
+P0a.4.71a | DISFact.DR.tayC | LebesgueProofOuter.lean:27 | The `j`-th Taylor coefficient of `g` at `0`
+P0a.4.71b | DISFact.DR.taylor_bounds | LebesgueProofOuter.lean:32 | Cauchy estimates
+P0a.4.71c | DISFact.DR.TaylorDecay | LebesgueProofOuter.lean:73 | Taylor data of decay `a`
+P0a.4.71d | DISFact.DR.InfDecay.exists_taylorDecay | LebesgueProofOuter.lean:83 | Decay at infinity gives Taylor data
+P0a.4.72 | DISFact.DR.TaylorDecay.aemeasurable | LebesgueProofOuter.lean:116 | The Taylor coefficients are a.e
+P0a.4.73a | DISFact.DR.integrableOn_norm_rpow_compl_ball | LebesgueProofOuter.lean:152 | `‖v‖^{−p}` is integrable over `|v| ≥ R` for `p > r`, `R ≥ 1`
+P0a.4.73b | DISFact.DR.radMaj | LebesgueProofOuter.lean:169 | The radial majorant
+P0a.4.73c | DISFact.DR.integrableOn_radMaj | LebesgueProofOuter.lean:172 | The radial majorant is integrable on `(0, ∞)` for `e > −1 > e'`
+P0a.4.73d | DISFact.DR.analyticAt_integral_cpow_mul | LebesgueProofOuter.lean:186 | Power-weighted integrals are analytic in the exponent
+P0a.4.74 | DISFact.DR.outerRem | LebesgueProofOuter.lean:213 | `f` minus its Taylor polynomial of order `K` on `ρ ≤ ‖v‖/4`
+P0a.4.74a | DISFact.DR.outerRem_zero | LebesgueProofOuter.lean:218 | Order `0` subtracts nothing
+P0a.4.75a | DISFact.DR.norm_weighted_outerRem_le | LebesgueProofOuter.lean:224 | Separated bound for the weighted subtracted integrand, `δ = (a − σ)/2`
+P0a.4.75 | DISFact.DR.TaylorDecay.integrableOn_outerRem | LebesgueProofOuter.lean:282 | The weighted lift of the subtracted integrand is integrable over `|v| ≥ R`, `...
+P0a.4.76 | DISFact.DR.TaylorDecay.integrableOn_coeff | LebesgueProofOuter.lean:329 | The coefficient integrand `(‖v‖/4)^{σ−(r−2j)} cⱼ(v)` is integrable over `|v|...
+P0a.4.77 | DISFact.DR.radialDRAny_eq_outerRem | LebesgueProofOuter.lean:356 | The radial continuation at a point of the outer region
+P0a.4.77a | DISFact.DR.transverseDR_eq_outerRem | LebesgueProofOuter.lean:442 | [P0a.4.77] for the transverse continuation in dimension `s − r`
+P0a.4.78 | DISFact.DR.TaylorDecay.outerPiece | LebesgueProofOuter.lean:464 | The outer piece on `Re s < a`
+P0a.4.70 | DISFact.DR.exists_outer_of_infDecay | LebesgueProofOuter.lean:547 | The outer piece of an integrand that decays at infinity
+P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofOuter.lean:588 | (UV) Outer piece near `r + m`
+P0a.4.13 | DISFact.DR.TailExp | LebesgueProofTail.lean:26 | Uniform tail expansion of order `N` on `A`
+P0a.4.13a | DISFact.DR.TailRegular | LebesgueProofTail.lean:45 | Tail regular on `A`
+P0a.4.13b | DISFact.DR.tailRegular_zero | LebesgueProofTail.lean:51 | The zero integrand is tail regular
+P0a.4.13c | DISFact.DR.TailRegular.add_smul | LebesgueProofTail.lean:56 | Tail regularity is closed under `f, g ↦ c f + g`
+P0a.4.13d | DISFact.DR.powerSum_ofFn | LebesgueProofTail.lean:93 | A power sum of a list of functions of the index
+P0a.4.13e | DISFact.DR.powerSumIntegral_ofFn_one | LebesgueProofTail.lean:98 | The closed-form integral of such a power sum at `ρ₀ = 1`
+P0a.4.14 | DISFact.DR.tailExp_integral | LebesgueProofTail.lean:107 | Tail part of one order
+P0a.4.15 | DISFact.DR.tailPiece_of_tailRegular | LebesgueProofTail.lean:208 | Tail parts of tail-regular integrands are meromorphic on `ℂ`
+P0a.4.16 | DISFact.DR.tailRegular_gaussian | LebesgueProofTail.lean:249 | Rescaled, translated Gaussians are tail regular on every set (no terms
+P0a.4.21 | DISFact.DR.TailExp.polyBound | LebesgueProofTail.lean:281 | Tail expansions give polynomial bounds
+P0a.4.22 | DISFact.DR.tailRegular_one | LebesgueProofTail.lean:317 | The constant `1` is tail regular
+P0a.4.23 | DISFact.DR.TailRegular.mul | LebesgueProofTail.lean:323 | Tail regularity is closed under products
+P0a.4.24 | DISFact.DR.tailRegular_list_prod | LebesgueProofTail.lean:377 | Finite products of tail-regular integrands are tail regular
+P0a.4.25 | DISFact.DR.tailExp_of_eventually | LebesgueProofTail.lean:389 | Tail expansions on balls from an expansion at large `ρ`
+P0a.4.26 | DISFact.DR.tailRegular_propagatorC_factor | LebesgueProofTail.lean:438 | One rescaled, translated complex-mass propagator power is tail regular on balls
+P0a.4.18 | DISFact.DR.tailRegular_propagatorProductC | LebesgueProofTail.lean:557 | Complex-mass propagator products are tail regular on balls
+P0a.4.17 | DISFact.DR.tailRegular_propagatorProduct | LebesgueProofTail.lean:573 | Real-mass propagator products are tail regular on balls
+P0a.4.19 | DISFact.DR.tailRegular_of_mem_wilsonGen | LebesgueProofTail.lean:582 | Generators are tail regular on balls
+P0a.4.20 | DISFact.DR.tailRegular_of_mem_admissible | LebesgueProofTail.lean:591 | Admissible integrands are tail regular on balls (span induction)
 P0.d40 | DISFact.DR.IsLimCont | LimitCont.lean:22 | `G` continues the `η → 0⁺` limit of `v` to the ball of radius `r` around `0`
 P0.d41 | DISFact.DR.limCont | LimitCont.lean:29 | The continued limit (B102 (E), project lead 2026-12-22)
 P0.d40a | DISFact.DR.IsLimCont.eq | LimitCont.lean:34 | Uniqueness
@@ -473,15 +596,15 @@ P0.M4 | DISFact.DR.euclidean_scalar | MasterIntegrals.lean:218 | Euclidean scala
 P0.M5 | DISFact.DR.euclidean_l2 | MasterIntegrals.lean:233 | Euclidean master formula with an `ℓ_E²` numerator (Peskin–Schroeder (A.45) af...
 P0.M6 | DISFact.DR.euclidean_l4 | MasterIntegrals.lean:253 | Euclidean master formula with an `(ℓ_E²)²` numerator (Peskin–Schroeder (A.47)...
 P0.M8 | DISFact.DR.DimReg.WilsonAxioms.shift_propagator | MasterIntegrals.lean:277 | Completing the square (shift `ℓ → ℓ + x p`)
-P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:43 | Gaussian generators are good (#43)
-P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:53 | Massive complex-mass generators are good (#44)
-P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:61 | Massive real-mass generators are good (#44)
-P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:78 | Massless bubble, convergent-strip case (#45)
-P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:96 | Every complex-mass generator is good (#46)
-P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:106 | Every real-mass generator is good (#46)
-P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:118 | [TODO-def] Massless bubble
-P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:131 | [TODO-def] The radial construction obeys Wilson's axioms
-P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:145 | [TODO-def] Agreement with Lebesgue integration at integer dimension
+P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:44 | Gaussian generators are good (#43)
+P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:54 | Massive complex-mass generators are good (#44)
+P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:62 | Massive real-mass generators are good (#44)
+P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:79 | Massless bubble, convergent-strip case (#45)
+P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:97 | Every complex-mass generator is good (#46)
+P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:107 | Every real-mass generator is good (#46)
+P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:119 | [TODO-def] Massless bubble
+P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:132 | [TODO-def] The radial construction obeys Wilson's axioms
+P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:146 | Agreement with Lebesgue integration at integer dimension
 P0.d1 | DISFact.DR.sphereArea | Radial.lean:19 | Area of the unit sphere in complex dimension `s`
 P0.d2 | DISFact.DR.radialIntegral | Radial.lean:23 | Radial integral `∫₀^∞ r^{s−1} f(r) dr` (Lebesgue integral; Mathlib's junk val...
 P0.d3 | DISFact.DR.propagatorClosedForm | Radial.lean:28 | Closed form of the propagator radial integral `M^{s−2b} Γ(s/2) Γ(b − s/2) / (...

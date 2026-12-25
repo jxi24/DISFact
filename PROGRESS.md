@@ -543,9 +543,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.z16 | `DISFact.HardKernelReal.struckCt_ctCutRightG` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z14 | `DISFact.HardKernelReal.ctCutLeft_isDIS` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z14 | `DISFact.HardKernelReal.ctCutRightG_isDIS` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z11a | `DISFact.HardKernelReal.endpoint_ctCurrentLeft` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z11 | `DISFact.HardKernelReal.disOneLoop_ctCurrentLeft` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The left current counterterm |
+| P4.h13.z12a | `DISFact.HardKernelReal.endpoint_ctCurrentRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z12 | `DISFact.HardKernelReal.disOneLoop_ctCurrentRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The right current counterterm |
+| P4.h13.z18a | `DISFact.HardKernelReal.endpoint_ctCutLeft` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z18 | `DISFact.HardKernelReal.disOneLoop_ctCutLeft` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The cut-line `ctQuark` left of the cut |
+| P4.h13.z16a | `DISFact.HardKernelReal.coeff_two_six_ctCutRightG` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z19a | `DISFact.HardKernelReal.endpoint_ctCutRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z19 | `DISFact.HardKernelReal.disOneLoop_ctCutRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The cut-line `ctQuark` right of the cut |
 | P4.h14.a1 | `DISFact.norm_plusTest_le` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved |  |
 | P4.h14.a2 | `DISFact.tendsto_conv_of_dominated` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved | Limit of a kernel against a Hölder function |
@@ -553,6 +558,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h14.c2 | `DISFact.nloQuarkF2` | `DISFact/Assembly/HardKernelLimit.lean` | def | def | Textbook MS-bar quark coefficient of `F₂/x` |
 | P4.h14.c3 | `DISFact.integrableOn_log_one_sub` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved |  |
 | P4.h14.c4 | `DISFact.nloQuarkF2_regular` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved |  |
+| P4.h13.y3 | `DISFact.HardKernelReal.seG` | `DISFact/Assembly/HardKernelOneCut.lean` | abbrev | def |  |
+| P4.h13.y4 | `DISFact.HardKernelReal.skel_no_leg` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y5 | `DISFact.HardKernelReal.IsVirt` | `DISFact/Assembly/HardKernelOneCut.lean` | def | def |  |
+| P4.h13.y5 | `DISFact.HardKernelReal.cutCount_shape_one` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved | Finite check |
+| P4.h13.y6 | `DISFact.HardKernelReal.graph_virt` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y7 | `DISFact.HardKernelReal.mem_virt_of_skel` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y8 | `DISFact.HardKernelReal.mem_labellings_oneCut` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved | One-cut graphs of a quark target with an open chain and no counterterm |
+| P4.h13.y9 | `DISFact.HardKernelReal.struckCt_eq_none` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y9 | `DISFact.HardKernelReal.disCutCt_eq_zero` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y10 | `DISFact.HardKernelReal.endpointRegAny_zero'` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y11 | `DISFact.HardKernelReal.disEndpoint_eq_zero` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y12 | `DISFact.HardKernelReal.disOneLoop_oneCut_eq_zero` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y13 | `DISFact.HardKernelReal.se_same` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y14 | `DISFact.HardKernelReal.onShellInsertion_se` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y15 | `DISFact.HardKernelReal.disOneLoop_se` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y16 | `DISFact.HardKernelReal.labellings_vertex` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y17 | `DISFact.HardKernelReal.sum_oneCut_noCt` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved | The virtual part of the partonic side |
 | P4.h14.d0 | `DISFact.HardKernel.eventually_norm_lt` | `DISFact/Assembly/HardKernelQuark.lean` | theorem | proved |  |
 | P4.h14.d1 | `DISFact.HardKernel.gammaRatio` | `DISFact/Assembly/HardKernelQuark.lean` | def | def |  |
 | P4.h14.d2 | `DISFact.HardKernel.coefReg` | `DISFact/Assembly/HardKernelQuark.lean` | def | def |  |
@@ -730,6 +752,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.x12a | `DISFact.HardKernelReal.graph_cases` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
 | P4.h13.x12c | `DISFact.HardKernelReal.mem_labellings_of_eq` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
 | P4.h13.x12b | `DISFact.HardKernelReal.mem_real_of_skel` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
+| P4.h13.x16 | `DISFact.HardKernelReal.skel_of_openChain` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved | The skeleton of an order-two graph |
 | P4.h13.x13 | `DISFact.HardKernelReal.mem_labellings_twoCut` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved | Two-cut graphs of a quark target with an open chain |
 | P4.h13.x14 | `DISFact.HardKernelReal.card_labellings_real` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
 | P4.h13.x15 | `DISFact.HardKernelReal.nbKind` | `DISFact/Assembly/HardKernelTwoCut.lean` | def | def |  |
@@ -745,6 +768,25 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.u4 | `DISFact.HardKernelReal.vertexG` | `DISFact/Assembly/HardKernelVertex.lean` | abbrev | def |  |
 | P4.h13.u5 | `DISFact.HardKernelReal.VertexKin` | `DISFact/Assembly/HardKernelVertex.lean` | structure | def |  |
 | P4.h13.u6 | `DISFact.HardKernelReal.numerator_vertex` | `DISFact/Assembly/HardKernelVertex.lean` | theorem | proved | The numerator of the vertex correction |
+| P4.h13.u44 | `DISFact.HardKernelReal.lc_l` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u44 | `DISFact.HardKernelReal.lc_r` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u44 | `DISFact.HardKernelReal.lc_neg` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u44 | `DISFact.HardKernelReal.dot_neg_neg` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u43 | `DISFact.HardKernelReal.qc_vertex` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u43 | `DISFact.HardKernelReal.qc_vertexR` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u45 | `DISFact.HardKernelReal.route_vertexR` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u46 | `DISFact.HardKernelReal.vertexRG_isDIS` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u41 | `DISFact.HardKernelReal.chain_vertex` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u41 | `DISFact.HardKernelReal.chain_vertexR` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u42 | `DISFact.HardKernelReal.data_vertex` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u42 | `DISFact.HardKernelReal.data_vertexR` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u49 | `DISFact.HardKernelReal.exists_relabel_of_mem` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u47 | `DISFact.HardKernelReal.disOneLoop_vertex_relabel` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u48 | `DISFact.HardKernelReal.exists_relabel_of_bijective` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u48 | `DISFact.HardKernelReal.bij_vertexCorr` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u48 | `DISFact.HardKernelReal.vertexCorrLeft_relabel` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u48 | `DISFact.HardKernelReal.vertexCorrRight_relabel` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u50 | `DISFact.HardKernelReal.disOneLoop_vertexCorr` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
 | P4.h13.u16 | `DISFact.HardKernelReal.vertexG_isDIS` | `DISFact/Assembly/HardKernelVertexLoop.lean` | theorem | proved |  |
 | P4.h13.u17 | `DISFact.HardKernelReal.route_vertex` | `DISFact/Assembly/HardKernelVertexLoop.lean` | theorem | proved |  |
 | P4.h13.u18 | `DISFact.HardKernelReal.insertions_of_loop` | `DISFact/Assembly/HardKernelVertexLoop.lean` | theorem | proved |  |
@@ -760,6 +802,26 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.u8 | `DISFact.HardKernelReal.vertexResidue` | `DISFact/Assembly/HardKernelVertexMinus.lean` | def | def |  |
 | P4.h13.u9 | `DISFact.HardKernelReal.integral_vertexMinus` | `DISFact/Assembly/HardKernelVertexMinus.lean` | theorem | proved | The `l⁻` integral at finite `η` |
 | P4.h13.u10 | `DISFact.HardKernelReal.tendsto_vertex_minus` | `DISFact/Assembly/HardKernelVertexMinus.lean` | theorem | proved | The limit `η → 0⁺` |
+| P4.h13.u32 | `DISFact.HardKernelReal.sort_dedup_congr` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved |  |
+| P4.h13.u33 | `DISFact.HardKernelReal.disEndpoint_unrelabel` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved |  |
+| P4.h13.u34 | `DISFact.HardKernelReal.LoopChain` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | structure | def |  |
+| P4.h13.u35 | `DISFact.HardKernelReal.numerator_uncut_unrelabel` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved |  |
+| P4.h13.u36 | `DISFact.HardKernelReal.VertexData` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | structure | def |  |
+| P4.h13.u37 | `DISFact.HardKernelReal.lineMomentum_lin` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved |  |
+| P4.h13.u38 | `DISFact.HardKernelReal.break_aux` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved |  |
+| P4.h13.u39 | `DISFact.HardKernelReal.VertexData.endpoint` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved | The endpoint value |
+| P4.h13.u40 | `DISFact.HardKernelReal.VertexData.disOneLoop_relabel` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved | Every labelling |
+| P4.h13.u22 | `DISFact.HardKernelReal.vertexRG` | `DISFact/Assembly/HardKernelVertexRight.lean` | abbrev | def |  |
+| P4.h13.u23 | `DISFact.HardKernelReal.sgI` | `DISFact/Assembly/HardKernelVertexRight.lean` | def | def |  |
+| P4.h13.u23 | `DISFact.HardKernelReal.sgI_sq` | `DISFact/Assembly/HardKernelVertexRight.lean` | theorem | proved |  |
+| P4.h13.u24 | `DISFact.HardKernelReal.vertexM` | `DISFact/Assembly/HardKernelVertexRight.lean` | def | def |  |
+| P4.h13.u25 | `DISFact.HardKernelReal.conj_feynmanDenom` | `DISFact/Assembly/HardKernelVertexRight.lean` | theorem | proved |  |
+| P4.h13.u26 | `DISFact.HardKernelReal.numerator_eq_vertexMR` | `DISFact/Assembly/HardKernelVertexRight.lean` | theorem | proved |  |
+| P4.h13.u28 | `DISFact.HardKernelReal.tendsto_vertexM` | `DISFact/Assembly/HardKernelVertexRight.lean` | theorem | proved |  |
+| P4.h13.u29 | `DISFact.HardKernelReal.radialDimReg_vertexM` | `DISFact/Assembly/HardKernelVertexRight.lean` | theorem | proved |  |
+| P4.h13.u30 | `DISFact.HardKernelReal.ofReal_cpow_conj` | `DISFact/Assembly/HardKernelVertexRight.lean` | theorem | proved |  |
+| P4.h13.u31 | `DISFact.HardKernelReal.conj_vertexFormFactor` | `DISFact/Assembly/HardKernelVertexRight.lean` | theorem | proved |  |
+| P4.h13.u27 | `DISFact.HardKernelReal.numerator_vertexR` | `DISFact/Assembly/HardKernelVertexRight.lean` | theorem | proved | The numerator of the vertex correction right of the cut |
 | P4.h13.u11 | `DISFact.HardKernelReal.breakpoints_two` | `DISFact/Assembly/HardKernelVertexValue.lean` | theorem | proved |  |
 | P4.h13.u12 | `DISFact.HardKernelReal.radialDimReg_vertex` | `DISFact/Assembly/HardKernelVertexValue.lean` | theorem | proved |  |
 | P4.h13.u13 | `DISFact.HardKernelReal.endpoint_vertex_reflect` | `DISFact/Assembly/HardKernelVertexValue.lean` | theorem | proved |  |
@@ -6322,6 +6384,129 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.F1e | `DISFact.DR.hasDerivAt_feynPrim` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1f | `DISFact.DR.continuousOn_feynIntegrand` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1 | `DISFact.DR.feynman_two` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved | Two-denominator Feynman parametrization |
+| P0a.4.0 | `DISFact.DR.weightedLift` | `DISFact/DimReg/LebesgueProof.lean` | def | def | Weighted lift |
+| P0a.4.1a | `DISFact.DR.norm_cpow_mul_le_add` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | Pointwise interpolation of power weights |
+| P0a.4.1 | `DISFact.DR.integrable_cpow_mul_of_le` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | Interpolation of power weights |
+| P0a.4.1b | `DISFact.DR.weightedLift_eq` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved |  |
+| P0a.4.2 | `DISFact.DR.analyticAt_pieceIntegral_of_weighted` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | A piece integral is analytic where the weighted lift is integrable |
+| P0a.4.3 | `DISFact.DR.integrableOn_weightedLift_natCast` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | The integrable lift gives the weighted lift at `σ = r + m` |
+| P0a.4.5a | `DISFact.DR.measurable_list_prod_uncurry` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | Lists of measurable factors |
+| P0a.4.5b | `DISFact.DR.measurable_uncurry_of_mem_wilsonGen` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | Generators are jointly measurable |
+| P0a.4.5c | `DISFact.DR.measurable_uncurry_of_mem_admissible` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | Admissible integrands are jointly measurable |
+| P0a.4.3' | `DISFact.DR.integrableOn_weightedLift_of_mem_admissible` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | [P0a.4.3] for admissible integrands |
+| P0a.4.61a | `DISFact.DR.infHom_eq_zero_of_ray` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | Critical terms vanish along an integrable ray |
+| P0a.4.61b | `DISFact.DR.infHom_ae_eq_zero` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | Critical terms vanish almost everywhere on `ℝʳ × ℝᵐ` |
+| P0a.4.61c | `DISFact.DR.infHom_eq_zero_on_ball` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | Identity theorem step |
+| P0a.4.61d | `DISFact.DR.exists_gap` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | The gap above the critical degree |
+| P0a.4.61 | `DISFact.DR.exists_infDecay` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | Integrable lift implies decay beyond the critical order (step B3) |
+| P0a.4.60 | `DISFact.DR.InfDecay` | `DISFact/DimReg/LebesgueProofDecay.lean` | def | def | Decay of order `a` at infinity |
+| P0a.4.9a | `DISFact.DR.radialTail` | `DISFact/DimReg/LebesgueProofIR.lean` | def | def | Radial tail |
+| P0a.4.9b | `DISFact.DR.re_add_pos_of_cutoffOrder_le` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
+| P0a.4.9c | `DISFact.DR.radialDRAny_eq_integral_add_tail` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | Splitting the radial continuation at `ρ = 1` |
+| P0a.4.9d | `DISFact.DR.TailContinues` | `DISFact/DimReg/LebesgueProofIR.lean` | def | def | Tail continuation over `A` from `H` |
+| P0a.4.9e | `DISFact.DR.TailContinues.mono` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
+| P0a.4.9f | `DISFact.DR.norm_cpow_mul_le_of_le_one` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | One-sided power bound on `(0, 1]` |
+| P0a.4.9g | `DISFact.DR.integrable_cpow_mul_of_ge` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | One-sided interpolation on `(0, 1]` |
+| P0a.4.35a | `DISFact.DR.setIntegral_prod_volume` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
+| P0a.4.35b | `DISFact.DR.integrableOn_weightedLift_Ioc` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
+| P0a.4.35c | `DISFact.DR.analyticAt_lowPart` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
+| P0a.4.35 | `DISFact.DR.pieceIntegral_eq_add_of_tail` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | The piece splits at `ρ = 1` |
+| P0a.4.12 | `DISFact.DR.exists_tailContinues_of_mem_admissible` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | Tail regularity of admissible integrands |
+| P0a.4.40 | `DISFact.DR.infDomain` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Domain of the expansion at infinity |
+| P0a.4.40a | `DISFact.DR.infSize` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Size |
+| P0a.4.40b | `DISFact.DR.infSize_sq` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40c | `DISFact.DR.norm_le_infSize` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40d | `DISFact.DR.infSize_pos` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40e | `DISFact.DR.infSize_smul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40f | `DISFact.DR.smul_mem_infDomain` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40g | `DISFact.DR.mem_infDomain_of_norm_lt` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40h | `DISFact.DR.infSize_sq_le_re` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.41 | `DISFact.DR.InfHom` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Homogeneous terms of degree `d ∈ ℂ` |
+| P0a.4.41a | `DISFact.DR.infHom_mul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.41b | `DISFact.DR.infHom_one` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.42 | `DISFact.DR.InfPoly` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Finite sums of homogeneous terms |
+| P0a.4.42a | `DISFact.DR.infPoly_exists_sum` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved | Merged form |
+| P0a.4.42b | `DISFact.DR.infPoly_of_infHom` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.42c | `DISFact.DR.infPoly_mul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.42d | `DISFact.DR.infPoly_pow` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.42e | `DISFact.DR.infPoly_bound` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.43 | `DISFact.DR.InfRegular` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Integrands with a homogeneous expansion at infinity |
+| P0a.4.44 | `DISFact.DR.infRegular_zero` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.45 | `DISFact.DR.infRegular_one` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.46 | `DISFact.DR.InfRegular.add_smul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved | The class is closed under `f, g ↦ c f + g` |
+| P0a.4.47 | `DISFact.DR.InfRegular.mul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved | The class is closed under products |
+| P0a.4.48 | `DISFact.DR.infRegular_list_prod` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved | The class is closed under finite products |
+| P0a.4.49 | `DISFact.DR.infHom_cpow` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.49a | `DISFact.DR.infHom_linear` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.49b | `DISFact.DR.infPoly_ratio` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.50 | `DISFact.DR.le_re_base` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Growth of the base |
+| P0a.4.50a | `DISFact.DR.re_base_pos` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.51 | `DISFact.DR.base_eq` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.52 | `DISFact.DR.infRegular_gaussian` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | The translated, rescaled Gaussian is in the class |
+| P0a.4.53 | `DISFact.DR.exists_taylor_one_add_cpow` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Taylor expansion of `(1 + w)^{−b}` |
+| P0a.4.53a | `DISFact.DR.base_cpow_split` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Splitting of the power |
+| P0a.4.54 | `DISFact.DR.infRegular_propagatorC_factor` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | One propagator factor is in the class |
+| P0a.4.54a | `DISFact.DR.infRegular_propagatorProductC` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Complex-mass propagator products are in the class |
+| P0a.4.54b | `DISFact.DR.infRegular_of_mem_wilsonGen` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.55 | `DISFact.DR.infRegular_of_mem_admissible` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Admissible integrands have a homogeneous expansion at infinity |
+| P0a.4.32 | `DISFact.DR.tendsto_nhdsNE_of_tendsto_comp` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | A limit along a path is a punctured limit |
+| P0a.4.32a | `DISFact.DR.tendsto_ofReal_nhdsGT` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.32b | `DISFact.DR.tendsto_ofReal_nhdsLT` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.32c | `DISFact.DR.eventually_eq_of_codiscreteWithin` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Identity theorem up to a boundary point |
+| P0a.4.33a | `DISFact.DR.integrableOn_weightedLift_of_bound` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.33 | `DISFact.DR.tendsto_sphereArea_mul_setIntegral` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Dominated convergence in the dimension |
+| P0a.4.33b | `DISFact.DR.norm_cpow_mul_le_of_one_le` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | One-sided power bound on `[1, ∞)` |
+| P0a.4.34 | `DISFact.DR.uvPart_eq_integral` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.34a | `DISFact.DR.radialTail_eq_integral` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.36 | `DISFact.DR.integral_tail_eq` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | The tail part of a piece where it converges |
+| P0a.4.36a | `DISFact.DR.pieceIntegral_eq_setIntegral` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | A piece where the weighted lift is integrable |
+| P0a.4.37 | `DISFact.DR.tendsto_of_continuesPiece_rightHalf` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Limit of the ball piece, without a margin |
+| P0a.4.38 | `DISFact.DR.tendsto_of_continuesPiece_leftHalf` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Limit of the outer piece from the left |
+| P0a.4.39a | `DISFact.DR.splitDR_apply_of_tendsto` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | The regulated value from punctured limits |
+| P0a.4.39b | `DISFact.DR.StableRadius.mono` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.39 | `DISFact.DR.radialDimReg_eq_lebesgue_of_outer` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Agreement with Lebesgue integration from the outer piece alone |
+| P0a.4.29a | `DISFact.DR.norm_intervalIntegral_exp_mul_I_le` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | proved | Oscillating exponentials have bounded primitives |
+| P0a.4.29 | `DISFact.DR.coeff_eq_zero_of_integrableOn_trigPoly` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | proved | A trigonometric polynomial integrable on a half-line vanishes |
+| P0a.4.30 | `DISFact.DR.coeff_eq_zero_of_integrableOn_expPoly` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | proved | One-dimensional margin (rung 10.2, exponential variable) |
+| P0a.4.31 | `DISFact.DR.lintegral_eq_lintegral_toSphere` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | proved | Polar coordinates for non-radial functions (rung 10.1) |
+| P0a.4.71a | `DISFact.DR.tayC` | `DISFact/DimReg/LebesgueProofOuter.lean` | def | def |  |
+| P0a.4.71b | `DISFact.DR.taylor_bounds` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | Cauchy estimates |
+| P0a.4.71c | `DISFact.DR.TaylorDecay` | `DISFact/DimReg/LebesgueProofOuter.lean` | def | def | Taylor data of decay `a` |
+| P0a.4.71d | `DISFact.DR.InfDecay.exists_taylorDecay` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.72 | `DISFact.DR.TaylorDecay.aemeasurable` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.73a | `DISFact.DR.integrableOn_norm_rpow_compl_ball` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.73b | `DISFact.DR.radMaj` | `DISFact/DimReg/LebesgueProofOuter.lean` | def | def |  |
+| P0a.4.73c | `DISFact.DR.integrableOn_radMaj` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.73d | `DISFact.DR.analyticAt_integral_cpow_mul` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | Power-weighted integrals are analytic in the exponent |
+| P0a.4.74 | `DISFact.DR.outerRem` | `DISFact/DimReg/LebesgueProofOuter.lean` | def | def |  |
+| P0a.4.74a | `DISFact.DR.outerRem_zero` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.75a | `DISFact.DR.norm_weighted_outerRem_le` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | Separated bound |
+| P0a.4.75 | `DISFact.DR.TaylorDecay.integrableOn_outerRem` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | The weighted lift of the subtracted integrand |
+| P0a.4.76 | `DISFact.DR.TaylorDecay.integrableOn_coeff` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.77 | `DISFact.DR.radialDRAny_eq_outerRem` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | The radial continuation at a point of the outer region |
+| P0a.4.77a | `DISFact.DR.transverseDR_eq_outerRem` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.78 | `DISFact.DR.TaylorDecay.outerPiece` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | The outer piece on `Re s < a` |
+| P0a.4.70 | `DISFact.DR.exists_outer_of_infDecay` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | The outer piece of an integrand that decays at infinity |
+| P0a.4.11 | `DISFact.DR.exists_continuesPiece_outer` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | (UV) Outer piece near `r + m` |
+| P0a.4.13 | `DISFact.DR.TailExp` | `DISFact/DimReg/LebesgueProofTail.lean` | structure | def | Uniform tail expansion of order `N` on `A` |
+| P0a.4.13a | `DISFact.DR.TailRegular` | `DISFact/DimReg/LebesgueProofTail.lean` | def | def | Tail regular on `A` |
+| P0a.4.13b | `DISFact.DR.tailRegular_zero` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved |  |
+| P0a.4.13c | `DISFact.DR.TailRegular.add_smul` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved |  |
+| P0a.4.13d | `DISFact.DR.powerSum_ofFn` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved |  |
+| P0a.4.13e | `DISFact.DR.powerSumIntegral_ofFn_one` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved |  |
+| P0a.4.14 | `DISFact.DR.tailExp_integral` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Tail part of one order |
+| P0a.4.15 | `DISFact.DR.tailPiece_of_tailRegular` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Tail parts of tail-regular integrands are meromorphic on `ℂ` |
+| P0a.4.16 | `DISFact.DR.tailRegular_gaussian` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Rescaled, translated Gaussians are tail regular |
+| P0a.4.21 | `DISFact.DR.TailExp.polyBound` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Tail expansions give polynomial bounds |
+| P0a.4.22 | `DISFact.DR.tailRegular_one` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | The constant `1` is tail regular |
+| P0a.4.23 | `DISFact.DR.TailRegular.mul` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Tail regularity is closed under products |
+| P0a.4.24 | `DISFact.DR.tailRegular_list_prod` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Finite products of tail-regular integrands are tail regular |
+| P0a.4.25 | `DISFact.DR.tailExp_of_eventually` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Tail expansions on balls from an expansion at large `ρ` |
+| P0a.4.26 | `DISFact.DR.tailRegular_propagatorC_factor` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | One rescaled, translated complex-mass propagator power is tail regular on balls |
+| P0a.4.18 | `DISFact.DR.tailRegular_propagatorProductC` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Complex-mass propagator products are tail regular on balls |
+| P0a.4.17 | `DISFact.DR.tailRegular_propagatorProduct` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Real-mass propagator products are tail regular on balls |
+| P0a.4.19 | `DISFact.DR.tailRegular_of_mem_wilsonGen` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Generators are tail regular on balls |
+| P0a.4.20 | `DISFact.DR.tailRegular_of_mem_admissible` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved | Admissible integrands are tail regular on balls |
 | P0.d40 | `DISFact.DR.IsLimCont` | `DISFact/DimReg/LimitCont.lean` | def | def |  |
 | P0.d41 | `DISFact.DR.limCont` | `DISFact/DimReg/LimitCont.lean` | def | def | The continued limit |
 | P0.d40a | `DISFact.DR.IsLimCont.eq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Uniqueness |
@@ -6356,7 +6541,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.G4a | `DISFact.DR.splitGood_propagatorProduct` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every real-mass generator is good |
 | P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) Massless bubble |
 | P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) The radial construction obeys Wilson's axioms |
-| P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Agreement with Lebesgue integration at integer dimension |
+| P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Agreement with Lebesgue integration at integer dimension |
 | P0.d1 | `DISFact.DR.sphereArea` | `DISFact/DimReg/Radial.lean` | def | def | Area of the unit sphere in complex dimension `s` |
 | P0.d2 | `DISFact.DR.radialIntegral` | `DISFact/DimReg/Radial.lean` | def | def | Radial integral |
 | P0.d3 | `DISFact.DR.propagatorClosedForm` | `DISFact/DimReg/Radial.lean` | def | def | Closed form of the propagator radial integral |
@@ -8491,7 +8676,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.G9.check | `DISFact.PartonicEval.disOneLoop_gluon_twoCuts_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
 | G.37.G9.check | `DISFact.PartonicEval.gluonFusion_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
 | G.37.V6.check | `DISFact.PartonicEval.disOneLoop_singleCut_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
-| G.37.V6.check | `DISFact.PartonicEval.vertex_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
+| G.37.V6.check | `DISFact.PartonicEval.vertex_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
 | G.37.E1 | `DISFact.PartonicEval.momentum` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.E2 | `DISFact.PartonicEval.momentum_sq` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
 | G.37.E3 | `DISFact.PartonicEval.pinExternal` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |

@@ -24,6 +24,16 @@ import DISFact.DimReg.LimitCont
 import DISFact.DimReg.EndpointBeta
 import DISFact.DimReg.SplitIsotropic
 import DISFact.DimReg.SplitLebesgue
+import DISFact.DimReg.LebesgueProof
+import DISFact.DimReg.LebesgueProofCrit
+import DISFact.DimReg.LebesgueProofDecay
+import DISFact.DimReg.LebesgueProofIR
+import DISFact.DimReg.LebesgueProofLimit
+import DISFact.DimReg.LebesgueProofInf
+import DISFact.DimReg.LebesgueProofInfGen
+import DISFact.DimReg.LebesgueProofMargin
+import DISFact.DimReg.LebesgueProofOuter
+import DISFact.DimReg.LebesgueProofTail
 import DISFact.DimReg.SplitNeg
 import DISFact.DimReg.SplitReflect
 import DISFact.DimReg.SplitTranslated
