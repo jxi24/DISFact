@@ -91,7 +91,7 @@ Graphs without a region have an empty region sum.
 
 ## 5. Ladder, `A = {T, x, y}` ([P4.h11])
 
-**Result: it matches on paper, factor by factor. The value lemmas are open (TODO) in Lean.** Labels: [D] read off the definitions, [P] paper, [S] script.
+**Result: it matches on paper, factor by factor. Both values are closed-form integrals in Lean; their identity ([P4.h11.c3]) is open.** Labels: [D] read off the definitions, [P] paper, [S] script.
 The PDF ladder [P4.h11.d2] has the vertices and the pairing of the DIS ladder; the cut line `c c'` becomes the cut Wilson line [L].
 
 | Factor | DIS, `T_{T,x,y}` | PDF ladder | |
@@ -107,6 +107,11 @@ The PDF ladder [P4.h11.d2] has the vertices and the pairing of the DIS ladder; t
 | variables | outside `p⁻, p_T`, inside `l⁺, l_T` | outside `p⁺, p_T`, inside `p⁻, l_T` | Fubini at `Re ε < 0`: open |
 
 - The script fixes the ratio to be constant (−4π² in its units, the same for the rung and for the real Wilson graph). It does not test the absolute normalization.
+- **Absolute normalization** [D], read off the definitions (not proved in Lean, no numerical check): it matches.
+  - Common to both sides: `(2π)^{-8} (2π)^{2ε}`, `π θ(l⁺)/l⁺`, `1/(5! 12!)`, the coupling of order two, `ctCoeff = 1`, no closed fermion loop, gluon entry `−1`.
+  - DIS only: `(π/q̂⁻) · 1/(4π) · tr(M_hard γ⁻/2)` ([GE.E29k], [GE.E26e], [GE.E24z4]). By [P4.h7.h13] `bornHardMatrix_cut_weight` this is `i.weight x · e_f² · (1/2 or 1)`.
+  - The outer piece of [GE.E24z2] is `[L(h_k) ⋯ L(h_b)] γ⁺/2 [L(h_a) ⋯ L(h₀)]`, the PDF chain [GE.E32e] with sign `s = 1`.
+  - Change of variables: `P⁺ = l⁺ + xP⁺`, `v = p_T − l_T`, `k⁻ = p⁻ − l⁻`, Jacobian 1 at fixed `ρ`.
 - **Labelling** [P]: the tree [GE.7b6] takes the quark line `x c c' y` first, so the chords are always one target leg and the gluon. The outer variable is
   the target leg for every labelling. (With the cut quark as a chord the outer integral would diverge for `Re ε < 0`.)
 - **B126** [P]: `q` runs through `c c'` only (path of length one). The gluon does not carry `q`, and the hard cut already uses `factorTerm`. Values do not
@@ -126,10 +131,23 @@ The PDF ladder [P4.h11.d2] has the vertices and the pairing of the DIS ladder; t
 | P4.h11.c1a–.c1f | every labelling: loop coordinates are the gluon or a target leg, never the cut quark line | proved |
 | P4.h11.v | closed form of [GE.E29l] with two cut lines and two loops (`TwoCut`), any graph | proved |
 | P4.h11.c1 | relabelling invariance of `T_{T,x,y}`, at every `ε`; `evalD_ladder_relabel` gives the value as an integral over `p`, `l` | proved |
-| P4.h11.c2 | relabelling invariance of the PDF ladder | TODO |
+| P4.h11.c2 | relabelling invariance of the PDF ladder, at every `ε`; `pdfGraphValue_ladder_closed` gives the value as an integral over `p`, `k` (`pdfValue`, `pdfInt`) | proved |
+| P4.h11.c3.d | c3 follows from `topValue = C · pdfValue` for `Re ε < 0`, small `η` (`evalD_ladder_top_of_integral`) | proved |
 | P4.h11.c3 | representatives: `T_{T,x,y}` = weight × Born × PDF ladder | TODO |
-| P4.h11.c | class sum of the ladder | proved from c1–c3 |
+| P4.h11.c | class sum of the ladder | proved from c1–c3, so it rests on the `sorry` of c3 |
 | P4.h10.c | classification of the PDF graphs at k = 2 | not started |
+
+The statements of c3 (`sorry`) and of the class sum c are in `DISFact/Assembly/OrderTwoLadderSum.lean` at commit 242f5cb, not on `main` (CI rejects a new
+`sorry`). To resume: `git checkout 242f5cb -- DISFact/Assembly/OrderTwoLadderSum.lean`.
+
+Steps left for c3, i.e. for the hypothesis `hI` of `evalD_ladder_top_of_integral`:
+
+1. Integrand: `topInt = C ·` (integrand of `pdfInt`) at the change of variables above. Needs the pieces [GE.E24z2] of `ladderChain` at the cuts `(1, 3)`,
+   `labelsPaired`, and the index sums: the two `Assign` types differ at the half-edges `2, 3, 4, 5`, so both colour sums are reduced first (model [P4.h7.h18]).
+2. Order of integration: `∫ dp⁻ d²p_T dl⁺ [∫ d²l_T dρ]` against `∫ dP⁺ d²P_T [∫ d²v dρ ∫ dk⁻]`. The bracket is `splitDR`, which at `Re ε < 0` is a
+   continuation: the `l_T` integral diverges logarithmically at `ε = 0` for fixed `p`, more strongly for `Re ε < 0`. So this is not plain Fubini: the
+   continuation has to commute with `∫ dk⁻`, and `splitDR` with the shift `v = p_T − l_T`. `radialDimReg_translation` gives the shift only off a
+   discrete set of `s` and only for `admissible` integrands; the integrand here contains `T.amp`. Not checked whether `T.CollinearScaling` is enough.
 
 Relabelling invariance is stated for the ladder only. For the struck line it is false before B126 (B) is on `main`; state it for the other classes after that.
 
@@ -140,8 +158,7 @@ Estimate, in agent runs of about 60 tool calls (a guess from the k = 1 work, whe
 
 | Step | Runs |
 |---|---|
-| h11.c2 (as c1; needs the Wilson pre-integrand along relabellings and `withHardDir`) | 1–2 |
-| h11.c3 (closed forms of both sides, Fubini with the continued `l_T` integral) | 2–4 |
+| h11.c3 (integrand identity, then Fubini with the continued `l_T` integral) | 2–4 |
 | h12.a one K gluon, h12.b two K gluons, with h10.c | 4–7 |
 | h15 | 1 |
 | h16 | 0–1 |

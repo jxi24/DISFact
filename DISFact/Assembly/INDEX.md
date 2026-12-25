@@ -1385,6 +1385,12 @@ P4.h11.c1.g4 | DISFact.OrderTwo.ladder_quarkAttach | OrderTwoLadderChain.lean:93
 P4.h11.c1.g5b | DISFact.OrderTwo.mem_hardAttach_iff | OrderTwoLadderChain.lean:99 | Membership in the hard ends [RG.11.d2]
 P4.h11.c1.g5a | DISFact.OrderTwo.ladder_mem_hardAttach | OrderTwoLadderChain.lean:106 | Hard ends of the lines that enter the hard part of `{T, x, y}`
 P4.h11.c1.g5 | DISFact.OrderTwo.ladder_gluon_not_mem_hardAttach | OrderTwoLadderChain.lean:113 | The gluon is inside the region `{T, x, y}`
+P4.h11.c1 | DISFact.OrderTwo.evalD_ladder_top_relabel | OrderTwoLadderClass.lean:34 | Relabelling invariance of the region term `T_{T,x,y}` of the ladder
+P4.h11.c2 | DISFact.OrderTwo.pdfGraphValue_ladder_relabel | OrderTwoLadderClass.lean:61 | Relabelling invariance of the PDF ladder
+P4.h11.b6 | DISFact.OrderTwo.isDIS_of_mem_labellings | OrderTwoLadderClass.lean:73 | A relabelling of a representative [P4.h10.a.d6] is a DIS graph
+P4.h11.b7 | DISFact.OrderTwo.sum_eq_mul_sum_of_const | OrderTwoLadderClass.lean:79 | Two classes of equal size with constant values `C b` and `b`
+P4.h11.b8 | DISFact.OrderTwo.card_labellings_ladder_eq | OrderTwoLadderClass.lean:87 | The DIS ladder and the PDF ladder have the same number of labellings
+P4.h11.c4 | DISFact.OrderTwo.ladder_top_class | OrderTwoLadderClass.lean:97 | The region terms `{T, x, y}` of all labellings of the DIS ladder have the val...
 P4.h11.c1.g8 | DISFact.GE.gluonTermsD_cut_base | OrderTwoLadderFlip.lean:20 | A cut gluon line with the numerator of the base term is `−g^{μν}` [GE.E23a]
 P4.h11.c1.w0 | DISFact.GE.LoopFlip.quarkRegionTerm_term | OrderTwoLadderFlip.lean:31 | The region term commutes with a signed loop relabelling
 P4.h11.c1.g6 | DISFact.OrderTwo.ladderLit_oneGluonChain | OrderTwoLadderFlip.lean:47 | The ladder has one gluon line on one open chain, on the literal graph
@@ -1399,6 +1405,65 @@ P4.h11.c1.d7 | DISFact.OrderTwo.topInt | OrderTwoLadderFlip.lean:216 | The integ
 P4.h11.c1.w3 | DISFact.OrderTwo.topInt_flip | OrderTwoLadderFlip.lean:227 | Change of routing in the integrand
 P4.h11.c1.d8 | DISFact.OrderTwo.topValue | OrderTwoLadderFlip.lean:293 | The integral of the region term over `p` and `l`
 P4.h11.c1.w4 | DISFact.OrderTwo.topValue_eq | OrderTwoLadderFlip.lean:299 | The integral does not depend on the routing
+P4.h11.c2.v1 | DISFact.GE.integral_fun_unique_real | OrderTwoLadderPdf.lean:22 | An integral over a one-element family of reals
+P4.h11.c2.v.d1 | DISFact.GE.pinnedMom | OrderTwoLadderPdf.lean:32 | Loop momenta with one cut line `B ℓ_w + A ℓ_s` (`A = ±1`)
+P4.h11.c2.v2 | DISFact.GE.lineMomentum_pinned | OrderTwoLadderPdf.lean:39 | A line without `q` in a graph with two loops
+P4.h11.c2.v3 | DISFact.GE.solveLoops_eq_of_pinned | OrderTwoLadderPdf.lean:52 | With one cut line the solve loop is its only loop that is not pinned
+P4.h11.c2.v4 | DISFact.GE.termEvalDAt_pinned | OrderTwoLadderPdf.lean:85 | The value [GE.E29] of a base term with one cut line and a pinned loop `w`
+P4.h11.c2.r1 | DISFact.OrderTwo.pdf_flow | OrderTwoLadderPdf.lean:179 | Every conserved flow on the PDF ladder is fixed by its values on the target l...
+P4.h11.c2.r2 | DISFact.OrderTwo.PdfRoute | OrderTwoLadderPdf.lean:187 | The routings of the PDF ladder
+P4.h11.c2.r3 | DISFact.OrderTwo.pdf_eikonal | OrderTwoLadderPdf.lean:203 | The Wilson ends of the PDF ladder
+P4.h11.c2.r4 | DISFact.OrderTwo.exists_pdfRoute | OrderTwoLadderPdf.lean:210 | Every routing with the cut Wilson line as a loop and without `q` is of the fo...
+P4.h11.c2.r5 | DISFact.OrderTwo.hardDirs_two_rel | OrderTwoLadderPdf.lean:270 | The candidate directions [GE.E27d] with two loops and one target condition
+P4.h11.c2.r6 | DISFact.OrderTwo.PdfRoute.coeff | OrderTwoLadderPdf.lean:292 | The coefficients of a line on the two loops
+P4.h11.c2.r7 | DISFact.OrderTwo.PdfRoute.hardShape | OrderTwoLadderPdf.lean:298 | The hard loop [GE.E27g] is the Wilson loop, along a direction without target...
+P4.h11.c2.r8 | DISFact.OrderTwo.PdfRoute.onShell | OrderTwoLadderPdf.lean:354 | The PDF ladder has no on-shell self-energy insertion [GE.E27b]
+P4.h11.c2.r9 | DISFact.OrderTwo.PdfRoute.ltCoeff | OrderTwoLadderPdf.lean:391 | The regulated coefficients [GE.E21a] along the hard direction
+P4.h11.c2.r10 | DISFact.OrderTwo.PdfRoute.pin | OrderTwoLadderPdf.lean:402 | The pinned plus component [GE.E31] of the two loops
+P4.h11.c2.d3 | DISFact.OrderTwo.pdfGluonMinus | OrderTwoLadderPdf.lean:427 | Minus component of the gluon `l = p − k` on shell, `l_reg² = −ρ²`
+P4.h11.c2.d4 | DISFact.OrderTwo.pdfMom | OrderTwoLadderPdf.lean:432 | Loop momenta at the target leg `p = (P⁺, k⁻ + l⁻, P_T)` and the Wilson moment...
+P4.h11.c2.v5 | DISFact.OrderTwo.PdfRoute.lineMom | OrderTwoLadderPdf.lean:438 | The line momenta at [P4.h11.c2.d4] do not depend on the routing
+P4.h11.c2.d5 | DISFact.OrderTwo.pdfInt | OrderTwoLadderPdf.lean:461 | The integrand of the PDF ladder at the target leg `P = (p⁺, p_T)` and the Wil...
+P4.h11.c2.v6 | DISFact.OrderTwo.pdfInt_eq | OrderTwoLadderPdf.lean:469 | The integrand does not depend on the routing
+P4.h11.c2.d6 | DISFact.OrderTwo.pdfValue | OrderTwoLadderPdf.lean:489 | The integral of the PDF ladder over `p` and `k`
+P4.h11.c2.v7 | DISFact.OrderTwo.pdf_cutReps | OrderTwoLadderPdf.lean:497 | The cut line of the PDF ladder
+P4.h11.c2.v8 | DISFact.OrderTwo.pdf_hardValueOne | OrderTwoLadderPdf.lean:509 | The hard loop's value [GE.E29n] on a labelling
+P4.h11.c2.v9a | DISFact.OrderTwo.integral_pinned_loop | OrderTwoLadderPdf.lean:593 | With two loops and `w` pinned, the outer integral is over one momentum
+P4.h11.c2.v9 | DISFact.OrderTwo.integral_sign_smul | OrderTwoLadderPdf.lean:606 | Integrals over `p` do not see its sign
+P4.h11.c2.d7 | DISFact.OrderTwo.pdfKin | OrderTwoLadderPdf.lean:617 | Kinematic data of a PDF graph [GE.20]
+P4.h11.c2.v10 | DISFact.OrderTwo.pdfGraphValue_ladder_closed | OrderTwoLadderPdf.lean:625 | The value of the PDF ladder on a labelling as a continued limit of [P4.h11.c2...
+P4.h11.c2.v11 | DISFact.OrderTwo.pdfGraphValue_ladder_relabel_eq | OrderTwoLadderPdf.lean:668 | Two labellings of the PDF ladder have the same value, at every `ε` and for ev...
+P4.h11.c2.v12 | DISFact.OrderTwo.pdfGraphValue_ladder_of_mem | OrderTwoLadderPdf.lean:687 | Relabelling invariance of the PDF ladder , at every `ε`
+P4.h11.c2.g1 | DISFact.GE.gluonReps_eq_inner | OrderTwoLadderPdfPre.lean:24 | Without target gluons every gluon line is an inner one
+P4.h11.c2.g2 | DISFact.GE.pdfMatD_one | OrderTwoLadderPdfPre.lean:36 | The PDF matrix [GE.E32f] with one inner gluon line and no target gluon
+P4.h11.c2.g3 | DISFact.GE.pdfMatD_unrelabel_oneGluon | OrderTwoLadderPdfPre.lean:47 | The PDF matrix [GE.E32f] transports along a relabelling of a graph with one g...
+P4.h11.c2.g4 | DISFact.GE.colorFactorD_unrelabel_pdf | OrderTwoLadderPdfPre.lean:90 | The colour factor [GE.E25] of a PDF graph without Wilson emission transports
+P4.h11.c2.g5 | DISFact.GE.pdfChain_of_walks | OrderTwoLadderPdfPre.lean:119 | The chain [GE.E32] of a PDF graph with a two-leg target, from the two operato...
+P4.h11.c2.g6 | DISFact.GE.eikLinesD_eq_one | OrderTwoLadderPdfPre.lean:193 | Without uncut Wilson lines the eikonal propagators [GE.E32d] are `1`
+P4.h11.c2.g7 | DISFact.GE.closedFermionLoops_relabel_zero | OrderTwoLadderPdfPre.lean:201 | No closed fermion loop and no return across the cut [GE.E12b] in any labellin...
+P4.h11.c2.g8 | DISFact.GE.chainElemsD_congr_dir | OrderTwoLadderPdfPre.lean:216 | Chain factors [GE.E24f] at equal line momenta and regulated coefficients
+P4.h11.c2.g9 | DISFact.GE.pdfMatD_congr_dir | OrderTwoLadderPdfPre.lean:229 | The PDF matrix [GE.E32f] at equal line momenta and regulated coefficients
+P4.h11.c2.g10 | DISFact.GE.pdfMatD_neg_dir | OrderTwoLadderPdfPre.lean:247 | The PDF matrix [GE.E32f] with one cut gluon is even in the regulated direction
+P4.h11.c2.d1 | DISFact.OrderTwo.pdfLit | OrderTwoLadderPdfPre.lean:277 | The PDF ladder with its data written out, for the finite checks
+P4.h11.c2.d1a | DISFact.OrderTwo.pdfLit_eq | OrderTwoLadderPdfPre.lean:293 | The literal graph is the PDF ladder
+P4.h11.c2.d2 | DISFact.OrderTwo.pdfEnds | OrderTwoLadderPdfPre.lean:297 | The two pieces of the PDF chain [GE.E32]
+P4.h11.c2.s1 | DISFact.OrderTwo.pdfLit_oneGluonLine | OrderTwoLadderPdfPre.lean:301 | The gluon line of the PDF ladder
+P4.h11.c2.s2 | DISFact.OrderTwo.pdfLit_slots | OrderTwoLadderPdfPre.lean:315 | Each vertex of the PDF ladder carries each species at most once
+P4.h11.c2.s3 | DISFact.OrderTwo.pdfLit_colourSlots | OrderTwoLadderPdfPre.lean:322 | The operator vertices of the PDF ladder carry one Wilson end and one parton
+P4.h11.c2.s4 | DISFact.OrderTwo.pdfLit_colour | OrderTwoLadderPdfPre.lean:338 | The line colour factors of the PDF ladder are symmetric
+P4.h11.c2.s5 | DISFact.OrderTwo.pdfLit_walks | OrderTwoLadderPdfPre.lean:344 | The walks [GE.E12a] of the PDF ladder
+P4.h11.c2.s6 | DISFact.OrderTwo.pdfLit_acyclic | OrderTwoLadderPdfPre.lean:351 | No quark walk of the PDF ladder is closed
+P4.h11.c2.s7 | DISFact.OrderTwo.pdfLit_verts | OrderTwoLadderPdfPre.lean:356 | Vertices and signs along the two pieces of the chain
+P4.h11.c2.s8 | DISFact.OrderTwo.pdfLit_starts | OrderTwoLadderPdfPre.lean:366 | The quark legs from which the two pieces start
+P4.h11.c2.s9 | DISFact.OrderTwo.pdfLit_kinds | OrderTwoLadderPdfPre.lean:377 | The kinds of the vertices of the PDF ladder
+P4.h11.c2.s10 | DISFact.OrderTwo.pdfChain_ladder_relabel | OrderTwoLadderPdfPre.lean:391 | The chain [GE.E32] of a labelling of the PDF ladder
+P4.h11.c2.s11 | DISFact.OrderTwo.pdfLadder_pre_eq | OrderTwoLadderPdfPre.lean:453 | The pre-integrand [GE.E26a] of a labelling of the PDF ladder, term by term
+P4.h11.c2.s12 | DISFact.OrderTwo.pdfLadder_pre_unrelabel | OrderTwoLadderPdfPre.lean:496 | The pre-integrand of the PDF ladder transports along a relabelling
+P4.h11.c2.s13 | DISFact.OrderTwo.pdfLadder_pre_congr | OrderTwoLadderPdfPre.lean:536 | The pre-integrand of the PDF ladder depends on the line momenta only , not on...
+P4.h11.c3.a | DISFact.OrderTwo.limCont_const_mul | OrderTwoLadderReduce.lean:22 | The continued limit [P0.d41] of a constant multiple; the constant may be `0`
+P4.h11.c3.b | DISFact.OrderTwo.ladder_ctCoeff | OrderTwoLadderReduce.lean:35 | The ladder and the PDF ladder have no counterterm vertex
+P4.h11.c3.c | DISFact.OrderTwo.ladder_gPower_eq | OrderTwoLadderReduce.lean:49 | Both graphs have the coupling of order two
+P4.h11.c3.d | DISFact.OrderTwo.evalD_ladder_top_of_integral | OrderTwoLadderReduce.lean:59 | The matching [P4.h11.c3] from the identity of the integrals [P4.h11.c1.d8], [...
 P4.h11.c1.d1 | DISFact.OrderTwo.ladderRep | OrderTwoLadderRoute.lean:24 | The representative of the DIS ladder [P4.h10.a.d6]
 P4.h11.c1.r1 | DISFact.OrderTwo.ladderFrame | OrderTwoLadderRoute.lean:30 | Every conserved flow on the ladder is fixed by its values on the target leg `...
 P4.h11.c1.d2 | DISFact.OrderTwo.LadderRoute | OrderTwoLadderRoute.lean:68 | The routings of the ladder in use

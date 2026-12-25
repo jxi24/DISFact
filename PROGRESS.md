@@ -1347,6 +1347,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c1.g5b | `DISFact.OrderTwo.mem_hardAttach_iff` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
 | P4.h11.c1.g5a | `DISFact.OrderTwo.ladder_mem_hardAttach` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
 | P4.h11.c1.g5 | `DISFact.OrderTwo.ladder_gluon_not_mem_hardAttach` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
+| P4.h11.c1 | `DISFact.OrderTwo.evalD_ladder_top_relabel` | `DISFact/Assembly/OrderTwoLadderClass.lean` | theorem | proved | Relabelling invariance of the region term `T_{T,x,y}` of the ladder |
+| P4.h11.c2 | `DISFact.OrderTwo.pdfGraphValue_ladder_relabel` | `DISFact/Assembly/OrderTwoLadderClass.lean` | theorem | proved | Relabelling invariance of the PDF ladder |
+| P4.h11.b6 | `DISFact.OrderTwo.isDIS_of_mem_labellings` | `DISFact/Assembly/OrderTwoLadderClass.lean` | theorem | proved |  |
+| P4.h11.b7 | `DISFact.OrderTwo.sum_eq_mul_sum_of_const` | `DISFact/Assembly/OrderTwoLadderClass.lean` | theorem | proved |  |
+| P4.h11.b8 | `DISFact.OrderTwo.card_labellings_ladder_eq` | `DISFact/Assembly/OrderTwoLadderClass.lean` | theorem | proved |  |
+| P4.h11.c4 | `DISFact.OrderTwo.ladder_top_class` | `DISFact/Assembly/OrderTwoLadderClass.lean` | theorem | proved |  |
 | P4.h11.c1.g8 | `DISFact.GE.gluonTermsD_cut_base` | `DISFact/Assembly/OrderTwoLadderFlip.lean` | theorem | proved |  |
 | P4.h11.c1.w0 | `DISFact.GE.LoopFlip.quarkRegionTerm_term` | `DISFact/Assembly/OrderTwoLadderFlip.lean` | theorem | proved |  |
 | P4.h11.c1.g6 | `DISFact.OrderTwo.ladderLit_oneGluonChain` | `DISFact/Assembly/OrderTwoLadderFlip.lean` | theorem | proved |  |
@@ -1361,6 +1367,65 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c1.w3 | `DISFact.OrderTwo.topInt_flip` | `DISFact/Assembly/OrderTwoLadderFlip.lean` | theorem | proved | Change of routing in the integrand |
 | P4.h11.c1.d8 | `DISFact.OrderTwo.topValue` | `DISFact/Assembly/OrderTwoLadderFlip.lean` | def | def |  |
 | P4.h11.c1.w4 | `DISFact.OrderTwo.topValue_eq` | `DISFact/Assembly/OrderTwoLadderFlip.lean` | theorem | proved | The integral does not depend on the routing |
+| P4.h11.c2.v1 | `DISFact.GE.integral_fun_unique_real` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.v.d1 | `DISFact.GE.pinnedMom` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | def | def |  |
+| P4.h11.c2.v2 | `DISFact.GE.lineMomentum_pinned` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.v3 | `DISFact.GE.solveLoops_eq_of_pinned` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.v4 | `DISFact.GE.termEvalDAt_pinned` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved | The value [GE.E29] of a base term with one cut line and a pinned loop `w` |
+| P4.h11.c2.r1 | `DISFact.OrderTwo.pdf_flow` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.r2 | `DISFact.OrderTwo.PdfRoute` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | structure | def |  |
+| P4.h11.c2.r3 | `DISFact.OrderTwo.pdf_eikonal` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.r4 | `DISFact.OrderTwo.exists_pdfRoute` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.r5 | `DISFact.OrderTwo.hardDirs_two_rel` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.r6 | `DISFact.OrderTwo.PdfRoute.coeff` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.r7 | `DISFact.OrderTwo.PdfRoute.hardShape` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.r8 | `DISFact.OrderTwo.PdfRoute.onShell` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.r9 | `DISFact.OrderTwo.PdfRoute.ltCoeff` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.r10 | `DISFact.OrderTwo.PdfRoute.pin` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.d3 | `DISFact.OrderTwo.pdfGluonMinus` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | def | def |  |
+| P4.h11.c2.d4 | `DISFact.OrderTwo.pdfMom` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | def | def |  |
+| P4.h11.c2.v5 | `DISFact.OrderTwo.PdfRoute.lineMom` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.d5 | `DISFact.OrderTwo.pdfInt` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | def | def |  |
+| P4.h11.c2.v6 | `DISFact.OrderTwo.pdfInt_eq` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved | The integrand does not depend on the routing |
+| P4.h11.c2.d6 | `DISFact.OrderTwo.pdfValue` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | def | def |  |
+| P4.h11.c2.v7 | `DISFact.OrderTwo.pdf_cutReps` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.v8 | `DISFact.OrderTwo.pdf_hardValueOne` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.v9a | `DISFact.OrderTwo.integral_pinned_loop` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.v9 | `DISFact.OrderTwo.integral_sign_smul` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.d7 | `DISFact.OrderTwo.pdfKin` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | abbrev | def |  |
+| P4.h11.c2.v10 | `DISFact.OrderTwo.pdfGraphValue_ladder_closed` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved | The value of the PDF ladder on a labelling |
+| P4.h11.c2.v11 | `DISFact.OrderTwo.pdfGraphValue_ladder_relabel_eq` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
+| P4.h11.c2.v12 | `DISFact.OrderTwo.pdfGraphValue_ladder_of_mem` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved | Relabelling invariance of the PDF ladder |
+| P4.h11.c2.g1 | `DISFact.GE.gluonReps_eq_inner` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.g2 | `DISFact.GE.pdfMatD_one` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.g3 | `DISFact.GE.pdfMatD_unrelabel_oneGluon` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved | The PDF matrix [GE.E32f] transports |
+| P4.h11.c2.g4 | `DISFact.GE.colorFactorD_unrelabel_pdf` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.g5 | `DISFact.GE.pdfChain_of_walks` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.g6 | `DISFact.GE.eikLinesD_eq_one` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.g7 | `DISFact.GE.closedFermionLoops_relabel_zero` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.g8 | `DISFact.GE.chainElemsD_congr_dir` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.g9 | `DISFact.GE.pdfMatD_congr_dir` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.g10 | `DISFact.GE.pdfMatD_neg_dir` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.d1 | `DISFact.OrderTwo.pdfLit` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | abbrev | def |  |
+| P4.h11.c2.d1a | `DISFact.OrderTwo.pdfLit_eq` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.d2 | `DISFact.OrderTwo.pdfEnds` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | def | def |  |
+| P4.h11.c2.s1 | `DISFact.OrderTwo.pdfLit_oneGluonLine` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s2 | `DISFact.OrderTwo.pdfLit_slots` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s3 | `DISFact.OrderTwo.pdfLit_colourSlots` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s4 | `DISFact.OrderTwo.pdfLit_colour` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s5 | `DISFact.OrderTwo.pdfLit_walks` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s6 | `DISFact.OrderTwo.pdfLit_acyclic` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s7 | `DISFact.OrderTwo.pdfLit_verts` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s8 | `DISFact.OrderTwo.pdfLit_starts` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s9 | `DISFact.OrderTwo.pdfLit_kinds` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s10 | `DISFact.OrderTwo.pdfChain_ladder_relabel` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s11 | `DISFact.OrderTwo.pdfLadder_pre_eq` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved |  |
+| P4.h11.c2.s12 | `DISFact.OrderTwo.pdfLadder_pre_unrelabel` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved | The pre-integrand of the PDF ladder transports |
+| P4.h11.c2.s13 | `DISFact.OrderTwo.pdfLadder_pre_congr` | `DISFact/Assembly/OrderTwoLadderPdfPre.lean` | theorem | proved | The pre-integrand of the PDF ladder depends on the line momenta only |
+| P4.h11.c3.a | `DISFact.OrderTwo.limCont_const_mul` | `DISFact/Assembly/OrderTwoLadderReduce.lean` | theorem | proved |  |
+| P4.h11.c3.b | `DISFact.OrderTwo.ladder_ctCoeff` | `DISFact/Assembly/OrderTwoLadderReduce.lean` | theorem | proved |  |
+| P4.h11.c3.c | `DISFact.OrderTwo.ladder_gPower_eq` | `DISFact/Assembly/OrderTwoLadderReduce.lean` | theorem | proved |  |
+| P4.h11.c3.d | `DISFact.OrderTwo.evalD_ladder_top_of_integral` | `DISFact/Assembly/OrderTwoLadderReduce.lean` | theorem | proved | The matching [P4.h11.c3] from the identity of the integrals |
 | P4.h11.c1.d1 | `DISFact.OrderTwo.ladderRep` | `DISFact/Assembly/OrderTwoLadderRoute.lean` | abbrev | def |  |
 | P4.h11.c1.r1 | `DISFact.OrderTwo.ladderFrame` | `DISFact/Assembly/OrderTwoLadderRoute.lean` | def | def |  |
 | P4.h11.c1.d2 | `DISFact.OrderTwo.LadderRoute` | `DISFact/Assembly/OrderTwoLadderRoute.lean` | structure | def |  |
