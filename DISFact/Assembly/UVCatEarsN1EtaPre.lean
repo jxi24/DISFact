@@ -121,6 +121,7 @@ theorem targetFactor_congr_legs (t : Term Γ) (σ : Assign Γ) (L L' : FullLoop 
     (h : ∀ e ∈ targetFactorEdges t vT, t.vertexMom e L = t.vertexMom e L') :
     targetFactor t σ L vT = targetFactor t σ L' vT := by
   simp only [targetFactor, targetFactorOn]
+  refine congrArg (_ * ·) ?_
   congr 1
   funext j
   rw [h _ (List.get_mem _ _)]

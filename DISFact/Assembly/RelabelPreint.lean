@@ -44,6 +44,7 @@ theorem targetFactor_eq_base {Γ : CutGraph nf} (t : Term Γ) (σ : Assign Γ) (
     rfl
   unfold targetFactor
   rw [show targetFactorEdges (Term.base t.kin t.route) vT = targetFactorEdges t vT from rfl]
+  refine congrArg (fermionOrderSign t vT * ·) ?_
   revert hm
   generalize targetFactorEdges t vT = l
   intro hm

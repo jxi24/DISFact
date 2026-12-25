@@ -90,6 +90,7 @@ theorem aestronglyMeasurable_targetFactor_base_ae {X : Type*} [TopologicalSpace 
     · simp only [G, hs, ite_true, hplus]
     · simp [hs]
   unfold targetFactor targetFactorOn
+  refine AEStronglyMeasurable.const_mul ?_ _
   simp only [hb, reduceCtorEq, ite_false, hv, hG]
   refine aestronglyMeasurable_amp_comp μ hT _ _ _ _ (fun j => G1 _) (fun j => G2 _)
     (fun j => G3 _) (hp.mono fun x hp => ⟨fun j => G4 x hp _ (List.get_mem _ _), ?_⟩)

@@ -141,8 +141,8 @@ theorem targetFactor_unrelabel_two (k : Kin nf) (R : MomentumRouting (Γ.relabel
   have hs : ∀ h, (Γ.relabel σV σH).side ((Γ.relabel σV σH).g.vtx
       ((Γ.relabel σV σH).g.pair (σH h))) = Γ.side (Γ.g.vtx (Γ.g.pair h)) := fun h => by
     erw [relabel_pair, relabel_vtx, relabel_side]
-  unfold targetFactor
-  rw [h1, h2]
+  refine (targetFactor_eq_on_of_edges h2 (Nat.le_succ 2) _ L).trans
+    (Eq.trans ?_ (targetFactor_eq_on_of_edges h1 (Nat.le_succ 2) σ L).symm)
   refine (targetFactorOn_pair k R _ L _ _).trans ?_
   refine key _ _ _ _ _ (σH.symm_apply_apply a) (σH.symm_apply_apply c) (hs a) (hs c) ?_
   funext j

@@ -141,7 +141,11 @@ Old → new (docstring only; Q-TLEG, project lead 2026-12-22): "the full blob is
 corrections on a single target leg are inside `amp` and excluded from the graphs ([G.20c]), but no
 ladder rungs. The correlator `Φ` written above also contains the rungs, which the graphs keep
 ([G.20], [G.21]); it fixes the orientation, field order and normalization of `amp`, not its
-diagram content. -/
+diagram content.
+
+Old → new (docstring only; Q-IDFERM (a), project lead 2026-12-25): for four or more quark legs `amp` is
+the correlator with its fields in reverse slot order, the right side of the cut first, as written above
+for one pair. The evaluators carry the matching sign of the open quark chains [GE.E11m]. -/
 structure TargetSubgraph (nf : ℕ) where
   /-- the target's plus momentum -/
   Pplus : ℝ
