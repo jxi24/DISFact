@@ -177,6 +177,9 @@ import DISFact.Assembly.HardKernelRealRoute
 import DISFact.Assembly.HardKernelRealValue
 import DISFact.Assembly.HardKernelRealPair
 import DISFact.Assembly.HardKernelCt
+import DISFact.Assembly.HardKernelCtRelabel
+import DISFact.Assembly.HardKernelDelta
+import DISFact.Assembly.HardKernelRegion
 import DISFact.Assembly.HardKernelRelabel
 import DISFact.Assembly.HardKernelRelabelValue
 import DISFact.Assembly.HardKernelTwoCut
