@@ -162,9 +162,11 @@ end OneCut
 variable {G : FGraph nf} {s s' : Fin G.nV → Bool} {f f₀ : Fin nf} {T p q x y : Fin G.nV} {a b c g l r : Fin G.nH}
 
 /-- **[P5.V.d2] The jump of the witness functional is confined to the edge:** if the values on the real and on the virtual
-cuts differ, exactly one of the two leg momenta is in the support. -/
+cuts differ, exactly one of the two leg momenta is in the support.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hpre`, equal prefactors ([P5.V.d2c]). -/
 theorem struckPhi_witness_edge (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
     (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (hpre : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf))
     (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
     (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) (hkin : t'.kin = t.kin)
     (hT : t.kin.T = spacelikeQuarkTarget nf f₀) (hlp : t'.leadingPower = t.leadingPower)
@@ -178,7 +180,7 @@ theorem struckPhi_witness_edge (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p
     struckPhi t L 0 T x y a c l r N = struckPhi t' L' 0 T x y a c l r N ∧
       struckPhiP t L 0 T x y a c l r N = struckPhiP t' L' 0 T x y a c l r N := by
   by_cases h1 : 0 < (t.vertexMom l L).plus ∧ (t.vertexMom l L).plus ≤ 1
-  · have key := struckPhi_witness S S' sx sy sx' sy' t t' hkin hT hlp hi hi' hb hb' hv hv' L L' hm hp h1 (h.mp h1) N 0
+  · have key := struckPhi_witness S S' hpre sx sy sx' sy' t t' hkin hT hlp hi hi' hb hb' hv hv' L L' hm hp h1 (h.mp h1) N 0
     simp only [zero_mul, norm_le_zero_iff, sub_eq_zero] at key
     exact key
   · obtain ⟨e1, e2⟩ := struckPhi_witness_off S sx sy t hT hb hv L 0 h1 N

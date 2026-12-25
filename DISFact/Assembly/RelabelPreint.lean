@@ -1,3 +1,4 @@
+import DISFact.Graphs.QuarkReturns
 import DISFact.Assembly.RelabelChainMat
 
 /-!
@@ -98,13 +99,7 @@ structure OneGluonChain (Γ : CutGraph nf) (vT : Fin Γ.g.nV) (r : Fin Γ.g.nH)
 theorem OneGluonChain.loops {vT : Fin Γ.g.nV} {r : Fin Γ.g.nH} {hs : List (Fin Γ.g.nH)}
     (hG : OneGluonChain Γ vT r hs) :
     closedFermionLoops (Γ := Γ.relabel σV σH) = closedFermionLoops (Γ := Γ) := by
-  have hz : ∀ G : CutGraph nf, (∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) →
-      closedFermionLoops (Γ := G) = 0 := by
-    intro G ha
-    unfold closedFermionLoops
-    rw [List.filter_eq_nil_iff.2 (fun h _ => by simp [ha h])]
-    rfl
-  rw [hz Γ hG.acyclic, hz (Γ.relabel σV σH) fun h => ?_]
+  refine closedFermionLoops_relabel_of_acyclic σV σH (fun h => ?_) hG.acyclic
   obtain ⟨a, rfl⟩ := σH.surjective h
   erw [walkQuark_unrelabel fun v f => (hG.slots v).2.2 (.quark f)]
   intro hm

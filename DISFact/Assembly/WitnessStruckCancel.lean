@@ -100,10 +100,13 @@ theorem lineMomentum_shift (R : MomentumRouting Γ) (k : LC) {h h' : Fin Γ.g.nH
   · simp only [lineMomentum, lcAdd, lcZsmul, hc]; push_cast; ring
   · simp only [lineMomentum, lcAdd, lcZsmul, hc]; push_cast; rw [sub_smul]; abel
 
-/-- **[P5.V.d2] The functional on two cuts of one forward graph** agrees at the same momentum of the struck line. -/
+/-- **[P5.V.d2] The functional on two cuts of one forward graph** with equal prefactors ([P5.V.d2c]) agrees at the same momentum of the
+struck line.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hpre`, equal prefactors ([P5.V.d2c]). -/
 theorem struckPhi_eq_across {G : FGraph nf} {s s' : Fin G.nV → Bool} {T p q x y : Fin G.nV}
     {a b c g l r : Fin G.nH} (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
     (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (hpre : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf))
     (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
     (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) (hkin : t.kin = t'.kin)
     (E : ExactTerm t) (E' : ExactTerm t') (hq : t.route.qCoeff = t'.route.qCoeff)
@@ -119,7 +122,7 @@ theorem struckPhi_eq_across {G : FGraph nf} {s s' : Fin G.nV → Bool} {T p q x 
   obtain ⟨d1, d2⟩ := side S' t'.route
   have hk : t.kin.q = t'.kin.q := by rw [hkin]
   have ql : ∀ h, t.route.qCoeff h = t'.route.qCoeff h := fun h => congrFun hq h
-  refine struckPhi_congr S S' sx sy sx' sy' t t' hkin (E.lead.trans E'.lead.symm) E.ins E'.ins E.blob
+  refine struckPhi_congr S S' hpre sx sy sx' sy' t t' hkin (E.lead.trans E'.lead.symm) E.ins E'.ins E.blob
     E'.blob L L' 0 0 ?_ ?_ N
   · simp only [Term.vertexMom, E.vsub, E'.vsub, MomSub.id_apply]
     rw [lineMomentum_shift _ _ c1, lineMomentum_shift _ _ d1, hP, ql, ql, hk]
@@ -220,7 +223,9 @@ theorem norm_struck_three_cuts_le {G : FGraph nf} {s₀ s₁ s₂ : Fin G.nV →
     lc_ext (plus₂.trans plus₁.symm) (a3.trans a1.symm) (a4.trans a2.symm)
   have hphi : ∀ N, struckPhi t₂ (assembleMinusD t₂ 0 0 ℓ 0) 0 T x y a c l r N =
       struckPhi t₁ L₁ 0 T x y a c l r N := fun N =>
-    struckPhi_eq_across S₂ S₁ σ₂.1 σ₂.2.2.2 σ₁.1 σ₁.2.2.2 t₂ t₁ (hk₂.trans hk₁.symm) E₂ E₁
+    struckPhi_eq_across S₂ S₁ (disPrefactor_congr S₂ S₁ σ₂.1 σ₂.2.2.2
+      (fun h => by rw [σ₂.2.2.1] at h; cases h) σ₁.1 σ₁.2.2.2 fun _ => σ₁.2.1)
+      σ₂.1 σ₂.2.2.2 σ₁.1 σ₁.2.2.2 t₂ t₁ (hk₂.trans hk₁.symm) E₂ E₁
       (hq₂.trans hq₁.symm) _ _ hP₂ N
   have v₁ := struckEval_struck_left S₁ hD₁ t₁ hg2 hct₁ hp₁ E₁.pdf E₁.pair E₁.gnum E₁.gauge E₁.ins
     E₁.lsub E₁.vsub E₁.blob E₁.lead E₁.hard σ₁.1 σ₁.2.1 σ₁.2.2.1 σ₁.2.2.2 R₁ ℓ

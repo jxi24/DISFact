@@ -66,13 +66,13 @@ theorem vertexRightQ_pref (a : Bool) (f : Fin th.nf) :
       (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexRightQ a f) = vertexLeftPref f ∧
       conj (vertexLeftPref f) = vertexLeftPref f := by
   have h1 : GE.closedFermionLoops (Γ := CtGraphs.vertexRightQ a f) = 0 := by
-    cases a <;> exact _root_.DISFact.GE.closedFermionLoops_eq_zero_of_acyclic fun h => by
-      fin_cases h <;> simp (config := {decide := true})
-        [GE.walkQuark, GE.nextQuark, GE.findField, GE.hList, List.finRange_succ, List.filter, FieldKind.dual]
+    refine _root_.DISFact.GE.closedFermionLoops_eq_zero_of_oneWay (a := a) (fun h => ?_) (by cases a <;> rfl)
+    cases a <;> fin_cases h <;> simp (config := {decide := true})
+      [GE.walkQuark, GE.nextQuark, GE.findField, GE.hList, List.finRange_succ, List.filter, FieldKind.dual]
   have h2 : GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) = 0 :=
-    _root_.DISFact.GE.closedFermionLoops_eq_zero_of_acyclic fun h => by
+    _root_.DISFact.GE.closedFermionLoops_eq_zero_of_oneWay (a := false) (fun h => by
       fin_cases h <;> simp (config := {decide := true})
-        [GE.walkQuark, GE.nextQuark, GE.findField, GE.hList, List.finRange_succ, List.filter, FieldKind.dual]
+        [GE.walkQuark, GE.nextQuark, GE.findField, GE.hList, List.finRange_succ, List.filter, FieldKind.dual]) rfl
   have h4 : conj (4 : ℂ) = 4 := map_ofNat _ 4
   unfold vertexLeftPref
   rw [h1, h2]

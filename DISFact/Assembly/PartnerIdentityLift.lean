@@ -486,7 +486,8 @@ theorem preIntegrandD_ctCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none
       (fun v => (ctCurrentLeft f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl : closedFermionLoops (Γ := ctCurrentLeft f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM : ∀ μ μ' : Fin 6 → Fin 4,
       (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
@@ -521,7 +522,8 @@ theorem preIntegrandD_ctCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = non
       (fun v => (ctCurrentRight f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl : closedFermionLoops (Γ := ctCurrentRight f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM : ∀ μ μ' : Fin 6 → Fin 4,
       (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
@@ -557,7 +559,8 @@ theorem preIntegrandD_ctQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
       (fun v => (ctQuarkLeft f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl : closedFermionLoops (Γ := ctQuarkLeft f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM : ∀ μ μ' : Fin 8 → Fin 4,
       (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
@@ -597,7 +600,8 @@ theorem preIntegrandD_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
       (fun v => (ctQuarkRight f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl : closedFermionLoops (Γ := ctQuarkRight f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM : ∀ μ μ' : Fin 8 → Fin 4,
       (-(photonSplit d k.projectorP k.q k.Q k.i).1) •

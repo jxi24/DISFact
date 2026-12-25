@@ -95,7 +95,9 @@ theorem preIntegrandD_catEarsCtCurrentLeftFG_eq_tree (f g : Fin nf) (k : Kin nf)
       (fun v => (catEarsFGCut1 f g).g.kind v == .target) = some 0 := by
     simp [List.finRange_succ]
   have hcl : closedFermionLoops (Γ := catEarsCtCurrentLeftFG f g) =
-      closedFermionLoops (Γ := catEarsFGCut1 f g) := rfl
+      closedFermionLoops (Γ := catEarsFGCut1 f g) :=
+    (closedFermionLoops_eq_uncut (a := false) rfl).trans
+      (Eq.trans rfl (closedFermionLoops_eq_uncut (Γ := catEarsFGCut1 f g) (a := false) rfl).symm)
   rw [preIntegrandD_eq_MCD _ _ _ _ (by simpa [Term.base] using hk) (hR R).1,
     preIntegrandD_eq_MCD _ _ _ _ (by simpa [Term.base] using hk) hoc']
   unfold preIntegrandMCD
@@ -259,7 +261,9 @@ theorem preIntegrandD_catEarsCtCurrentRightFG_eq_tree (f g : Fin nf) (k : Kin nf
       (fun v => (catEarsFGCut1 g f).g.kind v == .target) = some 0 := by
     simp [List.finRange_succ]
   have hcl : closedFermionLoops (Γ := catEarsCtCurrentRightFG f g) =
-      closedFermionLoops (Γ := catEarsFGCut1 g f) := rfl
+      closedFermionLoops (Γ := catEarsFGCut1 g f) :=
+    (closedFermionLoops_eq_uncut (a := false) rfl).trans
+      (Eq.trans rfl (closedFermionLoops_eq_uncut (Γ := catEarsFGCut1 g f) (a := false) rfl).symm)
   rw [preIntegrandD_eq_MCD _ _ _ _ (by simpa [Term.base] using hk) (hR R).1,
     preIntegrandD_eq_MCD _ _ _ _ (by simpa [Term.base] using hk) hoc']
   unfold preIntegrandMCD

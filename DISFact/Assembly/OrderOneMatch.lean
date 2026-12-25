@@ -1,3 +1,4 @@
+import DISFact.Graphs.QuarkReturns
 import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.OrderOneRelabelPre
 import DISFact.Assembly.OrderOneRelabelWilson
@@ -186,15 +187,7 @@ theorem closedFermionLoops_adjacent_relabel (f : Fin nf) (left anti : Bool)
     cases anti <;> intro h <;> fin_cases h <;> simp (config := {decide := true})
       [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter, FieldKind.dual]
   have hslots := fun v f' => slots_adjacent f left anti v (.quark f')
-  have hzero (G : CutGraph nf) (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) :
-      closedFermionLoops (Γ := G) = 0 := by
-    unfold closedFermionLoops
-    rw [filter_eq_nil_of_none]
-    · rfl
-    · intro h _
-      simp [ha h]
-  rw [hzero _ hacyclic, hzero]
-  intro h
+  refine closedFermionLoops_relabel_of_acyclic σV σH (fun h => ?_) hacyclic
   obtain ⟨a, rfl⟩ := σH.surjective h
   erw [walkQuark_unrelabel hslots]
   intro hm

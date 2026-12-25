@@ -155,7 +155,7 @@ theorem struckEval_target_left (S : StruckGraph Γ f T p q x y a b c g l r) (hD 
   have hlim := (tendsto_termEvalAt_target_left S hD t' E' B ra rb rc sx sp sq sy ℓ h0 h1 hd).limUnder_eq
   have hphi : ∀ N, struckPhiP t' (hardMapMinus t' 0 0 ℓ 0).1 0 T x y a c l r N =
       struckPhiP t L 0 T x y a c l r N := fun N =>
-    struckPhiP_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S sx sy sx sy t' t rfl rfl E.ins E.ins
+    struckPhiP_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S rfl sx sy sx sy t' t rfl rfl E.ins E.ins
       E.blob E.blob _ L 0 0 rfl rfl N
   unfold struckEval
   simp only [hse]
@@ -212,7 +212,7 @@ theorem struckEval_target_right (S : StruckGraph Γ f T p q x y a b c g l r) (hD
   have hlim := (tendsto_termEvalAt_target_right S hD t' E' B ra rb rc sx sp sq sy ℓ h0 h1 hd).limUnder_eq
   have hphi : ∀ N, struckPhiP t' (hardMapMinus t' 0 0 ℓ 0).1 0 T x y a c l r N =
       struckPhiP t L 0 T x y a c l r N := fun N =>
-    struckPhiP_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S sx sy sx sy t' t rfl rfl E.ins E.ins
+    struckPhiP_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S rfl sx sy sx sy t' t rfl rfl E.ins E.ins
       E.blob E.blob _ L 0 0 rfl rfl N
   unfold struckEval
   simp only [hse]
@@ -305,7 +305,9 @@ theorem norm_struck_target_cuts_le {G : FGraph nf} {s₀ s₁ s₂ : Fin G.nV �
     (hc₂.trans hc₁.symm) (hq₂.trans hq₁.symm) ℓ hplus
   have hphi : ∀ N, struckPhiP t₂ (hardMapMinus t₂ 0 0 ℓ 0).1 0 T x y a c l r N =
       struckPhiP t₁ L₁ 0 T x y a c l r N := fun N =>
-    struckPhiP_congr S₂ S₁ σ₂.1 σ₂.2.2.2 σ₁.1 σ₁.2.2.2 t₂ t₁ (hk₂.trans hk₁.symm) (hp₂.trans hp₁.symm)
+    struckPhiP_congr S₂ S₁ (disPrefactor_congr S₂ S₁ σ₂.1 σ₂.2.2.2
+      (fun h => by rw [σ₂.2.2.1] at h; cases h) σ₁.1 σ₁.2.2.2 fun _ => σ₁.2.1)
+      σ₂.1 σ₂.2.2.2 σ₁.1 σ₁.2.2.2 t₂ t₁ (hk₂.trans hk₁.symm) (hp₂.trans hp₁.symm)
       E₂.ins E₁.ins E₂.blob E₁.blob _ _ 0 0 hlegs.1 hlegs.2 N
   set A := struckPhiP t₁ L₁ 0 T x y a c l r (DiracModel4.γ (cvec ⟨0, k.minus, k.perp⟩)) with hA
   set C := struckPhiP t₁ L₁ 0 T x y a c l r (DiracModel4.γ (cvec ⟨1, 0, 0⟩)) with hC

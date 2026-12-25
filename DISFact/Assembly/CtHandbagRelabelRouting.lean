@@ -1,3 +1,4 @@
+import DISFact.Graphs.QuarkReturns
 import DISFact.Assembly.CtHandbagRelabel
 import DISFact.Assembly.PartnerIdentityMomenta
 import DISFact.Graphs.TreePdfCollins
@@ -743,14 +744,11 @@ theorem closedFermionLoops_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : CutGr
     intro hm
     obtain ⟨b, hb, he⟩ := List.mem_map.mp hm
     exact hacyclic a (σH.injective he ▸ hb)
-  have hzero (G : CutGraph nf) (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) :
-      closedFermionLoops (Γ := G) = 0 := by
-    unfold closedFermionLoops
-    rw [filter_eq_nil_of_none]
-    · rfl
-    · intro h _
-      simp [ha h]
-  exact ⟨hzero _ hacyclic', hzero _ hacyclic⟩
+  have hz : closedFermionLoops (Γ := Γ) = 0 := by
+    rcases hΓ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    iterate 4 exact closedFermionLoops_eq_zero_of_oneWay (a := false) hacyclic rfl
+    iterate 4 exact closedFermionLoops_eq_zero_of_oneWay (a := true) hacyclic rfl
+  exact ⟨(closedFermionLoops_relabel_of_acyclic σV σH hacyclic' hacyclic).trans hz, hz⟩
 
 /-- **[R.15a.3.p2i.h34]** A list whose image is duplicate-free has at most one element of
 each image value. -/

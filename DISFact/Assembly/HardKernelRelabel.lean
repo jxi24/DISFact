@@ -259,14 +259,12 @@ theorem quarkContraction_unrelabel (t : Term Γ) (t' : Term (Γ.relabel σV σH)
   dsimp only at s1 s2
   erw [hcol σ, s1, s2, hc3 σ a, hc3 σ b]
 
-/-- **[P4.h13.l12]** No closed loop in a relabelled graph. -/
-theorem closedFermionLoops_zero {G : CutGraph nf} (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) :
-    closedFermionLoops (Γ := G) = 0 := by
-  unfold closedFermionLoops
-  rw [filter_eq_nil_of_none]
-  · rfl
-  · intro h _
-    simp [ha h]
+/-- **[P4.h13.l12]** The exponent of a graph without closed quark walks is `0`.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hc`, the quark lines cross the cut in
+one direction only; a returning line gives the exponent [GE.E12b] a `1`. -/
+theorem closedFermionLoops_zero {G : CutGraph nf} (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h)
+    {a : Bool} (hc : noSideStep G a = true) : closedFermionLoops (Γ := G) = 0 :=
+  closedFermionLoops_eq_zero_of_oneWay ha hc
 
 /-- **[P4.h13.l12]** -/
 theorem acyclic_relabel (hu : ∀ v f, ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1)
@@ -474,10 +472,9 @@ theorem numerator_unrelabel {h1 h2 h3 h4 : Fin 12} (D : ChainData f p hp sx sy h
       [h1, h2, h3, h4] fun h hh => goodVtx_real D.p8 D.p11 h (D.off h hh).1 (D.off h hh).2
     have h := hL.map (List.map (setLab (r' : ℕ)))
     exact e ▸ h
-  have hz := closedFermionLoops_zero (G := realG f p hp sx sy) D.acyc
-  have hz' := closedFermionLoops_zero (acyclic_relabel (σV := σV) (σH := σH)
-    (fun v g => slots_real v (.quark g)) D.acyc)
-  rw [quarkDISNumerator_eq _ H 0 d hoc' hgr' hgt' hL', quarkDISNumerator_eq _ _ 0 d hoc hgr hgt hL, hz, hz']
+  have hz' := closedFermionLoops_relabel_of_acyclic σV σH (acyclic_relabel (σV := σV) (σH := σH)
+    (fun v g => slots_real v (.quark g)) D.acyc) D.acyc
+  rw [quarkDISNumerator_eq _ H 0 d hoc' hgr' hgt' hL', quarkDISNumerator_eq _ _ 0 d hoc hgr hgt hL, hz']
   have e4 : ((realG f p hp sx sy).relabel σV σH).g.pair (σH h4) = σH (1 : Fin 12) :=
     (relabel_pair _ σV σH _).trans (congrArg σH D.p4)
   have e4' : (realG f p hp sx sy).g.pair h4 = (1 : Fin 12) := D.p4
