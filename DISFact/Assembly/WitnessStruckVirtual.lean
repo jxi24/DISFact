@@ -378,7 +378,7 @@ theorem struckPhi_eq_of_line (S : StruckGraph Γ f T p q x y a b c g l r)
     struckPhi t L η T x y a c l r N = struckPhi t L' η' T x y a c l r N := by
   obtain ⟨c1, c2⟩ := S.leg_coeffs t.route
   have c3 : t.route.loopCoeff r = t.route.loopCoeff a := c2.trans (funext (S.coeffs t.route).2.2.1)
-  refine struckPhi_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S sx sy sx sy t t rfl rfl hins hins
+  refine struckPhi_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S rfl sx sy sx sy t t rfl rfl hins hins
     hb hb L L' η η' ?_ ?_ N
   · simp only [Term.vertexMom, hvs, MomSub.id_apply]
     exact lineMomentum_eq_of_coeff _ _ c1 e
@@ -647,7 +647,7 @@ theorem struckEval_struck_left (S : StruckGraph Γ f T p q x y a b c g l r) (hD 
     (by simp [t', Term.withRes, struckRules, nab, nac, nbc, nab.symm, nac.symm, nbc.symm])
     sx sp sq sy (R.withRes _) ℓ h0 h1 hd).limUnder_eq
   have hphi : ∀ N, struckPhi t' L 0 T x y a c l r N = struckPhi t L 0 T x y a c l r N := fun N =>
-    struckPhi_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S sx sy sx sy t' t rfl rfl hins hins
+    struckPhi_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S rfl sx sy sx sy t' t rfl rfl hins hins
       hb hb L L 0 0 rfl rfl N
   have hcond : (t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) ||
       decide (t.kin.gaugeParam ≠ 1)) = false := by simp [hpct, hpdf, hct, hξ]
@@ -714,7 +714,7 @@ theorem struckEval_struck_right (S : StruckGraph Γ f T p q x y a b c g l r) (hD
     (by simp [t', Term.withRes, struckRules, nab, nac, nbc, nab.symm, nac.symm, nbc.symm])
     sx sp sq sy (R.withRes _) ℓ h0 h1 hd).limUnder_eq
   have hphi : ∀ N, struckPhi t' L 0 T x y a c l r N = struckPhi t L 0 T x y a c l r N := fun N =>
-    struckPhi_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S sx sy sx sy t' t rfl rfl hins hins
+    struckPhi_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S rfl sx sy sx sy t' t rfl rfl hins hins
       hb hb L L 0 0 rfl rfl N
   have hcond : (t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) ||
       decide (t.kin.gaugeParam ≠ 1)) = false := by simp [hpct, hpdf, hct, hξ]

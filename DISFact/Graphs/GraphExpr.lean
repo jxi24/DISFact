@@ -2782,14 +2782,271 @@ def walkQuark : ℕ → Fin Γ.g.nH → List (Fin Γ.g.nH)
     | some h' => h' :: walkQuark n h'
     | none => []
 
-/-- **[GE.E12b] Number of uncut closed fermion loops.** Old → new (B49 review decision, 2026-12-08):
-all closed cycles → cycles with no `Canon.isCut` line, counted by their least outgoing quark half-edge. -/
-def closedFermionLoops : ℕ :=
+/-- **[GE.E12b1] Number of uncut closed fermion loops:** closed cycles with no `Canon.isCut` line,
+counted by their least outgoing quark half-edge (B49 review decision, 2026-12-08). This is
+`closedFermionLoops` [GE.E12b] before Q-CUTSIGN (a). -/
+def uncutFermionLoops : ℕ :=
   ((List.finRange Γ.g.nH).filter fun h =>
     (match Γ.g.field h with | .quark _ => true | _ => false) &&
     Γ.g.kind (Γ.g.vtx h) != .target &&
     (let w := walkQuark Γ.g.nH h
      w.contains h && w.all fun h' => decide (h ≤ h') && !Canon.isCut Γ h')).length
+
+/-- **[GE.E12b4]** The quark half-edges passed from `h` on, `h` first, at most `n` of them, by the
+steps [GE.E11h] of the ordering sign (which pass from one PDF operator vertex to the other). -/
+def signWalk : ℕ → Fin Γ.g.nH → List (Fin Γ.g.nH)
+  | 0, _ => []
+  | n + 1, h => h :: match signNext h with
+    | some h' => signWalk n h'
+    | none => []
+
+/-- **[GE.E12b5] Side changes at the half-edge `h`** from the side `a` to the side `!a` (`true` is
+left of the cut), along the flow: on the line of `h`, if neither end is a target, and in the passage
+from its far vertex to the vertex of the next half-edge, which is another vertex only at a PDF
+operator. -/
+def sideSteps (a : Bool) (h : Fin Γ.g.nH) : ℕ :=
+  let v := Γ.g.vtx h
+  let w := Γ.g.vtx (Γ.g.pair h)
+  (if Γ.g.kind v != .target && Γ.g.kind w != .target && Γ.side v == a && Γ.side w == !a
+    then 1 else 0) +
+  match signNext h with
+  | some h' => if Γ.side w == a && Γ.side (Γ.g.vtx h') == !a then 1 else 0
+  | none => 0
+
+/-- **[GE.E12b2] Returns of the open quark chains** (Q-CUTSIGN (a), project lead 2026-12-25): for
+each quark half-edge at a target, the smaller one of the numbers of left-to-right and of
+right-to-left steps between the vertices visited strictly between the target ends. -/
+def openReturns : ℕ :=
+  (((List.finRange Γ.g.nH).filter fun h =>
+    (match Γ.g.field h with | .quark _ => true | _ => false) &&
+    Γ.g.kind (Γ.g.vtx h) == .target).map fun h =>
+      min ((signWalk Γ.g.nH h).map (sideSteps true)).sum
+        ((signWalk Γ.g.nH h).map (sideSteps false)).sum).sum
+
+/-- **[GE.E12b6a]** The steps [GE.E11h] from `h` return to `h`. -/
+def onClosedLine (h : Fin Γ.g.nH) : Bool :=
+  (signNext h).any fun h' => (signWalk Γ.g.nH h').contains h
+
+/-- **[GE.E12b6] Closed quark lines** under the steps [GE.E11h], each as the set of its quark
+half-edges. No step starts at a line that ends at a target, so they do not pass through one. -/
+def closedLines : Finset (Finset (Fin Γ.g.nH)) :=
+  (Finset.univ.filter fun h => onClosedLine h = true).image fun h => (signWalk Γ.g.nH h).toFinset
+
+/-- **[GE.E12b6b]** Membership in the closed lines. -/
+theorem mem_closedLines {s : Finset (Fin Γ.g.nH)} :
+    s ∈ closedLines (Γ := Γ) ↔
+      ∃ h, onClosedLine h = true ∧ (signWalk Γ.g.nH h).toFinset = s := by
+  simp [closedLines]
+
+/-- **[GE.E12b3] Returns of the closed quark lines** (Q-CUTSIGN (a), project lead 2026-12-25): the
+number of right-to-left steps minus one, `0` for an uncut line. -/
+def loopReturns : ℕ :=
+  ∑ s ∈ closedLines (Γ := Γ), (∑ h ∈ s, sideSteps false h - 1)
+
+/-- **[GE.E12b] Exponent of the quark-line sign** in every evaluator: the number of uncut closed
+fermion loops [GE.E12b1] plus the number of returns of the open chains [GE.E12b2] and of the closed
+lines [GE.E12b3] across the cut.
+Old → new (B49 review decision, 2026-12-08): all closed cycles → cycles with no `Canon.isCut` line.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): `uncutFermionLoops` → `uncutFermionLoops +
+openReturns + loopReturns`. The cut numerators use the positive-energy momentum ([GE.E10a]), so each
+right-to-left cut line of the flow lacks a `−1`. One per line is absorbed by convention (the
+antiquark correlator, the missing loop sign of a cut loop); the returns are the others. -/
+def closedFermionLoops : ℕ :=
+  uncutFermionLoops (Γ := Γ) + openReturns (Γ := Γ) + loopReturns (Γ := Γ)
+
+/-- **[GE.E12b7] No step of a quark line from the side `a` to the side `!a`:** no quark line between
+non-target vertices goes that way, and quark lines reach PDF operators on the side `!a` only. -/
+def noSideStep (Γ : CutGraph nf) (a : Bool) : Bool :=
+  (List.finRange Γ.g.nH).all fun h =>
+    match Γ.g.field h with
+    | .quark _ =>
+      !(Γ.g.kind (Γ.g.vtx h) != .target && Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target &&
+        Γ.side (Γ.g.vtx h) == a && Γ.side (Γ.g.vtx (Γ.g.pair h)) == !a) &&
+      (!isPdfOp (Γ.g.vtx (Γ.g.pair h)) || Γ.side (Γ.g.vtx (Γ.g.pair h)) == !a)
+    | _ => true
+
+/-- **[GE.E12b8]** A next half-edge [GE.E11h] is reached by a step [GE.E11f]. -/
+theorem signStep_of_signNext {h h' : Fin Γ.g.nH} (e : signNext h = some h') :
+    signStep h h' = true := by
+  unfold signNext at e
+  generalize hl : (List.finRange Γ.g.nH).filter (signStep h) = l at e
+  match l, e with
+  | [y], e =>
+    have hy : y = h' := by simpa [uniqElem] using e
+    have := hl ▸ List.mem_singleton_self y
+    exact hy ▸ (List.mem_filter.mp this).2
+
+/-- **[GE.E12b8]** The passage to the next half-edge: from a quark half-edge, along a line that does
+not end at a target, to a quark half-edge at the same vertex or from a PDF operator to another. -/
+theorem signNext_facts {h h' : Fin Γ.g.nH} (e : signNext h = some h') :
+    (∃ f, Γ.g.field h = .quark f ∧ Γ.g.field h' = .quark f) ∧
+    Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target ∧ Γ.g.kind (Γ.g.vtx h') ≠ .target ∧
+    (Γ.g.vtx h' = Γ.g.vtx (Γ.g.pair h) ∨ isPdfOp (Γ.g.vtx (Γ.g.pair h)) = true) := by
+  have hs := signStep_of_signNext e
+  simp only [signStep, Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] at hs
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hs
+  have hq : ∃ f, Γ.g.field h = .quark f := by
+    cases hf : Γ.g.field h <;> simp_all
+  obtain ⟨f, hf⟩ := hq
+  refine ⟨⟨f, hf, h4.trans hf⟩, h1, ?_⟩
+  split at h3
+  · rename_i hop
+    rw [Bool.and_eq_true] at h3
+    refine ⟨fun hk => ?_, .inr hop⟩
+    have := h3.1
+    simp [isPdfOp, hk] at this
+  · have hv := beq_iff_eq.mp h3
+    exact ⟨hv ▸ h1, .inl hv⟩
+
+/-- **[GE.E12b9]** Without steps from the side `a`, the count [GE.E12b5] vanishes on quark
+half-edges. -/
+theorem sideSteps_eq_zero {a : Bool} (hc : noSideStep Γ a = true) {h : Fin Γ.g.nH} {f : Fin nf}
+    (hf : Γ.g.field h = .quark f) : sideSteps a h = 0 := by
+  have h0 := List.all_eq_true.mp hc h (List.mem_finRange _)
+  simp only [hf, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_true] at h0
+  obtain ⟨h1, h2⟩ := h0
+  unfold sideSteps
+  simp only
+  rw [ite_eq_right (by rw [h1]; exact Bool.false_ne_true), zero_add]
+  cases e : signNext h with
+  | none => rfl
+  | some h' =>
+    refine ite_eq_right fun hx => ?_
+    rw [Bool.and_eq_true, beq_iff_eq, beq_iff_eq] at hx
+    rcases (signNext_facts e).2.2.2 with hv | hop
+    · rw [hv, hx.1] at hx; cases a <;> simp at hx
+    · rcases h2 with h2 | h2
+      · rw [hop] at h2; cases h2
+      · rw [hx.1] at h2; cases a <;> simp at h2
+
+/-- **[GE.E12b10]** A half-edge on a walk [GE.E12b4] is reached by steps, and is a quark half-edge
+if the first one is. -/
+theorem mem_signWalk {n : ℕ} {h k : Fin Γ.g.nH} (hk : k ∈ signWalk n h) :
+    Relation.ReflTransGen (fun x y => signNext x = some y) h k ∧
+      ∀ f, Γ.g.field h = .quark f → Γ.g.field k = .quark f := by
+  induction n generalizing h with
+  | zero => simp [signWalk] at hk
+  | succ n ih =>
+    unfold signWalk at hk
+    rcases List.mem_cons.mp hk with rfl | hk
+    · exact ⟨.refl, fun _ e => e⟩
+    · cases e : signNext h with
+      | none => simp [e] at hk
+      | some h' =>
+        rw [e] at hk
+        obtain ⟨i1, i2⟩ := ih hk
+        refine ⟨.head e i1, fun f hf => i2 f ?_⟩
+        obtain ⟨f', h1, h2⟩ := (signNext_facts e).1
+        rw [h2, ← h1, hf]
+
+/-- **[GE.E12b11]** On a closed line each half-edge is reached from each other one. -/
+theorem reach_back {h k : Fin Γ.g.nH}
+    (hc : Relation.TransGen (fun x y => signNext x = some y) h h)
+    (hk : Relation.ReflTransGen (fun x y => signNext x = some y) h k) :
+    Relation.TransGen (fun x y => signNext x = some y) k h := by
+  induction hk with
+  | refl => exact hc
+  | tail _ e ih =>
+    obtain ⟨c, e', hr⟩ := Relation.TransGen.head'_iff.mp ih
+    rw [e] at e'
+    cases e'
+    rcases Relation.reflTransGen_iff_eq_or_transGen.mp hr with rfl | ht
+    · exact hc
+    · exact ht
+
+/-- **[GE.E12b12]** Without left-to-right steps, a walk that starts on the left stays there. -/
+theorem side_of_reach (hc : noSideStep Γ true = true) {h k : Fin Γ.g.nH}
+    (hk : Relation.ReflTransGen (fun x y => signNext x = some y) h k)
+    (hn : Γ.g.kind (Γ.g.vtx h) ≠ .target) (hs : Γ.side (Γ.g.vtx h) = true) :
+    Γ.g.kind (Γ.g.vtx k) ≠ .target ∧ Γ.side (Γ.g.vtx k) = true := by
+  induction hk with
+  | refl => exact ⟨hn, hs⟩
+  | tail _ e ih =>
+    obtain ⟨⟨f, hf, _⟩, h1, h2, _⟩ := signNext_facts e
+    have h0 := sideSteps_eq_zero hc hf
+    unfold sideSteps at h0
+    simp only [e, ih.2, bne_iff_ne.mpr ih.1, bne_iff_ne.mpr h1, Bool.true_and, beq_self_eq_true] at h0
+    refine ⟨h2, ?_⟩
+    revert h0
+    cases Γ.side (Γ.g.vtx (Γ.g.pair _)) <;> cases Γ.side (Γ.g.vtx _) <;> simp
+
+/-- **[GE.E12b13] No returns** if the quark lines cross the cut in one direction only. -/
+theorem returns_eq_zero {a : Bool} (hc : noSideStep Γ a = true) :
+    openReturns (Γ := Γ) = 0 ∧ loopReturns (Γ := Γ) = 0 := by
+  constructor
+  · refine List.sum_eq_zero fun x hx => ?_
+    obtain ⟨h, hh, rfl⟩ := List.mem_map.mp hx
+    have hf : ∃ f, Γ.g.field h = .quark f := by
+      have := (List.mem_filter.mp hh).2
+      cases hf : Γ.g.field h <;> simp_all
+    obtain ⟨f, hf⟩ := hf
+    have h0 : ((signWalk Γ.g.nH h).map (sideSteps a)).sum = 0 :=
+      List.sum_eq_zero fun y hy => by
+        obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hy
+        exact sideSteps_eq_zero hc ((mem_signWalk hk).2 f hf)
+    cases a
+    · rw [h0, Nat.min_zero]
+    · rw [h0, Nat.zero_min]
+  · refine Finset.sum_eq_zero fun s hs => ?_
+    obtain ⟨h, hh, rfl⟩ := Finset.mem_image.mp hs
+    have hh := (Finset.mem_filter.mp hh).2
+    unfold onClosedLine at hh
+    cases e : signNext h with
+    | none => rw [e] at hh; cases hh
+    | some h' =>
+      rw [e, Option.any_some] at hh
+      have hcyc : Relation.TransGen (fun x y => signNext x = some y) h h :=
+        .head' e (mem_signWalk (List.contains_iff_mem.mp hh)).1
+      obtain ⟨f, hf, -⟩ := (signNext_facts e).1
+      rw [Finset.sum_eq_zero, Nat.zero_sub]
+      intro k hk
+      obtain ⟨hr, hq⟩ := mem_signWalk (List.mem_toFinset.mp hk)
+      cases a with
+      | false => exact sideSteps_eq_zero hc (hq f hf)
+      | true =>
+        have hkc := reach_back hcyc hr
+        obtain ⟨k', e', hr'⟩ := Relation.TransGen.head'_iff.mp (hkc.trans_left hr)
+        obtain ⟨m, _, em⟩ := Relation.TransGen.tail'_iff.mp (hkc.trans_left hr)
+        have hkt := (signNext_facts em).2.2.1
+        have hk't := (signNext_facts e').2.2.1
+        have h0 := sideSteps_eq_zero hc (hq f hf)
+        by_contra hne
+        have hl : Γ.side (Γ.g.vtx k') = true → Γ.side (Γ.g.vtx k) = true := fun hs =>
+          (side_of_reach hc hr' hk't hs).2
+        unfold sideSteps at h0 hne
+        simp only [e', bne_iff_ne.mpr hkt, bne_iff_ne.mpr (signNext_facts e').2.1,
+          Bool.true_and] at h0 hne
+        revert h0 hne hl
+        cases Γ.side (Γ.g.vtx k) <;> cases Γ.side (Γ.g.vtx (Γ.g.pair k)) <;>
+          cases Γ.side (Γ.g.vtx k') <;> simp
+
+/-- **[GE.E12b14]** The exponent is the old count [GE.E12b1] if the quark lines cross the cut in one
+direction only. -/
+theorem closedFermionLoops_eq_uncut {a : Bool} (hc : noSideStep Γ a = true) :
+    closedFermionLoops (Γ := Γ) = uncutFermionLoops (Γ := Γ) := by
+  rw [closedFermionLoops, (returns_eq_zero hc).1, (returns_eq_zero hc).2]
+  rfl
+
+/-- **[GE.E12b15]** Without closed quark walks there is no uncut closed loop. -/
+theorem uncutFermionLoops_eq_zero (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h) :
+    uncutFermionLoops (Γ := Γ) = 0 := by
+  unfold uncutFermionLoops
+  rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
+  intro h _
+  simp [ha h]
+
+/-- **[GE.E12b16]** The exponent is `0` without closed quark walks if the quark lines cross the cut
+in one direction only. -/
+theorem closedFermionLoops_eq_zero_of_oneWay {a : Bool}
+    (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h) (hc : noSideStep Γ a = true) :
+    closedFermionLoops (Γ := Γ) = 0 :=
+  (closedFermionLoops_eq_uncut hc).trans (uncutFermionLoops_eq_zero ha)
+
+/-- **[GE.E12b16a]** The exponent is `0` without uncut loops if the quark lines cross the cut in one
+direction only. -/
+theorem closedFermionLoops_of_uncut {a : Bool} (hc : noSideStep Γ a = true)
+    (h : uncutFermionLoops (Γ := Γ) = 0) : closedFermionLoops (Γ := Γ) = 0 :=
+  (closedFermionLoops_eq_uncut hc).trans h
 
 /-- **[GE.E13b] Sign of the antiquark operator rule** (decision Q-G8, project lead 2026-12-04). It
 is fixed by the tree-level normalization `f⁽⁰⁾_{q̄/q̄} = δ(1 − ξ)`, not by hand. With the

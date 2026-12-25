@@ -1,3 +1,4 @@
+import DISFact.Graphs.QuarkReturns
 import DISFact.Assembly.UVCatEarsN1TreeAssign
 
 /-!
@@ -56,27 +57,36 @@ theorem propMom_contract {Γ Γt : CutGraph nf} (k : Kin nf) (R : MomentumRoutin
   simp only [Term.propMom, Term.base, MomSub.id_apply, lineMomentum]
   rw [h, hq]
 
-/-- **[R.15a.3.E.h2n13b]** No closed fermion loop without a closed quark walk. -/
-theorem closedFermionLoops_eq_zero_of_acyclic {Γ : CutGraph nf} (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h) :
-    closedFermionLoops (Γ := Γ) = 0 := by
-  unfold closedFermionLoops
-  rw [filter_eq_nil_of_none]
-  · rfl
-  · intro h _
-    simp [ha h]
+/-- **[R.15a.3.E.h2n13b]** No closed fermion loop without a closed quark walk.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hc`, the quark lines cross the cut in
+one direction only; a returning line gives the exponent [GE.E12b] a `1`. -/
+theorem closedFermionLoops_eq_zero_of_acyclic {G : CutGraph nf} (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h)
+    {a : Bool} (hc : noSideStep G a = true) : closedFermionLoops (Γ := G) = 0 :=
+  closedFermionLoops_eq_zero_of_oneWay ha hc
 
-/-- **[R.15a.3.E.h2n13b]** The same on every labelling. -/
-theorem closedFermionLoops_relabel_eq_zero {Γ : CutGraph nf} (σV : Equiv.Perm (Fin Γ.g.nV))
+/-- **[R.15a.3.E.h2n13b]** Without closed quark walks the exponent [GE.E12b] is the same on every
+labelling. -/
+theorem closedFermionLoops_relabel_acyclic {Γ : CutGraph nf} (σV : Equiv.Perm (Fin Γ.g.nV))
     (σH : Equiv.Perm (Fin Γ.g.nH)) (hu : ∀ v, Γ.g.kind v ≠ .target → ∀ f',
       ((hList Γ v).filter fun h => Γ.g.field h = f').length ≤ 1)
     (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h) :
-    closedFermionLoops (Γ := Γ.relabel σV σH) = 0 := by
-  refine closedFermionLoops_eq_zero_of_acyclic fun h => ?_
+    closedFermionLoops (Γ := Γ.relabel σV σH) = closedFermionLoops (Γ := Γ) := by
+  refine closedFermionLoops_relabel_of_acyclic σV σH (fun h => ?_) ha
   obtain ⟨a, rfl⟩ := σH.surjective h
   erw [walkQuark_unrelabel_of_nt fun v hv f => hu v hv _]
   intro hm
   obtain ⟨b, hb, he⟩ := List.mem_map.mp hm
   exact ha a (σH.injective he ▸ hb)
+
+/-- **[R.15a.3.E.h2n13b]** The exponent is `0` on every labelling.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hc`, the quark lines cross the cut in
+one direction only; a returning line gives the exponent [GE.E12b] a `1`. -/
+theorem closedFermionLoops_relabel_eq_zero {Γ : CutGraph nf} (σV : Equiv.Perm (Fin Γ.g.nV))
+    (σH : Equiv.Perm (Fin Γ.g.nH)) (hu : ∀ v, Γ.g.kind v ≠ .target → ∀ f',
+      ((hList Γ v).filter fun h => Γ.g.field h = f').length ≤ 1)
+    (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h) {a : Bool} (hc : noSideStep Γ a = true) :
+    closedFermionLoops (Γ := Γ.relabel σV σH) = 0 :=
+  (closedFermionLoops_relabel_acyclic σV σH hu ha).trans (closedFermionLoops_eq_zero_of_oneWay ha hc)
 
 /-- **[R.15a.3.E.h2n13c]** The colour factor on a labelling, at the transported assignment. -/
 theorem colorFactorD_unrelabel_of_slots {Γ : CutGraph nf} (σV : Equiv.Perm (Fin Γ.g.nV))
@@ -155,9 +165,9 @@ theorem chainMatMD_tree (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEar
 
 /-- **[R.15a.3.E.h2n13d]** The tree cut has no closed fermion loop. -/
 theorem closedFermionLoops_tree (f g : Fin nf) : closedFermionLoops (Γ := catEarsFGCut1 f g) = 0 :=
-  closedFermionLoops_eq_zero_of_acyclic fun h => by
+  closedFermionLoops_eq_zero_of_oneWay (a := false) (fun h => by
     fin_cases h <;> simp (config := {decide := true})
-      [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter, FieldKind.dual]
+      [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter, FieldKind.dual]) rfl
 
 /-- **[R.15a.3.E.h2n13d] The pre-integrand of tree cut 1** as a sum over assignments and photon index. -/
 theorem preIntegrandD_tree_eq_sum (f g : Fin nf) (k : Kin nf) (hk : k.pdf = none)
@@ -295,7 +305,8 @@ theorem n1L_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLef
   obtain ⟨hop, heik, hfix, hsym, hac⟩ := n1L_slots f g
   have pN : mcdPref ((catEarsVertexLeftFG f g).relabel σV σH) =
       1 / ((Nat.factorial 5 : ℂ) * (Nat.factorial 14 : ℂ)) * (1 / (4 * Real.pi : ℂ)) := by
-    rw [mcdPref, closedFermionLoops_relabel_eq_zero σV σH huq hac, pow_zero, mul_one]; rfl
+    rw [mcdPref, closedFermionLoops_relabel_acyclic σV σH huq hac,
+      closedFermionLoops_eq_zero_of_oneWay (a := false) hac rfl, pow_zero, mul_one]; rfl
   have pT : mcdPref (catEarsFGCut1 f g) =
       1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 8 : ℂ)) * (1 / (4 * Real.pi : ℂ)) := by
     rw [mcdPref, closedFermionLoops_tree, pow_zero, mul_one]
@@ -453,7 +464,8 @@ theorem n1R_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRig
   obtain ⟨hop, heik, hfix, hsym, hac⟩ := n1R_slots f g
   have pN : mcdPref ((catEarsVertexRightFG f g).relabel σV σH) =
       1 / ((Nat.factorial 5 : ℂ) * (Nat.factorial 14 : ℂ)) * (1 / (4 * Real.pi : ℂ)) := by
-    rw [mcdPref, closedFermionLoops_relabel_eq_zero σV σH huq hac, pow_zero, mul_one]; rfl
+    rw [mcdPref, closedFermionLoops_relabel_acyclic σV σH huq hac,
+      closedFermionLoops_eq_zero_of_oneWay (a := false) hac rfl, pow_zero, mul_one]; rfl
   have pT : mcdPref (catEarsFGCut1 g f) =
       1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 8 : ℂ)) * (1 / (4 * Real.pi : ℂ)) := by
     rw [mcdPref, closedFermionLoops_tree, pow_zero, mul_one]

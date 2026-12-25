@@ -482,10 +482,12 @@ theorem bornHandbag_preIntegrandPPT (f : Fin nf) (t : Term (handbag f)) (u : Ter
   intro gp bornMatrix bornTrace label
   have hm pm μT := bornHandbag_pairHardMatD f t.factorTerm u.factorTerm ht hu htr hur H A hH hA η d pm μT
   have hcl : closedFermionLoops (Γ := handbag f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hcla : closedFermionLoops (Γ := antiHandbagB f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := true) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut, FieldKind.dual]
   constructor
   · simp only [preIntegrandPPT, htp, hcl, pow_zero, mul_one, List.head?_cons,

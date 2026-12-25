@@ -4,8 +4,8 @@ import DISFact.Assembly.WitnessStruckLink
 # The struck line of the target region `T_{T}Γ`: pair projection [P5.V.d2] (B99 (A))
 
 `preIntegrand_eq_struckPhiP`: with the quark pair projection [GE.E10c] at the two target legs, `preIntegrand` is the
-functional `struckPhiP` at the insertion, as for the exact graph (`preIntegrand_eq_struckPhi`). `struckPhiP_congr`: it
-is the same on every cut at equal momenta of the target legs.
+functional `struckPhiP` at the insertion, as for the exact graph (`preIntegrand_eq_struckPhi`). `struckPhiP_congr`:
+it is the same on two cuts with equal prefactors ([P5.V.d2c]) at equal momenta of the target legs.
 -/
 
 namespace DISFact
@@ -329,11 +329,13 @@ theorem struckOuterP_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin n
   unfold struckOuterP
   rw [v1, v2, v3, v4]
 
-/-- **[P5.V.d2] The functional is the same on every cut** `s`, `s'` with `x` left and `y` right, for terms with the
-same kinematic data, no insertions, no mapped leg, and the same momenta of the two target legs. -/
+/-- **[P5.V.d2] The functional is the same on two cuts** `s`, `s'` with `x` left, `y` right and equal prefactors ([P5.V.d2c]), for terms with the
+same kinematic data, no insertions, no mapped leg, and the same momenta of the two target legs.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hpre`, equal prefactors ([P5.V.d2c]). -/
 theorem struckPhiP_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf} {T p q x y : Fin G.nV}
     {a b c g l r : Fin G.nH} (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
     (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (hpre : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf))
     (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
     (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) (hkin : t.kin = t'.kin)
     (hlp : t.leadingPower = t'.leadingPower)
@@ -345,7 +347,7 @@ theorem struckPhiP_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf}
     struckPhiP t L η T x y a c l r N = struckPhiP t' L' η' T x y a c l r N := by
   have hfk : t.factorTerm.kin = t'.factorTerm.kin := by simp only [Term.factorTerm, hkin, hlp]
   unfold struckPhiP
-  rw [hfk, disPrefactor_congr S S']
+  rw [hfk, hpre]
   refine congrArg (disPrefactor (⟨G, s'⟩ : CutGraph nf) * ·) ?_
   refine Finset.sum_congr rfl fun ρL _ => Finset.sum_congr rfl fun ρR _ => ?_
   refine congrArg (photonWeight 4 t'.factorTerm.kin.projectorP t'.factorTerm.kin.q

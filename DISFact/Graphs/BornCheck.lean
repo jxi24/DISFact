@@ -90,9 +90,11 @@ theorem handbag_chain_orientations {nf : ℕ} (f : Fin nf) (k : Kin nf) (hk : k.
     targetFactorEdges (Term.base k R) 0 = [0, 1] ∧
     targetFactorEdges (Term.base k S) 0 = [0, 1] ∧
     closedFermionLoops (Γ := handbag f) = 0 ∧ closedFermionLoops (Γ := antiHandbag f) = 0 := by
+  rw [closedFermionLoops_eq_uncut (Γ := handbag f) (a := false) rfl,
+    closedFermionLoops_eq_uncut (Γ := antiHandbag f) (a := true) rfl]
   simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark, findField,
     List.finRange_succ, List.find?, List.filter, hk, cutReps, Canon.isCut, targetFactorEdges,
-    closedFermionLoops, FieldKind.dual]
+    uncutFermionLoops, FieldKind.dual]
   exact ⟨rfl, rfl⟩
 
 /-- **[H.B1]** The two half-edge momenta of the antiquark cut are opposite by [GE.6].

@@ -374,7 +374,7 @@ theorem tendsto_termEvalAt_target_of_insertion (S : StruckGraph Γ f T p q x y a
           have hjt : Lm jt = L jt := (hM1 m).trans (hM1 0).symm
           simp only [lineMomentum, zlin, hu2, sum_pair ne, hh, B.ag, hjt, Int.cast_zero, zero_mul,
             zero_smul]
-        refine struckPhiP_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S sx sy sx sy t t rfl rfl
+        refine struckPhiP_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S rfl sx sy sx sy t t rfl rfl
           E.ins E.ins E.blob E.blob Lm L η 0 ?_ ?_ N
         · simp only [Term.vertexMom, S.lT, E.vT, MomSub.id_apply]
           exact hleg l c1

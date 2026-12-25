@@ -1,3 +1,4 @@
+import DISFact.Graphs.QuarkReturns
 import DISFact.Assembly.UVStruckCtPre
 import DISFact.Assembly.OrderTwoRegions
 
@@ -61,14 +62,12 @@ theorem acyclic_ctStruck (f : Fin nf) (left anti : Bool) (h : Fin (ctG f left an
       List.filter, FieldKind.dual] <;>
     exact (show ¬ ((_ : Fin 8) ∈ (_ : List (Fin 8))) by decide)
 
-/-- **[R.15a.3.p3.s89c]** Without returning walks there is no closed fermion loop. -/
-theorem closedFermionLoops_of_acyclic {G : CutGraph nf} (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) :
-    closedFermionLoops (Γ := G) = 0 := by
-  unfold closedFermionLoops
-  rw [filter_eq_nil_of_none]
-  · rfl
-  · intro h _
-    simp [ha h]
+/-- **[R.15a.3.p3.s89c]** Without returning walks there is no closed fermion loop.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hc`, the quark lines cross the cut in
+one direction only; a returning line gives the exponent [GE.E12b] a `1`. -/
+theorem closedFermionLoops_of_acyclic {G : CutGraph nf} (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h)
+    {a : Bool} (hc : noSideStep G a = true) : closedFermionLoops (Γ := G) = 0 :=
+  closedFermionLoops_eq_zero_of_oneWay ha hc
 
 /-- **[R.15a.3.p3.s89]** The facts [R.15a.3.p3.s80] on [P4.h10.a.d11]. -/
 theorem ctLine_ctStruck (f : Fin nf) (left anti : Bool) :
@@ -103,7 +102,8 @@ theorem ctLine_ctStruck (f : Fin nf) (left anti : Bool) :
     cases left <;> cases anti <;>
       simp (config := {decide := true}) [leg, openChain, Term.base, hList, walkQuark, nextQuark, findField,
         List.finRange_succ, List.find?, List.filter, FieldKind.dual, hk]
-  closed := closedFermionLoops_of_acyclic (acyclic_ctStruck f left anti)
+  closed := closedFermionLoops_eq_zero_of_oneWay (a := anti) (acyclic_ctStruck f left anti)
+    (by cases left <;> cases anti <;> rfl)
   nV := rfl
   nH := rfl
 
@@ -143,12 +143,12 @@ theorem CtLine.relabel {Γ : CutGraph nf} {f : Fin nf} {left anti : Bool} {h0 x1
   loops := S.loops
   cut := cutReps_relabel_singleton S.cut
   chain := fun k R hk => openChain_unrelabel k R ht ha hq (S.chain k R.unrelabel hk)
-  closed := closedFermionLoops_of_acyclic fun h => by
+  closed := (closedFermionLoops_relabel_of_acyclic σV σH (fun h => by
     obtain ⟨a, rfl⟩ := σH.surjective h
     erw [walkQuark_unrelabel hq]
     intro hm
     obtain ⟨b, hb, he⟩ := List.mem_map.mp hm
-    exact hac a (σH.injective he ▸ hb)
+    exact hac a (σH.injective he ▸ hb)) hac).trans S.closed
   nV := S.nV
   nH := S.nH
 
