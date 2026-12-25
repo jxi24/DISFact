@@ -6390,13 +6390,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0a.4.1b | `DISFact.DR.weightedLift_eq` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved |  |
 | P0a.4.2 | `DISFact.DR.analyticAt_pieceIntegral_of_weighted` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | A piece integral is analytic where the weighted lift is integrable |
 | P0a.4.3 | `DISFact.DR.integrableOn_weightedLift_natCast` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | The integrable lift gives the weighted lift at `σ = r + m` |
-| P0a.4.4 | `DISFact.DR.radialDimReg_eq_lebesgue_of_strip` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | [P0a.4g] with strip integrability |
 | P0a.4.5a | `DISFact.DR.measurable_list_prod_uncurry` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | Lists of measurable factors |
 | P0a.4.5b | `DISFact.DR.measurable_uncurry_of_mem_wilsonGen` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | Generators are jointly measurable |
 | P0a.4.5c | `DISFact.DR.measurable_uncurry_of_mem_admissible` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | Admissible integrands are jointly measurable |
 | P0a.4.3' | `DISFact.DR.integrableOn_weightedLift_of_mem_admissible` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | [P0a.4.3] for admissible integrands |
-| P0a.4.8a | `DISFact.DR.meromorphicAt_pieceIntegral_of_continues` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | A continued piece is meromorphic on the continuation region |
-| P0a.4.8b | `DISFact.DR.radialDimReg_eq_lebesgue_of_continues` | `DISFact/DimReg/LebesgueProof.lean` | theorem | proved | [P0a.4g] from strip integrability and continuation regions |
+| P0a.4.61a | `DISFact.DR.infHom_eq_zero_of_ray` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | Critical terms vanish along an integrable ray |
+| P0a.4.61b | `DISFact.DR.infHom_ae_eq_zero` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | Critical terms vanish almost everywhere on `ℝʳ × ℝᵐ` |
+| P0a.4.61c | `DISFact.DR.infHom_eq_zero_on_ball` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | Identity theorem step |
+| P0a.4.61d | `DISFact.DR.exists_gap` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | The gap above the critical degree |
+| P0a.4.61 | `DISFact.DR.exists_infDecay` | `DISFact/DimReg/LebesgueProofCrit.lean` | theorem | proved | Integrable lift implies decay beyond the critical order (step B3) |
+| P0a.4.60 | `DISFact.DR.InfDecay` | `DISFact/DimReg/LebesgueProofDecay.lean` | def | def | Decay of order `a` at infinity |
 | P0a.4.9a | `DISFact.DR.radialTail` | `DISFact/DimReg/LebesgueProofIR.lean` | def | def | Radial tail |
 | P0a.4.9b | `DISFact.DR.re_add_pos_of_cutoffOrder_le` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
 | P0a.4.9c | `DISFact.DR.radialDRAny_eq_integral_add_tail` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | Splitting the radial continuation at `ρ = 1` |
@@ -6404,17 +6407,87 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0a.4.9e | `DISFact.DR.TailContinues.mono` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
 | P0a.4.9f | `DISFact.DR.norm_cpow_mul_le_of_le_one` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | One-sided power bound on `(0, 1]` |
 | P0a.4.9g | `DISFact.DR.integrable_cpow_mul_of_ge` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | One-sided interpolation on `(0, 1]` |
-| P0a.4.9h | `DISFact.DR.meromorphicAt_pieceIntegral_of_tail` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | (IR) The piece is meromorphic past the margin |
-| P0a.4.9i | `DISFact.DR.radialDimReg_eq_lebesgue_of_tail` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | [P0a.4.8b] with a tail continuation |
-| P0a.4.10 | `DISFact.DR.exists_weightedLift_margin` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | (M) Margin |
-| P0a.4.11 | `DISFact.DR.exists_continuesPiece_outer` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | sorry | (TODO) (UV) Outer piece continued past `r + m` |
+| P0a.4.35a | `DISFact.DR.setIntegral_prod_volume` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
+| P0a.4.35b | `DISFact.DR.integrableOn_weightedLift_Ioc` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
+| P0a.4.35c | `DISFact.DR.analyticAt_lowPart` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved |  |
+| P0a.4.35 | `DISFact.DR.pieceIntegral_eq_add_of_tail` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | The piece splits at `ρ = 1` |
 | P0a.4.12 | `DISFact.DR.exists_tailContinues_of_mem_admissible` | `DISFact/DimReg/LebesgueProofIR.lean` | theorem | proved | Tail regularity of admissible integrands |
-| P0a.4.27 | `DISFact.DR.integrableOn_weightedLift_of_lift_cpow` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | proved | Weighted lift at `r + m + τ` from the weighted lift to `ℝʳ × ℝᵐ` |
-| P0a.4.28 | `DISFact.DR.exists_lift_margin` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | sorry | (TODO) Margin in the lift space |
+| P0a.4.40 | `DISFact.DR.infDomain` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Domain of the expansion at infinity |
+| P0a.4.40a | `DISFact.DR.infSize` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Size |
+| P0a.4.40b | `DISFact.DR.infSize_sq` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40c | `DISFact.DR.norm_le_infSize` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40d | `DISFact.DR.infSize_pos` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40e | `DISFact.DR.infSize_smul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40f | `DISFact.DR.smul_mem_infDomain` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40g | `DISFact.DR.mem_infDomain_of_norm_lt` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.40h | `DISFact.DR.infSize_sq_le_re` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.41 | `DISFact.DR.InfHom` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Homogeneous terms of degree `d ∈ ℂ` |
+| P0a.4.41a | `DISFact.DR.infHom_mul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.41b | `DISFact.DR.infHom_one` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.42 | `DISFact.DR.InfPoly` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Finite sums of homogeneous terms |
+| P0a.4.42a | `DISFact.DR.infPoly_exists_sum` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved | Merged form |
+| P0a.4.42b | `DISFact.DR.infPoly_of_infHom` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.42c | `DISFact.DR.infPoly_mul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.42d | `DISFact.DR.infPoly_pow` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.42e | `DISFact.DR.infPoly_bound` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.43 | `DISFact.DR.InfRegular` | `DISFact/DimReg/LebesgueProofInf.lean` | def | def | Integrands with a homogeneous expansion at infinity |
+| P0a.4.44 | `DISFact.DR.infRegular_zero` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.45 | `DISFact.DR.infRegular_one` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved |  |
+| P0a.4.46 | `DISFact.DR.InfRegular.add_smul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved | The class is closed under `f, g ↦ c f + g` |
+| P0a.4.47 | `DISFact.DR.InfRegular.mul` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved | The class is closed under products |
+| P0a.4.48 | `DISFact.DR.infRegular_list_prod` | `DISFact/DimReg/LebesgueProofInf.lean` | theorem | proved | The class is closed under finite products |
+| P0a.4.49 | `DISFact.DR.infHom_cpow` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.49a | `DISFact.DR.infHom_linear` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.49b | `DISFact.DR.infPoly_ratio` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.50 | `DISFact.DR.le_re_base` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Growth of the base |
+| P0a.4.50a | `DISFact.DR.re_base_pos` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.51 | `DISFact.DR.base_eq` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.52 | `DISFact.DR.infRegular_gaussian` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | The translated, rescaled Gaussian is in the class |
+| P0a.4.53 | `DISFact.DR.exists_taylor_one_add_cpow` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Taylor expansion of `(1 + w)^{−b}` |
+| P0a.4.53a | `DISFact.DR.base_cpow_split` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Splitting of the power |
+| P0a.4.54 | `DISFact.DR.infRegular_propagatorC_factor` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | One propagator factor is in the class |
+| P0a.4.54a | `DISFact.DR.infRegular_propagatorProductC` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Complex-mass propagator products are in the class |
+| P0a.4.54b | `DISFact.DR.infRegular_of_mem_wilsonGen` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved |  |
+| P0a.4.55 | `DISFact.DR.infRegular_of_mem_admissible` | `DISFact/DimReg/LebesgueProofInfGen.lean` | theorem | proved | Admissible integrands have a homogeneous expansion at infinity |
+| P0a.4.32 | `DISFact.DR.tendsto_nhdsNE_of_tendsto_comp` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | A limit along a path is a punctured limit |
+| P0a.4.32a | `DISFact.DR.tendsto_ofReal_nhdsGT` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.32b | `DISFact.DR.tendsto_ofReal_nhdsLT` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.32c | `DISFact.DR.eventually_eq_of_codiscreteWithin` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Identity theorem up to a boundary point |
+| P0a.4.33a | `DISFact.DR.integrableOn_weightedLift_of_bound` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.33 | `DISFact.DR.tendsto_sphereArea_mul_setIntegral` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Dominated convergence in the dimension |
+| P0a.4.33b | `DISFact.DR.norm_cpow_mul_le_of_one_le` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | One-sided power bound on `[1, ∞)` |
+| P0a.4.34 | `DISFact.DR.uvPart_eq_integral` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.34a | `DISFact.DR.radialTail_eq_integral` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.36 | `DISFact.DR.integral_tail_eq` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | The tail part of a piece where it converges |
+| P0a.4.36a | `DISFact.DR.pieceIntegral_eq_setIntegral` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | A piece where the weighted lift is integrable |
+| P0a.4.37 | `DISFact.DR.tendsto_of_continuesPiece_rightHalf` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Limit of the ball piece, without a margin |
+| P0a.4.38 | `DISFact.DR.tendsto_of_continuesPiece_leftHalf` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Limit of the outer piece from the left |
+| P0a.4.39a | `DISFact.DR.splitDR_apply_of_tendsto` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | The regulated value from punctured limits |
+| P0a.4.39b | `DISFact.DR.StableRadius.mono` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved |  |
+| P0a.4.39 | `DISFact.DR.radialDimReg_eq_lebesgue_of_outer` | `DISFact/DimReg/LebesgueProofLimit.lean` | theorem | proved | Agreement with Lebesgue integration from the outer piece alone |
 | P0a.4.29a | `DISFact.DR.norm_intervalIntegral_exp_mul_I_le` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | proved | Oscillating exponentials have bounded primitives |
 | P0a.4.29 | `DISFact.DR.coeff_eq_zero_of_integrableOn_trigPoly` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | proved | A trigonometric polynomial integrable on a half-line vanishes |
 | P0a.4.30 | `DISFact.DR.coeff_eq_zero_of_integrableOn_expPoly` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | proved | One-dimensional margin (rung 10.2, exponential variable) |
 | P0a.4.31 | `DISFact.DR.lintegral_eq_lintegral_toSphere` | `DISFact/DimReg/LebesgueProofMargin.lean` | theorem | proved | Polar coordinates for non-radial functions (rung 10.1) |
+| P0a.4.71a | `DISFact.DR.tayC` | `DISFact/DimReg/LebesgueProofOuter.lean` | def | def |  |
+| P0a.4.71b | `DISFact.DR.taylor_bounds` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | Cauchy estimates |
+| P0a.4.71c | `DISFact.DR.TaylorDecay` | `DISFact/DimReg/LebesgueProofOuter.lean` | def | def | Taylor data of decay `a` |
+| P0a.4.71d | `DISFact.DR.InfDecay.exists_taylorDecay` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.72 | `DISFact.DR.TaylorDecay.aemeasurable` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.73a | `DISFact.DR.integrableOn_norm_rpow_compl_ball` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.73b | `DISFact.DR.radMaj` | `DISFact/DimReg/LebesgueProofOuter.lean` | def | def |  |
+| P0a.4.73c | `DISFact.DR.integrableOn_radMaj` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.73d | `DISFact.DR.analyticAt_integral_cpow_mul` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | Power-weighted integrals are analytic in the exponent |
+| P0a.4.74 | `DISFact.DR.outerRem` | `DISFact/DimReg/LebesgueProofOuter.lean` | def | def |  |
+| P0a.4.74a | `DISFact.DR.outerRem_zero` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.75a | `DISFact.DR.norm_weighted_outerRem_le` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | Separated bound |
+| P0a.4.75 | `DISFact.DR.TaylorDecay.integrableOn_outerRem` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | The weighted lift of the subtracted integrand |
+| P0a.4.76 | `DISFact.DR.TaylorDecay.integrableOn_coeff` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.77 | `DISFact.DR.radialDRAny_eq_outerRem` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | The radial continuation at a point of the outer region |
+| P0a.4.77a | `DISFact.DR.transverseDR_eq_outerRem` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved |  |
+| P0a.4.78 | `DISFact.DR.TaylorDecay.outerPiece` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | The outer piece on `Re s < a` |
+| P0a.4.70 | `DISFact.DR.exists_outer_of_infDecay` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | The outer piece of an integrand that decays at infinity |
+| P0a.4.11 | `DISFact.DR.exists_continuesPiece_outer` | `DISFact/DimReg/LebesgueProofOuter.lean` | theorem | proved | (UV) Outer piece near `r + m` |
 | P0a.4.13 | `DISFact.DR.TailExp` | `DISFact/DimReg/LebesgueProofTail.lean` | structure | def | Uniform tail expansion of order `N` on `A` |
 | P0a.4.13a | `DISFact.DR.TailRegular` | `DISFact/DimReg/LebesgueProofTail.lean` | def | def | Tail regular on `A` |
 | P0a.4.13b | `DISFact.DR.tailRegular_zero` | `DISFact/DimReg/LebesgueProofTail.lean` | theorem | proved |  |
@@ -6468,7 +6541,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.G4a | `DISFact.DR.splitGood_propagatorProduct` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every real-mass generator is good |
 | P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) Massless bubble |
 | P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) The radial construction obeys Wilson's axioms |
-| P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) Agreement with Lebesgue integration at integer dimension |
+| P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Agreement with Lebesgue integration at integer dimension |
 | P0.d1 | `DISFact.DR.sphereArea` | `DISFact/DimReg/Radial.lean` | def | def | Area of the unit sphere in complex dimension `s` |
 | P0.d2 | `DISFact.DR.radialIntegral` | `DISFact/DimReg/Radial.lean` | def | def | Radial integral |
 | P0.d3 | `DISFact.DR.propagatorClosedForm` | `DISFact/DimReg/Radial.lean` | def | def | Closed form of the propagator radial integral |

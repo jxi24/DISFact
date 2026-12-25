@@ -9,7 +9,7 @@ import DISFact.DimReg.SplitMasslessCore
 import DISFact.DimReg.WilsonProof
 import DISFact.DimReg.WilsonScalingProof
 import DISFact.DimReg.WilsonTranslationProof
-import DISFact.DimReg.LebesgueProofLimit
+import DISFact.DimReg.LebesgueProofOuter
 
 /-!
 # Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
@@ -140,7 +140,7 @@ theorem radialDimReg_wilsonAxioms : radialDimReg.WilsonAxioms where
   normalization := DR.radialDimReg_normalization
   meromorphic := fun r f _ => DR.radialDimReg_meromorphic r f
 
-/-- **[P0a.4] (TODO) Agreement with Lebesgue integration at integer dimension.** For
+/-- **[P0a.4] Agreement with Lebesgue integration at integer dimension.** For
 `m ≥ 1` extra dimensions, an admissible `f` whose lift `(v, k) ↦ f(v, |k|)` to `ℝ^r × ℝ^m` is
 integrable has regulated value in dimension `r + m` equal to the Lebesgue integral. -/
 theorem radialDimReg_eq_lebesgue (r m : ℕ) (hm : 1 ≤ m) (f : DRIntegrand r)

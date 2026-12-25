@@ -4,14 +4,13 @@ import DISFact.DimReg.LebesgueProofTail
 import DISFact.DimReg.LebesgueProofMargin
 
 /-!
-# P0a.4: the IR rung (ball piece continued past the margin)
+# P0a.4: the ball piece, split at `ρ = 1`
 
 Lemma ladder: `NOTES/blockers/B98.md`. The transverse continuation at `v` splits at `ρ = 1` into
 the literal integral over `(0, 1]` and the continued tail `uvPart … 1` ([P0a.4.9c]). The `(0, 1]`
 part of the ball piece is analytic on all of `Re s > σ₁` once the weighted lift is integrable at
-`σ₁` (on `(0, 1]`, `ρ^{σ−r−1} ≤ ρ^{σ₁−r−1}` for `σ ≥ σ₁`). So the ball piece is meromorphic on
-`Re s > max σ₁ σ_T` as soon as the tail part is continued from `Re s > σ_T` ([P0a.4.9h]). The value
-at `r + m` and the assembly are in `LebesgueProofLimit.lean`.
+`σ₁` (on `(0, 1]`, `ρ^{σ−r−1} ≤ ρ^{σ₁−r−1}` for `σ ≥ σ₁`). The value at `r + m` and the assembly are
+in `LebesgueProofLimit.lean`.
 -/
 
 namespace DISFact
@@ -165,41 +164,7 @@ theorem pieceIntegral_eq_add_of_tail {r : ℕ} {f : DRIntegrand r}
   rw [pieceIntegral, integral_congr_ae hae, integral_add (h2.const_mul _) hT, integral_const_mul,
     h3]
 
-/-- **[P0a.4.9h] (IR) The piece is meromorphic past the margin.** If the profiles are radially
-admissible, the weighted lift is integrable on `A × (0, ∞)` at `σ₁`, and the tail part of the
-piece over `A` is continued from `Re s > σ_T`, then the literal piece integral over `A` is
-meromorphic at every `z` with `Re z > max σ₁ σ_T`. -/
-theorem meromorphicAt_pieceIntegral_of_tail {r : ℕ} {f : DRIntegrand r}
-    (hadm : ∀ v, Nonempty (RadialAdmissible (f v)))
-    {A : Set (EuclideanSpace ℝ (Fin r))} (hA : MeasurableSet A) {σ₁ σT : ℝ}
-    (h₁ : IntegrableOn (weightedLift r f σ₁) (A ×ˢ Ioi 0)) {G : ℂ → ℂ}
-    (hT : TailContinues r f A (rightHalf σT) G) {z : ℂ} (hz₁ : σ₁ < z.re) (hzT : σT < z.re) :
-    MeromorphicAt (pieceIntegral r f A) z := by
-  have h₁' : IntegrableOn (weightedLift r f σ₁) (A ×ˢ Ioc 0 1) :=
-    h₁.mono_set (prod_mono le_rfl Ioc_subset_Ioi_self)
-  refine ((analyticAt_lowPart hA h₁' hz₁).meromorphicAt.add (hT.1 z (mem_univ z))).congr ?_
-  have h3 := (mem_codiscreteWithin_iff_forall_mem_nhdsNE.mp hT.2) z hzT
-  filter_upwards [h3, mem_nhdsWithin_of_mem_nhds ((isOpen_rightHalf σT).mem_nhds hzT),
-    mem_nhdsWithin_of_mem_nhds ((isOpen_rightHalf σ₁).mem_nhds hz₁)] with y h1 hyT hy1
-  rcases h1 with h1 | h1
-  · rw [Pi.add_apply, h1.2, pieceIntegral_eq_add_of_tail hadm
-      (integrableOn_weightedLift_Ioc hA (le_of_lt hy1) h₁') h1.1]
-  · exact absurd hyT h1
-
-/-! ### Remaining TODO rung for P0a.4 (`NOTES/blockers/B98.md`) -/
-
-/-- **[P0a.4.11] (TODO) (UV) Outer piece near `r + m`.** For admissible `f` whose lift to `ℝʳ × ℝᵐ`
-is integrable and every large enough radius `R` (beyond the singular points of all generators),
-there is `σ₁ < r + m` at which the weighted lift is integrable over `|v| ≥ R`, and the outer piece is
-continued from a left half-plane `Re s < σ_UV` with `σ_UV > σ₁`. -/
-theorem exists_continuesPiece_outer {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand r}
-    (hf : f ∈ radialDimReg.admissible r)
-    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
-      f x.1 ‖x.2‖) :
-    ∃ R₁ : ℝ, ∀ R, R₁ ≤ R → ∃ σ₁ σUV : ℝ, σ₁ < ((r + m : ℕ) : ℝ) ∧ σ₁ < σUV ∧
-      (∃ G, ContinuesPiece r f (Metric.ball 0 R)ᶜ (leftHalf σUV) G) ∧
-        IntegrableOn (weightedLift r f σ₁) ((Metric.ball 0 R)ᶜ ×ˢ Ioi 0) := by
-  sorry
+/-! ### Tail continuation for admissible integrands -/
 
 /-- **[P0a.4.12] Tail regularity of admissible integrands.** For admissible `f` and every
 `R`, the tail part of the ball piece over `|v| < R` is continued from all of `ℂ` (per generator:

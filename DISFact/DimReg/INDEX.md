@@ -447,34 +447,34 @@ P0.F1d | DISFact.DR.hasDerivAt_feynDen | FeynmanParam.lean:37 | Derivative of th
 P0.F1e | DISFact.DR.hasDerivAt_feynPrim | FeynmanParam.lean:48 | Antiderivative
 P0.F1f | DISFact.DR.continuousOn_feynIntegrand | FeynmanParam.lean:63 | The integrand `1/(x A + (1 − x) B)²` is continuous on `[0, 1]`
 P0.F1 | DISFact.DR.feynman_two | FeynmanParam.lean:74 | Two-denominator Feynman parametrization (Peskin–Schroeder (A.40))
-P0a.4.0 | DISFact.DR.weightedLift | LebesgueProof.lean:22 | Weighted lift `(v, ρ) ↦ ρ^{s−r−1} f(v, ρ)` on `ℝʳ × ℝ`
-P0a.4.1a | DISFact.DR.norm_cpow_mul_le_add | LebesgueProof.lean:28 | Pointwise interpolation of power weights
-P0a.4.1 | DISFact.DR.integrable_cpow_mul_of_le | LebesgueProof.lean:46 | Interpolation of power weights
-P0a.4.1b | DISFact.DR.weightedLift_eq | LebesgueProof.lean:66 | The weighted lift with exponent `s − (r + 1)`
-P0a.4.2 | DISFact.DR.analyticAt_pieceIntegral_of_weighted | LebesgueProof.lean:74 | A piece integral is analytic where the weighted lift is integrable
-P0a.4.3 | DISFact.DR.integrableOn_weightedLift_natCast | LebesgueProof.lean:130 | The integrable lift gives the weighted lift at `σ = r + m`
-P0a.4.4 | DISFact.DR.radialDimReg_eq_lebesgue_of_strip | LebesgueProof.lean:176 | [P0a.4g] with strip integrability
-P0a.4.5a | DISFact.DR.measurable_list_prod_uncurry | LebesgueProof.lean:200 | Lists of measurable factors
-P0a.4.5b | DISFact.DR.measurable_uncurry_of_mem_wilsonGen | LebesgueProof.lean:212 | Generators are jointly measurable
-P0a.4.5c | DISFact.DR.measurable_uncurry_of_mem_admissible | LebesgueProof.lean:238 | Admissible integrands are jointly measurable (span induction from [P0a.4.5b])
-P0a.4.3' | DISFact.DR.integrableOn_weightedLift_of_mem_admissible | LebesgueProof.lean:249 | [P0a.4.3] for admissible integrands
-P0a.4.8a | DISFact.DR.meromorphicAt_pieceIntegral_of_continues | LebesgueProof.lean:260 | A continued piece is meromorphic on the continuation region
-P0a.4.8b | DISFact.DR.radialDimReg_eq_lebesgue_of_continues | LebesgueProof.lean:278 | [P0a.4g] from strip integrability and continuation regions
+P0a.4.0 | DISFact.DR.weightedLift | LebesgueProof.lean:21 | Weighted lift `(v, ρ) ↦ ρ^{s−r−1} f(v, ρ)` on `ℝʳ × ℝ`
+P0a.4.1a | DISFact.DR.norm_cpow_mul_le_add | LebesgueProof.lean:27 | Pointwise interpolation of power weights
+P0a.4.1 | DISFact.DR.integrable_cpow_mul_of_le | LebesgueProof.lean:45 | Interpolation of power weights
+P0a.4.1b | DISFact.DR.weightedLift_eq | LebesgueProof.lean:65 | The weighted lift with exponent `s − (r + 1)`
+P0a.4.2 | DISFact.DR.analyticAt_pieceIntegral_of_weighted | LebesgueProof.lean:73 | A piece integral is analytic where the weighted lift is integrable
+P0a.4.3 | DISFact.DR.integrableOn_weightedLift_natCast | LebesgueProof.lean:129 | The integrable lift gives the weighted lift at `σ = r + m`
+P0a.4.5a | DISFact.DR.measurable_list_prod_uncurry | LebesgueProof.lean:174 | Lists of measurable factors
+P0a.4.5b | DISFact.DR.measurable_uncurry_of_mem_wilsonGen | LebesgueProof.lean:186 | Generators are jointly measurable
+P0a.4.5c | DISFact.DR.measurable_uncurry_of_mem_admissible | LebesgueProof.lean:212 | Admissible integrands are jointly measurable (span induction from [P0a.4.5b])
+P0a.4.3' | DISFact.DR.integrableOn_weightedLift_of_mem_admissible | LebesgueProof.lean:223 | [P0a.4.3] for admissible integrands
+P0a.4.61a | DISFact.DR.infHom_eq_zero_of_ray | LebesgueProofCrit.lean:25 | Critical terms vanish along an integrable ray
+P0a.4.61b | DISFact.DR.infHom_ae_eq_zero | LebesgueProofCrit.lean:71 | Critical terms vanish almost everywhere on `ℝʳ × ℝᵐ` when the lift is integra...
+P0a.4.61c | DISFact.DR.infHom_eq_zero_on_ball | LebesgueProofCrit.lean:161 | Identity theorem step
+P0a.4.61d | DISFact.DR.exists_gap | LebesgueProofCrit.lean:186 | The gap above the critical degree
+P0a.4.61 | DISFact.DR.exists_infDecay | LebesgueProofCrit.lean:207 | Integrable lift implies decay beyond the critical order (step B3)
 P0a.4.60 | DISFact.DR.InfDecay | LebesgueProofDecay.lean:19 | Decay of order `a` at infinity
-P0a.4.9a | DISFact.DR.radialTail | LebesgueProofIR.lean:25 | Radial tail of a profile in dimension `x`
-P0a.4.9b | DISFact.DR.re_add_pos_of_cutoffOrder_le | LebesgueProofIR.lean:30 | The cutoff order exceeds `−Re x`
-P0a.4.9c | DISFact.DR.radialDRAny_eq_integral_add_tail | LebesgueProofIR.lean:39 | Splitting the radial continuation at `ρ = 1`
-P0a.4.9d | DISFact.DR.TailContinues | LebesgueProofIR.lean:50 | Tail continuation over `A` from `H`
-P0a.4.9e | DISFact.DR.TailContinues.mono | LebesgueProofIR.lean:58 | A tail continuation from `H` is one from every `H' ⊆ H`
-P0a.4.9f | DISFact.DR.norm_cpow_mul_le_of_le_one | LebesgueProofIR.lean:65 | One-sided power bound on `(0, 1]`
-P0a.4.9g | DISFact.DR.integrable_cpow_mul_of_ge | LebesgueProofIR.lean:75 | One-sided interpolation on `(0, 1]`
-P0a.4.35a | DISFact.DR.setIntegral_prod_volume | LebesgueProofIR.lean:95 | Fubini on `A × I` for functions on `ℝʳ × ℝ`
-P0a.4.35b | DISFact.DR.integrableOn_weightedLift_Ioc | LebesgueProofIR.lean:108 | If the weighted lift is integrable on `A × (0, 1]` at `σ₁`, it is integrable...
-P0a.4.35c | DISFact.DR.analyticAt_lowPart | LebesgueProofIR.lean:118 | If the weighted lift is integrable on `A × (0, 1]` at `σ₁`, the part `ρ ≤ 1`...
-P0a.4.35 | DISFact.DR.pieceIntegral_eq_add_of_tail | LebesgueProofIR.lean:149 | The piece splits at `ρ = 1`
-P0a.4.9h | DISFact.DR.meromorphicAt_pieceIntegral_of_tail | LebesgueProofIR.lean:172 | (IR) The piece is meromorphic past the margin
-P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofIR.lean:195 | [TODO-def] (UV) Outer piece near `r + m`
-P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:207 | Tail regularity of admissible integrands
+P0a.4.9a | DISFact.DR.radialTail | LebesgueProofIR.lean:24 | Radial tail of a profile in dimension `x`
+P0a.4.9b | DISFact.DR.re_add_pos_of_cutoffOrder_le | LebesgueProofIR.lean:29 | The cutoff order exceeds `−Re x`
+P0a.4.9c | DISFact.DR.radialDRAny_eq_integral_add_tail | LebesgueProofIR.lean:38 | Splitting the radial continuation at `ρ = 1`
+P0a.4.9d | DISFact.DR.TailContinues | LebesgueProofIR.lean:49 | Tail continuation over `A` from `H`
+P0a.4.9e | DISFact.DR.TailContinues.mono | LebesgueProofIR.lean:57 | A tail continuation from `H` is one from every `H' ⊆ H`
+P0a.4.9f | DISFact.DR.norm_cpow_mul_le_of_le_one | LebesgueProofIR.lean:64 | One-sided power bound on `(0, 1]`
+P0a.4.9g | DISFact.DR.integrable_cpow_mul_of_ge | LebesgueProofIR.lean:74 | One-sided interpolation on `(0, 1]`
+P0a.4.35a | DISFact.DR.setIntegral_prod_volume | LebesgueProofIR.lean:94 | Fubini on `A × I` for functions on `ℝʳ × ℝ`
+P0a.4.35b | DISFact.DR.integrableOn_weightedLift_Ioc | LebesgueProofIR.lean:107 | If the weighted lift is integrable on `A × (0, 1]` at `σ₁`, it is integrable...
+P0a.4.35c | DISFact.DR.analyticAt_lowPart | LebesgueProofIR.lean:117 | If the weighted lift is integrable on `A × (0, 1]` at `σ₁`, the part `ρ ≤ 1`...
+P0a.4.35 | DISFact.DR.pieceIntegral_eq_add_of_tail | LebesgueProofIR.lean:148 | The piece splits at `ρ = 1`
+P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:172 | Tail regularity of admissible integrands
 P0a.4.40 | DISFact.DR.infDomain | LebesgueProofInf.lean:23 | Domain of the expansion at infinity
 P0a.4.40a | DISFact.DR.infSize | LebesgueProofInf.lean:27 | Size `√(‖v‖² + ‖u‖)`, of degree one under `(v, u) ↦ (t v, t² u)`
 P0a.4.40b | DISFact.DR.infSize_sq | LebesgueProofInf.lean:33 | The square of the size
@@ -532,6 +532,25 @@ P0a.4.29a | DISFact.DR.norm_intervalIntegral_exp_mul_I_le | LebesgueProofMargin.
 P0a.4.29 | DISFact.DR.coeff_eq_zero_of_integrableOn_trigPoly | LebesgueProofMargin.lean:38 | A trigonometric polynomial integrable on a half-line vanishes
 P0a.4.30 | DISFact.DR.coeff_eq_zero_of_integrableOn_expPoly | LebesgueProofMargin.lean:101 | One-dimensional margin (rung 10.2, exponential variable)
 P0a.4.31 | DISFact.DR.lintegral_eq_lintegral_toSphere | LebesgueProofMargin.lean:211 | Polar coordinates for non-radial functions (rung 10.1)
+P0a.4.71a | DISFact.DR.tayC | LebesgueProofOuter.lean:27 | The `j`-th Taylor coefficient of `g` at `0`
+P0a.4.71b | DISFact.DR.taylor_bounds | LebesgueProofOuter.lean:32 | Cauchy estimates
+P0a.4.71c | DISFact.DR.TaylorDecay | LebesgueProofOuter.lean:73 | Taylor data of decay `a`
+P0a.4.71d | DISFact.DR.InfDecay.exists_taylorDecay | LebesgueProofOuter.lean:83 | Decay at infinity gives Taylor data
+P0a.4.72 | DISFact.DR.TaylorDecay.aemeasurable | LebesgueProofOuter.lean:116 | The Taylor coefficients are a.e
+P0a.4.73a | DISFact.DR.integrableOn_norm_rpow_compl_ball | LebesgueProofOuter.lean:152 | `‖v‖^{−p}` is integrable over `|v| ≥ R` for `p > r`, `R ≥ 1`
+P0a.4.73b | DISFact.DR.radMaj | LebesgueProofOuter.lean:169 | The radial majorant
+P0a.4.73c | DISFact.DR.integrableOn_radMaj | LebesgueProofOuter.lean:172 | The radial majorant is integrable on `(0, ∞)` for `e > −1 > e'`
+P0a.4.73d | DISFact.DR.analyticAt_integral_cpow_mul | LebesgueProofOuter.lean:186 | Power-weighted integrals are analytic in the exponent
+P0a.4.74 | DISFact.DR.outerRem | LebesgueProofOuter.lean:213 | `f` minus its Taylor polynomial of order `K` on `ρ ≤ ‖v‖/4`
+P0a.4.74a | DISFact.DR.outerRem_zero | LebesgueProofOuter.lean:218 | Order `0` subtracts nothing
+P0a.4.75a | DISFact.DR.norm_weighted_outerRem_le | LebesgueProofOuter.lean:224 | Separated bound for the weighted subtracted integrand, `δ = (a − σ)/2`
+P0a.4.75 | DISFact.DR.TaylorDecay.integrableOn_outerRem | LebesgueProofOuter.lean:282 | The weighted lift of the subtracted integrand is integrable over `|v| ≥ R`, `...
+P0a.4.76 | DISFact.DR.TaylorDecay.integrableOn_coeff | LebesgueProofOuter.lean:329 | The coefficient integrand `(‖v‖/4)^{σ−(r−2j)} cⱼ(v)` is integrable over `|v|...
+P0a.4.77 | DISFact.DR.radialDRAny_eq_outerRem | LebesgueProofOuter.lean:356 | The radial continuation at a point of the outer region
+P0a.4.77a | DISFact.DR.transverseDR_eq_outerRem | LebesgueProofOuter.lean:442 | [P0a.4.77] for the transverse continuation in dimension `s − r`
+P0a.4.78 | DISFact.DR.TaylorDecay.outerPiece | LebesgueProofOuter.lean:464 | The outer piece on `Re s < a`
+P0a.4.70 | DISFact.DR.exists_outer_of_infDecay | LebesgueProofOuter.lean:547 | The outer piece of an integrand that decays at infinity
+P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofOuter.lean:588 | (UV) Outer piece near `r + m`
 P0a.4.13 | DISFact.DR.TailExp | LebesgueProofTail.lean:26 | Uniform tail expansion of order `N` on `A`
 P0a.4.13a | DISFact.DR.TailRegular | LebesgueProofTail.lean:45 | Tail regular on `A`
 P0a.4.13b | DISFact.DR.tailRegular_zero | LebesgueProofTail.lean:51 | The zero integrand is tail regular
@@ -585,7 +604,7 @@ P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:97 | Every comp
 P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:107 | Every real-mass generator is good (#46)
 P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:119 | [TODO-def] Massless bubble
 P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:132 | [TODO-def] The radial construction obeys Wilson's axioms
-P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:146 | [TODO-def] Agreement with Lebesgue integration at integer dimension
+P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:146 | Agreement with Lebesgue integration at integer dimension
 P0.d1 | DISFact.DR.sphereArea | Radial.lean:19 | Area of the unit sphere in complex dimension `s`
 P0.d2 | DISFact.DR.radialIntegral | Radial.lean:23 | Radial integral `∫₀^∞ r^{s−1} f(r) dr` (Lebesgue integral; Mathlib's junk val...
 P0.d3 | DISFact.DR.propagatorClosedForm | Radial.lean:28 | Closed form of the propagator radial integral `M^{s−2b} Γ(s/2) Γ(b − s/2) / (...

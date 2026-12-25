@@ -1,3 +1,5 @@
+import DISFact.DimReg.LebesgueProofCrit
+import DISFact.DimReg.LebesgueProofInfGen
 import DISFact.DimReg.LebesgueProofDecay
 import DISFact.DimReg.LebesgueProofLimit
 import Mathlib.Analysis.Complex.TaylorSeries
@@ -578,6 +580,22 @@ theorem exists_outer_of_infDecay {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand r}
   · have := hT.integrableOn_outerRem hmeas hR2 hR3 (K := 0) (σ := σ₁) (by simpa using hσ₁)
       (hσ₁'.trans ha)
     rwa [outerRem_zero] at this
+
+/-- **[P0a.4.11] (UV) Outer piece near `r + m`.** For admissible `f` whose lift to `ℝʳ × ℝᵐ`
+is integrable and every large enough radius `R` (beyond the singular points of all generators),
+there is `σ₁ < r + m` at which the weighted lift is integrable over `|v| ≥ R`, and the outer piece is
+continued from a left half-plane `Re s < σ_UV` with `σ_UV > σ₁`. -/
+theorem exists_continuesPiece_outer {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand r}
+    (hf : f ∈ radialDimReg.admissible r)
+    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
+      f x.1 ‖x.2‖) :
+    ∃ R₁ : ℝ, ∀ R, R₁ ≤ R → ∃ σ₁ σUV : ℝ, σ₁ < ((r + m : ℕ) : ℝ) ∧ σ₁ < σUV ∧
+      (∃ G, ContinuesPiece r f (Metric.ball 0 R)ᶜ (leftHalf σUV) G) ∧
+        IntegrableOn (weightedLift r f σ₁) ((Metric.ball 0 R)ᶜ ×ˢ Ioi 0) := by
+  obtain ⟨-, hadm⟩ := splitGood_of_mem_admissible hf
+  obtain ⟨a, ha, hd⟩ := exists_infDecay hm (infRegular_of_mem_admissible hf)
+    (measurable_uncurry_of_mem_admissible hf) hadm hint
+  exact exists_outer_of_infDecay hm hf ha hd
 
 end DR
 

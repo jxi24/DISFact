@@ -7,8 +7,7 @@ import DISFact.DimReg.WilsonProof
 
 Lemma ladder: `NOTES/blockers/B98.md`. This file holds the abstract rungs: interpolation of power
 weights ([P0a.4.1]), analyticity of a piece integral on a strip where the weighted lift is integrable
-([P0a.4.2]), and the version of [P0a.4g] with strip integrability in place of analyticity
-([P0a.4.4]).
+([P0a.4.2]), and integrability of the weighted lift at `r + m` ([P0a.4.3]).
 -/
 
 namespace DISFact
@@ -170,31 +169,6 @@ theorem integrableOn_weightedLift_natCast {r m : ℕ} (hm : 1 ≤ m) {f : DRInte
     simp only
     rw [hsec v, ← mul_assoc, inv_mul_cancel₀ hC.ne', one_mul]
 
-/-- **[P0a.4.4] [P0a.4g] with strip integrability.** As [P0a.4g], with the analyticity of the two
-pieces at `r + m` replaced by integrability of the weighted lift on `ℝʳ × (0, ∞)` at some
-`σ₁ < r + m` and some `σ₂ > r + m` ([P0a.4.2]). -/
-theorem radialDimReg_eq_lebesgue_of_strip (r m : ℕ) (hm : 1 ≤ m) {f : DRIntegrand r} {R₀ : ℝ}
-    (hst : StableRadius r f R₀) (hadm : ∀ v, Nonempty (RadialAdmissible (f v))) {δ : ℝ}
-    (hδ : 0 < δ)
-    (hIR : MeromorphicOn (pieceIntegral r f (Metric.ball 0 R₀)) (rightHalf ((r + m : ℕ) - δ)))
-    (hUV : MeromorphicOn (pieceIntegral r f (Metric.ball 0 R₀)ᶜ) (leftHalf ((r + m : ℕ) + δ)))
-    {σ₁ σ₂ : ℝ} (hσ₁ : σ₁ < ((r + m : ℕ) : ℝ)) (hσ₂ : ((r + m : ℕ) : ℝ) < σ₂)
-    (h₁ : IntegrableOn (weightedLift r f σ₁) (univ ×ˢ Ioi 0))
-    (h₂ : IntegrableOn (weightedLift r f σ₂) (univ ×ˢ Ioi 0))
-    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
-      f x.1 ‖x.2‖) :
-    radialDimReg.integral ((r + m : ℕ) : ℂ) r f =
-      ∫ x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m), f x.1 ‖x.2‖ := by
-  have hre : (((r + m : ℕ) : ℂ)).re = ((r + m : ℕ) : ℝ) := by simp
-  have hp : ∀ {A : Set (EuclideanSpace ℝ (Fin r))}, MeasurableSet A →
-      AnalyticAt ℂ (pieceIntegral r f A) ((r + m : ℕ) : ℂ) := fun hA =>
-    analyticAt_pieceIntegral_of_weighted hadm hA
-      (h₁.mono_set (prod_mono (subset_univ _) le_rfl))
-      (h₂.mono_set (prod_mono (subset_univ _) le_rfl)) (by rw [hre]; exact hσ₁)
-      (by rw [hre]; exact hσ₂)
-  exact radialDimReg_eq_lebesgue_of_good r m hm hst hadm hδ hIR hUV
-    (hp Metric.isOpen_ball.measurableSet) (hp Metric.isOpen_ball.measurableSet.compl) hint
-
 /-- **[P0a.4.5a] Lists of measurable factors.** A product over a list of jointly measurable
 factors is jointly measurable. -/
 theorem measurable_list_prod_uncurry {r : ℕ} {ι : Type*} (l : List ι)
@@ -253,62 +227,6 @@ theorem integrableOn_weightedLift_of_mem_admissible {r m : ℕ} (hm : 1 ≤ m) {
     IntegrableOn (weightedLift r f ((r + m : ℕ) : ℂ)) (univ ×ˢ Ioi 0) :=
   integrableOn_weightedLift_natCast hm
     (measurable_uncurry_of_mem_admissible hf).aestronglyMeasurable hint
-
-/-- **[P0a.4.8a] A continued piece is meromorphic on the continuation region.** If `G` continues
-the piece over `A` from an open `H`, the literal piece integral is meromorphic at every point of
-`H`. -/
-theorem meromorphicAt_pieceIntegral_of_continues {r : ℕ} {f : DRIntegrand r}
-    {A : Set (EuclideanSpace ℝ (Fin r))} {H : Set ℂ} (hH : IsOpen H) {G : ℂ → ℂ}
-    (hG : ContinuesPiece r f A H G) {z : ℂ} (hz : z ∈ H) :
-    MeromorphicAt (pieceIntegral r f A) z := by
-  refine (hG.1 z (mem_univ z)).congr ?_
-  have h2 := hG.2
-  rw [Filter.Eventually, mem_codiscreteWithin] at h2
-  have h3 := Filter.disjoint_principal_right.mp (h2 z hz)
-  filter_upwards [h3, mem_nhdsWithin_of_mem_nhds (hH.mem_nhds hz)] with y h1 hy
-  by_contra hne
-  exact h1 ⟨hy, fun hS => hne hS.2⟩
-
-/-- **[P0a.4.8b] [P0a.4g] from strip integrability and continuation regions.** Let `R₀` be a stable
-radius, the profiles radially admissible, and the weighted lift integrable on `ℝʳ × (0, ∞)` at
-`σ₁ < r + m < σ₂`. Suppose the ball piece at `R₀` is continued from a right half-plane
-`Re s > σ_IR` with `σ_IR < σ₂`, and the outer piece from a left half-plane `Re s < σ_UV` with
-`σ_UV > σ₁`. If the lift to `ℝʳ × ℝᵐ` is integrable, the regulated value in dimension `r + m`
-is the Lebesgue integral. -/
-theorem radialDimReg_eq_lebesgue_of_continues (r m : ℕ) (hm : 1 ≤ m) {f : DRIntegrand r}
-    {R₀ : ℝ} (hst : StableRadius r f R₀) (hadm : ∀ v, Nonempty (RadialAdmissible (f v)))
-    {σ₁ σ₂ σIR σUV : ℝ} (hσ₁ : σ₁ < ((r + m : ℕ) : ℝ)) (hσ₂ : ((r + m : ℕ) : ℝ) < σ₂)
-    (hIRσ : σIR < σ₂) (hUVσ : σ₁ < σUV) {G₁ G₂ : ℂ → ℂ}
-    (hG₁ : ContinuesPiece r f (Metric.ball 0 R₀) (rightHalf σIR) G₁)
-    (hG₂ : ContinuesPiece r f (Metric.ball 0 R₀)ᶜ (leftHalf σUV) G₂)
-    (h₁ : IntegrableOn (weightedLift r f σ₁) (univ ×ˢ Ioi 0))
-    (h₂ : IntegrableOn (weightedLift r f σ₂) (univ ×ˢ Ioi 0))
-    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
-      f x.1 ‖x.2‖) :
-    radialDimReg.integral ((r + m : ℕ) : ℂ) r f =
-      ∫ x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m), f x.1 ‖x.2‖ := by
-  set δ := min (((r + m : ℕ) : ℝ) - σ₁) (σ₂ - ((r + m : ℕ) : ℝ))
-  have hδ : 0 < δ := lt_min (by linarith) (by linarith)
-  have hδ₁ : δ ≤ ((r + m : ℕ) : ℝ) - σ₁ := min_le_left _ _
-  have hδ₂ : δ ≤ σ₂ - ((r + m : ℕ) : ℝ) := min_le_right _ _
-  have hp : ∀ {A : Set (EuclideanSpace ℝ (Fin r))}, MeasurableSet A → ∀ z : ℂ,
-      σ₁ < z.re → z.re < σ₂ → MeromorphicAt (pieceIntegral r f A) z := fun hA z hz₁ hz₂ =>
-    (analyticAt_pieceIntegral_of_weighted hadm hA
-      (h₁.mono_set (prod_mono (subset_univ _) le_rfl))
-      (h₂.mono_set (prod_mono (subset_univ _) le_rfl)) hz₁ hz₂).meromorphicAt
-  refine radialDimReg_eq_lebesgue_of_strip r m hm hst hadm hδ ?_ ?_ hσ₁ hσ₂ h₁ h₂ hint
-  · intro z hz
-    change ((r + m : ℕ) : ℝ) - δ < z.re at hz
-    rcases lt_or_ge z.re σ₂ with h | h
-    · exact hp Metric.isOpen_ball.measurableSet z (by linarith) h
-    · exact meromorphicAt_pieceIntegral_of_continues (isOpen_rightHalf σIR) hG₁
-        (show σIR < z.re by linarith)
-  · intro z hz
-    change z.re < ((r + m : ℕ) : ℝ) + δ at hz
-    rcases lt_or_ge σ₁ z.re with h | h
-    · exact hp Metric.isOpen_ball.measurableSet.compl z h (by linarith)
-    · exact meromorphicAt_pieceIntegral_of_continues (isOpen_leftHalf σUV) hG₂
-        (show z.re < σUV by linarith)
 
 end DR
 
