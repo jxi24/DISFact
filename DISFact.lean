@@ -32,6 +32,7 @@ import DISFact.DimReg.LebesgueProofLimit
 import DISFact.DimReg.LebesgueProofInf
 import DISFact.DimReg.LebesgueProofInfGen
 import DISFact.DimReg.LebesgueProofMargin
+import DISFact.DimReg.LebesgueProofOuter
 import DISFact.DimReg.LebesgueProofTail
 import DISFact.DimReg.SplitNeg
 import DISFact.DimReg.SplitReflect
