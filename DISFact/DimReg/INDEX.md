@@ -460,6 +460,7 @@ P0a.4.5c | DISFact.DR.measurable_uncurry_of_mem_admissible | LebesgueProof.lean:
 P0a.4.3' | DISFact.DR.integrableOn_weightedLift_of_mem_admissible | LebesgueProof.lean:249 | [P0a.4.3] for admissible integrands
 P0a.4.8a | DISFact.DR.meromorphicAt_pieceIntegral_of_continues | LebesgueProof.lean:260 | A continued piece is meromorphic on the continuation region
 P0a.4.8b | DISFact.DR.radialDimReg_eq_lebesgue_of_continues | LebesgueProof.lean:278 | [P0a.4g] from strip integrability and continuation regions
+P0a.4.60 | DISFact.DR.InfDecay | LebesgueProofDecay.lean:19 | Decay of order `a` at infinity
 P0a.4.9a | DISFact.DR.radialTail | LebesgueProofIR.lean:25 | Radial tail of a profile in dimension `x`
 P0a.4.9b | DISFact.DR.re_add_pos_of_cutoffOrder_le | LebesgueProofIR.lean:30 | The cutoff order exceeds `−Re x`
 P0a.4.9c | DISFact.DR.radialDRAny_eq_integral_add_tail | LebesgueProofIR.lean:39 | Splitting the radial continuation at `ρ = 1`
@@ -474,6 +475,43 @@ P0a.4.35 | DISFact.DR.pieceIntegral_eq_add_of_tail | LebesgueProofIR.lean:149 | 
 P0a.4.9h | DISFact.DR.meromorphicAt_pieceIntegral_of_tail | LebesgueProofIR.lean:172 | (IR) The piece is meromorphic past the margin
 P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofIR.lean:195 | [TODO-def] (UV) Outer piece near `r + m`
 P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:207 | Tail regularity of admissible integrands
+P0a.4.40 | DISFact.DR.infDomain | LebesgueProofInf.lean:23 | Domain of the expansion at infinity
+P0a.4.40a | DISFact.DR.infSize | LebesgueProofInf.lean:27 | Size `√(‖v‖² + ‖u‖)`, of degree one under `(v, u) ↦ (t v, t² u)`
+P0a.4.40b | DISFact.DR.infSize_sq | LebesgueProofInf.lean:33 | The square of the size
+P0a.4.40c | DISFact.DR.norm_le_infSize | LebesgueProofInf.lean:37 | `‖v‖` is at most the size
+P0a.4.40d | DISFact.DR.infSize_pos | LebesgueProofInf.lean:41 | The size is positive on the domain
+P0a.4.40e | DISFact.DR.infSize_smul | LebesgueProofInf.lean:50 | The size has degree one
+P0a.4.40f | DISFact.DR.smul_mem_infDomain | LebesgueProofInf.lean:57 | The domain is invariant under `(v, u) ↦ (t v, t² u)`, `t > 0`
+P0a.4.40g | DISFact.DR.mem_infDomain_of_norm_lt | LebesgueProofInf.lean:76 | Points with complex `u`, `‖u‖ < ‖v‖² / 4`, are in the domain
+P0a.4.40h | DISFact.DR.infSize_sq_le_re | LebesgueProofInf.lean:85 | `Re(‖v‖² + u) ≥ n² / 2` on the domain
+P0a.4.41 | DISFact.DR.InfHom | LebesgueProofInf.lean:100 | Homogeneous terms of degree `d ∈ ℂ` (a submodule)
+P0a.4.41a | DISFact.DR.infHom_mul | LebesgueProofInf.lean:124 | Degrees add under products
+P0a.4.41b | DISFact.DR.infHom_one | LebesgueProofInf.lean:138 | Constants have degree zero
+P0a.4.42 | DISFact.DR.InfPoly | LebesgueProofInf.lean:143 | Finite sums of homogeneous terms
+P0a.4.42a | DISFact.DR.infPoly_exists_sum | LebesgueProofInf.lean:146 | Merged form
+P0a.4.42b | DISFact.DR.infPoly_of_infHom | LebesgueProofInf.lean:153 | A homogeneous term is a finite sum of such
+P0a.4.42c | DISFact.DR.infPoly_mul | LebesgueProofInf.lean:157 | Finite sums of homogeneous terms are closed under products
+P0a.4.42d | DISFact.DR.infPoly_pow | LebesgueProofInf.lean:166 | … and under powers
+P0a.4.42e | DISFact.DR.infPoly_bound | LebesgueProofInf.lean:173 | Polynomial bound on the domain for `n ≥ 1`
+P0a.4.43 | DISFact.DR.InfRegular | LebesgueProofInf.lean:194 | Integrands with a homogeneous expansion at infinity
+P0a.4.44 | DISFact.DR.infRegular_zero | LebesgueProofInf.lean:203 | The zero integrand is in the class
+P0a.4.45 | DISFact.DR.infRegular_one | LebesgueProofInf.lean:208 | The constant integrand `1` is in the class
+P0a.4.46 | DISFact.DR.InfRegular.add_smul | LebesgueProofInf.lean:213 | The class is closed under `f, g ↦ c f + g`
+P0a.4.47 | DISFact.DR.InfRegular.mul | LebesgueProofInf.lean:235 | The class is closed under products
+P0a.4.48 | DISFact.DR.infRegular_list_prod | LebesgueProofInf.lean:284 | The class is closed under finite products
+P0a.4.49 | DISFact.DR.infHom_cpow | LebesgueProofInfGen.lean:22 | `Q^e`, `Q = ‖v‖² + u`, is homogeneous of degree `2e`
+P0a.4.49a | DISFact.DR.infHom_linear | LebesgueProofInfGen.lean:72 | A real linear form in `v` is homogeneous of degree one
+P0a.4.49b | DISFact.DR.infPoly_ratio | LebesgueProofInfGen.lean:80 | `w = (ℓ(v) + m) / (a Q)` is a finite sum of homogeneous terms
+P0a.4.50 | DISFact.DR.le_re_base | LebesgueProofInfGen.lean:92 | Growth of the base
+P0a.4.50a | DISFact.DR.re_base_pos | LebesgueProofInfGen.lean:111 | The base has positive real part for `‖v‖` large, `‖u‖ < ‖v‖² / 4`
+P0a.4.51 | DISFact.DR.base_eq | LebesgueProofInfGen.lean:123 | `‖c (v + p) + q‖² + (c ρ)² + μ = a Q + ℓ(v) + m` with `a = c²`, `ℓ(v) = 2c ⟨c...
+P0a.4.52 | DISFact.DR.infRegular_gaussian | LebesgueProofInfGen.lean:136 | The translated, rescaled Gaussian is in the class (no terms)
+P0a.4.53 | DISFact.DR.exists_taylor_one_add_cpow | LebesgueProofInfGen.lean:163 | Taylor expansion of `(1 + w)^{−b}` to order `K`, for small `w`
+P0a.4.53a | DISFact.DR.base_cpow_split | LebesgueProofInfGen.lean:179 | Splitting of the power
+P0a.4.54 | DISFact.DR.infRegular_propagatorC_factor | LebesgueProofInfGen.lean:189 | One propagator factor is in the class , any complex mass and power
+P0a.4.54a | DISFact.DR.infRegular_propagatorProductC | LebesgueProofInfGen.lean:275 | Complex-mass propagator products are in the class
+P0a.4.54b | DISFact.DR.infRegular_of_mem_wilsonGen | LebesgueProofInfGen.lean:283 | The generators are in the class
+P0a.4.55 | DISFact.DR.infRegular_of_mem_admissible | LebesgueProofInfGen.lean:293 | Admissible integrands have a homogeneous expansion at infinity
 P0a.4.32 | DISFact.DR.tendsto_nhdsNE_of_tendsto_comp | LebesgueProofLimit.lean:27 | A limit along a path is a punctured limit
 P0a.4.32a | DISFact.DR.tendsto_ofReal_nhdsGT | LebesgueProofLimit.lean:38 | The real ray from the right into `σ`
 P0a.4.32b | DISFact.DR.tendsto_ofReal_nhdsLT | LebesgueProofLimit.lean:45 | The real ray from the left into `σ`
