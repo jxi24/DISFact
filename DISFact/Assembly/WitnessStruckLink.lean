@@ -6,7 +6,8 @@ import DISFact.Assembly.CtHandbagRelabelPair
 
 `struckPhi` is everything in `preIntegrand` outside the insertion, as a linear functional of the matrix between the
 two photon vertices. `preIntegrand_eq_struckPhi`: `12⁴ · 32² · preIntegrand = struckPhi (struckInsertion)`.
-`struckPhi_congr`: it is the same for all cuts, at equal momenta of the target legs. With `struckInsertion_real`,
+`struckPhi_congr`: it is the same on two cuts with equal prefactors (all cuts without a return of the
+quark line, [P5.V.d2c]), at equal momenta of the target legs. With `struckInsertion_real`,
 `struckInsertion_left`, `struckInsertion_right` and `struckPhi_slash` (affine in `l⁺`), this is the function `Φ` of
 the kernels `LF.struckRealK`, `LF.struckLeftK`, `LF.struckRightK`.
 -/
@@ -89,10 +90,29 @@ theorem gluonScalar_pair (S : StruckGraph Γ f T p q x y a b c g l r) (t : Term 
 
 /-! ### The same functional on every cut -/
 
-/-- **[P5.V.d2]** The struck-line graph has no closed fermion loop: along the quark line the vertices come in the
+/-- **[P5.V.d2a]** The quark half-edges of a struck-line graph. -/
+theorem StruckGraph.quarks (S : StruckGraph Γ f T p q x y a b c g l r) {h : Fin Γ.g.nH} {f' : Fin nf}
+    (hh : Γ.g.field h = .quark f') : h = a ∨ h = b ∨ h = c ∨ h = l ∨ h = r := by
+  have hd : ∀ {k : Fin Γ.g.nH}, Γ.g.pair h = k → Γ.g.field k = .antiquark f' := by
+    rintro k rfl; rw [S.legs.wf.dual, hh]; rfl
+  rcases S.lines h with (e | e | e | e | e | e) | (e | e | e | e | e | e)
+  · exact .inl e
+  · exact .inr (.inl e)
+  · exact .inr (.inr (.inl e))
+  · rw [e, S.legs.Vp.fg] at hh; cases hh
+  · exact .inr (.inr (.inr (.inl e)))
+  · exact .inr (.inr (.inr (.inr e)))
+  · have := hd e; rw [S.legs.fa] at this; cases this
+  · have := hd e; rw [S.legs.Vp.fo] at this; cases this
+  · have := hd e; rw [S.legs.Vq.fo] at this; cases this
+  · have := hd e; rw [S.legs.Vp.fg] at this; cases this
+  · have := hd e; rw [S.fl] at this; cases this
+  · have := hd e; rw [S.fr] at this; cases this
+
+/-- **[P5.V.d2]** The struck-line graph has no uncut closed fermion loop [GE.E12b1]: along the quark line the vertices come in the
 order `T, x, p, q, y`. -/
-theorem StruckGraph.closedFermionLoops_eq_zero (S : StruckGraph Γ f T p q x y a b c g l r) :
-    closedFermionLoops (Γ := Γ) = 0 := by
+theorem StruckGraph.uncutFermionLoops_eq_zero (S : StruckGraph Γ f T p q x y a b c g l r) :
+    uncutFermionLoops (Γ := Γ) = 0 := by
   have hn := S.nodup
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, not_false_eq_true,
     List.nodup_nil, and_true] at hn
@@ -104,24 +124,6 @@ theorem StruckGraph.closedFermionLoops_eq_zero (S : StruckGraph Γ f T p q x y a
   have rq : ρ q = 3 := by simp [ρ, nqx, Ne.symm npq]
   have ry : ρ y = 4 := by simp [ρ, Ne.symm nxy, Ne.symm npy, Ne.symm nqy]
   have rT : ρ T = 0 := by simp [ρ, nTx, nTp, nTq, nTy]
-  have quarks : ∀ {h : Fin Γ.g.nH} {f'}, Γ.g.field h = .quark f' →
-      h = a ∨ h = b ∨ h = c ∨ h = l ∨ h = r := by
-    intro h f' hh
-    have hd : ∀ {k : Fin Γ.g.nH}, Γ.g.pair h = k → Γ.g.field k = .antiquark f' := by
-      rintro k rfl; rw [S.legs.wf.dual, hh]; rfl
-    rcases S.lines h with (e | e | e | e | e | e) | (e | e | e | e | e | e)
-    · exact .inl e
-    · exact .inr (.inl e)
-    · exact .inr (.inr (.inl e))
-    · rw [e, S.legs.Vp.fg] at hh; cases hh
-    · exact .inr (.inr (.inr (.inl e)))
-    · exact .inr (.inr (.inr (.inr e)))
-    · have := hd e; rw [S.legs.fa] at this; cases this
-    · have := hd e; rw [S.legs.Vp.fo] at this; cases this
-    · have := hd e; rw [S.legs.Vq.fo] at this; cases this
-    · have := hd e; rw [S.legs.Vp.fg] at this; cases this
-    · have := hd e; rw [S.fl] at this; cases this
-    · have := hd e; rw [S.fr] at this; cases this
   have step : ∀ {h k : Fin Γ.g.nH}, nextQuark h = some k →
       ρ (Γ.g.vtx h) < ρ (Γ.g.vtx k) := by
     intro h k hk
@@ -145,7 +147,7 @@ theorem StruckGraph.closedFermionLoops_eq_zero (S : StruckGraph Γ f T p q x y a
       simp only [hList, List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq] at hm
       exact hm.1
     rw [hv]
-    rcases quarks hf' with e | e | e | e | e <;> rw [e]
+    rcases S.quarks hf' with e | e | e | e | e <;> rw [e]
     · rw [S.ax, S.legs.Vp.vi, rx, rp]; norm_num
     · rw [S.legs.Vp.vo, S.legs.Vq.vi, rp, rq]; norm_num
     · rw [S.legs.Vq.vo, S.cy, rq, ry]; norm_num
@@ -164,11 +166,41 @@ theorem StruckGraph.closedFermionLoops_eq_zero (S : StruckGraph Γ f T p q x y a
         · exact step e
         · exact (step e).trans (ih h' k hk)
       · simp at hk
-  unfold closedFermionLoops
+  unfold uncutFermionLoops
   rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
   intro h _ hh
   simp only [Bool.and_eq_true, List.contains_eq_mem, decide_eq_true_eq] at hh
   exact lt_irrefl _ (walk _ _ _ hh.2.1)
+
+/-- **[P5.V.d2b]** The exponent [GE.E12b] of the struck-line graph is `0` on every cut with `x` left and `y` right,
+except on the one with `p` right and `q` left: there the quark line `T, x, p, q, y, T` returns across the cut.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): any cut → `x` left, `y` right and no return of the quark line. -/
+theorem StruckGraph.closedFermionLoops_eq_zero (S : StruckGraph Γ f T p q x y a b c g l r)
+    (sx : Γ.side x = true) (sy : Γ.side y = false) (hpq : Γ.side q = true → Γ.side p = true) :
+    closedFermionLoops (Γ := Γ) = 0 := by
+  refine closedFermionLoops_of_uncut (a := false) (List.all_eq_true.mpr fun h _ => ?_)
+    S.uncutFermionLoops_eq_zero
+  have hop : ∀ v, isPdfOp (Γ := Γ) v = false := by
+    intro v
+    unfold isPdfOp
+    rcases S.cover v with e | e | e | e | e <;> rw [e]
+    · rw [S.kT]
+    · rw [S.legs.Vp.kind]
+    · rw [S.legs.Vq.kind]
+    · rw [S.kx]
+    · rw [S.ky]
+  cases hh : Γ.g.field h with
+  | quark f' =>
+    simp only [hop, Bool.not_false, Bool.true_or, Bool.and_true]
+    rcases S.quarks hh with e | e | e | e | e <;> rw [e]
+    · rw [S.ax, sx]; simp
+    · rw [S.legs.Vp.vo, S.legs.Vq.vi]
+      revert hpq
+      cases Γ.side p <;> cases Γ.side q <;> simp
+    · rw [S.cy, sy]; simp
+    · rw [S.lT, S.kT]; simp
+    · rw [S.rT, S.kT]; simp
+  | _ => rfl
 
 /-- **[P5.V.d2]** Target lines without Dirac insertions carry the identity. -/
 theorem quarkLineMat_target (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin Γ.g.nH}
@@ -238,14 +270,17 @@ theorem targetFactorEdges_struck (S : StruckGraph Γ f T p q x y a b c g l r) (t
   rw [ite_eq_right (by omega), ite_eq_left (by simp [hlen]), f1, f2]
   rfl
 
-/-- **[P5.V.d2]** The prefactor is the same on every cut. -/
+/-- **[P5.V.d2c]** The prefactor is the same on every cut with `x` left, `y` right and no return of the quark line.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): any cut → `x` left, `y` right and no return of the quark line. -/
 theorem disPrefactor_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf}
     {T p q x y : Fin G.nV} {a b c g l r : Fin G.nH}
     (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
-    (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r) :
+    (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (sx : s x = true) (sy : s y = false) (hpq : s q = true → s p = true)
+    (sx' : s' x = true) (sy' : s' y = false) (hpq' : s' q = true → s' p = true) :
     disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf) := by
   unfold disPrefactor
-  rw [S.closedFermionLoops_eq_zero, S'.closedFermionLoops_eq_zero]
+  rw [S.closedFermionLoops_eq_zero sx sy hpq, S'.closedFermionLoops_eq_zero sx' sy' hpq']
 
 /-- **[P5.V.d2]** The factor of a photon vertex on two cuts with the vertex on the same side. -/
 theorem vertexFactor_current_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf}
@@ -336,11 +371,13 @@ theorem struckOuter_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf
   rw [q1, q2, q3, q4, v1, v2, v3]
   rfl
 
-/-- **[P5.V.d2] The functional is the same on every cut** `s`, `s'` with `x` left and `y` right, for terms with the
-same kinematic data, no insertions, no mapped leg, and the same momenta of the two target legs. -/
+/-- **[P5.V.d2] The functional is the same on two cuts** `s`, `s'` with `x` left, `y` right and equal prefactors ([P5.V.d2c]), for terms with the
+same kinematic data, no insertions, no mapped leg, and the same momenta of the two target legs.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hpre`, equal prefactors ([P5.V.d2c]). -/
 theorem struckPhi_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf} {T p q x y : Fin G.nV}
     {a b c g l r : Fin G.nH} (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
     (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (hpre : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf))
     (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
     (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) (hkin : t.kin = t'.kin)
     (hlp : t.leadingPower = t'.leadingPower)
@@ -352,7 +389,7 @@ theorem struckPhi_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf} 
     struckPhi t L η T x y a c l r N = struckPhi t' L' η' T x y a c l r N := by
   have hfk : t.factorTerm.kin = t'.factorTerm.kin := by simp only [Term.factorTerm, hkin, hlp]
   unfold struckPhi
-  rw [hfk, disPrefactor_congr S S']
+  rw [hfk, hpre]
   refine congrArg (disPrefactor (⟨G, s'⟩ : CutGraph nf) * ·) ?_
   refine Finset.sum_congr rfl fun ρL _ => Finset.sum_congr rfl fun ρR _ => ?_
   refine congrArg (photonWeight 4 t'.factorTerm.kin.projectorP t'.factorTerm.kin.q

@@ -77,17 +77,19 @@ theorem chainMatTD_antiHandbagB (f : Fin nf) (k : Kin nf) (R : MomentumRouting (
 theorem antiHandbagB_chain (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     (S : MomentumRouting (antiHandbagB f)) :
     openChain (Term.base k S) = some [1, 5, 3] ∧ closedFermionLoops (Γ := antiHandbagB f) = 0 := by
+  rw [closedFermionLoops_eq_uncut (Γ := antiHandbagB f) (a := true) rfl]
   simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark, findField,
     List.finRange_succ, List.find?, List.filter, hk, Canon.isCut,
-    closedFermionLoops, FieldKind.dual]
+    uncutFermionLoops, FieldKind.dual]
 
 /-- **[R.15a.3.p2.v120d]** The quark handbag has no closed loop and the chain `[0, 2, 4]`. -/
 theorem handbag_chain (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     (S : MomentumRouting (handbag f)) :
     openChain (Term.base k S) = some [0, 2, 4] ∧ closedFermionLoops (Γ := handbag f) = 0 := by
+  rw [closedFermionLoops_eq_uncut (Γ := handbag f) (a := false) rfl]
   simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark, findField,
     List.finRange_succ, List.find?, List.filter, hk, Canon.isCut,
-    closedFermionLoops]
+    uncutFermionLoops]
 
 /-- **[R.15a.3.p2.v120] Pre-integrand of the bare Born quark handbag** [GE.E26] at regulated direction `0`:
 that of the `ctCurrent` handbag [R.15a.3.p2j.h48]. -/

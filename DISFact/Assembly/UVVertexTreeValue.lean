@@ -29,9 +29,9 @@ theorem vertexLeftC_eq (f : Fin th.nf) (b : Term (vertexLeft f)) :
 theorem vertexLeftPref_eq (f : Fin th.nf) : vertexLeftPref f =
     1 / ((Nat.factorial 5 * Nat.factorial 12 : ℕ) : ℂ) * (1 / (4 * Real.pi : ℂ)) := by
   have h : closedFermionLoops (Γ := vertexLeft f) = 0 :=
-    closedFermionLoops_eq_zero_of_acyclic fun h => by
+    closedFermionLoops_eq_zero_of_oneWay (a := false) (fun h => by
       fin_cases h <;> simp (config := {decide := true})
-        [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter]
+        [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter]) rfl
   rw [vertexLeftPref, h, pow_zero, mul_one, Nat.cast_mul]
 
 /-- **[R.15a.3.p2.v198c]** The target legs `0`, `1` of `vertexLeft` carry `p₇ − q` and its negative. -/

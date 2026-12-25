@@ -174,7 +174,7 @@ theorem tendsto_termEvalAt_target_real (S : StruckGraph Γ f T p q x y a b c g l
     have : 0 < P.minus - k.minus := sub_pos.mpr h1
     positivity
   have hphi : ∀ η N, struckPhiP t L η T x y a c l r N = struckPhiP t L 0 T x y a c l r N := fun η N =>
-    struckPhiP_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S sx sy sx sy t t rfl rfl E.ins E.ins
+    struckPhiP_congr (G := Γ.g) (s := Γ.side) (s' := Γ.side) S S rfl sx sy sx sy t t rfl rfl E.ins E.ins
       E.blob E.blob L L η 0 rfl rfl N
   set Z : ℂ := struckPhiP t L 0 T x y a c l r (DiracModel4.γ (cvec k)) with hZ
   have hpre : ∀ η : ℝ, preIntegrand t L η =

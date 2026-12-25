@@ -48,14 +48,8 @@ theorem closedFermionLoops_adjacent_zero (f : Fin nf) (left anti : Bool) :
     cases anti <;> intro h <;> fin_cases h <;> simp (config := {decide := true})
       [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter, FieldKind.dual]
   have hslots := fun v f' => slots_adjacent f left anti v (.quark f')
-  have hzero (G : CutGraph nf) (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) :
-      closedFermionLoops (Γ := G) = 0 := by
-    unfold closedFermionLoops
-    rw [filter_eq_nil_of_none]
-    · rfl
-    · intro h _
-      simp [ha h]
-  exact hzero _ hacyclic
+  exact closedFermionLoops_eq_zero_of_oneWay (a := anti) hacyclic
+    (by cases left <;> cases anti <;> rfl)
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.w.h50a]** Pair-projected pre-integrand [GE.E26d] of the cut-adjacent graph on its quark

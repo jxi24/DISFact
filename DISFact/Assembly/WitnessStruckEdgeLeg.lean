@@ -97,9 +97,11 @@ theorem support_iff_of_off_edge {P P₁ qp : ℝ} (h1 : 0 ≤ P₁) (h2 : P₁ �
 variable {G : FGraph nf} {s s' : Fin G.nV → Bool} {f f₀ : Fin nf} {T p q x y : Fin G.nV} {a b c g l r : Fin G.nH}
 
 /-- **[P5.V.d2] The hypothesis `hj0` of `LF.integrableOn_struck_bound` for `Γ`:** off the edge `E = 1 + q⁺` the functional
-has the same value on the real cut (`P⁺`) and on a virtual one (`P₁⁺ ≤ P⁺`). -/
+has the same value on the real cut (`P⁺`) and on a virtual one (`P₁⁺ ≤ P⁺`).
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hpre`, equal prefactors ([P5.V.d2c]). -/
 theorem struckPhi_off_edge (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
     (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (hpre : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf))
     (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
     (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) (E : ExactTerm t) (E' : ExactTerm t')
     (hkin : t'.kin = t.kin) (hT : t.kin.T = spacelikeQuarkTarget nf f₀)
@@ -114,7 +116,7 @@ theorem struckPhi_off_edge (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x
     struckPhi t L 0 T x y a c l r N = struckPhi t' L' 0 T x y a c l r N := by
   obtain ⟨a1, a2, a3⟩ := S.leg_eq sx t (E.vsub T) L
   obtain ⟨b1, b2, b3⟩ := S'.leg_eq sx' t' (E'.vsub T) L'
-  refine (struckPhi_witness_edge S S' sx sy sx' sy' t t' hkin hT (E'.lead.trans E.lead.symm) E.ins E'.ins
+  refine (struckPhi_witness_edge S S' hpre sx sy sx' sy' t t' hkin hT (E'.lead.trans E.lead.symm) E.ins E'.ins
     E.blob E'.blob (E.vsub T) (E'.vsub T) L L' ?_ ?_ ?_ N).1
   · rw [a2, b2, hm, hkin]
   · rw [a3, b3, hp, hkin]
@@ -125,9 +127,11 @@ theorem struckPhi_off_edge (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x
 
 set_option maxHeartbeats 800000 in
 /-- **[P5.V.d2]** The same for `T_{T}Γ`, with the edge at `1 + q̂⁺`. There `P̂⁺ = 0` on the virtual cuts, so by
-`LF.struck_edge_zero` there is no jump on the collinear region `P̂⁺_real ≤ e` for `e ≤ 1 + q̂⁺`. -/
+`LF.struck_edge_zero` there is no jump on the collinear region `P̂⁺_real ≤ e` for `e ≤ 1 + q̂⁺`.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hpre`, equal prefactors ([P5.V.d2c]). -/
 theorem struckPhiP_off_edge (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
     (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (hpre : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf))
     (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
     (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) {jg jt : Fin G.loops}
     (E : TargetTerm t T a b c g l r jt) (E' : TargetTerm t' T a b c g l r jt)
@@ -158,7 +162,7 @@ theorem struckPhiP_off_edge (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q 
     have v2 : t'.vsub (G.vtx l) = MomSub.id _ := (congrArg t'.vsub S.lT).trans E'.vT
     change lineMomentum t'.route t'.kin.q l ((t'.vsub (G.vtx l)).apply _) = _
     rw [v2, MomSub.id_apply]
-  refine (struckPhi_witness_edge S S' sx sy sx' sy' t t' hk hT hlp E.ins E'.ins E.blob E'.blob E.vT E'.vT _ _
+  refine (struckPhi_witness_edge S S' hpre sx sy sx' sy' t t' hk hT hlp E.ins E'.ins E.blob E'.blob E.vT E'.vT _ _
     ?_ ?_ ?_ N).2
   · rw [e1, e2]
     unfold lineMomentum lcAdd zlin lcZsmul

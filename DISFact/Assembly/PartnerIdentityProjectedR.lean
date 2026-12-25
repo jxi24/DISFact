@@ -117,7 +117,8 @@ theorem preIntegrandD_ctCurrentRight_target (f : Fin nf) (k : Kin nf) (hk : k.pd
       (fun v => (ctCurrentRight f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]
   have hcl : closedFermionLoops (Γ := ctCurrentRight f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM := pairHardMatD_ctCurrentRight f (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl (fun _ => rfl) H hH η d
   have hcol : ∀ σ, colorFactorD (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm σ = colorFactorD (Term.base k R) σ :=

@@ -96,8 +96,9 @@ theorem cut_data_antiCtCurrent (f : Fin nf) :
     closedFermionLoops (Γ := antiCtCurrentLeft f) = 0 ∧
       closedFermionLoops (Γ := antiCtCurrentRight f) = 0 ∧
       cutReps (Γ := antiCtCurrentLeft f) = [2] ∧ cutReps (Γ := antiCtCurrentRight f) = [2] := by
-  refine ⟨?_, ?_, rfl, rfl⟩ <;>
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField,
+  refine ⟨closedFermionLoops_of_uncut (a := true) rfl ?_,
+    closedFermionLoops_of_uncut (a := true) rfl ?_, rfl, rfl⟩ <;>
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField,
       hList, List.finRange_succ, List.find?, List.filter, Canon.isCut, FieldKind.dual]
 
 /-- **[R.15a.3.p2m.h5]** Neither antiquark quark-counterterm handbag has a closed fermion loop
@@ -106,8 +107,9 @@ theorem cut_data_antiCtQuark (f : Fin nf) :
     closedFermionLoops (Γ := antiCtQuarkLeft f) = 0 ∧
       closedFermionLoops (Γ := antiCtQuarkRight f) = 0 ∧
       cutReps (Γ := antiCtQuarkLeft f) = [2] ∧ cutReps (Γ := antiCtQuarkRight f) = [2] := by
-  refine ⟨?_, ?_, rfl, rfl⟩ <;>
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField,
+  refine ⟨closedFermionLoops_of_uncut (a := true) rfl ?_,
+    closedFermionLoops_of_uncut (a := true) rfl ?_, rfl, rfl⟩ <;>
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField,
       hList, List.finRange_succ, List.find?, List.filter, Canon.isCut, FieldKind.dual]
 
 /-- **[R.15a.3.p2m.h8]** A routing on a graph with dual fields gives a routing with the same

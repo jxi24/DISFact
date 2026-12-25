@@ -2080,6 +2080,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E32j | `DISFact.orderOneWilson_outerGluons_right` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32j | `DISFact.eikPropagatorPlus_orderOneWilson` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32j | `DISFact.orderOnePdf_target_gluon_eikonalG` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E12b26 | `DISFact.GE.mem_walkQuark_iff` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved |  |
+| GE.E12b27 | `DISFact.GE.mem_walkQuark_of_iterate` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved |  |
+| GE.E12b28 | `DISFact.GE.walkQuark_toFinset_eq` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved |  |
+| GE.E12b29 | `DISFact.GE.uncutFermionLoops_eq_card` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved |  |
+| GE.E12b30 | `DISFact.GE.closedFermionLoops_relabel` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved | The exponent [GE.E12b] does not depend on the labels |
+| GE.E12b31 | `DISFact.GE.closedFermionLoops_struck_return` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved | A struck-line graph whose quark line returns |
 | R.15a.3.p2.v59q | `DISFact.GE.OneGluonLine` | `DISFact/Assembly/RelabelChainMat.lean` | structure | def |  |
 | R.15a.3.p2.v59q | `DISFact.GE.mem_innerGluonReps_iff` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
 | R.15a.3.p2.v59q | `DISFact.GE.mem_tgtGluonReps_iff` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
@@ -4061,6 +4067,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.E.h2n13a | `DISFact.GE.sum_contract` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13a | `DISFact.GE.propMom_contract` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13b | `DISFact.GE.closedFermionLoops_eq_zero_of_acyclic` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
+| R.15a.3.E.h2n13b | `DISFact.GE.closedFermionLoops_relabel_acyclic` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13b | `DISFact.GE.closedFermionLoops_relabel_eq_zero` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13c | `DISFact.GE.colorFactorD_unrelabel_of_slots` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13c | `DISFact.GE.entryAt_unrelabel` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
@@ -5721,14 +5728,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.GE.struckPhi_slash` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.preIntegrand_eq_struckPhi` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved | `preIntegrand` as the common functional at the insertion |
 | P5.V.d2 | `DISFact.GE.gluonScalar_pair` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
-| P5.V.d2 | `DISFact.GE.StruckGraph.closedFermionLoops_eq_zero` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2a | `DISFact.GE.StruckGraph.quarks` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.uncutFermionLoops_eq_zero` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2b | `DISFact.GE.StruckGraph.closedFermionLoops_eq_zero` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.quarkLineMat_target` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.targetFactorEdges_struck` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
-| P5.V.d2 | `DISFact.GE.disPrefactor_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2c | `DISFact.GE.disPrefactor_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.vertexFactor_current_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.targetFactor_struck_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.struckOuter_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
-| P5.V.d2 | `DISFact.GE.struckPhi_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved | The functional is the same on every cut |
+| P5.V.d2 | `DISFact.GE.struckPhi_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved | The functional is the same on two cuts |
 | P5.V.d2 | `DISFact.GE.StruckGraph.at_x` | `DISFact/Assembly/WitnessStruckPhoton.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.StruckGraph.at_y` | `DISFact/Assembly/WitnessStruckPhoton.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.StruckGraph.regionUnion_subset` | `DISFact/Assembly/WitnessStruckPhoton.lean` | theorem | proved |  |
@@ -5754,7 +5763,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.GE.struckPhiP_slash` | `DISFact/Assembly/WitnessStruckProjected.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.preIntegrand_eq_struckPhiP` | `DISFact/Assembly/WitnessStruckProjected.lean` | theorem | proved | `preIntegrand` as the common functional at the insertion |
 | P5.V.d2 | `DISFact.GE.struckOuterP_congr` | `DISFact/Assembly/WitnessStruckProjected.lean` | theorem | proved |  |
-| P5.V.d2 | `DISFact.GE.struckPhiP_congr` | `DISFact/Assembly/WitnessStruckProjected.lean` | theorem | proved | The functional is the same on every cut |
+| P5.V.d2 | `DISFact.GE.struckPhiP_congr` | `DISFact/Assembly/WitnessStruckProjected.lean` | theorem | proved | The functional is the same on two cuts |
 | P5.V.d2 | `DISFact.LF.uvSubtractionRay_of_shifted` | `DISFact/Assembly/WitnessStruckRays.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.LF.sub_uvSubtractionRay_const` | `DISFact/Assembly/WitnessStruckRays.lean` | theorem | proved | An `l_T`-independent virtual cut |
 | P5.V.d2 | `DISFact.GE.StruckGraph.coeffs` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved | Momentum conservation at the insertion |
@@ -7906,7 +7915,27 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E11n10 | `DISFact.GE.targetFactor_eq_on_of_edges` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E12 | `DISFact.GE.nextQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next quark line |
 | GE.E12a | `DISFact.GE.walkQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of uncut closed fermion loops |
+| GE.E12b1 | `DISFact.GE.uncutFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of uncut closed fermion loops |
+| GE.E12b4 | `DISFact.GE.signWalk` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E12b5 | `DISFact.GE.sideSteps` | `DISFact/Graphs/GraphExpr.lean` | def | def | Side changes at the half-edge `h` |
+| GE.E12b2 | `DISFact.GE.openReturns` | `DISFact/Graphs/GraphExpr.lean` | def | def | Returns of the open quark chains |
+| GE.E12b6a | `DISFact.GE.onClosedLine` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E12b6 | `DISFact.GE.closedLines` | `DISFact/Graphs/GraphExpr.lean` | def | def | Closed quark lines |
+| GE.E12b6b | `DISFact.GE.mem_closedLines` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b3 | `DISFact.GE.loopReturns` | `DISFact/Graphs/GraphExpr.lean` | def | def | Returns of the closed quark lines |
+| GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Exponent of the quark-line sign |
+| GE.E12b7 | `DISFact.GE.noSideStep` | `DISFact/Graphs/GraphExpr.lean` | def | def | No step of a quark line from the side `a` to the side `!a` |
+| GE.E12b8 | `DISFact.GE.signStep_of_signNext` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b8 | `DISFact.GE.signNext_facts` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b9 | `DISFact.GE.sideSteps_eq_zero` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b10 | `DISFact.GE.mem_signWalk` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b11 | `DISFact.GE.reach_back` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b12 | `DISFact.GE.side_of_reach` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b13 | `DISFact.GE.returns_eq_zero` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | No returns |
+| GE.E12b14 | `DISFact.GE.closedFermionLoops_eq_uncut` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b15 | `DISFact.GE.uncutFermionLoops_eq_zero` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b16 | `DISFact.GE.closedFermionLoops_eq_zero_of_oneWay` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E12b16a | `DISFact.GE.closedFermionLoops_of_uncut` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E13b | `DISFact.GE.antiquarkOpSign` | `DISFact/Graphs/GraphExpr.lean` | def | def | Sign of the antiquark operator rule |
 | GE.E13c | `DISFact.GE.quark_tree_norm` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Tree-level normalization of the quark operator rule |
 | GE.E13d | `DISFact.GE.antiquark_tree_norm` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | The antiquark sign is fixed by the tree-level normalization |
@@ -8695,6 +8724,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.V7 | `DISFact.PartonicV.vertexFormFactor_radialDimReg` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | The phase-C one-loop vertex form factor in closed form |
 | GE.7b8 | `DISFact.GE.Canon.up_isQuarkLine` | `DISFact/Graphs/QuarkFirst.lean` | theorem | proved |  |
 | GE.7b9 | `DISFact.GE.Canon.not_isTree_of_quarkSeed` | `DISFact/Graphs/QuarkFirst.lean` | theorem | proved | A gluon on the quark line is a chord |
+| GE.E12b17 | `DISFact.GE.signWalk_relabel` | `DISFact/Graphs/QuarkReturns.lean` | theorem | proved |  |
+| GE.E12b18 | `DISFact.GE.sideSteps_relabel` | `DISFact/Graphs/QuarkReturns.lean` | theorem | proved |  |
+| GE.E12b19 | `DISFact.GE.openReturns_relabel` | `DISFact/Graphs/QuarkReturns.lean` | theorem | proved |  |
+| GE.E12b20 | `DISFact.GE.onClosedLine_relabel` | `DISFact/Graphs/QuarkReturns.lean` | theorem | proved |  |
+| GE.E12b20a | `DISFact.GE.closedLines_relabel` | `DISFact/Graphs/QuarkReturns.lean` | theorem | proved |  |
+| GE.E12b21 | `DISFact.GE.loopReturns_relabel` | `DISFact/Graphs/QuarkReturns.lean` | theorem | proved |  |
+| GE.E12b22 | `DISFact.GE.closedFermionLoops_relabel_of_uncut` | `DISFact/Graphs/QuarkReturns.lean` | theorem | proved |  |
+| GE.E12b23 | `DISFact.GE.closedFermionLoops_relabel_of_acyclic` | `DISFact/Graphs/QuarkReturns.lean` | theorem | proved |  |
+| GE.E12b24 | `DISFact.GE.returnGraph` | `DISFact/Graphs/QuarkReturns.lean` | def | def | The graph of Q-CUTSIGN |
+| GE.E12b25 | `DISFact.GE.closedFermionLoops_returnGraph` | `DISFact/Graphs/QuarkReturns.lean` | theorem | proved | The sign of Q-CUTSIGN acts |
 | R.15c.1.h117 | `DISFact.GE.PolyLE` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Polynomial of degree `≤ N` in `d` |
 | R.15c.1.h117 | `DISFact.GE.PolyLE.mono` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
 | R.15c.1.h117 | `DISFact.GE.PolyLE.congr` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
@@ -8918,6 +8957,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33ab.t21 | `DISFact.GE.nextQuark_relabelT` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
 | GE.E33ab.t22 | `DISFact.GE.pdfChain_relabel_pdfTree_quark` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The PDF chain of a labelling of the quark tree graph |
 | GE.E33ab.t34 | `DISFact.GE.pdfChain_relabel_pdfTree_antiquark` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The PDF chain of a labelling of the antiquark tree graph |
+| GE.E33ab.t22a | `DISFact.GE.uncutFermionLoops_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
+| GE.E33ab.t22b | `DISFact.GE.closedFermionLoops_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
 | GE.E33ab.t23 | `DISFact.GE.closedFermionLoops_relabelT` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
 | GE.E33ab.t24 | `DISFact.GE.eikLinesD_relabelT` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
 | GE.E33ab.t25 | `DISFact.GE.pairColorFactor_relabelT` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |

@@ -1,3 +1,4 @@
+import DISFact.Graphs.QuarkReturns
 import DISFact.Assembly.CtHandbagRelabelRouting
 import DISFact.Assembly.UVCatEarsFreeLoop
 import DISFact.Graphs.FermionOrder
@@ -636,14 +637,7 @@ theorem preIntegrandD_unrelabel_of_slots (k : Kin nf) (hk : k.pdf = none)
       intro hm
       obtain ⟨b, hb, he⟩ := List.mem_map.mp hm
       exact hacyc a (σH.injective he ▸ hb)
-    have hzero (G : CutGraph nf) (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) :
-        closedFermionLoops (Γ := G) = 0 := by
-      unfold closedFermionLoops
-      rw [filter_eq_nil_of_none]
-      · rfl
-      · intro h _
-        simp [ha h]
-    rw [hzero _ hacyc', hzero _ hacyc]
+    exact closedFermionLoops_relabel_of_acyclic σV σH hacyc' hacyc
   have hf2 : ((List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target) = some vT :=
     find?_eq_some_of_unique (List.mem_finRange _) (by simp [(ht vT).2 rfl])
       (fun v _ hv => (ht v).1 (by simpa using hv))

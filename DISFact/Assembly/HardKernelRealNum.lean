@@ -78,7 +78,8 @@ theorem numerator_ladder (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
   have hgr : gluonReps (Γ := ladderG f) = [(8 : Fin 12)] := by
     simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   have hcl : closedFermionLoops (Γ := ladderG f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
   have hgt := gluonTermsD_cut t H 0 (h := (8 : Fin 12)) rfl fun _ => rfl
   have hL := lead_chain5 t H 0 (8 : Fin 12) (-1)
@@ -170,7 +171,8 @@ theorem numerator_outerLeft (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
   have hgr : gluonReps (Γ := outerLeftG f) = [(8 : Fin 12)] := by
     simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   have hcl : closedFermionLoops (Γ := outerLeftG f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
   have hgt := gluonTermsD_cut t H 0 (h := (8 : Fin 12)) rfl fun _ => rfl
   have hL := lead_chain5 t H 0 (8 : Fin 12) (-1)
@@ -260,7 +262,8 @@ theorem numerator_outerRight (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
   have hgr : gluonReps (Γ := outerRightG f) = [(8 : Fin 12)] := by
     simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   have hcl : closedFermionLoops (Γ := outerRightG f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
   have hgt := gluonTermsD_cut t H 0 (h := (8 : Fin 12)) rfl fun _ => rfl
   have hL := lead_chain5 t H 0 (8 : Fin 12) (-1)
@@ -350,7 +353,8 @@ theorem numerator_struck (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
   have hgr : gluonReps (Γ := struckG f) = [(8 : Fin 12)] := by
     simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   have hcl : closedFermionLoops (Γ := struckG f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
   have hgt := gluonTermsD_cut t H 0 (h := (8 : Fin 12)) rfl fun _ => rfl
   have hL := lead_chain5 t H 0 (8 : Fin 12) (-1)

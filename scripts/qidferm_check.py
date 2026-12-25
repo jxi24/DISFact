@@ -4,6 +4,7 @@ Exact sign = (Grassmann reordering of prod_chains psibar(end) psi(start) into re
 slots leftmost, the field order of G.29 for one pair) * (-1)^(cut quark lines whose fermion flow runs right to
 left: a path-ordered contraction there is -pslash_phys, while the evaluators use +pslash_phys, GE.E10a).
 Claims: exact = (-1)^(crossings + returns), returns = min(#LR, #RL) side changes per chain;
+closed loops: exact = -1 (Wick) * (-1)^(right-to-left cut lines) = (-1)^(1 if uncut else RL - 1) (Q-CUTSIGN, GE.E12b);
 crossings alone is odd under the exchange of two neighbouring slots of one species and side (G.29g)."""
 import itertools, random
 random.seed(1)
@@ -47,3 +48,14 @@ print(f"exact = (-1)^(crossings + returns): {n_exact} cases, {minus_returns} wit
 print(f"crossing sign flips under exchange of identical neighbours: {n_swap} cases")
 # Bhabha interference: chain 1 (slots q=0, qbar=1, both left) runs L R L; chain 2 (2, 3, both right) stays right
 print("Bhabha s-t interference: crossings", crossings([(0, 1), (2, 3)]), "returns", returns([1, 0, 1])[0], "-> sign -1")
+# closed loops: sides of the vertices around the loop; every cut loop crosses equally often in both directions
+n_loop = n_odd = 0
+for n in range(1, 13):
+    for p in itertools.product([0, 1], repeat=n):
+        d = [b - a for a, b in zip(p, p[1:] + p[:1])]
+        rl, lr = d.count(1), d.count(-1)          # right -> left, left -> right
+        assert rl == lr
+        exponent = 1 if rl == 0 else rl - 1       # uncutFermionLoops + loopReturns
+        assert -1 * (-1) ** rl == (-1) ** exponent
+        n_loop += 1; n_odd += rl > 0 and (rl - 1) % 2
+print(f"closed loops: exact = (-1)^(1 if uncut else RL - 1): {n_loop} loops, {n_odd} cut loops with sign -1")

@@ -292,7 +292,8 @@ theorem preIntegrandD_ctCurrentLeft_target (f : Fin nf) (k : Kin nf) (hk : k.pdf
       (fun v => (ctCurrentLeft f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]
   have hcl : closedFermionLoops (Γ := ctCurrentLeft f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM := pairHardMatD_ctCurrentLeft f (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl (fun _ => rfl) H hH η d

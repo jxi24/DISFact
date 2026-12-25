@@ -148,9 +148,11 @@ theorem targetFactor_witness_congr (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f
   rw [hT']
   exact spacelikeQuarkTarget_amp_plus nf f₀ _ _ hm hp h1 h2 _ _
 
-/-- **[P5.V.d2]** `struckPhi_congr` from the equality of the target factors. -/
+/-- **[P5.V.d2]** `struckPhi_congr` from the equality of the target factors.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hpre`, equal prefactors ([P5.V.d2c]). -/
 theorem struckPhi_congr_of_target (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
     (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (hpre : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf))
     (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
     (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) (hkin : t.kin = t'.kin)
     (hlp : t.leadingPower = t'.leadingPower) (hi : ∀ h, t.ins h = 1) (hi' : ∀ h, t'.ins h = 1)
@@ -182,7 +184,7 @@ theorem struckPhi_congr_of_target (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f 
     simp only [pairFactor, fl, quarkPairFactor, q1, q2', q3, q4']
   constructor
   · unfold struckPhi
-    rw [hfk, disPrefactor_congr S S']
+    rw [hfk, hpre]
     refine congrArg (disPrefactor (⟨G, s'⟩ : CutGraph nf) * ·) ?_
     refine Finset.sum_congr rfl fun ρL _ => Finset.sum_congr rfl fun ρR _ => ?_
     refine congrArg (photonWeight 4 t'.factorTerm.kin.projectorP t'.factorTerm.kin.q
@@ -194,7 +196,7 @@ theorem struckPhi_congr_of_target (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f 
     rw [q1, q2, q3, q4, v1 σ ρL ρR, v2 σ ρL ρR, ht σ]
     rfl
   · unfold struckPhiP
-    rw [hfk, disPrefactor_congr S S']
+    rw [hfk, hpre]
     refine congrArg (disPrefactor (⟨G, s'⟩ : CutGraph nf) * ·) ?_
     refine Finset.sum_congr rfl fun ρL _ => Finset.sum_congr rfl fun ρR _ => ?_
     refine congrArg (photonWeight 4 t'.factorTerm.kin.projectorP t'.factorTerm.kin.q
@@ -207,9 +209,11 @@ theorem struckPhi_congr_of_target (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f 
 
 /-- **[P5.V.d2] The input `hL` for the witness, `M = 0`:** the functional takes the same value on the real and on the
 virtual cuts, for `Γ` (first part) and for `T_{T}Γ` (second part), if both leg momenta are inside the support. At the edges
-`k⁺ = 0` and `k⁺ = P⁺` the amplitude jumps, so no bounded `M` exists there. -/
+`k⁺ = 0` and `k⁺ = P⁺` the amplitude jumps, so no bounded `M` exists there.
+Old → new (Q-CUTSIGN (a), project lead 2026-12-25): new hypothesis `hpre`, equal prefactors ([P5.V.d2c]). -/
 theorem struckPhi_witness (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
     (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (hpre : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf))
     (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
     (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) (hkin : t'.kin = t.kin)
     (hT : t.kin.T = spacelikeQuarkTarget nf f₀) (hlp : t'.leadingPower = t.leadingPower)
@@ -222,7 +226,7 @@ theorem struckPhi_witness (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x 
     (h2 : 0 < (t'.vertexMom l L').plus ∧ (t'.vertexMom l L').plus ≤ 1) (N : Matrix (Fin 4) (Fin 4) ℂ) (d : ℝ) :
     ‖struckPhi t L 0 T x y a c l r N - struckPhi t' L' 0 T x y a c l r N‖ ≤ 0 * d ∧
       ‖struckPhiP t L 0 T x y a c l r N - struckPhiP t' L' 0 T x y a c l r N‖ ≤ 0 * d := by
-  obtain ⟨e1, e2⟩ := struckPhi_congr_of_target S S' sx sy sx' sy' t t' hkin.symm hlp.symm hi hi' L L' 0 0
+  obtain ⟨e1, e2⟩ := struckPhi_congr_of_target S S' hpre sx sy sx' sy' t t' hkin.symm hlp.symm hi hi' L L' 0 0
     (targetFactor_witness_congr S S' sx sy sx' sy' t t' hT (by rw [hkin]; exact hT) hb hb' hv hv' L L' hm hp h1 h2) N
   rw [e1, e2, sub_self, sub_self, norm_zero, zero_mul]
   exact ⟨le_rfl, le_rfl⟩
