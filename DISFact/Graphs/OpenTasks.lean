@@ -1,6 +1,7 @@
 import DISFact.Graphs.StruckLine
 import DISFact.Graphs.RelabelValue
 import DISFact.Graphs.MultiChainD
+import DISFact.Graphs.OneGluonBlob
 
 /-!
 # Contributor tasks: vanishing graph values
@@ -98,19 +99,20 @@ theorem colorFactorD_sum_eq_zero_of_ghostTadpole (t : Term Γ) (v : Fin Γ.g.nV)
     ∑ σ : Assign Γ, colorFactorD t σ = 0 :=
   Finset.sum_eq_zero fun σ _ => colorFactorD_eq_zero_of_ghost t v hv σ
 
-/-- **[GE.CZ3] (TODO) The pre-integrand of a DIS term vanishes for a one-gluon blob**: the
+/-- **[GE.CZ3] The pre-integrand of a DIS term vanishes for a one-gluon blob**: the
 pre-integrand [GE.E26] of a term with `kin.pdf = none` whose graph has a one-gluon blob `S`
 [GE.CZ0] of the vertex kinds of [GE.CZ1] is `0`, for every hard-loop split, `η` and `d`. Proof:
-either `openChain` [GE.E24] fails (then [GE.E26] is `0` by definition: a blob vertex off the quark
-chain), or the colour sum factors out as in [GE.CZ1] (the other factors of [GE.E26] read `σ` only on
-the target's half-edges, outside `S`). -/
+no quark line leaves `S`, so a quark walk that returns to the target never meets `S`, and the
+vertices of `S` are off every open chain: the scopes [GE.E24], [GE.E24n], [GE.E24u], [GE.E24g1] all
+fail and [GE.E26] is `0` by definition ([GE.CZ3.h7]). The colour sum [GE.CZ1] is not used. -/
 theorem preIntegrandD_eq_zero_of_oneGluonBlob (t : Term Γ) (hpdf : t.kin.pdf = none)
     (S : Finset (Fin Γ.g.nV)) (h0 : Fin Γ.g.nH) (hS : OneGluonBlob Γ S h0)
     (hkind : ∀ v ∈ S, (∃ f, Γ.g.kind v = .qqg f) ∨ Γ.g.kind v = .ghost ∨ Γ.g.kind v = .ggg ∨
       Γ.g.kind v = .gggg ∨ ∃ f, Γ.g.kind v = .current f)
     (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
-    preIntegrandD t H η d = 0 := by
-  sorry
+    preIntegrandD t H η d = 0 :=
+  preIntegrandD_eq_zero_of_noQuarkExit t hpdf S hS.1 _ hS.2.1 h0 (fun f => by simp [hS.2.2.2.1])
+    hS.2.2.2.2 H η d
 
 /-- **[GE.CZ4] The pre-integrand of a DIS term vanishes for a ghost tadpole**: as [GE.CZ3]
 for the ghost vertex of [GE.CZ2] (a ghost vertex is not on the quark chain, so `openChain` fails;
@@ -124,7 +126,7 @@ theorem preIntegrandD_eq_zero_of_ghostTadpole (t : Term Γ) (hpdf : t.kin.pdf = 
   rw [preIntegrandD_eq_preIntegrandMCD t hpdf (openChain_eq_none_of_ghost t v hv)]
   exact preIntegrandMCD_eq_zero_of_ghost t v hv H η d
 
-/-- **[GE.CZ5] (TODO) A DIS graph with a one-gluon blob has expression value `0`** (tree hard
+/-- **[GE.CZ5] A DIS graph with a one-gluon blob has expression value `0`** (tree hard
 shape): for a cut graph `Γ` with a one-gluon blob [GE.CZ0] of the vertex kinds of [GE.CZ1], whose
 routing has hard shape `tree` [GE.E27g], `evalD D (disExpr …) = 0` for every `D`. (From [GE.CZ3]:
 the integrand is `0`, so is its Lebesgue integral, and the `η → 0⁺` limit of `0`.) -/
@@ -135,7 +137,15 @@ theorem evalD_disExpr_eq_zero_of_oneGluonBlob (th : QCDTheory) (D : DimReg)
     (hkind : ∀ v ∈ S, (∃ f, Γ.g.kind v = .qqg f) ∨ Γ.g.kind v = .ghost ∨ Γ.g.kind v = .ggg ∨
       Γ.g.kind v = .gggg ∨ ∃ f, Γ.g.kind v = .current f) :
     evalD D (disExpr th ct T Γ i x Q μ) = 0 := by
-  sorry
+  unfold disExpr
+  cases hr : routing Γ with
+  | none => simp
+  | some R =>
+    funext ε
+    rw [evalD_single, termEvalD_of_pdfCt_none D _ rfl]
+    simp only [Pi.smul_apply, one_smul, Pi.zero_apply]
+    exact termEvalDBare_eq_zero_of_preIntegrandD D _ (hR R hr)
+      (fun _ H η d => preIntegrandD_eq_zero_of_oneGluonBlob _ rfl S h0 hS hkind H η d) ε
 
 /-- **[GE.CZ6] A DIS graph with a ghost tadpole has expression value `0`** (tree hard
 shape): as [GE.CZ5] for the ghost vertex of [GE.CZ2], from [GE.CZ4]. -/
