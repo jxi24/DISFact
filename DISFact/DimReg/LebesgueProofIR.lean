@@ -189,16 +189,16 @@ theorem meromorphicAt_pieceIntegral_of_tail {r : ℕ} {f : DRIntegrand r}
 /-! ### Remaining TODO rung for P0a.4 (`NOTES/blockers/B98.md`) -/
 
 /-- **[P0a.4.11] (TODO) (UV) Outer piece near `r + m`.** For admissible `f` whose lift to `ℝʳ × ℝᵐ`
-is integrable and a stable radius `R₀`, there is `σ₁ < r + m` at which the weighted lift is
-integrable over `|v| ≥ R₀`, and the outer piece is continued from a left half-plane `Re s < σ_UV`
-with `σ_UV > σ₁`. -/
+is integrable and every large enough radius `R` (beyond the singular points of all generators),
+there is `σ₁ < r + m` at which the weighted lift is integrable over `|v| ≥ R`, and the outer piece is
+continued from a left half-plane `Re s < σ_UV` with `σ_UV > σ₁`. -/
 theorem exists_continuesPiece_outer {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand r}
     (hf : f ∈ radialDimReg.admissible r)
     (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
-      f x.1 ‖x.2‖) {R₀ : ℝ} (hst : StableRadius r f R₀) :
-    ∃ σ₁ σUV : ℝ, σ₁ < ((r + m : ℕ) : ℝ) ∧ σ₁ < σUV ∧
-      (∃ G, ContinuesPiece r f (Metric.ball 0 R₀)ᶜ (leftHalf σUV) G) ∧
-        IntegrableOn (weightedLift r f σ₁) ((Metric.ball 0 R₀)ᶜ ×ˢ Ioi 0) := by
+      f x.1 ‖x.2‖) :
+    ∃ R₁ : ℝ, ∀ R, R₁ ≤ R → ∃ σ₁ σUV : ℝ, σ₁ < ((r + m : ℕ) : ℝ) ∧ σ₁ < σUV ∧
+      (∃ G, ContinuesPiece r f (Metric.ball 0 R)ᶜ (leftHalf σUV) G) ∧
+        IntegrableOn (weightedLift r f σ₁) ((Metric.ball 0 R)ᶜ ×ˢ Ioi 0) := by
   sorry
 
 /-- **[P0a.4.12] Tail regularity of admissible integrands.** For admissible `f` and every

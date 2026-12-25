@@ -276,6 +276,12 @@ theorem splitDR_apply_of_tendsto {r : ℕ} {f : DRIntegrand r} {R₀ : ℝ} (hst
   rw [splitDR_eq hst]
   exact tendsto_nhds_unique (ha.continuousAt.tendsto.mono_left nhdsWithin_le_nhds) ht
 
+/-- **[P0a.4.39b]** Every radius beyond a stable radius is stable. -/
+theorem StableRadius.mono {r : ℕ} {f : DRIntegrand r} {R₀ R : ℝ} (h : StableRadius r f R₀)
+    (hR : R₀ ≤ R) : StableRadius r f R :=
+  ⟨h.1.trans_le hR, fun R' hR' => ⟨(h.2 R' (hR.trans hR')).1, (h.2 R' (hR.trans hR')).2.1,
+    (h.2 R' (hR.trans hR')).2.2.trans (h.2 R hR).2.2.symm⟩⟩
+
 /-- **[P0a.4.39] Agreement with Lebesgue integration from the outer piece alone.** Let `f` be
 admissible with integrable lift to `ℝʳ × ℝᵐ`, `m ≥ 1`, and let `R₀` be a stable radius. Suppose that
 for some `σ₁ < r + m` the weighted lift is integrable over `|v| ≥ R₀` at `σ₁`, and that the outer

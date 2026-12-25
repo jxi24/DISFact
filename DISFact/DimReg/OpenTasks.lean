@@ -150,7 +150,9 @@ theorem radialDimReg_eq_lebesgue (r m : ℕ) (hm : 1 ≤ m) (f : DRIntegrand r)
     radialDimReg.integral ((r + m : ℕ) : ℂ) r f =
       ∫ x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m), f x.1 ‖x.2‖ := by
   obtain ⟨⟨R₀, hst⟩, -⟩ := DR.splitGood_of_mem_admissible hf
-  obtain ⟨σ₁, σUV, hσ₁, hUV, ⟨G₂, hG₂⟩, h₁⟩ := DR.exists_continuesPiece_outer hm hf hint hst
-  exact DR.radialDimReg_eq_lebesgue_of_outer r m hm hf hint hst hσ₁ hUV hG₂ h₁
+  obtain ⟨R₁, hR₁⟩ := DR.exists_continuesPiece_outer hm hf hint
+  obtain ⟨σ₁, σUV, hσ₁, hUV, ⟨G₂, hG₂⟩, h₁⟩ := hR₁ (max R₀ R₁) (le_max_right _ _)
+  exact DR.radialDimReg_eq_lebesgue_of_outer r m hm hf hint
+    (hst.mono (le_max_left _ _)) hσ₁ hUV hG₂ h₁
 
 end DISFact

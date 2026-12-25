@@ -488,7 +488,8 @@ P0a.4.36a | DISFact.DR.pieceIntegral_eq_setIntegral | LebesgueProofLimit.lean:14
 P0a.4.37 | DISFact.DR.tendsto_of_continuesPiece_rightHalf | LebesgueProofLimit.lean:167 | Limit of the ball piece, without a margin
 P0a.4.38 | DISFact.DR.tendsto_of_continuesPiece_leftHalf | LebesgueProofLimit.lean:227 | Limit of the outer piece from the left
 P0a.4.39a | DISFact.DR.splitDR_apply_of_tendsto | LebesgueProofLimit.lean:266 | The regulated value from punctured limits
-P0a.4.39 | DISFact.DR.radialDimReg_eq_lebesgue_of_outer | LebesgueProofLimit.lean:284 | Agreement with Lebesgue integration from the outer piece alone
+P0a.4.39b | DISFact.DR.StableRadius.mono | LebesgueProofLimit.lean:280 | Every radius beyond a stable radius is stable
+P0a.4.39 | DISFact.DR.radialDimReg_eq_lebesgue_of_outer | LebesgueProofLimit.lean:290 | Agreement with Lebesgue integration from the outer piece alone
 P0a.4.29a | DISFact.DR.norm_intervalIntegral_exp_mul_I_le | LebesgueProofMargin.lean:20 | Oscillating exponentials have bounded primitives
 P0a.4.29 | DISFact.DR.coeff_eq_zero_of_integrableOn_trigPoly | LebesgueProofMargin.lean:38 | A trigonometric polynomial integrable on a half-line vanishes
 P0a.4.30 | DISFact.DR.coeff_eq_zero_of_integrableOn_expPoly | LebesgueProofMargin.lean:101 | One-dimensional margin (rung 10.2, exponential variable)
