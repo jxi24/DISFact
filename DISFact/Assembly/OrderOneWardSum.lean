@@ -148,7 +148,7 @@ theorem targetFactor_adjAssign (f : Fin nf) (left anti : Bool)
     (h2 : (if left then t.vertexMom (2 : Fin 10) L else lcNeg (t.vertexMom (2 : Fin 10) L)) = g)
     (x : WardIdx) :
     targetFactor t (adjAssign f left anti x) L (0 : Fin 4) = wardAmp t.kin.T f left anti K g x := by
-  rw [targetFactor, targetFactorEdges_adjacent]
+  rw [targetFactor_eq_on_of_edges (targetFactorEdges_adjacent f left anti t) (by cases left <;> simp [wardSlots])]
   cases left <;> cases anti <;>
     simp only [ite_true, ite_false, Bool.false_eq_true] at h0 h1 h2 <;>
     simp only [wardSlots, ite_true, ite_false, Bool.false_eq_true, targetFactorOn, hb, reduceCtorEq,
@@ -166,7 +166,7 @@ theorem targetFactor_wilsonAssign (f : Fin nf) (left anti : Bool)
     (x : WardIdx) :
     targetFactor t (wilsonAssign f left anti x) L (0 : Fin 4) =
       wardAmp t.kin.T f left anti K g x := by
-  rw [targetFactor, targetFactorEdges_wilson]
+  rw [targetFactor_eq_on_of_edges (targetFactorEdges_wilson f left anti t) (by cases left <;> simp [wardSlots])]
   cases left <;> cases anti <;>
     simp only [ite_true, ite_false, Bool.false_eq_true] at h0 h1 h2 <;>
     simp only [wardSlots, ite_true, ite_false, Bool.false_eq_true, targetFactorOn, hb, reduceCtorEq,

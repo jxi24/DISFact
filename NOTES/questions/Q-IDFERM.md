@@ -36,3 +36,15 @@
     of the cut first), the order [G.29] already states for one pair. Example `[q_f, q_g | q̄_f, q̄_g]`: `c = 1`, sign `−1`.
   - Check: `python3 -B -I scripts/qidferm_check.py` (2 s): the sign equals the explicit Grassmann reordering in 60 000 random
     cases, up to the separate sign Q-CUTSIGN, and is odd under the exchange of identical neighbouring slots.
+
+  **Status (2026-12-25, branch agent-idferm-sign): implemented and proved.**
+  - `targetFactor` [GE.E11] = `fermionOrderSign t vT * targetFactorOn …`; sign [GE.E11m], chains [GE.E11j], crossings [GE.E11l]
+    in `GraphExpr.lean`. The next line [GE.E11h] is chosen by uniqueness, not by the least label as in `nextQuark`; the two agree
+    where a vertex has at most one outgoing quark half-edge of a flavour ([GE.E11h1]). With the least label,
+    `targetFactor_unrelabel_of_keys` [R.15a.3.E.h2p12] would fail on malformed graphs, which its hypotheses allow.
+  - Sign `+1` for one quark-emitting leg [GE.E11n5] and for at most three target legs [GE.E11n7a].
+  - The graph above at `f = g`: sign `−1`, after the exchange of the two left labels `+1` ([GE.E11v5]).
+  - For three or more target legs `targetFactor` of a base term does not depend on the labelling ([GE.E11u]), also for legs with
+    equal keys, under the hypothesis `LegChainsComplete` [GE.E11s]: every quark leg starts and every antiquark leg ends exactly
+    one chain. Deriving it from `IsDISBase` and `IsPDF` is not in the repository yet.
+  - Not covered: Q-CUTSIGN (open), and terms with substitutions or a mapped blob leg (the exchange [GE.E11s1] holds for them too).

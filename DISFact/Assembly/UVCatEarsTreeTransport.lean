@@ -1,3 +1,4 @@
+import DISFact.Assembly.FermionOrderCatEars
 import DISFact.Assembly.UVCatEarsTreeBridge
 import DISFact.Assembly.UVCatEarsCtFGHintChain
 
@@ -115,7 +116,9 @@ theorem preIntegrandD_catEarsCtCurrentLeftFG_eq_tree (f g : Fin nf) (k : Kin nf)
   have htf : ∀ σ : Assign (catEarsFGCut1 f g), targetFactor (Term.base k R) σ L 0 =
       targetFactor (Term.base k (routingCLtoTree f g R)) σ L 0 := by
     intro σ
-    unfold targetFactor targetFactorOn targetFactorEdges
+    refine congrArg₂ (fun x y : ℂ => x * y) (congrArg₂ (fun hs cs => (-1 : ℂ) ^ chainCrossings hs cs)
+      rfl ((legChains_catEarsCtCurrentLeftFG f g).trans (legChains_catEarsFGCut1 f g).symm)) ?_
+    unfold targetFactorOn targetFactorEdges
     rfl
   have hc : ∀ hs ∈ ([[0, 4], [2, 6]] : List (List (Fin (catEarsFGCut1 f g).g.nH))),
       ∀ pm μT ρ, (pm = .momenta ∨ ρ ≠ none) →
@@ -277,7 +280,9 @@ theorem preIntegrandD_catEarsCtCurrentRightFG_eq_tree (f g : Fin nf) (k : Kin nf
   have htf : ∀ σ : Assign (catEarsFGCut1 g f), targetFactor (Term.base k R) σ L 0 =
       targetFactor (Term.base k (routingCRtoTree f g R)) σ L 0 := by
     intro σ
-    unfold targetFactor targetFactorOn targetFactorEdges
+    refine congrArg₂ (fun x y : ℂ => x * y) (congrArg₂ (fun hs cs => (-1 : ℂ) ^ chainCrossings hs cs)
+      rfl ((legChains_catEarsCtCurrentRightFG f g).trans (legChains_catEarsFGCut1 g f).symm)) ?_
+    unfold targetFactorOn targetFactorEdges
     rfl
   have hc : ∀ hs ∈ ([[0, 4], [2, 6]] : List (List (Fin (catEarsFGCut1 g f).g.nH))),
       ∀ pm μT ρ, (pm = .momenta ∨ ρ ≠ none) →

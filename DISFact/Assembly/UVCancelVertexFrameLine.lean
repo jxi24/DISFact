@@ -149,7 +149,7 @@ theorem targetFactor_congr_vertexMom (t : Term Γ) (σ : Assign Γ) {L L' : Full
     congr 1
     funext j
     rw [h _ (List.get_mem _ _)]
-  refine key _ fun x hx => h x ?_
+  refine congrArg (fun z : ℂ => _ * z) (key _ fun x hx => h x ?_)
   simpa [hList] using (mem_targetFactorEdges t vT x).1 hx
 
 /-- **[R.15a.3.p2.v96l]** The coefficients of the linear denominator [R.15a.3.p2.v96d]: `a = 2 s

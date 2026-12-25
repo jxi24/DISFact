@@ -316,7 +316,7 @@ theorem preIntegrandD_four_eq_of_openChains (hD : Γ.IsDIS) (hk : Γ.g.gPower �
   have hM : preIntegrandMCD t ⟨0, L, 0, true⟩ η 4 = preIntegrand t L η := by
     rw [preIntegrand_eq_colorSplit t hpdf hpp hkind hfind]
     simp only [preIntegrandMCD, h, hfind]
-    congr 1
+    refine congrArg (fun z : ℂ => _ * z) ?_
     refine Finset.sum_congr rfl fun σ hm => ?_
     by_cases hc : colorFactorD t.factorTerm σ = 0
     · simp [hc]

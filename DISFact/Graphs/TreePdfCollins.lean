@@ -312,8 +312,7 @@ theorem targetFactor_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R : Mom
     targetFactor (Term.base k R) σ L 0 = k.T.amp [(.quark f, true), (.antiquark f, false)]
       ![L default, L default] (Fin.cons (σ 0).1 (Fin.cons (σ 1).1 finZeroElim))
       (Fin.cons (σ 0).2 (Fin.cons (σ 1).2 finZeroElim)) := by
-  unfold targetFactor
-  rw [targetFactorEdges_pdfTree (.quark f) (Term.base k R)]
+  rw [targetFactor_eq_on_of_edges (targetFactorEdges_pdfTree (.quark f) (Term.base k R)) (by simp)]
   dsimp only [targetFactorOn]
   have hm : ∀ h, (Term.base k R).vertexMom h L = lineMomentum R k.q h L := fun h => by
     simp [Term.vertexMom, Term.base, MomSub.id_apply]
@@ -555,8 +554,7 @@ theorem targetFactor_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R :
     targetFactor (Term.base k R) σ L 0 = k.T.amp [(.antiquark f, true), (.quark f, false)]
       ![L default, L default] (Fin.cons (σ 0).1 (Fin.cons (σ 1).1 finZeroElim))
       (Fin.cons (σ 0).2 (Fin.cons (σ 1).2 finZeroElim)) := by
-  unfold targetFactor
-  rw [targetFactorEdges_pdfTree (.antiquark f) (Term.base k R)]
+  rw [targetFactor_eq_on_of_edges (targetFactorEdges_pdfTree (.antiquark f) (Term.base k R)) (by simp)]
   dsimp only [targetFactorOn]
   have hm : ∀ h, (Term.base k R).vertexMom h L = lineMomentum R k.q h L := fun h => by
     simp [Term.vertexMom, Term.base, MomSub.id_apply]
@@ -1593,8 +1591,8 @@ theorem targetFactor_relabelT (b : Parton nf) (k : Kin nf) (hpdf : k.pdf.isSome 
   have hs1 : ((pdfTree b).relabel σV σH).side (((pdfTree b).relabel σV σH).g.vtx
       (((pdfTree b).relabel σV σH).g.pair (σH 1))) = false := by
     erw [relabelT_pair, side_vtx_relabel]; rfl
-  unfold targetFactor
-  rw [targetFactorEdges_relabelT _ (Term.base k R) hpdf]
+  refine (targetFactor_eq_on_of_edges (targetFactorEdges_relabelT _ (Term.base k R) hpdf)
+    (Nat.le_succ 2) _ L).trans ?_
   refine (targetFactorOn_pair k R _ L _ _).trans ?_
   refine key _ _ _ _ _ (σH.symm_apply_apply 0) (σH.symm_apply_apply 1) hs0 hs1 ?_
   funext j

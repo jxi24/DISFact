@@ -108,6 +108,7 @@ import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
 import DISFact.Regions.SpacelikeWitness
 import DISFact.Graphs.RelabelValue
+import DISFact.Graphs.FermionOrder
 import DISFact.Graphs.RootOffTarget
 import DISFact.Graphs.TreePdfCollins
 import DISFact.Regions.TargetTop
@@ -364,6 +365,8 @@ import DISFact.Assembly.UVCatEarsRelabel
 import DISFact.Assembly.UVCatEarsRelabelCut
 import DISFact.Assembly.UVCatEarsRelabelFG
 import DISFact.Assembly.UVCatEarsRelabelPre
+import DISFact.Assembly.FermionOrderCatEars
+import DISFact.Assembly.FermionOrderRelabel
 import DISFact.Assembly.UVCatEarsSplitR0
 import DISFact.Assembly.UVCatEarsSplitR2
 import DISFact.Assembly.UVCatEarsSplitR2Four

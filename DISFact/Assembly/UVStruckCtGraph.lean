@@ -398,7 +398,7 @@ theorem targetFactor_ctStruck (f : Fin nf) (left anti : Bool) (t : Term (ctG f l
       flowAmp anti t.kin f (t.vertexMom (0 : Fin 8) L) (lcNeg (t.vertexMom (1 : Fin 8) L)) x := by
   have he : targetFactorEdges t (0 : Fin 4) = [(0 : Fin 8), (1 : Fin 8)] := by
     cases anti <;> simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
-  rw [targetFactor, he]
+  rw [targetFactor_eq_on_of_edges he (by simp)]
   cases anti
   · simp only [targetFactorOn, hb, reduceCtorEq, ↓reduceIte, flowAmp, handbagAmp]
     congr 1

@@ -482,6 +482,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | The antiquark-flow partner identity |
 | R.15a.3.p2n | `DISFact.remainderUVValueD_eq_zero_of_lowOrder` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
 | R.15a.3.p2.v17 | `DISFact.remainderUVValueD_eq_zero_of_not_vertexClass` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | (V5) The zero lemma at `k = 2` |
+| GE.E11w1 | `DISFact.GE.legChains_catEarsFGCut1` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
+| GE.E11w1a | `DISFact.GE.fermionOrderSign_catEarsFGCut1` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
+| GE.E11w2 | `DISFact.GE.legChains_catEarsVertexLeftFG` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
+| GE.E11w2a | `DISFact.GE.fermionOrderSign_catEarsVertexLeftFG` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
+| GE.E11w3 | `DISFact.GE.legChains_catEarsVertexRightFG` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
+| GE.E11w3a | `DISFact.GE.fermionOrderSign_catEarsVertexRightFG` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
+| GE.E11w4 | `DISFact.GE.legChains_catEarsCtCurrentLeftFG` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
+| GE.E11w5 | `DISFact.GE.legChains_catEarsCtCurrentRightFG` | `DISFact/Assembly/FermionOrderCatEars.lean` | theorem | proved |  |
+| GE.E11u | `DISFact.GE.targetFactor_unrelabel_of_complete` | `DISFact/Assembly/FermionOrderRelabel.lean` | theorem | proved | The target factor of a base term does not depend on the labelling |
 | P4.h11.c1.p1 | `DISFact.GE.ltFlip` | `DISFact/Assembly/FlatParity.lean` | def | def |  |
 | P4.h11.c1.p2 | `DISFact.GE.flipLT` | `DISFact/Assembly/FlatParity.lean` | def | def |  |
 | P4.h11.c1.p3 | `DISFact.GE.ltCount_append` | `DISFact/Assembly/FlatParity.lean` | theorem | proved |  |
@@ -7477,6 +7486,36 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | N.C9 | `DISFact.Chain.DiracModel4Bar.bar_slash` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Dirac conjugate of a slashed vector |
 | N.C9 | `DISFact.Chain.DiracModel4Bar.γ0_mul_self` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
 | N.C9 | `DISFact.Chain.DiracModel4Bar.bar_mul` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| GE.E11h1 | `DISFact.GE.signNext_eq_nextQuark` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11g1 | `DISFact.GE.uniqElem_perm` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11g2 | `DISFact.GE.uniqElem_map` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11g3 | `DISFact.GE.mem_of_uniqElem` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11j2 | `DISFact.GE.mem_legChains` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11j3 | `DISFact.GE.legChains_nodup` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11f1 | `DISFact.GE.signStep_relabel` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11h2 | `DISFact.GE.signNext_relabel` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11i1 | `DISFact.GE.signEnd_relabel` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11j1 | `DISFact.GE.legChains_relabel_perm` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11l1 | `DISFact.GE.chainCrossings_perm` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11l2 | `DISFact.GE.chainCrossings_map` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11m1 | `DISFact.GE.fermionOrderSign_relabel` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11o | `DISFact.GE.neg_one_pow_length_filter` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11o1 | `DISFact.GE.idxOf_swap` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11o2 | `DISFact.GE.idxOf_swap_lt` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11o3 | `DISFact.GE.chainsCross_swap` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11o4 | `DISFact.GE.chainCrossings_swap` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved | The crossing sign flips |
+| GE.E11q | `DISFact.GE.amp_congr_legs` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11q1 | `DISFact.GE.targetFactorOn_swap` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved | Exchange law of the target amplitude on half-edges |
+| GE.E11r | `DISFact.GE.field_side_of_key_eq` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11s | `DISFact.GE.LegChainsComplete` | `DISFact/Graphs/FermionOrder.lean` | structure | def | The open chains cover the quark legs |
+| GE.E11s1 | `DISFact.GE.signedTargetFactorOn_swap` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved | The target factor does not see the order of two neighbouring identical legs |
+| GE.E11t | `DISFact.GE.eq_of_sorted_perm` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11v | `DISFact.GE.idFermGraph` | `DISFact/Graphs/FermionOrder.lean` | def | def | The graph of Q-IDFERM |
+| GE.E11v1 | `DISFact.GE.idFermSwap` | `DISFact/Graphs/FermionOrder.lean` | def | def |  |
+| GE.E11v2 | `DISFact.GE.targetFactorEdges_of_sorted` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11v3 | `DISFact.GE.idFermGraph_crossings` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11v4 | `DISFact.GE.idFermSwap_crossings` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved |  |
+| GE.E11v5 | `DISFact.GE.idFerm_sign_flips` | `DISFact/Graphs/FermionOrder.lean` | theorem | proved | The sign flips |
 | H.1 | `DISFact.FR.couplingSqFactor` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Bare-coupling factor per `g_s²` |
 | H.1a | `DISFact.FR.couplingFactor` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Bare-coupling factor for `n` powers of `g_s` |
 | H.1b | `DISFact.FR.couplingFactor_two_mul` | `DISFact/Graphs/FeynmanHelpers.lean` | theorem | proved |  |
@@ -7767,7 +7806,27 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E11 | `DISFact.GE.targetFactorEdges` | `DISFact/Graphs/GraphExpr.lean` | def | def | Half-edge order for the target factor |
 | GE.E11 | `DISFact.GE.mem_targetFactorEdges` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E11 | `DISFact.GE.targetFactorOn` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target amplitude on an ordered list of half-edges |
+| GE.E11f | `DISFact.GE.signStep` | `DISFact/Graphs/GraphExpr.lean` | def | def | One step of an open quark chain, for the ordering sign |
+| GE.E11g | `DISFact.GE.uniqElem` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E11h | `DISFact.GE.signNext` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next quark half-edge for the ordering sign |
+| GE.E11i | `DISFact.GE.signEnd` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E11j | `DISFact.GE.legChains` | `DISFact/Graphs/GraphExpr.lean` | def | def | Open quark chains of the target |
+| GE.E11k | `DISFact.GE.chainsCross` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E11l | `DISFact.GE.chainCrossings` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of crossings |
+| GE.E11m | `DISFact.GE.fermionOrderSign` | `DISFact/Graphs/GraphExpr.lean` | def | def | Fermion-ordering sign |
 | GE.E11 | `DISFact.GE.targetFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target factor |
+| GE.E11n | `DISFact.GE.fermionOrderSign_congr` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n1 | `DISFact.GE.norm_fermionOrderSign` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n2 | `DISFact.GE.fermionOrderSign_ne_zero` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n3 | `DISFact.GE.fermionOrderSign_sq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n4 | `DISFact.GE.chainCrossings_of_length_le_one` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n5 | `DISFact.GE.fermionOrderSign_eq_one` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n6 | `DISFact.GE.mem_hList_of_mem_legChains` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n7 | `DISFact.GE.fermionOrderSign_eq_one_of_edges` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n7a | `DISFact.GE.fermionOrderSign_eq_one_of_length` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n8 | `DISFact.GE.targetFactor_eq_on` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n9 | `DISFact.GE.targetFactor_eq_on_of_length` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11n10 | `DISFact.GE.targetFactor_eq_on_of_edges` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E12 | `DISFact.GE.nextQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next quark line |
 | GE.E12a | `DISFact.GE.walkQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of uncut closed fermion loops |

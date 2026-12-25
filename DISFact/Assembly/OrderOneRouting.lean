@@ -318,7 +318,8 @@ theorem preIntegrandD_wilson_congr (f : Fin nf) (left anti : Bool) (k : Kin nf) 
     have he : targetFactorEdges (Term.base k R) (0 : Fin 4) =
         targetFactorEdges (Term.base k R') (0 : Fin 4) := rfl
     unfold targetFactor
-    rw [he]
+    rw [fermionOrderSign_congr he, he]
+    refine congrArg (_ * ·) ?_
     unfold targetFactorOn
     simp only [hv]
     rfl

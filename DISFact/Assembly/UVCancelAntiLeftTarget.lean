@@ -265,11 +265,9 @@ theorem targetFactor_antiMirror (f : Fin nf) (t : Term (CtGraphs.vertexLeftQ tru
   have hu : targetFactorEdges (antiMirror f t) 0 = [0, 1] := by
     simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
   constructor
-  · change targetFactorOn t (dualAssign f σ) L (targetFactorEdges t 0) = _
-    rw [ht]
+  · rw [targetFactor_eq_on_of_edges ht (by simp)]
     exact (targetFactorOn_two t _ L _ _).trans rfl
-  · change targetFactorOn (antiMirror f t) σ L (targetFactorEdges (antiMirror f t) 0) = _
-    rw [hu]
+  · refine (targetFactor_eq_on_of_edges hu (Nat.le_succ 2) σ L).trans ?_
     exact (targetFactorOn_two (antiMirror f t) σ L _ _).trans rfl
 
 /-- **[R.15a.3.p2.v146a]** The spin exchange [R.15a.3.p2.v144a] for the blob of `antiVertexLeft`. -/
