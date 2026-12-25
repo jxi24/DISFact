@@ -184,6 +184,10 @@ import DISFact.Assembly.HardKernelVertex
 import DISFact.Assembly.HardKernelVertexMinus
 import DISFact.Assembly.HardKernelVertexValue
 import DISFact.Assembly.HardKernelVertexLoop
+import DISFact.Assembly.HardKernelVertexRight
+import DISFact.Assembly.HardKernelVertexRelabel
+import DISFact.Assembly.HardKernelVertexAgree
+import DISFact.Assembly.HardKernelOneCut
 import DISFact.Assembly.OrderOneCutRouting
 import DISFact.Assembly.OrderOneMatch
 import DISFact.Assembly.OrderOneRelabel

@@ -2,6 +2,7 @@ import DISFact.Graphs.PartonicValues
 import DISFact.Graphs.PartonicRealZ
 import DISFact.Graphs.GraphExprExamples
 import DISFact.Assembly.HardKernelTwoCut
+import DISFact.Assembly.HardKernelVertexAgree
 
 /-! # Agreement of labelled partonic graph values with the phase-C library -/
 
@@ -113,10 +114,10 @@ private theorem disOneLoop_singleCut_parts (th : QCDTheory) (ct : CounterTerms t
       · split <;> exact ⟨rfl, rfl⟩
   all_goals exact ⟨rfl, rfl⟩
 
-/-- **[G.37.V6.check]** (TODO) Each vertex interference gives a one-sided form
+/-- **[G.37.V6.check]** Each vertex interference gives a one-sided form
 factor times the Born endpoint, with the labelling weight of the corrected
 graph. The right-side boundary prescription conjugates the form factor
-analytically in `ε`. -/
+analytically in `ε`. Proved by [P4.h13.u50] (`Assembly/HardKernelVertexAgree.lean`). -/
 theorem vertex_agreement (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     (left : Bool) (Q μ : ℝ) (ε : ℂ) (hQ : 0 < Q) (hμ : 0 < μ)
     (hGauge : th.gaugeParam = 1) (hε : ε ≠ 0) (hNorm : ‖ε‖ < 1 / 2) :
@@ -153,6 +154,19 @@ theorem vertex_agreement (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.
     rw [← hC] at hplus hreg
     change (⟨C.delta, C.plus, C.reg⟩ : CoeffFn) = ⟨expected.delta, 0, 0⟩
     rw [hd, hplus, hreg]
-  sorry
+  have hQ2 : 0 < Q ^ 2 := pow_pos hQ 2
+  have h1 : ‖ε‖ < 1 := hNorm.trans (by norm_num)
+  rw [hC]
+  set_option maxRecDepth 16384 in
+  cases left
+  · have h := HardKernelReal.disOneLoop_vertexCorr th ct f hGauge μ hQ hε h1
+      (.inr rfl)
+    have hF : star (F (star ε)) = F ε := HardKernelReal.conj_vertexFormFactor hμ hQ2 hε hNorm
+    change (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta =
+      (partonicTreeDelta Γ ((th.charge f : ℂ) ^ 2 * star (F (star ε)))).delta
+    rw [hF]
+    exact congrArg CoeffFn.delta h
+  · exact congrArg CoeffFn.delta (HardKernelReal.disOneLoop_vertexCorr th ct f hGauge μ hQ hε h1
+      (.inl rfl))
 
 end DISFact.PartonicEval

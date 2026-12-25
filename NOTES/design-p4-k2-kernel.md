@@ -73,8 +73,23 @@ The last two rows differ from the textbook by exactly `B C_F ln(μ_r²/μ_f²) f
 | P4.h13.l–n, x | every labelling has the value of its representative; the two-cut graphs with an open chain are the `5! 12!` labellings of the four; hence [G.37.R14.check] | proved, `HardKernelRelabel.lean`, `…RelabelValue.lean`, `HardKernelTwoCut.lean`, `Graphs/PartonicAgreement.lean` |
 | P4.h13.z | `ctCurrent` (one per side) and cut-line `ctQuark` on the partonic side | proved, `Assembly/HardKernelCt.lean` |
 | P4.h13.u | virtual vertex left of the cut, `disOneLoop` on `vertexG` = `e_f² F_V/(5! 12!)` [G.37.V6], every routing | proved, `HardKernelVertex*.lean` |
-| P4.h13 virtual, rest | the conjugate vertex, and the transport to `vertexCorrLeft`, i.e. [G.37.V6.check] itself | open |
+| P4.h13.u22–u48 | conjugate vertex, every labelling of both vertex graphs; hence [G.37.V6.check] `vertex_agreement` | proved, `HardKernelVertexRight.lean`, `…VertexRelabel.lean`, `…VertexAgree.lean` |
+| P4.h13.y3–y17 | one-cut graphs without counterterm: classification (two vertex classes, two struck-line self-energies of value 0), sum `2 e_f² F_V` | proved, `HardKernelOneCut.lean` |
+| P4.h13.z11a–z19a | endpoint values of the `ctCurrent` and cut-line `ctQuark` graphs for every routing | proved, `HardKernelCt.lean` |
+| P4.h13.y20–y36 | the same values for every labelling | open; draft (does not build) in a comment of the PR of branch `claude-p4k2-hard` |
+| P4.h13 δ sum | one-cut graphs with counterterm: classification and sum, then the total with `realEmission_oneLoop` and the residue [G.37.E22] | open, plan below |
 | P4.h13 region | `evalD (T_{T}Γ)` = weight × kernel ⊗ `f⁰` | open; B126 (B) is on main (#241, `cutTerm` [GE.E14u]) |
+
+### Plan for the δ sum
+0. Labellings of the counterterm graphs: numerator without gluons (residue rules `cut`, `prop` included), `struckCt`, external point; then
+   [P4.h13.z11a]–[P4.h13.z19a] on the pulled-back routing, as `VertexData.disOneLoop_relabel` for the vertex.
+1. Classes with a counterterm: `ctVertex_of_mem_disGraphs_two` gives the vertex; `mem_labellings_of_ctCurrent`, `mem_labellings_ctStruck` the
+   labelling (`Keep` follows from the legs as in `mem_labellings_twoCut`); the legs `(q_f, left), (q̄_f, right)` exclude the `anti` graphs and
+   other flavours. A gluonic counterterm has no open chain. Then the value is 0: extend [P4.h13.y12] to `ctQuark` (the residue term keeps `openChain`).
+2. Sum over the four classes: `2 ct(ctCurrent f 1) e_f² − ct(ctQuark f 1) e_f²` (`nV! nH!` labellings each). With [P4.h13.y17]:
+   `δ = e_f² (2 F_V + 2 ct(ctCurrent) − ct(ctQuark))`. Graphs with no or more than two cut lines have the value 0 by definition of [G.37.E33].
+3. `partonicDISOrderTwo` adds the residue `−ct(ctQuark f 1) e_f²` [G.37.E22]. `FR.pair` of the sum needs integrability per graph: `isPoly_real`.
+4. `quarkKernel` has no counterterm and no residue term: subtract the PDF side as in §1; not checked in Lean how `ct(ctCurrent)`, `ct(ctQuark)` cancel there.
 
 ### Real emission, graph by graph (coefficients of the photon weights `(a, b)` [GE.E23b], `y` = plus fraction of the quark)
 | Graph (`outer m s` of [P4.h10.a.d6]) | `a` | `b` |
