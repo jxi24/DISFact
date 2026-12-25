@@ -1,6 +1,5 @@
 """B77 tests T4-T7 (R.15c.1): region terms of the order-g target-gluon graphs, and T3 in the variables of B99
-(outer minus and transverse momenta, inner plus momentum). Usage: python3 b77_region_terms_check.py [t4|t5|t6|t7] ..."""
-(outer minus and transverse momenta, inner plus momentum). Usage: python3 b77_region_terms_check.py t4 | t5 | t6 | t7 GRID (t7: a few minutes)."""
+(outer minus and transverse momenta, inner plus momentum). Usage: python3 b77_region_terms_check.py t4 | t5 | t6 | t7 GRID (t7: minutes)"""
 import sys,numpy as np
 a,b=0.299966,666.742          # q=(-a,b,0): x=0.3, Q^2=400, P+=1, m=1
 def T4():
