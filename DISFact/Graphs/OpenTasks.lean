@@ -2,6 +2,7 @@ import DISFact.Graphs.StruckLine
 import DISFact.Graphs.RelabelValue
 import DISFact.Graphs.MultiChainD
 import DISFact.Graphs.OneGluonBlob
+import DISFact.Graphs.OneGluonColor
 
 /-!
 # Contributor tasks: vanishing graph values
@@ -32,21 +33,6 @@ def OneGluonBlob (Γ : CutGraph nf) (S : Finset (Fin Γ.g.nV)) (h0 : Fin Γ.g.nH
   Γ.g.vtx h0 ∈ S ∧ Γ.g.vtx (Γ.g.pair h0) ∉ S ∧ Γ.g.field h0 = .gluon ∧
   ∀ h, Γ.g.vtx h ∈ S → Γ.g.vtx (Γ.g.pair h) ∉ S → h = h0
 
-/-- **[GE.CZ1] (TODO) A blob joined by one gluon has vanishing colour factor** (covers the closed
-quark-loop tadpole, `tr Tᵃ = 0`, and photon–gluon mixing through a quark loop, where `S`
-contains a current vertex; ghost vertices `f^{abc}` are allowed since [GE.E25] puts the colour `δ`
-on ghost lines): if `S` consists of quark–gluon, ghost, three- and four-gluon and current
-vertices only ([G.6]) and is joined to the rest by exactly one gluon line, then the colour factor
-[GE.E25], summed over all index assignments, is `0`. Proof idea: the colour sum over the labels
-inside `S` is an `SU(3)`-invariant vector in the adjoint representation, hence `0`
-(colour invariance of the vertices: [N.K11]). -/
-theorem colorFactorD_sum_eq_zero_of_oneGluonBlob (t : Term Γ) (S : Finset (Fin Γ.g.nV))
-    (h0 : Fin Γ.g.nH) (hS : OneGluonBlob Γ S h0)
-    (hkind : ∀ v ∈ S, (∃ f, Γ.g.kind v = .qqg f) ∨ Γ.g.kind v = .ghost ∨ Γ.g.kind v = .ggg ∨
-      Γ.g.kind v = .gggg ∨ ∃ f, Γ.g.kind v = .current f) :
-    ∑ σ : Assign Γ, colorFactorD t σ = 0 := by
-  sorry
-
 /-- **[GE.CZ2.h1]** The colour factor [GE.E25] of an index assignment vanishes when the graph has
 a ghost vertex: the vertex factor of a ghost vertex is `0`, since the fermion-line rule `lineRule`
 [N.R2] has no entry for `.ghost`. -/
@@ -56,6 +42,40 @@ theorem colorFactorD_eq_zero_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
   refine mul_eq_zero_of_left (Finset.prod_eq_zero (Finset.mem_univ v) ?_) _
   have hp : isPdfOp v = false := by simp [isPdfOp, hv]
   simp [hv, hp, Model.SM.slotKinds, Model.SM.lineRule, Model.SM.bosonColor]
+
+/-- **[GE.CZ1.h18]** The colour factor [GE.E25] vanishes when the graph has a `gggg` vertex, which
+has neither a fermion-line rule [N.R2] nor a colour part [N.R3c]. -/
+theorem colorFactorD_eq_zero_of_gggg (t : Term Γ) (v : Fin Γ.g.nV)
+    (hv : Γ.g.kind v = .gggg) (σ : Assign Γ) : colorFactorD t σ = 0 := by
+  unfold colorFactorD
+  refine mul_eq_zero_of_left (Finset.prod_eq_zero (Finset.mem_univ v) ?_) _
+  have hp : isPdfOp v = false := by simp [isPdfOp, hv]
+  simp [hv, hp, Model.SM.slotKinds, Model.SM.lineRule, Model.SM.bosonColor]
+
+/-- **[GE.CZ1] A blob joined by one gluon has vanishing colour factor** (covers the closed
+quark-loop tadpole, `tr Tᵃ = 0`, and photon–gluon mixing through a quark loop, where `S`
+contains a current vertex): if `S` consists of quark–gluon, ghost, three- and four-gluon and current
+vertices only ([G.6]) and is joined to the rest by exactly one gluon line, then the colour factor
+[GE.E25], summed over all index assignments, is `0`. Proof: with a ghost or four-gluon vertex every
+term is `0` ([GE.CZ2.h1], [GE.CZ1.h18]); otherwise the colour sum over the labels inside `S` is an
+`SU(3)`-invariant vector in the adjoint representation, hence `0` ([GE.CZ1.h17]).
+
+Old → new (B131, project lead 2026-12-25): hypothesis `hwf : Γ.g.WellFormed` [G.16] added; without
+it `S` may have external legs and the statement is false. -/
+theorem colorFactorD_sum_eq_zero_of_oneGluonBlob (t : Term Γ) (hwf : Γ.g.WellFormed)
+    (S : Finset (Fin Γ.g.nV)) (h0 : Fin Γ.g.nH) (hS : OneGluonBlob Γ S h0)
+    (hkind : ∀ v ∈ S, (∃ f, Γ.g.kind v = .qqg f) ∨ Γ.g.kind v = .ghost ∨ Γ.g.kind v = .ggg ∨
+      Γ.g.kind v = .gggg ∨ ∃ f, Γ.g.kind v = .current f) :
+    ∑ σ : Assign Γ, colorFactorD t σ = 0 := by
+  by_cases hg : ∃ v, Γ.g.kind v = .ghost ∨ Γ.g.kind v = .gggg
+  · obtain ⟨v, hv | hv⟩ := hg
+    · exact Finset.sum_eq_zero fun σ _ => colorFactorD_eq_zero_of_ghost t v hv σ
+    · exact Finset.sum_eq_zero fun σ _ => colorFactorD_eq_zero_of_gggg t v hv σ
+  · push Not at hg
+    refine colorFactorD_sum_eq_zero_of_blob t hwf S h0 hS.2.1 hS.2.2.1 hS.2.2.2.1 hS.2.2.2.2
+      fun v hv => ?_
+    rcases hkind v hv with h | h | h | h | h
+    exacts [.inl h, absurd h (hg v).1, .inr (.inl h), absurd h (hg v).2, .inr (.inr h)]
 
 /-- **[GE.CZ4.h1]** A DIS term whose graph has a ghost vertex is outside the chain scope
 [GE.E24]: the ghost vertex is neither the target nor of a chain kind, so `openChain` is `none`. -/
