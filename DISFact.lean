@@ -147,6 +147,7 @@ import DISFact.Graphs.PairFlow
 import DISFact.Graphs.PairFlowAnti
 import DISFact.Graphs.PairFlowExamples
 import DISFact.Subtraction.Remainder
+import DISFact.Assembly.BornCheckLimit
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtClassify
 import DISFact.Assembly.CtClassifyLegs
