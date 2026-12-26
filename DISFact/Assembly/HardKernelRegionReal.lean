@@ -33,7 +33,7 @@ structure TwoCutReal (t : Term Γ) (k j : Fin Γ.g.loops) (hq hg : Fin Γ.g.nH) 
   hard : t.hardPlus = some k
   pq : plusCoeff t k hq = a
   pg : plusCoeff t k hg = 0
-  lg : t.lsub hg = MomSub.id Γ
+  lg : ∀ i, ltCoeff (cutTerm t i) (Pi.single j 1) hg = s
   lq : ltCoeff t (Pi.single j 1) hq = -(s : ℂ)
   mom : ∀ L : FullLoop Γ, t.factorTerm.propMom hq L =
     ⟨a * (L k).plus - s * (L j).plus + t.factorTerm.kin.q.plus, t.factorTerm.kin.q.minus - s * (L j).minus,
@@ -174,11 +174,7 @@ theorem assembleD_gluon (H : TwoCutReal t k j hq hg a s) (ρ : ℝ) (ℓ : LoopM
   have hfree : freePart t ℓ m j = ⟨(ℓ j).1, 0, (ℓ j).2⟩ := by
     unfold freePart
     rw [dite_eq_left (hcl j)]
-  have hlt : ltCoeff (cutTerm t ig) (Pi.single j 1) hg = s := by
-    rw [ltCoeff_eq_sum (cutTerm t ig) _ hg H.lg]
-    change ((∑ i, t.route.loopCoeff hg i * (Pi.single (M := fun _ => ℤ) j 1 : _ → ℤ) i : ℤ) : ℂ) = s
-    rw [Fintype.sum_eq_single j (fun i hi => by rw [Pi.single_eq_of_ne hi, mul_zero]),
-      Pi.single_eq_same, mul_one, H.gj]
+  have hlt : ltCoeff (cutTerm t ig) (Pi.single j 1) hg = s := H.lg ig
   have hr : cutTarget (cutTerm t ig) (Pi.single j 1) (-ρ ^ 2) (freePart t ℓ m) hg -
       (lineMomentum t.route (cutTerm t ig).kin.q hg (freePart t ℓ m)).minus =
       LF.onShellMinus (s * (ℓ j).1) ((s : ℝ) • (ℓ j).2) + ρ ^ 2 / (2 * (s * (ℓ j).1)) := by

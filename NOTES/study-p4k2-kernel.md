@@ -239,14 +239,32 @@ Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGra
 | graph side | outer integral, limit and bare value for a term with the data `RealForm` | `RealForm.tendsto_integral_hardValueOne`, `.termEvalDBare_eq` |
 | density | `RealDens` from `HolderDensity` and the support | `realDens_of_holder` |
 
-**Step 2 is wrong as written for a general [H3] target (B136).** The split continuation is taken at fixed `(k⁻, k_T)` and is `0` on slices that are not admissible. A density with a jump at `ξ = 1` gives the region term `0` for every `ε` (`region_eq_zero_of_jump`); the [H3] witness is one (`region_spacelike_eq_zero`). The theorems therefore carry the hypothesis `RealAdmissible`. It is used only in `regulated_eq`; steps 3-7 do not need it. The numerical check used `(1−ξ)³` and a Lebesgue `l_T` integral, so it could not see this.
+**B136 is decided and implemented:** the transverse integral is the Lebesgue integral where it converges (`regionInner` uses `DR.lebesgueDR`). `RealAdmissible` is gone from the theorems. The jump lemmas remain only for the former functional `regionInnerSplit`.
 
 **Hypotheses on the hard factor** (`RealHard`): measurable; `≤ M/((ξ−x)u)` uniformly in `η`; bounded at fixed `η`, `l⁺`; limit `c₀/u + c₁ + c₂u`. By reading `HardKernelRealNum.lean` with `y = u`, `1 − z = (ξ−x)/ξ`, all four graphs fit at `η = 0` [P]; `|1/(D ± iη)| ≤ 1/|D|` carries the bound to `η > 0` if the numerator does not depend on `η` [P].
 
-**Missing:**
-- reg.c, per graph: `TwoCutReal` and `RealForm.pre` for `ladderG`, `outerLeftG`, `outerRightG`, `struckG` and their labellings. The numerators of `HardKernelRealNum.lean` are proved for `dir = 0`; the evaluator has `dir = Pi.single j 1`, `extra = true`, so they have to be redone with `l_T² = ‖v‖² + ρ²`.
-- `RealAdmissible`: decision B136.
-- reg.d: a `K` meromorphic at `0` equal to the kernel integral for `Re ε < 0` (hypotheses `hK`, `hKv` of `termEvalDBare_eq`).
+**reg.c, proved so far** (`HardKernelRegionReal{Word,Chain,Pre,Ladder}.lean`, `HardKernelReal.lean`):
+- c1: matrices of the Dirac words with `l_T` (`rawMat_nested_lT`, `rawMat_crossed`, `rawMat_rung`, `rawMat_momenta`, `rawMat_odd`).
+- c2: the hard line of a five-line chain as a sum of eight words (`chain5_mat`), with the line and vertex rules.
+- c3, any `realG` with a `LoopRoute`: hard momenta (`LoopRoute.mom`), `l_T` coefficients (`.lt`), `hardShape = .one j (Pi.single j 1)` (`.shape`), two-cut data (`.twoCutReal`), pre-integrand = `C_F` × target density × projected trace (`preIntegrandD_real`).
+- d5b: colour and spin sum for any target factor (`colourSum_real`).
+- `TwoCutReal.lg` now asks only for the `l_T` coefficient of the gluon line. The old field `t.lsub hg = MomSub.id` does not hold for `T_{T} Γ`, because `lsub` projects loop `k` on every hard line.
+
+**Missing for reg.c:**
+1. Existence of a `LoopRoute` for each graph (pattern `exists_ladderRoute`), and `twoCutReal`, `preIntegrandD_real` applied to each graph. For the rung the second part is done (`twoCutReal_ladder`, `preIntegrandD_ladder`).
+2. `hardMat` per graph from `chain5_mat` and the word lemmas, then the traces with `γ⁻/2`. Expected values [P], hand calculation, not checked numerically and not in Lean, independent of `l_T²` (`κ = 2(pp − xP)q⁻`, `α = pp·l⁻`, `σ = pp·q⁻`, `c = Pp/pp`, `tr(p̸ M)`):
+
+| Graph | metric | momenta | denominators |
+|---|---|---|---|
+| rung | `16(1−ε)²ακ` | `16(2−d)c²(σ−α)α²` | `D_r D_r` |
+| struck line | `16(1−ε)²ακ` | 0 | `D_K D_K` |
+| interference | `−16(1−ε)[(2σ−κ)(σ−α)+εακ]` | 0 | `D_r D_K` |
+
+   Here `D_r = feynmanDenom side (−2 pp l⁻) η`, `D_K = feynmanDenom side κ η`; at the point `(ξ, u)`: `l⁻ = q⁻u`, `κ = 2(ξ−x)Pq⁻`, `pp = ξP`.
+3. `RealForm.pre` and `RealHard` from 2, then `region_limit_eq_kernel` and `exists_limCont_treePdf` with `polyFamily_real`. The normalization against `disOneLoop` has not been checked in `scripts/study_b_region_kernel.py`.
+4. The second interference cut by the mirror; other labellings; antiquarks.
+
+**Nested subtractions** (from the table in `study-b136-definition.md`, section 3; not proved in Lean): the rung also has the regions `{T,x}`, `{T,y}`, `{T,x,y}`, both interference cuts have `{T,x}`, the struck line has no larger region. For the rung and the interference the `T_{T}` value is therefore only the first term.
 
 ## 12. Counterterm region terms: status
 **[P4.h13.reg.f] proved** (`HardKernelRegionCt.lean`), quark and antiquark flow, for every `ε ≠ 1`. `B f⁰` is `bornValue`: `i.weight x · e_f² · (½ | 1) ·` tree PDF.
