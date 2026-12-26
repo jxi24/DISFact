@@ -3,7 +3,7 @@
 **Summary**
 1. `dis_factorization_oneLoop` [P5.1] rests on one open theorem, [P4] at `k = 2`, and on three definitions with a `sorry` branch. Found by walking all constants it uses in Lean.
 2. [R.15], [P3] and [R.15a.3] have no `sorry` of their own left. [R.15c.1], [R.15c.3], [R.15c.4] are not used by [P5.1].
-3. Three problems have to be decided first: B132 (H2), B133 (evaluator), B134 (H3). As written, [P4] at `k = 2` looks false because of the first two, and unprovable because of the third.
+3. Three problems come first: B132 (H2), B133 (evaluator), B134 (H3). Their fixes were approved on 2026-12-26 and are not implemented. As written, [P4] at `k = 2` looks false because of the first two, and unprovable because of the third.
 4. The rest was checked on paper, and the main identities numerically with absolute normalization. No other false statement was found on this path.
 5. Estimate: 33–47 agent runs of about 60 tool calls, up to about 10 items in parallel.
 6. [P5.V] (the hypotheses can hold together) is separate and larger: 66–91 runs. It can wait.
@@ -12,13 +12,13 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 
 ## 1. Decisions
 
-| # | Question | Recommendation | Blocks |
+| # | Question | Project lead, 2026-12-26 | Blocks |
 |---|---|---|---|
-| D1 | B132: fix the quark block of `Z⁽¹⁾` in H2 | yes, (A) | h14.g, h15 |
-| D2 | B133: projected momentum at the hard end of a K gluon | yes, (A) | h12.a0, h15 |
-| D3 | B134: several gluons in `holder_gluon` | yes, (A) | h12.b |
-| D4 | the three `sorry` branches (B, section 7): `0` for graphs of order above two in `partonicDISValue`, `partonicPDFValue`; `0` for gluon in gluon at order two (derived: scaleless); `couplingPow` from PR #226 | yes | `#print axioms` of [P5.1] |
-| D5 | B135: [P5.V] and [R.15c.3] | later | [P5.V] only |
+| D1 | B132: fix the quark block of `Z⁽¹⁾` in H2 | **approved** (A) | h14.g, h15 |
+| D2 | B133: projected momentum at the hard end of a K gluon | **approved** (A) | h12.a0, h15 |
+| D3 | B134: several gluons in `holder_gluon` | **approved** (A) | h12.b |
+| D4 | the three `sorry` branches (B, section 7): `0` for graphs of order above two in `partonicDISValue`, `partonicPDFValue`; `0` for gluon in gluon at order two (derived: scaleless); `couplingPow` from PR #226 | **approved** | `#print axioms` of [P5.1] |
+| D5 | B135: [P5.V] and [R.15c.3] | open | [P5.V] only |
 
 No decision needed: [P4] is stated for every `k` and every `ξ`. A new theorem [P4.le2] with `k ≤ 2`, `ξ = 1` is enough for [P5.1a], which has both. [P4] keeps its statement and its `sorry`.
 
