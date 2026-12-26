@@ -190,14 +190,23 @@ Order: decisions; then `reg.b`, `reg.d`, `reg.e`, h14.e, h14.f, y20–y36 in par
 - `tendsto_vertexFormFactor_parallel`: `∫₀¹ dX D[∫ dl⁻ vertexM]`, times the constants of [G.37.V6], tends to `−8πi_s Q²(1−ε) F_V` for `Re ε < 0`, `‖ε‖ < 1`, `r ≥ 1` physical transverse dimensions ([GE.E29n] has `r = 2`). `integral_radialDimReg_vertexM_support` replaces `(0,1)` by `ℝ`.
 - Numbers: the formula agrees with `virtual` of `study_b_region_kernel.py` to 2e-14 at `ε = −0.3, −0.45`, `η = 1, 0.1, 10⁻³, 10⁻⁹`, `F₁` and `F₂`.
 
-**What is missing** is the graph side: `hardValueOne` of the term `T_{T} Γ`, `Γ` = `vertexG` / `vertexRG` with the target blob, in terms of `vertexM`. [L] `ladderTerm_hardValueOne` [P4.h11.c1.v5] is the pattern. No existing lemma gives it: `TwoCut` [P4.h11.v] needs two cut lines, `disOneLoop_vertexG` [P4.h13.u21] is the partonic value. `s` = `true` left of the cut. Statements (names proposed, not compiled):
-1. **[reg.e9]** one-cut hard kinematics, `structure OneCutLoop t k j hq`: `k` is the `hardPlus` loop, `j` a free loop, `loopCoeff hq k = a = ±1`, `loopCoeff hq j = 0`, no other cut line in the hard part. Then
-   `termEvalDBlobAt t true (Pi.single j 1) (−ρ²) ℓ η ε = (2π)^{−4L} (2π)^{2ε} · cutJac · (π θ(q⁻)/q⁻) · ∫ m, preIntegrandD t ⟨Pi.single j 1, L(m), −ρ², true⟩ η (4−2ε)`,
-   `L(m) k = ⟨−q⁺/a, ℓ k⟩`, `L(m) j = ⟨(ℓ j).1, m, (ℓ j).2⟩`. Reuse `LF.minusValue` with one free loop.
-2. **[reg.e10]** region momenta satisfy `VertexKin` after a boost: for `k̂ = (xP⁺, 0, 0)`, `l = (X k̂⁺, m/k̂⁺, l_T)`: `l² = 2Xm − l_T²`, `k̂·l = m`, `(k̂+q)·l = XQ²/2`. State `VertexKin` with `momentum 1` replaced by `k̂` (`numerator_vertex` uses only the dot products), or prove boost invariance of the trace.
-3. **[reg.e11]** numerator: `preIntegrandD (T_{T} Γ) … = (target factor of the Born region term at the same (k⁻, k_T)) · i_s · (photonSplit …).1 · N/(D₁D₂D₃)`, `N/(D₁D₂D₃)` as in [P4.h13.u6]. Reuse `numerator_vertex`, `numerator_eq_vertexMinus`; new is only the Dirac projection onto `k̸̂` of [P4.h7].
-4. **[reg.e12]** `hardValueOne … j (Pi.single j 1) b η ε = Born(b) · K · ∫ X : ℝ, D.integral (2−2ε) 2 (fun v ρ ↦ ∫ m, vertexM s Q X (‖v‖²+ρ²) ε η m)`. The Jacobian `dl⁺ dl⁻ = dX dm` is 1. If the routing gives `1 − X` or `−l`, use [P4.h13.u19] and `integral_sub_left_eq_self`; `v ↦ −v` leaves the integrand unchanged.
-5. **[reg.e13]** outer integral: `Born(b)` is integrable (H3, as for `f⁰`) and `[reg.e12]` is a constant in `b`, so the limit is `F_V · Born` from `tendsto_vertexFormFactor_parallel`. No uniformity in `b` is needed.
-6. **[reg.e14]** all labellings: as `VertexData.disOneLoop_relabel` [P4.h13.u40].
+**Graph side** (`HardKernelVertexRegion{,Kin,Num,Pre,Value,Limit}.lean`). Representative: `CtGraphs.vertexLeft f` (loop left of the cut), a labelling of `vertexG`; its chain, routing and colour facts are already proved for B62. The earlier proposals reg.e9–e14 were not compiled; the statements below replace them.
 
-Order: e9, e10 (independent), e11, e12, e13, e14. Not covered: nested terms `T_{0} T_{0,3} Γ` ([reg.g]) and antiquarks.
+| ID | Statement | Lean | Status |
+|---|---|---|---|
+| reg.e9 | one hard cut line: value [GE.E29l] as an `l⁻` integral | `OneCutLoop.termEvalDBlobAt_eq_minusValue`, `…_eq` | proved |
+| reg.e10 | routing and region momenta | `exists_vertexRoute`, `VertexRoute.moms`, `vertexKinAt_of` | proved |
+| reg.e11 | projected trace; pre-integrand = density × `vertexM` | `trace_crossMat`, `trace_crossMatP`, `VertexRoute.preIntegrandD_eq` | proved |
+| reg.e12 | `hardValueOne` = constant × density × `∫dX D[∫dm vertexM]` | `VertexRoute.hardValueOne_eq` | proved |
+| reg.e13 | outer integral, `η → 0⁺`, continued limit, bare value | `VertexRoute.limCont_hardValueOne`, `termEvalDBare_vertexRegion` | proved |
+| reg.e13.e | constant × limit = Born constant × `F_V`, up to `μ^{−2ε}` and `1/(5! 12!)` | `vertexRegionConst_mul_kernelLimit` | proved |
+| reg.e14 | value of `approxTerm {T}` on every labelling; antiquark; loop right of the cut | – | open |
+
+Corrections to the proposals:
+- e9: the cut Jacobian is exactly 1 (the only cut line is the hard one). The `l⁻` integral is `LF.minusValue` (a damped limit). It is the Lebesgue integral only for an integrable integrand, i.e. for `X ≠ 0, 1` (`integrable_vertexMinus`). So e12 holds almost everywhere in `l⁺`, which is enough.
+- e10: `VertexKin` with `momentum 1` replaced by `k̂` is a new structure `VertexKinAt` on physical momenta, with `lam = 2Xm − ‖l_T‖²`. The `ρ²` part of `l_T²` comes from `lsq`, not from the momenta.
+- e11: `numerator_vertex` does not apply: it needs `H.dir = 0`, and the evaluator has `dir = Pi.single j 1`, `extra = true`. The words with two `l̸_T` contribute. `vertexLeft_preIntegrandD_target` and `crossMat` contain them.
+- e12: the target density sits at `(k̂⁺, ±k⁻, ±k_T)`; the sign is that of the routing and drops out of the outer integral. The proof needs `ε ≠ 0`, `‖ε‖ < 1`. The region term is in Feynman gauge (`gaugeParam = 1`).
+- e13: no integrability of the density is used: the outer integral is that of a constant times the density. The continued limit is an equality on a punctured neighbourhood of `ε = 0`.
+
+Next (reg.e14): (1) `approxTerm {T}` of `disExpr` on a labelling: pattern `evalD_ladder_relabel` [P4.h11.c1.v6]; `exists_vertexRoute` and `hardDirs_eq` already hold for the routing of every labelling. The UV entries `l` are free in all statements, so `uvSubsOf` can stay as it is; the counterterm pieces are separate terms. (2) Loop right of the cut: `integral_vertexM` covers `s = false`; the graph needs its own e10/e11, or the conjugation of B62. (3) Antiquark target. Not covered: nested terms `T_{0} T_{0,3} Γ` ([reg.g]).
