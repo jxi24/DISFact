@@ -119,3 +119,4 @@ B132 | decided (A) 2026-12-26, not implemented | H2 does not fix `Z⁽¹⁾`, so
 B133 | implemented (A), approved 2026-12-26 (branch `lead/kgluon-hard-momentum`) | K gluon inside the graph uses the exact momentum at its hard end; ladder terms `{T,x}`, `{T,y}` grow like `1/η`; (A) projected momentum as [GE.E24m] | NOTES/blockers/B133.md
 B134 | decided (A) 2026-12-26, not implemented | H3 does not control two target gluons at zero plus momentum together; (A) extend `holder_gluon` | NOTES/blockers/B134.md
 B135 | open, not urgent | [P5.V]: zero charges, witness at `k⁺ = P⁺`; [R.15c.3] looks false for `P_qg = 0` | NOTES/blockers/B135.md
+B136 | (A) implemented on `lead/b136-convergent-real-cuts`, exact text approved 2026-12-26 | real-emission region terms `T_{T}` at k = 2 were `0` for a density with a jump at `ξ = 1`; [GE.E29n] now uses `lebesgueDR` if the hard cut line contains `l_T`; repair `hardCut` before the gluon channel is switched on | NOTES/blockers/B136.md

@@ -5606,6 +5606,16 @@ def withHardDir {Γ : CutGraph nf} (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → 
   fun k => if h : k = j then (lp, v) else
     b ⟨k, h⟩ + (((c j * c k : ℤ) : ℝ) * lp, ((c j * c k : ℤ) : ℝ) • v)
 
+/-- **[GE.E14v] The hard cut line contains `l_T`:** the hard cut line [GE.E14q] has a nonzero coefficient [GE.E21d] of
+the hard transverse momentum along `c`, after the projections of the term (`lsub`). -/
+def hardCutHasLT {Γ : CutGraph nf} (t : Term Γ) (c : Fin Γ.g.loops → ℤ) : Prop :=
+  ∃ i, hardCutOf t = some i ∧ ltCoeff t c ((cutReps (Γ := Γ)).get i) ≠ 0
+
+/-- **[GE.E14v1]** The condition [GE.E14v] is false if the coefficient of `l_T` in the hard cut line is `0`. -/
+theorem not_hardCutHasLT {Γ : CutGraph nf} (t : Term Γ) (c : Fin Γ.g.loops → ℤ)
+    (h : ∀ i, hardCutOf t = some i → ltCoeff t c ((cutReps (Γ := Γ)).get i) = 0) : ¬ hardCutHasLT t c :=
+  fun ⟨i, hi, hn⟩ => hn (h i hi)
+
 /-- **[GE.E29n] The hard loop's value at fixed blob variables** and `i0 = η`, by the kind of term
 (B102, B104 (A), project lead 2026-12-22/23; `NOTES/design-dimreg-limit.md`, sections 2 and 5).
 * **Pinned hard loop** `j` (PDF graph with a real gluon, `pinPlus t j = some x₀` [GE.E31]): `j` is the
@@ -5614,6 +5624,11 @@ def withHardDir {Γ : CutGraph nf} (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → 
 * **`hardPlus` term** (DIS region term): the blob variables are `(k⁻, k_T)` [GE.E29l], and `l⁺` is
   integrated over `ℝ` by Lebesgue. Old: [GE.E29d], which holds `ℓₖ⁺` fixed, so that the outer integral
   diverges for `Re ε ≤ 0`, and takes the breakpoints at `ℓₖ⁺` instead of `k̂⁺`.
+  Old → new (B136 (A), project lead 2026-12-26): old, for every `hardPlus` term,
+  `∫ lp, D.integral (2 − 2ε) 2 (fun v ρ => termEvalDBlobAt t true c (−ρ²) (withHard j b lp v) η ε)`. New: if the hard
+  cut line contains `l_T` [GE.E14v] (real emission), `DR.lebesgueDR` [P0.d43] in place of `D.integral`; there the
+  target density depends on `l_T`, `l_T` is bounded, and the continuation is `0` for a density with a jump at `ξ = 1`.
+  Otherwise the old form.
 * **Every other term** (exact DIS graphs, virtual PDF graphs): [GE.E29d], unchanged. -/
 noncomputable def hardValueOne {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
     (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) : ℂ :=
@@ -5622,9 +5637,23 @@ noncomputable def hardValueOne {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j 
       termEvalDAt t true c (-ρ ^ 2) (withHardDir j c b x₀ v) η ε
   | none =>
     match t.hardPlus with
-    | some _ => ∫ lp : ℝ, D.integral (FR.transverseDim ε) 2 fun v ρ =>
-        termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε
+    | some _ => open Classical in
+      if hardCutHasLT t c then
+        ∫ lp : ℝ, DR.lebesgueDR (FR.transverseDim ε) 2 fun v ρ =>
+          termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε
+      else
+        ∫ lp : ℝ, D.integral (FR.transverseDim ε) 2 fun v ρ =>
+          termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε
     | none => hardValue D t j c b η ε
+
+/-- **[GE.E29n1]** For a `hardPlus` term whose hard cut line does not contain `l_T` [GE.E14v], [GE.E29n] is the
+continued transverse integral, as before B136 (A). -/
+theorem hardValueOne_of_not_hasLT {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) {k : Fin Γ.g.loops}
+    (hp : pinPlus t j = none) (hh : t.hardPlus = some k) (hl : ¬ hardCutHasLT t c) :
+    hardValueOne D t j c b η ε = ∫ lp : ℝ, D.integral (FR.transverseDim ε) 2 fun v ρ =>
+      termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε := by
+  simp only [hardValueOne, hp, hh, if_neg hl]
 
 /-- **[GE.E29o]** For a term without `hardPlus` whose hard loop is not pinned, [GE.E29n] is the old
 value [GE.E29d]. -/

@@ -125,6 +125,16 @@ theorem cutJac_eq (H : TwoCut t k j hq hg a b s) (ℓ : LoopMomenta Γ) :
     if_neg (by rw [hc]; exact fun h => hne (Option.some.inj h)), h2, H.lineMom]
   rfl
 
+/-- **[P4.h11.v5a]** The hard cut line does not contain `l_T` [GE.E14v]. -/
+theorem not_hasLT (H : TwoCut t k j hq hg a b s) : ¬ hardCutHasLT t (Pi.single j 1) := by
+  obtain ⟨iq, ig, h1, h2, -, hall⟩ := H.index
+  refine not_hardCutHasLT t _ fun i hi => ?_
+  have hc : hardCutOf t = some iq := by
+    unfold hardCutOf
+    rw [H.hard]
+    exact H.hardCut_eq h1 h2 hall
+  rw [← Option.some.inj (hc.symm.trans hi), h1, H.lq]
+
 /-- **[P4.h11.v6]** The solved gluon momentum [GE.E14c]. -/
 theorem assembleD_gluon (H : TwoCut t k j hq hg a b s) (ρ : ℝ) (ℓ : LoopMomenta Γ)
     (m : FreeLoop t → ℝ) : assembleD t (Pi.single j 1) (-ρ ^ 2) ℓ m j =
