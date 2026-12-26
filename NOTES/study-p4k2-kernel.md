@@ -1,0 +1,184 @@
+# Study B: the `C¹ ⊗ f⁰` half of [P4] at k = 2 and the final assembly (2026-12-26)
+
+**Summary**
+1. **[P4] is false as stated at k = 2** (paper argument): `Valid` + `FiniteFor T` do not fix `Z⁽¹⁾`, but `coeff` depends on it. Two counterexample schemes in §1. H2 needs one more clause. Decision needed.
+2. **[P4] is stated for every `k ≤ K`.** Its `sorry` covers all `k ≥ 2`, so a proof at k = 2 leaves it. The only user has `k ≤ 2`. Split off a `k ≤ 2` theorem (§2).
+3. The region evaluator, transliterated with an H3-type amplitude, reproduces `w · C¹ kernel ⊗ f⁰` with absolute normalization: real cuts to 2e-7 or better, the vertex to the `η → 0` rate (§3).
+4. The change of variables is two linear substitutions and two Fubini swaps. H3 is enough at `Re ε < 0`; the continuation to `ε = 0` needs `holder` (§3).
+5. All counterterms cancel for `δ₁ = δ₂`: `2δ₁ − δ₂ − δ₂ = 0` on each side separately. This is why `quarkKernel` has none (§4).
+6. `F₁` is cheap: `K₁ = ½ K₂ − L_ε`, with `L_ε` regular and without a pole (§5). The gluon channel needs only `f⁰_g = 0` (§5).
+7. The pole × O(ε) product needs no rate beyond H3, because `pdfBare T 0` does not depend on `ε` (§6).
+8. The three `sorry` definitions are not reached at `k ≤ 2`, only present. Fixes in §7.
+
+Labels: [L] proved in Lean, [D] definition, [P] paper, [S1] `scripts/study_b_region_kernel.py`, [S2] `scripts/study_b_checks.py`, [E] `scripts/p4_k2_end_to_end.py` (not redone).
+Notation: `B_a` = Born value `e_f² (½ | 1)`, `w = i.weight x`, `ρ = μf/μr`, `S = msbarFactor ε`, `δ₁, δ₂` = `ct (ctCurrent f 1)`, `ct (ctQuark f 1)`.
+
+## 1. Obstruction: `Z⁽¹⁾` is not pinned
+[D] `coeff ren 1` is chosen from the limit of `F̂ − C⁰ ⊗ (ρ^{−2ε} Z⁽¹⁾ ⊗ φ)` for all smooth `φ` ([A.1e], [A.1f]; `Coefficient.lean:67, 77`). If there is no regular limit it is `0` ([A.1g]).
+[D] `Valid.Z_msbar` asks for a pure pole at each fixed `z`; the neighbourhood of `ε = 0` may shrink with `z`. `pdf_finite` constrains only `Σ_b Z_ab ⊗ f⁰_b` for the one target `T`.
+
+| Scheme | Allowed because | `coeff ren 1` | Effect |
+|---|---|---|---|
+| (a) `Z_qq.reg = standard + S·b_ε`, `b_ε = 1/‖ε‖` on `(z₀ − ‖ε‖, z₀)`, else 0 | at fixed `z`, `b_ε(z) = 0` near `ε = 0` | limit has the extra term `−B φ(x/z₀)/z₀`, an atom at `z₀`: no `CoeffFn`, so `0` | `pdf` at k = 2 stays finite, shifted by `f⁰(x/z₀)/z₀` |
+| (b) `Z_uu = standard + D`, `Z_ud = −D`, `D = S/ε · δ(1−z)`, target with `f⁰_u = f⁰_d` | the pdf change is `D f⁰_u − D f⁰_d = 0` | pairing for `u` gets `−B_u S/ε φ`: no limit, so `0` | `pdf` unchanged |
+
+- [S2] part 3: (a) `b_ε ⊗ f (x)` = 0.110764, 0.126821, 0.128105, 0.128230 for `ε = 10⁻¹…10⁻⁴`, against `f(x/z₀)/z₀` = 0.128244. (b) pdf change 0; pairing change −0.79, −6.7, −66 for `ε = 10⁻¹, 10⁻², 10⁻³`.
+- In both cases the left side of [P4] keeps `C¹ ⊗ f⁰` and the right side has lost it. In (a) with `x > z₀` the shift vanishes too, so nothing compensates.
+- Condition of the argument [P]: some H3 target obeys `FiniteFor T 2` with the standard `Z`, with `C¹ ⊗ f⁰ ≠ 0` at some `x` (for (b): and `f⁰_u = f⁰_d`). This is what [P5.V] is meant to supply; it is not proved.
+- **[P5.1] itself is not refuted.** Its `C` is existential and may depend on `ren`. For (b) the textbook `C¹` works. For (a) a bump of width `→ 0` in `μr/Q` could work. I did not settle (a). [P5.1a] fails with [P4], since it uses `coeff`.
+
+**Fixes** (each changes H2 or [P4], so the project lead decides):
+- **(A), recommended:** new clause in `MSbarScheme.Valid`, in the style of `ct_ward`:
+
+      Z_one : ∀ a b : Parton th.nf, a ≠ .gluon → b ≠ .gluon →
+        ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ren.Z 1 a b ε = if a = b then FR.expectedZ1qq ε else 0
+
+  This is Q-H3's decided value, with one neighbourhood for all `z`. Consistent with `Z_msbar`. `Splitting.lean` imports only `FeynmanHelpers`. [H2.v14] `oneLoop c P` is then valid only for this `P`, so `Vacuity.lean:128` changes.
+- (B) the same as a hypothesis of [P4], [P5.1a], [P5.1]. The main theorem gets longer.
+- (C) only make `Z_msbar` uniform in `z`. Not enough: (b) survives.
+- (D) replace `coeff ren 1` in [P5.1] by the explicit textbook function. Then the charge-weighted sum follows from `dis_finite` [P], but (a) stays open and `coeff` leaves the theorem.
+
+With (A) nothing has to be derived from `pdf_finite`. The sentence "`Z¹` is not free" in `design-p4-k2-kernel.md` §1 is too strong.
+
+## 2. Obstruction: the range of k in [P4]
+[D] `Factorize.lean:641`: `{K} (hfin : FiniteFor T K) {k} (hk : k ≤ K)`; the last branch (line 665) is every `k ≥ 2`. For `k ≥ 3`, [P4.d1.2] is not available (`k ≤ 2`) and for even `k ≥ 4` `coeff` has a `sorry` body.
+Fix without changing a statement: new theorem **[P4.le2]** with the extra hypothesis `k ≤ 2`, used in `oneLoop_bound_of_R15_P4_P3` (which has `hk : k ≤ 2`). [P4] then stays TODO, off the one-loop path. About 20 lines.
+
+## 3. [P4.h13 region]: `T_{T}Γ` = weight × kernel ⊗ `f⁰`
+### Statement, per graph `Γ₀` ∈ {`ladder`, `outer m (!m)`, `struck none`, vertices}, summed over labellings
+For `Q > 0` there is `r > 0` with, for all `0 < ‖ε‖ < r`:
+`Σ_Γ evalD radialDimReg (regionTermExpr … {T}) ε = w · conv (Σ_Γ disOneLoop th radialDimReg ct (.quark f) Γ i Q μr ε) (ren.pdfBare T 0 (.quark f) μr ε) x`.
+For `ctCurrent`, `ctStruck` the shape is `.tree`: no hard loop, no `limCont`, the Born computation times `ct` or `−½ ct` ([GE.15r]); valid at every `ε`.
+
+### Real cuts, `Re ε < 0`
+With `q̂ = (−xP⁺, q⁻)`, `q⁻ = Q²/(2xP⁺)`, `t = l_T²`, `l⁻ = t/(2l⁺)` [D]:
+`(2π)^{−8+2ε} μ^{2ε} (4π)²/(4π) ∫dk⁻d²k_T ∫dl⁺ ∫d^{2−2ε}l_T (π/l⁺)(π θ/(q⁻ − l⁻)) H(k̂⁺, l) ρ(k̂⁺, k⁻, k_T)`, `k̂⁺ = l⁺ + xP⁺ + t/(2(q⁻ − l⁻))`, `ρ` = `T.treeQuarkDensity f`.
+1. `TwoCut.termEvalDBlobAt_eq` [L] (`TwoCutValue.lean:218`) gives this form. It is stated for any graph; here the hard cut momentum contains `l`, so a variant is needed (its factor is `π/q⁻`; now `π/(q⁻ − l⁻)`).
+2. `splitDR` = Lebesgue integral in `(v, ρ)`: at fixed `l⁺ > 0` the integrand has compact support in `t`, and `−2ε` has positive real part [P].
+3. `η → 0`: every propagator is spacelike or timelike off its zero, `|1/(D ± iη)| ≤ 1/|D|`, so the `η = 0` integrand dominates [P]. Do it after the trace: single terms are worse than the sum (`1/u²` cancels).
+4. Fubini: move `∫dk⁻d²k_T` inside. Majorant: `|H| ×` `treeDom T x` (`TreePdfHolder.lean:20`), integrable by `integrable_treeDom` [L]. Since `ξ ≥ x`, H3 `decay` suffices. Result `(2π)⁴ f⁰(k̂⁺/P⁺)`.
+5. At fixed `l⁺`: `t = 2l⁺q⁻u`, `0 < u < 1`. Then `k̂⁺ = xP⁺ + l⁺/(1−u)`. Swap. At fixed `u`: `l⁺ = (1−u)(ξ−x)P⁺`. Both maps are linear; no two-dimensional change of variables.
+6. In `(ξ, u)`, `z = x/ξ`: the majorant is `(1−z)^{−1−Re ε} (u(1−u))^{−Re ε}(1/u + 1)` times a bounded function. Integrable for `Re ε < 0`.
+7. The `u` integral is `yInt` of `HardKernelRealPair.lean`; the traces are those of the partonic side with `p = ξP⁺`: ratio 1 (`F₁`), `ξ` (`F₂`), exact [E part 2].
+
+### Virtual vertices
+The outer integral separates: `k̂⁺ = xP⁺`, no H3 bound is needed beyond the one for `f⁰`. After the `l⁻` residue, `X = l⁺/k̂⁺ ∈ (0,1)`, `Δ = X(1−X)Q²`, the `l_T` integral gives
+`[n₁(−iη)^{−ε} − n₂(Δ − iη)^{−ε}]/Δ`. Uniform bound with `σ = −Re ε ∈ (0, 1)`: `|(Δ+a)^σ − a^σ| ≤ CΔ^σ`, so the `X` integrand is `≤ C X^{σ−1}(1−X)^{σ−1}` [P]. Split the scaleless part off only after this bound: alone it diverges at `X → 0, 1`.
+`endpointDR` is not used on the region side (Lebesgue `l⁺`, [GE.E29n]) but is used on the partonic side; for `Re ε < 0` `EndpointFamily` lemmas (`Endpoint.lean:436`) identify them.
+
+### Continuation
+`limCont` needs a `G` with `MeromorphicNFOn` on a ball. Take `conv (closed CoeffFn) f⁰ x`, made normal-form; for `Re ε < 0` it equals `∫_x^1 dz/z R(z) f⁰(x/z)`.
+Analyticity of `ε ↦ ∫_x^1 (1−z)^{−1−ε} z^{k+ε} (f⁰(x/z)/z − f⁰(x)) dz` holds for `Re ε < α`: this uses H3 `holder` through `exists_treePdf_holderAt` [L]. Without Hölder continuity there is no continuation in general and `limCont` would be `0`.
+At `ε = 0` each graph has a pole, so `limCont` is `0` there; irrelevant under `𝓝[≠]`.
+
+### Numerical check [S1]
+`x = 0.3`, `Q = 2`, `P⁺ = 1.7`, `m = 0.8`; `ρ = ξ^{1/2}(1−ξ)³ min(1, max(0, −k⁻)) e^{−(|k²|+k_T²)/m²}` (spacelike support, not a product in `ξ, k⁻, k_T`).
+
+| Quantity | `ε = −0.3` | `ε = −0.45` |
+|---|---|---|
+| Born term / (`w B f⁰(x)`), anchor | 1 to 1e-12 | — |
+| `ladder`, `F₁`, 24/40/56 nodes | 0.99998543, 1.00000211, 0.99999984 | 0.99999566, 0.99999976, 0.99999998 |
+| `outer` (both), `F₁` | 1.00000011, 0.99999998, 1.00000001 | 1.00000005, 1, 1 |
+| `struck none`, `F₁` | 0.99999451, 1.00000077, 0.99999996 | 1.00000107, 1.00000004, 1.00000001 |
+| vertex, `|V(η)/F_V − 1|`, `η = 10⁻³, 10⁻⁶, 10⁻⁹, 10⁻¹²` | 0.36, 0.076, 0.013, 0.0022 | 0.15, 0.012, 7.8e-4, 4.6e-5 |
+
+- `F₂` agrees equally well. The vertex approaches like `η^{−Re ε} ln(1/η)`; the quadrature error is below 1e-8. This is agreement in the limit, not at finite `η`.
+- Controls: `k̂⁺` without `t/2(q⁻−l⁻)` gives ratio 9.3. At `Re ε = +0.2` the vertex grows (245, 2.4e3, 1.6e4): only the continuation exists.
+- Not covered: enumeration, labelling and colour factors (set by hand), finite `η` for the real cuts, complex `ε`, antiquarks.
+- **Nested terms** `T_A T_{T}Γ` [P], not run: on `k̂ = (k̂⁺, 0, 0)` the only scale is `η`. The `l_T` integral is `c (ηl⁺/k̂⁺)^{−ε}` for the real cuts, and the extra `(l⁺)^{−ε}` makes `dl⁺/l⁺` integrable, so the value is 0 as `η → 0` for `Re ε < 0`. For `Re ε < 0` the `l_T` integral is itself a `splitDR` continuation (UV divergent), so step 2 above does not apply; use the propagator closed forms.
+
+## 4. [P4.h13] δ sum
+Values from Lean: `ctCurrent` `ct · e_f²` per side (`HardKernelCt.lean:631, 713`), cut-line `ctQuark` `½(ct · (−e_f²))` per side (`:874, :1050`), residue `−δ₂ B`, vertices `2 e_f² F_V` (`sum_oneCut_noCt`), real `e_f² realC2Coeff` (`realEmission_oneLoop`).
+
+| Side | counterterm coefficient of `B δ(1−z)` | total for `δ₁ = δ₂` |
+|---|---|---|
+| partonic DIS | `2δ₁ − δ₂` (graphs) `− δ₂` (residue [G.37.E22]) | 0 |
+| partonic PDF, `q` in `q` | `−δ₂` (residue) `+ δ₂` (`pdfFieldCt`) | 0 |
+| region terms | `2δ₁ − δ₂` | `δ₂` |
+| `B · pdfBare₂` | graph sum `+ δ₂` | the same `δ₂` |
+
+So step 4 of the old plan is `ct_ward` on the partonic side alone. The `+δ₂` left on the region side is the `pdfFieldCt` term of `pdfBare_two`. (`design-p4-k2-kernel.md` §1 writes `K_ε` with `2δ₁ − δ₂` and `pdfBare₂` without its `δ₂`: the older bookkeeping.)
+[S2] part 2: `R + V` and the full `δ` coefficient vanish to 1e-13 at `ε = 1/7, −1/9, 1/50`; without the residue −9.1, +7.2, −52.
+- **y20–y36**: transport as `VertexData.disOneLoop_relabel`. The number of labellings is `nV! nH!`: a quark line through the unique target is rigid (`card_labellings_of_rigid_legs` [L]).
+- **Gap:** `realEmission_oneLoop` is a pairing at `Re ε < 0`. `coeff` needs the pairing on a full punctured neighbourhood. Use the `CoeffFn` identity instead: `disOneLoop_plus_relabel` [L] (`HardKernelRelabelValue.lean`) gives `delta = endpointRegAny plus 1` and `plus` for all `0 < ‖ε‖ < 1`; add linearity of `endpointRegAny` on `IsPoly` (`isPoly_real` [L]).
+
+## 5. [P4.h14.e]
+**`F₁`.** Per graph `F₁ = F₂/(2z) − (P̂P̂ trace)/P̂_t²`, exact in `d` from [GE.E23b]. Only the ladder has a `P̂P̂` trace: `8(1−ε) z (1−u)` with density `p̸/2` ([S2] part 1: ratios 1, 0, 0 at three rational points). Hence
+
+    K₁(ε) = ⟨½ δ(K₂), ½ plus(K₂), −L_ε⟩,   L_ε(z) = C_F S μr^{2ε} (Q²)^{−ε} ((1−z)/z)^{−ε} · 4(1−ε) z · Γ(2−ε)Γ(1−ε)/Γ(3−2ε),   L_0 = 2 C_F z.
+
+[S2]: closed form = difference of the profiles to 12 digits at 4 points; vertex ratio `F₁/F₂ = ½`. The limit `C₁ = (C₂ − 4C_F z)/2` is Collins (9.47) [E].
+Majorant: `‖L_ε‖ ≤ M (z(1−z))^{−s}` for `‖ε‖ ≤ s ≤ ½`, integrable on `[x, 1]`. It enters `tendsto_conv_of_dominated` as `br`. No new analysis.
+**But** all of [P4.h13.v–z] is proved for `.F2` only. Prove [P4.h14.e0] first: `disOneLoop … .F1 = ½ disOneLoop … .F2 − ⟨0-part⟩`, from `photonSplit` and linearity of `disTwoBody` in `(a, b)`; then the `.momenta` trace vanishes for every graph except the ladder.
+**Gluon.** `coeff ren 1 i .gluon` is a nonzero function (fusion), but [P4] pairs it with `pdf ren T 0 .gluon`. That is `0` in the present evaluator: gluon-operator terms have value 0 ([GE.15] docstring). Needed: `pdfBare T 0 .gluon = 0` (as `pdfPreIntegrandD_eq_zero_of_gluonic`, `OrderOnePdf.lean:21`) and `conv C 0 x = 0`. `C⁰_g = 0` [L] removes the gluon PDF at k = 2, and the region side is 0 by scope (`evalD_gluonTarget` [L]). No gluon kernel is needed. This makes the gluon channel vacuous (B94 item 7); the paper should say so.
+**Antiquarks.** `disOneLoop (.antiquark f)` on the reversed graphs is the reversed trace [P]. No Lean lemma. A reversal lemma `disOneLoop (.antiquark f) Γᵃ = disOneLoop (.quark f) Γ` would save repeating h13; otherwise the classification is done twice. The scripts cover quarks only.
+**[P4.h14.f] `coeff` against Hölder `f` (missing so far).** [A.1f] tests smooth `φ` only; `f⁰` is Hölder. For regular `C, C'` with the same smooth pairings: `C.plus + C.reg = C'.plus + C'.reg` a.e. on `(0,1)`, `conv C 1 x = conv C' 1 x`, and
+`conv C f x = f(x) conv C 1 x + ∫_x^1 (plus + reg)(z)(f(x/z) − f(x))/z dz`.
+So `conv C f = conv C' f` whenever the last integral converges absolutely for one of them; it does for the textbook kernel. [S2] part 4: both sides −1.7530026 (Hölder ½); without the first term −6.75. This avoids the generic pairing refuted by #85.
+
+## 6. [P4.h15], [P4.h16]
+**[P4.h15]** (with fix (A)): for `Q > 0`, `∀ᶠ ε in 𝓝[≠] 0`,
+
+    ∑ Γ ∈ disGraphs th.nf 2, ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε =
+      (i.weight x : ℂ) * (∑ a, (∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th a Γ i).delta) * ren.pdfRenEps T 2 a μf μr ε x
+        + ∑ p : Fin th.nf × Bool, (th.charge p.1 : ℂ) ^ 2 *
+            conv (hardKernel i μr μf (Q ^ 2) ε) (ren.pdfBare T 0 (if p.2 then .antiquark p.1 else .quark p.1) μr ε) x)
+
+`hardKernel .F2 = quarkKernel`, `hardKernel .F1 = K₁`. Inputs:
+1. `sum_regionTermValue_two_eq` ([P4.d1.2]) and the class sum [P4.h10.s] [L].
+2. h11, h12, h10.c (not in this study): the terms with `A ≠ ∅` give `w Σ_a B_a Σ_{Γ ∈ pdfGraphs a 2} pdfGraphValue`; nested terms 0.
+3. h13 region: `w Σ e_f² [conv(R + V) f⁰ + (2δ₁ − δ₂)(½|1) f⁰(x)]`.
+4. `hren.ct_ward` and `pdfBare_two`: the `δ₂` terms. `pdfRenEps_two_eq_bare_add_ct` ([P4.h6], `AssemblyBorn.lean`) [L].
+5. `Z_one`, `pdfBare T 0 .gluon = 0`: `Σ_b conv (Z 1 a b) f⁰_b = conv (expectedZ1qq) f⁰_a`; then subtraction of two `conv` (integrability from Hölder continuity).
+
+**[P4.h16]** The first term tends to `Σ_a conv (coeff ren 0 i a) (pdf T 2 a)` by `AssemblyBorn.lean:115` [L] with `FiniteFor`; the second by `tendsto_conv_quarkKernel_treePdf` [L] and its `F₁` form. Then `coeff ren 1 i a (μr/Q) (μf/Q)`:
+[A.1e] at `Q = 1` equals `B`-weighted `conv (hardKernel i (μr/Q) (μf/Q) 1 ε) φ` near `ε = 0` ([P4.h14.g]: §4, `fermionPDFOneLoop_scaleless` [L], `couplingPow` diagonal, `Z_one` in the columns `Z_{ba}`), then h14.f. `quarkLimit` depends on `log(Q²/μf²)` only, so the two scale choices agree.
+**Pole × O(ε).** `pdfBare_zero_eq_collins` [L] (`BornCheckAssembly.lean:150`) holds at every `ε`: `f⁰(ε) = f⁰`, there is no O(ε) term. `ρ^{−2ε}` against the pole of `Z¹` is inside `quarkKernel`; its majorant uses `‖ε‖ ≤ α/2`, which H3 `holder` gives. `FiniteFor` is used only for the existence of `pdf T 2`. No rate is missing. Without `Z_one` there is a gap: example (a) is a pole-free contribution that does not vanish.
+
+## 7. The three `sorry` definitions
+
+| Branch | Reached at `k ≤ 2`? | Smallest honest fix | #226 | Decision |
+|---|---|---|---|---|
+| `partonicDISValue`, `gPower ∉ {0, 2}` | no: [P5.1] uses orders `2j`, `j ≤ 1` (`oneLoopCoeff`) | `else 0`, docstring "orders above two: outside the scope, value 0, as [GE.15]" | no | yes: turns "undefined" into a junk value |
+| `partonicPDFValue`, the same | no | the same | no | yes, the same |
+| `partonicPDFValue`, gluon in gluon, `gPower = 2` | evaluated in [A.1e] for `a = b = g`, multiplied by `C⁰_g = 0` | `| .gluon => 0`, "every order-two graph of a massless on-shell gluon target is scaleless" | kernels only (`GluonPDF*.lean`); `PartonicValues.lean` is unchanged there | yes; B44 (a) wanted the extended basis |
+| `couplingPow`, `1 ≤ j < m` | no: `pdfRenEps_two` [L] | take #226: `CouplingExpansion.scalePower (couplingZa ε) (ρ^{−2ε}) j m` | **yes**, with `Coupling*.lean` (10 files) | already taken (Q-H2d5-off, 2026-12-21, on that branch) |
+
+- All these `sorry`s sit in definition bodies, so `#print axioms dis_factorization_oneLoop` shows `sorryAx` until every one is replaced.
+- **Gluon in gluon** [P]: at fixed `z` the only variable is `l_T²`. Boost invariance and dimension give `c(z)/l_T²` for each real cut and a pure power for each loop, so the value is 0 for each graph, the missing contact graphs included. The order-two sum is then only the residue `−δ₃`, and `+δ₃` with the bare gluon operator (open point of B120). So `0` is the derived value, not a placeholder. No script; [G.38.E21] is the Lean model.
+- `couplingPow 1 2` = `z₁ r(1−r)` [L in #226]. [P]: from `a_f(1 + z₁a_f) = r a_r(1 + z₁a_r)`. [S2] part 5, `z₁ = −b₀S/ε`: 9.52, 9.198 at `ε = 10⁻², 10⁻⁴` → `−b₀ ln ρ²` = 9.195, the usual running.
+- #226 was last merged with main at 43bef56 and has the B120 conflict in `PartonicPDFReduction.lean`. The coupling part does not use the gluon part: port `Coupling*.lean` and the `Hypotheses.lean` hunk alone.
+- Alternative to `else 0`: a separate one-loop `coeff` without these branches. Cleaner in principle, but it changes [A.1] and all its lemmas.
+
+## 8. Lemma plan
+Sizes are estimates from the length of the neighbouring files (one run ≈ 60 tool calls).
+
+| ID | Content | Reuse | Lines | Runs | Needs | Parallel |
+|---|---|---|---|---|---|---|
+| H2.z1 | clause `Z_one`, witness | `Vacuity.lean:128`, `Splitting.lean:24` | 60 | 0.5 | decision §1 | yes |
+| P4.le2 | `k ≤ 2` theorem, rewire [P5.1a] | §2 | 20 | 0.2 | — | yes |
+| def.fix | three definitions (§7) | #226 | 100 + port | 1 | decision §7 | yes |
+| P4.h13.y20–y36 | labellings of the four counterterm graphs | draft on `claude-p4k2-hard` | 500 | 1–2 | — | yes |
+| P4.h13.δ | classification and sum; `CoeffFn` form, all small `ε` | `sum_oneCut_noCt`, `isPoly_real` | 350 | 1 | y20–y36 | — |
+| P4.h14.e0 | partonic `F₁` from `F₂` | `photonSplit`, §5 | 300 | 1 | — | yes |
+| P4.h14.e1 | `K₁`: limit, majorant, [A.1f], limit on `f⁰` | `HardKernelQuark.lean:365–580` | 180 | 0.5 | — | yes |
+| P4.h13.anti | reversal lemma for antiquark targets | `RelabelChainMat.lean` | 500 | 1–2 | — | yes |
+| P4.h14.f | `coeff` against Hölder `f` | `HardKernelLimit.lean:61` | 250 | 1 | — | yes |
+| P4.h14.g | [A.1e] at `j = 1` = kernel pairing | `fermionPDFOneLoop_scaleless` | 250 | 1 | δ, H2.z1, e0 | — |
+| P4.h13.reg.a | general two-cut value with `l` in the hard cut | `TwoCutValue.lean` | 300 | 1 | — | yes |
+| P4.h13.reg.b | steps 2–6 for abstract `H`, `ρ` with a `treeDom` bound | `integrable_treeDom` | 400 | 1–2 | — | yes |
+| P4.h13.reg.c | traces and labellings of the four real graphs | `HardKernelRealNum/Relabel` | 600 | 2 | a, b | per graph |
+| P4.h13.reg.d | `IsLimCont` for `conv(IsPoly kernel) f⁰` | `LimitCont.lean:32`, `TreePdfHolder.lean` | 300 | 1 | — | yes |
+| P4.h13.reg.e | vertices: residue, `η` bound of §3 | `HardKernelVertex*.lean`, `ThreeLineLoop*.lean` | 700 | 2–3 | — | yes |
+| P4.h13.reg.f | `ctCurrent`, `ctStruck` region terms (`.tree`) | [R.15a.3.p2j.h110–h129], `UVStruckCt*.lean` | 250 | 1 | — | yes |
+| P4.h13.reg.g | nested terms 0 | [G.38.E21], §3 | 400 | 1–2 | — | yes |
+| P4.g0 | `pdfBare T 0 .gluon = 0` | `OrderOnePdf.lean:21` | 60 | 0.3 | — | yes |
+| P4.h15 | identity of §6 | §6 | 200 | 1 | all of h11–h13, H2.z1 | — |
+| P4.h16 | limit, assembly | `AssemblyBorn.lean:115` | 150 | 0.5 | h14.f, h14.g, h15 | — |
+
+Order: decisions; then `reg.b`, `reg.d`, `reg.e`, h14.e, h14.f, y20–y36 in parallel. Riskiest: `reg.e` (uniformity in `η`) and `reg.g`. Total 17–23 runs for this half; h10.c, h11, h12 are extra.
+
+## 9. Not done
+- Nested terms and antiquarks have no numerical check. The labelling sums were not enumerated again.
+- Whether [P5.1] is false for scheme (a), and whether (D) can be completed, is open.
+- That H4 and H5 are independent of `ren.Z` was checked by grep only (no `ren.Z` in `Regions/`, `Subtraction/`; in `Assembly/` only in `pdfCtMap` and [P4.h6]).
