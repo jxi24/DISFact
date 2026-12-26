@@ -3,6 +3,8 @@
 Replaces the DIS side of the tables in `design-p4-k2.md` §2, §3 (written before Q-TLEG and B107).
 Labels: **[S]** script, **[P]** paper argument, **[L]** Lean. Rules: `IsDIS` with `no_target_leg` [G.20c], regions with [RG.5b].
 
+**Correction (2026-12-26):** the ladder terms with `A = x` or `y` have no partner; they must be `0`, which needs B133. The interference term is the partner of that PDF graph. Plan: `plan-one-loop.md`.
+
 **Summary**
 1. [S] 154 kept graphs, 42 with a region, 58 region terms. Up to conjugations: 13 graph classes, 19 region terms.
 2. [S] 34 of the 42 graphs have two `qqg` vertices, 4 have `ctCurrent`, 4 have `ctQuark`. No `ggg`, `gggg`, ghost, `ctGluon`, `ctGhost`.
