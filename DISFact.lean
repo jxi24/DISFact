@@ -38,6 +38,9 @@ import DISFact.DimReg.SplitNeg
 import DISFact.DimReg.SplitReflect
 import DISFact.DimReg.SplitTranslated
 import DISFact.DimReg.SplitHardLoop
+import DISFact.DimReg.SplitMixture
+import DISFact.DimReg.SplitMixtureFull
+import DISFact.DimReg.SplitMixtureSum
 import DISFact.DimReg.SplitHardLoopLebesgue
 import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.EndpointBetaGen
