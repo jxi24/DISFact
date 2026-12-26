@@ -174,7 +174,10 @@ Independent of h11 and h12; can start now. 3–4 runs in total.
 
 ## 7. Order of work
 
-1. Decisions: section 3 (K-gluon slash), section 5 (H3 or tree limit).
+**Hypotheses of [P4]** [D] (`Factorize.lean:649`): it has no `gaugeParam = 1`, and `k ≤ K` with `K` arbitrary, so its `sorry` covers all `k ≥ 2`. The commit 242f5cb statement of c3 and all of this study have `ξ = 1`
+(numerators of section 2, the `n·n = 0` graphs of section 6). To use them, [P4] needs `ξ = 1` and `k ≤ 2`, or a version with these hypotheses for the one-loop theorem. Lead's decision.
+
+1. Decisions: section 3 (K-gluon slash), section 5 (H3 or tree limit), hypotheses of [P4].
 2. In parallel now: Lemma E (c3.e1–e5), c3.f, h10.c, h12.a1.
 3. After Lemma E: c3.g, h12.a2, h12.a3. After the decisions: h12.a0, h12.b.
 
