@@ -279,6 +279,40 @@ theorem GE.flatMatD_eight_zero {Γ : CutGraph nf} (H : GE.HardSplit Γ) (d c c' 
 ([R.15a.3.p3.h5zk]), K-gluon end `−k̸` at vertex `4` ([R.15a.3.p3.h5z9]):
 `E[1..5] = V(2) L(7) V(4) L(5) V(1) = C γ^μ p̸₇ k̸ p̸₅ γ_μ` (`L(7)` is the cut line `4`–`2`, numerator
 only; `C = (i e_f)² (i g) (i/den(p₅))`), reduced in `d` dimensions by [R.15a.3.p3.h5zl]; the `l̸_T`
+part of `k̸` drops out. Here with any coefficient `x`
+of `l̸_T` at the K-marked end (B133 (A)). -/
+theorem vertexLeft_hard_T1V_lin (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC) (x : ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
+    (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .metric [0, 2, 5, 7, 10]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]) 1 5).foldr GE.fmul GE.fone) =
+      (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
+          (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η *
+            (Complex.I * (t.kin.charge f : ℂ))))) •
+        ((2 : ℂ) • (DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) *
+            DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k)) -
+          (2 : ℂ) • (DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) *
+            DiracModel4.γ (GE.cvec (t.propMom 5 H.loops))) +
+          (2 - d) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) *
+            DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)))) := by
+  generalize hY : (GE.elemSlice (GE.chainElemsD t H η .metric [0, 2, 5, 7, 10]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]) 1 5).foldr GE.fmul GE.fone = Y
+  simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
+      GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
+      Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h5, h7] at hY
+  rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_idx_vec3_lT]
+  refine congrArg (fun z : ℂ => z • _) ?_
+  push_cast
+  ring
+
+/-- **[R.15a.3.p3.h5zo] The hard matrix of `T₁V` in closed form** ([R.15a.3.p3.h5z5]) on
+`vertexLeft`, metric photon mode, trivial insertions, no `l̸_T` on `L(5)`, `L(7)`
+([R.15a.3.p3.h5zk]), K-gluon end `−k̸` at vertex `4` ([R.15a.3.p3.h5z9]):
+`E[1..5] = V(2) L(7) V(4) L(5) V(1) = C γ^μ p̸₇ k̸ p̸₅ γ_μ` (`L(7)` is the cut line `4`–`2`, numerator
+only; `C = (i e_f)² (i g) (i/den(p₅))`), reduced in `d` dimensions by [R.15a.3.p3.h5zl]; the `l̸_T`
 part of `k̸` drops out. -/
 theorem vertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
@@ -294,18 +328,8 @@ theorem vertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)
           (2 : ℂ) • (DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) *
             DiracModel4.γ (GE.cvec (t.propMom 5 H.loops))) +
           (2 - d) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) *
-            DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)))) := by
-  generalize hY : (GE.elemSlice (GE.chainElemsD t H η .metric [0, 2, 5, 7, 10]
-        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone = Y
-  simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
-      GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
-      Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h5, h7] at hY
-  rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_idx_vec3_lT]
-  refine congrArg (fun z : ℂ => z • _) ?_
-  push_cast
-  ring
+            DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)))) :=
+  vertexLeft_hard_T1V_lin f t H η d c k (GE.ltCoeff t H.dir 4) hins hres h5 h7
 
 /-- **[R.15a.3.p3.h5zf]** [R.15a.3.p3.h5zf] on the antiquark graph `vertexLeftQ true f` (reversed
 chain `1, 11, 8, 6, 3`, [R.15a.3.p3.h5w]): the outer piece `E[0..2] γ⁺ E[8..8] = L(3) V(3) L(6) γ⁺/2 L(1)
@@ -389,6 +413,38 @@ theorem vertexLeftQ_ltCoeff_hard (a : Bool) (f : Fin nf) {t u : GE.Term (CtGraph
 
 /-- **[R.15a.3.p3.h5zo]** [R.15a.3.p3.h5zo] on the antiquark graph `vertexLeftQ true f`: the hard
 piece `E[3..7] = V L(8) V L(11) V = C γ^μ p̸₈ k̸ p̸₇ γ_μ` of [R.15a.3.p3.h5w] (`L(8)` read at
+`propMom 8`, the cut line `L(11)` at its left half-edge `7`; `C` as on `vertexLeft` with `den(p₈)`). Here with any coefficient `x`
+of `l̸_T` at the K-marked end (B133 (A)). -/
+theorem antiVertexLeft_hard_T1V_lin (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (d c : ℂ) (k : LC) (x : ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
+    (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .metric [1, 11, 8, 6, 3]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]) 3 7).foldr GE.fmul GE.fone) =
+      (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
+          (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 8) η *
+            (Complex.I * (t.kin.charge f : ℂ))))) •
+        ((2 : ℂ) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) *
+            DiracModel4.γ (GE.cvec (t.propMom 8 H.loops)) * DiracModel4.γ (GE.cvec k)) -
+          (2 : ℂ) • (DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 8 H.loops)) *
+            DiracModel4.γ (GE.cvec (t.propMom 7 H.loops))) +
+          (2 - d) • (DiracModel4.γ (GE.cvec (t.propMom 8 H.loops)) * DiracModel4.γ (GE.cvec k) *
+            DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)))) := by
+  generalize hY : (GE.elemSlice (GE.chainElemsD t H η .metric [1, 11, 8, 6, 3]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]) 3 7).foldr GE.fmul GE.fone = Y
+  simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD, GE.vertexLineD,
+      GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
+      GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
+      Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h8, h7,
+      FieldKind.dual] at hY
+  rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_idx_vec3_lT]
+  refine congrArg (fun z : ℂ => z • _) ?_
+  push_cast
+  ring
+
+/-- **[R.15a.3.p3.h5zo]** [R.15a.3.p3.h5zo] on the antiquark graph `vertexLeftQ true f`: the hard
+piece `E[3..7] = V L(8) V L(11) V = C γ^μ p̸₈ k̸ p̸₇ γ_μ` of [R.15a.3.p3.h5w] (`L(8)` read at
 `propMom 8`, the cut line `L(11)` at its left half-edge `7`; `C` as on `vertexLeft` with `den(p₈)`). -/
 theorem antiVertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
@@ -404,19 +460,8 @@ theorem antiVertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLef
           (2 : ℂ) • (DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 8 H.loops)) *
             DiracModel4.γ (GE.cvec (t.propMom 7 H.loops))) +
           (2 - d) • (DiracModel4.γ (GE.cvec (t.propMom 8 H.loops)) * DiracModel4.γ (GE.cvec k) *
-            DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)))) := by
-  generalize hY : (GE.elemSlice (GE.chainElemsD t H η .metric [1, 11, 8, 6, 3]
-        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 3 7).foldr GE.fmul GE.fone = Y
-  simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD, GE.vertexLineD,
-      GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
-      GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
-      Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h8, h7,
-      FieldKind.dual] at hY
-  rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_idx_vec3_lT]
-  refine congrArg (fun z : ℂ => z • _) ?_
-  push_cast
-  ring
+            DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)))) :=
+  antiVertexLeft_hard_T1V_lin f t H η d c k (GE.ltCoeff t H.dir 4) hins hres h8 h7
 
 /-- **[R.15a.3.p3.h5zo]** [R.15a.3.p3.h5zo] over `vertexLeftQ a f` (`cases a`): the hard piece of
 [R.15a.3.p3.h5w] is `C (2 e̸a̸b̸ − 2 b̸a̸e̸ + (2 − d) a̸b̸e̸)` ([R.15a.3.p3.h5zl]) with `(a, b, e) = (p₇, k, p₅)` on

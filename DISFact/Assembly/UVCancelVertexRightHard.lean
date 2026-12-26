@@ -157,19 +157,20 @@ theorem antiVertexRight_hard_T0T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraph
 
 set_option maxHeartbeats 1600000 in
 /-- **[R.15a.3.p3.h5zz93] The hard matrix of `T₁V` on `vertexRight`, momenta photon mode** (mirror of
-[R.15a.3.p3.h5zv]): `E[3..7] = C P̸ p̸₇ k̸ p̸₅ P̸`. -/
-theorem vertexRight_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ false f))
-    (H : GE.HardSplit (CtGraphs.vertexRightQ false f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
+[R.15a.3.p3.h5zv]): `E[3..7] = C P̸ p̸₇ k̸ p̸₅ P̸`. Here with any coefficient `x`
+of `l̸_T` at the K-marked end (B133 (A)). -/
+theorem vertexRight_hard_T1V_momenta_lin (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ false f))
+    (H : GE.HardSplit (CtGraphs.vertexRightQ false f)) (η : ℝ) (d c : ℂ) (k : LC) (x : ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h7 : GE.ltCoeff t H.dir 7 = 0) (h5 : GE.ltCoeff t H.dir 5 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .momenta [0, 5, 7, 10, 2]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 3 7).foldr GE.fmul GE.fone) =
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]) 3 7).foldr GE.fmul GE.fone) =
       (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
           (Complex.I / Model.SM.feynmanDenom false (GE.sqD t H 7) η *
             (Complex.I * (t.kin.charge f : ℂ))))) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP)) := by
   generalize hY : (GE.elemSlice (GE.chainElemsD t H η .momenta [0, 5, 7, 10, 2]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 3 7).foldr GE.fmul GE.fone = Y
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]) 3 7).foldr GE.fmul GE.fone = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
       GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
@@ -179,7 +180,43 @@ theorem vertexRight_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.vert
   push_cast
   ring
 
+/-- **[R.15a.3.p3.h5zz93] The hard matrix of `T₁V` on `vertexRight`, momenta photon mode** (mirror of
+[R.15a.3.p3.h5zv]): `E[3..7] = C P̸ p̸₇ k̸ p̸₅ P̸`. -/
+theorem vertexRight_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ false f))
+    (H : GE.HardSplit (CtGraphs.vertexRightQ false f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
+    (h7 : GE.ltCoeff t H.dir 7 = 0) (h5 : GE.ltCoeff t H.dir 5 = 0) :
+    GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .momenta [0, 5, 7, 10, 2]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 3 7).foldr GE.fmul GE.fone) =
+      (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
+          (Complex.I / Model.SM.feynmanDenom false (GE.sqD t H 7) η *
+            (Complex.I * (t.kin.charge f : ℂ))))) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP)) :=
+  vertexRight_hard_T1V_momenta_lin f t H η d c k (GE.ltCoeff t H.dir 4) hins hres h7 h5
+
 set_option maxHeartbeats 1600000 in
+/-- **[R.15a.3.p3.h5zz93]** [R.15a.3.p3.h5zz93] on the antiquark graph: `E[1..5] = C P̸ p̸₅ k̸ p̸₁₁ P̸`. Here with any coefficient `x`
+of `l̸_T` at the K-marked end (B133 (A)). -/
+theorem antiVertexRight_hard_T1V_momenta_lin (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ true f))
+    (H : GE.HardSplit (CtGraphs.vertexRightQ true f)) (η : ℝ) (d c : ℂ) (k : LC) (x : ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
+    (h11 : GE.ltCoeff t H.dir 11 = 0) (h5 : GE.ltCoeff t H.dir 5 = 0) :
+    GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .momenta [1, 3, 11, 8, 6]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]) 1 5).foldr GE.fmul GE.fone) =
+      (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
+          (Complex.I / Model.SM.feynmanDenom false (GE.sqD t H 11) η *
+            (Complex.I * (t.kin.charge f : ℂ))))) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 11 H.loops)) * γ (GE.cvec t.kin.projectorP)) := by
+  generalize hY : (GE.elemSlice (GE.chainElemsD t H η .momenta [1, 3, 11, 8, 6]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]) 1 5).foldr GE.fmul GE.fone = Y
+  simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
+      GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
+      Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, FieldKind.dual, map_ofNat, h11, h5] at hY
+  rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_vec5_lT1]
+  refine congrArg (fun z : ℂ => z • _) ?_
+  push_cast
+  ring
+
 /-- **[R.15a.3.p3.h5zz93]** [R.15a.3.p3.h5zz93] on the antiquark graph: `E[1..5] = C P̸ p̸₅ k̸ p̸₁₁ P̸`. -/
 theorem antiVertexRight_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ true f))
     (H : GE.HardSplit (CtGraphs.vertexRightQ true f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
@@ -189,18 +226,8 @@ theorem antiVertexRight_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone) =
       (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
           (Complex.I / Model.SM.feynmanDenom false (GE.sqD t H 11) η *
-            (Complex.I * (t.kin.charge f : ℂ))))) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 11 H.loops)) * γ (GE.cvec t.kin.projectorP)) := by
-  generalize hY : (GE.elemSlice (GE.chainElemsD t H η .momenta [1, 3, 11, 8, 6]
-        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone = Y
-  simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
-      GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
-      Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, FieldKind.dual, map_ofNat, h11, h5] at hY
-  rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_vec5_lT1]
-  refine congrArg (fun z : ℂ => z • _) ?_
-  push_cast
-  ring
+            (Complex.I * (t.kin.charge f : ℂ))))) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 11 H.loops)) * γ (GE.cvec t.kin.projectorP)) :=
+  antiVertexRight_hard_T1V_momenta_lin f t H η d c k (GE.ltCoeff t H.dir 4) hins hres h11 h5
 
 /-- **[R.15a.3.p3.h5zz94]** Side-generic [R.15a.3.p3.h5zw3]: continuity at `η = 0` of
 `c₁ (c₂ (i/den_left(p) c₄)) • A`, `p ≠ 0`. -/

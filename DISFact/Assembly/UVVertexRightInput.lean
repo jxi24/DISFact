@@ -166,6 +166,7 @@ theorem leftBare_base (a : Bool) (f : Fin th.nf) (hξ : th.gaugeParam = 1) (ct :
   g9 := by simp [Term.base]
   xi := hξ
   vsub := rfl
+  vsub4 := rfl
   lsub _ := rfl
   hard := rfl
 

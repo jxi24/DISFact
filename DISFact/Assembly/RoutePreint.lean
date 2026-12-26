@@ -40,6 +40,18 @@ theorem ltCoeff_term {t : Term Γ} (ht : t.route = R) (dir : Fin Γ.g.loops → 
 variable {t : Term Γ} (ht : t.route = R) (H : HardSplit Γ)
 include ht
 
+/-- **[R.15a.3.p2.v75c]** The regulated coefficient at a vertex [GE.E21e] of the transported term. -/
+theorem vtxLtCoeff_term (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH) :
+    vtxLtCoeff (L.term t) dir h = vtxLtCoeff t (L.dirOf dir) h := by
+  have e1 : L.mom (fun k => (⟨0, 0, ((dir k : ℤ) : ℝ) • EuclideanSpace.single 0 1⟩ : LC)) =
+      fun k => ⟨0, 0, ((L.dirOf dir k : ℤ) : ℝ) • EuclideanSpace.single 0 1⟩ := by
+    funext k
+    simp only [mom, lcZsmul, dirOf, mul_zero, smul_smul, Int.cast_mul]
+  have e2 : L.mom (fun _ => (⟨0, 0, 0⟩ : LC)) = fun _ => ⟨0, 0, 0⟩ := by
+    funext k
+    simp only [mom, lcZsmul, mul_zero, smul_zero]
+  simp only [vtxLtCoeff, L.vertexMom_term ht, e1, e2]
+
 /-- **[R.15a.3.p2.v75d]** Slashed line momenta [GE.E21b] transport. -/
 theorem momLine_term (h : Fin Γ.g.nH) (v : LC) :
     momLine (L.term t) H h v = momLine t (L.split H) h v := by
@@ -58,7 +70,8 @@ theorem quarkLineD_term (η : ℝ) (h : Fin Γ.g.nH) :
 /-- **[R.15a.3.p2.v75g]** Gluon lines [GE.E23a] transport. -/
 theorem gluonTermsD_term (η : ℝ) (h : Fin Γ.g.nH) :
     gluonTermsD (L.term t) H η h = gluonTermsD t (L.split H) η h := by
-  simp only [gluonTermsD, L.momLine_term ht, L.sqD_term ht, L.propMom_term ht]
+  simp only [gluonTermsD, L.momLine_term ht, L.sqD_term ht, L.propMom_term ht, vtxLine, vtxLineRev,
+    L.vertexMom_term ht, L.vtxLtCoeff_term ht]
   rfl
 
 /-- **[R.15a.3.p2.v75h]** Counterterm vertices transport. -/

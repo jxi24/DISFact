@@ -44,6 +44,16 @@ theorem pairRegionTerm_lsub_apply (p : PairProj Γ) (A : Finset (Fin Γ.g.nV)) (
     simp only [hA, not_false_eq_true, and_self, true_and]
   · rw [if_neg hA, if_neg fun h => hA h.1]
 
+/-- **[R.15a.3.p2.v99b]** The projection of a region term keeps the plus components seen by a vertex. -/
+theorem pairRegionTerm_vsub_plus (p : PairProj Γ) (A : Finset (Fin Γ.g.nV)) (t : Term Γ)
+    (v : Fin Γ.g.nV) (L : FullLoop Γ) (j : Fin Γ.g.loops) :
+    (((pairRegionTerm p A t).vsub v).apply L j).plus = ((t.vsub v).apply L j).plus := by
+  change (((if v ∈ A then t.vsub v else (hardSub t.route A).comp (t.vsub v)) : MomSub Γ).apply L j).plus = _
+  by_cases hA : v ∈ A
+  · rw [ite_eq_left hA]
+  · rw [ite_eq_right hA, MomSub.apply_comp, hardSub_apply]
+    split_ifs <;> rfl
+
 /-- **[R.15a.3.p2.v99c]** The cut line that sees only `ℓ_o⁺` has no slope in `ℓ_u⁺`, no `l̸_T`. -/
 theorem OneCut.slope_hard {t : Term Γ} {c : Fin Γ.g.nH} {o u : Fin Γ.g.loops} (h : OneCut t c o u)
     (hl : ∀ L, (t.lsub c).apply L o = ⟨(L o).plus, 0, 0⟩) :
@@ -174,8 +184,9 @@ noncomputable def vertexLeftPairNum (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
 
 /-- **[R.15a.3.p2.v99f] The pre-integrand of `T_{0,3} b` and `T_{0} T_{0,3} b` in the frame:** a
 polynomial in `y` over the three linear denominators, for `y ≠ 0`; in fact `K (−r q̂⁺ + s y)` with `K`
-free of `y`, `η` and `v`. -/
-theorem vertexLeft_preIntegrandD_pair_line (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+free of `y`, `η` and `v`. After B133 (A) the K-marked end `9` reads the momentum of vertex `4`; only its
+plus component enters, which the projection keeps (`hv4`). -/
+theorem vertexLeft_preIntegrandD_pair_line_vtx (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (hp : t.pairProj = [.quark 2 1]) (hpdf : t.kin.pdf = none) (hlp : t.leadingPower = true)
     (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h4 : t.gnum 4 ≠ .kGluon)
     (h9 : t.gnum 9 = .kGluon) (hv : t.vsub 0 = GE.MomSub.id _)
@@ -187,6 +198,7 @@ theorem vertexLeft_preIntegrandD_pair_line (f : Fin th.nf) (t : GE.Term (CtGraph
     (hl5 : ∀ L j, (t.lsub 5).apply L j = ⟨(L j).plus, 0, 0⟩)
     (hl4 : ∀ L, (t.lsub 4).apply L u = L u)
     (hl2 : ∀ L j, ((t.lsub 2).apply L j).plus = (L j).plus)
+    (hv4 : ∀ L, ((t.vsub 4).apply L u).plus = (L u).plus)
     (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (lsq : ℝ) (d : ℂ) :
     let P : ℝ := -(t.route.loopCoeff 7 o * (t.route.qCoeff 7 * t.factorTerm.kin.q.plus))
     ∀ (v : EuclideanSpace ℝ (Fin 2)) (η y : ℝ), y ≠ 0 →
@@ -225,13 +237,34 @@ theorem vertexLeft_preIntegrandD_pair_line (f : Fin th.nf) (t : GE.Term (CtGraph
     (64 * Real.pi ^ 2 * (t.kin.charge f : ℂ) ^ 2 * Complex.I * (ab.1 * (2 - d)) * (Q : ℂ) ^ 2)
   change _ = (C (K * s) * X + C (K * kp) : ℂ[X]).eval (y : ℂ) / _
   obtain ⟨m7, m5, m4, m2⟩ := hm y
-  have hg := GE.gluonTermsD_kGluon_pair t.factorTerm
-    ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η 4 rfl h4 h9
-  have hS1 := vertexLeftS1_line f t.factorTerm
-    ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η d ab
-    (mul_ne_zero (neg_ne_zero.mpr hs0) hy) m7 m5 m4 m2 hP
-  have hpre := vertexLeft_preIntegrandD_pair f t hp hpdf
-    ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η d _ _ hins hres h5' h7' hg
+  have e4o : t.route.loopCoeff 4 o = 0 := by
+    have h1 : t.route.loopCoeff 4 o = 1 * t.route.loopCoeff 7 o + -1 * t.route.loopCoeff 2 o :=
+      (CtGraphs.vertexLeftQFrame false f).eq _ (t.route.conserved o) 4
+    have h2 : t.route.loopCoeff 2 o = t.route.loopCoeff 7 o := by
+      have := hC.tout; rw [one_mul] at this; exact this
+    rw [h1, h2]; ring
+  have hK : (GE.lcNeg (t.factorTerm.vertexMom 9 (GE.frameLoops o u ℓ v P y))).plus = -s * y := by
+    have h1 : t.factorTerm.vertexMom 9 (GE.frameLoops o u ℓ v P y) = GE.lcNeg (GE.lineMomentum t.route t.factorTerm.kin.q 4
+        ((t.vsub 4).apply (GE.frameLoops o u ℓ v P y))) := GE.lineMomentum_rev t.route t.factorTerm.kin.q 4 _
+    have h2 : (t.factorTerm.propMom 4 (GE.frameLoops o u ℓ v P y)).plus = -s * y :=
+      congrArg LC.plus m4
+    have h3 : t.factorTerm.propMom 4 (GE.frameLoops o u ℓ v P y) = GE.lineMomentum t.route t.factorTerm.kin.q 4
+        ((t.lsub 4).apply (GE.frameLoops o u ℓ v P y)) := rfl
+    rw [h3, GE.lineMomentum_two _ _ _ hC.ne hC.all] at h2
+    rw [h1, GE.lineMomentum_two _ _ _ hC.ne hC.all]
+    simp only [GE.lcNeg, neg_neg, hv4, hl4, e4o, Int.cast_zero, zero_mul] at h2 ⊢
+    exact h2
+  obtain ⟨K, hKe⟩ : ∃ K : LC, t.factorTerm.vertexMom 9 (GE.frameLoops o u ℓ v P y) = GE.lcNeg K :=
+    ⟨GE.lcNeg (t.factorTerm.vertexMom 9 (GE.frameLoops o u ℓ v P y)), by simp [GE.lcNeg]⟩
+  obtain ⟨y', l', w'⟩ := K
+  obtain rfl : y' = -s * y := by rw [hKe] at hK; simpa [GE.lcNeg] using hK
+  have hg := GE.gluonTermsD_kGluon_pair_vtx t.factorTerm
+    ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η 4 rfl h4 h9 ⟨-s * y, l', w'⟩ hKe
+  have hS1 := vertexLeftS1_line_vtx f t.factorTerm
+    ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η d ab (l := l') (w := w')
+    (mul_ne_zero (neg_ne_zero.mpr hs0) hy) m7 m5 m2 hP
+  have hpre := vertexLeft_preIntegrandD_pair_lin f t hp hpdf
+    ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η d _ _ _ hins hres h5' h7' hg
   have hT := fun σ => vertexLeft_targetFactor_frame f t hv (hF 0 rfl) (hF 1 rfl) hC.all
     (ℓ := ℓ) (ℓ' := Function.update ℓ u 0) (by rw [Function.update_of_ne hC.ne]) v P y σ
   rw [hpre]
@@ -373,6 +406,7 @@ theorem vertexLeft_uvBarPoint_regions_line (f : Fin th.nf) (b : GE.Term (CtGraph
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
     (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hv4 : b.vsub 4 = GE.MomSub.id _)
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0)
@@ -438,21 +472,23 @@ theorem vertexLeft_uvBarPoint_regions_line (f : Fin th.nf) (b : GE.Term (CtGraph
       fun v η y _ => hE v η y, fun v y => by rw [eval_mul, eval_C, hn]; rfl⟩
   · refine vertexLeftLineValue_of f _ hC.ne hC.all ℓ ε lsq (fun v η => (hU v η).2.1)
       (fun _ => hdeg _ _) (fun _ => continuous_const) ?_
-    exact vertexLeft_preIntegrandD_pair_line f (GE.pairRegionTerm (.quark 2 1) {0, 3} b)
+    exact vertexLeft_preIntegrandD_pair_line_vtx f (GE.pairRegionTerm (.quark 2 1) {0, 3} b)
       (by simp [addPair, kGluonsExcept, onShellHard, momProj, hp]) hpdf rfl hins hres
       (by rw [g4, h4]; simp) g9 (by rw [v1, hv]) hC hq2 hq4 hq5
       (fun L => by rw [a1]; rfl) (fun L j => by rw [a1]; rfl) (fun L => by rw [a1]; rfl)
-      (fun L j => by rw [a1]; rfl) ℓ lsq (4 - 2 * ε)
+      (fun L j => by rw [a1]; rfl)
+      (fun L => by rw [GE.pairRegionTerm_vsub_plus, hv4, GE.MomSub.id_apply]) ℓ lsq (4 - 2 * ε)
   · refine vertexLeftLineValue_of f _ hC.ne hC.all ℓ ε lsq (fun v η => (hU v η).2.2)
       (fun _ => hdeg _ _) (fun _ => continuous_const) ?_
-    exact vertexLeft_preIntegrandD_pair_line f
+    exact vertexLeft_preIntegrandD_pair_line_vtx f
       (GE.pairRegionTerm (.quark 0 1) {0} (GE.pairRegionTerm (.quark 2 1) {0, 3} b))
       (by simp [addPair, kGluonsExcept, onShellHard, momProj, hp]) hpdf rfl hins hres
       (by rw [g0', g4, h4]; simp) (by rw [g0', g9]) (v0'.trans (v1.trans hv)) hC hq2 hq4 hq5
       (fun L => (a2 7 L o).trans (collinearProj_ite _ _ (by simp) _))
       (fun L j => (a2 5 L j).trans (collinearProj_ite _ _ (by simp) _))
       (fun L => by rw [a2, if_neg fun h => iu h.2]; rfl)
-      (fun L j => (congrArg LC.plus (a2 2 L j)).trans (collinearProj_ite_plus _ _ _)) ℓ lsq
+      (fun L j => (congrArg LC.plus (a2 2 L j)).trans (collinearProj_ite_plus _ _ _))
+      (fun L => by rw [GE.pairRegionTerm_vsub_plus, GE.pairRegionTerm_vsub_plus, hv4, GE.MomSub.id_apply]) ℓ lsq
       (4 - 2 * ε)
 
 end DISFact

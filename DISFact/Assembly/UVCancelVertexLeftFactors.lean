@@ -46,39 +46,19 @@ theorem vertexLeft_scalar_factors (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (C
   vertexLeftQ_scalar_factors false f hb h₀ h₁ h₂ σ L
 
 /-- **[R.15a.3.p3.h5z2] Gluon terms [GE.E23a] read only** the kinematics, the gluon marks at both
-ends and the propagator momentum of the line. -/
-theorem GE.gluonTermsD_congr {Γ : CutGraph nf} (t t' : GE.Term Γ) (H : GE.HardSplit Γ) (η : ℝ)
+ends, the propagator momentum of the line and, at a K-marked end, the vertex momentum (B133 (A)). -/
+theorem GE.gluonTermsD_congr_vtx {Γ : CutGraph nf} (t t' : GE.Term Γ) (H : GE.HardSplit Γ) (η : ℝ)
     (h : Fin Γ.g.nH) (hk : t.kin = t'.kin) (hg : t.gnum h = t'.gnum h)
     (hg' : t.gnum (Γ.g.pair h) = t'.gnum (Γ.g.pair h))
-    (hp : ∀ ℓ, t.propMom h ℓ = t'.propMom h ℓ) :
+    (hp : ∀ ℓ, t.propMom h ℓ = t'.propMom h ℓ)
+    (hv : t.gnum h = .kGluon → ∀ ℓ, t.vertexMom h ℓ = t'.vertexMom h ℓ)
+    (hv' : t.gnum (Γ.g.pair h) = .kGluon →
+      ∀ ℓ, t.vertexMom (Γ.g.pair h) ℓ = t'.vertexMom (Γ.g.pair h) ℓ) :
     GE.gluonTermsD t H η h = GE.gluonTermsD t' H η h := by
-  unfold GE.gluonTermsD GE.momLine GE.sqD GE.ltCoeff
-  simp only [hk, hg, hg', hp]
-
-/-- **[R.15a.3.p3.h5z3] Gluon terms of `T₁V` and `T₀T₁V` off the line `3`–`4`** on `vertexLeftQ a f`:
-equal on every half-edge outside `2, 4, 6, 9` ([R.15a.3.p3.h5v]); on the gluon `3`–`4` (half-edges
-`4`, `9`) `T₀T₁V` sees `k̂`. -/
-theorem vertexLeftQ_gluonTermsD (a : Bool) (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
-    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
-    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) (h : Fin (CtGraphs.vertexLeftQ a f).g.nH)
-    (hh : h ∉ ({2, 4, 6, 9} : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nH))) :
-    GE.gluonTermsD t₂ H η h = GE.gluonTermsD t₁ H η h := by
-  have e := vertexLeftQ_nested_term a f hb h₀ h₁ h₂
-  refine GE.gluonTermsD_congr _ _ H η h (by rw [e]) (by rw [e]) (by rw [e]) fun ℓ => ?_
-  rw [(vertexLeftQ_nested_moms a f hb h₀ h₁ h₂ h ℓ).1]
-  simp only [hh, ↓reduceIte]
-
-/-- **[R.15a.3.p3.h5z3]** [R.15a.3.p3.h5z3] at `a = false` (wrapper until the consumers use
-`vertexLeftQ`). -/
-theorem vertexLeft_gluonTermsD (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
-    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
-    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (h : Fin 12)
-    (hh : h ∉ ({2, 4, 6, 9} : Finset (Fin 12))) :
-    GE.gluonTermsD t₂ H η h = GE.gluonTermsD t₁ H η h :=
-  vertexLeftQ_gluonTermsD false f hb h₀ h₁ h₂ H η h hh
+  unfold GE.gluonTermsD GE.vtxLine GE.vtxLineRev GE.vtxLtCoeff GE.momLine GE.sqD GE.ltCoeff
+  rcases h1 : t.gnum h <;> rcases h2 : t.gnum (Γ.g.pair h) <;> rw [h1] at hg hv <;>
+    rw [h2] at hg' hv' <;> simp only [reduceCtorEq, false_implies, true_implies] at hv hv' <;>
+    simp only [hk, h1, h2, ← hg, ← hg', hp, hv, hv']
 
 /-- **[R.15a.3.p3.h5z4] Nested amplitude [GE.E24z4] of two pieces** (one projection): the hard
 trace `tr(hard · γ⁻/2)` times the outer piece at the target labels. -/
@@ -233,20 +213,23 @@ theorem vertexLeft_preIntegrandD_trace (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Te
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) :=
   vertexLeftQ_preIntegrandD_trace (hres := hres) false f hb hpdf h₀ h₁ h₂ H η d
 
-/-- **[R.15a.3.p3.h5z7] Gluon terms of an uncut K-gluon line marked at `pair h`** ([GE.E23a]): the
-single term `s/(n·(−k)) · (n^μ, −k̸)`, `k` the propagator momentum of the line of `h`
-(the form of the gluon `3`–`4` in both `T₁V` and `T₀T₁V`, at `k` resp. `k̂`). -/
-theorem GE.gluonTermsD_kGluon_pair {Γ : CutGraph nf} (t : GE.Term Γ) (H : GE.HardSplit Γ) (η : ℝ)
-    (h : Fin Γ.g.nH) (hc : Canon.isCut Γ h = false) (hg : t.gnum h ≠ .kGluon)
-    (hg' : t.gnum (Γ.g.pair h) = .kGluon) :
+/-- **[R.15a.3.p3.h5z7] Gluon terms of an uncut K-gluon line marked at `pair h`** ([GE.E23a] after
+B133 (A)): the single term `s/(n·(−k)) · (n^μ, −k̸)`, where `−k` is the momentum that the marked end
+sees [GE.12b]; the regulated part has the coefficient [GE.E21e] of that end. -/
+theorem GE.gluonTermsD_kGluon_pair_vtx {Γ : CutGraph nf} (t : GE.Term Γ) (H : GE.HardSplit Γ)
+    (η : ℝ) (h : Fin Γ.g.nH) (hc : Canon.isCut Γ h = false) (hg : t.gnum h ≠ .kGluon)
+    (hg' : t.gnum (Γ.g.pair h) = .kGluon) (k : LC)
+    (hk : t.vertexMom (Γ.g.pair h) H.loops = GE.lcNeg k) :
     GE.gluonTermsD t H η h =
       [(Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I) /
           Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (GE.sqD t H h) η *
-          (1 / (LC.dot wilsonDir (GE.lcNeg (t.propMom h H.loops)) : ℂ)),
+          (1 / (LC.dot wilsonDir (GE.lcNeg k) : ℂ)),
         .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-        .lin (GE.fsmul (-1) (GE.momLine t H h (t.propMom h H.loops))))] := by
+        .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]),
+          (-GE.vtxLtCoeff t H.dir (Γ.g.pair h), [Chain.Atom.lT])]))] := by
+  have hn : GE.lcNeg (GE.lcNeg k) = k := by cases k; simp [GE.lcNeg]
   unfold GE.gluonTermsD
-  simp only [hc, hg']
+  simp only [hc, hg', GE.vtxLineRev, hk, hn]
   split <;> simp_all
 
 /-- **[R.15a.3.p3.h5z8] Gluon marks of `T₁V` on the line `3`–`4`** ([RG.11.d7]): the hard end `9`
@@ -268,55 +251,5 @@ theorem vertexLeft_gnum (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs.vertexLeft f
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) :
     t₁.gnum 9 = .kGluon ∧ t₁.gnum 4 = b.gnum 4 :=
   vertexLeftQ_gnum false f h₁
-
-/-- **[R.15a.3.p3.h5z9] The gluon `3`–`4` in `T₁V` and `T₀T₁V`** on `vertexLeftQ a f` (base mark at `4`
-not K; the line is not cut): both are the single K-gluon term of [R.15a.3.p3.h5z7] at the representative
-`4`, with the propagator momentum `k` of `T₁V` resp. `k̂` of `T₀T₁V` ([R.15a.3.p3.h5v]). -/
-theorem vertexLeftQ_gluonTermsD_line34 (a : Bool) (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
-    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
-    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (hg : b.gnum 4 ≠ .kGluon)
-    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) :
-    (GE.gluonTermsD t₁ H η 4 =
-      [(Chain.sideConj true (-Complex.I) / Model.SM.feynmanDenom true (GE.sqD t₁ H 4) η *
-          (1 / (LC.dot wilsonDir (GE.lcNeg (t₁.propMom 4 H.loops)) : ℂ)),
-        .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-        .lin (GE.fsmul (-1) (GE.momLine t₁ H 4 (t₁.propMom 4 H.loops))))]) ∧
-    GE.gluonTermsD t₂ H η 4 =
-      [(Chain.sideConj true (-Complex.I) / Model.SM.feynmanDenom true (GE.sqD t₂ H 4) η *
-          (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.propMom 4 H.loops)) : ℂ)),
-        .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-        .lin (GE.fsmul (-1) (GE.momLine t₂ H 4 (t₂.propMom 4 H.loops))))] := by
-  have e := vertexLeftQ_nested_term a f hb h₀ h₁ h₂
-  obtain ⟨g9, g4⟩ := vertexLeftQ_gnum a f h₁
-  have hg1 : t₁.gnum 4 ≠ .kGluon := g4 ▸ hg
-  have hp : (CtGraphs.vertexLeftQ a f).g.pair 4 = 9 := rfl
-  have hc : GE.Canon.isCut (CtGraphs.vertexLeftQ a f) 4 = false := rfl
-  have hs : (CtGraphs.vertexLeftQ a f).side ((CtGraphs.vertexLeftQ a f).g.vtx 4) = true := rfl
-  have k1 := GE.gluonTermsD_kGluon_pair t₁ H η 4 hc hg1 (hp ▸ g9)
-  have k2 := GE.gluonTermsD_kGluon_pair t₂ H η 4 hc (by rw [e]; exact hg1)
-    (by rw [e, hp]; exact g9)
-  rw [hs] at k1 k2
-  exact ⟨k1, k2⟩
-
-/-- **[R.15a.3.p3.h5z9]** [R.15a.3.p3.h5z9] at `a = false` (wrapper until the consumers use
-`vertexLeftQ`). -/
-theorem vertexLeft_gluonTermsD_line34 (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
-    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
-    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (hg : b.gnum 4 ≠ .kGluon)
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) :
-    (GE.gluonTermsD t₁ H η 4 =
-      [(Chain.sideConj true (-Complex.I) / Model.SM.feynmanDenom true (GE.sqD t₁ H 4) η *
-          (1 / (LC.dot wilsonDir (GE.lcNeg (t₁.propMom 4 H.loops)) : ℂ)),
-        .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-        .lin (GE.fsmul (-1) (GE.momLine t₁ H 4 (t₁.propMom 4 H.loops))))]) ∧
-    GE.gluonTermsD t₂ H η 4 =
-      [(Chain.sideConj true (-Complex.I) / Model.SM.feynmanDenom true (GE.sqD t₂ H 4) η *
-          (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.propMom 4 H.loops)) : ℂ)),
-        .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-        .lin (GE.fsmul (-1) (GE.momLine t₂ H 4 (t₂.propMom 4 H.loops))))] :=
-  vertexLeftQ_gluonTermsD_line34 false f hb h₀ h₁ h₂ hg H η
 
 end DISFact

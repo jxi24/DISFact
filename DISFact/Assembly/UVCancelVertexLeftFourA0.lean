@@ -155,7 +155,7 @@ set_option maxHeartbeats 1600000 in
 theorem vertexLeft_shellForm_regions (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
-    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _) (hv4 : b.vsub 4 = GE.MomSub.id _)
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0)
@@ -180,7 +180,7 @@ theorem vertexLeft_shellForm_regions (f : Fin th.nf) (b : GE.Term (CtGraphs.vert
         (fun _ => C (vertexLeftHardFactor f T₀₁) * vertexLeftPairNum f T₀₁ o u ℓ (4 - 2 * 0)) := by
   intro T₀ T₁ T₀₁ l δ e ho hi
   obtain ⟨io, iu, ia⟩ := vertexLeft_inflow f b.route hC
-  obtain ⟨r0, r1, r01⟩ := vertexLeft_uvBarPoint_regions_line f b hp hpdf hins hres h4 h9 hξ hv hl hC hq2
+  obtain ⟨r0, r1, r01⟩ := vertexLeft_uvBarPoint_regions_line f b hp hpdf hins hres h4 h9 hξ hv hl hv4 hC hq2
     hq4 hq5 ℓ 0 0
   obtain ⟨N, r0, hn⟩ := r0 (Or.inr rfl)
   have hid : ∀ h L j, (b.lsub h).apply L j = L j := fun h L j => by rw [hl, GE.MomSub.id_apply]
@@ -303,7 +303,7 @@ finite and without `k⁻`; for `T_{0} (T_{0,3} b)` it is `0`, because `A₀ = 0`
 theorem vertexLeft_integral_uvLogCoeff_pair (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
-    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _) (hv4 : b.vsub 4 = GE.MomSub.id _)
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0)
@@ -326,7 +326,7 @@ theorem vertexLeft_integral_uvLogCoeff_pair (f : Fin th.nf) (b : GE.Term (CtGrap
         ((if (1 : ℝ) * (2 * l) < 0 then 1 else 0) - (if (1 : ℝ) * (2 * (l + δ)) < 0 then 1 else 0)) ∧
       uvLogCoeff (GE.uvBarInput T₀₁ u (Function.update ℓ u (l, x)) 0) = 0 := by
     filter_upwards [ae_vertexLeftInner f T₁ o u (ℓ o).1] with l hi
-    have hS := vertexLeft_shellForm_regions f b hp hpdf hins hres h4 h9 hξ hv hl hC hq2 hq4 hq5
+    have hS := vertexLeft_shellForm_regions f b hp hpdf hins hres h4 h9 hξ hv hl hv4 hC hq2 hq4 hq5
       (Function.update ℓ u (l, x))
     simp only [huo, huu] at hS
     obtain ⟨-, ⟨B, w, h1⟩, B₂, hB, h2⟩ := hS ho hi

@@ -329,7 +329,7 @@ theorem preIntegrandD_antiCtQuarkRight_target (f : Fin nf) (k : Kin nf) (hk : k.
   unfold preIntegrandPPT
   simp [show t.pairProj = [.quark 0 1] from hp, hM]
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 4000000 in
 -- Reducing the routed expression and its approximation requires extra unfolding.
 /-- **[R.15a.3.p2m.h38]** The target-only approximation of the left antiquark
 quark-counterterm handbag has zero dim-reg value. -/
@@ -358,7 +358,7 @@ theorem evalD_target_antiCtQuarkLeft (D : DimReg) {th : QCDTheory} (ct : Counter
   intro L η d
   exact preIntegrandD_antiCtQuarkLeft_target f _ rfl R hq _ rfl η d
 
-set_option maxHeartbeats 2500000 in
+set_option maxHeartbeats 6000000 in
 -- Reducing the routed expression and its approximation requires extra unfolding.
 /-- **[R.15a.3.p2m.h39]** The target-only approximation of the right antiquark
 quark-counterterm handbag has zero dim-reg value. -/

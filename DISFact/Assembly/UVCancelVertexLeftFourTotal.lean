@@ -81,7 +81,7 @@ theorem GE.targetFactor_congr_term {nf : ℕ} {Γ : CutGraph nf} (t t' : GE.Term
 theorem vertexLeft_uvLogCoeff_target (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
-    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _) (hv4 : b.vsub 4 = GE.MomSub.id _)
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0)
@@ -104,7 +104,7 @@ theorem vertexLeft_uvLogCoeff_target (f : Fin th.nf) (b : GE.Term (CtGraphs.vert
   have hs := vertexLeft_target_lsub f b hl hC
   have hv' : (vertexLeftT0 f b).vsub 0 = GE.MomSub.id _ :=
     (vertexLeft_region_marks f (.quark 0 1) b).2.2.2.1.trans hv
-  obtain ⟨⟨B, w, N, h1, h2, h3⟩, -⟩ := vertexLeft_shellForm_regions f b hp hpdf hins hres h4 h9 hξ hv hl hC hq2 hq4 hq5
+  obtain ⟨⟨B, w, N, h1, h2, h3⟩, -⟩ := vertexLeft_shellForm_regions f b hp hpdf hins hres h4 h9 hξ hv hl hv4 hC hq2 hq4 hq5
     ℓ' (by rw [hℓ]; exact ho) (by rw [hℓ, hlu]; exact hi)
   subst hP
   have hw : vertexLeftTrace f (GE.pairRegionTerm (.quark 0 1) {0} b) o u ℓ' =
@@ -119,7 +119,7 @@ theorem vertexLeft_uvLogCoeff_target (f : Fin th.nf) (b : GE.Term (CtGraphs.vert
 theorem vertexLeft_uvLogCoeff_pair (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
-    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _) (hv4 : b.vsub 4 = GE.MomSub.id _)
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0)
@@ -134,7 +134,7 @@ theorem vertexLeft_uvLogCoeff_pair (f : Fin th.nf) (b : GE.Term (CtGraphs.vertex
         ((if (1 : ℝ) * (2 * l) < 0 then 1 else 0) -
           (if (1 : ℝ) * (2 * (l + vertexLeftDelta f (vertexLeftT1 f b) o u (ℓ o).1)) < 0 then 1 else 0)) ∧
       uvLogCoeff (GE.uvBarInput (vertexLeftT01 f b) u ℓ' 0) = 0 := by
-  obtain ⟨-, ⟨B, w, h1⟩, B₂, hB, h2⟩ := vertexLeft_shellForm_regions f b hp hpdf hins hres h4 h9 hξ hv hl hC hq2 hq4 hq5
+  obtain ⟨-, ⟨B, w, h1⟩, B₂, hB, h2⟩ := vertexLeft_shellForm_regions f b hp hpdf hins hres h4 h9 hξ hv hl hv4 hC hq2 hq4 hq5
     ℓ' (by rw [hℓ]; exact ho) (by rw [hℓ, hlu]; exact hi)
   rw [vertexLeft_pairNum_eq] at h1 h2
   refine ⟨?_, h2.uvLogCoeff_same hB⟩
@@ -221,7 +221,7 @@ theorem vertexLeft_integral_uvLogCoeff_exact (f : Fin th.nf) (b : GE.Term (CtGra
 theorem vertexLeft_integral_uvLogCoeff_target (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
-    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _) (hv4 : b.vsub 4 = GE.MomSub.id _)
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0)
@@ -236,7 +236,7 @@ theorem vertexLeft_integral_uvLogCoeff_target (f : Fin th.nf) (b : GE.Term (CtGr
     (fun L => (vertexLeft_target_lsub f b hl hC 7 (by simp) L).1) ℓ ho.2.1 rfl
     (by funext n i; fin_cases n <;> simp)
     ((ae_vertexLeftInner f (vertexLeftT1 f b) o u (ℓ o).1).mono fun l hi =>
-      vertexLeft_uvLogCoeff_target f b hp hpdf hins hres h4 h9 hξ hv hl hC hq2 hq4 hq5 (huo l) (huu l) rfl ho hi)
+      vertexLeft_uvLogCoeff_target f b hp hpdf hins hres h4 h9 hξ hv hl hv4 hC hq2 hq4 hq5 (huo l) (huu l) rfl ho hi)
 
 /-- **[R.15a.3.p2.v113l]** The value of [R.15a.3.p2.v105] in units of `c · T_{0} B`. -/
 theorem vertexLeft_pair_value (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
@@ -284,7 +284,7 @@ theorem vertexLeft_pair_value (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft 
 theorem vertexLeft_integral_uvLogCoeff_regions (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
-    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _) (hv4 : b.vsub 4 = GE.MomSub.id _)
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0)
@@ -297,7 +297,7 @@ theorem vertexLeft_integral_uvLogCoeff_regions (f : Fin th.nf) (b : GE.Term (CtG
   have huo : ∀ l : ℝ, Function.update ℓ u (l, x) o = ℓ o := fun l => Function.update_of_ne hC.ne _ _
   have huu : ∀ l : ℝ, (Function.update ℓ u (l, x) u).1 = l := fun l => by rw [Function.update_self]
   have key := (ae_vertexLeftInner f (vertexLeftT1 f b) o u (ℓ o).1).mono fun l hi =>
-    vertexLeft_uvLogCoeff_pair f b hp hpdf hins hres h4 h9 hξ hv hl hC hq2 hq4 hq5 (huo l) (huu l)
+    vertexLeft_uvLogCoeff_pair f b hp hpdf hins hres h4 h9 hξ hv hl hv4 hC hq2 hq4 hq5 (huo l) (huu l)
       (K := vertexLeftPairCoeff f (vertexLeftT1 f b) o u ℓ)
       (by rw [vertexLeftPairCoeff, vertexLeftPairConst_update, vertexLeftPairCoeff]) ho hi
   refine ⟨?_, key.mono fun l h => h.2⟩
@@ -310,7 +310,7 @@ theorem vertexLeft_integral_uvLogCoeff_regions (f : Fin th.nf) (b : GE.Term (CtG
 theorem vertexLeft_integral_uvLogCoeff_total (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
-    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _) (hv4 : b.vsub 4 = GE.MomSub.id _)
     (hh : b.hardPlus = none)
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
@@ -322,16 +322,16 @@ theorem vertexLeft_integral_uvLogCoeff_total (f : Fin th.nf) (b : GE.Term (CtGra
     Integrable (fun l => A b l - A (vertexLeftT0 f b) l - (A (vertexLeftT1 f b) l - A (vertexLeftT01 f b) l)) ∧
       ∫ l, (A b l - A (vertexLeftT0 f b) l - (A (vertexLeftT1 f b) l - A (vertexLeftT01 f b) l)) =
         vertexLeftC f b * (vertexLeftTree f b o u ℓ - vertexLeftTreeHard f (vertexLeftT0 f b) o u ℓ) := by
-  have h := vertexLeft_integral_uvLogCoeff_regions f b hp hpdf hins hres h4 h9 hξ hv hl hC hq2 hq4 hq5 ℓ x ho₁
+  have h := vertexLeft_integral_uvLogCoeff_regions f b hp hpdf hins hres h4 h9 hξ hv hl hv4 hC hq2 hq4 hq5 ℓ x ho₁
   exact LF.integral_four
     (vertexLeft_integral_uvLogCoeff_exact f b hp hpdf hins hres h4 h9 hξ hv hl hh hC hq2 hq4 hq5 ℓ x ho)
-    (vertexLeft_integral_uvLogCoeff_target f b hp hpdf hins hres h4 h9 hξ hv hl hC hq2 hq4 hq5 ℓ x ho₁) h.1 h.2
+    (vertexLeft_integral_uvLogCoeff_target f b hp hpdf hins hres h4 h9 hξ hv hl hv4 hC hq2 hq4 hq5 ℓ x ho₁) h.1 h.2
 
 /-- **[R.15a.3.p2.v113k]** [R.15a.3.p2.v113j] for almost every outer point, for `q⁺, q⁻ ≠ 0` in both kinematics. -/
 theorem vertexLeft_integral_uvLogCoeff_total_ae (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
-    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _) (hv4 : b.vsub 4 = GE.MomSub.id _)
     (hh : b.hardPlus = none)
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
@@ -349,7 +349,7 @@ theorem vertexLeft_integral_uvLogCoeff_total_ae (f : Fin th.nf) (b : GE.Term (Ct
   filter_upwards [ae_vertexLeftOuter f b hC hq7 qp qm,
     ae_vertexLeftOuter f (vertexLeftT1 f b) hC hq7 qp₁ qm₁] with z h1 h2
   have hz : (Function.update ℓ o z) o = z := Function.update_self _ _ _
-  exact (vertexLeft_integral_uvLogCoeff_total f b hp hpdf hins hres h4 h9 hξ hv hl hh hC hq2 hq4 hq5 (Function.update ℓ o z) x
+  exact (vertexLeft_integral_uvLogCoeff_total f b hp hpdf hins hres h4 h9 hξ hv hl hv4 hh hC hq2 hq4 hq5 (Function.update ℓ o z) x
     (by rw [hz]; exact h1) (by rw [hz]; exact h2)).2
 
 end DISFact
