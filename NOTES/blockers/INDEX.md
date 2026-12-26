@@ -76,11 +76,11 @@ B70 | decided (A) | B68 (A) changes the projected current-counterterm hard trace
 B71 | decided (A) | The generic flat current-vertex bridge [R.15c.1.h164] uses the massive projector in momentum mode even for leading-power terms | NOTES/blockers/B71.md
 R13 | work note | R.13 and R.14 PDF renormalization proofs and build checkpoint | NOTES/blockers/R13.md
 B72 | decided (B) | B70 projected closed forms preserve exact target momenta for canonical routes, but arbitrary routes may carry the projected photon through the target | NOTES/blockers/B72.md
-B73 | revisit (B77 C) | R.15c.1 per-term route: H3 allows nonintegrable zero-plus slices and an interior uncut-quark pole in the exact target-gluon term | NOTES/blockers/B73.md
+B73 | revisit (B77 C) | R.15c.1 per-term route: H3 allows nonintegrable zero-plus slices and an interior uncut-quark pole in the exact target-gluon term; both witnesses excluded by the newer H3 clauses (B77, 2026-12-25) | NOTES/blockers/B73.md
 B74 | decided-work-open (A) | P4.h8: pdfChain discards all odd-degree targets at order one, and the projected DIS target gluon entry ignores its K mark | NOTES/blockers/B74.md
-B75 | revisit (B77 C) | R.15c.1 summed route: the 4D target-side residue can vanish under hrem while the d-extended sum retains the pole | NOTES/blockers/B75.md
+B75 | revisit (B77 C) | R.15c.1 summed route: the 4D target-side residue can vanish under hrem while the d-extended sum retains the pole; witness excluded by the H3 clause `spacelike` (B77, 2026-12-25) | NOTES/blockers/B75.md
 B76 | decided (A), implemented | P4.h8: separated Wilson plus from the Fourier measurement and aligned the quark poles; labelled matching blocked by B80 | NOTES/blockers/B76.md
-B77 | revisit (C) | R.15c.1: H3's interior Hölder bound allows the subtracted tree pole to diverge at the zero-plus boundary | NOTES/blockers/B77.md
+B77 | revisit (C) | R.15c.1: H3's interior Hölder bound allows the subtracted tree pole to diverge at the zero-plus boundary; re-examined 2026-12-25: only the quark zero-plus endpoint is left; R.15c.1 looks provable with a power-growth condition (2,450–4,000 lines); check R.15c.3–4 first | NOTES/blockers/B77.md
 B78 | resolved (A) | Both [G.38.E63] premises and the scaleless proof use the actual Wilson plus component | NOTES/blockers/B78.md
 B80 | decided-work-open (A) | P4.h8: Wilson colour ordering and single-cut coordinate changes implemented, full Ward sum open | NOTES/blockers/B80.md
 B81 | decided-work-open (A) | P4.h8: shared side/species order implemented for the three-leg target, full Ward sum open | NOTES/blockers/B81.md
