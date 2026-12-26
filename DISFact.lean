@@ -286,6 +286,9 @@ import DISFact.Assembly.OrderTwoLadderPdfPre
 import DISFact.Assembly.OrderTwoLadderPdf
 import DISFact.Assembly.OrderTwoLadderClass
 import DISFact.Assembly.OrderTwoLadderReduce
+import DISFact.Assembly.OrderTwoLadderExchange
+import DISFact.Assembly.OrderTwoLadderFubini
+import DISFact.Assembly.OrderTwoLadderAmp
 import DISFact.Assembly.OrderTwoLadderValue
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAnti
