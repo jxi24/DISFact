@@ -164,3 +164,15 @@ Estimate, in agent runs of about 60 tool calls (a guess from the k = 1 work, whe
 | h12.a one K gluon, h12.b two K gluons, with h10.c | 4–7 |
 | h15 | 1 |
 | h16 | 0–1 |
+
+### c3: status
+
+[P4.h11.c3] `evalD_ladder_top_eq_pdfLadder` and the class sum [P4.h11.c] `sum_ladder_top_eq_pdfLadder` are in `DISFact/Assembly/OrderTwoLadderSum.lean`.
+The proof does not use plain Fubini on the `l_T` integral. Order of the files (all `DISFact/Assembly/OrderTwoLadder*.lean`):
+
+- `Exchange`, `Fubini`: the kernel `ladKer`, its continued transverse integral `ladPhi`, and `integral_ladKer_exchange` (absolute convergence only for `ladPhi`).
+- `Amp`: `T.CollinearScaling` gives continuity, support and decay of the weights (`ladderAmp_of_H3`).
+- `Flat`, `Point`: Dirac matrix of the rung (`flatMatD_rungLine`, needs `d ≠ 4`) and the two pieces of the DIS chain.
+- `Index`: the two index sums agree (`sum_ladder_assign`).
+- `Pre`, `Dis`, `DisPoint`: pre-integrands of the PDF ladder and of the DIS region term at a point.
+- `Match`, `Integral`: both integrands as `ladK`, and `topValue_eq_pdfValue` at `Re ε < 0`, `‖ε‖ < 1`.

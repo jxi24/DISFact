@@ -165,7 +165,15 @@ theorem gluonTermsD_ends (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : Fin Γ
   have hnb : NoLab [((1 : ℂ), [Atom.vec (cvec (⟨1, 0, 0⟩ : LC))])] := by
     simp [NoLab, labelCount, Atom.hasLabel]
   have hk := noLab_momLine t H h (t.propMom h H.loops)
-  have hk' := noLab_fsmul (-1) hk
+  have hw : NoLab (vtxLine t H h) := by
+    intro s hs a
+    simp only [vtxLine, List.mem_cons, List.not_mem_nil, or_false] at hs
+    rcases hs with rfl | rfl <;> simp [labelCount, Atom.hasLabel]
+  have hw' : NoLab (vtxLineRev t H (Γ.g.pair h)) := by
+    refine noLab_fsmul (-1) ?_
+    intro s hs a
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
+    rcases hs with rfl | rfl <;> simp [labelCount, Atom.hasLabel]
   intro x hx
   unfold gluonTermsD at hx
   dsimp only at hx
@@ -174,8 +182,8 @@ theorem gluonTermsD_ends (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : Fin Γ
     rcases hx with rfl | rfl | rfl <;>
     first
     | exact Or.inl ⟨rfl, rfl⟩
-    | exact Or.inr ⟨_, _, rfl, rfl, hk, hn⟩
-    | exact Or.inr ⟨_, _, rfl, rfl, hn, hk'⟩
+    | exact Or.inr ⟨_, _, rfl, rfl, hw, hn⟩
+    | exact Or.inr ⟨_, _, rfl, rfl, hn, hw'⟩
     | exact Or.inr ⟨_, _, rfl, rfl, hn, hnb⟩
     | exact Or.inr ⟨_, _, rfl, rfl, hnb, hn⟩
     | exact Or.inr ⟨_, _, rfl, rfl, hk, hk⟩

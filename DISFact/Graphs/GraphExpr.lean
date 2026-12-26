@@ -2338,7 +2338,11 @@ Unmarked virtual line: the covariant propagator `−i (g − (1 − ξ) k_μ k_�
 Old → new (B89 option (A), project lead 2026-12-22):
 `gluonPropNum g left ξ (cvec k) (basisSlot μ) (basisSlot ν) / den` (gauge term `k^μ k^ν/k²`, no iη) →
 `sideConj left (−i) * (g (basisSlot μ) (basisSlot ν) − (1 − ξ) * (cvec k μ * cvec k ν) / den) / den`
-(covariant components, B31 (a); iη in the gauge term, B86). Unchanged at `ξ = 1`. -/
+(covariant components, B31 (a); iη in the gauge term, B86). Unchanged at `ξ = 1`.
+Old → new (B133 (A), project lead 2026-12-26): on a line with a K-gluon mark at the half-edge `hH`, the
+momentum in `k^μ n^ν/(n·k)` is `t.vertexMom hH ℓ` [GE.12b], the momentum the hard vertex sees, as in
+[GE.E24m]; old: `t.propMom` of the line (`−k` with `k = t.propMom h ℓ` for a mark at `pair h`). The
+propagator denominator stays on `t.propMom`. Equal where both see the same momentum [GE.E10b.h1]. -/
 noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h : Fin Γ.g.nH)
     (μ ν : Fin 4) : ℂ :=
   let h' := Γ.g.pair h
@@ -2346,28 +2350,77 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
   let cut : Bool := Canon.isCut Γ h
   let left : Bool := Γ.side (Γ.g.vtx h)
   let k : LC := t.propMom h ℓ
+  let kH : LC := t.vertexMom h ℓ
+  let kH' : LC := t.vertexMom h' ℓ
   if tgt then (if μ = ν then 1 else 0)
   else if cut then
     match t.gnum h, t.gnum h' with
-    | .kGluon, _ => -((cvec k μ * cvec wilsonDir ν) / (LC.dot wilsonDir k : ℂ))
+    | .kGluon, _ => -((cvec kH μ * cvec wilsonDir ν) / (LC.dot wilsonDir kH : ℂ))
     | _, .kGluon =>
-      -((cvec wilsonDir μ * cvec (lcNeg k) ν) / (LC.dot wilsonDir (lcNeg k) : ℂ))
+      -((cvec wilsonDir μ * cvec kH' ν) / (LC.dot wilsonDir kH' : ℂ))
     | _, _ => if μ = ν then -DiracModel4.η μ else 0
   else
     let den := Model.SM.feynmanDenom left (LC.dot k k : ℂ) η
     let n : LC := wilsonDir
     match t.gnum h, t.gnum h' with
     | .kGluon, _ =>
-      Chain.sideConj left (-Complex.I) * ((cvec k μ * cvec n ν) / (LC.dot n k : ℂ)) / den
+      Chain.sideConj left (-Complex.I) * ((cvec kH μ * cvec n ν) / (LC.dot n kH : ℂ)) / den
     | _, .kGluon =>
-      Chain.sideConj left (-Complex.I) * ((cvec n μ * cvec (lcNeg k) ν) / (LC.dot n (lcNeg k) : ℂ)) /
-        den
+      Chain.sideConj left (-Complex.I) * ((cvec n μ * cvec kH' ν) / (LC.dot n kH' : ℂ)) / den
     | .transverse, _ | _, .transverse =>
       Chain.sideConj left (-Complex.I) * (if μ = ν ∧ (μ = 1 ∨ μ = 2) then -1 else 0) / den
     | _, _ =>
       Chain.sideConj left (-Complex.I) *
         (DiracModel4.g (Chain.basisSlot μ) (Chain.basisSlot ν) -
           (1 - (t.kin.gaugeParam : ℂ)) * (cvec k μ * cvec k ν) / den) / den
+
+/-- **[GE.E10b.h0]** The momentum of the reversed half-edge is the negative one. -/
+theorem lineMomentum_rev (R : MomentumRouting Γ) (q : LC) (h : Fin Γ.g.nH) (ℓ : FullLoop Γ) :
+    lineMomentum R q (Γ.g.pair h) ℓ = lcNeg (lineMomentum R q h ℓ) := by
+  simp only [lineMomentum, lcAdd, zlin, lcZsmul, lcNeg, R.pair_loop, R.pair_q, Pi.neg_apply,
+    Int.cast_neg, neg_mul, neg_smul, Finset.sum_neg_distrib, neg_add]
+
+/-- **[GE.E10b.h0]** The hard end at `pair h` sees minus the propagator momentum of `h` where the
+substitutions of the vertex and of the line agree. -/
+theorem Term.vertexMom_rev_eq (t : Term Γ) (h : Fin Γ.g.nH)
+    (hv : t.vsub (Γ.g.vtx (Γ.g.pair h)) = t.lsub h) (ℓ : FullLoop Γ) :
+    t.vertexMom (Γ.g.pair h) ℓ = lcNeg (t.propMom h ℓ) := by
+  simp only [Term.vertexMom, Term.propMom, hv, lineMomentum_rev]
+
+/-- **[GE.E10b.h1]** Where each K-marked end sees the momentum of the line, the gluon numerator
+[GE.E10b] is the one before B133 (A), with `t.propMom` in all places. -/
+theorem gluonLineNum_eq_propMom (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h : Fin Γ.g.nH)
+    (hv : t.gnum h = .kGluon → t.vsub (Γ.g.vtx h) = t.lsub h)
+    (hv' : t.gnum (Γ.g.pair h) = .kGluon → t.vsub (Γ.g.vtx (Γ.g.pair h)) = t.lsub h)
+    (μ ν : Fin 4) :
+    gluonLineNum t ℓ η h μ ν =
+      let k : LC := t.propMom h ℓ
+      let left : Bool := Γ.side (Γ.g.vtx h)
+      let s : ℂ := Chain.sideConj left (-Complex.I)
+      let den := Model.SM.feynmanDenom left (LC.dot k k : ℂ) η
+      if Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target then
+        (if μ = ν then 1 else 0)
+      else if Canon.isCut Γ h then
+        match t.gnum h, t.gnum (Γ.g.pair h) with
+        | .kGluon, _ => -((cvec k μ * cvec wilsonDir ν) / (LC.dot wilsonDir k : ℂ))
+        | _, .kGluon =>
+          -((cvec wilsonDir μ * cvec (lcNeg k) ν) / (LC.dot wilsonDir (lcNeg k) : ℂ))
+        | _, _ => if μ = ν then -DiracModel4.η μ else 0
+      else
+        match t.gnum h, t.gnum (Γ.g.pair h) with
+        | .kGluon, _ => s * ((cvec k μ * cvec wilsonDir ν) / (LC.dot wilsonDir k : ℂ)) / den
+        | _, .kGluon =>
+          s * ((cvec wilsonDir μ * cvec (lcNeg k) ν) / (LC.dot wilsonDir (lcNeg k) : ℂ)) / den
+        | .transverse, _ | _, .transverse =>
+          s * (if μ = ν ∧ (μ = 1 ∨ μ = 2) then -1 else 0) / den
+        | _, _ => s * (DiracModel4.g (Chain.basisSlot μ) (Chain.basisSlot ν) -
+            (1 - (t.kin.gaugeParam : ℂ)) * (cvec k μ * cvec k ν) / den) / den := by
+  have e := fun hg => t.vertexMom_eq_propMom h (hv hg) ℓ
+  have e' := fun hg => t.vertexMom_rev_eq h (hv' hg) ℓ
+  unfold gluonLineNum
+  rcases h1 : t.gnum h <;> rcases h2 : t.gnum (Γ.g.pair h) <;>
+    simp only [h1, h2, reduceCtorEq, false_implies, true_implies] at e e' <;>
+    simp only [h1, h2, e, e']
 
 /-- **[GE.E32d]** The operator-side half-edge of a Wilson-line segment. -/
 def eikNearEnd (h : Fin Γ.g.nH) : Fin Γ.g.nH := if eikNear h then h else Γ.g.pair h
@@ -3589,6 +3642,35 @@ noncomputable def momLine (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) (v 
     List (Chain.FTerm (Fin 4 → ℂ)) :=
   [(1, [Chain.Atom.vec (cvec v)]), (ltCoeff t H.dir h, [Chain.Atom.lT])]
 
+/-- **[GE.E21e] Coefficient of the regulated transverse momentum at a vertex:** [GE.E21a] for the
+momentum [GE.12b] that the vertex at `vtx h` sees on its half-edge `h`. It is `0` when the vertex
+momentum has no transverse part, e.g. for the collinear projection [RG.11.d5] (B133 (A), project lead
+2026-12-26). -/
+noncomputable def vtxLtCoeff (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH) : ℂ :=
+  let e : FullLoop Γ := fun k => ⟨0, 0, ((dir k : ℤ) : ℝ) • EuclideanSpace.single 0 1⟩
+  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
+  (((t.vertexMom h e).perp 0 - (t.vertexMom h z).perp 0 : ℝ) : ℂ)
+
+/-- **[GE.E21e]** The two regulated coefficients agree where the vertex and the line have the same
+momentum substitution. -/
+theorem vtxLtCoeff_eq_ltCoeff (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH)
+    (hv : t.vsub (Γ.g.vtx h) = t.lsub h) : vtxLtCoeff t dir h = ltCoeff t dir h := by
+  simp only [vtxLtCoeff, ltCoeff, Term.vertexMom_eq_propMom t h hv]
+
+/-- **[GE.E21f] Slashed vertex momentum as a flat line:** `k̸ + c l̸_T` with `k = t.vertexMom h` [GE.12b]
+and `c` its regulated coefficient [GE.E21e] (B133 (A), project lead 2026-12-26). -/
+noncomputable def vtxLine (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  [(1, [Chain.Atom.vec (cvec (t.vertexMom h H.loops))]), (vtxLtCoeff t H.dir h, [Chain.Atom.lT])]
+
+/-- **[GE.E21f] The same slash written as `−(−k̸ − c l̸_T)`** (`k`, `c` as in `vtxLine`). A K-gluon mark
+at the far end `pair h` of the representative `h` uses this form, so that the flat line is literally
+that of `−k̸` with `k` the momentum of `h` when nothing is projected (B133 (A)). -/
+noncomputable def vtxLineRev (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  fsmul (-1) [(1, [Chain.Atom.vec (cvec (lcNeg (t.vertexMom h H.loops)))]),
+    (-vtxLtCoeff t H.dir h, [Chain.Atom.lT])]
+
 /-- **[GE.E21c] Squared momentum** of the line of `h` in `d` dimensions:
 `p_phys² + c² l_reg²`. -/
 noncomputable def sqD (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) : ℂ :=
@@ -3649,7 +3731,12 @@ inductive GEnd
 * transverse: `s · g_T^{μν}` with `g_T = g − n n̄ − n̄ n` (`n = (0, 1, 0_T)`, `n̄ = (1, 0, 0_T)`);
 * Feynman or covariant: `s · (g^{μν} − (1 − ξ) k^μ k^ν/(k² ± iη))` (`gluonPropNum`); iη in the
   gauge term too (project lead 2026-12-21, B86; old: `−(1 − ξ) k^μ k^ν/k²` with `sqD`, no iη, so the
-  `l⁻` integrand had a non-integrable real-axis pole at `ξ ≠ 1`). -/
+  `l⁻` integrand had a non-integrable real-axis pole at `ξ ≠ 1`).
+* Old → new (B133 (A), project lead 2026-12-26): with a K-gluon mark at the half-edge `hH`, the
+  slash and `n·k` take `t.vertexMom hH` and its regulated coefficient [GE.E21e], the momentum the hard
+  vertex sees, as [GE.E24m]; old: `t.propMom h` and [GE.E21a], with `−k` for a mark at `pair h`. The
+  propagator denominator stays on `t.propMom` [GE.E21c]. Equal where nothing is projected
+  differently at the vertex and on the line [GE.E23a.h1]. -/
 noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : Fin Γ.g.nH) :
     List (ℂ × GEnd × GEnd) :=
   let h' := Γ.g.pair h
@@ -3663,18 +3750,74 @@ noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : F
   let s : ℂ := Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left (sqD t H h) η
   if Canon.isCut Γ h then
     match t.gnum h, t.gnum h' with
-    | .kGluon, _ => [(-(1 / (LC.dot n k : ℂ)), .lin kl, ln)]
-    | _, .kGluon => [(-(1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+    | .kGluon, _ => [(-(1 / (LC.dot n (t.vertexMom h H.loops) : ℂ)), .lin (vtxLine t H h), ln)]
+    | _, .kGluon =>
+      [(-(1 / (LC.dot n (t.vertexMom h' H.loops) : ℂ)), ln, .lin (vtxLineRev t H h'))]
     | _, _ => [(-1, .label, .label)]
   else match t.gnum h, t.gnum h' with
-    | .kGluon, _ => [(s * (1 / (LC.dot n k : ℂ)), .lin kl, ln)]
-    | _, .kGluon => [(s * (1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+    | .kGluon, _ =>
+      [(s * (1 / (LC.dot n (t.vertexMom h H.loops) : ℂ)), .lin (vtxLine t H h), ln)]
+    | _, .kGluon =>
+      [(s * (1 / (LC.dot n (t.vertexMom h' H.loops) : ℂ)), ln, .lin (vtxLineRev t H h'))]
     | .transverse, _ | _, .transverse =>
       [(s, .label, .label), (-s, ln, lnb), (-s, lnb, ln)]
     | _, _ =>
       [(s, .label, .label),
         (s * (-(1 - (t.kin.gaugeParam : ℂ))) / Model.SM.feynmanDenom left (sqD t H h) η,
           .lin kl, .lin kl)]
+
+/-- **[GE.E23a.h0]** The reversed vertex line is `−k̸` of the line of `h` where the substitutions of
+the vertex at `pair h` and of the line agree. -/
+theorem vtxLineRev_eq (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH)
+    (hv : t.vsub (Γ.g.vtx (Γ.g.pair h)) = t.lsub h) :
+    vtxLineRev t H (Γ.g.pair h) = fsmul (-1) (momLine t H h (t.propMom h H.loops)) := by
+  have hc : vtxLtCoeff t H.dir (Γ.g.pair h) = -ltCoeff t H.dir h := by
+    simp only [vtxLtCoeff, ltCoeff, t.vertexMom_rev_eq h hv, lcNeg, PiLp.neg_apply]
+    push_cast
+    ring
+  have hn : ∀ k : LC, lcNeg (lcNeg k) = k := fun k => by cases k; simp [lcNeg]
+  simp only [vtxLineRev, momLine, hc, neg_neg, t.vertexMom_rev_eq h hv, hn]
+
+/-- **[GE.E23a.h0]** The vertex line is the line slash where the two substitutions agree. -/
+theorem vtxLine_eq (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH)
+    (hv : t.vsub (Γ.g.vtx h) = t.lsub h) :
+    vtxLine t H h = momLine t H h (t.propMom h H.loops) := by
+  simp only [vtxLine, momLine, vtxLtCoeff_eq_ltCoeff t H.dir h hv, t.vertexMom_eq_propMom h hv]
+
+/-- **[GE.E23a.h1]** Where each K-marked end sees the momentum of the line, the gluon terms [GE.E23a]
+are the ones before B133 (A), with `t.propMom` and [GE.E21a] in all places. -/
+theorem gluonTermsD_eq_propMom (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : Fin Γ.g.nH)
+    (hv : t.gnum h = .kGluon → t.vsub (Γ.g.vtx h) = t.lsub h)
+    (hv' : t.gnum (Γ.g.pair h) = .kGluon → t.vsub (Γ.g.vtx (Γ.g.pair h)) = t.lsub h) :
+    gluonTermsD t H η h =
+      let left : Bool := Γ.side (Γ.g.vtx h)
+      let k : LC := t.propMom h H.loops
+      let kl : List (Chain.FTerm (Fin 4 → ℂ)) := momLine t H h k
+      let n : LC := wilsonDir
+      let ln : GEnd := .lin [(1, [Chain.Atom.vec (cvec n)])]
+      let lnb : GEnd := .lin [(1, [Chain.Atom.vec (cvec ⟨1, 0, 0⟩)])]
+      let s : ℂ := Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left (sqD t H h) η
+      if Canon.isCut Γ h then
+        match t.gnum h, t.gnum (Γ.g.pair h) with
+        | .kGluon, _ => [(-(1 / (LC.dot n k : ℂ)), .lin kl, ln)]
+        | _, .kGluon => [(-(1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+        | _, _ => [(-1, .label, .label)]
+      else match t.gnum h, t.gnum (Γ.g.pair h) with
+        | .kGluon, _ => [(s * (1 / (LC.dot n k : ℂ)), .lin kl, ln)]
+        | _, .kGluon => [(s * (1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+        | .transverse, _ | _, .transverse =>
+          [(s, .label, .label), (-s, ln, lnb), (-s, lnb, ln)]
+        | _, _ => [(s, .label, .label),
+            (s * (-(1 - (t.kin.gaugeParam : ℂ))) / Model.SM.feynmanDenom left (sqD t H h) η,
+              .lin kl, .lin kl)] := by
+  have e := fun hg => t.vertexMom_eq_propMom h (hv hg) H.loops
+  have e' := fun hg => t.vertexMom_rev_eq h (hv' hg) H.loops
+  have l := fun hg => vtxLine_eq t H h (hv hg)
+  have l' := fun hg => vtxLineRev_eq t H h (hv' hg)
+  unfold gluonTermsD
+  rcases h1 : t.gnum h <;> rcases h2 : t.gnum (Γ.g.pair h) <;>
+    simp only [h1, h2, reduceCtorEq, false_implies, true_implies] at e e' l l' <;>
+    simp only [h1, h2, e, e', l, l']
 
 /-- **[GE.E23b] Projector split** of the `d`-dimensional photon weight [GE.E7]:
 `w_i = a_i (−g_{ρρ'}) + b_i P_ρ P_{ρ'}`, returned as `(a_i, b_i)`. -/

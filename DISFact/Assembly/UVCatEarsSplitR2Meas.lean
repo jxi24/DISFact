@@ -517,6 +517,23 @@ theorem momLine (S : MSplit t H η c) (h : Fin Γ.g.nH) {v : X → LC} (hv : MLC
   simp only [GE.momLine, S.dir]
   rfl
 
+/-- **[R.15a.3.E.h2y13at]** The slashed vertex momentum [GE.E21f] of a K-marked hard end. -/
+theorem vtxLine (S : MSplit t H η c) (h : Fin Γ.g.nH) : MShape fun x => GE.vtxLine t (H x) h := by
+  refine ⟨[(⟨fun _ => 1, measurable_const⟩, [.vec ⟨fun x => GE.cvec (t.vertexMom h (H x).loops),
+    (S.vert h).cvec⟩]), (⟨fun _ => vtxLtCoeff t c h, measurable_const⟩, [.lT])], fun x => ?_⟩
+  simp only [GE.vtxLine, S.dir]
+  rfl
+
+/-- **[R.15a.3.E.h2y13at]** The reversed form [GE.E21f] of the slashed vertex momentum. -/
+theorem vtxLineRev (S : MSplit t H η c) (h : Fin Γ.g.nH) :
+    MShape fun x => GE.vtxLineRev t (H x) h := by
+  refine MShape.fsmul (measurable_const (a := (-1 : ℂ))) ?_
+  refine ⟨[(⟨fun _ => 1, measurable_const⟩, [.vec
+    ⟨fun x => GE.cvec (lcNeg (t.vertexMom h (H x).loops)), (S.vert h).neg.cvec⟩]),
+    (⟨fun _ => -vtxLtCoeff t c h, measurable_const⟩, [.lT])], fun x => ?_⟩
+  simp only [S.dir]
+  rfl
+
 /-- **[R.15a.3.E.h2y13at]** -/
 theorem denom (S : MSplit t H η c) (left : Bool) (h : Fin Γ.g.nH) :
     Measurable fun x => Model.SM.feynmanDenom left (sqD t (H x) h) (η x) := by
@@ -602,10 +619,16 @@ theorem MEnd.vec (v : Fin 4 → ℂ) : MEnd fun _ : X => GEnd.lin [(1, [Chain.At
 theorem gluonTermsD (S : MSplit t H η c) (h : Fin Γ.g.nH) :
     ∃ G : List (MGl X), ∀ x, GE.gluonTermsD t (H x) (η x) h = G.map fun e => e.1 x := by
   have hk := S.prop h
-  have kl := MEnd.lin (S.momLine h hk)
-  have kl' := MEnd.lin (MShape.fsmul (measurable_const (a := (-1 : ℂ))) (S.momLine h hk))
-  have hn := hk.one_div_dot wilsonDir
-  have hn' := hk.neg.one_div_dot wilsonDir
+  have kl : MEnd fun x => match t.gnum h with
+      | .kGluon => GEnd.lin (GE.vtxLine t (H x) h)
+      | _ => GEnd.lin (GE.momLine t (H x) h (t.propMom h (H x).loops)) := by
+    rcases t.gnum h with _ | _ | _
+    · exact MEnd.lin (S.momLine h hk)
+    · exact MEnd.lin (S.vtxLine h)
+    · exact MEnd.lin (S.momLine h hk)
+  have kl' := MEnd.lin (S.vtxLineRev (Γ.g.pair h))
+  have hn := (S.vert h).one_div_dot wilsonDir
+  have hn' := (S.vert (Γ.g.pair h)).one_div_dot wilsonDir
   have hd := S.denom (Γ.side (Γ.g.vtx h)) h
   have hs := hd.const_div (Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I))
   have G := gluonTerms_aux (Canon.isCut Γ h = true) (t.gnum h) (t.gnum (Γ.g.pair h))

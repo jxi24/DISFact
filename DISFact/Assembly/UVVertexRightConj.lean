@@ -54,8 +54,8 @@ theorem antiPre_pair (f : Fin th.nf) (t : Term (vertexLeftQ true f)) (m : Term (
     AntiPre t m u := by
   subst hm
   intro L η
-  obtain ⟨e, he⟩ := vertexLeft_gluonTermsD_kGluon f (antiMirror f t).factorTerm (mirrorSplit ⟨Pi.single u 1, L, 0, true⟩) η h4 h9
-  exact antiVertexLeft_preIntegrandD_pair f t hp hpdf _ η _ _ _ hins hres h8 h6
+  obtain ⟨e, k, x, he⟩ := vertexLeft_gluonTermsD_kGluon_vtx f (antiMirror f t).factorTerm (mirrorSplit ⟨Pi.single u 1, L, 0, true⟩) η h4 h9
+  exact antiVertexLeft_preIntegrandD_pair_lin f t hp hpdf _ η _ _ _ _ hins hres h8 h6
     (ltCoeff_zero_of_apply t.factorTerm _ 5 h5) (ltCoeff_zero_of_apply t.factorTerm _ 7 h7) he
 
 /-- **[R.15a.3.p2.v250d]** From the pre-integrands and the hard one-cut values to [R.15a.3.p2.v250]. -/
@@ -76,7 +76,7 @@ theorem antiVertexLeft_same (f : Fin th.nf) (b : Term (vertexLeftQ true f)) (H :
     LeftSame b (antiMirror f b) u ∧ LeftSame (pairRegionTerm (.quark 0 1) {0} b) (vertexLeftT0 f (antiMirror f b)) u ∧
       LeftSame (pairRegionTerm (.quark 2 1) {0, 3} b) (vertexLeftT1 f (antiMirror f b)) u ∧
       LeftSame (pairRegionTerm (.quark 0 1) {0} (pairRegionTerm (.quark 2 1) {0, 3} b)) (vertexLeftT01 f (antiMirror f b)) u := by
-  obtain ⟨hp, hpdf, hins, hres, h4, h9, hξ, -, hl, hh⟩ := H
+  obtain ⟨hp, hpdf, hins, hres, h4, h9, hξ, -, -, hl, hh⟩ := H
   have hC' := centre_antiMirror hC
   have c := vertexLeftQ_oneCut true f b hC
   have c' := vertexLeftQ_oneCut false f (antiMirror f b) hC'

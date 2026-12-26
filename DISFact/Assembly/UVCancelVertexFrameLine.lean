@@ -427,4 +427,38 @@ theorem vertexLeftS1_line (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
   simp only [hI]
   ring
 
+/-- **[R.15a.3.p2.v97d] Numerator over denominators for `T_{0,3} b`, `T_{0} T_{0,3} b`:** at the
+hard momenta
+`p₇ = (0, Q, 0)`, `p₅ = (−y, Q, 0)`, `p₄ = (y, l⁻, w)` (`p₇⁺ = p₄⁺ + p₅⁺` at vertex `4`), `P̂ = (p, 0,
+0)`, `p₂⁺ = k⁺ − y`, the
+scalar [R.15a.3.p3.h5zz17] with the K-gluon coefficient is a polynomial of degree one over the three
+denominators, for `y ≠ 0`: `1/y` cancels. The momenta photon term does not contribute. For the slash of any
+momentum with plus component `y` (B133 (A)). -/
+theorem vertexLeftS1_line_vtx (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d : ℂ) (ab : ℂ × ℂ) {Q y l p kp : ℝ}
+    {w : EuclideanSpace ℝ (Fin 2)} (hy : y ≠ 0) (h7 : t.propMom 7 H.loops = ⟨0, Q, 0⟩)
+    (h5 : t.propMom 5 H.loops = ⟨-y, Q, 0⟩)
+    (h2 : (t.propMom 2 H.loops).plus = kp - y) (hP : t.kin.projectorP = ⟨p, 0, 0⟩) :
+    vertexLeftS1 f t H η d (Chain.sideConj true (-Complex.I) /
+          Model.SM.feynmanDenom true (GE.sqD t H 4) η *
+          (1 / (LC.dot wilsonDir (GE.lcNeg ⟨y, l, w⟩) : ℂ)))
+        ⟨y, l, w⟩ ab =
+      64 * Real.pi ^ 2 * (t.kin.charge f : ℂ) ^ 2 * Complex.I * (ab.1 * (2 - d)) * Q ^ 2 *
+          ((kp : ℂ) - y) /
+        (Model.SM.feynmanDenom true (GE.sqD t H 4) η * Model.SM.feynmanDenom true (GE.sqD t H 5) η *
+          Model.SM.feynmanDenom true (GE.sqD t H 2) η) := by
+  have hyc : (y : ℂ) ≠ 0 := by exact_mod_cast hy
+  obtain ⟨e1, e2⟩ := vertexLeft_pair_traces d Q y l p w
+  have hn : LC.dot wilsonDir (GE.lcNeg ⟨y, l, w⟩) = -y := by
+    rw [LC.dot_wilsonDir_left]; simp [GE.lcNeg]
+  rw [vertexLeftS1_eq, hn, LC.dot_wilsonDir_left, h2, h7, h5, hP, e1, e2]
+  simp only [Chain.sideConj, ite_true, div_eq_mul_inv, mul_inv, one_mul]
+  push_cast
+  field_simp
+  have hI : Complex.I ^ 6 = -1 := by
+    rw [show (6 : ℕ) = 4 + 2 from rfl, pow_add, Complex.I_pow_four, one_mul, Complex.I_sq]
+  ring_nf
+  simp only [hI]
+  ring
+
 end DISFact

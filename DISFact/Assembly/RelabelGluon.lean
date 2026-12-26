@@ -41,8 +41,14 @@ theorem gluonTermsD_unrelabel_term (t : Term (Γ.relabel σV σH))
   have g1 : t.gnum (σH h) = t.unrelabel.gnum h := rfl
   have g2 : t.gnum (σH (Γ.g.pair h)) = t.unrelabel.gnum (Γ.g.pair h) := rfl
   have hk : t.kin = t.unrelabel.kin := rfl
-  simp only [gluonTermsD, h1, relabel_vtx, relabel_side, isCut_relabel, sqD, momLine, hp, hl, g1,
-    g2, hk]
+  have hv : ∀ a L, t.vertexMom (σH a) L = t.unrelabel.vertexMom a L := fun a L => by
+    simp only [Term.vertexMom, relabel_vtx]
+    rfl
+  have hw : ∀ a, vtxLtCoeff t H.dir (σH a) = vtxLtCoeff t.unrelabel H.dir a := fun a => by
+    simp only [vtxLtCoeff, hv]
+    rfl
+  simp only [gluonTermsD, h1, relabel_vtx, relabel_side, isCut_relabel, sqD, momLine, vtxLine,
+    vtxLineRev, hp, hl, hv, hw, g1, g2, hk]
 
 /-- **[R.15a.3.p2.v59j]** The quark line [GE.E22] of any term without residue rules transports. -/
 theorem quarkLineD_unrelabel_term (t : Term (Γ.relabel σV σH)) (hres : ∀ h, t.res h = none)
@@ -145,8 +151,9 @@ theorem gluonTermsD_refl (e : Equiv.Perm ℕ) (u : Term Γ) (H : HardSplit Γ) (
     (h : Fin Γ.g.nH) (ht : ∀ h, u.gnum h ≠ .transverse) :
     List.Forall₂ (EntRel e) (gluonTermsD u H η h) (gluonTermsD u H η h) := by
   have hm := FRel.mom e (cvec (u.propMom h H.loops)) (ltCoeff u H.dir h)
-  have hm' : FRel e 1 (fsmul (-1) (momLine u H h (u.propMom h H.loops)))
-      (fsmul (-1) (momLine u H h (u.propMom h H.loops))) := FRel.refl _ (by simp [fsmul, momLine])
+  have hw : FRel e 1 (vtxLine u H h) (vtxLine u H h) := FRel.refl _ (by simp [vtxLine])
+  have hw' : FRel e 1 (vtxLineRev u H (Γ.g.pair h)) (vtxLineRev u H (Γ.g.pair h)) :=
+    FRel.refl _ (by simp [fsmul, vtxLineRev])
   have hv := FRel.vec e 1 (cvec wilsonDir)
   have h1 := ht h
   have h2 := ht (Γ.g.pair h)
@@ -158,8 +165,8 @@ theorem gluonTermsD_refl (e : Equiv.Perm ℕ) (u : Term Γ) (H : HardSplit Γ) (
     | exact absurd g2 h2
     | (dsimp only; split_ifs <;>
         first
-        | exact .cons ⟨1, .inl rfl, rfl, hm, hv⟩ .nil
-        | exact .cons ⟨1, .inl rfl, rfl, hv, hm'⟩ .nil
+        | exact .cons ⟨1, .inl rfl, rfl, hw, hv⟩ .nil
+        | exact .cons ⟨1, .inl rfl, rfl, hv, hw'⟩ .nil
         | exact .cons ⟨1, .inl rfl, rfl, rfl, rfl⟩ .nil
         | exact .cons ⟨1, .inl rfl, rfl, rfl, rfl⟩ (.cons ⟨1, .inl rfl, rfl, hm, hm⟩ .nil))
 
@@ -173,8 +180,13 @@ theorem gluonTermsD_pair (e : Equiv.Perm ℕ) (u : Term Γ) (H : HardSplit Γ) (
     List.Forall₂ (EntRel e) (gluonTermsD u H η h)
       ((gluonTermsD u H η (Γ.g.pair h)).map swapEnds) := by
   have hm1 := FRel.mom_neg e (cvec (u.propMom h H.loops)) (ltCoeff u H.dir h)
-  have hm2 := FRel.mom_neg_neg e (cvec (u.propMom h H.loops)) (ltCoeff u H.dir h)
-  have hm3 := FRel.neg_mom_neg e (cvec (u.propMom h H.loops)) (ltCoeff u H.dir h)
+  have hm2 : FRel e 1 (vtxLine u H h) (vtxLineRev u H h) := by
+    simpa only [vtxLine, vtxLineRev, cvec_lcNeg_eq] using
+      FRel.mom_neg_neg e (cvec (u.vertexMom h H.loops)) (vtxLtCoeff u H.dir h)
+  have hm3 : FRel e 1 (vtxLineRev u H (Γ.g.pair h)) (vtxLine u H (Γ.g.pair h)) := by
+    simpa only [vtxLine, vtxLineRev, cvec_lcNeg_eq, neg_neg] using
+      FRel.neg_mom_neg e (-cvec (u.vertexMom (Γ.g.pair h) H.loops))
+        (-vtxLtCoeff u H.dir (Γ.g.pair h))
   have hv := FRel.vec e 1 (cvec wilsonDir)
   have h1 := ht h
   have h2 := ht (Γ.g.pair h)
