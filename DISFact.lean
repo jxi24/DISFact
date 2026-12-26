@@ -227,6 +227,9 @@ import DISFact.Assembly.HardKernelRegionRealJump
 import DISFact.Assembly.HardKernelVertexRelabel
 import DISFact.Assembly.HardKernelVertexAgree
 import DISFact.Assembly.HardKernelOneCut
+import DISFact.Assembly.HardKernelRegionCt
+import DISFact.Assembly.HardKernelRegionLim
+import DISFact.Assembly.HardKernelRegionLimReal
 import DISFact.Assembly.OrderOneCutRouting
 import DISFact.Assembly.OrderOneMatch
 import DISFact.Assembly.OrderOneRelabel

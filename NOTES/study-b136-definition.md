@@ -1,12 +1,13 @@
 # B136, option (A): exact definition of [GE.E29n] and numerical test (2026-12-26)
 
-Status: proposal, not implemented, no Lean file changed. The Lean text below has **not been compiled**.
+Status: **exact text of section 2 approved by the project lead 2026-12-26 and implemented** on `lead/b136-convergent-real-cuts`.
+Sections 1–7 are the proposal as approved. "This branch" in them, and the files `HardKernelRegion*.lean`, mean `agent-real-region`.
 Labels: **[L]** proved in Lean, **[S]** `scripts/b136_jump_check.py` (30 s, exit 0), **[D]** read off the definitions, **[P]** paper argument.
 
 ## 1. Result
 - (A) works for the four real graphs: with a density that jumps at `ξ = 1` the region term converges to the partonic kernel [S].
 - The new branch is taken for exactly one kind of term in scope: `T_{T}` alone, real cut. There `l_T` is bounded, so nothing is UV divergent [P].
-- No statement on `main` changes or becomes false. Four proofs need a new case or one more rewrite; one on this branch needs its definition changed (section 5).
+- No statement on `main` changes or becomes false. Four proofs need a new case or one more rewrite; one on `agent-real-region` needs its definition changed (section 5).
 - One exception outside the scope of the evaluator: the gluon channel (section 3).
 
 ## 2. Proposed text
@@ -85,7 +86,7 @@ The 12 files with `hardValueOne`:
 | `OrderTwoLadderTop` | `ladderTerm_hardValueOne` | true; proof: condition false by `TwoCut.lq = 0` |
 | `HardKernelVertexRegionValue`, `…Gen` | `hardValueOne_eq` | true; proof: condition false by `OneCutLoop.lq = 0` |
 | `HardKernelVertexRegionLimit` | uses the previous one | true, unchanged |
-| `HardKernelRegionRealForm` (this branch only) | `hardValueOne_eq` | **false as it stands** for a density that is not admissible |
+| `HardKernelRegionRealForm` (on `agent-real-region` only) | `hardValueOne_eq` | **false as it stands** for a density that is not admissible |
 
 - For the last row, `regionInner` [P4.h13.reg.b.d10] has to use `lebesgueDR`. Then the text of `hardValueOne_eq` stays, and `RealAdmissible` can be dropped from `regulated_eq`,
   `integral_regionInner`, `tendsto_integral_regionInner`, `tendsto_integral_hardValueOne`, `termEvalDBare_eq` (stronger statements).
