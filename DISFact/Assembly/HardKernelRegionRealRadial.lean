@@ -264,6 +264,39 @@ theorem integral_transverseDR_iso (hF : ∀ t, B ≤ t → F t = 0) (hb : ∀ t,
     rw [this, cpow_one, Gamma_one]
     field_simp
 
+/-- **[P4.h13.reg.b.a8] The convergent transverse integral [P0.d43] of `F(l_T²)`** with `F` bounded and `F = 0` beyond
+`B`: at `Re s > 2` it is the Lebesgue integral. No condition on the radial slices. -/
+theorem lebesgueDR_iso (hF : ∀ t, B ≤ t → F t = 0) (hb : ∀ t, 0 < t → ‖F t‖ ≤ M)
+    (hm : Measurable F) {s : ℂ} (hs : 2 < s.re) : lebesgueDR s 2 (isoInt 2 F) = isoValue F s := by
+  have hσ : 0 < (s / 2 - 1).re := by
+    rw [sub_re, one_re, show s / 2 = ((1 / 2 : ℝ) : ℂ) * s by push_cast; ring, re_ofReal_mul]; linarith
+  obtain ⟨-, i2⟩ := integral_shift_cpow hF hb hm hσ
+  set σ : ℂ := s / 2 - 1 with hσd
+  set J : ℝ → ℂ := fun b => ∫ c in Ioi (0 : ℝ), (c : ℂ) ^ (σ - 1) * F (b + c) with hJ
+  have e : s - (2 : ℕ) = 2 * σ := by rw [hσd]; push_cast; ring
+  have hT : (fun v => sphereArea (s - (2 : ℕ)) * radialIntegral (s - (2 : ℕ)) (isoInt 2 F v)) =
+      fun v => sphereArea (s - (2 : ℕ)) * (1 / 2) * J (‖v‖ ^ 2) := by
+    funext v
+    rw [show isoInt 2 F v = fun ρ : ℝ => F (‖v‖ ^ 2 + ρ ^ 2) from rfl, radialIntegral, e, hJ]
+    dsimp only
+    rw [← integral_sq_subst (fun c => F (‖v‖ ^ 2 + c)) σ]
+    ring
+  have e1 : ∀ t : ℝ, (t : ℂ) ^ ((1 : ℂ) - 1) = 1 := fun t => by rw [sub_self, cpow_zero]
+  have e2 : ((2 : ℕ) : ℂ) - 1 = 2 * 1 - 1 := by norm_num
+  have hs2 := integral_sq_subst J 1
+  simp only [e1, one_mul] at hs2
+  unfold lebesgueDR
+  rw [hT, integral_const_mul, integral_fun_norm_eq 2 one_le_two (fun t => J (t ^ 2)), radialIntegral, e2,
+    eq_div_of_mul_eq two_ne_zero ((mul_comm _ _).trans hs2), i2, isoValue, sphereArea, sphereArea,
+    show (s - (2 : ℕ)) / 2 = σ by rw [hσd]; push_cast; ring, show s / 2 = σ + 1 by rw [hσd]; ring,
+    add_sub_cancel_right, Gamma_add_one σ (fun h => by simp [h] at hσ),
+    cpow_add _ _ (by exact_mod_cast Real.pi_ne_zero), cpow_one]
+  have hσ0 : σ ≠ 0 := fun h => by simp [h] at hσ
+  have hG := Gamma_ne_zero_of_re_pos hσ
+  have : ((2 : ℕ) : ℂ) / 2 = 1 := by norm_num
+  rw [this, cpow_one, Gamma_one]
+  field_simp
+
 /-- **[P4.h13.reg.b.a7]** The value is holomorphic for `Re s > 0`. -/
 theorem analyticAt_isoValue (hF : ∀ t, B ≤ t → F t = 0) (hb : ∀ t, 0 < t → ‖F t‖ ≤ M)
     (hm : Measurable F) {s : ℂ} (hs : 0 < s.re) : AnalyticAt ℂ (isoValue F) s := by

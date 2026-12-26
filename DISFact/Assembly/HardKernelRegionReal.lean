@@ -108,6 +108,16 @@ theorem hardCut_eq (H : TwoCutReal t k j hq hg a s) {iq ig : Fin (cutReps (Γ :=
   · simp [h]
   · rw [h, h2, H.gk]; simp
 
+/-- **[P4.h13.reg.a.h3a]** The hard cut line contains `l_T` [GE.E14v]. -/
+theorem hasLT (H : TwoCutReal t k j hq hg a s) : hardCutHasLT t (Pi.single j 1) := by
+  obtain ⟨iq, ig, h1, h2, -, hall⟩ := H.index
+  refine ⟨iq, ?_, ?_⟩
+  · unfold hardCutOf
+    rw [H.hard]
+    exact H.hardCut_eq h1 h2 hall
+  · rw [h1, H.lq, neg_ne_zero]
+    exact_mod_cast (by rcases H.hs with e | e <;> rw [e] <;> norm_num : s ≠ 0)
+
 /-- **[P4.h13.reg.a.h4]** The cut Jacobian [GE.E14a]: the factor of the gluon. -/
 theorem cutJac_eq (H : TwoCutReal t k j hq hg a s) (ℓ : LoopMomenta Γ) :
     cutJac t ℓ = LF.cutFactor (s * (ℓ j).1) := by

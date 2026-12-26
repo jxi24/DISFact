@@ -8,8 +8,7 @@ import DISFact.Assembly.HardKernelVertexRegionGen
 equal to the hard factor `h` times the target density at `(k̂⁺, ±k⁻, ±k_T)`. The outer integral of the hard loop's value
 [GE.E29n] is then the abstract region term of [P4.h13.reg.b], and its `η → 0⁺` limit is the kernel on the density.
 
-`realDens_of_holder` gives the conditions on the density from the [H3] bounds. `RealAdmissible` stays a hypothesis:
-[H3] does not imply it.
+`realDens_of_holder` gives the conditions on the density from the [H3] bounds.
 -/
 
 namespace DISFact.RegionReal
@@ -114,13 +113,6 @@ theorem RealHard.const_mul (H : RealHard h h0 P x qm) (c : ℂ) :
     exact ⟨‖c‖ * M', fun t h1 h2 h3 => by
       rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hM' t h1 h2 h3) (norm_nonneg _)⟩
 
-/-- **[P4.h13.reg.b.h5]** Admissibility is stable under a constant. -/
-theorem RealAdmissible.const_mul (H : RealAdmissible h D P x qm) (c : ℂ) :
-    RealAdmissible (fun η lp t => c * h η lp t) D P x qm := by
-  intro η hη lp hl p a ha
-  obtain ⟨A⟩ := H η hη lp hl p a ha
-  exact ⟨(A.addSmul A (c - 1)).congr fun ρ _ => by unfold regionF; ring⟩
-
 /-! ### Region terms -/
 
 variable {Γ : CutGraph nf}
@@ -184,11 +176,12 @@ theorem hardValueOne_eq (H : RealForm t k j hq hg a s P x qm h dens) (hP : 0 < P
   unfold hardValueOne
   rw [show pinPlus t j = none from pinPlus_dis _ H.pdf _, H.two.hard]
   dsimp only
+  rw [ite_eq_left H.two.hasLT]
   simp only [H.termEvalDBlobAt_eq hP _ _ hη hε, hwo, hwu]
   unfold regionInner
   have hs : (s : ℝ) ≠ 0 := by rcases H.two.hs with e | e <;> rw [e] <;> norm_num
   have habs : |((s : ℝ))⁻¹| = 1 := by rcases H.two.hs with e | e <;> rw [e] <;> norm_num
-  refine (Measure.integral_comp_mul_left (fun lp : ℝ => radialDimReg.integral (FR.transverseDim ε) 2 fun v ρ =>
+  refine (Measure.integral_comp_mul_left (fun lp : ℝ => DR.lebesgueDR (FR.transverseDim ε) 2 fun v ρ =>
     regionF (fun lp t => loopNorm ε * h ε η lp t)
       (fun ξ => dens ⟨ξ * P, a * (z ⟨k, H.two.ne⟩).1, (a : ℝ) • (z ⟨k, H.two.ne⟩).2⟩) P x qm lp
         (‖v‖ ^ 2 + ρ ^ 2)) (s : ℝ)).trans ?_
@@ -198,16 +191,14 @@ theorem hardValueOne_eq (H : RealForm t k j hq hg a s P x qm h dens) (hP : 0 < P
 /-- **[P4.h13.reg.b.i3] The limit `η → 0⁺` of the outer integral** of a term of real-emission form, `Re ε < 0`. -/
 theorem tendsto_integral_hardValueOne (H : RealForm t k j hq hg a s P x qm h dens) (hP : 0 < P) (hqm : 0 < qm)
     (hx : x < 1) {ε : ℂ} (hε : ε.re < 0) (Hh : RealHard (h ε) (h0 ε) P x qm)
-    (HD : RealDens (fun ξ p => dens ⟨ξ * P, p.1, p.2⟩) x)
-    (hadm : RealAdmissible (h ε) (fun ξ p => dens ⟨ξ * P, p.1, p.2⟩) P x qm) :
+    (HD : RealDens (fun ξ p => dens ⟨ξ * P, p.1, p.2⟩) x) :
     Tendsto (fun η : ℝ => ∫ z, hardValueOne radialDimReg t j (Pi.single j 1) z η ε
         ∂pinMeasure (fun i : {i // i ≠ j} => pinPlus t i.1)) (𝓝[>] 0)
       (𝓝 (regionConst P ε * ∫ ξ in Ioo x 1, (∫ u in Ioo (0 : ℝ) 1,
         ((ttOf P x qm ξ u : ℝ) : ℂ) ^ (-ε) * (loopNorm ε * h0 ε ξ u)) *
           ∫ p : LF.Momentum, dens ⟨ξ * P, p.1, p.2⟩)) := by
   have hε0 : ε ≠ 0 := fun e => by simp [e] at hε
-  refine (tendsto_integral_regionInner hP hqm hx hε (Hh.const_mul (loopNorm ε)) HD
-    (hadm.const_mul (loopNorm ε))).congr' ?_
+  refine (tendsto_integral_regionInner hP hqm hx hε (Hh.const_mul (loopNorm ε)) HD).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with η hη
   have h1 := integral_one_loop t H.pdf H.two.ne H.two.all _
     (fun p => regionInner (fun lp t => loopNorm ε * h ε η lp t)
@@ -222,7 +213,6 @@ meromorphic at `0` that is the kernel integral for `Re ε < 0` (the continuation
 theorem termEvalDBare_eq (H : RealForm t k j hq hg a s P x qm h dens) (hP : 0 < P) (hqm : 0 < qm) (hx : 0 < x)
     (hx1 : x < 1) {c0 c1 c2 : ℂ → ℝ → ℂ}
     (Hh : ∀ᶠ ε in 𝓝[{z : ℂ | z.re < 0}] (0 : ℂ), RealHard (h ε) (h0 ε) P x qm ∧
-      RealAdmissible (h ε) (fun ξ p => dens ⟨ξ * P, p.1, p.2⟩) P x qm ∧
       ∀ z ∈ Ioo x 1, ∀ u ∈ Ioo (0 : ℝ) 1, h0 ε (x / z) u = c0 ε z / u + c1 ε z + c2 ε z * u)
     (HD : RealDens (fun ξ p => dens ⟨ξ * P, p.1, p.2⟩) x) {K : ℂ → ℂ} (hK : MeromorphicAt K 0)
     (hKv : ∀ᶠ ε in 𝓝[{z : ℂ | z.re < 0}] (0 : ℂ), K ε = 2 * Real.pi ^ 2 * P * ∫ z in Ioo x 1,
@@ -234,8 +224,8 @@ theorem termEvalDBare_eq (H : RealForm t k j hq hg a s P x qm h dens) (hP : 0 < 
       ∂pinMeasure (fun i : {i // i ≠ j} => pinPlus t i.1)) =ᶠ[𝓝[≠] 0] K := by
     refine DR.limCont_eventuallyEq hK ?_
     filter_upwards [Hh, hKv, self_mem_nhdsWithin] with ε h1 h2 hre
-    obtain ⟨h3, h4, h5⟩ := h1
-    have h6 := H.tendsto_integral_hardValueOne hP hqm hx1 hre h3 HD h4
+    obtain ⟨h3, h5⟩ := h1
+    have h6 := H.tendsto_integral_hardValueOne hP hqm hx1 hre h3 HD
     rw [region_limit_eq_kernel hP hqm hx hre (h0 := fun ξ u => loopNorm ε * h0 ε ξ u)
       (c0 := fun z => loopNorm ε * c0 ε z) (c1 := fun z => loopNorm ε * c1 ε z)
       (c2 := fun z => loopNorm ε * c2 ε z) (fun z hz u hu => by rw [h5 z hz u hu]; ring)

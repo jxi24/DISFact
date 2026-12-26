@@ -9,8 +9,8 @@ import DISFact.Assembly.TreePdfHolder
 `k̂⁺ = ξP⁺`. For `Re ε < 0` the region term tends, for `η → 0⁺`, to
 `π^{1−ε}/Γ(1−ε) · 2π² P⁺ ∫_x^1 dξ (∫_0^1 du (ŝ u(1−u))^{−ε} h₀(ξ, u)) ∫ dk⁻ d²k_T D ξ`.
 
-The hypothesis `RealAdmissible` is needed: the evaluator uses the split continuation [P0.d38] at fixed `(k⁻, k_T)`, which is
-`0` when the density has a jump at `ξ = 1` (`region_eq_zero_of_jump`).
+The `l_T` integral at fixed `(k⁻, k_T)` is the convergent one [P0.d43], as in [GE.E29n] (B136 (A)). The former split
+continuation is `0` when the density jumps at `ξ = 1` (`HardKernelRegionRealJump.lean`).
 -/
 
 namespace DISFact.RegionReal
@@ -37,14 +37,9 @@ structure RealDens (D : ℝ → LF.Momentum → ℂ) (x : ℝ) : Prop where
   zero : ∀ ξ, 1 < ξ → ∀ p, D ξ p = 0
   dom : ∃ g : LF.Momentum → ℝ, Integrable g ∧ ∀ ξ ∈ Ioc x 1, ∀ p, ‖D ξ p‖ ≤ g p
 
-/-- **[P4.h13.reg.b.d9]** Every radial slice of the region integrand is admissible for the split continuation. -/
-def RealAdmissible (h : ℝ → ℝ → ℝ → ℂ) (D : ℝ → LF.Momentum → ℂ) (P x qm : ℝ) : Prop :=
-  ∀ η, 0 < η → ∀ lp, 0 < lp → ∀ p : LF.Momentum, ∀ a, 0 ≤ a →
-    Nonempty (DR.RadialAdmissible fun ρ : ℝ => regionF (h η) (fun ξ => D ξ p) P x qm lp (a + ρ ^ 2))
-
-/-- **[P4.h13.reg.b.d10]** The region term at fixed target momentum: Lebesgue `l⁺`, regulated `l_T`. -/
+/-- **[P4.h13.reg.b.d10]** The region term at fixed target momentum: Lebesgue `l⁺`, convergent `l_T` [P0.d43]. -/
 noncomputable def regionInner (h : ℝ → ℝ → ℂ) (D : ℝ → ℂ) (P x qm : ℝ) (ε : ℂ) : ℂ :=
-  ∫ lp : ℝ, radialDimReg.integral (FR.transverseDim ε) 2 fun v ρ => regionF h D P x qm lp (‖v‖ ^ 2 + ρ ^ 2)
+  ∫ lp : ℝ, DR.lebesgueDR (FR.transverseDim ε) 2 fun v ρ => regionF h D P x qm lp (‖v‖ ^ 2 + ρ ^ 2)
 
 /-- **[P4.h13.reg.b.d11]** The constant `π^{1−ε}/Γ(1−ε) · 2π² P⁺`. -/
 noncomputable def regionConst (P : ℝ) (ε : ℂ) : ℂ :=
@@ -66,9 +61,9 @@ theorem regionF_of_nonpos {h : ℝ → ℝ → ℂ} {D : ℝ → ℂ} {lp : ℝ}
 
 /-- **[P4.h13.reg.b.e2]** The regulated `l_T` integral at fixed `l⁺` is convergent for `Re ε < 0`. -/
 theorem regulated_eq (hP : 0 < P) (hq : 0 < qm) (hx : x < 1) {ε : ℂ} (hε : ε.re < 0)
-    (H : RealHard h h0 P x qm) (HD : RealDens D x) (hadm : RealAdmissible h D P x qm) {η : ℝ} (hη : 0 < η)
+    (H : RealHard h h0 P x qm) (HD : RealDens D x) {η : ℝ} (hη : 0 < η)
     (p : LF.Momentum) (lp : ℝ) :
-    radialDimReg.integral (FR.transverseDim ε) 2
+    DR.lebesgueDR (FR.transverseDim ε) 2
         (fun v ρ => regionF (h η) (fun ξ => D ξ p) P x qm lp (‖v‖ ^ 2 + ρ ^ 2)) =
       (Real.pi : ℂ) ^ (1 - ε) / Gamma (1 - ε) *
         ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (-ε) * regionF (h η) (fun ξ => D ξ p) P x qm lp t := by
@@ -76,17 +71,15 @@ theorem regulated_eq (hP : 0 < P) (hq : 0 < qm) (hx : x < 1) {ε : ℂ} (hε : �
     unfold FR.transverseDim; simp; linarith
   have e1 : FR.transverseDim ε / 2 = 1 - ε := by unfold FR.transverseDim; ring
   have key : ∀ (F : ℝ → ℂ) (B M : ℝ), (∀ t, B ≤ t → F t = 0) → (∀ t, 0 < t → ‖F t‖ ≤ M) → Measurable F →
-      (∀ a, 0 ≤ a → Nonempty (DR.RadialAdmissible fun ρ : ℝ => F (a + ρ ^ 2))) →
-      radialDimReg.integral (FR.transverseDim ε) 2 (fun v ρ => F (‖v‖ ^ 2 + ρ ^ 2)) =
+      DR.lebesgueDR (FR.transverseDim ε) 2 (fun v ρ => F (‖v‖ ^ 2 + ρ ^ 2)) =
         (Real.pi : ℂ) ^ (1 - ε) / Gamma (1 - ε) * ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (-ε) * F t := by
-    intro F B M h1 h2 h3 h4
-    refine (DR.splitDR_iso h1 h2 h3 h4 hs).trans ?_
+    intro F B M h1 h2 h3
+    refine (DR.lebesgueDR_iso h1 h2 h3 hs).trans ?_
     unfold DR.isoValue
     rw [e1, show (1 : ℂ) - ε - 1 = -ε by ring]
   rcases le_or_gt lp 0 with hl | hl
   · rw [regionF_of_nonpos hl]
     exact key (fun _ => 0) 0 0 (fun _ _ => rfl) (fun _ _ => by simp) measurable_const
-      fun _ _ => DR.nonempty_radialAdmissible_zero
   · obtain ⟨M, hM⟩ := H.fixed η hη lp hl
     obtain ⟨g, -, hg⟩ := HD.dom
     have hz : ∀ t, 2 * lp * qm ≤ t → regionF (h η) (fun ξ => D ξ p) P x qm lp t = 0 :=
@@ -99,20 +92,19 @@ theorem regulated_eq (hP : 0 < P) (hq : 0 < qm) (hx : x < 1) {ε : ℂ} (hε : �
       have m0 := measurable_regionF (P := P) (x := x) (qm := qm) (H.meas η) (HD.meas p)
       generalize regionF (h η) (fun ξ => D ξ p) P x qm = F at m0 ⊢
       exact m0.comp (measurable_const.prodMk measurable_id)
-    have ha := hadm η hη lp hl p
-    generalize regionF (h η) (fun ξ => D ξ p) P x qm lp = F at hz hb hm ha ⊢
-    exact key F _ _ hz hb hm ha
+    generalize regionF (h η) (fun ξ => D ξ p) P x qm lp = F at hz hb hm ⊢
+    exact key F _ _ hz hb hm
 
 /-- **[P4.h13.reg.b.e3]** The region term at fixed target momentum in the variables `(ξ, u)`. -/
 theorem regionInner_eq (hP : 0 < P) (hq : 0 < qm) (hx : x < 1) {ε : ℂ} (hε : ε.re < 0)
-    (H : RealHard h h0 P x qm) (HD : RealDens D x) (hadm : RealAdmissible h D P x qm) {η : ℝ} (hη : 0 < η)
+    (H : RealHard h h0 P x qm) (HD : RealDens D x) {η : ℝ} (hη : 0 < η)
     (p : LF.Momentum) :
     regionInner (h η) (fun ξ => D ξ p) P x qm ε =
       regionConst P ε * ∫ ξ in Ioo x 1, uInt ε (h η) P x qm ξ * D ξ p := by
   obtain ⟨M, hM⟩ := H.bound
   obtain ⟨g, -, hg⟩ := HD.dom
   unfold regionInner
-  simp only [regulated_eq hP hq hx hε H HD hadm hη p]
+  simp only [regulated_eq hP hq hx hε H HD hη p]
   rw [integral_const_mul, ← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Ioi (0 : ℝ)),
     integral_region hP hq hx hε (H.meas η) (HD.meas p) (fun ξ hξ => HD.zero ξ hξ p) (fun ξ hξ => hg ξ hξ p)
       (hM η hη), regionConst]
@@ -146,12 +138,12 @@ theorem stronglyMeasurable_uInt {f : ℝ → ℝ → ℂ} (hf : Measurable (Func
 
 /-- **[P4.h13.reg.b.e] Fubini with the target momentum**, at `i0 = η`. -/
 theorem integral_regionInner (hP : 0 < P) (hq : 0 < qm) (hx : x < 1) {ε : ℂ} (hε : ε.re < 0)
-    (H : RealHard h h0 P x qm) (HD : RealDens D x) (hadm : RealAdmissible h D P x qm) {η : ℝ} (hη : 0 < η) :
+    (H : RealHard h h0 P x qm) (HD : RealDens D x) {η : ℝ} (hη : 0 < η) :
     ∫ p, regionInner (h η) (fun ξ => D ξ p) P x qm ε =
       regionConst P ε * ∫ ξ in Ioo x 1, uInt ε (h η) P x qm ξ * ∫ p, D ξ p := by
   obtain ⟨M, hM⟩ := H.bound
   obtain ⟨g, hgi, hg⟩ := HD.dom
-  simp only [regionInner_eq hP hq hx hε H HD hadm hη]
+  simp only [regionInner_eq hP hq hx hε H HD hη]
   rw [integral_const_mul]
   congr 1
   have hI : Integrable (Function.uncurry fun ξ p => uInt ε (h η) P x qm ξ * D ξ p)
@@ -170,7 +162,7 @@ theorem integral_regionInner (hP : 0 < P) (hq : 0 < qm) (hx : x < 1) {ε : ℂ} 
 
 /-- **[P4.h13.reg.b.f] The limit `η → 0⁺` of the region term**, `Re ε < 0`. -/
 theorem tendsto_integral_regionInner (hP : 0 < P) (hq : 0 < qm) (hx : x < 1) {ε : ℂ} (hε : ε.re < 0)
-    (H : RealHard h h0 P x qm) (HD : RealDens D x) (hadm : RealAdmissible h D P x qm) :
+    (H : RealHard h h0 P x qm) (HD : RealDens D x) :
     Tendsto (fun η => ∫ p, regionInner (h η) (fun ξ => D ξ p) P x qm ε) (𝓝[>] 0)
       (𝓝 (regionConst P ε * ∫ ξ in Ioo x 1,
         (∫ u in Ioo (0 : ℝ) 1, ((ttOf P x qm ξ u : ℝ) : ℂ) ^ (-ε) * h0 ξ u) * ∫ p, D ξ p)) := by
@@ -204,7 +196,7 @@ theorem tendsto_integral_regionInner (hP : 0 < P) (hq : 0 < qm) (hx : x < 1) {ε
         exact (H.lim ξ hξ u hu).const_mul _
   refine hT.congr' ?_
   filter_upwards [hev] with η hη
-  exact (integral_regionInner hP hq hx hε H HD hadm hη).symm
+  exact (integral_regionInner hP hq hx hε H HD hη).symm
 
 end
 
@@ -300,70 +292,5 @@ theorem region_limit_eq_kernel {P x qm : ℝ} (hP : 0 < P) (hq : 0 < qm) (hx : 0
     setIntegral_congr_fun measurableSet_Ioo fun u hu => congrArg _ (hc z hz u hu)
   rw [hu, ← uIntegral_eq_yInt hP hq hx (hx.trans hz.1) hz.2 hε]
   ring
-
-/-! ### A density with a jump at `ξ = 1` -/
-
-/-- **[P4.h13.reg.b.n] The region term is `0` for a density that jumps at `ξ = 1`.** If `D` vanishes for `ξ > 1`,
-`D 1 ≠ 0`, and the hard factor is not `0` at the edge `k̂⁺ = P⁺` for almost all `l⁺`, then the regulated
-`l_T` integral is `0` at almost every `l⁺`, for every `ε`. -/
-theorem region_eq_zero_of_jump {h : ℝ → ℝ → ℂ} {D : ℝ → ℂ} {P x qm : ℝ} (hP : 0 < P) (hq : 0 < qm)
-    (hx : x < 1) (hD0 : ∀ ξ, 1 < ξ → D ξ = 0) (hD1 : D 1 ≠ 0)
-    (hh : ∀ᵐ lp : ℝ, 0 < lp → lp < (1 - x) * P → h lp (2 * lp * qm * (1 - lp / ((1 - x) * P))) ≠ 0) (ε : ℂ) :
-    regionInner h D P x qm ε = 0 := by
-  unfold regionInner
-  refine integral_eq_zero_of_ae ?_
-  filter_upwards [hh] with lp hlp
-  rcases le_or_gt lp 0 with hl | hl
-  · rw [regionF_of_nonpos hl]
-    exact DR.splitDR_iso_of_jump (F := fun _ => 0) (t₀ := 0) (fun _ _ _ => rfl) (fun h => absurd h (lt_irrefl _)) _
-  set t₀ : ℝ := 2 * lp * qm * (1 - lp / ((1 - x) * P)) with ht₀
-  have hbeyond : ∀ t, 0 < t → t₀ < t → regionF h D P x qm lp t = 0 := by
-    intro t ht htt
-    by_cases h2 : 2 * lp * qm ≤ t
-    · exact regionF_eq_zero hl h2
-    have hb : 0 < 2 * lp * qm := by positivity
-    have hu1 : t / (2 * lp * qm) < 1 := (div_lt_one hb).2 (not_le.1 h2)
-    have hu0 : 0 < t / (2 * lp * qm) := by positivity
-    have e : 2 * lp * qm * (t / (2 * lp * qm)) = t := by field_simp
-    obtain ⟨-, e2⟩ := frac_of_lp (x := x) hP hq hl hu1
-    rw [e] at e2
-    have h3 : 1 - lp / ((1 - x) * P) < t / (2 * lp * qm) := by
-      rw [lt_div_iff₀ hb, mul_comm]; exact htt
-    set u := t / (2 * lp * qm)
-    have h1 : 0 < 1 - u := by linarith
-    have hξ : 1 < x + lp / ((1 - u) * P) := by
-      rw [← sub_lt_iff_lt_add', lt_div_iff₀ (by positivity)]
-      have hx' : 0 < (1 - x) * P := mul_pos (by linarith) hP
-      have h4 : (1 - u) * ((1 - x) * P) < lp := by
-        rw [← lt_div_iff₀ hx']; linarith
-      linarith
-    unfold regionF
-    rw [e2, hD0 _ hξ]; simp
-  refine DR.splitDR_iso_of_jump (t₀ := t₀) hbeyond (fun hpos hcont => ?_) _
-  have hb : 0 < 2 * lp * qm := by positivity
-  have hx' : 0 < 1 - x := by linarith
-  have h5 : 0 < 1 - lp / ((1 - x) * P) := by
-    by_contra hc
-    exact absurd hpos (not_lt.2 (mul_nonpos_of_nonneg_of_nonpos hb.le (not_lt.1 hc)))
-  have h6 : 0 < lp / ((1 - x) * P) := by positivity
-  have hF0 : regionF h D P x qm lp t₀ = 0 := by
-    refine tendsto_nhds_unique (hcont.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi t₀))) ?_
-    refine tendsto_const_nhds.congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with t ht
-    exact (hbeyond t (hpos.trans ht) ht).symm
-  obtain ⟨e1, e2⟩ := frac_of_lp (x := x) hP hq hl (by linarith : 1 - lp / ((1 - x) * P) < 1)
-  have e3 : x + lp / ((1 - (1 - lp / ((1 - x) * P))) * P) = 1 := by
-    have : lp / (lp / ((1 - x) * P) * P) = 1 - x := by field_simp
-    rw [sub_sub_cancel, this]; ring
-  rw [e3] at e2
-  rw [← ht₀] at e1 e2
-  unfold regionF at hF0
-  rw [e2, e1, sub_sub_cancel] at hF0
-  have hlt : lp < (1 - x) * P := by rwa [sub_pos, div_lt_one (by positivity)] at h5
-  have hc1 : (LF.cutFactor lp : ℂ) ≠ 0 := by
-    rw [LF.cutFactor, ite_eq_left hl]; exact_mod_cast (div_pos Real.pi_pos hl).ne'
-  have hc2 : (LF.cutFactor (qm * (lp / ((1 - x) * P))) : ℂ) ≠ 0 := by
-    rw [LF.cutFactor, ite_eq_left (mul_pos hq h6)]; exact_mod_cast (div_pos Real.pi_pos (mul_pos hq h6)).ne'
-  exact mul_ne_zero hc1 (mul_ne_zero hc2 (mul_ne_zero (hlp hl hlt) hD1)) hF0
 
 end DISFact.RegionReal
