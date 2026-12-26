@@ -205,6 +205,7 @@ import DISFact.Assembly.HardKernelVertexLoop
 import DISFact.Assembly.HardKernelVertexRight
 import DISFact.Assembly.HardKernelVertexEtaPow
 import DISFact.Assembly.HardKernelVertexEta
+import DISFact.Assembly.HardKernelVertexEtaPerp
 import DISFact.Assembly.HardKernelVertexRelabel
 import DISFact.Assembly.HardKernelVertexAgree
 import DISFact.Assembly.HardKernelOneCut

@@ -182,3 +182,22 @@ Order: decisions; then `reg.b`, `reg.d`, `reg.e`, h14.e, h14.f, y20–y36 in par
 - Nested terms and antiquarks have no numerical check. The labelling sums were not enumerated again.
 - Whether [P5.1] is false for scheme (a), and whether (D) can be completed, is open.
 - That H4 and H5 are independent of `ren.Z` was checked by grep only (no `ren.Z` in `Regions/`, `Subtraction/`; in `Assembly/` only in `pdfCtMap` and [P4.h6]).
+
+## 10. Vertex: status and next lemmas (2026-12-26)
+**Proved** (`HardKernelVertexEtaPow.lean`, `HardKernelVertexEta.lean`, `HardKernelVertexEtaPerp.lean`): [P4.h13.reg.e1–e8]. With `a = −iη` left and `a = +iη` right of the cut, `Δ = X(1−X)Q²`:
+- Integrand `π^{1−ε}Γ(ε) [n₁ a^{−ε} − n₂ (Δ+a)^{−ε}]/Δ`, `n₁ = −Q²(1−X)² + εa(1−X)`, `n₂ = n₁ + (1−X+ε)Δ` (`vertexEta`). `n₁` depends on `η` through the term `εa(1−X)`, which §3 does not show. It is harmless.
+- The bound needs `n₁` bounded and `n₁ − n₂ = O(Δ)` uniformly in `η`, not only `n₁ = n₂` at `Δ = 0` for `η = 0`. Both hold.
+- `tendsto_vertexFormFactor_parallel`: `∫₀¹ dX D[∫ dl⁻ vertexM]`, times the constants of [G.37.V6], tends to `−8πi_s Q²(1−ε) F_V` for `Re ε < 0`, `‖ε‖ < 1`, `r ≥ 1` physical transverse dimensions ([GE.E29n] has `r = 2`). `integral_radialDimReg_vertexM_support` replaces `(0,1)` by `ℝ`.
+- Numbers: the formula agrees with `virtual` of `study_b_region_kernel.py` to 2e-14 at `ε = −0.3, −0.45`, `η = 1, 0.1, 10⁻³, 10⁻⁹`, `F₁` and `F₂`.
+
+**What is missing** is the graph side: `hardValueOne` of the term `T_{T} Γ`, `Γ` = `vertexG` / `vertexRG` with the target blob, in terms of `vertexM`. [L] `ladderTerm_hardValueOne` [P4.h11.c1.v5] is the pattern. No existing lemma gives it: `TwoCut` [P4.h11.v] needs two cut lines, `disOneLoop_vertexG` [P4.h13.u21] is the partonic value. `s` = `true` left of the cut. Statements (names proposed, not compiled):
+1. **[reg.e9]** one-cut hard kinematics, `structure OneCutLoop t k j hq`: `k` is the `hardPlus` loop, `j` a free loop, `loopCoeff hq k = a = ±1`, `loopCoeff hq j = 0`, no other cut line in the hard part. Then
+   `termEvalDBlobAt t true (Pi.single j 1) (−ρ²) ℓ η ε = (2π)^{−4L} (2π)^{2ε} · cutJac · (π θ(q⁻)/q⁻) · ∫ m, preIntegrandD t ⟨Pi.single j 1, L(m), −ρ², true⟩ η (4−2ε)`,
+   `L(m) k = ⟨−q⁺/a, ℓ k⟩`, `L(m) j = ⟨(ℓ j).1, m, (ℓ j).2⟩`. Reuse `LF.minusValue` with one free loop.
+2. **[reg.e10]** region momenta satisfy `VertexKin` after a boost: for `k̂ = (xP⁺, 0, 0)`, `l = (X k̂⁺, m/k̂⁺, l_T)`: `l² = 2Xm − l_T²`, `k̂·l = m`, `(k̂+q)·l = XQ²/2`. State `VertexKin` with `momentum 1` replaced by `k̂` (`numerator_vertex` uses only the dot products), or prove boost invariance of the trace.
+3. **[reg.e11]** numerator: `preIntegrandD (T_{T} Γ) … = (target factor of the Born region term at the same (k⁻, k_T)) · i_s · (photonSplit …).1 · N/(D₁D₂D₃)`, `N/(D₁D₂D₃)` as in [P4.h13.u6]. Reuse `numerator_vertex`, `numerator_eq_vertexMinus`; new is only the Dirac projection onto `k̸̂` of [P4.h7].
+4. **[reg.e12]** `hardValueOne … j (Pi.single j 1) b η ε = Born(b) · K · ∫ X : ℝ, D.integral (2−2ε) 2 (fun v ρ ↦ ∫ m, vertexM s Q X (‖v‖²+ρ²) ε η m)`. The Jacobian `dl⁺ dl⁻ = dX dm` is 1. If the routing gives `1 − X` or `−l`, use [P4.h13.u19] and `integral_sub_left_eq_self`; `v ↦ −v` leaves the integrand unchanged.
+5. **[reg.e13]** outer integral: `Born(b)` is integrable (H3, as for `f⁰`) and `[reg.e12]` is a constant in `b`, so the limit is `F_V · Born` from `tendsto_vertexFormFactor_parallel`. No uniformity in `b` is needed.
+6. **[reg.e14]** all labellings: as `VertexData.disOneLoop_relabel` [P4.h13.u40].
+
+Order: e9, e10 (independent), e11, e12, e13, e14. Not covered: nested terms `T_{0} T_{0,3} Γ` ([reg.g]) and antiquarks.
