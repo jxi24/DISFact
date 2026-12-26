@@ -14,11 +14,11 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 
 | # | Question | Project lead, 2026-12-26 | Blocks |
 |---|---|---|---|
-| D1 | B132: fix the quark block of `Z⁽¹⁾` in H2 | **approved** (A) | h14.g, h15 |
-| D2 | B133: projected momentum at the hard end of a K gluon | **approved** (A) | h12.a0, h15 |
-| D3 | B134: several gluons in `holder_gluon` | **approved** (A) | h12.b |
-| D4 | the three `sorry` branches (B, section 7): `0` for graphs of order above two in `partonicDISValue`, `partonicPDFValue`; `0` for gluon in gluon at order two (derived: scaleless); `couplingPow` from PR #226 | **approved** | `#print axioms` of [P5.1] |
-| D5 | B135: [P5.V] and [R.15c.3] | open | [P5.V] only |
+| D1 (#257) | B132: fix the quark block of `Z⁽¹⁾` in H2 | **approved** (A) | h14.g, h15 |
+| D2 (#258) | B133: projected momentum at the hard end of a K gluon | **approved** (A) | h12.a0, h15 |
+| D3 (#259) | B134: several gluons in `holder_gluon` | **approved** (A) | h12.b |
+| D4 (#260) | the three `sorry` branches (B, section 7): `0` for graphs of order above two in `partonicDISValue`, `partonicPDFValue`; `0` for gluon in gluon at order two (derived: scaleless); `couplingPow` from PR #226 | **approved** | `#print axioms` of [P5.1] |
+| D5 (#271) | B135: [P5.V] and [R.15c.3] | open | [P5.V] only |
 
 No decision needed: [P4] is stated for every `k` and every `ξ`. A new theorem [P4.le2] with `k ≤ 2`, `ξ = 1` is enough for [P5.1a], which has both. [P4] keeps its statement and its `sorry`.
 
@@ -28,22 +28,22 @@ No decision needed: [P4] is stated for every `k` and every `ξ`. A new theorem [
 
 | ID | Content | Runs | Needs |
 |---|---|---|---|
-| P4.le2 | theorem for `k ≤ 2`, `ξ = 1`; use it in [P5.1a] | 0.2 | now |
-| P4.h11.c3 | Lemma E (exchange for a radial integral), integrand identity, then the ladder | 3–4 | now |
-| P4.h10.c | PDF graphs at `k = 2`: 18 in scope, 8 partners, 10 zeros | 3–4 | now |
-| P4.h12.a1–a3 | comparison of continued limits; interference; vertex | 3–5 | now; a2, a3 after Lemma E |
-| P4.h12.a0 | ladder `{T,x}`, `{T,y}` are `0` | 0.5 | D2 |
-| P4.h12.b | two target K gluons | 3–5 | D3 |
-| P4.h12 labels | labellings of the new classes | 1–2 | a2, a3 |
-| P4.h13.reg.a–g | region terms = weight × kernel ⊗ `f⁰`; nested terms `0` | 9–12 | now, c after a and b |
-| P4.h13.y, δ | counterterm graphs, their sum | 2–3 | now |
-| P4.h13.anti | antiquark target from the quark one | 1–2 | now |
-| P4.h14.e | `F₁` kernel from `F₂` | 1.5 | now |
-| P4.h14.f | `coeff` against a Hölder density | 1 | now |
-| P4.h14.g | pairing of `coeff` = kernel | 1 | D1, δ, e |
-| P4.g0 | tree gluon PDF is `0` | 0.3 | now |
-| D1–D4 | implement the decisions | 2–4 | decisions |
-| P4.h15, h16 | finite-`ε` identity, limit, axiom check of [P5.1] | 1.5 | all |
+| P4.le2 (#261) | theorem for `k ≤ 2`, `ξ = 1`; use it in [P5.1a] | 0.2 | now |
+| P4.h11.c3 (#262) | Lemma E (exchange for a radial integral), integrand identity, then the ladder | 3–4 | now |
+| P4.h10.c (#263) | PDF graphs at `k = 2`: 18 in scope, 8 partners, 10 zeros | 3–4 | now |
+| P4.h12.a1–a3 (#264) | comparison of continued limits; interference; vertex | 3–5 | now; a2, a3 after Lemma E |
+| P4.h12.a0 (#264) | ladder `{T,x}`, `{T,y}` are `0` | 0.5 | D2 |
+| P4.h12.b (#265) | two target K gluons | 3–5 | D3 |
+| P4.h12 labels (#264) | labellings of the new classes | 1–2 | a2, a3 |
+| P4.h13.reg.a–g (#266) | region terms = weight × kernel ⊗ `f⁰`; nested terms `0` | 9–12 | now, c after a and b |
+| P4.h13.y, δ (#267) | counterterm graphs, their sum | 2–3 | now |
+| P4.h13.anti (#268) | antiquark target from the quark one | 1–2 | now |
+| P4.h14.e (#269) | `F₁` kernel from `F₂` | 1.5 | now |
+| P4.h14.f (#269) | `coeff` against a Hölder density | 1 | now |
+| P4.h14.g (#269) | pairing of `coeff` = kernel | 1 | D1, δ, e |
+| P4.g0 (#261) | tree gluon PDF is `0` | 0.3 | now |
+| D1–D4 (#257–#260) | implement the decisions | 2–4 | decisions |
+| P4.h15, h16 (#270) | finite-`ε` identity, limit, axiom check of [P5.1] | 1.5 | all |
 
 **Order**
 1. First, in parallel: Lemma E, h13.reg.b, h13.reg.e. They are used most or carry the most risk.
