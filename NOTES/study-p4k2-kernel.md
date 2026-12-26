@@ -54,7 +54,7 @@ For `ctCurrent`, `ctStruck` the shape is `.tree`: no hard loop, no `limCont`, th
 With `q̂ = (−xP⁺, q⁻)`, `q⁻ = Q²/(2xP⁺)`, `t = l_T²`, `l⁻ = t/(2l⁺)` [D]:
 `(2π)^{−8+2ε} μ^{2ε} (4π)²/(4π) ∫dk⁻d²k_T ∫dl⁺ ∫d^{2−2ε}l_T (π/l⁺)(π θ/(q⁻ − l⁻)) H(k̂⁺, l) ρ(k̂⁺, k⁻, k_T)`, `k̂⁺ = l⁺ + xP⁺ + t/(2(q⁻ − l⁻))`, `ρ` = `T.treeQuarkDensity f`.
 1. `TwoCut.termEvalDBlobAt_eq` [L] (`TwoCutValue.lean:218`) gives this form. It is stated for any graph; here the hard cut momentum contains `l`, so a variant is needed (its factor is `π/q⁻`; now `π/(q⁻ − l⁻)`).
-2. `splitDR` = Lebesgue integral in `(v, ρ)`: at fixed `l⁺ > 0` the integrand has compact support in `t`, and `−2ε` has positive real part [P].
+2. `splitDR` = Lebesgue integral in `(v, ρ)`: at fixed `l⁺ > 0` the integrand has compact support in `t`, and `−2ε` has positive real part [P]. **Correction (section 11, B136):** this also needs every radial slice to be `RadialAdmissible`; [H3] does not give that.
 3. `η → 0`: every propagator is spacelike or timelike off its zero, `|1/(D ± iη)| ≤ 1/|D|`, so the `η = 0` integrand dominates [P]. Do it after the trace: single terms are worse than the sum (`1/u²` cancels).
 4. Fubini: move `∫dk⁻d²k_T` inside. Majorant: `|H| ×` `treeDom T x` (`TreePdfHolder.lean:20`), integrable by `integrable_treeDom` [L]. Since `ξ ≥ x`, H3 `decay` suffices. Result `(2π)⁴ f⁰(k̂⁺/P⁺)`.
 5. At fixed `l⁺`: `t = 2l⁺q⁻u`, `0 < u < 1`. Then `k̂⁺ = xP⁺ + l⁺/(1−u)`. Swap. At fixed `u`: `l⁺ = (1−u)(ξ−x)P⁺`. Both maps are linear; no two-dimensional change of variables.
@@ -225,3 +225,25 @@ Corrections to the proposals:
 **Not the full region term.** `{T}` is not minimal on these graphs: `{T, 3}` is a larger region, so `regionTermExpr {T} = T_{T} Γ − T_{T} T_{T,3} Γ` (`vertexLeftQ_regionRemainderExpr_eq_terms`). The theorems give the first term only.
 
 Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGraphs 2` (other flavours and flows contribute their own PDFs), for which the classification behind `sum_oneCut_noCt` has to be used for the region side.
+
+## 11. Real cuts: status (2026-12-26)
+**Proved** (`HardKernelRegionReal{,Radial,Vars,Limit,Form,Jump}.lean`); no `sorry`.
+
+| ID | Statement | Lean |
+|---|---|---|
+| reg.a | value [GE.E29l] with the full `l` in the hard cut line: `k̂⁺ = l⁺ − q̂⁺ + l_T²/2(q̂⁻ − l⁻)`, factor `πθ/(q̂⁻ − l⁻)`. `TwoCut` does not apply (its `mom`, `lq` ask for no `l⁻`, `l_T`) | `TwoCutReal.termEvalDBlobAt_eq` |
+| step 2 | `splitDR` of `F(l_T²)`, bounded, bounded support, admissible slices = Lebesgue integral, `Re s > 2` | `splitDR_iso` |
+| step 5 | `(l⁺, l_T²) → (ξ, u)`; constant `2π²P⁺`, `l_T² = 2q⁻P⁺(ξ−x)u(1−u) = ŝu(1−u)` | `integral_region` |
+| steps 3, 4 | Fubini with `(k⁻, k_T)`, then `η → 0⁺` | `integral_regionInner`, `tendsto_integral_regionInner` |
+| steps 6, 7 | `z = x/ξ`; the `u` integral is `yInt` | `region_limit_eq_kernel` |
+| graph side | outer integral, limit and bare value for a term with the data `RealForm` | `RealForm.tendsto_integral_hardValueOne`, `.termEvalDBare_eq` |
+| density | `RealDens` from `HolderDensity` and the support | `realDens_of_holder` |
+
+**Step 2 is wrong as written for a general [H3] target (B136).** The split continuation is taken at fixed `(k⁻, k_T)` and is `0` on slices that are not admissible. A density with a jump at `ξ = 1` gives the region term `0` for every `ε` (`region_eq_zero_of_jump`); the [H3] witness is one (`region_spacelike_eq_zero`). The theorems therefore carry the hypothesis `RealAdmissible`. It is used only in `regulated_eq`; steps 3-7 do not need it. The numerical check used `(1−ξ)³` and a Lebesgue `l_T` integral, so it could not see this.
+
+**Hypotheses on the hard factor** (`RealHard`): measurable; `≤ M/((ξ−x)u)` uniformly in `η`; bounded at fixed `η`, `l⁺`; limit `c₀/u + c₁ + c₂u`. By reading `HardKernelRealNum.lean` with `y = u`, `1 − z = (ξ−x)/ξ`, all four graphs fit at `η = 0` [P]; `|1/(D ± iη)| ≤ 1/|D|` carries the bound to `η > 0` if the numerator does not depend on `η` [P].
+
+**Missing:**
+- reg.c, per graph: `TwoCutReal` and `RealForm.pre` for `ladderG`, `outerLeftG`, `outerRightG`, `struckG` and their labellings. The numerators of `HardKernelRealNum.lean` are proved for `dir = 0`; the evaluator has `dir = Pi.single j 1`, `extra = true`, so they have to be redone with `l_T² = ‖v‖² + ρ²`.
+- `RealAdmissible`: decision B136.
+- reg.d: a `K` meromorphic at `0` equal to the kernel integral for `Re ε < 0` (hypotheses `hK`, `hKv` of `termEvalDBare_eq`).

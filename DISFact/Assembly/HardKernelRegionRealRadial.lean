@@ -31,16 +31,16 @@ theorem radialDRAny_of_eqOn_zero {f : ℝ → ℂ} (h : EqOn f (fun _ => 0) (Ioi
   · unfold radialDRAny; rw [dite_eq_right hf]
 
 /-- **[P4.h13.reg.b.n2] A jump at the end of the support makes the regulated value `0`.** If `F` vanishes beyond
-`t₀ > 0` and is not continuous at `t₀`, every slice of `F(‖v‖² + ρ²)` is either zero or not admissible. -/
-theorem splitDR_iso_of_jump {r : ℕ} {F : ℝ → ℂ} {t₀ : ℝ} (h0 : ∀ t, t₀ < t → F t = 0)
-    (hd : ¬ ContinuousAt F t₀) (s : ℂ) : splitDR r (isoInt r F) s = 0 := by
+`t₀` and, for `t₀ > 0`, is not continuous at `t₀`, every slice of `F(‖v‖² + ρ²)` is either zero or not admissible. -/
+theorem splitDR_iso_of_jump {r : ℕ} {F : ℝ → ℂ} {t₀ : ℝ} (h0 : ∀ t, 0 < t → t₀ < t → F t = 0)
+    (hd : 0 < t₀ → ¬ ContinuousAt F t₀) (s : ℂ) : splitDR r (isoInt r F) s = 0 := by
   have hT : ∀ s v, transverseDR s r (isoInt r F) v = 0 := by
     intro s v
     unfold transverseDR
     rcases lt_or_ge (‖v‖ ^ 2) t₀ with hv | hv
     · have hn : ¬ Nonempty (RadialAdmissible (isoInt r F v)) := by
         rintro ⟨A⟩
-        apply hd
+        apply hd ((sq_nonneg _).trans_lt hv)
         have hp : 0 < t₀ - ‖v‖ ^ 2 := sub_pos.2 hv
         have h1 : ContinuousAt (isoInt r F v) (Real.sqrt (t₀ - ‖v‖ ^ 2)) :=
           A.cont.continuousAt (Ioi_mem_nhds (Real.sqrt_pos.2 hp))
@@ -55,7 +55,8 @@ theorem splitDR_iso_of_jump {r : ℕ} {F : ℝ → ℂ} {t₀ : ℝ} (h0 : ∀ t
       rw [dite_eq_right hn, mul_zero]
     · rw [radialDRAny_of_eqOn_zero, mul_zero]
       intro ρ hρ
-      exact h0 _ (by have := pow_pos (mem_Ioi.1 hρ) 2; linarith)
+      have := pow_pos (mem_Ioi.1 hρ) 2
+      exact h0 _ (by positivity) (by linarith)
   exact congrFun (eq_of_meromorphicNFOn_of_codiscrete (meromorphicNFOn_splitDR _ _)
     (fun z _ => (analyticAt_const (v := (0 : ℂ))).meromorphicNFAt)
     (splitDR_of_transverseDR_eq_zero hT).2) s

@@ -220,6 +220,10 @@ import DISFact.Assembly.HardKernelVertexRegionClass
 import DISFact.Assembly.HardKernelVertexRegionSum
 import DISFact.Assembly.HardKernelRegionReal
 import DISFact.Assembly.HardKernelRegionRealRadial
+import DISFact.Assembly.HardKernelRegionRealVars
+import DISFact.Assembly.HardKernelRegionRealLimit
+import DISFact.Assembly.HardKernelRegionRealForm
+import DISFact.Assembly.HardKernelRegionRealJump
 import DISFact.Assembly.HardKernelVertexRelabel
 import DISFact.Assembly.HardKernelVertexAgree
 import DISFact.Assembly.HardKernelOneCut

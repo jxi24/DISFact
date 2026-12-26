@@ -119,3 +119,4 @@ B132 | decided (A) 2026-12-26, not implemented | H2 does not fix `Z⁽¹⁾`, so
 B133 | decided (A) 2026-12-26, not implemented | K gluon inside the graph uses the exact momentum at its hard end; ladder terms `{T,x}`, `{T,y}` grow like `1/η`; (A) projected momentum as [GE.E24m] | NOTES/blockers/B133.md
 B134 | decided (A) 2026-12-26, not implemented | H3 does not control two target gluons at zero plus momentum together; (A) extend `holder_gluon` | NOTES/blockers/B134.md
 B135 | open, not urgent | [P5.V]: zero charges, witness at `k⁺ = P⁺`; [R.15c.3] looks false for `P_qg = 0` | NOTES/blockers/B135.md
+B136 | open, decision needed | real-emission region terms `T_{T}` at k = 2: the `l_T` continuation acts on the target density and is `0` for a density with a jump at `ξ = 1` (the H3 witness); (A) convergent radial integral for these terms | NOTES/blockers/B136.md
