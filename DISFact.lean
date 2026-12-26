@@ -209,6 +209,8 @@ import DISFact.Assembly.HardKernelVertexEtaPerp
 import DISFact.Assembly.HardKernelVertexRegion
 import DISFact.Assembly.HardKernelVertexRegionKin
 import DISFact.Assembly.HardKernelVertexRegionNum
+import DISFact.Assembly.HardKernelVertexRegionPre
+import DISFact.Assembly.HardKernelVertexRegionValue
 import DISFact.Assembly.HardKernelVertexRelabel
 import DISFact.Assembly.HardKernelVertexAgree
 import DISFact.Assembly.HardKernelOneCut
