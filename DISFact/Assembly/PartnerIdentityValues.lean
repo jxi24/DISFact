@@ -154,7 +154,7 @@ theorem qCoeff_six_ctQuarkLeft (f : Fin nf) (R : MomentumRouting (ctQuarkLeft f)
   rw [(coeff_ctQuarkLeft f R).2.2.2.2.2, h0]
 
 -- the `routing` match in `disExpr` and the projected term need extra unfolding
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 4000000 in
 /-- **[R.15a.3.p2j.h158] The `A = {target}` term of the left `ctQuark` handbag vanishes**:
 `evalD(T_{0}Γ) = 0` ([R.15a.3.p2j.h155], `k̸̂ k̸̂ = 0`).
 Old → new (B65 (c), lead 2026-12-14): target-only region term →
@@ -326,7 +326,7 @@ theorem preIntegrandD_ctQuarkRight_target (f : Fin nf) (k : Kin nf) (hk : k.pdf 
   simp [hM]
 
 -- the `routing` match in `disExpr` and the projected term need extra unfolding
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 4000000 in
 /-- **[R.15a.3.p2j.h164] The `A = {target}` term of the right `ctQuark` handbag vanishes**:
 `evalD(T_{0}Γ) = 0` ([R.15a.3.p2j.h163], `k̸̂ k̸̂ = 0`; with [GE.E23a] reading the vertex
 momentum, decision of the project lead 2026-12-13).

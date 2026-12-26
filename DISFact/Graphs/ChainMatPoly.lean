@@ -102,6 +102,17 @@ theorem gluonTermsD_short (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : Fin �
     fun a b hab => hk _ hab
   have hk2' : ∀ a b, (a, b) ∈ fsmul (-1) (momLine t H h (t.propMom h H.loops)) →
       b.length ≤ 1 := fun a b hab => hk' _ hab
+  have hk3 : ∀ a b, (a, b) ∈ vtxLine t H h → b.length ≤ 1 := by
+    intro a b hab
+    simp only [vtxLine, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hab
+    rcases hab with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> simp
+  have hk3' : ∀ a b, (a, b) ∈ vtxLineRev t H (Γ.g.pair h) → b.length ≤ 1 := by
+    intro a b hab
+    simp only [vtxLineRev, fsmul, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil,
+      or_false, Prod.mk.injEq] at hab
+    rcases hab with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> simp
+  have hk4 : ∀ s ∈ vtxLine t H h, s.2.length ≤ 1 := fun s hs => hk3 s.1 s.2 hs
+  have hk4' : ∀ s ∈ vtxLineRev t H (Γ.g.pair h), s.2.length ≤ 1 := fun s hs => hk3' s.1 s.2 hs
   intro x hx
   unfold gluonTermsD at hx
   simp only at hx

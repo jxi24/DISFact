@@ -46,6 +46,7 @@ import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.EndpointBetaGen
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
+import DISFact.Graphs.KGluonHardEnd
 import DISFact.Graphs.LightFront
 import DISFact.Graphs.LightFrontLoop
 import DISFact.Graphs.LightFrontMinus

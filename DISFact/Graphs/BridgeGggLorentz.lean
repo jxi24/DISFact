@@ -125,6 +125,7 @@ noncomputable def endTensor (x : ℂ × GEnd × GEnd) (μ ν : Fin 4) : ℂ :=
 def GoodTerm (x : ℂ × GEnd × GEnd) : Prop :=
   (∃ c, x = (c, .label, .label)) ∨ ∃ c a b, x = (c, .lin a, .lin b) ∧ GoodEnd a ∧ GoodEnd b
 
+set_option maxHeartbeats 1600000 in
 /-- **[GE.15.g5]** Every gluon term [GE.E23a] at the tree split has this shape. -/
 theorem goodTerm_gluonTermsD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (h : Fin Γ.g.nH) :
     ∀ x ∈ gluonTermsD t ⟨0, L, 0, true⟩ η h, GoodTerm x := by
@@ -134,13 +135,20 @@ theorem goodTerm_gluonTermsD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (h : Fin
     rcases hw with rfl | rfl
     · exact Or.inl ⟨_, rfl⟩
     · exact Or.inr ⟨rfl, ltCoeff_dir_zero t h⟩
-  have hk' (v : LC) : GoodEnd (fsmul (-1) (momLine t ⟨0, L, 0, true⟩ h v)) := by
+  have hc0 (h' : Fin Γ.g.nH) : vtxLtCoeff t 0 h' = 0 := by simp [vtxLtCoeff]
+  have hw (h' : Fin Γ.g.nH) : GoodEnd (vtxLine t ⟨0, L, 0, true⟩ h') := by
     intro w hw
-    simp only [fsmul, List.mem_map] at hw
-    obtain ⟨u, hu, rfl⟩ := hw
-    rcases hk v u hu with ⟨y, hy⟩ | ⟨hy, hc⟩
-    · exact Or.inl ⟨y, hy⟩
-    · exact Or.inr ⟨hy, by simp [hc]⟩
+    simp only [vtxLine, List.mem_cons, List.not_mem_nil, or_false] at hw
+    rcases hw with rfl | rfl
+    · exact Or.inl ⟨_, rfl⟩
+    · exact Or.inr ⟨rfl, hc0 h'⟩
+  have hw' (h' : Fin Γ.g.nH) : GoodEnd (vtxLineRev t ⟨0, L, 0, true⟩ h') := by
+    intro w hw
+    simp only [vtxLineRev, fsmul, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil,
+      or_false] at hw
+    rcases hw with rfl | rfl
+    · exact Or.inl ⟨_, rfl⟩
+    · exact Or.inr ⟨rfl, by simp [hc0 h']⟩
   have hv (y : Fin 4 → ℂ) : GoodEnd [(1, [Chain.Atom.vec y])] := by
     intro w hw
     rw [List.mem_singleton] at hw
@@ -154,10 +162,10 @@ theorem goodTerm_gluonTermsD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (h : Fin
     rcases hx with rfl | rfl | rfl <;>
     first
     | exact Or.inl ⟨_, rfl⟩
-    | exact Or.inr ⟨_, _, _, rfl, hk _, hv _⟩
-    | exact Or.inr ⟨_, _, _, rfl, hv _, hk' _⟩
+    | exact Or.inr ⟨_, _, _, rfl, hw h, hv _⟩
+    | exact Or.inr ⟨_, _, _, rfl, hv _, hw' (Γ.g.pair h)⟩
     | exact Or.inr ⟨_, _, _, rfl, hv _, hv _⟩
-    | exact Or.inr ⟨_, _, _, rfl, hk _, hk _⟩
+    | exact Or.inr ⟨_, _, _, rfl, hk (t.propMom h L), hk (t.propMom h L)⟩
 
 /-- **[GE.15.g5]** Transverse numerator: `g_T = g − n n̄ − n̄ n` in covariant components. -/
 theorem transverse_tensor (μ ν : Fin 4) :
@@ -187,9 +195,12 @@ theorem sum_endTensor_gluonTermsD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h 
   have hsq := sqD_dir_zero t (H := ⟨0, L, 0, true⟩) rfl h
   have hkl (v : LC) (ρ : Fin 4) : ftVecD (momLine t ⟨0, L, 0, true⟩ h v) ρ = cvec v ρ := by
     simp [momLine, ftVecD]
-  have hkn (v : LC) (ρ : Fin 4) :
-      ftVecD (fsmul (-1) (momLine t ⟨0, L, 0, true⟩ h v)) ρ = cvec (lcNeg v) ρ := by
-    simp only [momLine, fsmul, ftVecD, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  have hw (h' : Fin Γ.g.nH) (ρ : Fin 4) :
+      ftVecD (vtxLine t ⟨0, L, 0, true⟩ h') ρ = cvec (t.vertexMom h' L) ρ := by
+    simp [vtxLine, ftVecD]
+  have hkn (h' : Fin Γ.g.nH) (ρ : Fin 4) :
+      ftVecD (vtxLineRev t ⟨0, L, 0, true⟩ h') ρ = cvec (t.vertexMom h' L) ρ := by
+    simp only [vtxLineRev, fsmul, ftVecD, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
     fin_cases ρ <;> simp [cvec, lcNeg, LC.toMink] <;> ring
   have hv (y : Fin 4 → ℂ) (ρ : Fin 4) : ftVecD [(1, [Chain.Atom.vec y])] ρ = y ρ := by
     simp [ftVecD]
@@ -202,12 +213,12 @@ theorem sum_endTensor_gluonTermsD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h 
   by_cases hc : Canon.isCut Γ h = true
   · simp only [hc, ite_true]
     cases h1 : t.gnum h <;> cases h2 : t.gnum (Γ.g.pair h) <;>
-      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, endTensor, hkl, hkn, hv]
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, endTensor, hkl, hw, hkn, hv]
         <;> first | (split_ifs <;> ring) | ring
   · have hc' : Canon.isCut Γ h = false := by simpa using hc
     simp only [hc', Bool.false_eq_true, ite_false]
     cases h1 : t.gnum h <;> cases h2 : t.gnum (Γ.g.pair h) <;>
-      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, endTensor, hkl, hkn, hv,
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, endTensor, hkl, hw, hkn, hv,
         ← hT]
     case feynman.feynman =>
       simp only [hg]

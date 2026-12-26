@@ -444,14 +444,17 @@ local macro "gt_close" : tactic => `(tactic| (
   done))
 
 /-- **[G.38.E65]** The witnesses for [G.38.E48] record zero degree at each
-label and preserve the paired end shapes required by [G.38.E53]. -/
-theorem gluonTermsD_ray_ends {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
+label and preserve the paired end shapes required by [G.38.E53]. Version after B133 (A): a K-marked end sees
+the momentum of the line (`hv`, `hv'`). -/
+theorem gluonTermsD_ray_ends_vtx {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
     (h₁ : H₁.dir = 0) (hρ' : Hρ.dir = 0) (η : ℝ) (h : Fin Γ.g.nH)
     (hmom : cvec (t.propMom h Hρ.loops) =
       (ρ : ℂ) • Chain.boostV (ρ : ℂ) (cvec (t.propMom h H₁.loops)))
     (hn : cvec (t.propMom h H₁.loops) ≠ cvec wilsonDir)
     (hplus : (t.propMom h Hρ.loops).plus = (t.propMom h H₁.loops).plus)
-    (hsq : sqD t Hρ h = (ρ : ℂ) ^ 2 * sqD t H₁ h) :
+    (hsq : sqD t Hρ h = (ρ : ℂ) ^ 2 * sqD t H₁ h)
+    (hv : t.gnum h = .kGluon → t.vsub (Γ.g.vtx h) = t.lsub h)
+    (hv' : t.gnum (Γ.g.pair h) = .kGluon → t.vsub (Γ.g.vtx (Γ.g.pair h)) = t.lsub h) :
     List.Forall₂ (GTermRayEnds (ρ : ℂ) (gluonDeg h))
       (gluonTermsD t H₁ ((ρ ^ 2)⁻¹ * η) h) (gluonTermsD t Hρ η h) := by
   have hρc : (ρ : ℂ) ≠ 0 := by exact_mod_cast hρ
@@ -470,7 +473,8 @@ theorem gluonTermsD_ray_ends {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ
       (ρ : ℂ) ^ (-2 : ℤ) * (Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I) /
         Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (sqD t H₁ h) ((ρ ^ 2)⁻¹ * η)) := by
     rw [zpow_neg, zpow_two]; ring
-  unfold gluonTermsD gluonDeg
+  rw [gluonTermsD_eq_propMom t H₁ _ h hv hv', gluonTermsD_eq_propMom t Hρ _ h hv hv']
+  unfold gluonDeg
   simp only [hsq, hkl, hnk, hnk', feynmanDenom_ray hρ]
   split_ifs with hc <;> rcases t.gnum h with _ | _ | _ <;>
     rcases t.gnum (Γ.g.pair h) with _ | _ | _ <;>
@@ -485,22 +489,6 @@ theorem gluonTermsD_ray_ends {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ
     | refine ⟨-2, 1, -1, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
     | refine ⟨-2, -1, 1, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
     | refine ⟨-4, 1, 1, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
-
-/-- **[G.38.E48]** The gluon terms [GE.E23a] at radius `ρ` and regulator `η` are degree
-[`gluonDeg`] copies of the unit-radius terms at `η/ρ²`. Hypotheses as in [G.38.E47], plus
-`n·k = k⁺` fixed along the ray. -/
-theorem gluonTermsD_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
-    (h₁ : H₁.dir = 0) (hρ' : Hρ.dir = 0) (η : ℝ) (h : Fin Γ.g.nH)
-    (hmom : cvec (t.propMom h Hρ.loops) =
-      (ρ : ℂ) • Chain.boostV (ρ : ℂ) (cvec (t.propMom h H₁.loops)))
-    (hn : cvec (t.propMom h H₁.loops) ≠ cvec wilsonDir)
-    (hplus : (t.propMom h Hρ.loops).plus = (t.propMom h H₁.loops).plus)
-    (hsq : sqD t Hρ h = (ρ : ℂ) ^ 2 * sqD t H₁ h) :
-    List.Forall₂ (GTermRay (ρ : ℂ) (gluonDeg h))
-      (gluonTermsD t H₁ ((ρ ^ 2)⁻¹ * η) h) (gluonTermsD t Hρ η h) := by
-  apply (gluonTermsD_ray_ends hρ t H₁ Hρ h₁ hρ' η h hmom hn hplus hsq).imp
-  rintro a b ⟨j, k₁, k₂, hj, _, _, _, he⟩
-  exact ⟨j, k₁, k₂, hj, he⟩
 
 /-- **[G.38.E49]** The Wilson direction sees the boost as `ρ⁻¹`: `g(n, B_ρ v) = ρ⁻¹ g(n, v)`
 (`B_ρ n = ρ n`, [G.38.E41]). -/

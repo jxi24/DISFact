@@ -231,7 +231,11 @@ theorem pdfMatD_congr_dir (η : ℝ) (d : ℂ) (hs₁ hs₂ : List (Fin Γ.g.nH)
       pdfMatD (Term.base k R') ⟨c', L', lsq, true⟩ η d hs₁ hs₂ s := by
   have hg : ∀ h, gluonTermsD (Term.base k R) ⟨c, L, lsq, true⟩ η h =
       gluonTermsD (Term.base k R') ⟨c', L', lsq, true⟩ η h := fun h => by
-    simp only [gluonTermsD, sqD, momLine, hl, hp]
+    have hv : ∀ h, (Term.base k R).vertexMom h L = (Term.base k R').vertexMom h L' := fun h => by
+      rw [Term.vertexMom_base, Term.vertexMom_base]; exact hp h
+    have hw : ∀ h, vtxLtCoeff (Term.base k R) c h = vtxLtCoeff (Term.base k R') c' h := fun h => by
+      rw [vtxLtCoeff_eq_ltCoeff _ _ _ rfl, vtxLtCoeff_eq_ltCoeff _ _ _ rfl]; exact hl h
+    simp only [gluonTermsD, sqD, momLine, vtxLine, vtxLineRev, hl, hp, hv, hw]
     rfl
   have hc : pdfLineD (Term.base k R) ⟨c, L, lsq, true⟩ η hs₁ hs₂ s =
       pdfLineD (Term.base k R') ⟨c', L', lsq, true⟩ η hs₁ hs₂ s := by

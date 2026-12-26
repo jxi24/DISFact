@@ -30,20 +30,6 @@ theorem vertexRightQ_scalar_factors (a : Bool) (f : Fin th.nf)
   rw [(vertexRightQ_nested_moms a f hb h₀ h₁ h₂ h L).2, hv]
   simp
 
-/-- **[R.15a.3.p3.h5zz85] Gluon terms of `T₁V` and `T₀T₁V`** on `vertexRightQ a f` (mirror of
-[R.15a.3.p3.h5z3]): equal on every half-edge outside `3, 4, 9, 10` ([R.15a.3.p3.h5zz82]). -/
-theorem vertexRightQ_gluonTermsD (a : Bool) (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexRightQ a f)}
-    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
-    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (η : ℝ) (h : Fin (CtGraphs.vertexRightQ a f).g.nH)
-    (hh : h ∉ ({3, 4, 9, 10} : Finset (Fin (CtGraphs.vertexRightQ a f).g.nH))) :
-    GE.gluonTermsD t₂ H η h = GE.gluonTermsD t₁ H η h := by
-  have e := vertexRightQ_nested_term a f hb h₀ h₁ h₂
-  refine GE.gluonTermsD_congr _ _ H η h (by rw [e]) (by rw [e]) (by rw [e]) fun ℓ => ?_
-  rw [(vertexRightQ_nested_moms a f hb h₀ h₁ h₂ h ℓ).1]
-  simp only [hh, ↓reduceIte]
-
 /-- **[R.15a.3.p3.h5zz86] The amplitude of `T₁V` per gluon choice** on `vertexRightQ a f` (mirror
 of [R.15a.3.p3.h5z5] with the slices of [R.15a.3.p3.h5zz83]): on `vertexRight`
 `tr(E[3..7] γ⁻/2)` times `E[0..2] γ⁺/2 E[8..8]` (`E[0..2] = L(2) V(3) L(10)`, `E[8..8] = L(0)`). -/
@@ -155,36 +141,5 @@ theorem vertexRightQ_gnum (a : Bool) (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs
   cases a <;> constructor <;>
     simp (config := {decide := true}) [addPair, kGluonsExcept, hardAttach, onShellHard, momProj,
       FieldKind.dual]
-
-/-- **[R.15a.3.p3.h5zz87] The gluon `3`–`4` in `T₁V` and `T₀T₁V`** on `vertexRightQ a f` (mirror of
-[R.15a.3.p3.h5z9]): the single K-gluon term of [R.15a.3.p3.h5z7] at `4`, now on the right of the
-cut (`sideConj false`, `feynmanDenom false`). -/
-theorem vertexRightQ_gluonTermsD_line34 (a : Bool) (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexRightQ a f)}
-    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
-    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (hg : b.gnum 4 ≠ .kGluon)
-    (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (η : ℝ) :
-    (GE.gluonTermsD t₁ H η 4 =
-      [(Chain.sideConj false (-Complex.I) / Model.SM.feynmanDenom false (GE.sqD t₁ H 4) η *
-          (1 / (LC.dot wilsonDir (GE.lcNeg (t₁.propMom 4 H.loops)) : ℂ)),
-        .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-        .lin (GE.fsmul (-1) (GE.momLine t₁ H 4 (t₁.propMom 4 H.loops))))]) ∧
-    GE.gluonTermsD t₂ H η 4 =
-      [(Chain.sideConj false (-Complex.I) / Model.SM.feynmanDenom false (GE.sqD t₂ H 4) η *
-          (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.propMom 4 H.loops)) : ℂ)),
-        .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-        .lin (GE.fsmul (-1) (GE.momLine t₂ H 4 (t₂.propMom 4 H.loops))))] := by
-  have e := vertexRightQ_nested_term a f hb h₀ h₁ h₂
-  obtain ⟨g9, g4⟩ := vertexRightQ_gnum a f h₁
-  have hg1 : t₁.gnum 4 ≠ .kGluon := g4 ▸ hg
-  have hp : (CtGraphs.vertexRightQ a f).g.pair 4 = 9 := rfl
-  have hc : GE.Canon.isCut (CtGraphs.vertexRightQ a f) 4 = false := rfl
-  have hs : (CtGraphs.vertexRightQ a f).side ((CtGraphs.vertexRightQ a f).g.vtx 4) = false := rfl
-  have k1 := GE.gluonTermsD_kGluon_pair t₁ H η 4 hc hg1 (hp ▸ g9)
-  have k2 := GE.gluonTermsD_kGluon_pair t₂ H η 4 hc (by rw [e]; exact hg1)
-    (by rw [e, hp]; exact g9)
-  rw [hs] at k1 k2
-  exact ⟨k1, k2⟩
 
 end DISFact
