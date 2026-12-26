@@ -116,6 +116,6 @@ B129 | decided (B126 (B)), work open | [P4] at k = 2 is false at finite target m
 B130 | resolved 2026-12-25 | [H.B1] `born_check` false at `ε = 1` (projector `1/(d−2)`): hypothesis `ε ≠ 1` added; plan | NOTES/blockers/B130.md
 B131 | resolved 2026-12-25 | [GE.CZ1] false with external legs in the blob: hypothesis `Γ.g.WellFormed` added, proved | NOTES/blockers/B131.md
 B132 | decided (A) 2026-12-26, not implemented | H2 does not fix `Z⁽¹⁾`, so [P4] at k = 2 looks false for some valid schemes; (A) new clause in `Valid` | NOTES/blockers/B132.md
-B133 | decided (A) 2026-12-26, not implemented | K gluon inside the graph uses the exact momentum at its hard end; ladder terms `{T,x}`, `{T,y}` grow like `1/η`; (A) projected momentum as [GE.E24m] | NOTES/blockers/B133.md
+B133 | decided (A) 2026-12-26; definitions written, blocked: existing statements become false (list in the entry), lead decision | K gluon inside the graph uses the exact momentum at its hard end; ladder terms `{T,x}`, `{T,y}` grow like `1/η`; (A) projected momentum as [GE.E24m] | NOTES/blockers/B133.md
 B134 | decided (A) 2026-12-26, not implemented | H3 does not control two target gluons at zero plus momentum together; (A) extend `holder_gluon` | NOTES/blockers/B134.md
 B135 | open, not urgent | [P5.V]: zero charges, witness at `k⁺ = P⁺`; [R.15c.3] looks false for `P_qg = 0` | NOTES/blockers/B135.md
