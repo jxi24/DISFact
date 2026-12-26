@@ -219,6 +219,10 @@ import DISFact.Assembly.HardKernelVertexRegionMirror
 import DISFact.Assembly.HardKernelVertexRegionFormsRight
 import DISFact.Assembly.HardKernelVertexRegionClass
 import DISFact.Assembly.HardKernelVertexRegionSum
+import DISFact.Assembly.HardKernelVertexNested
+import DISFact.Assembly.HardKernelVertexNestedForms
+import DISFact.Assembly.HardKernelVertexNestedClass
+import DISFact.Assembly.HardKernelVertexNestedSum
 import DISFact.Assembly.HardKernelVertexRelabel
 import DISFact.Assembly.HardKernelVertexAgree
 import DISFact.Assembly.HardKernelOneCut
