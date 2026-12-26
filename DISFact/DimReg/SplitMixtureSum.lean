@@ -19,7 +19,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} {a b μ μ' : Ω �
 theorem splitGood_finsetSum {ι : Type*} (T : Finset ι) (c : ι → ℂ) (f : ι → DRIntegrand r)
     (hf : ∀ i ∈ T, SplitGood r (f i)) :
     SplitGood r (∑ i ∈ T, c i • f i) ∧
-      splitDR r (∑ i ∈ T, c i • f i) =ᶠ[codiscrete ℂ] fun s => ∑ i ∈ T, c i * splitDR r (f i) s := by
+      splitDR r (∑ i ∈ T, c i • f i) =ᶠ[codiscrete ℂ]
+        fun s => ∑ i ∈ T, c i * splitDR r (f i) s := by
   classical
   induction T using Finset.induction_on with
   | empty =>
@@ -132,7 +133,8 @@ theorem splitDR_sum_mixIntegrand [SFinite ν] {ι κ : Type*} (hr : 1 ≤ r)
   · filter_upwards [hv, hall] with s hv hall
     rw [hv]
     exact Finset.sum_congr rfl fun i hi => by rw [hall i hi]
-  · exact Finset.analyticAt_fun_sum T fun i hi => analyticAt_const.mul ((h i hi).analyticAt_closed hs)
+  · exact Finset.analyticAt_fun_sum T fun i hi =>
+      analyticAt_const.mul ((h i hi).analyticAt_closed hs)
 
 /-- **[P4.h11.c3.e5.d1] The two-denominator mixture**
 `∫ (a₀ + a₂ W + Σⱼ ⟨eⱼ, v + q⟩ a₁ⱼ)/((W + μ)(W + μ')) dω` with `W = ‖v + q‖² + ρ²`. -/
@@ -171,7 +173,8 @@ theorem mixPair_eq {κ : Type*} {a₀ a₂ : Ω → ℂ} {S : Finset κ} {a₁ :
       (a₁ j ω / ((X : ℂ) + μ' ω)))) ν := fun j hj => (i3 j hj).add (i4 j hj)
   have i6 : Integrable (fun ω => δ⁻¹ * ((a₀ ω + -1 * (a₂ ω * μ ω)) / ((X : ℂ) + μ ω)) +
       -δ⁻¹ * ((a₀ ω + -1 * (a₂ ω * μ' ω)) / ((X : ℂ) + μ' ω))) ν := i1.add i2
-  rw [← integral_add i1 i2, Finset.sum_congr rfl fun j hj => (integral_add (i3 j hj) (i4 j hj)).symm,
+  rw [← integral_add i1 i2,
+    Finset.sum_congr rfl fun j hj => (integral_add (i3 j hj) (i4 j hj)).symm,
     ← integral_finsetSum S i5, ← integral_add i6 (integrable_finsetSum S i5)]
   congr 1; funext ω
   have n1 := h₀.add_ne_zero X ω

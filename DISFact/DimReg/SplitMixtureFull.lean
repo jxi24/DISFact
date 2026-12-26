@@ -17,7 +17,8 @@ open Complex MeasureTheory Set Filter Topology
 variable {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} {a μ : Ω → ℂ} {η : ℝ} {r : ℕ}
 
 /-- **[P4.h11.c3.e3.d1] The mixture as an integrand** `∫ a(ω)/(‖v + q‖² + ρ² + μ(ω)) dω`. -/
-noncomputable def mixIntegrand (r : ℕ) (ν : Measure Ω) (a μ : Ω → ℂ) (q : EuclideanSpace ℝ (Fin r)) :
+noncomputable def mixIntegrand (r : ℕ) (ν : Measure Ω) (a μ : Ω → ℂ)
+    (q : EuclideanSpace ℝ (Fin r)) :
     DRIntegrand r :=
   fun v ρ => ∫ ω, a ω / (((‖v + q‖ ^ 2 + ρ ^ 2 : ℝ) : ℂ) + μ ω) ∂ν
 
@@ -74,10 +75,11 @@ theorem transverseDR_mixIntegrand [SFinite ν] (h : MixedMass ν a μ η)
 theorem differentiable_ball (h : MixedMass ν a μ η) (q : EuclideanSpace ℝ (Fin r))
     {k : EuclideanSpace ℝ (Fin r) → ℂ} (hk : Continuous k) (R : ℝ) :
     Differentiable ℂ fun w : ℂ =>
-      ∫ v in Metric.ball (0 : EuclideanSpace ℝ (Fin r)) R, k v * mixPower ν a μ w (‖v + q‖ ^ 2) := by
+      ∫ v in Metric.ball (0 : EuclideanSpace ℝ (Fin r)) R,
+        k v * mixPower ν a μ w (‖v + q‖ ^ 2) := by
   intro w₀
-  obtain ⟨K, hK⟩ := (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin r)) R).exists_bound_of_continuousOn
-    hk.continuousOn
+  obtain ⟨K, hK⟩ := (isCompact_closedBall
+    (0 : EuclideanSpace ℝ (Fin r)) R).exists_bound_of_continuousOn hk.continuousOn
   obtain ⟨g, hg, hb⟩ := h.exists_dominating w₀ ((|R| + ‖q‖) ^ 2)
   have hX : Continuous fun v : EuclideanSpace ℝ (Fin r) => ‖v + q‖ ^ 2 := by fun_prop
   refine differentiableAt_integral_of_holo one_pos (bound := fun _ => K * ∫ ω, g ω ∂ν)
@@ -122,7 +124,8 @@ theorem splitDR_weighted [SFinite ν] (h : MixedMass ν a μ η) (q : EuclideanS
     ring
   · exact fun R _ => (h.differentiable_ball q hk R).comp
       (f := fun s : ℂ => -(1 - (s - r) / 2)) (by fun_prop)
-  · exact fun R _ s => ((hk.mul ((h.continuous_mixPower _).comp hX)).continuousOn.integrableOn_compact
+  · exact fun R _ s =>
+      ((hk.mul ((h.continuous_mixPower _).comp hX)).continuousOn.integrableOn_compact
       (isCompact_closedBall 0 R)).mono_set Metric.ball_subset_closedBall
   · have hmem : leftHalf σ ∈ codiscreteWithin (leftHalf σ) := by simp
     filter_upwards [hmem] with s hs
@@ -207,7 +210,8 @@ theorem splitDR_mixIntegrand [SFinite ν] (h : MixedMass ν a μ η) (hr : 1 ≤
       (Real.pi : ℂ) ^ (s / 2) * Gamma (1 - s / 2) * ∫ ω, a ω * μ ω ^ (s / 2 - 1) ∂ν :=
   splitDR_eq_of_analyticAt (h.splitGood_mixIntegrand hr q).2 (h.analyticAt_closed hs)
 
-/-- **[P4.h11.c3.e4.h1]** The full parallel integral with a linear numerator vanishes, `Re s < 1`. -/
+/-- **[P4.h11.c3.e4.h1]** The full parallel integral with a linear numerator vanishes for
+`Re s < 1`. -/
 theorem full_integral_lin [SFinite ν] (h : MixedMass ν a μ η) (hr : 1 ≤ r)
     (q e : EuclideanSpace ℝ (Fin r)) {s : ℂ} (hs : s.re < 1) :
     Integrable (fun v : EuclideanSpace ℝ (Fin r) => ((inner ℝ e (v + q) : ℝ) : ℂ) *
