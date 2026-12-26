@@ -218,6 +218,8 @@ import DISFact.Assembly.HardKernelVertexRegionMirror
 import DISFact.Assembly.HardKernelVertexRegionFormsRight
 import DISFact.Assembly.HardKernelVertexRegionClass
 import DISFact.Assembly.HardKernelVertexRegionSum
+import DISFact.Assembly.HardKernelRegionReal
+import DISFact.Assembly.HardKernelRegionRealRadial
 import DISFact.Assembly.HardKernelVertexRelabel
 import DISFact.Assembly.HardKernelVertexAgree
 import DISFact.Assembly.HardKernelOneCut
