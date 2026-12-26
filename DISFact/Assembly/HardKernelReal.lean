@@ -193,6 +193,12 @@ theorem colour_sum_open (i l : Fin 3) : (∑ j : Fin 3, ∑ A : Model.SM.Adj,
   · rw [ite_eq_left e, ite_eq_left e.symm]; norm_num
   · rw [ite_eq_right e, ite_eq_right (Ne.symm e)]; norm_num
 
+/-- **[P4.h13.d5]** The colour sum `Σ T^A_{ji} T^A_{lj} δ_{il} = tr(T^A T^A) = 4`. -/
+theorem colour_sum : (∑ i : Fin 3, ∑ j : Fin 3, ∑ A : Model.SM.Adj,
+    SU3.su3.t A j i * SU3.su3.t A i j) = 4 := by
+  simp only [colour_sum_open, ite_true, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  norm_num
+
 /-- **[P4.h13.d5b] Colour and spin sum** of a graph `realG` whose quark lines fall into the three colour classes `lab`
 (before, between and after the two gluon vertices), for any function `F` of the target labels: `C_F` times the sum
 over spins and one colour. -/
