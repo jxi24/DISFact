@@ -200,7 +200,12 @@ Order: decisions; then `reg.b`, `reg.d`, `reg.e`, h14.e, h14.f, y20–y36 in par
 | reg.e12 | `hardValueOne` = constant × density × `∫dX D[∫dm vertexM]` | `VertexRoute.hardValueOne_eq` | proved |
 | reg.e13 | outer integral, `η → 0⁺`, continued limit, bare value | `VertexRoute.limCont_hardValueOne`, `termEvalDBare_vertexRegion` | proved |
 | reg.e13.e | constant × limit = Born constant × `F_V`, up to `μ^{−2ε}` and `1/(5! 12!)` | `vertexRegionConst_mul_kernelLimit` | proved |
-| reg.e14 | value of `approxTerm {T}` on every labelling; antiquark; loop right of the cut | – | open |
+| reg.e14.a | e12, e13 for any two-loop term with one cut line and a pre-integrand of vertex form | `VertexForm`, `VertexForm.termEvalDBare_eq`, `VertexForm.of_unrelabel` | proved |
+| reg.e14.c, d | vertex form of `T_{T} Γ` left / right of the cut, both flows | `leftForm`, `rightForm` | proved |
+| reg.e14.f, g | `evalD` of `approxTerm {T}` on `disExpr`, every labelling, both flows | `evalD_vertexLeft_relabel`, `evalD_vertexRight_relabel` | proved |
+| reg.e14.h | sum over the labellings of one graph, both flows | `sum_targetTermD_vertex` | proved |
+| reg.e14.i | quark, both classes: `2 e_f² F_V` × `ren.pdfBare T 0 (.quark f)` | `sum_targetTermD_vertex_pdfBare` | proved |
+| reg.g | nested term `T_{T} T_{T,3} Γ` of the region term `C_{T}` | – | open |
 
 Corrections to the proposals:
 - e9: the cut Jacobian is exactly 1 (the only cut line is the hard one). The `l⁻` integral is `LF.minusValue` (a damped limit). It is the Lebesgue integral only for an integrable integrand, i.e. for `X ≠ 0, 1` (`integrable_vertexMinus`). So e12 holds almost everywhere in `l⁺`, which is enough.
@@ -209,4 +214,14 @@ Corrections to the proposals:
 - e12: the target density sits at `(k̂⁺, ±k⁻, ±k_T)`; the sign is that of the routing and drops out of the outer integral. The proof needs `ε ≠ 0`, `‖ε‖ < 1`. The region term is in Feynman gauge (`gaugeParam = 1`).
 - e13: no integrability of the density is used: the outer integral is that of a constant times the density. The continued limit is an equality on a punctured neighbourhood of `ε = 0`.
 
-Next (reg.e14): (1) `approxTerm {T}` of `disExpr` on a labelling: pattern `evalD_ladder_relabel` [P4.h11.c1.v6]; `exists_vertexRoute` and `hardDirs_eq` already hold for the routing of every labelling. The UV entries `l` are free in all statements, so `uvSubsOf` can stay as it is; the counterterm pieces are separate terms. (2) Loop right of the cut: `integral_vertexM` covers `s = false`; the graph needs its own e10/e11, or the conjugation of B62. (3) Antiquark target. Not covered: nested terms `T_{0} T_{0,3} Γ` ([reg.g]).
+**reg.e14** (`HardKernelVertexRegion{Gen,Forms,Mirror,FormsRight,Class,Sum}.lean`). Value on one labelling, near `ε = 0`: `1/(5! 12!)` × `i.weight x · e_f² · (1/2 for F₁, 1 for F₂)` × `F_V` × `collinsTreePdf`.
+- Coupling: the coupling factor of the graph is `μ^{2ε}`; it cancels the `μ^{−2ε}` of e13.e, so no `μ` is left outside `F_V`. The counterterm coefficient is 1 (no counterterm vertex).
+- UV entries: `disExpr` carries `uvSubsOf R`; `termEvalDBare` does not read it. The value is therefore the bare one, with the UV pole of `F_V`.
+- Right of the cut: `rightMirror` (B62) maps `vertexRightQ` to `vertexLeftQ` with target `γ⁰T†γ⁰`. The pre-integrand is the conjugate at `d̄`, so `vertexM false` appears and the sign of `i` in the constant changes; the two signs cancel.
+- Antiquark: `antiMirror` (charge conjugate target), same constant, density `treeAntiquarkDensity`.
+- `H3` (`CollinearScaling`) and `x < 1` are used only to write the `(k⁻, k_T)` integral in the order of `collinsTreePdf`.
+- `labellings_vertexG_eq`: the classes of `vertexLeft`, `vertexRight` are those of `vertexG`, `vertexRG` in `sum_oneCut_noCt`.
+
+**Not the full region term.** `{T}` is not minimal on these graphs: `{T, 3}` is a larger region, so `regionTermExpr {T} = T_{T} Γ − T_{T} T_{T,3} Γ` (`vertexLeftQ_regionRemainderExpr_eq_terms`). The theorems give the first term only.
+
+Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGraphs 2` (other flavours and flows contribute their own PDFs), for which the classification behind `sum_oneCut_noCt` has to be used for the region side.
