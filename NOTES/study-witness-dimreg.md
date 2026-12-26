@@ -84,6 +84,7 @@ The kernels agree with `b99_options_check.py` at 239 values to 3e-14. Error: spr
   each within its error of 3–12 %. No corner is seen to diverge: soft, collinear, UV, endpoints `l⁻ → 0, k⁻, K⁻, q⁻`.
 - Controls, same depths: virtual cuts dropped 854, 1862, 2988 (struck), 4206, 9272, 17000 (vertex); nested term dropped 743, 1145, 1574 (ladder). All detected.
 - `k⁻ → 0` (B103) does no harm: `ψ(k⁻)² ∼ (k⁻)²`.
+- **Condition for the ladder column:** the region terms `{T,x}`, `{T,y}` are left out. They are `0` only with B133 (A) (added by the lead).
 - **Not in the script:** the bounded compensator term `πC b`; its cancellation between `Γ` and the region terms is argued only. One `x`, one pair `(a, b)`.
 - **Discarded:** a first version computed `K⁺ = k⁺ − x` and showed a false floor of `∫|rem|` at `Q² ≥ 1e7` (rounding). The table is from the repaired version.
 

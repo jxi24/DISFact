@@ -115,3 +115,7 @@ B127 | implemented (A), branch `lead/routing-root-off-target` | the spanning-tre
 B129 | decided (B126 (B)), work open | [P4] at k = 2 is false at finite target mass for the struck-graph labellings with `q` through the gluon: the dim-reg evaluator has the same two photon momenta as B126; fixed by B126 (B) once the dim-reg cut conditions are changed too | NOTES/blockers/B129.md
 B130 | resolved 2026-12-25 | [H.B1] `born_check` false at `ε = 1` (projector `1/(d−2)`): hypothesis `ε ≠ 1` added; plan | NOTES/blockers/B130.md
 B131 | resolved 2026-12-25 | [GE.CZ1] false with external legs in the blob: hypothesis `Γ.g.WellFormed` added, proved | NOTES/blockers/B131.md
+B132 | open | H2 does not fix `Z⁽¹⁾`, so [P4] at k = 2 looks false for some valid schemes; rec. (A) new clause in `Valid` | NOTES/blockers/B132.md
+B133 | open | K gluon inside the graph uses the exact momentum at its hard end; ladder terms `{T,x}`, `{T,y}` grow like `1/η`; rec. (A) projected momentum as [GE.E24m] | NOTES/blockers/B133.md
+B134 | open | H3 does not control two target gluons at zero plus momentum together; rec. (A) extend `holder_gluon` | NOTES/blockers/B134.md
+B135 | open, not urgent | [P5.V]: zero charges, witness at `k⁺ = P⁺`; [R.15c.3] looks false for `P_qg = 0` | NOTES/blockers/B135.md

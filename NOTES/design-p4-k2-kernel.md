@@ -3,6 +3,8 @@
 **Status:** B120 option (A) for both items is decided (2026-12-23) and implemented; "as defined" below means before that change. With the new definitions
 the script reproduces the textbook for `F₁` and `F₂`, quark and gluon channel, at `μ_r = μ_f` and `μ_r ≠ μ_f`.
 
+**Correction (2026-12-26):** "`Z¹` is not free" (section 1) is too strong, see B132. Plan: `plan-one-loop.md`.
+
 **Summary**
 1. `F₁`, quark channel: the region terms, the partonic side and the textbook NLO coefficient agree, finite parts included.
 2. `F₂`: [P4] fails with the definitions as they are. The partonic value needs a factor `1/z` (B120 item 1). With it everything agrees.

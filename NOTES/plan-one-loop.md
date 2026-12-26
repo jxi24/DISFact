@@ -1,0 +1,78 @@
+# Plan: what is left for the one-loop theorem (2026-12-26)
+
+**Summary**
+1. `dis_factorization_oneLoop` [P5.1] rests on one open theorem, [P4] at `k = 2`, and on three definitions with a `sorry` branch. Found by walking all constants it uses in Lean.
+2. [R.15], [P3] and [R.15a.3] have no `sorry` of their own left. [R.15c.1], [R.15c.3], [R.15c.4] are not used by [P5.1].
+3. Three problems have to be decided first: B132 (H2), B133 (evaluator), B134 (H3). As written, [P4] at `k = 2` looks false because of the first two, and unprovable because of the third.
+4. The rest was checked on paper, and the main identities numerically with absolute normalization. No other false statement was found on this path.
+5. Estimate: 33–47 agent runs of about 60 tool calls, up to about 10 items in parallel.
+6. [P5.V] (the hypotheses can hold together) is separate and larger: 66–91 runs. It can wait.
+
+Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witness-dimreg.md` (C), B77 (R.15c.1).
+
+## 1. Decisions
+
+| # | Question | Recommendation | Blocks |
+|---|---|---|---|
+| D1 | B132: fix the quark block of `Z⁽¹⁾` in H2 | yes, (A) | h14.g, h15 |
+| D2 | B133: projected momentum at the hard end of a K gluon | yes, (A) | h12.a0, h15 |
+| D3 | B134: several gluons in `holder_gluon` | yes, (A) | h12.b |
+| D4 | the three `sorry` branches (B, section 7): `0` for graphs of order above two in `partonicDISValue`, `partonicPDFValue`; `0` for gluon in gluon at order two (derived: scaleless); `couplingPow` from PR #226 | yes | `#print axioms` of [P5.1] |
+| D5 | B135: [P5.V] and [R.15c.3] | later | [P5.V] only |
+
+No decision needed: [P4] is stated for every `k` and every `ξ`. A new theorem [P4.le2] with `k ≤ 2`, `ξ = 1` is enough for [P5.1a], which has both. [P4] keeps its statement and its `sorry`.
+
+## 2. Tasks
+
+"Now" = no decision needed. Runs from studies A and B.
+
+| ID | Content | Runs | Needs |
+|---|---|---|---|
+| P4.le2 | theorem for `k ≤ 2`, `ξ = 1`; use it in [P5.1a] | 0.2 | now |
+| P4.h11.c3 | Lemma E (exchange for a radial integral), integrand identity, then the ladder | 3–4 | now |
+| P4.h10.c | PDF graphs at `k = 2`: 18 in scope, 8 partners, 10 zeros | 3–4 | now |
+| P4.h12.a1–a3 | comparison of continued limits; interference; vertex | 3–5 | now; a2, a3 after Lemma E |
+| P4.h12.a0 | ladder `{T,x}`, `{T,y}` are `0` | 0.5 | D2 |
+| P4.h12.b | two target K gluons | 3–5 | D3 |
+| P4.h12 labels | labellings of the new classes | 1–2 | a2, a3 |
+| P4.h13.reg.a–g | region terms = weight × kernel ⊗ `f⁰`; nested terms `0` | 9–12 | now, c after a and b |
+| P4.h13.y, δ | counterterm graphs, their sum | 2–3 | now |
+| P4.h13.anti | antiquark target from the quark one | 1–2 | now |
+| P4.h14.e | `F₁` kernel from `F₂` | 1.5 | now |
+| P4.h14.f | `coeff` against a Hölder density | 1 | now |
+| P4.h14.g | pairing of `coeff` = kernel | 1 | D1, δ, e |
+| P4.g0 | tree gluon PDF is `0` | 0.3 | now |
+| D1–D4 | implement the decisions | 2–4 | decisions |
+| P4.h15, h16 | finite-`ε` identity, limit, axiom check of [P5.1] | 1.5 | all |
+
+**Order**
+1. First, in parallel: Lemma E, h13.reg.b, h13.reg.e. They are used most or carry the most risk.
+2. D2 early: it changes `GraphExpr.lean`, and every other branch needs a full rebuild after it.
+3. Then h10.c, h12.a, h13.reg.c, h14.e, h14.f, h13.y in parallel; h12.b after D3.
+4. h14.g, h15, h16.
+
+**Risks**
+- h13.reg.e: bound of the vertex uniform in `η`. The limit is slow (`η^{−Re ε} ln(1/η)`), so pointwise arguments are not enough.
+- h13.reg.g: nested terms are `0` on paper only. The `l_T` integral is a continuation there, so plain Fubini does not apply.
+- D2: 21 files unfold the two definitions.
+- Antiquarks, mirror graphs and the integrated vertex and interference values have no numerical check.
+
+## 3. What was checked numerically
+
+| Statement | Result | Script |
+|---|---|---|
+| ladder `{T,x,y}` = weight × Born × PDF ladder, pointwise | 3e-15, 40 points, `D = 4, 6` | `study_a_chain.py` |
+| vertex, interference, two K gluons, pointwise | 2e-14 | same |
+| exchange of `∫dk⁻` with the continued `l_T` integral | 1.4e-7 or better, cusp amplitude | `study_a_exchange.py` |
+| real region terms = kernel ⊗ `f⁰`, absolute | 2e-7, `ε = −0.3, −0.45` | `study_b_region_kernel.py` |
+| vertex region term, `η → 0` | 2e-3 and 5e-5 at `η = 1e-12` | same |
+| `δ` terms cancel; `F₁` from `F₂` | 1e-13; 12 digits | `study_b_checks.py` |
+| H5 for the witness at `k = 2`: remainder `∼ m/Q` | falls by about 9–10 for `Q × 10`, up to `Q² = 1e9`; ladder without the `{T,x}`, `{T,y}` terms, i.e. with D2 | `study_c_k2_remainder.py` |
+| struck line: dim-reg value → 4-d integral | 1e-6 | `study_c_struck_dimreg.py` |
+
+The lead reran every script on 2026-12-26: same numbers.
+Not multiplied out in the scripts: colour, labelling factors, common measure factors (compared by reading). The scripts copy the Lean definitions by hand; the Lean evaluator was not run.
+
+## 4. After [P5.1]
+- [P5.V]: witness route of study C, section 6. Start with V0, V2, V4.
+- [R.15c]: only if dropping `dimReg` from H5 is a goal. [R.15c.1] and [R.15c.4] need the power-growth condition of B77; [R.15c.3] is not usable now (B135).
