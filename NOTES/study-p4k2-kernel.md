@@ -182,3 +182,62 @@ Order: decisions; then `reg.b`, `reg.d`, `reg.e`, h14.e, h14.f, y20–y36 in par
 - Nested terms and antiquarks have no numerical check. The labelling sums were not enumerated again.
 - Whether [P5.1] is false for scheme (a), and whether (D) can be completed, is open.
 - That H4 and H5 are independent of `ren.Z` was checked by grep only (no `ren.Z` in `Regions/`, `Subtraction/`; in `Assembly/` only in `pdfCtMap` and [P4.h6]).
+
+## 10. Vertex: status and next lemmas (2026-12-26)
+**Proved** (`HardKernelVertexEtaPow.lean`, `HardKernelVertexEta.lean`, `HardKernelVertexEtaPerp.lean`): [P4.h13.reg.e1–e8]. With `a = −iη` left and `a = +iη` right of the cut, `Δ = X(1−X)Q²`:
+- Integrand `π^{1−ε}Γ(ε) [n₁ a^{−ε} − n₂ (Δ+a)^{−ε}]/Δ`, `n₁ = −Q²(1−X)² + εa(1−X)`, `n₂ = n₁ + (1−X+ε)Δ` (`vertexEta`). `n₁` depends on `η` through the term `εa(1−X)`, which §3 does not show. It is harmless.
+- The bound needs `n₁` bounded and `n₁ − n₂ = O(Δ)` uniformly in `η`, not only `n₁ = n₂` at `Δ = 0` for `η = 0`. Both hold.
+- `tendsto_vertexFormFactor_parallel`: `∫₀¹ dX D[∫ dl⁻ vertexM]`, times the constants of [G.37.V6], tends to `−8πi_s Q²(1−ε) F_V` for `Re ε < 0`, `‖ε‖ < 1`, `r ≥ 1` physical transverse dimensions ([GE.E29n] has `r = 2`). `integral_radialDimReg_vertexM_support` replaces `(0,1)` by `ℝ`.
+- Numbers: the formula agrees with `virtual` of `study_b_region_kernel.py` to 2e-14 at `ε = −0.3, −0.45`, `η = 1, 0.1, 10⁻³, 10⁻⁹`, `F₁` and `F₂`.
+
+**Graph side** (`HardKernelVertexRegion{,Kin,Num,Pre,Value,Limit}.lean`). Representative: `CtGraphs.vertexLeft f` (loop left of the cut), a labelling of `vertexG`; its chain, routing and colour facts are already proved for B62. The earlier proposals reg.e9–e14 were not compiled; the statements below replace them.
+
+| ID | Statement | Lean | Status |
+|---|---|---|---|
+| reg.e9 | one hard cut line: value [GE.E29l] as an `l⁻` integral | `OneCutLoop.termEvalDBlobAt_eq_minusValue`, `…_eq` | proved |
+| reg.e10 | routing and region momenta | `exists_vertexRoute`, `VertexRoute.moms`, `vertexKinAt_of` | proved |
+| reg.e11 | projected trace; pre-integrand = density × `vertexM` | `trace_crossMat`, `trace_crossMatP`, `VertexRoute.preIntegrandD_eq` | proved |
+| reg.e12 | `hardValueOne` = constant × density × `∫dX D[∫dm vertexM]` | `VertexRoute.hardValueOne_eq` | proved |
+| reg.e13 | outer integral, `η → 0⁺`, continued limit, bare value | `VertexRoute.limCont_hardValueOne`, `termEvalDBare_vertexRegion` | proved |
+| reg.e13.e | constant × limit = Born constant × `F_V`, up to `μ^{−2ε}` and `1/(5! 12!)` | `vertexRegionConst_mul_kernelLimit` | proved |
+| reg.e14.a | e12, e13 for any two-loop term with one cut line and a pre-integrand of vertex form | `VertexForm`, `VertexForm.termEvalDBare_eq`, `VertexForm.of_unrelabel` | proved |
+| reg.e14.c, d | vertex form of `T_{T} Γ` left / right of the cut, both flows | `leftForm`, `rightForm` | proved |
+| reg.e14.f, g | `evalD` of `approxTerm {T}` on `disExpr`, every labelling, both flows | `evalD_vertexLeft_relabel`, `evalD_vertexRight_relabel` | proved |
+| reg.e14.h | sum over the labellings of one graph, both flows | `sum_targetTermD_vertex` | proved |
+| reg.e14.i | quark, both classes: `2 e_f² F_V` × `ren.pdfBare T 0 (.quark f)` | `sum_targetTermD_vertex_pdfBare` | proved |
+| reg.g | nested term `T_{T} T_{T,3} Γ` of the region term `C_{T}` | – | open |
+
+Corrections to the proposals:
+- e9: the cut Jacobian is exactly 1 (the only cut line is the hard one). The `l⁻` integral is `LF.minusValue` (a damped limit). It is the Lebesgue integral only for an integrable integrand, i.e. for `X ≠ 0, 1` (`integrable_vertexMinus`). So e12 holds almost everywhere in `l⁺`, which is enough.
+- e10: `VertexKin` with `momentum 1` replaced by `k̂` is a new structure `VertexKinAt` on physical momenta, with `lam = 2Xm − ‖l_T‖²`. The `ρ²` part of `l_T²` comes from `lsq`, not from the momenta.
+- e11: `numerator_vertex` does not apply: it needs `H.dir = 0`, and the evaluator has `dir = Pi.single j 1`, `extra = true`. The words with two `l̸_T` contribute. `vertexLeft_preIntegrandD_target` and `crossMat` contain them.
+- e12: the target density sits at `(k̂⁺, ±k⁻, ±k_T)`; the sign is that of the routing and drops out of the outer integral. The proof needs `ε ≠ 0`, `‖ε‖ < 1`. The region term is in Feynman gauge (`gaugeParam = 1`).
+- e13: no integrability of the density is used: the outer integral is that of a constant times the density. The continued limit is an equality on a punctured neighbourhood of `ε = 0`.
+
+**reg.e14** (`HardKernelVertexRegion{Gen,Forms,Mirror,FormsRight,Class,Sum}.lean`). Value on one labelling, near `ε = 0`: `1/(5! 12!)` × `i.weight x · e_f² · (1/2 for F₁, 1 for F₂)` × `F_V` × `collinsTreePdf`.
+- Coupling: the coupling factor of the graph is `μ^{2ε}`; it cancels the `μ^{−2ε}` of e13.e, so no `μ` is left outside `F_V`. The counterterm coefficient is 1 (no counterterm vertex).
+- UV entries: `disExpr` carries `uvSubsOf R`; `termEvalDBare` does not read it. The value is therefore the bare one, with the UV pole of `F_V`.
+- Right of the cut: `rightMirror` (B62) maps `vertexRightQ` to `vertexLeftQ` with target `γ⁰T†γ⁰`. The pre-integrand is the conjugate at `d̄`, so `vertexM false` appears and the sign of `i` in the constant changes; the two signs cancel.
+- Antiquark: `antiMirror` (charge conjugate target), same constant, density `treeAntiquarkDensity`.
+- `H3` (`CollinearScaling`) and `x < 1` are used only to write the `(k⁻, k_T)` integral in the order of `collinsTreePdf`.
+- `labellings_vertexG_eq`: the classes of `vertexLeft`, `vertexRight` are those of `vertexG`, `vertexRG` in `sum_oneCut_noCt`.
+
+**Not the full region term.** `{T}` is not minimal on these graphs: `{T, 3}` is a larger region, so `regionTermExpr {T} = T_{T} Γ − T_{T} T_{T,3} Γ` (`vertexLeftQ_regionRemainderExpr_eq_terms`). The theorems give the first term only.
+
+Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGraphs 2` (other flavours and flows contribute their own PDFs), for which the classification behind `sum_oneCut_noCt` has to be used for the region side.
+
+## 12. Counterterm region terms: status
+**[P4.h13.reg.f] proved** (`HardKernelRegionCt.lean`), quark and antiquark flow, for every `ε ≠ 1`. `B f⁰` is `bornValue`: `i.weight x · e_f² · (½ | 1) ·` tree PDF.
+- `ctCurrent` triangle: each labelling `δ₁ B f⁰/(3! 6!)`, class sum `δ₁ B f⁰` (`sum_regionTerm_curG`, `sum_labellings_curG`).
+- Struck line with `ctQuark`: each labelling `−½ δ₂ B f⁰/(4! 8!)`, class sum `−½ δ₂ B f⁰` (`sum_regionTerm_ctStruck`, `sum_labellings_ctStruck`). Feynman gauge; at `ξ ≠ 1` the evaluator gives 0.
+- All counterterm graphs of `disGraphs 2`: `Σ_f (2δ₁ − δ₂) B (f⁰_q + f⁰_q̄)` (`sum_regionTerm_ct`); near `ε = 0` this is `δ₂ B f⁰` by `ct_ward` (`eventually_sum_regionTerm_ct`), as in the table of section 4.
+
+**Nested subtraction: none.** `{T}` is the only region of these graphs, so the region term is `T_{T} Γ` alone (`region_curG`, `region_ctStruck_labelling`, `evalD_regionTermExpr_of_unique`). The vertex graphs differ: they also have `{T, 3}`.
+
+**Coverage** (`ct_classification`): every counterterm graph of `disGraphs 2` with a region is in these classes. The others have no region, for example the two-flavour cat's ears with `ctCurrent`. Target-leg `ctQuark` graphs are not in `disGraphs` ([G.20c]).
+
+**[P4.h13.reg.d] proved** (`HardKernelRegionLim.lean`, `HardKernelRegionLimReal.lean`).
+- `HolderAt.isLimCont_conv`: `IsLimCont` on the ball of radius `r ≤ α`, and `limCont v ε = conv (K ε) f x` for `0 < ‖ε‖ < r`. Input: `v η ε → ∫_x^1 dz/z K_ε(z) f(x/z)` for `Re ε < 0`.
+- `IsPoly` at each `ε` is not enough: the dependence on `ε` must be analytic. `PolyFamily` adds this. It holds for the four real graphs (`polyFamily_real`, representatives) and for `realC2Coeff`.
+- `exists_limCont_treePdf`: the form with `ren.pdfBare T 0`, one radius for all flavours and `x`. Only H3 is used.
+- Open for reg.c: the limit `η → 0` itself, and `ξ = x/z` in the integral.
