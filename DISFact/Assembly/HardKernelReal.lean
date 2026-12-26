@@ -182,30 +182,21 @@ def realAssign (lab : Fin 12 → Fin 3)
     ((![x.1, x.2.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] : Fin 12 → Fin 4) h)
     ((![x.2.2.1, x.2.2.2.1, x.2.2.2.2.1] : Fin 3 → Fin 3) (lab h)) x.2.2.2.2.2
 
-/-- **[P4.h13.d5]** The colour sum `Σ T^A_{ji} T^A_{lj} δ_{il} = tr(T^A T^A) = 4`. -/
-theorem colour_sum : (∑ i : Fin 3, ∑ j : Fin 3, ∑ A : Model.SM.Adj,
-    SU3.su3.t A j i * SU3.su3.t A i j) = 4 := by
-  have h := congrArg Matrix.trace SU3.casimir_fundamental
-  rw [Matrix.trace_sum, Matrix.trace_smul, Matrix.trace_one] at h
-  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply] at h
-  have e : (∑ i : Fin 3, ∑ j : Fin 3, ∑ A : Model.SM.Adj,
-      SU3.su3.t A j i * SU3.su3.t A i j) =
-      ∑ A : Model.SM.Adj, ∑ i : Fin 3, ∑ j : Fin 3, SU3.su3.t A i j * SU3.su3.t A j i := by
-    rw [Finset.sum_comm' (s := Finset.univ) (t := fun _ => Finset.univ) (t' := Finset.univ)
-      (s' := fun _ => Finset.univ) (by simp)]
-    simp_rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin 3)))
-      (t := (Finset.univ : Finset Model.SM.Adj))]
-    all_goals
-      refine Finset.sum_congr rfl fun A _ => ?_
-      rw [Finset.sum_comm]
-      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => mul_comm _ _
-  rw [e]
-  refine h.trans ?_
-  norm_num [Fintype.card_fin]
+/-- **[P4.h13.d5a]** The colour sum `Σ_A Σ_j T^A_{ji} T^A_{lj} = 4/3 δ_{il}`. -/
+theorem colour_sum_open (i l : Fin 3) : (∑ j : Fin 3, ∑ A : Model.SM.Adj,
+    SU3.su3.t A j i * SU3.su3.t A l j) = if i = l then 4 / 3 else 0 := by
+  have h := congrFun (congrFun SU3.casimir_fundamental l) i
+  simp only [Matrix.sum_apply, Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at h
+  rw [Finset.sum_comm]
+  refine Eq.trans (Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun j _ => mul_comm _ _) (h.trans ?_)
+  by_cases e : i = l
+  · rw [ite_eq_left e, ite_eq_left e.symm]; norm_num
+  · rw [ite_eq_right e, ite_eq_right (Ne.symm e)]; norm_num
 
-/-- **[P4.h13.d6] Colour and spin contraction** of a graph `realG` whose quark lines fall into the three
-colour classes `lab` (before, between and after the two gluon vertices): `4/6 · tr(p̸ M)`. -/
-theorem quarkContraction_real (t : Term (realG f p hp sx sy)) (lab : Fin 12 → Fin 3) (b : Fin 12)
+/-- **[P4.h13.d5b] Colour and spin sum** of a graph `realG` whose quark lines fall into the three colour classes `lab`
+(before, between and after the two gluon vertices), for any function `F` of the target labels: `C_F` times the sum
+over spins and one colour. -/
+theorem colourSum_real (t : Term (realG f p hp sx sy)) (lab : Fin 12 → Fin 3) (b : Fin 12)
     (hb8 : b ≠ 8) (hb11 : b ≠ 11) (hb : lab b = 1) (h0 : lab 0 = 0) (h1 : lab 1 = 2)
     (hp8 : p 8 = 11) (hp11 : p 11 = 8) (hlab : ∀ h, lab (p h) = lab h) (h23 : lab 2 = lab 3)
     (h45 : lab 4 = lab 5)
@@ -213,9 +204,11 @@ theorem quarkContraction_real (t : Term (realG f p hp sx sy)) (lab : Fin 12 → 
       (lab 6 = 2 ∧ lab 7 = 1 ∧ lab 9 = 1 ∧ lab 10 = 0))
     (hconn : ∀ c : Fin 12 → Fin 3, (∀ h, h ≠ 8 → h ≠ 11 → c h = c (p h)) → c 2 = c 3 → c 4 = c 5 →
       ∀ h, h ≠ 8 → h ≠ 11 → c h = (![c 0, c b, c 1] : Fin 3 → Fin 3) (lab h))
-    (M : Matrix (Fin 4) (Fin 4) ℂ) :
-    quarkContraction t (0 : Fin 12) (1 : Fin 12) M =
-      2 / 3 * (DiracModel4.γ (cvec (momentum 1)) * M).trace := by
+    (F : Fin 4 → Fin 4 → Fin 3 → Fin 3 → ℂ) :
+    ∑ σ ∈ Finset.univ.filter (fun σ : Assign (realG f p hp sx sy) => tgtSpinOnly σ),
+      colorFactorD t σ * F (spin4 (.quark f) (σ (0 : Fin 12)).1) (spin4 (.antiquark f) (σ (1 : Fin 12)).1)
+        (col3 (.quark f) (σ (0 : Fin 12)).2) (col3 (.antiquark f) (σ (1 : Fin 12)).2) =
+      4 / 3 * ∑ s, ∑ r, ∑ i, F s r i i := by
   classical
   have pne : ∀ h, h ≠ 8 → h ≠ 11 → p h ≠ 8 ∧ p h ≠ 11 := by
     intro h h8 h11
@@ -297,9 +290,10 @@ theorem quarkContraction_real (t : Term (realG f p hp sx sy)) (lab : Fin 12 → 
       rw [hp8]; exact fun e => hc e.symm
   let G : Fin 4 × Fin 4 × Fin 3 × Fin 3 × Fin 3 × Model.SM.Adj → ℂ := fun x =>
     SU3.su3.t x.2.2.2.2.2 x.2.2.2.1 x.2.2.1 * SU3.su3.t x.2.2.2.2.2 x.2.2.2.2.1 x.2.2.2.1 *
-      quarkDensity 1 x.1 x.2.1 x.2.2.1 x.2.2.2.2.1 * M x.2.1 x.1
-  have hsum : quarkContraction t (0 : Fin 12) (1 : Fin 12) M = ∑ x, G x := by
-    unfold quarkContraction
+      F x.1 x.2.1 x.2.2.1 x.2.2.2.2.1
+  have hsum : ∑ σ ∈ Finset.univ.filter (fun σ : Assign (realG f p hp sx sy) => tgtSpinOnly σ),
+      colorFactorD t σ * F (spin4 (.quark f) (σ (0 : Fin 12)).1) (spin4 (.antiquark f) (σ (1 : Fin 12)).1)
+        (col3 (.quark f) (σ (0 : Fin 12)).2) (col3 (.antiquark f) (σ (1 : Fin 12)).2) = ∑ x, G x := by
     rw [Finset.sum_filter]
     symm
     refine Fintype.sum_of_injective (realAssign f lab) ?_ _ _ ?_ ?_
@@ -325,7 +319,7 @@ theorem quarkContraction_real (t : Term (realG f p hp sx sy)) (lab : Fin 12 → 
         by_contra hs
         exact hne (ite_eq_right hs)
       rw [ite_eq_left hs] at hne
-      have hc := left_ne_zero_of_mul (left_ne_zero_of_mul hne)
+      have hc := left_ne_zero_of_mul hne
       obtain ⟨hcol, hadj⟩ := hzero σ hc
       refine hσ ⟨(spin4 _ (σ (0 : Fin 12)).1, spin4 _ (σ (1 : Fin 12)).1, colAt σ (0 : Fin 12),
         colAt σ b, colAt σ (1 : Fin 12), adjAt σ (8 : Fin 12)), ?_⟩
@@ -356,31 +350,55 @@ theorem quarkContraction_real (t : Term (realG f p hp sx sy)) (lab : Fin 12 → 
       have e1 := colE x (1 : Fin 12) (by decide) (by decide)
       rw [h0] at e0
       rw [h1] at e1
-      unfold colAt at e0 e1
-      dsimp only at e0 e1 ⊢
-      rw [e0, e1]
+      have e0' : col3 (.quark f) (realAssign f (p := p) (hp := hp) (sx := sx) (sy := sy) lab x (0 : Fin 12)).2 =
+          x.2.2.1 := e0
+      have e1' : col3 (.antiquark f) (realAssign f (p := p) (hp := hp) (sx := sx) (sy := sy) lab x (1 : Fin 12)).2 =
+          x.2.2.2.2.1 := e1
+      rw [e0', e1']
       rfl
   rw [hsum]
-  simp only [G, Fintype.sum_prod_type, quarkDensity]
-  have hT : (DiracModel4.γ (cvec (momentum 1)) * M).trace =
-      ∑ s, ∑ r, DiracModel4.slashM (cvec (momentum 1)) s r * M r s := by
-    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]; rfl
-  rw [hT, Finset.mul_sum]
+  simp only [G, Fintype.sum_prod_type]
+  rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun r _ => ?_
-  have hk : ∀ i j l : Fin 3, (∑ A : Model.SM.Adj, SU3.su3.t A j i * SU3.su3.t A l j *
-      (if i = l then DiracModel4.slashM (cvec (momentum 1)) s r / 6 else 0) * M r s) =
-      if i = l then (∑ A : Model.SM.Adj, SU3.su3.t A j i * SU3.su3.t A i j) *
-        (DiracModel4.slashM (cvec (momentum 1)) s r / 6 * M r s) else 0 := by
-    intro i j l
-    split_ifs with e
-    · subst e
-      rw [Finset.sum_mul]
-      exact Finset.sum_congr rfl fun A _ => by ring
-    · simp
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_comm]
+  have hk : ∀ l : Fin 3, (∑ j : Fin 3, ∑ A : Model.SM.Adj, SU3.su3.t A j i * SU3.su3.t A l j * F s r i l) =
+      if i = l then 4 / 3 * F s r i l else 0 := by
+    intro l
+    simp only [← Finset.sum_mul, colour_sum_open]
+    split_ifs <;> simp
   simp only [hk, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-  simp only [← Finset.sum_mul, colour_sum]
+
+/-- **[P4.h13.d6] Colour and spin contraction** of a graph `realG` whose quark lines fall into the three
+colour classes `lab` (before, between and after the two gluon vertices): `4/6 · tr(p̸ M)`. -/
+theorem quarkContraction_real (t : Term (realG f p hp sx sy)) (lab : Fin 12 → Fin 3) (b : Fin 12)
+    (hb8 : b ≠ 8) (hb11 : b ≠ 11) (hb : lab b = 1) (h0 : lab 0 = 0) (h1 : lab 1 = 2)
+    (hp8 : p 8 = 11) (hp11 : p 11 = 8) (hlab : ∀ h, lab (p h) = lab h) (h23 : lab 2 = lab 3)
+    (h45 : lab 4 = lab 5)
+    (hxy : (lab 6 = 1 ∧ lab 7 = 0 ∧ lab 9 = 2 ∧ lab 10 = 1) ∨
+      (lab 6 = 2 ∧ lab 7 = 1 ∧ lab 9 = 1 ∧ lab 10 = 0))
+    (hconn : ∀ c : Fin 12 → Fin 3, (∀ h, h ≠ 8 → h ≠ 11 → c h = c (p h)) → c 2 = c 3 → c 4 = c 5 →
+      ∀ h, h ≠ 8 → h ≠ 11 → c h = (![c 0, c b, c 1] : Fin 3 → Fin 3) (lab h))
+    (M : Matrix (Fin 4) (Fin 4) ℂ) :
+    quarkContraction t (0 : Fin 12) (1 : Fin 12) M =
+      2 / 3 * (DiracModel4.γ (cvec (momentum 1)) * M).trace := by
+  have h := colourSum_real f t lab b hb8 hb11 hb h0 h1 hp8 hp11 hlab h23 h45 hxy hconn
+    fun s r i l => quarkDensity 1 s r i l * M r s
+  unfold quarkContraction
+  simp only [mul_assoc]
+  refine h.trans ?_
+  have hT : (DiracModel4.γ (cvec (momentum 1)) * M).trace =
+      ∑ s, ∑ r, DiracModel4.slashM (cvec (momentum 1)) s r * M r s := by
+    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]; rfl
+  rw [hT, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun r _ => ?_
+  simp only [quarkDensity, ite_true, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  push_cast
   ring
 
 end Colour

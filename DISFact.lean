@@ -224,6 +224,8 @@ import DISFact.Assembly.HardKernelRegionRealVars
 import DISFact.Assembly.HardKernelRegionRealLimit
 import DISFact.Assembly.HardKernelRegionRealForm
 import DISFact.Assembly.HardKernelRegionRealJump
+import DISFact.Assembly.HardKernelRegionRealWord
+import DISFact.Assembly.HardKernelRegionRealChain
 import DISFact.Assembly.HardKernelVertexRelabel
 import DISFact.Assembly.HardKernelVertexAgree
 import DISFact.Assembly.HardKernelOneCut
