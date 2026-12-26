@@ -182,3 +182,19 @@ Order: decisions; then `reg.b`, `reg.d`, `reg.e`, h14.e, h14.f, y20–y36 in par
 - Nested terms and antiquarks have no numerical check. The labelling sums were not enumerated again.
 - Whether [P5.1] is false for scheme (a), and whether (D) can be completed, is open.
 - That H4 and H5 are independent of `ren.Z` was checked by grep only (no `ren.Z` in `Regions/`, `Subtraction/`; in `Assembly/` only in `pdfCtMap` and [P4.h6]).
+
+## 12. Counterterm region terms: status
+**[P4.h13.reg.f] proved** (`HardKernelRegionCt.lean`), quark and antiquark flow, for every `ε ≠ 1`. `B f⁰` is `bornValue`: `i.weight x · e_f² · (½ | 1) ·` tree PDF.
+- `ctCurrent` triangle: each labelling `δ₁ B f⁰/(3! 6!)`, class sum `δ₁ B f⁰` (`sum_regionTerm_curG`, `sum_labellings_curG`).
+- Struck line with `ctQuark`: each labelling `−½ δ₂ B f⁰/(4! 8!)`, class sum `−½ δ₂ B f⁰` (`sum_regionTerm_ctStruck`, `sum_labellings_ctStruck`). Feynman gauge; at `ξ ≠ 1` the evaluator gives 0.
+- All counterterm graphs of `disGraphs 2`: `Σ_f (2δ₁ − δ₂) B (f⁰_q + f⁰_q̄)` (`sum_regionTerm_ct`); near `ε = 0` this is `δ₂ B f⁰` by `ct_ward` (`eventually_sum_regionTerm_ct`), as in the table of section 4.
+
+**Nested subtraction: none.** `{T}` is the only region of these graphs, so the region term is `T_{T} Γ` alone (`region_curG`, `region_ctStruck_labelling`, `evalD_regionTermExpr_of_unique`). The vertex graphs differ: they also have `{T, 3}`.
+
+**Coverage** (`ct_classification`): every counterterm graph of `disGraphs 2` with a region is in these classes. The others have no region, for example the two-flavour cat's ears with `ctCurrent`. Target-leg `ctQuark` graphs are not in `disGraphs` ([G.20c]).
+
+**[P4.h13.reg.d] proved** (`HardKernelRegionLim.lean`, `HardKernelRegionLimReal.lean`).
+- `HolderAt.isLimCont_conv`: `IsLimCont` on the ball of radius `r ≤ α`, and `limCont v ε = conv (K ε) f x` for `0 < ‖ε‖ < r`. Input: `v η ε → ∫_x^1 dz/z K_ε(z) f(x/z)` for `Re ε < 0`.
+- `IsPoly` at each `ε` is not enough: the dependence on `ε` must be analytic. `PolyFamily` adds this. It holds for the four real graphs (`polyFamily_real`, representatives) and for `realC2Coeff`.
+- `exists_limCont_treePdf`: the form with `ren.pdfBare T 0`, one radius for all flavours and `x`. Only H3 is used.
+- Open for reg.c: the limit `η → 0` itself, and `ξ = x/z` in the integral.
