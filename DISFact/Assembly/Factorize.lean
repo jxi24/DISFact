@@ -645,10 +645,15 @@ sum over graphs with `gPower = k` of the dim-reg subtraction terms (with MS-bar 
 renormalization at `μf`) tends, as `ε → 0`, to the `(g_s/4π)^k` term of the product of
 coefficients (powers of `a_s`) and PDFs (powers of `g_s/(4π)`), decision Q-D6, 2026-12-02,
 times the weight `i.weight x` ([G.3a]: `x` for `F2`; decision of the project lead,
-2026-12-04, B26). -/
-theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
+2026-12-04, B26).
+
+Old → new (project lead 2026-12-27, #261): new hypotheses `k ≤ 2` and `ξ = 1`
+(`th.gaugeParam = 1`; general `ξ` is deferred, #57). Above order two
+`coeff` uses the placeholder value 0 of [G.37], [G.38] (#260), so the general statement is probably
+false at even `k ≥ 4`. The open case is `k = 2`. -/
+theorem tendsto_sum_regionTermValue (hξ : th.gaugeParam = 1) (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    {K : ℕ} (hfin : ren.FiniteFor T K) {k : ℕ} (hk : k ≤ K)
+    {K : ℕ} (hfin : ren.FiniteFor T K) {k : ℕ} (hk : k ≤ K) (hk2 : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ,
@@ -662,6 +667,7 @@ theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
   · subst k
     simpa using tendsto_sum_regionTermValue_one_of_ward ren hren T hT hfin hk i x hμr hμf
       (sum_regionTermValue_one_ward ren hren T hT i x μr μf)
+  obtain rfl : k = 2 := by omega
   · sorry
 
 
@@ -697,7 +703,7 @@ theorem oneLoop_bound_of_R15_P4_P3 (hξ : th.gaugeParam = 1)
   obtain ⟨q, hq, M, hO'⟩ := isBigO_add_powerScale T.m_pos hq₁ hp₂ hO₁ hL₂
   refine ⟨q, hq, M, hO'.congr' ?_ (Eventually.of_forall fun Q => rfl)⟩
   filter_upwards [hF,
-    tendsto_sum_regionTermValue ren hren T hT hfin hk i x hμr hμf, hE] with Q h1 h2 h3
+    tendsto_sum_regionTermValue hξ ren hren T hT hfin hk hk i x hμr hμf, hE] with Q h1 h2 h3
   have h1' := h1.sub h3
   simp only [add_sub_cancel_right] at h1'
   linear_combination -(tendsto_nhds_unique h1' h2)
