@@ -55,15 +55,14 @@ theorem cubicFactor.zero {B : LinearMap.BilinForm ℂ V} {g : ℝ}
   obtain ⟨slot, lookup, zero⟩ := cubic_loop_lookup B g ok u hu loop w x p
   exact (eq slot lookup).trans zero
 
-/-- **[G.38]** Remove the whole one-contact cubic topology from the
-labelled sum given the UFO decomposition of each tadpole component.
-No condition on the other residual topologies is needed. -/
-theorem sum_oneContactCubic (kin : Kin nf) (hx : kin.x = 0) (gauge : kin.gaugeParam = 1)
+/-- **[G.38]** Reduce the labelled cubic sum to the remaining topologies
+when both tadpole components vanish. -/
+theorem sum_oneContactCubic_of_zero (kin : Kin nf) (hx : kin.x = 0) (gauge : kin.gaugeParam = 1)
     (g : ℝ) (p e : LC) (hp : p.plus = 0) (he : e.plus = 0) (z μ : ℝ) (ε : ℂ)
-    (rest failure : CutGraph nf → ℂ × ℂ) (B : LinearMap.BilinForm ℂ V)
-    (factor : ∀ G ∈ gluonPDFGraphs nf 2, oneContactCubic G →
+    (rest failure : CutGraph nf → ℂ × ℂ)
+    (zero : ∀ G ∈ gluonPDFGraphs nf 2, oneContactCubic G →
       ∀ u, G.g.kind u = .ggg → (∃ h, G.g.vtx h = u ∧ G.g.vtx (G.g.pair h) = u) →
-        cubicFactor B g G u (rest G).1 ∧ cubicFactor B g G u (rest G).2) :
+        rest G = 0) :
     (∑ G ∈ gluonPDFGraphs nf 2,
       (cubicComponents G kin g p e z μ ε (rest G)).getD (failure G)) =
       ∑ G ∈ (gluonPDFGraphs nf 2).filter (fun G => ¬ oneContactCubic G), rest G := by
@@ -79,15 +78,31 @@ theorem sum_oneContactCubic (kin : Kin nf) (hx : kin.x = 0) (gauge : kin.gaugePa
   · rw [ite_eq_right (not_not.mpr all)]
     obtain ⟨legs, count, u, v, hu, hv⟩ := all
     by_cases loop : ∃ h, G.g.vtx h = u ∧ G.g.vtx (G.g.pair h) = u
-    · obtain ⟨a, b⟩ := factor G member ⟨legs, count, u, v, hu, hv⟩ u hu loop
-      simp only [gluonPDFGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at member
-      exact Prod.ext (a.zero member.1 hu loop) (b.zero member.1 hu loop)
+    · exact zero G member ⟨legs, count, u, v, hu, hv⟩ u hu loop
     exfalso
     apply sector
     by_cases same : G.side u = G.side v
     · exact Or.inr ⟨legs, count, u, v, hu, hv, same, loop⟩
     · exact Or.inl ⟨legs, count, u, v, hu, hv, same, loop⟩
   · rw [ite_eq_left all]
+
+/-- **[G.38]** Remove the whole one-contact cubic topology from the
+labelled sum given the UFO decomposition of each tadpole component.
+No condition on the other residual topologies is needed. -/
+theorem sum_oneContactCubic (kin : Kin nf) (hx : kin.x = 0) (gauge : kin.gaugeParam = 1)
+    (g : ℝ) (p e : LC) (hp : p.plus = 0) (he : e.plus = 0) (z μ : ℝ) (ε : ℂ)
+    (rest failure : CutGraph nf → ℂ × ℂ) (B : LinearMap.BilinForm ℂ V)
+    (factor : ∀ G ∈ gluonPDFGraphs nf 2, oneContactCubic G →
+      ∀ u, G.g.kind u = .ggg → (∃ h, G.g.vtx h = u ∧ G.g.vtx (G.g.pair h) = u) →
+        cubicFactor B g G u (rest G).1 ∧ cubicFactor B g G u (rest G).2) :
+    (∑ G ∈ gluonPDFGraphs nf 2,
+      (cubicComponents G kin g p e z μ ε (rest G)).getD (failure G)) =
+      ∑ G ∈ (gluonPDFGraphs nf 2).filter (fun G => ¬ oneContactCubic G), rest G := by
+  apply sum_oneContactCubic_of_zero kin hx gauge g p e hp he z μ ε rest failure
+  intro G member all u hu loop
+  obtain ⟨a, b⟩ := factor G member all u hu loop
+  simp only [gluonPDFGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at member
+  exact Prod.ext (a.zero member.1 hu loop) (b.zero member.1 hu loop)
 
 /-- **[G.38]** The self-loop colour delta in GE.E10 kills unequal
 colours. For equal colours the GE.E9 vertex vanishes in either orientation. -/

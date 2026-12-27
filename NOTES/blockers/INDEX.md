@@ -120,3 +120,5 @@ B133 | implemented (A), approved 2026-12-26 (branch `lead/kgluon-hard-momentum`)
 B134 | decided (A) 2026-12-26, implemented | H3 does not control two target gluons at zero plus momentum together; (A) extend `holder_gluon` | NOTES/blockers/B134.md
 B135 | open, not urgent | [P5.V]: zero charges, witness at `k⁺ = P⁺`; [R.15c.3] looks false for `P_qg = 0` | NOTES/blockers/B135.md
 B136 | (A) implemented on `lead/b136-convergent-real-cuts`, exact text approved 2026-12-26 | real-emission region terms `T_{T}` at k = 2 were `0` for a density with a jump at `ξ = 1`; [GE.E29n] now uses `lebesgueDR` if the hard cut line contains `l_T`; repair `hardCut` before the gluon channel is switched on | NOTES/blockers/B136.md
+B137 | open, decision needed | H5 excludes quark targets with a `γ_T` or `γ⁻` component: nested ladder term keeps the full target matrix (B65 (n)); (A) project the target pair too when disjoint | NOTES/blockers/B137.md
+B138 | open, decision needed | H1 `pdf_finite` for the gluon at k = 2 excludes the QCD value of `Z_gq`; (A) only `k = 0` for the gluon | NOTES/blockers/B138.md
