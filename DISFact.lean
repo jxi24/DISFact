@@ -235,6 +235,10 @@ import DISFact.Assembly.HardKernelRegionRealLadder
 import DISFact.Assembly.HardKernelRegionRealRungTrace
 import DISFact.Assembly.HardKernelRegionRealRungValue
 import DISFact.Assembly.HardKernelRegionRealRungClass
+import DISFact.Assembly.HardKernelVertexNested
+import DISFact.Assembly.HardKernelVertexNestedForms
+import DISFact.Assembly.HardKernelVertexNestedClass
+import DISFact.Assembly.HardKernelVertexNestedSum
 import DISFact.Assembly.HardKernelVertexRelabel
 import DISFact.Assembly.HardKernelVertexAgree
 import DISFact.Assembly.HardKernelOneCut
