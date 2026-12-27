@@ -294,4 +294,4 @@ Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGra
 - `HolderAt.isLimCont_conv`: `IsLimCont` on the ball of radius `r ≤ α`, and `limCont v ε = conv (K ε) f x` for `0 < ‖ε‖ < r`. Input: `v η ε → ∫_x^1 dz/z K_ε(z) f(x/z)` for `Re ε < 0`.
 - `IsPoly` at each `ε` is not enough: the dependence on `ε` must be analytic. `PolyFamily` adds this. It holds for the four real graphs (`polyFamily_real`, representatives) and for `realC2Coeff`.
 - `exists_limCont_treePdf`: the form with `ren.pdfBare T 0`, one radius for all flavours and `x`. Only H3 is used.
-- Open for reg.c: the limit `η → 0` itself, and `ξ = x/z` in the integral.
+- The limit `η → 0` and `ξ = x/z` are done for the rung (section 11); open for the other three graphs.
