@@ -308,7 +308,71 @@ Next: the region term of `{T, 3}`; then the sum over all one-cut graphs of `disG
 1. Antiquarks: the same statements for the reversed quark flow (the representatives with `anti = true`).
 2. The nested subtractions (next paragraph).
 
-**Nested subtractions** (from the table in `study-b136-definition.md`, section 3; not proved in Lean): the rung also has the regions `{T,x}`, `{T,y}`, `{T,x,y}`, both interference cuts have `{T,x}`, the struck line has no larger region. For the rung and the interference the `T_{T}` value is therefore only the first term.
+**Nested subtractions** (2026-12-27): paper and numerics done for all terms; Lean: see the end of this paragraph. The struck line has no larger region.
+Notation: `x` is the vertex at the initial quark (`3` in `realG`), `y` the other end of the gluon (`4`). In the rung both are at the initial quark. `S = k − l`, `K = k + q`, `z = xP⁺/k⁺`, `T_A Γ` as in [RG.11.d8].
+
+| Term | Integrand from the definitions | Value |
+|---|---|---|
+| rung `C_{T,x} = T_{T,x}Γ − T_{T,x}T_{T,x,y}Γ`, and `C_{T,y}` | the K gluon enters next to a hard line with `Ŝ ∝ l̂ ∝ γ⁻`: `Ŝ̸ l̸̂ = 0` | both terms `0` at every `η`, no PDF partner |
+| rung `C_{T,x,y} = T_{T,x,y}Γ` | Born × PDF rung | `weight x` × Born × PDF ladder, already proved ([P4.h11.c]) |
+| interference `C_{T,x} = T_{T,x}Γ` (both cuts) | `p̸' l̸̂ K̸ = p̸' K²`: Born × (`n̸ S̸ n̸/(l⁺ S²)`, quark–Wilson line PDF graph) × `K²/(K² ∓ iη)`, `K² = 2l⁺q⁻` | Born ⊗ quark–Wilson line PDF graph for `η → 0⁺`, `Re ε < 0` |
+| rung `C_{T}`: `−T_{T}T_{T,x,y}Γ` | Born × PDF rung at `k̂` | scaleless, `∝ η^{−ε}`, limit `0` |
+| rung `C_{T}`: `∓T_{T}T_{T,x}…`, `∓T_{T}T_{T,y}…` (four terms) | contain `Ŝ̸ l̸̂` | `0` at every `η` |
+| interference `C_{T}`: `−T_{T}T_{T,x}Γ` | Born × PDF at `k̂`, `Ŝ² = −l_T²/(1 − z)` | scaleless, `∝ η^{−ε}`, limit `0` |
+
+So `C_{T} = T_{T}Γ` in the continued limit for the rung and both interference cuts, and `Σ_R C_R = T_{T}Γ + C_top`, `C_top = C_{T,x,y}` (rung), `C_{T,x}` (interference).
+- `l_T` integral for the interference: `∫ 1/(S² ± iη) = −(1−z) π^{1−ε} Γ(ε) [(1−z)(−z k² ∓ iη)]^{−ε}`, with `k̂² = 0` in the nested term. The `l⁺` integrand is then `∝ (l⁺)^{−1−ε}`, integrable at `l⁺ → 0` for `Re ε < 0`.
+
+**Checked** (`scripts/real_nested_regions.py`, 15 s; `F₁` and `F₂`; it transliterates the definitions, it does not run Lean):
+- 0: 300 random labellings of each forward graph (600 cut graphs), all 17 chains of regions: the hard cut line is the struck quark, the gluon does not contain the `hardPlus` loop, no `q` on the gluon, `l_T` in the hard cut line only for `T_{T}`. A sample, not all labellings; for all of them `q` is covered by [GE.7v] and the loops by `exists_loopRoute`.
+- 1: integrands at `η = 0.05` with an arbitrary target vector, `ε = −0.3, 0.2`: the zeros hold to 2e-12, the products to 1e-15.
+- 2: integrals at fixed `(k⁻, k_T)`, `ε = −0.3, −0.45`: interference `C_{T,x}`/(Born ⊗ PDF) − 1 is 1.1e-3 and 4.0e-5 at `η = 10⁻¹⁰`, falling like `η^{−ε}`; nested / `C_top` is 9e-4 to 1.2e-3 and 2.6e-5 to 4.4e-5 there, fitted rates `η^{0.30}`, `η^{0.45}`. The PDF side is the formula above at `η = 0`, not the evaluator of `pdfGraphValue`.
+- 3: (exact graph − `T_{T}Γ` − `C_top`)/`C_top` at `k⁻ = −0.05`, `k_T = 0.1`, `ε = −0.3`: rung `F₁` −4.3e-2 at `Q = 2`, −5.3e-4 at `Q = 64`; rung `F₂` −5.1e-2, −8.6e-4; interference (each cut, `F₁` and `F₂`) −3.7e-2, −3.7e-4. Last power of `1/Q` 1.34 to 1.37; `2 + 2ε = 1.4` is expected. This fixes the signs and the sum of the terms.
+  Cutoff of the quadrature in `direct`: now 4.2 with 121 nodes (was 3.6 with 101); rerun, all checks pass, 24 s. The power was also confirmed by the lead (not by the script) at `ε = −0.45` (1.09, expected 1.1) and at `ε = −0.2` (1.56 at `Q = 128` and rising, expected 1.6; a cutoff of 3.6 is too small there).
+- Not checked: colour and labelling factors, complex `ε`, antiquarks.
+
+**Lean** (`HardKernelRealNestedTerms.lean`, no `sorry`): the expansions of the recursion [RG.13.d1] in the table, for every graph with the skeleton of the shape (so every labelling, both quark flows), before any evaluation:
+`regionTermExpr_outer_x`, `regionTermExpr_outer_target` (interference, also the vertex), `regionTermExpr_ladder_x`, `_ladder_y`, `_ladder_target` (rung; `{T,x,y}` is `regionTermExpr_ladder_top`). 
+
+**Values proved in Lean:** `C_{T,x,y}` of the rung, and the last line of the table with `C_{T}` of both interference cuts (`HardKernelRealNested{,Pre,Forms,Class}.lean`, no `sorry`; `F₁` and `F₂`, quark flow, every labelling, H3, `0 < x`, near `ε = 0`):
+- `evalD_nestedLeft_relabel_outer`, `evalD_nestedRight_relabel_outer`: `T_{T}T_{T,x}Γ` has the value `0`.
+- `targetRegionD_outerLeft_relabel`, `targetRegionD_outerRight_relabel`: `C_{T}Γ` has the value of `T_{T}Γ`. With `x < 1`, `targetRegionD_outer{Left,Right}_value` gives it as `weight x · conv (disOneLoop …) (ren.pdfBare T 0 …) x`; class sums `sum_targetRegionD_outer{Left,Right}`.
+- Steps: `TwoCutNest` (two cut lines, `l_T` only in the gluon; `TwoCut` asks for `lsub hg = id`, false here), `NestForm` (pre-integrand = constant × density × `1/(K² ∓ iη)` × `1/(Ŝ² ± iη)`), `NestForm.termEvalDBare_eq_zero`, `preIntegrandD_nestLeft`, `preIntegrandD_nestRight`, `nestForm_outerLeft`, `nestForm_outerRight`.
+- The gluon must not carry `q` here: `qCoeff_gluon`, from [GE.7v] (its end at `x` is in a region).
+**Also proved (2026-12-27):** the value of `C_{T,x} = T_{T,x}Γ` of both interference cuts, quark flow (status below). **Open:** the other lines of the rung, antiquarks.
+
+**`C_{T,x}` of the interference cuts against `pdfGraphValue`** (2026-12-27). PDF graphs: `chainWilsonGraph f true` for `outerLeftG`, its mirror `chainWilsonMirror f` (new) for `outerRightG`.
+- Numerics (`scripts/real_nested_cx_pdf.py`, 2 s; criterion in its docstring, fixed before the first run and not changed; all checks pass). It transliterates the rules by hand and does not run Lean. The factors match, with no extra constant:
+  - colour: `C_F · 1` between the target legs on both sides, to 2e-16;
+  - integrand with all `i`, signs, `g_s = 4π`, `1/(5! 12!)`, explicit gamma matrices in `D = 4, 6, 8`: `(π/q⁻)` DIS / (`weight x · e_f² · (1/2 | 1)` PDF) = `[K²/(K² ∓ iη)] [(l⁺ ∓ iη)/l⁺]` to 7e-14, `F₁` and `F₂`;
+  - values at fixed `(k⁻, k_T)`, η = 1e-10: DIS / limit − 1 is 1.1e-3 (`ε = −0.3`) and 4.0e-5 (`−0.45`), PDF / limit − 1 is 2.2e-3 and 1.1e-4, rates `η^{0.300}`, `η^{0.450}`.
+  - By reading only: `(2π)` powers, coupling factor, the cut factors `π/l⁺`, `π/q⁻`. The limit part uses one integral formula for both sides.
+- The PDF side also depends on `η`, through its eikonal factor. The hard denominator is `2q⁻` times the eikonal one at `η/(2q⁻)`, so the DIS integrand at `η` is Born times the PDF integrand with the eikonal `η` replaced by `η/(2q⁻)`. Both sides need the limit.
+- Lean, no `sorry` (`PdfChainGluonMem.lean`, `PdfChainGluonPre.lean`, `HardKernelRealTopPre.lean`, `HardKernelRealTopForms.lean`), quark flow, `F₁` and `F₂`:
+  - `chainWilsonReal_mem_pdfGraphs`, `chainWilsonMirror_mem_pdfGraphs`: both graphs are in `pdfGraphs nf (.quark f) 2`;
+  - `colourSum_wilson` (`C_F`), `preIntegrandD_wilsonLeft`, `preIntegrandD_wilsonRight`: the PDF pre-integrand;
+  - `preIntegrandD_xLeft_eq_pdf`, `preIntegrandD_xRight_eq_pdf`: region pre-integrand = Born × PDF pre-integrand up to the two eikonal factors, given equal line momenta on the two sides (hypotheses);
+  - `preIntegrandD_topLeft`, `preIntegrandD_topRight`: the region pre-integrand at the momenta of the two cuts, for every `LoopRoute` without `q` in the gluon; `LoopRoute.twoCutTop`: its two-cut data.
+- Items (a) to (e) (closed PDF value, region value, `l_T` integral and Fubini, `η → 0⁺`, labellings and class sum) are proved, see the status after the intended statement.
+
+**Intended final statement for `C_{T,x}`** (fixed before the proof; (a) and (b) aim at the same integral). H3, `0 < x`, `0 < Q`, `i = F₁, F₂`, every labelling `Γ` of `outerLeftG f` and every labelling `Γ'` of `chainWilsonGraph f true` (`outerRightG f` and `chainWilsonMirror f`), near `ε = 0`, `ε ≠ 0`:
+`evalD (T_{T,x} (disExpr … Γ i x Q μ)) ε = weight x · e_f² · (½ | 1) · pdfGraphValue th radialDimReg ct T (.quark f) Γ' x μ ε`.
+- Common integral, `X = xP⁺`, `y = (k⁻, k_T)`, `t = l/(l + X)`, `μ_η = t(X k_T²/(l + X) − 2Xk⁻ ∓ iη)`: `J(η, η') = c(ε) ∫ dy ∫_{l>0} dl (π/l) E(l, η') 2X f(l + X, y) π^{1−ε} Γ(ε) (−t) μ_η^{−ε}`, `E` the eikonal propagator.
+- PDF graph: `J(η, η)`, order `∫ d(p⁺, k_T) ∫ d^{2−2ε}S_T ∫ dk⁻`. Region: Born `× J(η, η/(2q⁻))`, order `∫ dy ∫ dl ∫ d^{2−2ε}l_T`. Lemma E (`MixedMass`) exchanges `k⁻` with the continued integral.
+- Both have the limit `J(0, 0)` for `Re ε < 0`; the two continued limits then agree without a formula for the continuation in `ε`.
+
+**Status: proved as stated**, for every `‖ε‖ < 1` (also `ε = 0`), no `sorry`:
+- `evalD_topLeft_eq_pdf`, `evalD_topRight_eq_pdf` (`HardKernelRealPdfMatch.lean`): the value identity on every pair of labellings. `sum_evalD_top_eq_pdf`: the class sums; the region `{T, x}` of a labelling enters as a function `A` with a hypothesis that fixes it on the class.
+- (a) `pdfGraphValue_wG`: both PDF graphs on every labelling (`HardKernelRealPdfRoute`, `PdfValue`; transport of the pre-integrand with a Wilson emission in `PdfRelabel`, `PdfMatch`).
+- (b) `evalD_topLeft_relabel`, `evalD_topRight_relabel` (`HardKernelRealTopValue.lean`), from `twoCutTop`. `q` is never on the gluon: `qCoeff_gluon`.
+- (c), (d) `HardKernelRealTopLimit.lean`: `splitDR_wilKer`, `splitDR_integral_wilKer`, `wilPhi_fubini`, `tendsto_integral_wilPhi`, `limCont_wil`. The domination uses H3 through `LadderAmp`; its `spacelike` clause makes the limiting mass nonnegative.
+- The two sides agree in the continued limit only, not at each `η`.
+
+Plan for the values, in this order (item 1 is done, as above):
+1. Interference, `T_{T}T_{T,x}Γ → 0`: two-cut data for the pair-projected term (as `ladderTerm_twoCut`: `TwoCut`, since `l_T` is not in the hard cut line), the pre-integrand as in `leftT01_preIntegrandD`, then the `l_T` integral and the bound of `norm_nestedX_le`. `NestedForm` does not apply as it is: it is for one cut line and an `l⁻` integral.
+   With `targetRegionD_relabel` this gives `targetRegionD = targetTermD`, hence the values of `evalD_outerLeft_relabel_all`, `evalD_outerRight_relabel_all`.
+2. Interference, `C_{T,x}` (done, see above; the rest of this item is the earlier plan): the same two-cut data; match with the quark–Wilson line PDF graph (`chainWilsonGraph f true` [GE.E32m] has the right pairings for `outerLeftG`, by reading only: quark-gluon vertex left of the cut, Wilson vertex right, cut gluon, `nV = 5`, `nH = 12`, so the same `1/(5! 12!)`. Its membership in `pdfGraphs`, its colour factor and its value are not proved or computed. `outerRightG` needs the mirror graph, which has no representative in `PdfChainGluon.lean`; pinned Wilson loop, first branch of [GE.E29n]) as in `evalD_ladder_top_eq_pdfLadder`; the factor `K²/(K² ∓ iη)` needs dominated convergence in `l⁺`, so the match holds in the limit only, not at each `η` as for the rung.
+3. Rung: a pre-integrand lemma "a hard line `∝ γ⁻` next to a K-gluon slash `∝ γ⁻` gives `0`" for the six terms with a K mark; then `T_{T}T_{T,x,y}Γ → 0` with `∫ t^{1−ε}/(t² + a²) dt`.
 
 ## 12. Counterterm region terms: status
 **[P4.h13.reg.f] proved** (`HardKernelRegionCt.lean`), quark and antiquark flow, for every `ε ≠ 1`. `B f⁰` is `bornValue`: `i.weight x · e_f² · (½ | 1) ·` tree PDF.
