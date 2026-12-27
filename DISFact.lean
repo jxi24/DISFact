@@ -276,6 +276,7 @@ import DISFact.Assembly.PairParity
 import DISFact.Assembly.PdfChainGluon
 import DISFact.Assembly.PdfChainGluonMem
 import DISFact.Assembly.PdfChainGluonPre
+import DISFact.Assembly.HardKernelRealTopPre
 import DISFact.Assembly.PdfTwoEmission
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero
