@@ -667,7 +667,7 @@ theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
     simpa using tendsto_sum_regionTermValue_one_of_ward ren hren T hT hfin hk i x hμr hμf
       (sum_regionTermValue_one_ward ren hren T hT i x μr μf)
   obtain rfl : k = 2 := by omega
-  sorry
+  · sorry
 
 
 /-- **[P5.1a] P5.1 for one instance, from [R.15], [P4] and [P3].** For one target obeying H3, H1
