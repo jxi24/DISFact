@@ -190,7 +190,7 @@ theorem preIntegrandD_xRight {R : MomentumRouting (outerRightG f)} (K : Kin nf) 
     (mQ : (realTx K R l 0 7).factorTerm.propMom (9 : Fin 12) H.loops = ⟨0, qm, 0⟩)
     (tQ : ltCoeff (realTx K R l 0 7).factorTerm H.dir (9 : Fin 12) = 0)
     (hv : ∀ L, ((realTx K R l 0 7).factorTerm.vertexMom (11 : Fin 12) L).perp = 0)
-    (hW : (realTx K R l 0 7).factorTerm.vertexMom (11 : Fin 12) H.loops = ⟨-lp, 0, 0⟩) {m : LC}
+    (hW : (realTx K R l 0 7).factorTerm.vertexMom (11 : Fin 12) H.loops = ⟨lp, 0, 0⟩) {m : LC}
     (m0 : (realTx K R l 0 7).vertexMom (0 : Fin 12) H.loops = m)
     (m1 : (realTx K R l 0 7).vertexMom (1 : Fin 12) H.loops = lcNeg m) :
     preIntegrandD (realTx K R l 0 7) H η d = bornX (factorKin K) f qm d *
@@ -205,7 +205,7 @@ theorem preIntegrandD_xRight {R : MomentumRouting (outerRightG f)} (K : Kin nf) 
   have g11 : t.gnum (11 : Fin 12) = .kGluon := by
     simp (config := {decide := true}) [ht, Term.factorTerm, addPair, kGluonsExcept, hardAttach, onShellHard,
       momProj, Term.base]
-  have hgt := gluonTermsD_nest (W := -lp) rfl rfl t H η g8 g11 hv hW
+  have hgt := gluonTermsD_nest (W := lp) rfl rfl t H η g8 g11 hv hW
   have LK := line_prop t hins hres H η (ho := (2 : Fin 12)) rfl rfl
   have LQ := line_cut t hins hres H η (ho := (9 : Fin 12)) rfl rfl rfl
   have LS := line_prop t hins hres H η (ho := (4 : Fin 12)) rfl rfl
@@ -219,15 +219,15 @@ theorem preIntegrandD_xRight {R : MomentumRouting (outerRightG f)} (K : Kin nf) 
   rw [mK, tK, pK] at LK
   rw [mQ, tQ] at LQ
   set S : LC := t.propMom (4 : Fin 12) H.loops with hS
-  have V1 := fun pm => vertex_current t H pm [((8 : Fin 12), (-(1 / ((-lp : ℝ) : ℂ)), .lin [(1, [.vec (cvec wilsonDir)])],
-      .lin (fsmul (-1) [(1, [.vec (cvec ⟨- -lp, 0, 0⟩)]), (-0, [.lT])])))] (ho := (2 : Fin 12)) (f := f) rfl
-  have V2 := fun pm => vertex_current t H pm [((8 : Fin 12), (-(1 / ((-lp : ℝ) : ℂ)), .lin [(1, [.vec (cvec wilsonDir)])],
-      .lin (fsmul (-1) [(1, [.vec (cvec ⟨- -lp, 0, 0⟩)]), (-0, [.lT])])))] (ho := (4 : Fin 12)) (f := f) rfl
-  have VY := fun pm => vertex_lin t H pm (ho := (9 : Fin 12)) (hg := (11 : Fin 12)) (r := (8 : Fin 12)) (f := f) (-(1 / ((-lp : ℝ) : ℂ)))
-    (e1 := .lin [(1, [.vec (cvec wilsonDir)])]) (e2 := .lin (fsmul (-1) [(1, [.vec (cvec ⟨- -lp, 0, 0⟩)]), (-0, [.lT])])) rfl
+  have V1 := fun pm => vertex_current t H pm [((8 : Fin 12), (-(1 / (lp : ℂ)), .lin [(1, [.vec (cvec wilsonDir)])],
+      .lin (fsmul (-1) [(1, [.vec (cvec ⟨-lp, 0, 0⟩)]), (-0, [.lT])])))] (ho := (2 : Fin 12)) (f := f) rfl
+  have V2 := fun pm => vertex_current t H pm [((8 : Fin 12), (-(1 / (lp : ℂ)), .lin [(1, [.vec (cvec wilsonDir)])],
+      .lin (fsmul (-1) [(1, [.vec (cvec ⟨-lp, 0, 0⟩)]), (-0, [.lT])])))] (ho := (4 : Fin 12)) (f := f) rfl
+  have VY := fun pm => vertex_lin t H pm (ho := (9 : Fin 12)) (hg := (11 : Fin 12)) (r := (8 : Fin 12)) (f := f) (-(1 / (lp : ℂ)))
+    (e1 := .lin [(1, [.vec (cvec wilsonDir)])]) (e2 := .lin (fsmul (-1) [(1, [.vec (cvec ⟨-lp, 0, 0⟩)]), (-0, [.lT])])) rfl
     (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) rfl rfl
-  have VX := fun pm => vertex_lin t H pm (ho := (6 : Fin 12)) (hg := (8 : Fin 12)) (r := (8 : Fin 12)) (f := f) (-(1 / ((-lp : ℝ) : ℂ)))
-    (e1 := .lin [(1, [.vec (cvec wilsonDir)])]) (e2 := .lin (fsmul (-1) [(1, [.vec (cvec ⟨- -lp, 0, 0⟩)]), (-0, [.lT])])) rfl
+  have VX := fun pm => vertex_lin t H pm (ho := (6 : Fin 12)) (hg := (8 : Fin 12)) (r := (8 : Fin 12)) (f := f) (-(1 / (lp : ℂ)))
+    (e1 := .lin [(1, [.vec (cvec wilsonDir)])]) (e2 := .lin (fsmul (-1) [(1, [.vec (cvec ⟨-lp, 0, 0⟩)]), (-0, [.lT])])) rfl
     (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) rfl rfl
   have T0 := line_target t hins H η (ho := (0 : Fin 12)) rfl
   have T1 := line_target t hins H η (ho := (6 : Fin 12)) rfl
@@ -256,7 +256,7 @@ theorem preIntegrandD_xRight {R : MomentumRouting (outerRightG f)} (K : Kin nf) 
       simp at e0 e1 e2 e4 e5 e6 e9
       fin_cases h <;> simp at h8 h11 ⊢ <;> grind)) hgt
     (hard := fun pm => hardFlat t pm (Chain.sideConj false (I * (t.kin.charge f : ℂ))) 1
-      (Chain.sideConj true (I * (4 * Real.pi : ℝ))) (Chain.sideConj true I / Model.SM.feynmanDenom true ((2 * lp * qm : ℝ) : ℂ) η) (Chain.sideConj true (I * (t.kin.charge f : ℂ))) (cvec ⟨0, qm, 0⟩) (cvec ⟨- -lp, 0, 0⟩) (cvec ⟨lp, qm, 0⟩))
+      (Chain.sideConj true (I * (4 * Real.pi : ℝ))) (Chain.sideConj true I / Model.SM.feynmanDenom true ((2 * lp * qm : ℝ) : ℂ) η) (Chain.sideConj true (I * (t.kin.charge f : ℂ))) (cvec ⟨0, qm, 0⟩) (cvec ⟨-lp, 0, 0⟩) (cvec ⟨lp, qm, 0⟩))
     (rung := [(1 / 2 * (propFac t H η (4 : Fin 12) * Chain.sideConj false (I * (4 * Real.pi : ℝ))), [.vec (cvec ⟨0, 1, 0⟩), .vec (cvec S), .vec (cvec wilsonDir)]),
         (1 / 2 * (propFac t H η (4 : Fin 12) * ltCoeff t H.dir (4 : Fin 12) * Chain.sideConj false (I * (4 * Real.pi : ℝ))), [.vec (cvec ⟨0, 1, 0⟩), .lT, .vec (cvec wilsonDir)])])
     (fun pm => by
@@ -277,7 +277,7 @@ theorem preIntegrandD_xRight {R : MomentumRouting (outerRightG f)} (K : Kin nf) 
     (fun pm => labelsPaired_hardFlat t pm _ _ _ _ _ _ _ _) (by simp [labelsPaired])
     (fun pm => flatMatD_hardFlat H hx t pm _ _ _ _ _ _ _ _) (flatMatD_rungFlat H hx _ _ _ S) m0 m1
   refine hpre.trans ?_
-  have tr := fun pm => (trace_hardThree t hP' d lp qm (- -lp) pm).2
+  have tr := fun pm => (trace_hardThree t hP' d lp qm (-lp) pm).2
   have tr1 := tr .metric
   have tr2 := tr .momenta
   dsimp only at tr1 tr2
@@ -346,7 +346,7 @@ theorem preIntegrandD_xRight_eq_pdf {R : MomentumRouting (outerRightG f)} (K : K
     (mQ : (realTx K R l 0 7).factorTerm.propMom (9 : Fin 12) H.loops = ⟨0, qm, 0⟩)
     (tQ : ltCoeff (realTx K R l 0 7).factorTerm H.dir (9 : Fin 12) = 0)
     (hv : ∀ L, ((realTx K R l 0 7).factorTerm.vertexMom (11 : Fin 12) L).perp = 0)
-    (hW : (realTx K R l 0 7).factorTerm.vertexMom (11 : Fin 12) H.loops = ⟨-lp, 0, 0⟩) {m : LC}
+    (hW : (realTx K R l 0 7).factorTerm.vertexMom (11 : Fin 12) H.loops = ⟨lp, 0, 0⟩) {m : LC}
     (m0 : (realTx K R l 0 7).vertexMom (0 : Fin 12) H.loops = m) (m1 : (realTx K R l 0 7).vertexMom (1 : Fin 12) H.loops = lcNeg m)
     (u : Term (wilsonRightG f)) {ξ : ℝ} (updf : u.kin.pdf = some (.quark f, ξ)) (upp : u.pairProj = [])
     (uins : ∀ h, u.ins h = 1) (ures : ∀ h, u.res h = none) (ug : ∀ h, u.gnum h = .feynman) (ub : u.blobMap = none)
