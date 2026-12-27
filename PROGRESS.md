@@ -712,6 +712,82 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.e1 | `DISFact.HardKernelReal.photonSub` | `DISFact/Assembly/HardKernelReal.lean` | def | def |  |
 | P4.h13.e2 | `DISFact.HardKernelReal.gluonTermsD_cut` | `DISFact/Assembly/HardKernelReal.lean` | theorem | proved |  |
 | P4.h13.e3 | `DISFact.HardKernelReal.quarkDISNumerator_eq` | `DISFact/Assembly/HardKernelReal.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.d1 | `DISFact.GE.TwoCutNest` | `DISFact/Assembly/HardKernelRealNested.lean` | structure | def |  |
+| P4.h13.reg.c.v.t2 | `DISFact.GE.TwoCutNest.lineMom` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.t3 | `DISFact.GE.TwoCutNest.index` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.t4 | `DISFact.GE.TwoCutNest.hardCut_eq` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.t5 | `DISFact.GE.TwoCutNest.cutJac_eq` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.t5a | `DISFact.GE.TwoCutNest.not_hasLT` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.t6 | `DISFact.GE.TwoCutNest.assembleD_gluon` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.t7 | `DISFact.GE.TwoCutNest.hardMapBlob_eq` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved | On-shell hard kinematics [GE.E29k] with two cut lines |
+| P4.h13.reg.c.v.t | `DISFact.GE.TwoCutNest.termEvalDBlobAt_eq` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved | The value [GE.E29l] with two cut lines |
+| P4.h13.reg.c.v.h1 | `DISFact.RegionReal.feynmanDenom_sgI` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.d2 | `DISFact.RegionReal.nestG` | `DISFact/Assembly/HardKernelRealNested.lean` | def | def |  |
+| P4.h13.reg.c.v.d3 | `DISFact.RegionReal.nestT` | `DISFact/Assembly/HardKernelRealNested.lean` | def | def |  |
+| P4.h13.reg.c.v.a | `DISFact.RegionReal.radialDimReg_nestG` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved | The `l_T` integral |
+| P4.h13.reg.c.v.b | `DISFact.RegionReal.norm_nestT_le` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved | The bound |
+| P4.h13.reg.c.v.d4 | `DISFact.RegionReal.NestForm` | `DISFact/Assembly/HardKernelRealNested.lean` | structure | def | The nested form with two cut lines |
+| P4.h13.reg.c.v.d5 | `DISFact.RegionReal.nestW` | `DISFact/Assembly/HardKernelRealNested.lean` | def | def |  |
+| P4.h13.reg.c.v.c1 | `DISFact.RegionReal.NestForm.hardValueOne_eq` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.c2 | `DISFact.RegionReal.NestForm.tendsto_integral_hardValueOne` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved | The limit `η → 0⁺` of the outer integral |
+| P4.h13.reg.c.v.c | `DISFact.RegionReal.NestForm.termEvalDBare_eq_zero` | `DISFact/Assembly/HardKernelRealNested.lean` | theorem | proved | The bare value [GE.E30] of a term of nested form is `0` |
+| P4.h13.reg.c.w.b1 | `DISFact.RegionReal.TwoCutNest.of_unrelabel` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.b2 | `DISFact.RegionReal.NestForm.of_unrelabel` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.g1 | `DISFact.RegionReal.exists_regions_outer` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.g2 | `DISFact.RegionReal.regions_outer` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.g3 | `DISFact.RegionReal.qCoeff_gluon` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.a1 | `DISFact.RegionReal.evalD_nest_relabel` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved | The nested term on a labelling of `realG` |
+| P4.h13.reg.c.w.g5 | `DISFact.RegionReal.mem_quarkAttach_real` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.g4 | `DISFact.RegionReal.quarkAttach_outer` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.l1 | `DISFact.RegionReal.evalD_nestedLeft_relabel_outer` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved | The nested term `T_{T} T_{T,x} Γ` is `0` |
+| P4.h13.reg.c.w.l2 | `DISFact.RegionReal.targetRegionD_outerLeft_relabel` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.l3 | `DISFact.RegionReal.targetRegionD_outerLeft_value` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved | The region term `C_{T} Γ` |
+| P4.h13.reg.c.w.l4 | `DISFact.RegionReal.sum_targetRegionD_outerLeft` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c.w.r1 | `DISFact.RegionReal.evalD_nestedRight_relabel_outer` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved | The nested term `T_{T} T_{T,x} Γ` is `0` |
+| P4.h13.reg.c.w.r2 | `DISFact.RegionReal.targetRegionD_outerRight_relabel` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.r3 | `DISFact.RegionReal.targetRegionD_outerRight_value` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved | The region term `C_{T} Γ` |
+| P4.h13.reg.c.w.r4 | `DISFact.RegionReal.sum_targetRegionD_outerRight` | `DISFact/Assembly/HardKernelRealNestedClass.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c.q.a1 | `DISFact.RegionReal.LoopRoute.nestLine` | `DISFact/Assembly/HardKernelRealNestedForms.lean` | theorem | proved | The lines of the nested term |
+| P4.h13.reg.c.q.a2 | `DISFact.RegionReal.gluonTermsD_nest` | `DISFact/Assembly/HardKernelRealNestedForms.lean` | theorem | proved |  |
+| P4.h13.reg.c.q.a3 | `DISFact.RegionReal.preIntegrandD_nest` | `DISFact/Assembly/HardKernelRealNestedForms.lean` | theorem | proved |  |
+| P4.h13.reg.c.q.d1 | `DISFact.RegionReal.nestC` | `DISFact/Assembly/HardKernelRealNestedForms.lean` | def | def |  |
+| P4.h13.reg.c.q.l1 | `DISFact.RegionReal.preIntegrandD_nestLeft` | `DISFact/Assembly/HardKernelRealNestedForms.lean` | theorem | proved | The pre-integrand of the nested term |
+| P4.h13.reg.c.q.l2 | `DISFact.RegionReal.nestForm_outerLeft` | `DISFact/Assembly/HardKernelRealNestedForms.lean` | theorem | proved | The nested form |
+| P4.h13.reg.c.q.r1 | `DISFact.RegionReal.preIntegrandD_nestRight` | `DISFact/Assembly/HardKernelRealNestedForms.lean` | theorem | proved | The pre-integrand of the nested term |
+| P4.h13.reg.c.q.r2 | `DISFact.RegionReal.nestForm_outerRight` | `DISFact/Assembly/HardKernelRealNestedForms.lean` | theorem | proved | The nested form |
+| P4.h13.reg.c.p.d1 | `DISFact.RegionReal.threeMat` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | def | def |  |
+| P4.h13.reg.c.p.a1 | `DISFact.RegionReal.rawMat_three` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.a2 | `DISFact.RegionReal.rawMat_vecs` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.d2 | `DISFact.RegionReal.hardThree` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | def | def |  |
+| P4.h13.reg.c.p.d3 | `DISFact.RegionReal.hardFlat` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | def | def |  |
+| P4.h13.reg.c.p.a3 | `DISFact.RegionReal.flatMatD_hardFlat` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.a4 | `DISFact.RegionReal.labelsPaired_hardFlat` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.a5 | `DISFact.RegionReal.gamma_sandwich` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.a6 | `DISFact.RegionReal.flatMatD_rungFlat` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.a7 | `DISFact.RegionReal.trace_hardThree` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved | The traces of the hard piece |
+| P4.h13.reg.c.p.b1 | `DISFact.RegionReal.pairPieceLines_outer` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.b2 | `DISFact.RegionReal.vertex_lin` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.b3 | `DISFact.RegionReal.preIntegrandPPN_lin` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.b4 | `DISFact.RegionReal.pairRegionTerm_vsub_apply` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.d4 | `DISFact.RegionReal.realT01` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | abbrev | def |  |
+| P4.h13.reg.c.p.c1 | `DISFact.RegionReal.vtx_pair` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.d5 | `DISFact.RegionReal.OffX` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | def | def |  |
+| P4.h13.reg.c.p.c2 | `DISFact.RegionReal.LoopRoute.inflow_pair` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.c3 | `DISFact.RegionReal.LoopRoute.mom_x` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.c4 | `DISFact.RegionReal.LoopRoute.mom_off` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.c5 | `DISFact.RegionReal.LoopRoute.vertexMom_y` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.c6 | `DISFact.RegionReal.LoopRoute.leg_nest` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.p.c7 | `DISFact.RegionReal.LoopRoute.twoCutNest` | `DISFact/Assembly/HardKernelRealNestedPre.lean` | theorem | proved | The two-cut data of the nested term |
+| P4.h13.reg.c.n.d1 | `DISFact.OrderTwo.skelApprox` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | abbrev | def |  |
+| P4.h13.reg.c.n1 | `DISFact.OrderTwo.regionTermExpr_eq_sub_sum` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c.n2 | `DISFact.OrderTwo.skelRegion_lt_iff` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c.n3 | `DISFact.OrderTwo.regionTermExpr_skel` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c.n4 | `DISFact.OrderTwo.regionTermExpr_outer_x` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c.n5 | `DISFact.OrderTwo.regionTermExpr_outer_target` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c.n6 | `DISFact.OrderTwo.sum_ladder_contents` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c.n7 | `DISFact.OrderTwo.regionTermExpr_ladder_x` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c.n8 | `DISFact.OrderTwo.regionTermExpr_ladder_y` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c.n9 | `DISFact.OrderTwo.regionTermExpr_ladder_target` | `DISFact/Assembly/HardKernelRealNestedTerms.lean` | theorem | proved |  |
 | P4.h13.f1 | `DISFact.HardKernelReal.RealKin` | `DISFact/Assembly/HardKernelRealNum.lean` | structure | def |  |
 | P4.h13.f1 | `DISFact.HardKernelReal.dot_symm` | `DISFact/Assembly/HardKernelRealNum.lean` | theorem | proved |  |
 | P4.h13.f2 | `DISFact.HardKernelReal.realPre` | `DISFact/Assembly/HardKernelRealNum.lean` | def | def |  |
@@ -735,6 +811,79 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.w7 | `DISFact.HardKernelReal.isPoly_real` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
 | P4.h13.w8 | `DISFact.HardKernelReal.sum_pair_oneLoop` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved | [G.37.R14.check] on the representatives |
 | P4.h13.w9 | `DISFact.HardKernelReal.sum_pair_real` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved | [G.37.R14.check] on the representatives |
+| P4.h13.reg.c.z.h1 | `DISFact.RegionReal.vertexLineD_wilson_congr` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.h2 | `DISFact.RegionReal.eikVertexD_congr` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.h3 | `DISFact.RegionReal.gluonTermsD_base_cut` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.h4 | `DISFact.RegionReal.chainElemsD_base_two` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.h5 | `DISFact.RegionReal.wG_oneGluonLine` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.h6 | `DISFact.RegionReal.wG_gluon` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.m | `DISFact.RegionReal.pdfMatD_wG_relabel` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved | The PDF matrix [GE.E32f] transports |
+| P4.h13.reg.c.z.d1 | `DISFact.RegionReal.lb` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | def | def |  |
+| P4.h13.reg.c.z.p1 | `DISFact.RegionReal.wG_pre_eq` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.p2 | `DISFact.RegionReal.wG_pre_unrelabel` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved | The pre-integrand of the PDF graphs transports |
+| P4.h13.reg.c.z.a | `DISFact.RegionReal.pdfGraphValue_wG` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved | The value of the one-gluon PDF graphs |
+| P4.h13.reg.c.z.l | `DISFact.RegionReal.evalD_topLeft_eq_pdf` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved | `T_{T,x} Γ` is Born times the PDF graph |
+| P4.h13.reg.c.z.r | `DISFact.RegionReal.evalD_topRight_eq_pdf` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.h8 | `DISFact.RegionReal.card_labellings_wG` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.h9 | `DISFact.RegionReal.card_labellings_outer` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.h10 | `DISFact.RegionReal.sum_labellings_eq_mul` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.s | `DISFact.RegionReal.sum_evalD_top_eq_pdf` | `DISFact/Assembly/HardKernelRealPdfMatch.lean` | theorem | proved | Class sums |
+| P4.h13.reg.c.w.g1 | `DISFact.RegionReal.pdfChain_of_walksW` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.d1 | `DISFact.RegionReal.IsWilsonEnd` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | def | def |  |
+| P4.h13.reg.c.w.g2 | `DISFact.RegionReal.wG_slots` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h17 | `DISFact.RegionReal.eikonal_slots_wG` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h18 | `DISFact.RegionReal.eikNext_wG_relabel` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h19 | `DISFact.RegionReal.eikChain_wG_relabel` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h20 | `DISFact.RegionReal.findField_op_wG` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h21 | `DISFact.RegionReal.eikNear_wG_relabel` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h22 | `DISFact.RegionReal.eikNear_wG` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h23 | `DISFact.RegionReal.eikonalVertexColor_wG_relabel` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h41 | `DISFact.RegionReal.emission_slots_relabel` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h23a | `DISFact.RegionReal.wG_colour` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.h24 | `DISFact.RegionReal.colorFactorD_wG_relabel` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.d1 | `DISFact.RegionReal.wilsonPropEnd` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | def | def |  |
+| P4.h13.reg.c.w.d2 | `DISFact.RegionReal.un` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | def | def |  |
+| P4.h13.reg.c.w.e1 | `DISFact.RegionReal.eikPropagatorPlus_wG_relabel` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.e2 | `DISFact.RegionReal.eikLinesD_wG_relabel` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.d3 | `DISFact.RegionReal.wa` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | def | def |  |
+| P4.h13.reg.c.w.d3 | `DISFact.RegionReal.wb` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | def | def |  |
+| P4.h13.reg.c.w.g3 | `DISFact.RegionReal.wG_walks` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.g4 | `DISFact.RegionReal.wG_acyclic` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.g5 | `DISFact.RegionReal.wG_kinds` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.g6 | `DISFact.RegionReal.pdfChain_wG_relabel` | `DISFact/Assembly/HardKernelRealPdfRelabel.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.d1 | `DISFact.RegionReal.pw` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | abbrev | def |  |
+| P4.h13.reg.c.v.d1 | `DISFact.RegionReal.hpw` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.d2 | `DISFact.RegionReal.wG` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | abbrev | def |  |
+| P4.h13.reg.c.v.h1 | `DISFact.RegionReal.wG_eq` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.d3 | `DISFact.RegionReal.wα` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | def | def |  |
+| P4.h13.reg.c.v.d3 | `DISFact.RegionReal.wβ` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | def | def |  |
+| P4.h13.reg.c.v.d4 | `DISFact.RegionReal.gl` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | def | def |  |
+| P4.h13.reg.c.v.d4 | `DISFact.RegionReal.wl` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | def | def |  |
+| P4.h13.reg.c.v.h2 | `DISFact.RegionReal.wil_flow_aux` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.h3 | `DISFact.RegionReal.wil_flow` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.h4 | `DISFact.RegionReal.wG_loops` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.d5 | `DISFact.RegionReal.WRoute` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | structure | def |  |
+| P4.h13.reg.c.v.h5 | `DISFact.RegionReal.exists_wRoute` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.h6 | `DISFact.RegionReal.WRoute.coeff` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.h7 | `DISFact.RegionReal.WRoute.hardShape` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.h8 | `DISFact.RegionReal.WRoute.onShell` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.h9 | `DISFact.RegionReal.WRoute.ltCoeff` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.h10 | `DISFact.RegionReal.WRoute.pin` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.d6 | `DISFact.RegionReal.wMom` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | def | def |  |
+| P4.h13.reg.c.v.h11 | `DISFact.RegionReal.WRoute.lineMom` | `DISFact/Assembly/HardKernelRealPdfRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.d7 | `DISFact.RegionReal.ql` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | def | def |  |
+| P4.h13.reg.c.v.v0 | `DISFact.RegionReal.propMom_base_eq` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.v1 | `DISFact.RegionReal.WRoute.lines` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.v2 | `DISFact.RegionReal.WRoute.propFac_ql` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.v3 | `DISFact.RegionReal.WRoute.pre` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved | The pre-integrand |
+| P4.h13.reg.c.v.d8 | `DISFact.RegionReal.wInt` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | def | def |  |
+| P4.h13.reg.c.v.v5 | `DISFact.RegionReal.wInt_eq` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.v6 | `DISFact.RegionReal.ladderAmp_mul_const` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.v7 | `DISFact.RegionReal.integral_wInt` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved | The outer integral |
+| P4.h13.reg.c.v.h12 | `DISFact.RegionReal.wil_cutReps` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.v4 | `DISFact.RegionReal.wil_hardValueOne` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.h13 | `DISFact.RegionReal.wG_isPDF` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.v.v8 | `DISFact.RegionReal.pdfGraphValue_wil_of_transport` | `DISFact/Assembly/HardKernelRealPdfValue.lean` | theorem | proved | The value of the PDF graph on a labelling |
 | P4.h13.r0 | `DISFact.HardKernelReal.loops_real` | `DISFact/Assembly/HardKernelRealRoute.lean` | theorem | proved |  |
 | P4.h13.r0 | `DISFact.HardKernelReal.i0` | `DISFact/Assembly/HardKernelRealRoute.lean` | def | def |  |
 | P4.h13.r0 | `DISFact.HardKernelReal.i1` | `DISFact/Assembly/HardKernelRealRoute.lean` | def | def |  |
@@ -757,6 +906,65 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.r9 | `DISFact.HardKernelReal.route_outerLeft` | `DISFact/Assembly/HardKernelRealRoute.lean` | theorem | proved |  |
 | P4.h13.r9 | `DISFact.HardKernelReal.route_outerRight` | `DISFact/Assembly/HardKernelRealRoute.lean` | theorem | proved |  |
 | P4.h13.r9 | `DISFact.HardKernelReal.route_struck` | `DISFact/Assembly/HardKernelRealRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.c0 | `DISFact.RegionReal.ltCoeff_congr` | `DISFact/Assembly/HardKernelRealTopForms.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.d1 | `DISFact.RegionReal.topS2` | `DISFact/Assembly/HardKernelRealTopForms.lean` | def | def |  |
+| P4.h13.reg.c.w.c1 | `DISFact.RegionReal.LoopRoute.tx_off` | `DISFact/Assembly/HardKernelRealTopForms.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.c2 | `DISFact.RegionReal.LoopRoute.tx_on` | `DISFact/Assembly/HardKernelRealTopForms.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.c3 | `DISFact.RegionReal.LoopRoute.tx_y` | `DISFact/Assembly/HardKernelRealTopForms.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.c4 | `DISFact.RegionReal.LoopRoute.tx_leg` | `DISFact/Assembly/HardKernelRealTopForms.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.c5 | `DISFact.RegionReal.LoopRoute.tx_S` | `DISFact/Assembly/HardKernelRealTopForms.lean` | theorem | proved |  |
+| P4.h13.reg.c.w.c6 | `DISFact.RegionReal.LoopRoute.twoCutTop` | `DISFact/Assembly/HardKernelRealTopForms.lean` | theorem | proved | The two-cut data of `T_{T,x} Γ` |
+| P4.h13.reg.c.w.c7 | `DISFact.RegionReal.preIntegrandD_topLeft` | `DISFact/Assembly/HardKernelRealTopForms.lean` | theorem | proved | The pre-integrand of `T_{T,x} Γ` for `outerLeftG` |
+| P4.h13.reg.c.w.c8 | `DISFact.RegionReal.preIntegrandD_topRight` | `DISFact/Assembly/HardKernelRealTopForms.lean` | theorem | proved | The pre-integrand of `T_{T,x} Γ` for `outerRightG` |
+| P4.h13.reg.c.u.d1 | `DISFact.RegionReal.sgR` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | def | def |  |
+| P4.h13.reg.c.u.h1 | `DISFact.RegionReal.abs_sgR` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.d2 | `DISFact.RegionReal.wilKer` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | def | def | The integrand |
+| P4.h13.reg.c.u.d3 | `DISFact.RegionReal.wilWt` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | def | def |  |
+| P4.h13.reg.c.u.d4 | `DISFact.RegionReal.wilPhi` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | def | def |  |
+| P4.h13.reg.c.u.h2 | `DISFact.RegionReal.wil_of_le` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.h3 | `DISFact.RegionReal.wilKer_eq` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.h4 | `DISFact.RegionReal.ladMass_dist` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.a | `DISFact.RegionReal.splitDR_wilKer` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved | Region side |
+| P4.h13.reg.c.u.b | `DISFact.RegionReal.splitDR_integral_wilKer` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved | PDF side |
+| P4.h13.reg.c.u.h5 | `DISFact.RegionReal.norm_eikonalProp_le` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.h6 | `DISFact.RegionReal.norm_ladMass_le'` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.c | `DISFact.RegionReal.exists_wilPhi_bound` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved | The majorant |
+| P4.h13.reg.c.u.d5 | `DISFact.RegionReal.wilDom` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | def | def |  |
+| P4.h13.reg.c.u.h7 | `DISFact.RegionReal.integrable_wilDom` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.h8 | `DISFact.RegionReal.norm_wilPhi_le_dom` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.h9a | `DISFact.RegionReal.continuousAt_eikonalProp` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.h9b | `DISFact.RegionReal.continuousAt_wilWt` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.h9c | `DISFact.RegionReal.continuousAt_ladMass` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.h9 | `DISFact.RegionReal.aestronglyMeasurable_wilPhi` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.h10 | `DISFact.RegionReal.integrable_wilPhi` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.d | `DISFact.RegionReal.wilPhi_fubini` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved | The two orders of integration agree |
+| P4.h13.reg.c.u.e | `DISFact.RegionReal.tendsto_integral_wilPhi` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved | The limit `η → 0⁺` |
+| P4.h13.reg.c.u.f | `DISFact.RegionReal.limCont_eq_of_tendsto` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved | Two families with the same limit for `Re ε < 0` have the same continued limit |
+| P4.h13.reg.c.u.d6 | `DISFact.RegionReal.wilU` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | def | def |  |
+| P4.h13.reg.c.u.g | `DISFact.RegionReal.limCont_wil` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.u.d7 | `DISFact.RegionReal.densW` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | def | def |  |
+| P4.h13.reg.c.u.h11 | `DISFact.RegionReal.ladderAmp_densW` | `DISFact/Assembly/HardKernelRealTopLimit.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.d1 | `DISFact.RegionReal.realTx` | `DISFact/Assembly/HardKernelRealTopPre.lean` | abbrev | def |  |
+| P4.h13.reg.c.z.d2 | `DISFact.RegionReal.bornX` | `DISFact/Assembly/HardKernelRealTopPre.lean` | def | def |  |
+| P4.h13.reg.c.z1 | `DISFact.RegionReal.bornX_eq` | `DISFact/Assembly/HardKernelRealTopPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.z2 | `DISFact.RegionReal.eikonalProp_scaled` | `DISFact/Assembly/HardKernelRealTopPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.z.l1 | `DISFact.RegionReal.preIntegrandD_xLeft` | `DISFact/Assembly/HardKernelRealTopPre.lean` | theorem | proved | The pre-integrand of `T_{T,x} Γ` for `outerLeftG` |
+| P4.h13.reg.c.z.r1 | `DISFact.RegionReal.preIntegrandD_xRight` | `DISFact/Assembly/HardKernelRealTopPre.lean` | theorem | proved | The pre-integrand of `T_{T,x} Γ` for `outerRightG` |
+| P4.h13.reg.c.z.l2 | `DISFact.RegionReal.preIntegrandD_xLeft_eq_pdf` | `DISFact/Assembly/HardKernelRealTopPre.lean` | theorem | proved | The integrand of `T_{T,x} Γ` is Born times the PDF integrand |
+| P4.h13.reg.c.z.r2 | `DISFact.RegionReal.preIntegrandD_xRight_eq_pdf` | `DISFact/Assembly/HardKernelRealTopPre.lean` | theorem | proved | The integrand of `T_{T,x} Γ` is Born times the PDF integrand |
+| P4.h13.reg.c.t.d1 | `DISFact.RegionReal.wilConst` | `DISFact/Assembly/HardKernelRealTopValue.lean` | def | def |  |
+| P4.h13.reg.c.t.d2 | `DISFact.RegionReal.TopForm` | `DISFact/Assembly/HardKernelRealTopValue.lean` | structure | def | The form of `T_{T,x} Γ` with two cut lines |
+| P4.h13.reg.c.t.h1 | `DISFact.RegionReal.TopForm.topS2_eq` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.t.c1 | `DISFact.RegionReal.TopForm.hardValueOne_eq` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.t.c2 | `DISFact.RegionReal.TopForm.integral_hardValueOne` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.t.c | `DISFact.RegionReal.TopForm.termEvalDBare_eq` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved | The bare value [GE.E30] of a term of this form |
+| P4.h13.reg.c.t.h2 | `DISFact.RegionReal.TopForm.of_unrelabel` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.t.d3 | `DISFact.RegionReal.topC` | `DISFact/Assembly/HardKernelRealTopValue.lean` | def | def |  |
+| P4.h13.reg.c.t.l1 | `DISFact.RegionReal.topForm_outerLeft` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.t.r1 | `DISFact.RegionReal.topForm_outerRight` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved |  |
+| P4.h13.reg.c.t.a1 | `DISFact.RegionReal.evalD_top_relabel` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved | `T_{T,x} Γ` on a labelling of `realG` |
+| P4.h13.reg.c.t.l | `DISFact.RegionReal.evalD_topLeft_relabel` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved | The region value of `T_{T,x} Γ` |
+| P4.h13.reg.c.t.r | `DISFact.RegionReal.evalD_topRight_relabel` | `DISFact/Assembly/HardKernelRealTopValue.lean` | theorem | proved | The region value of `T_{T,x} Γ` |
 | P4.h13.k1 | `DISFact.HardKernelReal.lineMomentum_shift` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.k1 | `DISFact.HardKernelReal.lineMomentum_hardPoint` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.k1 | `DISFact.HardKernelReal.propMom_base` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
@@ -2799,6 +3007,44 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E32m | `DISFact.sum_vertex_four` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
 | GE.E32m | `DISFact.chainWilson_gluon_plus` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
 | GE.E32m | `DISFact.eikLinesD_chainWilson_collins` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved | Collins's denominators |
+| P4.h13.reg.c.x.d1 | `DISFact.chainWilsonMirror` | `DISFact/Assembly/PdfChainGluonMem.lean` | abbrev | def |  |
+| P4.h13.reg.c.x0 | `DISFact.noTargetLegCorrection_of_two_lines` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x1 | `DISFact.chainWilson_wilson_paths` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x2 | `DISFact.chainWilsonMirror_wilson_paths` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x3 | `DISFact.chainWilsonReal_isPDF` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x4 | `DISFact.chainWilsonMirror_isPDF` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x5 | `DISFact.chainWilsonReal_mem_pdfGraphs` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x6 | `DISFact.chainWilsonMirror_mem_pdfGraphs` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x7 | `DISFact.chainWilsonMirror_pdfChain` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x7a | `DISFact.chainWilsonReal_pdfChain` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x8 | `DISFact.chainWilsonMirror_emissions` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x9 | `DISFact.chainWilsonMirror_reps` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved |  |
+| P4.h13.reg.c.x10 | `DISFact.eikLinesD_chainWilsonMirror` | `DISFact/Assembly/PdfChainGluonMem.lean` | theorem | proved | Eikonal factor of the mirror graph |
+| P4.h13.reg.c.y.d1 | `DISFact.RegionReal.wilsonG` | `DISFact/Assembly/PdfChainGluonPre.lean` | abbrev | def |  |
+| P4.h13.reg.c.y.d2 | `DISFact.RegionReal.wilsonLeftG` | `DISFact/Assembly/PdfChainGluonPre.lean` | abbrev | def |  |
+| P4.h13.reg.c.y.d3 | `DISFact.RegionReal.wilsonRightG` | `DISFact/Assembly/PdfChainGluonPre.lean` | abbrev | def |  |
+| P4.h13.reg.c.y1 | `DISFact.RegionReal.wilsonG_eq` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y.d4 | `DISFact.RegionReal.Tri` | `DISFact/Assembly/PdfChainGluonPre.lean` | def | def |  |
+| P4.h13.reg.c.y2 | `DISFact.RegionReal.col3_fillW` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y3 | `DISFact.RegionReal.spin4_fillW` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y4 | `DISFact.RegionReal.eq_fillW` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y5 | `DISFact.RegionReal.lineColor_col` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y6 | `DISFact.RegionReal.field_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y7 | `DISFact.RegionReal.vertexColor_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y.d5 | `DISFact.RegionReal.wilsonAssign` | `DISFact/Assembly/PdfChainGluonPre.lean` | def | def |  |
+| P4.h13.reg.c.y8 | `DISFact.RegionReal.colourSum_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved | Colour and spin sum of a PDF graph `wilsonG` |
+| P4.h13.reg.c.y9 | `DISFact.RegionReal.sum_target_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y10 | `DISFact.RegionReal.gluonTermsD_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y11 | `DISFact.RegionReal.vertex_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y12 | `DISFact.RegionReal.eikVertex_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y13 | `DISFact.RegionReal.gluonReps_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y.d6 | `DISFact.RegionReal.wilsonFac` | `DISFact/Assembly/PdfChainGluonPre.lean` | def | def |  |
+| P4.h13.reg.c.y14 | `DISFact.RegionReal.coupling_pair` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y15 | `DISFact.RegionReal.pdfMatD_wilsonLeft` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y16 | `DISFact.RegionReal.pdfMatD_wilsonRight` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y17 | `DISFact.RegionReal.preIntegrandD_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
+| P4.h13.reg.c.y18 | `DISFact.RegionReal.preIntegrandD_wilsonLeft` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved | Pre-integrand of the PDF graph of `outerLeftG` |
+| P4.h13.reg.c.y19 | `DISFact.RegionReal.preIntegrandD_wilsonRight` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved | Pre-integrand of the PDF graph of `outerRightG`, |
 | GE.E32l | `DISFact.eikChain_stop` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32l | `DISFact.eikChain_step` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32l | `DISFact.eikNear_of_mem` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
