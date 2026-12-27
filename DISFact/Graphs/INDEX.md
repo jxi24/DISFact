@@ -775,7 +775,7 @@ G.26 | DISFact.GluonPDF.realCubic_order_two | GluonPDFRouted.lean:225 | The cont
 G.38 | DISFact.GluonPDF.realCubicPorts | GluonPDFRouted.lean:237 | The outgoing cubic legs are 7, 8 and 9 in that order
 G.38 | DISFact.GluonPDF.realCubicRoute | GluonPDFRouting.lean:9 | Route the real cubic example by the physical and Wilson cuts respectively
 G.38 | DISFact.GluonPDF.realCubic_hardShape | GluonPDFRouting.lean:22 | Opposite shifts of the two cuts preserve both target momenta
-G.38 | DISFact.GluonPDF.realCubic_externalPoint | GluonPDFRouting.lean:31 | The target search chooses the incoming leg and pins the physical coordinate
+G.38 | DISFact.GluonPDF.realCubic_externalPoint | GluonPDFRouting.lean:35 | The target search chooses the incoming leg and pins the physical coordinate
 G.38 | DISFact.GluonPDF.cut_on_side | GluonPDFSelect.lean:12 | View a left-oriented cut from either specified side, keeping the original rep...
 G.38 | DISFact.GluonPDF.cut_to_left | GluonPDFSelect.lean:29 | Orient a specified self-dual cut for GE.E14 and G.38.E3
 G.38 | DISFact.GluonPDF.operator_same_side | GluonPDFSelect.lean:54 | There is only one PDF operator on each side

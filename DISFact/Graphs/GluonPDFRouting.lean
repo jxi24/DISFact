@@ -21,7 +21,11 @@ def realCubicRoute : MomentumRouting realCubic where
 momenta. B102 selects the Wilson coordinate for the hard integration. -/
 theorem realCubic_hardShape :
     hardShape realCubicRoute = .one ⟨1, by decide⟩ ![1,-1] := by
-  have dirs : hardDirs realCubicRoute = [![1,-1]] := by decide
+  have dirs : hardDirs realCubicRoute = [![1,-1]] := by
+    change [Pi.single (0 : Fin 2) (1 : ℤ) - Pi.single 1 1] = [![1,-1]]
+    apply congrArg (fun c : Fin 2 → ℤ => [c])
+    funext i
+    fin_cases i <;> rfl
   unfold hardShape
   rw [dirs]
   rfl

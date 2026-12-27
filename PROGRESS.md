@@ -2814,11 +2814,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | A.1d | `DISFact.partonicKernel_tree` | `DISFact/Assembly/PartonicKernel.lean` | theorem | proved |  |
 | A.1d | `DISFact.partonicKernel_two` | `DISFact/Assembly/PartonicKernel.lean` | theorem | proved |  |
 | A.1c | `DISFact.partonicPDFSum_zero_of_ne` | `DISFact/Assembly/PartonicPDFReduction.lean` | theorem | proved |  |
-| G.38.E8 | `DISFact.partonicPDFSum_two_eq_treeResidue` | `DISFact/Assembly/PartonicPDFReduction.lean` | theorem | proved |  |
+| G.38.E8 | `DISFact.partonicPDFSum_two_eq_born` | `DISFact/Assembly/PartonicPDFReduction.lean` | theorem | proved |  |
 | A.1c | `DISFact.partonicPDFSum_two_of_ne` | `DISFact/Assembly/PartonicPDFReduction.lean` | theorem | proved |  |
-| G.38.E8 | `DISFact.conv_partonicPDFSum_two_fermion` | `DISFact/Assembly/PartonicTwoLoop.lean` | theorem | proved |  |
+| G.38.E8 | `DISFact.partonicPDFSum_two_fermion` | `DISFact/Assembly/PartonicPDFReduction.lean` | theorem | proved |  |
+| G.38.E8 | `DISFact.conv_partonicPDFSum_two_diagonal` | `DISFact/Assembly/PartonicTwoLoop.lean` | theorem | proved |  |
 | A.1d | `DISFact.partonicPDFRenConv_four_diagonal` | `DISFact/Assembly/PartonicTwoLoop.lean` | theorem | proved |  |
-| A.1d | `DISFact.partonicPDFRenConv_four_fermion` | `DISFact/Assembly/PartonicTwoLoop.lean` | theorem | proved |  |
+| A.1d | `DISFact.partonicPDFRenConv_four_residue` | `DISFact/Assembly/PartonicTwoLoop.lean` | theorem | proved |  |
 | GE.E32m | `DISFact.lineMomentum_plus` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
 | GE.E32m | `DISFact.lineMomentum_plus_pair` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
 | GE.E32m | `DISFact.sum_lineMomentum_plus` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
