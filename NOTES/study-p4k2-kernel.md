@@ -180,7 +180,7 @@ Sizes are estimates from the length of the neighbouring files (one run ≈ 60 to
 | P4.h13.reg.e | vertices: residue, `η` bound of §3 | `HardKernelVertex*.lean`, `ThreeLineLoop*.lean` | 700 | 2–3 | — | yes |
 | P4.h13.reg.f | `ctCurrent`, `ctStruck` region terms (`.tree`) | [R.15a.3.p2j.h110–h129], `UVStruckCt*.lean` | 250 | 1 | — | yes |
 | P4.h13.reg.g | nested terms 0 | [G.38.E21], §3 | 400 | 1–2 | — | yes |
-| P4.g0 | `pdfBare T 0 .gluon = 0` | `OrderOnePdf.lean:21` | 60 | 0.3 | — | yes |
+| P4.g0 | `pdfBare T 0 .gluon = 0` — **done**, `Assembly/GluonTreePdf.lean`, every `ε` and `T` | `OrderOnePdf.lean:21` | 60 | 0.3 | — | yes |
 | P4.h15 | identity of §6 | §6 | 200 | 1 | all of h11–h13, H2.z1 | — |
 | P4.h16 | limit, assembly | `AssemblyBorn.lean:115` | 150 | 0.5 | h14.f, h14.g, h15 | — |
 
