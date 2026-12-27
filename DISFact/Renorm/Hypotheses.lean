@@ -1,5 +1,7 @@
 import DISFact.Graphs.GraphValues
 import DISFact.Renorm.MSbar
+import DISFact.Renorm.CouplingFactors
+import DISFact.Renorm.CouplingPower
 import DISFact.Graphs.FeynmanRules
 
 /-!
@@ -80,8 +82,24 @@ The factor on each power of the coupling is `ρ^{−2ε}`, since the counterterm
 noncomputable def couplingPowDiagonal (j : ℕ) (ε : ℂ) (ρ : ℝ) : ℂ :=
   ((ρ : ℂ) ^ (-2 * ε : ℂ)) ^ j
 
-/-- **[H2.d5] TODO-def (higher off-diagonal orders). Re-expansion of the coupling**
-(decisions Q16/(A), Q-H2d5). `couplingPow j m ε ρ`
+/-- **[H2.d5]** The coupling renormalization factor at fixed regulator.
+Use the quark–gluon vertex at flavor zero when available and the ghost–gluon
+vertex for pure glue. Counterterms are coefficients of Z − 1 (Q-H2d5-off).
+The choice of a representative does not assume Slavnov–Taylor identities. -/
+noncomputable def couplingZa (ε : ℂ) : PowerSeries ℂ :=
+  CouplingExpansion.schemeZa (nf := th.nf)
+    (fun f j => ren.ct (.ctQQG f j) ε) (fun f j => ren.ct (.ctQuark f j) ε)
+    (fun j => ren.ct (.ctGluon j) ε) (fun j => ren.ct (.ctGhostG j) ε)
+    (fun j => ren.ct (.ctGhost j) ε)
+
+/-- **[H2.d5]** Coupling renormalization starts with one in either flavor case. -/
+theorem couplingZa_constant (ε : ℂ) :
+    PowerSeries.constantCoeff (ren.couplingZa ε) = 1 := by
+  unfold couplingZa
+  apply CouplingExpansion.schemeZa_constant
+
+/-- **[H2.d5] Re-expansion of the coupling**
+(decisions Q16/(A), Q-H2d5, Q-H2d5-off). `couplingPow j m ε ρ`
 is the coefficient of `a_s(μ_r)^m` in `a_s(μ_f)^j` at `d = 4 − 2ε`, where `ρ = μ_f / μ_r`
 (indexed by powers of `a_s`, decision Q-D6, 2026-12-02). It
 comes from the `d`-dimensional relation between the renormalized couplings at the two scales,
@@ -90,11 +108,72 @@ with `Z_g` built from the coupling
 counterterms in `ct`; it carries factors `ρ^{−2ε}` and is not a pure pole. It vanishes for
 `m < j`. The MS-bar factor `S_ε = (4π)^ε/Γ(1−ε)` belongs to the counterterms (Q8).
 Reference for the expansion of the PDF at `μ_f` with the `μ_r` dependence: appendix of the
-project lead's thesis, https://d.lib.msu.edu/etd/6889. -/
+project lead's thesis, https://d.lib.msu.edu/etd/6889.
+Old → new (#260, project lead 2026-12-26): the branch `1 ≤ j < m` was `sorry`, now
+`CouplingExpansion.scalePower (couplingZa ε) (ρ^{−2ε}) j m` (from PR #226). -/
 noncomputable def couplingPow (_ren : MSbarScheme th D) (j m : ℕ) (ε : ℂ) (ρ : ℝ) : ℂ :=
   if m = j then couplingPowDiagonal j ε ρ
   else if j = 0 ∨ m < j then 0
-  else sorry
+  else CouplingExpansion.scalePower (_ren.couplingZa ε) ((ρ : ℂ) ^ (-2 * ε : ℂ)) j m
+
+/-- **[H2.d5]** The explicit low-order branches agree with the uniform
+coefficient formula, including for a vanishing scale factor. -/
+theorem couplingPow_eq_scalePower (j m : ℕ) (ε : ℂ) (ρ : ℝ) :
+    ren.couplingPow j m ε ρ =
+      CouplingExpansion.scalePower (ren.couplingZa ε) ((ρ : ℂ) ^ (-2 * ε : ℂ)) j m := by
+  unfold couplingPow
+  split
+  · subst m
+    exact (CouplingExpansion.scalePower_diag _ _ (ren.couplingZa_constant ε) j).symm
+  · split
+    · rename_i h
+      rcases h with h | h
+      · subst j
+        exact (CouplingExpansion.scalePower_zero_of_pos _ _
+          (ren.couplingZa_constant ε) (show 0 < m by omega)).symm
+      · exact (CouplingExpansion.scalePower_of_lt _ _ h).symm
+    · rfl
+
+/-- **[H2.d5]** First off-diagonal correction entering both order-four PDFs. -/
+theorem couplingPow_one_two (ε : ℂ) (ρ : ℝ) :
+    let r := (ρ : ℂ) ^ (-2 * ε : ℂ)
+    ren.couplingPow 1 2 ε ρ = PowerSeries.coeff 1 (ren.couplingZa ε) * r * (1 - r) := by
+  rw [couplingPow_eq_scalePower]
+  exact CouplingExpansion.scalePower_one_two _ _ (ren.couplingZa_constant ε)
+
+/-- **[H2.d5]** The first correction for positive flavor count uses the
+vertex and field at the same reference flavor, with the gluon term subtracted. -/
+theorem couplingZa_linear_quark (ε : ℂ) (hn : 0 < th.nf) :
+    PowerSeries.coeff 1 (ren.couplingZa ε) =
+      2 * ren.ct (.ctQQG ⟨0, hn⟩ 1) ε - 2 * ren.ct (.ctQuark ⟨0, hn⟩ 1) ε -
+        ren.ct (.ctGluon 1) ε := by
+  unfold couplingZa
+  exact CouplingExpansion.schemeZa_linear_pos _ _ _ _ _ hn
+
+/-- **[H2.d5]** In pure glue the first correction uses the ghost vertex
+and ghost field, with the same gluon contribution. -/
+theorem couplingZa_linear_ghost (ε : ℂ) (hn : th.nf = 0) :
+    PowerSeries.coeff 1 (ren.couplingZa ε) =
+      2 * ren.ct (.ctGhostG 1) ε - 2 * ren.ct (.ctGhost 1) ε - ren.ct (.ctGluon 1) ε := by
+  unfold couplingZa
+  exact CouplingExpansion.schemeZa_linear_zero _ _ _ _ _ hn
+
+open Polynomial in
+/-- **[H2.d5]** At each finite order a common solution of the bare coupling
+equation realizes every coefficient used in the PDF scale change. -/
+theorem exists_couplingPow_matching (ε : ℂ) (ρ : ℝ) (N : ℕ) :
+    let Z := PowerSeries.trunc (N + 1) (ren.couplingZa ε)
+    ∃ A : ℂ[X], A.coeff 0 = 0 ∧
+      X ^ (N + 1) ∣ Z.comp A * A - C ((ρ : ℂ) ^ (-2 * ε : ℂ)) * (Z * X) ∧
+      ∀ j m : ℕ, m ≤ N → (A ^ j).coeff m = ren.couplingPow j m ε ρ := by
+  simp only [couplingPow_eq_scalePower]
+  exact CouplingExpansion.exists_scalePower_matching _ _ (ren.couplingZa_constant ε) N
+
+/-- **[H2.d5]** At equal scales only the diagonal survives. -/
+theorem couplingPow_same_scale (j m : ℕ) (ε : ℂ) :
+    ren.couplingPow j m ε 1 = if m = j then 1 else 0 := by
+  rw [couplingPow_eq_scalePower, Complex.ofReal_one, Complex.one_cpow]
+  exact CouplingExpansion.scalePower_one _ (ren.couplingZa_constant ε) j m
 
 /-- **[H2.d5]** The coefficient on the diagonal uses only the leading coupling relation. -/
 @[simp] theorem couplingPow_diag (j : ℕ) (ε : ℂ) (ρ : ℝ) :
@@ -130,6 +209,21 @@ noncomputable def pdfRenEps (T : TargetSubgraph th.nf) (k : ℕ) (a : Parton th.
     (ε : ℂ) (ξ : ℝ) : ℂ :=
   ∑ m ∈ Finset.range (k / 2 + 1), ∑ j ∈ Finset.range (m + 1), ∑ b,
     ren.couplingPow j m ε (μf / μr) * conv (ren.Z j a b ε) (ren.pdfBare T (k - 2 * m) b μr ε) ξ
+
+/-- **[H2.d5]** At a common nonzero scale the regulated PDF reduces to a
+single sum over kernel orders. No coupling re-expansion terms survive. -/
+theorem pdfRenEps_same_scale (T : TargetSubgraph th.nf) (k : ℕ) (a : Parton th.nf)
+    {μ : ℝ} (hμ : μ ≠ 0) (ε : ℂ) (ξ : ℝ) :
+    ren.pdfRenEps T k a μ μ ε ξ =
+      ∑ m ∈ Finset.range (k / 2 + 1), ∑ b,
+        conv (ren.Z m a b ε) (ren.pdfBare T (k - 2 * m) b μ ε) ξ := by
+  unfold pdfRenEps
+  rw [div_self hμ]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [Finset.sum_eq_single_of_mem m (Finset.mem_range.mpr (by omega))]
+  · simp only [couplingPow_same_scale, ↓reduceIte, one_mul]
+  · intro j _ hj
+    simp [couplingPow_same_scale, Ne.symm hj]
 
 /-- **[H2.d5]** At `k < 2`, the renormalized PDF uses just the constant coupling coefficient. -/
 theorem pdfRenEps_of_lt_two (T : TargetSubgraph th.nf) {k : ℕ} (hk : k < 2)

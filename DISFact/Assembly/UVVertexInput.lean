@@ -154,13 +154,14 @@ theorem vertexLeft_loopInput_uvSub (hξ : th.gaugeParam = 1) (ct : CounterTerms 
   have h9 : b.gnum 9 = .feynman := by rw [hb]; simp [Term.base]
   have hξ' : b.kin.gaugeParam = 1 := by rw [hb]; exact hξ
   have hv : b.vsub 0 = MomSub.id _ := by rw [hb]; rfl
+  have hv4 : b.vsub 4 = MomSub.id _ := by rw [hb]; rfl
   have hl : ∀ h, b.lsub h = MomSub.id _ := by rw [hb]; exact fun _ => rfl
   have hh : b.hardPlus = none := by rw [hb]; rfl
   have ho : ∀ z : {k // k ≠ u} → LF.Momentum, withHard u z 0 0 o = z ⟨o, hC.ne⟩ := fun z => by simp [withHard, hC.ne]
   clear hb
   have reg := fun (z : {k // k ≠ u} → LF.Momentum)
       (hz : VertexLeftOuter f (vertexLeftT1 f b) o u (z ⟨o, hC.ne⟩).1) =>
-    vertexLeft_integral_uvLogCoeff_regions f b hp hpdf hins hres h4 h9 hξ' hv hl hC' q2 q4 q5 (withHard u z 0 0) 0
+    vertexLeft_integral_uvLogCoeff_regions f b hp hpdf hins hres h4 h9 hξ' hv hl hv4 hC' q2 q4 q5 (withHard u z 0 0) 0
       (by rw [ho]; exact hz)
   refine ⟨?_, fun j hj => ?_⟩
   · filter_upwards [ae_outer ⟨o, hC.ne⟩ a0] with z hz
@@ -173,7 +174,7 @@ theorem vertexLeft_loopInput_uvSub (hξ : th.gaugeParam = 1) (ct : CounterTerms 
       (withHard_eq_update u z l 0))).trans ?_
     fin_cases j
     · exact absurd rfl hj
-    · refine (vertexLeft_integral_uvLogCoeff_target f b hp hpdf hins hres h4 h9 hξ' hv hl hC' q2 q4 q5
+    · refine (vertexLeft_integral_uvLogCoeff_target f b hp hpdf hins hres h4 h9 hξ' hv hl hv4 hC' q2 q4 q5
         (withHard u z 0 0) 0 (by rw [ho]; exact hz)).2.trans ?_
       simp only [vtxCoeff]
       ring

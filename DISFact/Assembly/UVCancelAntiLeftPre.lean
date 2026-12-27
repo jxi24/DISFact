@@ -320,16 +320,17 @@ theorem antiVertexLeft_preIntegrandD_target (f : Fin th.nf) (t : GE.Term (CtGrap
   rw [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
 
 set_option maxHeartbeats 1600000 in
-/-- **[R.15a.3.p2.v149e] First lemma of V9.5, inner projection** (`T_{0,3} b`, `T_{0} T_{0,3} b`). -/
-theorem antiVertexLeft_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
+/-- **[R.15a.3.p2.v149e] First lemma of V9.5, inner projection** (`T_{0,3} b`, `T_{0} T_{0,3} b`). Here with any coefficient `x`
+of `l̸_T` at the K-marked end (B133 (A)). -/
+theorem antiVertexLeft_preIntegrandD_pair_lin (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
     (hp : t.pairProj = [.quark 2 1]) (hpdf : t.kin.pdf = none) (H : GE.HardSplit (CtGraphs.vertexLeftQ true f))
-    (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
+    (η : ℝ) (d c : ℂ) (k : LC) (x : ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h8 : t.lsub 8 = t.lsub 5) (h6 : t.lsub 6 = t.lsub 2)
     (h5 : GE.ltCoeff t.factorTerm H.dir 5 = 0) (h7 : GE.ltCoeff t.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t.factorTerm H 4 k)))]) :
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])]))]) :
     GE.preIntegrandD t H η d = GE.preIntegrandD (antiMirror f t) (mirrorSplit H) η d := by
-  refine Eq.trans ?_ (vertexLeft_preIntegrandD_pair f (antiMirror f t) (by change List.map _ _ = _; rw [hp]; rfl) hpdf (mirrorSplit H) η d c k
+  refine Eq.trans ?_ (vertexLeft_preIntegrandD_pair_lin f (antiMirror f t) (by change List.map _ _ = _; rw [hp]; rfl) hpdf (mirrorSplit H) η d c k x
     hins (fun _ => rfl) h5 h7 hg).symm
   have l8 : GE.ltCoeff t.factorTerm H.dir 8 = 0 :=
     (GE.ltCoeff_pair_term t.factorTerm H.dir (5 : Fin 12) h8).trans (by rw [h5, neg_zero])
@@ -354,13 +355,13 @@ theorem antiVertexLeft_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs
   refine congrArg (GE.colorFactorD t.factorTerm σ * GE.targetFactor t σ H.loops 0 * ·) ?_
   rw [show (![3, 10, 6, 0, 9, 8, 2, 11, 5, 4, 1, 7] : Fin 12 → Fin 12) 3 = 0 from rfl]
   rw [vertexLeftQ_chs true f t.factorTerm H η _ hg]
-  simp only [List.all_cons, List.all_nil, antiVertexLeft_labelsPaired_T1V f t.factorTerm H η _ c k hins hres l8 h7,
+  simp only [List.all_cons, List.all_nil, antiVertexLeft_labelsPaired_T1V_lin f t.factorTerm H η _ c k x hins hres l8 h7,
     Bool.and_true, if_true, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
     List.sum_cons, List.sum_nil, add_zero]
   have hA := fun pm => vertexLeftQ_pairNestAmpD true f t.factorTerm H η d pm
   simp only [Bool.cond_true] at hA
-  rw [hA, hA, antiVertexLeft_hard_T1V f t.factorTerm H η d c k hins hres l8 h7,
-    antiVertexLeft_hard_T1V_momenta f t.factorTerm H η d c k hins hres l8 h7,
+  rw [hA, hA, antiVertexLeft_hard_T1V_lin f t.factorTerm H η d c k x hins hres l8 h7,
+    antiVertexLeft_hard_T1V_momenta_lin f t.factorTerm H η d c k x hins hres l8 h7,
     antiVertexLeft_outer f t.factorTerm H η d .metric c _ hins hres,
     antiVertexLeft_outer f t.factorTerm H η d .momenta c _ hins hres]
   have hS1 := antiVertexLeftS1_eq_mirror f t.factorTerm H η d c k (GE.photonSplit d t.factorTerm.kin.projectorP
@@ -370,6 +371,17 @@ theorem antiVertexLeft_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs
   simp only [antiVertexLeftS1, Matrix.smul_apply, smul_eq_mul,
     show t.factorTerm.kin.Q = t.kin.Q from rfl, show t.factorTerm.kin.i = t.kin.i from rfl]
   ring
+
+/-- **[R.15a.3.p2.v149e] First lemma of V9.5, inner projection** (`T_{0,3} b`, `T_{0} T_{0,3} b`). -/
+theorem antiVertexLeft_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
+    (hp : t.pairProj = [.quark 2 1]) (hpdf : t.kin.pdf = none) (H : GE.HardSplit (CtGraphs.vertexLeftQ true f))
+    (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
+    (h8 : t.lsub 8 = t.lsub 5) (h6 : t.lsub 6 = t.lsub 2)
+    (h5 : GE.ltCoeff t.factorTerm H.dir 5 = 0) (h7 : GE.ltCoeff t.factorTerm H.dir 7 = 0)
+    (hg : GE.gluonTermsD t.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t.factorTerm H 4 k)))]) :
+    GE.preIntegrandD t H η d = GE.preIntegrandD (antiMirror f t) (mirrorSplit H) η d :=
+  antiVertexLeft_preIntegrandD_pair_lin f t hp hpdf H η d c k (GE.ltCoeff t.factorTerm H.dir 4) hins hres h8 h6 h5 h7 hg
 
 /-- **[R.15a.3.p2.v149f]** The input [GE.E30a] at `ε = 0` reads the pointwise input [GE.E30b] only at `ε = 0`,
 `l_reg² = 0`. -/

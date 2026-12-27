@@ -115,7 +115,9 @@ theorem termEvalDBare_eq_zero_of_termEvalDAt {Γ : CutGraph nf} (t : Term Γ)
     split
     · simp only [h, hrad']
     · split
-      · simp only [hbl, hrad', MeasureTheory.integral_zero]
+      · split_ifs
+        · simp only [hbl, DR.lebesgueDR_zero, MeasureTheory.integral_zero]
+        · simp only [hbl, hrad', MeasureTheory.integral_zero]
       · exact hhard j c b η e
   unfold termEvalDBare
   split_ifs

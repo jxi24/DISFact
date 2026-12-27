@@ -19,24 +19,15 @@ variable {th : QCDTheory}
 
 /-! ### Gluon line and data of the mirror -/
 
-/-- **[R.15a.3.p2.v220]** The two gluon numerators used on the vertex graphs, on either side of the cut. -/
-theorem gluonTermsD_side {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ) (H : GE.HardSplit Γ) (η : ℝ) (h : Fin Γ.g.nH)
-    (hc : GE.Canon.isCut Γ h = false) (h4 : t.gnum h = .feynman) :
-    (t.gnum (Γ.g.pair h) = .feynman → t.kin.gaugeParam = 1 → ∃ e : GE.GEnd, GE.gluonTermsD t H η h =
+/-- **[R.15a.3.p2.v220]** The Feynman-gauge part of [R.15a.3.p2.v220]. -/
+theorem gluonTermsD_side_feynman {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ) (H : GE.HardSplit Γ) (η : ℝ) (h : Fin Γ.g.nH)
+    (hc : GE.Canon.isCut Γ h = false) (h4 : t.gnum h = .feynman)
+    (h9 : t.gnum (Γ.g.pair h) = .feynman) (hξ : t.kin.gaugeParam = 1) : ∃ e : GE.GEnd, GE.gluonTermsD t H η h =
       [(Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I) / Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (GE.sqD t H h) η, .label, .label),
-        (0, e, e)]) ∧
-    (t.gnum (Γ.g.pair h) = .kGluon → GE.gluonTermsD t H η h =
-      [(Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I) / Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (GE.sqD t H h) η *
-          (1 / (LC.dot wilsonDir (GE.lcNeg (t.propMom h H.loops)) : ℂ)), .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-        .lin (GE.fsmul (-1) (GE.momLine t H h (t.propMom h H.loops))))]) := by
-  constructor
-  · intro h9 hξ
-    refine ⟨.lin (GE.momLine t H h (t.propMom h H.loops)), ?_⟩
-    simp only [GE.gluonTermsD, hc, h4, h9, hξ]
-    simp
-  · intro h9
-    simp only [GE.gluonTermsD, hc, h4, h9]
-    simp
+        (0, e, e)] := by
+  refine ⟨.lin (GE.momLine t H h (t.propMom h H.loops)), ?_⟩
+  simp only [GE.gluonTermsD, hc, h4, h9, hξ]
+  simp
 
 /-- **[R.15a.3.p2.v220a]** The mirror commutes with the factor kinematics [GE.12.h1]. -/
 theorem rightMirror_factorTerm (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ a f)) :
@@ -203,19 +194,55 @@ theorem antiVertexRight_cross_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.ver
 theorem rightMirror_gnum (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ a f)) :
     (rightMirror a f t).gnum 4 = t.gnum 4 ∧ (rightMirror a f t).gnum 9 = t.gnum 9 := ⟨rfl, rfl⟩
 
-/-- **[R.15a.3.p2.v222]** The gluon numerators of a Right term and of its mirror: conjugate coefficients. -/
-theorem rightMirror_gluon (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ a f))
+/-- **[R.15a.3.p2.v222]** The vertex momentum of the end `9` on `vertexLeftQ a f` through `momFun`. -/
+theorem vertexMomL_nine {a : Bool} {f : Fin th.nf} (t : GE.Term (CtGraphs.vertexLeftQ a f)) (ℓ : Fin (12 / 2 + 1 - 5) → LC) :
+    t.vertexMom (9 : Fin 12) ℓ = momFun (coefL t 9) (vsubL t 4) (t.route.qCoeff (9 : Fin 12)) t.kin.q ℓ := rfl
+
+/-- **[R.15a.3.p2.v222]** The vertex momentum of the end `9` on `vertexRightQ a f` through `momFun`. -/
+theorem vertexMomR_nine {a : Bool} {f : Fin th.nf} (t : GE.Term (CtGraphs.vertexRightQ a f)) (ℓ : Fin (12 / 2 + 1 - 5) → LC) :
+    t.vertexMom (9 : Fin 12) ℓ = momFun (coefR t 9) (vsubR t 4) (t.route.qCoeff (9 : Fin 12)) t.kin.q ℓ := rfl
+
+/-- **[R.15a.3.p2.v222]** The vertex substitutions of the mirror. -/
+theorem vsubL_rightMirror (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ a f)) (v : Fin 5) :
+    vsubL (rightMirror a f t) v = vsubR t (CtGraphs.rightNu v) := rfl
+
+/-- **[R.15a.3.p2.v222]** The K-marked end `9` of the mirror sees the opposite momentum of the end `9` of the Right
+term (B133 (A)). -/
+theorem rightMirror_vertexMom_nine (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ a f))
+    (ℓ : Fin (12 / 2 + 1 - 5) → LC) :
+    (rightMirror a f t).vertexMom (9 : Fin 12) (negL ℓ) = GE.lcNeg (t.vertexMom (9 : Fin 12) ℓ) := by
+  have pL : ∀ h, coefR t (DISFact.CtGraphs.chiPairR h) = -coefR t h := t.route.pair_loop
+  have pQ : ∀ h : Fin 12, t.route.qCoeff (DISFact.CtGraphs.chiPairR h) = -t.route.qCoeff h := t.route.pair_q
+  obtain ⟨c1, -, -, c4, c5⟩ := rightMirror_coeffs a f t 9
+  have c3 : vsubL (rightMirror a f t) 4 = vsubR t 4 :=
+    (vsubL_rightMirror a f t 4).trans (congrArg (vsubR t) (by decide))
+  have e9 : CtGraphs.rightChi 9 = CtGraphs.chiPairR 9 := by decide
+  rw [e9, pL 9, neg_neg] at c1
+  rw [e9, pQ 9] at c4
+  have eL : (rightMirror a f t).vertexMom (9 : Fin 12) (negL ℓ) = momFun (coefL (rightMirror a f t) 9)
+    (vsubL (rightMirror a f t) 4) ((rightMirror a f t).route.qCoeff (9 : Fin 12)) (rightMirror a f t).kin.q (negL ℓ) :=
+    vertexMomL_nine (rightMirror a f t) (negL ℓ)
+  refine eL.trans (Eq.trans ?_ (congrArg GE.lcNeg (vertexMomR_nine t ℓ).symm))
+  rw [c1, c3, c4, c5]
+  have h1 := (momFun_neg (-coefR t 9) (vsubR t 4) (-t.route.qCoeff (9 : Fin 12)) t.kin.q ℓ).1
+  rw [neg_neg] at h1
+  exact h1.trans (momFun_neg _ _ _ _ _).2.1
+
+/-- **[R.15a.3.p2.v222]** The gluon numerators of a Right term and of its mirror: conjugate coefficients.
+Version after B133 (A): the K-marked end has the momentum and the regulated coefficient of its vertex. -/
+theorem rightMirror_gluon_vtx (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ a f))
     (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (η : ℝ) (l9 : t.lsub 9 = t.lsub 4) (h4 : t.gnum 4 = .feynman) :
     (t.gnum 9 = .feynman → t.kin.gaugeParam = 1 → ∃ (s : ℂ) (e e' : GE.GEnd),
       GE.gluonTermsD t H η 4 = [(s, .label, .label), (0, e, e)] ∧
       GE.gluonTermsD (rightMirror a f t) (rightSplit H) η 4 = [(conj s, .label, .label), (0, e', e')]) ∧
-    (t.gnum 9 = .kGluon → ∃ (c : ℂ) (k : LC),
-      GE.gluonTermsD t H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])], .lin (GE.fsmul (-1) (GE.momLine t H 4 k)))] ∧
+    (t.gnum 9 = .kGluon → ∃ (c : ℂ) (k : LC) (x y : ℂ),
+      GE.gluonTermsD t H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+        .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])]))] ∧
       GE.gluonTermsD (rightMirror a f t) (rightSplit H) η 4 = [(-conj c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-        .lin (GE.fsmul (-1) (GE.momLine (rightMirror a f t) (rightSplit H) 4 (GE.lcNeg k))))]) := by
+        .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec (GE.lcNeg k))]), (y, [Chain.Atom.lT])]))]) := by
   obtain ⟨g4, g9⟩ := rightMirror_gnum a f t
-  have R := gluonTermsD_side t H η (4 : Fin 12) (by cases a <;> rfl) h4
-  have L := gluonTermsD_side (rightMirror a f t) (rightSplit H) η (4 : Fin 12) (by cases a <;> rfl) (g4.trans h4)
+  have R := gluonTermsD_side_feynman t H η (4 : Fin 12) (by cases a <;> rfl) h4
+  have L := gluonTermsD_side_feynman (rightMirror a f t) (rightSplit H) η (4 : Fin 12) (by cases a <;> rfl) (g4.trans h4)
   have sR : (CtGraphs.vertexRightQ a f).side ((CtGraphs.vertexRightQ a f).g.vtx (4 : Fin 12)) = false := rfl
   have sL : (CtGraphs.vertexLeftQ a f).side ((CtGraphs.vertexLeftQ a f).g.vtx (4 : Fin 12)) = true := rfl
   have pR : (CtGraphs.vertexRightQ a f).g.pair (4 : Fin 12) = (9 : Fin 12) := rfl
@@ -233,25 +260,31 @@ theorem rightMirror_gluon (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vert
     simp [Chain.sideConj]
   constructor
   · intro h9 hξ
-    obtain ⟨e, he⟩ := R.1 h9 hξ
-    obtain ⟨e', he'⟩ := L.1 (g9.trans h9) (by rw [rightMirror_kin]; exact hξ)
+    obtain ⟨e, he⟩ := R h9 hξ
+    obtain ⟨e', he'⟩ := L (g9.trans h9) (by rw [rightMirror_kin]; exact hξ)
     refine ⟨_, e, e', he, he'.trans ?_⟩
     rw [s4]
     exact congrArg (fun x : ℂ => [(x, GE.GEnd.label, GE.GEnd.label), (0, e', e')]) hs.symm
   · intro h9
-    have hn : LC.dot wilsonDir (GE.lcNeg (GE.lcNeg (t.propMom 4 H.loops))) = -LC.dot wilsonDir (GE.lcNeg (t.propMom 4 H.loops)) :=
-      GE.dot_lcNeg_right _ _
+    have nn : ∀ k : LC, GE.lcNeg (GE.lcNeg k) = k := fun k => by simp [GE.lcNeg]
+    have hR := GE.gluonTermsD_kGluon_pair_vtx t H η (4 : Fin 12) (by cases a <;> rfl) (by rw [h4]; simp) h9
+      (GE.lcNeg (t.vertexMom 9 H.loops)) (nn _).symm
+    have hL := GE.gluonTermsD_kGluon_pair_vtx (rightMirror a f t) (rightSplit H) η (4 : Fin 12) (by cases a <;> rfl)
+      (by rw [g4, h4]; simp) (g9.trans h9) (GE.lcNeg (GE.lcNeg (t.vertexMom 9 H.loops)))
+      ((rightMirror_vertexMom_nine a f t (loopsR H)).trans (nn _).symm)
+    rw [sR] at hR
+    rw [sL, s4, ← hs, GE.dot_lcNeg_right _ (GE.lcNeg _)] at hL
     refine ⟨Chain.sideConj false (-Complex.I) / Model.SM.feynmanDenom false (GE.sqD t H 4) η *
-      (1 / (LC.dot wilsonDir (GE.lcNeg (t.propMom 4 H.loops)) : ℂ)), t.propMom 4 H.loops, R.2 h9, ?_⟩
-    have L2 := L.2 (g9.trans h9)
-    rw [s4, m4, hn] at L2
-    have hc : -conj (Chain.sideConj false (-Complex.I) / Model.SM.feynmanDenom false (GE.sqD t H 4) η *
-        (1 / (LC.dot wilsonDir (GE.lcNeg (t.propMom 4 H.loops)) : ℂ))) =
-        Chain.sideConj true (-Complex.I) / Model.SM.feynmanDenom true (GE.sqD t H 4) η *
-          (1 / ((-LC.dot wilsonDir (GE.lcNeg (t.propMom 4 H.loops)) : ℝ) : ℂ)) := by
-      rw [map_mul, hs, map_div₀, map_one, Complex.conj_ofReal, Complex.ofReal_neg, div_neg, mul_neg]
+      (1 / (LC.dot wilsonDir (GE.lcNeg (GE.lcNeg (t.vertexMom 9 H.loops))) : ℂ)),
+      GE.lcNeg (t.vertexMom 9 H.loops), -GE.vtxLtCoeff t H.dir (9 : Fin 12),
+      -GE.vtxLtCoeff (rightMirror a f t) (rightSplit H).dir (9 : Fin 12), hR, hL.trans ?_⟩
+    have hc : conj (Chain.sideConj false (-Complex.I) / Model.SM.feynmanDenom false (GE.sqD t H 4) η) *
+        (1 / ((-LC.dot wilsonDir (GE.lcNeg (GE.lcNeg (t.vertexMom 9 H.loops))) : ℝ) : ℂ)) =
+        -conj (Chain.sideConj false (-Complex.I) / Model.SM.feynmanDenom false (GE.sqD t H 4) η *
+          (1 / (LC.dot wilsonDir (GE.lcNeg (GE.lcNeg (t.vertexMom 9 H.loops))) : ℂ))) := by
+      rw [map_mul, map_div₀ _ 1, map_one, Complex.conj_ofReal, Complex.ofReal_neg, one_div_neg_eq_neg_one_div, mul_neg]
     rw [hc]
-    exact L2
+    rfl
 
 /-- **[R.15a.3.p2.v223]** `K` times the numerator matrix of `vertexLeft` from its data. -/
 theorem vertexLeft_num_of_data (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ)
@@ -418,7 +451,7 @@ theorem vertexRight_preIntegrandD_none (f : Fin th.nf) (t : GE.Term (CtGraphs.ve
     (h5 : GE.ltCoeff t.factorTerm H.dir 5 = 0) (h4 : t.gnum 4 = .feynman) (h9 : t.gnum 9 = .feynman) (hξ : t.kin.gaugeParam = 1) :
     GE.preIntegrandD t H η d = conj (GE.preIntegrandD (rightMirror false f t) (rightSplit H) η (conj d)) := by
   have hF := rightMirror_factorTerm false f t
-  obtain ⟨s, e, e', hg, hg'⟩ := (rightMirror_gluon false f t.factorTerm H η l9 h4).1 h9 hξ
+  obtain ⟨s, e, e', hg, hg'⟩ := (rightMirror_gluon_vtx false f t.factorTerm H η l9 h4).1 h9 hξ
   rw [← hF] at hg'
   have hd' : conj d ≠ 4 ∨ (rightSplit H).lsq = 0 := hd.imp (fun h h' => h (by
     have := congrArg conj h'; rwa [Complex.conj_conj, map_ofNat] at this)) fun h => (rightSplit_lsq H).trans h
@@ -466,7 +499,7 @@ theorem antiVertexRight_preIntegrandD_none (f : Fin th.nf) (t : GE.Term (CtGraph
     (h5 : GE.ltCoeff t.factorTerm H.dir 5 = 0) (h4 : t.gnum 4 = .feynman) (h9 : t.gnum 9 = .feynman) (hξ : t.kin.gaugeParam = 1) :
     GE.preIntegrandD t H η d = conj (GE.preIntegrandD (rightMirror true f t) (rightSplit H) η (conj d)) := by
   have hF := rightMirror_factorTerm true f t
-  obtain ⟨s, e, e', hg, hg'⟩ := (rightMirror_gluon true f t.factorTerm H η l9 h4).1 h9 hξ
+  obtain ⟨s, e, e', hg, hg'⟩ := (rightMirror_gluon_vtx true f t.factorTerm H η l9 h4).1 h9 hξ
   rw [← hF] at hg'
   have hd' : conj d ≠ 4 ∨ (rightSplit H).lsq = 0 := hd.imp (fun h h' => h (by
     have := congrArg conj h'; rwa [Complex.conj_conj, map_ofNat] at this)) fun h => (rightSplit_lsq H).trans h
@@ -556,7 +589,7 @@ theorem vertexRight_preIntegrandD_target (f : Fin th.nf) (t : GE.Term (CtGraphs.
     (h5 : GE.ltCoeff t.factorTerm H.dir 5 = 0) (h4 : t.gnum 4 = .feynman) (h9 : t.gnum 9 = .feynman) (hξ : t.kin.gaugeParam = 1) :
     GE.preIntegrandD t H η d = conj (GE.preIntegrandD (rightMirror false f t) (rightSplit H) η (conj d)) := by
   have hF := rightMirror_factorTerm false f t
-  obtain ⟨s, e, e', hg, hg'⟩ := (rightMirror_gluon false f t.factorTerm H η l9 h4).1 h9 hξ
+  obtain ⟨s, e, e', hg, hg'⟩ := (rightMirror_gluon_vtx false f t.factorTerm H η l9 h4).1 h9 hξ
   rw [← hF] at hg'
   have hd' : conj d ≠ 4 ∨ (rightSplit H).lsq = 0 := hd.imp (fun h h' => h (by
     have := congrArg conj h'; rwa [Complex.conj_conj, map_ofNat] at this)) fun h => (rightSplit_lsq H).trans h
@@ -633,7 +666,7 @@ theorem antiVertexRight_preIntegrandD_target (f : Fin th.nf) (t : GE.Term (CtGra
     (h5 : GE.ltCoeff t.factorTerm H.dir 5 = 0) (h4 : t.gnum 4 = .feynman) (h9 : t.gnum 9 = .feynman) (hξ : t.kin.gaugeParam = 1) :
     GE.preIntegrandD t H η d = conj (GE.preIntegrandD (rightMirror true f t) (rightSplit H) η (conj d)) := by
   have hF := rightMirror_factorTerm true f t
-  obtain ⟨s, e, e', hg, hg'⟩ := (rightMirror_gluon true f t.factorTerm H η l9 h4).1 h9 hξ
+  obtain ⟨s, e, e', hg, hg'⟩ := (rightMirror_gluon_vtx true f t.factorTerm H η l9 h4).1 h9 hξ
   rw [← hF] at hg'
   have hd' : conj d ≠ 4 ∨ (rightSplit H).lsq = 0 := hd.imp (fun h h' => h (by
     have := congrArg conj h'; rwa [Complex.conj_conj, map_ofNat] at this)) fun h => (rightSplit_lsq H).trans h
@@ -719,6 +752,28 @@ theorem vertexLeftS1_of_data (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f
   subst h7 h5 h2 hP hc s5 s2 hab
   rfl
 
+/-- **[R.15a.3.p2.v227]** The value of [R.15a.3.p2.v149e] as a sum over the assignments of `vertexLeftQ true f`. Here with any coefficient `x`
+of `l̸_T` at the K-marked end (B133 (A)). -/
+theorem antiVertexLeft_leftForm_pair_lin (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
+    (hp : t.pairProj = [.quark 2 1]) (hpdf : t.kin.pdf = none) (H : GE.HardSplit (CtGraphs.vertexLeftQ true f))
+    (η : ℝ) (d c : ℂ) (k : LC) (x : ℂ) (hins : ∀ h, t.ins h = 1)
+    (h5 : GE.ltCoeff t.factorTerm H.dir 5 = 0) (h7 : GE.ltCoeff t.factorTerm H.dir 7 = 0)
+    (hg : GE.gluonTermsD t.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])]))]) :
+    GE.preIntegrandD (antiMirror f t) (mirrorSplit H) η d = vertexLeftPref f *
+      ∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeftQ true f) => GE.tgtSpinOnly σ),
+        GE.colorFactorD t.factorTerm σ * GE.targetFactor t σ H.loops 0 *
+          (vertexLeftS1 f (antiMirror f t.factorTerm) (mirrorSplit H) η d c k (GE.photonSplit d (antiMirror f t.factorTerm).kin.projectorP
+            (antiMirror f t.factorTerm).kin.q (antiMirror f t.factorTerm).kin.Q (antiMirror f t.factorTerm).kin.i) • DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩))
+            (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 0) (σ 0).1) (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 1) (σ 1).1) := by
+  refine (vertexLeft_preIntegrandD_pair_lin f (antiMirror f t) (by change List.map _ _ = _; rw [hp]; rfl) hpdf (mirrorSplit H) η d c k x
+    hins (fun _ => rfl) h5 h7 hg).trans (congrArg (vertexLeftPref f * ·) ?_)
+  have X := antiVertexLeft_sum_assign f t t.factorTerm (antiMirror f t).factorTerm H.loops
+    (vertexLeftS1 f (antiMirror f t).factorTerm (mirrorSplit H) η d c k (GE.photonSplit d (antiMirror f t).factorTerm.kin.projectorP
+      (antiMirror f t).factorTerm.kin.q (antiMirror f t).kin.Q (antiMirror f t).kin.i) • DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩))
+  rw [LinearMap.map_smul, cjM_slash] at X
+  exact X.symm
+
 /-- **[R.15a.3.p2.v227]** The value of [R.15a.3.p2.v149e] as a sum over the assignments of `vertexLeftQ true f`. -/
 theorem antiVertexLeft_leftForm_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
     (hp : t.pairProj = [.quark 2 1]) (hpdf : t.kin.pdf = none) (H : GE.HardSplit (CtGraphs.vertexLeftQ true f))
@@ -731,14 +786,8 @@ theorem antiVertexLeft_leftForm_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.vert
         GE.colorFactorD t.factorTerm σ * GE.targetFactor t σ H.loops 0 *
           (vertexLeftS1 f (antiMirror f t.factorTerm) (mirrorSplit H) η d c k (GE.photonSplit d (antiMirror f t.factorTerm).kin.projectorP
             (antiMirror f t.factorTerm).kin.q (antiMirror f t.factorTerm).kin.Q (antiMirror f t.factorTerm).kin.i) • DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩))
-            (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 0) (σ 0).1) (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 1) (σ 1).1) := by
-  refine (vertexLeft_preIntegrandD_pair f (antiMirror f t) (by change List.map _ _ = _; rw [hp]; rfl) hpdf (mirrorSplit H) η d c k
-    hins (fun _ => rfl) h5 h7 hg).trans (congrArg (vertexLeftPref f * ·) ?_)
-  have X := antiVertexLeft_sum_assign f t t.factorTerm (antiMirror f t).factorTerm H.loops
-    (vertexLeftS1 f (antiMirror f t).factorTerm (mirrorSplit H) η d c k (GE.photonSplit d (antiMirror f t).factorTerm.kin.projectorP
-      (antiMirror f t).factorTerm.kin.q (antiMirror f t).kin.Q (antiMirror f t).kin.i) • DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩))
-  rw [LinearMap.map_smul, cjM_slash] at X
-  exact X.symm
+            (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 0) (σ 0).1) (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 1) (σ 1).1) :=
+  antiVertexLeft_leftForm_pair_lin f t hp hpdf H η d c k (GE.ltCoeff t.factorTerm H.dir 4) hins h5 h7 hg
 
 /-- **[R.15a.3.p2.v227a]** The scalar of the Right graph, quark flow, is the conjugate of the one of the mirror. -/
 theorem vertexRight_mirror_S1 (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ false f)) (H : GE.HardSplit (CtGraphs.vertexRightQ false f))
@@ -769,7 +818,7 @@ theorem vertexRight_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.ve
     (h4 : t.gnum 4 = .feynman) (h9 : t.gnum 9 = .kGluon) :
     GE.preIntegrandD t H η d = conj (GE.preIntegrandD (rightMirror false f t) (rightSplit H) η (conj d)) := by
   have hF := rightMirror_factorTerm false f t
-  obtain ⟨c, k, hg, hg'⟩ := (rightMirror_gluon false f t.factorTerm H η l9 h4).2 h9
+  obtain ⟨c, k, x, y, hg, hg'⟩ := (rightMirror_gluon_vtx false f t.factorTerm H η l9 h4).2 h9
   rw [← hF] at hg'
   have hp' : (rightMirror false f t).pairProj = [.quark 2 1] := (congrArg (List.map (mirrorPair false f)) hp).trans rfl
   have hpdf' : (rightMirror false f t).kin.pdf = none := by rw [rightMirror_kin]; exact hpdf
@@ -777,7 +826,7 @@ theorem vertexRight_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.ve
     rw [hF]; exact (rightMirror_split_lt false f t.factorTerm H 7).trans (neg_eq_zero.mpr h5)
   have h5' : GE.ltCoeff (rightMirror false f t).factorTerm (rightSplit H).dir 5 = 0 := by
     rw [hF]; exact (rightMirror_split_lt false f t.factorTerm H 5).trans (neg_eq_zero.mpr h7)
-  have R := vertexLeft_preIntegrandD_pair f (rightMirror false f t) hp' hpdf' (rightSplit H) η (conj d) (-conj c) (GE.lcNeg k)
+  have R := vertexLeft_preIntegrandD_pair_lin f (rightMirror false f t) hp' hpdf' (rightSplit H) η (conj d) (-conj c) (GE.lcNeg k) y
     (rightMirror_ins false f t hins) (fun _ => rfl) h5' h7' hg'
   refine Eq.trans ?_ (congrArg conj R).symm
   rw [map_mul, (vertexRightQ_pref false f).2]
@@ -806,13 +855,13 @@ theorem vertexRight_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.ve
   rw [show (![6, 2, 1, 10, 9, 8, 0, 11, 5, 4, 3, 7] : Fin 12 → Fin 12) 2 = 1 from rfl]
   rw [vertexRightQ_chs false f t.factorTerm H η _ hg]
   have hz := h7
-  simp only [List.all_cons, List.all_nil, vertexRight_labelsPaired_T1V f t.factorTerm H η _ c k hins hres hz h5,
+  simp only [List.all_cons, List.all_nil, vertexRight_labelsPaired_T1V_lin f t.factorTerm H η _ c k x hins hres hz h5,
     Bool.and_true, ite_true, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
     List.sum_cons, List.sum_nil, add_zero]
   have hA := fun pm => vertexRightQ_pairNestAmpD false f t.factorTerm H η d pm
   simp only [Bool.cond_false] at hA
-  rw [hA, hA, vertexRight_hard_T1V f t.factorTerm H η d c k hins hres hz h5,
-    vertexRight_hard_T1V_momenta f t.factorTerm H η d c k hins hres hz h5,
+  rw [hA, hA, vertexRight_hard_T1V_lin f t.factorTerm H η d c k x hins hres hz h5,
+    vertexRight_hard_T1V_momenta_lin f t.factorTerm H η d c k x hins hres hz h5,
     vertexRight_outer f t.factorTerm H η d .metric c _ hins hres, vertexRight_outer f t.factorTerm H η d .momenta c _ hins hres]
   refine Eq.trans ?_ (congrArg (· * DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩) (GE.spin4 ((CtGraphs.vertexRightQ false f).g.field 1) (σ 1).1)
     (GE.spin4 ((CtGraphs.vertexRightQ false f).g.field 0) (σ 0).1)) hS1.symm)
@@ -859,7 +908,7 @@ theorem antiVertexRight_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraph
     (h4 : t.gnum 4 = .feynman) (h9 : t.gnum 9 = .kGluon) :
     GE.preIntegrandD t H η d = conj (GE.preIntegrandD (rightMirror true f t) (rightSplit H) η (conj d)) := by
   have hF := rightMirror_factorTerm true f t
-  obtain ⟨c, k, hg, hg'⟩ := (rightMirror_gluon true f t.factorTerm H η l9 h4).2 h9
+  obtain ⟨c, k, x, y, hg, hg'⟩ := (rightMirror_gluon_vtx true f t.factorTerm H η l9 h4).2 h9
   rw [← hF] at hg'
   have hp' : (rightMirror true f t).pairProj = [.quark 2 1] := (congrArg (List.map (mirrorPair true f)) hp).trans rfl
   have hpdf' : (rightMirror true f t).kin.pdf = none := by rw [rightMirror_kin]; exact hpdf
@@ -867,9 +916,9 @@ theorem antiVertexRight_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraph
     rw [hF]; exact (rightMirror_split_lt true f t.factorTerm H 7).trans (neg_eq_zero.mpr h5)
   have h5' : GE.ltCoeff (rightMirror true f t).factorTerm (rightSplit H).dir 5 = 0 := by
     rw [hF]; exact (rightMirror_split_lt true f t.factorTerm H 5).trans (neg_eq_zero.mpr h7)
-  have R := (antiVertexLeft_preIntegrandD_pair f (rightMirror true f t) hp' hpdf' (rightSplit H) η (conj d) (-conj c) (GE.lcNeg k)
+  have R := (antiVertexLeft_preIntegrandD_pair_lin f (rightMirror true f t) hp' hpdf' (rightSplit H) η (conj d) (-conj c) (GE.lcNeg k) y
     (rightMirror_ins true f t hins) (fun _ => rfl) (rightMirror_lsub true f t l11 l3).1 (rightMirror_lsub true f t l11 l3).2 h5' h7' hg').trans
-    (antiVertexLeft_leftForm_pair f (rightMirror true f t) hp' hpdf' (rightSplit H) η (conj d) (-conj c) (GE.lcNeg k)
+    (antiVertexLeft_leftForm_pair_lin f (rightMirror true f t) hp' hpdf' (rightSplit H) η (conj d) (-conj c) (GE.lcNeg k) y
       (rightMirror_ins true f t hins) h5' h7' hg')
   refine Eq.trans ?_ (congrArg conj R).symm
   rw [map_mul, (vertexRightQ_pref true f).2]
@@ -898,13 +947,13 @@ theorem antiVertexRight_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraph
   rw [show (![6, 2, 1, 10, 9, 8, 0, 11, 5, 4, 3, 7] : Fin 12 → Fin 12) 6 = 0 from rfl]
   rw [vertexRightQ_chs true f t.factorTerm H η _ hg]
   have hz : GE.ltCoeff t.factorTerm H.dir 11 = 0 := (GE.ltCoeff_pair_term t.factorTerm H.dir (7 : Fin 12) l11).trans (by rw [h7, neg_zero])
-  simp only [List.all_cons, List.all_nil, antiVertexRight_labelsPaired_T1V f t.factorTerm H η _ c k hins hres hz h5,
+  simp only [List.all_cons, List.all_nil, antiVertexRight_labelsPaired_T1V_lin f t.factorTerm H η _ c k x hins hres hz h5,
     Bool.and_true, ite_true, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
     List.sum_cons, List.sum_nil, add_zero]
   have hA := fun pm => vertexRightQ_pairNestAmpD true f t.factorTerm H η d pm
   simp only [Bool.cond_true] at hA
-  rw [hA, hA, antiVertexRight_hard_T1V f t.factorTerm H η d c k hins hres hz h5,
-    antiVertexRight_hard_T1V_momenta f t.factorTerm H η d c k hins hres hz h5,
+  rw [hA, hA, antiVertexRight_hard_T1V_lin f t.factorTerm H η d c k x hins hres hz h5,
+    antiVertexRight_hard_T1V_momenta_lin f t.factorTerm H η d c k x hins hres hz h5,
     antiVertexRight_outer f t.factorTerm H η d .metric c _ hins hres, antiVertexRight_outer f t.factorTerm H η d .momenta c _ hins hres]
   refine Eq.trans ?_ (congrArg (· * DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩) (GE.spin4 ((CtGraphs.vertexRightQ true f).g.field 0) (σ 0).1)
     (GE.spin4 ((CtGraphs.vertexRightQ true f).g.field 1) (σ 1).1)) hS1.symm)

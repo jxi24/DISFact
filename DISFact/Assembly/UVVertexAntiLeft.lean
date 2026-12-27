@@ -151,6 +151,7 @@ theorem antiVertexLeft_loopInput (hξ : th.gaugeParam = 1) (ct : CounterTerms th
   have h9 : b.gnum 9 = .feynman := by rw [hb]; simp [Term.base]
   have hξ' : b.kin.gaugeParam = 1 := by rw [hb]; exact hξ
   have hv : b.vsub 0 = MomSub.id _ := by rw [hb]; rfl
+  have hv4 : b.vsub 4 = MomSub.id _ := by rw [hb]; rfl
   have hl : ∀ h, b.lsub h = MomSub.id _ := by rw [hb]; exact fun _ => rfl
   have hh : b.hardPlus = none := by rw [hb]; rfl
   have ho : ∀ z : {k // k ≠ u} → LF.Momentum, withHard u z 0 0 o = z ⟨o, hC.ne⟩ := fun z => by simp [withHard, hC.ne]
@@ -158,7 +159,7 @@ theorem antiVertexLeft_loopInput (hξ : th.gaugeParam = 1) (ct : CounterTerms th
   have e1 : ∀ c B : ℂ, -(c * B) = vtxCoeff 1 * c * B := fun c B => by simp only [vtxCoeff]; ring
   have e2 : ∀ c B : ℂ, 2 * (c * B) = vtxCoeff 2 * c * B := fun c B => by simp only [vtxCoeff]; ring
   have key := fun z : {k // k ≠ u} → LF.Momentum =>
-    antiVertexLeft_integral_uvLogCoeff f b hp hpdf hins hres h4 h9 hξ' hv hl hh hC' q2 q4 q5 (withHard u z 0 0) 0
+    antiVertexLeft_integral_uvLogCoeff f b hp hpdf hins hres h4 h9 hξ' hv hl hv4 hh hC' q2 q4 q5 (withHard u z 0 0) 0
   refine ⟨?_, fun j hj => ?_⟩
   · filter_upwards [ae_outer ⟨o, hC.ne⟩ a0] with z hz
     refine (integral_congr_ae (ae_of_all _ fun l => congrArg (fun ℓ => uvLogCoeff (uvBarInput _ u ℓ 0))

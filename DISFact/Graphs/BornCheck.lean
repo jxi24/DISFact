@@ -253,26 +253,6 @@ theorem born_metric_eq_pdf_after_cut {nf : ℕ} {Γ : CutGraph nf} (H : HardSpli
   have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_pos.ne'
   field_simp <;> ring
 
-/-- **[H.B1] (TODO) Born normalization check (Q-G5, Q-G8).** The integrand check uses
-[GE.E22] with the B49 cut rule. At `g_s⁰` the DIS sum is, at leading power,
-`F₂⁽⁰⁾ = x Σ_f e_f² (f_q + f_q̄)` with the bare tree-level PDFs of [H2.d3] (Q9 at lowest order,
-Q-G29 for the quark-left legs, Q-G8 for the antiquark-left legs).
-* At `g_s⁰` there is no loop other than the target legs, which are integrated in four dimensions,
-  so neither side depends on `ε` (the `d`-dependence of the tree `γ^μ K̸ γ_μ = −(d − 2)K̸` cancels
-  against the `1/(d − 2)` of the projector).
-* The limit `Q → ∞` is needed: the handbag is exact only at leading power (`K̸ → q⁻γ⁺`,
-  `k⁺ → xP⁺`), and `disGraphs nf 0` also holds graphs with both currents on different quark
-  lines of a four-leg blob, which are power suppressed.
-* B26 (lead, 2026-12-04, option (b)): the `F2` slot is the physical `F₂`, so the right side
-  carries the factor `x` (the main theorems carry it through [G.3a] `StructFn.weight`). -/
-theorem born_check {th : QCDTheory} (ren : MSbarScheme th radialDimReg)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) {x μr : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1)
-    (hμr : 0 < μr) (ε : ℂ) :
-    Tendsto (fun Q => ren.disSum T 0 .F2 x Q μr ε) atTop
-      (𝓝 ((x : ℂ) * ∑ f, ((th.charge f : ℝ) : ℂ) ^ 2 *
-        (ren.pdfBare T 0 (.quark f) μr ε x + ren.pdfBare T 0 (.antiquark f) μr ε x))) := by
-  sorry
-
 end BornCheck
 
 end DISFact

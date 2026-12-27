@@ -193,10 +193,7 @@ theorem ladderTerm_hardValueOne {th : QCDTheory} {f : Fin th.nf} {anti : Bool}
     rcases h.all i with rfl | rfl
     · exact (dif_neg h.ne).trans (if_pos rfl).symm
     · exact (dif_pos rfl).trans (if_neg h.ne.symm).symm
-  unfold hardValueOne
-  rw [show pinPlus (ladderTerm σV σH (disKin th ct T i x Q μ) R') j = none from pinPlus_dis _ rfl _,
-    hT.hard]
-  dsimp only
+  refine (hardValueOne_of_not_hasLT _ _ _ _ _ _ _ (pinPlus_dis _ rfl _) hT.hard hT.not_hasLT).trans ?_
   refine congrArg _ (funext fun lp => congrArg _ (funext fun v => funext fun ρ => ?_))
   refine (hT.termEvalDBlobAt_eq ρ η (withHard j b lp v) ε).trans ?_
   rw [hw]

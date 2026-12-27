@@ -3,6 +3,8 @@
 **Status:** B120 option (A) for both items is decided (2026-12-23) and implemented; "as defined" below means before that change. With the new definitions
 the script reproduces the textbook for `F₁` and `F₂`, quark and gluon channel, at `μ_r = μ_f` and `μ_r ≠ μ_f`.
 
+**Correction (2026-12-26):** "`Z¹` is not free" (section 1) is too strong, see B132. Plan: `plan-one-loop.md`.
+
 **Summary**
 1. `F₁`, quark channel: the region terms, the partonic side and the textbook NLO coefficient agree, finite parts included.
 2. `F₂`: [P4] fails with the definitions as they are. The partonic value needs a factor `1/z` (B120 item 1). With it everything agrees.
@@ -78,7 +80,7 @@ The last two rows differ from the textbook by exactly `B C_F ln(μ_r²/μ_f²) f
 | P4.h13.z11a–z19a | endpoint values of the `ctCurrent` and cut-line `ctQuark` graphs for every routing | proved, `HardKernelCt.lean` |
 | P4.h13.y20–y36 | the same values for every labelling: numerator without gluons, residue rules included | proved, `HardKernelCtRelabel.lean` |
 | P4.h13.y40–y57 | classification and sum of the counterterm graphs, residue [G.37.E22], order-two coefficient, `quarkKernel` | proved, `HardKernelDelta.lean`; result below |
-| P4.h13 region | `evalD (T_{T}Γ)` = weight × kernel ⊗ `f⁰` | blocked by B130 (decision needed); paper argument below; steps (a), (c) proved [P4.h13.t1–t10], `HardKernelRegion.lean` |
+| P4.h13 region | `evalD (T_{T}Γ)` = weight × kernel ⊗ `f⁰` | mostly proved, see `study-p4k2-kernel.md` sections 10–12 (#273, #274, #277, #280, #282) |
 
 ### Result of the δ sum [L]
 - One-cut graphs: `δ = e_f² (2 F_V + 2 ct(ctCurrent) − ct(ctQuark))` ([P4.h13.y54]). The residue adds `−ct(ctQuark) e_f²` ([P4.h13.y53]).
@@ -97,32 +99,6 @@ The last two rows differ from the textbook by exactly `B C_F ln(μ_r²/μ_f²) f
    `δ = e_f² (2 F_V + 2 ct(ctCurrent) − ct(ctQuark))`. Graphs with no or more than two cut lines have the value 0 by definition of [G.37.E33].
 3. `partonicDISOrderTwo` adds the residue `−ct(ctQuark f 1) e_f²` [G.37.E22]. `FR.pair` of the sum needs integrability per graph: `isPoly_real`.
 4. `quarkKernel` has no counterterm and no residue term: they cancel by [H2.w], see the result above.
-
-### Paper argument for the hard region term `T_{T}Γ` (P4.h13 region) [P], [D]; change of variables checked numerically
-**Blocked by B130:** with the evaluator as defined the claim needs a target amplitude smooth in `k⁺`. The argument below assumes the `l_T` integral is the convergent one.
-**Claim.** For the two-cut graphs of a quark target (`ladderG`, `outerLeftG`, `outerRightG`, `struckG`), `Re ε < 0`, `d = 4 − 2ε`:
-`evalD(T_{T}Γ) = w(x) (R_Γ ⊗ f⁰)(x)`, `R_Γ` the plus part of `disOneLoop` on the same graph, `f⁰` [P4.h4], `w` the weight of the Born region term.
-1. **Which formula.** The hard shape is `.one` and `hardPlus = some k`, so [GE.E29n] integrates `l⁺` by Lebesgue and `l_T` by `D.integral (2 − 2ε) 2`, at fixed blob
-   `(k⁻, k_T)`, with [GE.E29l]. No line is uncut and on shell for `Re ε < 0`, so the limit `η → 0⁺` is a pointwise one, with a majorant from the exponents in 4.
-2. **Cut conditions, both with `q̂`** ([GE.E14u], B126 (B)). `q̂⁺ = −xP⁺`, `q⁻ = Q²/(2xP⁺)`, `l` the gluon, `r = l_T²` (extra dimensions included):
-   gluon `l⁻ = r/(2l⁺)`, `l⁺ > 0`; hard cut line `p̂ = k̂ + q̂ − l`, `p̂⁻ = q⁻ − l⁻ > 0`, `k̂⁺ = l⁺ + xP⁺ + r/(2p̂⁻)`. With an exact `q` in the gluon condition the two lines
-   would have different `q`, and `l² = 0` would fail in the factors; this is the defect of B126.
-3. **Variables.** `ξ = k̂⁺/P⁺`, `u = l⁻/q⁻`, `z = x/ξ`, `s = Q²(1 − z)/z = Q²(ξ − x)/x`. Then `r = u(1 − u)s`, `l⁺ = (1 − u)s/(2q⁻)`, `p̂⁻ = (1 − u)q⁻`, so `u` is the
-   plus fraction `y` of the quark in [G.37.E30]. At fixed `l⁺`: `dr = (1 − u)s du`; at fixed `u`: `dl⁺ = (1 − u) ds/(2q⁻)`, `ds/(2q⁻) = P⁺dξ`. Hence
-   `dl⁺ r^{−ε} dr / (4 l⁺ p̂⁻) = ½ P⁺ dξ du (u(1 − u)s)^{−ε}`, the measure of `disTwoBody`. `u ∈ (0, 1)`, `ξ > x`; `ξ < 1` by the support of `Φ`.
-4. **Convergence.** The trace has at most `1/u` and `1/(1 − z)`, so the integrand is `O(u^{−1−ε} (1 − u)^{−ε} (ξ − x)^{−1−ε})`, integrable for `Re ε < 0`.
-5. **Factors.** `k̂ = (ξP⁺, 0, 0)`; the projection gives the density `(ξP̸/2) f⁰(ξ)/ξ` after `∫dk⁻ d^{2}k_T` (Born region term, `collinsTreePdf`). The hard matrix is the
-   chain of `disOneLoop` at `p̂₁ = k̂` in place of `momentum 1`: boost along the plus axis, under which `γ^ρ … γ_ρ` and the photon weights `(a, b)` are invariant.
-6. `z → 1` is `ξ → x`: `∫ dξ/ξ R_Γ(x/ξ) f⁰(ξ)` is `conv` of `⟨∫R_Γ, R_Γ, 0⟩` with `f⁰` at fixed `Re ε < 0` ([H.C2]). `limCont` removes `Re ε < 0` afterwards.
-Numerical check of 3 (`x = 0.3`, `Q² = 10`, `ε = −0.4`, a smooth test function): `0.0666207` for both sides.
-
-**Lean steps.** (a) two-cut data with a gluon that carries minus momentum: [P4.h11.v] `TwoCut` has the hard line at `p̂⁻ = q̂⁻` (gluon in the collinear part), so it does not
-apply; instead `HardTwoCut` [P4.h13.t1–t8], with `hardMapBlob` at `p̂⁻ = q̂⁻ + c l⁻` and factor `π/|p̂⁻|`. Open here: the instances for the four graphs, every labelling. (b) `D.integral (2 − 2ε) 2` of a function of `|v|² + ρ²` is the radial integral with no parallel
-direction. [P0.I3] `splitDR_isotropic` covers only `|v|^{2j}(|v|² + μ)^{−c}`; here the integrand is a general function with bounded support in `r` (`p̂⁻ > 0`),
-and `radialDimReg` gives 0 if the amplitude is only Hölder: B130. (c) the change of variables 3: `integral_plus_transverse`
-[P4.h13.t10] with [P4.h13.t9]; `w = (ξ − x)P⁺`. (d) numerators: the [P4.h13.e–m] traces at `k̂ = ξp`, before the contraction with the target. (e) `∫dk⁻d²k_T` to `f⁰` as in
-the Born region term. (f) one-cut graphs: `ctCurrent` [R.15a.3.p2.v124a, b] and `ctStruck` [R.15a.3.p3.s117] have closed region values for every `ε`; the vertices need [LF.20] as in
-[P4.h13.u9] at `k̂`.
 
 ### Real emission, graph by graph (coefficients of the photon weights `(a, b)` [GE.E23b], `y` = plus fraction of the quark)
 | Graph (`outer m s` of [P4.h10.a.d6]) | `a` | `b` |

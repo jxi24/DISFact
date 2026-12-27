@@ -244,13 +244,6 @@ variable (t : Term Γ) (R' : MomentumRouting Γ) (L L' : FullLoop Γ) (lsq : ℝ
   (hv : ∀ h, t.vertexMom h L = ({ t with route := R' } : Term Γ).vertexMom h L')
 include hp
 
-/-- **[R.15a.3.E.h2q12a] Gluon terms depend on the routing only through line momenta:** at
-zero regulated direction, equal propagator momenta give equal [GE.E23a] terms. -/
-theorem gluonTermsD_route (η : ℝ) (h : Fin Γ.g.nH) :
-    gluonTermsD t ⟨0, L, lsq, ex⟩ η h =
-      gluonTermsD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η h := by
-  simp only [gluonTermsD, sqD, momLine, ltCoeff_dir_zero', hp]
-
 /-- **[R.15a.3.E.h2q12b]** The eikonal plus component [GE.E32d] at equal propagator momenta. -/
 theorem eikPropagatorPlus_route (h : Fin Γ.g.nH) :
     eikPropagatorPlus t ⟨0, L, lsq, ex⟩ h =
@@ -258,6 +251,15 @@ theorem eikPropagatorPlus_route (h : Fin Γ.g.nH) :
   simp only [eikPropagatorPlus, eikPlusAt, hp]
 
 include hv
+
+/-- **[R.15a.3.E.h2q12a] Gluon terms depend on the routing only through line and vertex momenta:** a
+K-marked hard end reads the vertex momentum (B133 (A)). -/
+theorem gluonTermsD_route_vtx (η : ℝ) (h : Fin Γ.g.nH) :
+    gluonTermsD t ⟨0, L, lsq, ex⟩ η h =
+      gluonTermsD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η h := by
+  have h0 : ∀ (u : Term Γ) (e : Fin Γ.g.nH), vtxLtCoeff u 0 e = 0 := fun u e => by
+    simp [vtxLtCoeff]
+  simp only [gluonTermsD, sqD, momLine, vtxLine, vtxLineRev, ltCoeff_dir_zero', h0, hp, hv]
 
 /-- **[R.15a.3.E.h2q12c]** The flat-line elements [GE.E24d] at equal propagator and vertex
 momenta (zero regulated direction). -/
@@ -283,7 +285,7 @@ theorem multiChainAmpD_route (η : ℝ) (d : ℂ) (hss : List (List (Fin Γ.g.nH
     multiChainAmpD t ⟨0, L, lsq, ex⟩ η d hss σ =
       multiChainAmpD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η d hss σ := by
   simp only [multiChainAmpD, chainMatMD, chainLineD, chainElemsD_route t R' L L' lsq ex hp hv,
-    gluonTermsD_route t R' L L' lsq ex hp]
+    gluonTermsD_route_vtx t R' L L' lsq ex hp hv]
   rfl
 
 /-- **[R.15a.3.E.h2q12f]** The chain matrix [GE.E24l] at equal momenta. -/
@@ -292,7 +294,7 @@ theorem chainMatTD_route (η : ℝ) (d : ℂ) (pm : PhotonMode) (hs : List (Fin 
     chainMatTD t ⟨0, L, lsq, ex⟩ η d pm hs μT =
       chainMatTD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η d pm hs μT := by
   unfold chainMatTD
-  simp_rw [gluonTermsD_route t R' L L' lsq ex hp, chainLineD_route t R' L L' lsq ex hp hv]
+  simp_rw [gluonTermsD_route_vtx t R' L L' lsq ex hp hv, chainLineD_route t R' L L' lsq ex hp hv]
   rfl
 
 /-- **[R.15a.3.E.h2q12g]** The PDF flat line [GE.E32] at equal momenta. -/
@@ -307,7 +309,7 @@ theorem pdfMatD_route (η : ℝ) (d : ℂ) (hs₁ hs₂ : List (Fin Γ.g.nH)) (s
     pdfMatD t ⟨0, L, lsq, ex⟩ η d hs₁ hs₂ s =
       pdfMatD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η d hs₁ hs₂ s := by
   unfold pdfMatD
-  simp_rw [gluonTermsD_route t R' L L' lsq ex hp, pdfLineD_route t R' L L' lsq ex hp hv]
+  simp_rw [gluonTermsD_route_vtx t R' L L' lsq ex hp hv, pdfLineD_route t R' L L' lsq ex hp hv]
   rfl
 
 /-- **[R.15a.3.E.h2q12i]** The three-leg-target PDF chain matrix at equal momenta. -/
@@ -316,7 +318,7 @@ theorem pdfTargetMatD_route (η : ℝ) (d : ℂ) (hs₁ hs₂ : List (Fin Γ.g.n
     pdfTargetMatD t ⟨0, L, lsq, ex⟩ η d hs₁ hs₂ s μT =
       pdfTargetMatD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η d hs₁ hs₂ s μT := by
   unfold pdfTargetMatD
-  simp_rw [gluonTermsD_route t R' L L' lsq ex hp, pdfLineD_route t R' L L' lsq ex hp hv]
+  simp_rw [gluonTermsD_route_vtx t R' L L' lsq ex hp hv, pdfLineD_route t R' L L' lsq ex hp hv]
   rfl
 
 end RouteCongr

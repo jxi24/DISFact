@@ -248,14 +248,15 @@ set_option maxHeartbeats 1600000 in
 projection `.quark 2 1` and the single K-gluon term `(c, n̸, −k̸)` at `4`, in terms of the scalar
 [R.15a.3.p3.h5zz17]. [R.15a.3.p3.h5zz14] without the membership hypotheses; the second term is
 included, since a nested
-term keeps the first projection ([RG.11.d7]). -/
-theorem vertexLeft_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+term keeps the first projection ([RG.11.d7]). Here with any coefficient `x`
+of `l̸_T` at the K-marked end (B133 (A)). -/
+theorem vertexLeft_preIntegrandD_pair_lin (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (hp : t.pairProj = [.quark 2 1]) (hpdf : t.kin.pdf = none)
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC) (x : ℂ)
     (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h5 : GE.ltCoeff t.factorTerm H.dir 5 = 0) (h7 : GE.ltCoeff t.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t.factorTerm H 4 k)))]) :
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])]))]) :
     GE.preIntegrandD t H η d = vertexLeftPref f *
       ∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
         GE.colorFactorD t.factorTerm σ * GE.targetFactor t σ H.loops 0 *
@@ -281,17 +282,40 @@ theorem vertexLeft_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.ver
   refine congrArg _ (Finset.sum_congr rfl fun σ _ => ?_)
   rw [show (![3, 10, 6, 0, 9, 8, 2, 11, 5, 4, 1, 7] : Fin 12 → Fin 12) 10 = 1 from rfl]
   rw [vertexLeft_chs f t.factorTerm H η _ hg]
-  simp only [List.all_cons, List.all_nil, vertexLeft_labelsPaired_T1V f t.factorTerm H η _ c k
+  simp only [List.all_cons, List.all_nil, vertexLeft_labelsPaired_T1V_lin f t.factorTerm H η _ c k x
     hins hres h5 h7,
     Bool.and_true, if_true, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
     List.sum_cons, List.sum_nil, add_zero]
   rw [vertexLeft_pairNestAmpD, vertexLeft_pairNestAmpD,
-    vertexLeft_hard_T1V f t.factorTerm H η d c k hins hres h5 h7,
-    vertexLeft_hard_T1V_momenta f t.factorTerm H η d c k hins hres h5 h7,
+    vertexLeft_hard_T1V_lin f t.factorTerm H η d c k x hins hres h5 h7,
+    vertexLeft_hard_T1V_momenta_lin f t.factorTerm H η d c k x hins hres h5 h7,
     vertexLeft_outer f t.factorTerm H η d .metric c _ hins hres,
     vertexLeft_outer f t.factorTerm H η d .momenta c _ hins hres]
   simp only [vertexLeftS1, Matrix.smul_apply, smul_eq_mul,
     show t.factorTerm.kin.Q = t.kin.Q from rfl, show t.factorTerm.kin.i = t.kin.i from rfl]
   ring
+
+/-- **[R.15a.3.p2.v95k] The pre-integrand of `T_{0,3} b` and of `T_{0} T_{0,3} b`** on
+`vertexLeft`: any term with the
+projection `.quark 2 1` and the single K-gluon term `(c, n̸, −k̸)` at `4`, in terms of the scalar
+[R.15a.3.p3.h5zz17]. [R.15a.3.p3.h5zz14] without the membership hypotheses; the second term is
+included, since a nested
+term keeps the first projection ([RG.11.d7]). -/
+theorem vertexLeft_preIntegrandD_pair (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (hp : t.pairProj = [.quark 2 1]) (hpdf : t.kin.pdf = none)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC)
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
+    (h5 : GE.ltCoeff t.factorTerm H.dir 5 = 0) (h7 : GE.ltCoeff t.factorTerm H.dir 7 = 0)
+    (hg : GE.gluonTermsD t.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t.factorTerm H 4 k)))]) :
+    GE.preIntegrandD t H η d = vertexLeftPref f *
+      ∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+        GE.colorFactorD t.factorTerm σ * GE.targetFactor t σ H.loops 0 *
+          (vertexLeftS1 f t.factorTerm H η d c k
+              (GE.photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.kin.Q t.kin.i) *
+            DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) :=
+  vertexLeft_preIntegrandD_pair_lin f t hp hpdf H η d c k (GE.ltCoeff t.factorTerm H.dir 4) hins hres h5 h7 hg
 
 end DISFact

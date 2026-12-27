@@ -182,12 +182,17 @@ def cutWilson (h : Fin Γ.g.nH) : Bool :=
 theorem cutWilson_iff (h : Fin Γ.g.nH) : cutWilson Γ h = true ↔ Γ.IsCutEikonal h := by
   simp [cutWilson, isCut, CutGraph.IsCutEikonal, CutGraph.IsCut, and_assoc]
 
-/-- **[GE.7.w5]** The two ends of a Wilson-line propagator agree on its cut status. -/
-theorem cutWilson_pair (hwf : Γ.g.WellFormed) (h : Fin Γ.g.nH) :
+/-- **[GE.7.w5]** Both ends have the same cut status by field duality. -/
+theorem cutWilson_pair_of_dual (dual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual) (h : Fin Γ.g.nH) :
     cutWilson Γ (Γ.g.pair h) = cutWilson Γ h := by
   apply Bool.eq_iff_iff.mpr
-  simp only [cutWilson_iff, CutGraph.IsCutEikonal, CutGraph.IsCut, Γ.g.pair_invol, hwf.dual]
+  simp only [cutWilson_iff, CutGraph.IsCutEikonal, CutGraph.IsCut, Γ.g.pair_invol, dual]
   cases Γ.g.field h <;> simp [FieldKind.dual] <;> tauto
+
+/-- **[GE.7.w5]** The two ends of a Wilson-line propagator agree on its cut status. -/
+theorem cutWilson_pair (hwf : Γ.g.WellFormed) (h : Fin Γ.g.nH) :
+    cutWilson Γ (Γ.g.pair h) = cutWilson Γ h :=
+  cutWilson_pair_of_dual Γ hwf.dual h
 
 /-- **[GE.7a7]** The graph has a cut Wilson line. -/
 def hasCutWilson : Bool :=
@@ -994,8 +999,8 @@ theorem isTree_of_inv (F : VisMap Γ) (hI : BfsInv Γ F)
   rw [hx]
   cases x <;> simp
 
-/-- **[GE.7q.h47]** The spanning-tree search [GE.7b''] gives a spanning tree. -/
-theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+/-- **[GE.7q.h47]** Connectivity suffices for the spanning-tree search. -/
+theorem up_isTree_of_connected (connected : Γ.g.Connected) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
     IsTree Γ (up Γ) r := by
   have h1 : BfsInv Γ (bfsSeed Γ) := by
     unfold bfsSeed quarkSeed
@@ -1012,14 +1017,24 @@ theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot 
         unfold quarkSeed; rwa [bfsFrom_mono _ _ _ r hroot]
       rwa [bfsFrom_mono _ _ _ r hq]
   exact isTree_of_inv _ (bfsFrom_inv _ _ h1 Γ.g.nV)
-    (bfsFrom_all _ (fun _ => rfl) hwf.connected _ r hr1) r hr
+    (bfsFrom_all _ (fun _ => rfl) connected _ r hr1) r hr
 
-/-- **[GE.7q.h48]** With nothing avoided, the `q` search [GE.7c'] gives a spanning tree. -/
-theorem qUp_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+/-- **[GE.7q.h47]** The spanning-tree search [GE.7b''] gives a spanning tree. -/
+theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+    IsTree Γ (up Γ) r :=
+  up_isTree_of_connected (Γ := Γ) hwf.connected r hr
+
+/-- **[GE.7q.h48]** Connectivity suffices for the unrestricted source search. -/
+theorem qUp_isTree_of_connected (connected : Γ.g.Connected) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
     IsTree Γ (qUp Γ ∅) r := by
   have hr1 : rootInit Γ r ≠ none := by simp [rootInit, (hr r).mpr rfl]
   exact isTree_of_inv _ (bfsFrom_inv _ _ rootInit_inv Γ.g.nV)
-    (bfsFrom_all _ (fun _ => by simp) hwf.connected _ r hr1) r hr
+    (bfsFrom_all _ (fun _ => by simp) connected _ r hr1) r hr
+
+/-- **[GE.7q.h48]** With nothing avoided, the `q` search [GE.7c'] gives a spanning tree. -/
+theorem qUp_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+    IsTree Γ (qUp Γ ∅) r :=
+  qUp_isTree_of_connected (Γ := Γ) hwf.connected r hr
 
 /-- **[GE.7q.h49]** `qTreePath` [GE.7c'''] is the generic tree path of the `q` search. -/
 theorem qTreePath_eq (S : Finset (Fin Γ.g.nV)) (n : ℕ) (u : Fin Γ.g.nV) :
@@ -1077,12 +1092,12 @@ theorem chordCoeff_tree (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.n
   · intro e; rw [e] at hm; have := (chords_spec _ hm).2; rw [isTree_pair, ht] at this; cases this
   · intro e; rw [e] at hm; have := (chords_spec _ hm).2; rw [ht] at this; cases this
 
-/-- **[GE.7q.h56]** Chord coefficients are antisymmetric under `pair`. -/
-theorem chordCoeff_pair (hwf : Γ.g.WellFormed) (hlen : (chords Γ).length = Γ.g.loops)
+/-- **[GE.7q.h56]** Chord antisymmetry only needs distinct ends. -/
+theorem chordCoeff_pair_of_pair (noExt : ∀ h, Γ.g.pair h ≠ h) (hlen : (chords Γ).length = Γ.g.loops)
     (h : Fin Γ.g.nH) (j : Fin Γ.g.loops) : chordCoeff hlen (Γ.g.pair h) j = -chordCoeff hlen h j := by
   unfold chordCoeff
   rw [Γ.g.pair_invol]
-  have hne := hwf.no_external h
+  have hne := noExt h
   generalize (chords Γ).get ⟨j, by rw [hlen]; exact j.isLt⟩ = c
   by_cases h1 : c = h
   · subst h1
@@ -1091,6 +1106,11 @@ theorem chordCoeff_pair (hwf : Γ.g.WellFormed) (hlen : (chords Γ).length = Γ.
   · by_cases h2 : c = Γ.g.pair h
     · simp [h2, hne]
     · simp [h1, h2]
+
+/-- **[GE.7q.h56]** Chord coefficients are antisymmetric under `pair`. -/
+theorem chordCoeff_pair (hwf : Γ.g.WellFormed) (hlen : (chords Γ).length = Γ.g.loops)
+    (h : Fin Γ.g.nH) (j : Fin Γ.g.loops) : chordCoeff hlen (Γ.g.pair h) j = -chordCoeff hlen h j :=
+  chordCoeff_pair_of_pair (Γ := Γ) hwf.no_external hlen h j
 
 /-- **[GE.7q.h57]** The loop coefficients are the tree flow of the chord sources plus the chord
 coefficients. -/
@@ -1122,8 +1142,8 @@ theorem sum_halfEdgesAt (f : Fin Γ.g.nH → ℤ) : ∑ u, ∑ h ∈ Γ.g.halfEd
 
 /-! ### Counting the chords -/
 
-/-- **[GE.7q.h60]** Each line has exactly one smaller half-edge, so there are `nH/2` of them. -/
-theorem card_lt_pair (hwf : Γ.g.WellFormed) :
+/-- **[GE.7q.h60]** Count representatives when pairing has no fixed points. -/
+theorem card_lt_pair_of_pair (noExt : ∀ h, Γ.g.pair h ≠ h) :
     (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h).card * 2 = Γ.g.nH := by
   set A := univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h
   set B := univ.filter fun h : Fin Γ.g.nH => Γ.g.pair h < h
@@ -1145,13 +1165,18 @@ theorem card_lt_pair (hwf : Γ.g.WellFormed) :
   have hunion : A ∪ B = univ := by
     ext h
     simp only [A, B, mem_union, mem_filter, mem_univ, true_and, iff_true]
-    exact lt_or_gt_of_ne (fun e => hwf.no_external h e.symm)
+    exact lt_or_gt_of_ne (fun e => noExt h e.symm)
   have := Finset.card_union_of_disjoint hdisj
   rw [hunion, card_univ, Fintype.card_fin] at this
   omega
 
-/-- **[GE.7q.h61]** The tree has `nV − 1` lines. -/
-theorem card_tree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hT : IsTree Γ (up Γ) r) :
+/-- **[GE.7q.h60]** Each line has exactly one smaller half-edge, so there are `nH/2` of them. -/
+theorem card_lt_pair (hwf : Γ.g.WellFormed) :
+    (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h).card * 2 = Γ.g.nH :=
+  card_lt_pair_of_pair (Γ := Γ) hwf.no_external
+
+/-- **[GE.7q.h61]** Count tree edges with distinct ends. -/
+theorem card_tree_of_pair (noExt : ∀ h, Γ.g.pair h ≠ h) (r : Fin Γ.g.nV) (hT : IsTree Γ (up Γ) r) :
     (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ isTree Γ h = true).card = Γ.g.nV - 1 := by
   have hnr : (univ.filter fun v : Fin Γ.g.nV => v ≠ r).card = Γ.g.nV - 1 := by
     rw [Finset.filter_ne' univ r, card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]
@@ -1196,7 +1221,7 @@ theorem card_tree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hT : IsTree Γ (up 
     simp only [mem_filter, mem_univ, true_and] at hv
     obtain ⟨e, he⟩ := Option.ne_none_iff_exists'.mp (fun x => hv ((hT.none_iff v).mp x))
     have hve := hT.vtx_up v e he
-    rcases lt_or_gt_of_ne (fun x => hwf.no_external e x.symm) with hlt | hlt
+    rcases lt_or_gt_of_ne (fun x => noExt e x.symm) with hlt | hlt
     · refine ⟨e, ?_, ?_⟩
       · simp only [mem_filter, mem_univ, true_and, htree]
         exact ⟨hlt, Or.inl (by rw [hve]; exact he)⟩
@@ -1207,16 +1232,21 @@ theorem card_tree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hT : IsTree Γ (up 
       · have := hT.nocycle v e he
         simp only [this, ↓reduceIte, Γ.g.pair_invol, hve]
 
-/-- **[GE.7q.h62]** There are `nH/2 + 1 − nV = loops` chords. -/
-theorem chords_length (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (r : Fin Γ.g.nV)
+/-- **[GE.7q.h61]** The tree has `nV − 1` lines. -/
+theorem card_tree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hT : IsTree Γ (up Γ) r) :
+    (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ isTree Γ h = true).card = Γ.g.nV - 1 :=
+  card_tree_of_pair (Γ := Γ) hwf.no_external r hT
+
+/-- **[GE.7q.h62]** Count chords without a vertex signature assumption. -/
+theorem chords_length_of_pair (noExt : ∀ h, Γ.g.pair h ≠ h) (hV : 0 < Γ.g.nV) (r : Fin Γ.g.nV)
     (hT : IsTree Γ (up Γ) r) : (chords Γ).length = Γ.g.loops := by
   have hc : (chords Γ).length =
       (univ.filter fun h : Fin Γ.g.nH => (decide (h < Γ.g.pair h) && !isTree Γ h) = true).card := by
     rfl
   have hsplit := Finset.card_filter_add_card_filter_not
     (s := univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h) (fun h => isTree Γ h = true)
-  rw [Finset.filter_filter, Finset.filter_filter, card_tree hwf r hT] at hsplit
-  have h2 := card_lt_pair hwf
+  rw [Finset.filter_filter, Finset.filter_filter, card_tree_of_pair (Γ := Γ) noExt r hT] at hsplit
+  have h2 := card_lt_pair_of_pair (Γ := Γ) noExt
   have heq : (univ.filter fun h : Fin Γ.g.nH => (decide (h < Γ.g.pair h) && !isTree Γ h) = true) =
       univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ ¬isTree Γ h = true := by
     apply Finset.filter_congr; intro h _; simp
@@ -1224,21 +1254,27 @@ theorem chords_length (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (r : Fin Γ.g.n
   unfold FGraph.loops
   omega
 
+/-- **[GE.7q.h62]** There are `nH/2 + 1 − nV = loops` chords. -/
+theorem chords_length (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (r : Fin Γ.g.nV)
+    (hT : IsTree Γ (up Γ) r) : (chords Γ).length = Γ.g.loops :=
+  chords_length_of_pair (Γ := Γ) hwf.no_external hV r hT
+
 /-! ### The checks -/
 
-/-- **[GE.7q.h63]** The canonical candidate passes its checks [GE.7o] with nothing avoided. -/
-theorem checks_empty (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSource Γ v = 0)
+/-- **[GE.7q.h63]** Connectivity and distinct line ends suffice for the routing checks. -/
+theorem checks_empty_of_incidence (connected : Γ.g.Connected)
+    (noExt : ∀ h, Γ.g.pair h ≠ h) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSource Γ v = 0)
     (hlen : (chords Γ).length = Γ.g.loops) : Checks ∅ hlen := by
   obtain ⟨r, hr⟩ := root_exists (Γ := Γ) hV
-  have hT := up_isTree hwf r hr
-  have hQ := qUp_isTree hwf r hr
+  have hT := up_isTree_of_connected (Γ := Γ) connected r hr
+  have hQ := qUp_isTree_of_connected (Γ := Γ) connected r hr
   have hsrc : ∀ j, ∑ u, chordSrc hlen j u = 0 := by
     intro j
     simp only [chordSrc, Finset.sum_neg_distrib, sum_halfEdgesAt, neg_eq_zero]
-    exact sum_pair_antisymm _ (fun h => chordCoeff_pair hwf hlen h j)
+    exact sum_pair_antisymm _ (fun h => chordCoeff_pair_of_pair (Γ := Γ) noExt hlen h j)
   refine ⟨fun h => ?_, fun h => ?_, fun v => ?_, fun v => ?_, fun j => ?_⟩
   · funext j
-    rw [Pi.neg_apply, loopCoeff_eq, loopCoeff_eq, hT.tc_pair, chordCoeff_pair hwf]
+    rw [Pi.neg_apply, loopCoeff_eq, loopCoeff_eq, hT.tc_pair, chordCoeff_pair_of_pair (Γ := Γ) noExt]
     ring
   · rw [qCoeff_eq, qCoeff_eq, hQ.tc_pair]
   · funext j
@@ -1274,6 +1310,11 @@ theorem checks_empty (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSo
         exact absurd (lt_trans this ‹_›) (lt_irrefl _)
       · intro e
         exact hkj (Fin.ext (by simpa using (hnd.get_inj_iff).mp e))
+
+/-- **[GE.7q.h63]** The canonical candidate passes its checks [GE.7o] with nothing avoided. -/
+theorem checks_empty (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSource Γ v = 0)
+    (hlen : (chords Γ).length = Γ.g.loops) : Checks ∅ hlen :=
+  checks_empty_of_incidence (Γ := Γ) hwf.connected hwf.no_external hV hq hlen
 
 end Canon
 
@@ -1817,11 +1858,11 @@ def evColor : FieldKind nf → Type
   | .eikonal => Fin 3
   | f => f.colorIdx
 
-/-- **[GE.E1e]** -/
+/-- **[GE.E1e]** Evaluator colour labels form a finite type for each field. -/
 instance evColorFintype (f : FieldKind nf) : Fintype (evColor f) := by
   cases f <;> unfold evColor <;> infer_instance
 
-/-- **[GE.E1f]** -/
+/-- **[GE.E1f]** Equality of evaluator colour labels is decidable. -/
 instance evColorDecEq (f : FieldKind nf) : DecidableEq (evColor f) := by
   cases f <;> unfold evColor <;> infer_instance
 
@@ -2338,7 +2379,11 @@ Unmarked virtual line: the covariant propagator `−i (g − (1 − ξ) k_μ k_�
 Old → new (B89 option (A), project lead 2026-12-22):
 `gluonPropNum g left ξ (cvec k) (basisSlot μ) (basisSlot ν) / den` (gauge term `k^μ k^ν/k²`, no iη) →
 `sideConj left (−i) * (g (basisSlot μ) (basisSlot ν) − (1 − ξ) * (cvec k μ * cvec k ν) / den) / den`
-(covariant components, B31 (a); iη in the gauge term, B86). Unchanged at `ξ = 1`. -/
+(covariant components, B31 (a); iη in the gauge term, B86). Unchanged at `ξ = 1`.
+Old → new (B133 (A), project lead 2026-12-26): on a line with a K-gluon mark at the half-edge `hH`, the
+momentum in `k^μ n^ν/(n·k)` is `t.vertexMom hH ℓ` [GE.12b], the momentum the hard vertex sees, as in
+[GE.E24m]; old: `t.propMom` of the line (`−k` with `k = t.propMom h ℓ` for a mark at `pair h`). The
+propagator denominator stays on `t.propMom`. Equal where both see the same momentum [GE.E10b.h1]. -/
 noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h : Fin Γ.g.nH)
     (μ ν : Fin 4) : ℂ :=
   let h' := Γ.g.pair h
@@ -2346,28 +2391,77 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
   let cut : Bool := Canon.isCut Γ h
   let left : Bool := Γ.side (Γ.g.vtx h)
   let k : LC := t.propMom h ℓ
+  let kH : LC := t.vertexMom h ℓ
+  let kH' : LC := t.vertexMom h' ℓ
   if tgt then (if μ = ν then 1 else 0)
   else if cut then
     match t.gnum h, t.gnum h' with
-    | .kGluon, _ => -((cvec k μ * cvec wilsonDir ν) / (LC.dot wilsonDir k : ℂ))
+    | .kGluon, _ => -((cvec kH μ * cvec wilsonDir ν) / (LC.dot wilsonDir kH : ℂ))
     | _, .kGluon =>
-      -((cvec wilsonDir μ * cvec (lcNeg k) ν) / (LC.dot wilsonDir (lcNeg k) : ℂ))
+      -((cvec wilsonDir μ * cvec kH' ν) / (LC.dot wilsonDir kH' : ℂ))
     | _, _ => if μ = ν then -DiracModel4.η μ else 0
   else
     let den := Model.SM.feynmanDenom left (LC.dot k k : ℂ) η
     let n : LC := wilsonDir
     match t.gnum h, t.gnum h' with
     | .kGluon, _ =>
-      Chain.sideConj left (-Complex.I) * ((cvec k μ * cvec n ν) / (LC.dot n k : ℂ)) / den
+      Chain.sideConj left (-Complex.I) * ((cvec kH μ * cvec n ν) / (LC.dot n kH : ℂ)) / den
     | _, .kGluon =>
-      Chain.sideConj left (-Complex.I) * ((cvec n μ * cvec (lcNeg k) ν) / (LC.dot n (lcNeg k) : ℂ)) /
-        den
+      Chain.sideConj left (-Complex.I) * ((cvec n μ * cvec kH' ν) / (LC.dot n kH' : ℂ)) / den
     | .transverse, _ | _, .transverse =>
       Chain.sideConj left (-Complex.I) * (if μ = ν ∧ (μ = 1 ∨ μ = 2) then -1 else 0) / den
     | _, _ =>
       Chain.sideConj left (-Complex.I) *
         (DiracModel4.g (Chain.basisSlot μ) (Chain.basisSlot ν) -
           (1 - (t.kin.gaugeParam : ℂ)) * (cvec k μ * cvec k ν) / den) / den
+
+/-- **[GE.E10b.h0]** The momentum of the reversed half-edge is the negative one. -/
+theorem lineMomentum_rev (R : MomentumRouting Γ) (q : LC) (h : Fin Γ.g.nH) (ℓ : FullLoop Γ) :
+    lineMomentum R q (Γ.g.pair h) ℓ = lcNeg (lineMomentum R q h ℓ) := by
+  simp only [lineMomentum, lcAdd, zlin, lcZsmul, lcNeg, R.pair_loop, R.pair_q, Pi.neg_apply,
+    Int.cast_neg, neg_mul, neg_smul, Finset.sum_neg_distrib, neg_add]
+
+/-- **[GE.E10b.h0]** The hard end at `pair h` sees minus the propagator momentum of `h` where the
+substitutions of the vertex and of the line agree. -/
+theorem Term.vertexMom_rev_eq (t : Term Γ) (h : Fin Γ.g.nH)
+    (hv : t.vsub (Γ.g.vtx (Γ.g.pair h)) = t.lsub h) (ℓ : FullLoop Γ) :
+    t.vertexMom (Γ.g.pair h) ℓ = lcNeg (t.propMom h ℓ) := by
+  simp only [Term.vertexMom, Term.propMom, hv, lineMomentum_rev]
+
+/-- **[GE.E10b.h1]** Where each K-marked end sees the momentum of the line, the gluon numerator
+[GE.E10b] is the one before B133 (A), with `t.propMom` in all places. -/
+theorem gluonLineNum_eq_propMom (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h : Fin Γ.g.nH)
+    (hv : t.gnum h = .kGluon → t.vsub (Γ.g.vtx h) = t.lsub h)
+    (hv' : t.gnum (Γ.g.pair h) = .kGluon → t.vsub (Γ.g.vtx (Γ.g.pair h)) = t.lsub h)
+    (μ ν : Fin 4) :
+    gluonLineNum t ℓ η h μ ν =
+      let k : LC := t.propMom h ℓ
+      let left : Bool := Γ.side (Γ.g.vtx h)
+      let s : ℂ := Chain.sideConj left (-Complex.I)
+      let den := Model.SM.feynmanDenom left (LC.dot k k : ℂ) η
+      if Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target then
+        (if μ = ν then 1 else 0)
+      else if Canon.isCut Γ h then
+        match t.gnum h, t.gnum (Γ.g.pair h) with
+        | .kGluon, _ => -((cvec k μ * cvec wilsonDir ν) / (LC.dot wilsonDir k : ℂ))
+        | _, .kGluon =>
+          -((cvec wilsonDir μ * cvec (lcNeg k) ν) / (LC.dot wilsonDir (lcNeg k) : ℂ))
+        | _, _ => if μ = ν then -DiracModel4.η μ else 0
+      else
+        match t.gnum h, t.gnum (Γ.g.pair h) with
+        | .kGluon, _ => s * ((cvec k μ * cvec wilsonDir ν) / (LC.dot wilsonDir k : ℂ)) / den
+        | _, .kGluon =>
+          s * ((cvec wilsonDir μ * cvec (lcNeg k) ν) / (LC.dot wilsonDir (lcNeg k) : ℂ)) / den
+        | .transverse, _ | _, .transverse =>
+          s * (if μ = ν ∧ (μ = 1 ∨ μ = 2) then -1 else 0) / den
+        | _, _ => s * (DiracModel4.g (Chain.basisSlot μ) (Chain.basisSlot ν) -
+            (1 - (t.kin.gaugeParam : ℂ)) * (cvec k μ * cvec k ν) / den) / den := by
+  have e := fun hg => t.vertexMom_eq_propMom h (hv hg) ℓ
+  have e' := fun hg => t.vertexMom_rev_eq h (hv' hg) ℓ
+  unfold gluonLineNum
+  rcases h1 : t.gnum h <;> rcases h2 : t.gnum (Γ.g.pair h) <;>
+    simp only [h1, h2, reduceCtorEq, false_implies, true_implies] at e e' <;>
+    simp only [h1, h2, e, e']
 
 /-- **[GE.E32d]** The operator-side half-edge of a Wilson-line segment. -/
 def eikNearEnd (h : Fin Γ.g.nH) : Fin Γ.g.nH := if eikNear h then h else Γ.g.pair h
@@ -2517,11 +2611,11 @@ cut of their other end. -/
 def tLegs (vT : Fin Γ.g.nV) : List (FieldKind nf × Bool) :=
   (hList Γ vT).map fun h => (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))
 
-/-- **[GE.E11b]** -/
+/-- **[GE.E11b]** The target leg list has one entry per incident half-edge. -/
 theorem tLegs_length (vT : Fin Γ.g.nV) : (tLegs vT).length = (hList Γ vT).length :=
   List.length_map _
 
-/-- **[GE.E11c]** -/
+/-- **[GE.E11c]** Each target leg carries the field of the corresponding half-edge. -/
 theorem tLegs_get (vT : Fin Γ.g.nV) (j : Fin (tLegs vT).length) :
     ((tLegs vT).get j).1 = Γ.g.field ((hList Γ vT).get (Fin.cast (tLegs_length vT) j)) := by
   obtain ⟨j, hj⟩ := j
@@ -3589,6 +3683,35 @@ noncomputable def momLine (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) (v 
     List (Chain.FTerm (Fin 4 → ℂ)) :=
   [(1, [Chain.Atom.vec (cvec v)]), (ltCoeff t H.dir h, [Chain.Atom.lT])]
 
+/-- **[GE.E21e] Coefficient of the regulated transverse momentum at a vertex:** [GE.E21a] for the
+momentum [GE.12b] that the vertex at `vtx h` sees on its half-edge `h`. It is `0` when the vertex
+momentum has no transverse part, e.g. for the collinear projection [RG.11.d5] (B133 (A), project lead
+2026-12-26). -/
+noncomputable def vtxLtCoeff (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH) : ℂ :=
+  let e : FullLoop Γ := fun k => ⟨0, 0, ((dir k : ℤ) : ℝ) • EuclideanSpace.single 0 1⟩
+  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
+  (((t.vertexMom h e).perp 0 - (t.vertexMom h z).perp 0 : ℝ) : ℂ)
+
+/-- **[GE.E21e]** The two regulated coefficients agree where the vertex and the line have the same
+momentum substitution. -/
+theorem vtxLtCoeff_eq_ltCoeff (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH)
+    (hv : t.vsub (Γ.g.vtx h) = t.lsub h) : vtxLtCoeff t dir h = ltCoeff t dir h := by
+  simp only [vtxLtCoeff, ltCoeff, Term.vertexMom_eq_propMom t h hv]
+
+/-- **[GE.E21f] Slashed vertex momentum as a flat line:** `k̸ + c l̸_T` with `k = t.vertexMom h` [GE.12b]
+and `c` its regulated coefficient [GE.E21e] (B133 (A), project lead 2026-12-26). -/
+noncomputable def vtxLine (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  [(1, [Chain.Atom.vec (cvec (t.vertexMom h H.loops))]), (vtxLtCoeff t H.dir h, [Chain.Atom.lT])]
+
+/-- **[GE.E21f] The same slash written as `−(−k̸ − c l̸_T)`** (`k`, `c` as in `vtxLine`). A K-gluon mark
+at the far end `pair h` of the representative `h` uses this form, so that the flat line is literally
+that of `−k̸` with `k` the momentum of `h` when nothing is projected (B133 (A)). -/
+noncomputable def vtxLineRev (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  fsmul (-1) [(1, [Chain.Atom.vec (cvec (lcNeg (t.vertexMom h H.loops)))]),
+    (-vtxLtCoeff t H.dir h, [Chain.Atom.lT])]
+
 /-- **[GE.E21c] Squared momentum** of the line of `h` in `d` dimensions:
 `p_phys² + c² l_reg²`. -/
 noncomputable def sqD (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) : ℂ :=
@@ -3649,7 +3772,12 @@ inductive GEnd
 * transverse: `s · g_T^{μν}` with `g_T = g − n n̄ − n̄ n` (`n = (0, 1, 0_T)`, `n̄ = (1, 0, 0_T)`);
 * Feynman or covariant: `s · (g^{μν} − (1 − ξ) k^μ k^ν/(k² ± iη))` (`gluonPropNum`); iη in the
   gauge term too (project lead 2026-12-21, B86; old: `−(1 − ξ) k^μ k^ν/k²` with `sqD`, no iη, so the
-  `l⁻` integrand had a non-integrable real-axis pole at `ξ ≠ 1`). -/
+  `l⁻` integrand had a non-integrable real-axis pole at `ξ ≠ 1`).
+* Old → new (B133 (A), project lead 2026-12-26): with a K-gluon mark at the half-edge `hH`, the
+  slash and `n·k` take `t.vertexMom hH` and its regulated coefficient [GE.E21e], the momentum the hard
+  vertex sees, as [GE.E24m]; old: `t.propMom h` and [GE.E21a], with `−k` for a mark at `pair h`. The
+  propagator denominator stays on `t.propMom` [GE.E21c]. Equal where nothing is projected
+  differently at the vertex and on the line [GE.E23a.h1]. -/
 noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : Fin Γ.g.nH) :
     List (ℂ × GEnd × GEnd) :=
   let h' := Γ.g.pair h
@@ -3663,18 +3791,74 @@ noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : F
   let s : ℂ := Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left (sqD t H h) η
   if Canon.isCut Γ h then
     match t.gnum h, t.gnum h' with
-    | .kGluon, _ => [(-(1 / (LC.dot n k : ℂ)), .lin kl, ln)]
-    | _, .kGluon => [(-(1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+    | .kGluon, _ => [(-(1 / (LC.dot n (t.vertexMom h H.loops) : ℂ)), .lin (vtxLine t H h), ln)]
+    | _, .kGluon =>
+      [(-(1 / (LC.dot n (t.vertexMom h' H.loops) : ℂ)), ln, .lin (vtxLineRev t H h'))]
     | _, _ => [(-1, .label, .label)]
   else match t.gnum h, t.gnum h' with
-    | .kGluon, _ => [(s * (1 / (LC.dot n k : ℂ)), .lin kl, ln)]
-    | _, .kGluon => [(s * (1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+    | .kGluon, _ =>
+      [(s * (1 / (LC.dot n (t.vertexMom h H.loops) : ℂ)), .lin (vtxLine t H h), ln)]
+    | _, .kGluon =>
+      [(s * (1 / (LC.dot n (t.vertexMom h' H.loops) : ℂ)), ln, .lin (vtxLineRev t H h'))]
     | .transverse, _ | _, .transverse =>
       [(s, .label, .label), (-s, ln, lnb), (-s, lnb, ln)]
     | _, _ =>
       [(s, .label, .label),
         (s * (-(1 - (t.kin.gaugeParam : ℂ))) / Model.SM.feynmanDenom left (sqD t H h) η,
           .lin kl, .lin kl)]
+
+/-- **[GE.E23a.h0]** The reversed vertex line is `−k̸` of the line of `h` where the substitutions of
+the vertex at `pair h` and of the line agree. -/
+theorem vtxLineRev_eq (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH)
+    (hv : t.vsub (Γ.g.vtx (Γ.g.pair h)) = t.lsub h) :
+    vtxLineRev t H (Γ.g.pair h) = fsmul (-1) (momLine t H h (t.propMom h H.loops)) := by
+  have hc : vtxLtCoeff t H.dir (Γ.g.pair h) = -ltCoeff t H.dir h := by
+    simp only [vtxLtCoeff, ltCoeff, t.vertexMom_rev_eq h hv, lcNeg, PiLp.neg_apply]
+    push_cast
+    ring
+  have hn : ∀ k : LC, lcNeg (lcNeg k) = k := fun k => by cases k; simp [lcNeg]
+  simp only [vtxLineRev, momLine, hc, neg_neg, t.vertexMom_rev_eq h hv, hn]
+
+/-- **[GE.E23a.h0]** The vertex line is the line slash where the two substitutions agree. -/
+theorem vtxLine_eq (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH)
+    (hv : t.vsub (Γ.g.vtx h) = t.lsub h) :
+    vtxLine t H h = momLine t H h (t.propMom h H.loops) := by
+  simp only [vtxLine, momLine, vtxLtCoeff_eq_ltCoeff t H.dir h hv, t.vertexMom_eq_propMom h hv]
+
+/-- **[GE.E23a.h1]** Where each K-marked end sees the momentum of the line, the gluon terms [GE.E23a]
+are the ones before B133 (A), with `t.propMom` and [GE.E21a] in all places. -/
+theorem gluonTermsD_eq_propMom (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : Fin Γ.g.nH)
+    (hv : t.gnum h = .kGluon → t.vsub (Γ.g.vtx h) = t.lsub h)
+    (hv' : t.gnum (Γ.g.pair h) = .kGluon → t.vsub (Γ.g.vtx (Γ.g.pair h)) = t.lsub h) :
+    gluonTermsD t H η h =
+      let left : Bool := Γ.side (Γ.g.vtx h)
+      let k : LC := t.propMom h H.loops
+      let kl : List (Chain.FTerm (Fin 4 → ℂ)) := momLine t H h k
+      let n : LC := wilsonDir
+      let ln : GEnd := .lin [(1, [Chain.Atom.vec (cvec n)])]
+      let lnb : GEnd := .lin [(1, [Chain.Atom.vec (cvec ⟨1, 0, 0⟩)])]
+      let s : ℂ := Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left (sqD t H h) η
+      if Canon.isCut Γ h then
+        match t.gnum h, t.gnum (Γ.g.pair h) with
+        | .kGluon, _ => [(-(1 / (LC.dot n k : ℂ)), .lin kl, ln)]
+        | _, .kGluon => [(-(1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+        | _, _ => [(-1, .label, .label)]
+      else match t.gnum h, t.gnum (Γ.g.pair h) with
+        | .kGluon, _ => [(s * (1 / (LC.dot n k : ℂ)), .lin kl, ln)]
+        | _, .kGluon => [(s * (1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+        | .transverse, _ | _, .transverse =>
+          [(s, .label, .label), (-s, ln, lnb), (-s, lnb, ln)]
+        | _, _ => [(s, .label, .label),
+            (s * (-(1 - (t.kin.gaugeParam : ℂ))) / Model.SM.feynmanDenom left (sqD t H h) η,
+              .lin kl, .lin kl)] := by
+  have e := fun hg => t.vertexMom_eq_propMom h (hv hg) H.loops
+  have e' := fun hg => t.vertexMom_rev_eq h (hv' hg) H.loops
+  have l := fun hg => vtxLine_eq t H h (hv hg)
+  have l' := fun hg => vtxLineRev_eq t H h (hv' hg)
+  unfold gluonTermsD
+  rcases h1 : t.gnum h <;> rcases h2 : t.gnum (Γ.g.pair h) <;>
+    simp only [h1, h2, reduceCtorEq, false_implies, true_implies] at e e' l l' <;>
+    simp only [h1, h2, e, e', l, l']
 
 /-- **[GE.E23b] Projector split** of the `d`-dimensional photon weight [GE.E7]:
 `w_i = a_i (−g_{ρρ'}) + b_i P_ρ P_{ρ'}`, returned as `(a_i, b_i)`. -/
@@ -5463,6 +5647,16 @@ def withHardDir {Γ : CutGraph nf} (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → 
   fun k => if h : k = j then (lp, v) else
     b ⟨k, h⟩ + (((c j * c k : ℤ) : ℝ) * lp, ((c j * c k : ℤ) : ℝ) • v)
 
+/-- **[GE.E14v] The hard cut line contains `l_T`:** the hard cut line [GE.E14q] has a nonzero coefficient [GE.E21d] of
+the hard transverse momentum along `c`, after the projections of the term (`lsub`). -/
+def hardCutHasLT {Γ : CutGraph nf} (t : Term Γ) (c : Fin Γ.g.loops → ℤ) : Prop :=
+  ∃ i, hardCutOf t = some i ∧ ltCoeff t c ((cutReps (Γ := Γ)).get i) ≠ 0
+
+/-- **[GE.E14v1]** The condition [GE.E14v] is false if the coefficient of `l_T` in the hard cut line is `0`. -/
+theorem not_hardCutHasLT {Γ : CutGraph nf} (t : Term Γ) (c : Fin Γ.g.loops → ℤ)
+    (h : ∀ i, hardCutOf t = some i → ltCoeff t c ((cutReps (Γ := Γ)).get i) = 0) : ¬ hardCutHasLT t c :=
+  fun ⟨i, hi, hn⟩ => hn (h i hi)
+
 /-- **[GE.E29n] The hard loop's value at fixed blob variables** and `i0 = η`, by the kind of term
 (B102, B104 (A), project lead 2026-12-22/23; `NOTES/design-dimreg-limit.md`, sections 2 and 5).
 * **Pinned hard loop** `j` (PDF graph with a real gluon, `pinPlus t j = some x₀` [GE.E31]): `j` is the
@@ -5471,6 +5665,11 @@ def withHardDir {Γ : CutGraph nf} (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → 
 * **`hardPlus` term** (DIS region term): the blob variables are `(k⁻, k_T)` [GE.E29l], and `l⁺` is
   integrated over `ℝ` by Lebesgue. Old: [GE.E29d], which holds `ℓₖ⁺` fixed, so that the outer integral
   diverges for `Re ε ≤ 0`, and takes the breakpoints at `ℓₖ⁺` instead of `k̂⁺`.
+  Old → new (B136 (A), project lead 2026-12-26): old, for every `hardPlus` term,
+  `∫ lp, D.integral (2 − 2ε) 2 (fun v ρ => termEvalDBlobAt t true c (−ρ²) (withHard j b lp v) η ε)`. New: if the hard
+  cut line contains `l_T` [GE.E14v] (real emission), `DR.lebesgueDR` [P0.d43] in place of `D.integral`; there the
+  target density depends on `l_T`, `l_T` is bounded, and the continuation is `0` for a density with a jump at `ξ = 1`.
+  Otherwise the old form.
 * **Every other term** (exact DIS graphs, virtual PDF graphs): [GE.E29d], unchanged. -/
 noncomputable def hardValueOne {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
     (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) : ℂ :=
@@ -5479,9 +5678,23 @@ noncomputable def hardValueOne {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j 
       termEvalDAt t true c (-ρ ^ 2) (withHardDir j c b x₀ v) η ε
   | none =>
     match t.hardPlus with
-    | some _ => ∫ lp : ℝ, D.integral (FR.transverseDim ε) 2 fun v ρ =>
-        termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε
+    | some _ => open Classical in
+      if hardCutHasLT t c then
+        ∫ lp : ℝ, DR.lebesgueDR (FR.transverseDim ε) 2 fun v ρ =>
+          termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε
+      else
+        ∫ lp : ℝ, D.integral (FR.transverseDim ε) 2 fun v ρ =>
+          termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε
     | none => hardValue D t j c b η ε
+
+/-- **[GE.E29n1]** For a `hardPlus` term whose hard cut line does not contain `l_T` [GE.E14v], [GE.E29n] is the
+continued transverse integral, as before B136 (A). -/
+theorem hardValueOne_of_not_hasLT {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) {k : Fin Γ.g.loops}
+    (hp : pinPlus t j = none) (hh : t.hardPlus = some k) (hl : ¬ hardCutHasLT t c) :
+    hardValueOne D t j c b η ε = ∫ lp : ℝ, D.integral (FR.transverseDim ε) 2 fun v ρ =>
+      termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε := by
+  simp only [hardValueOne, hp, hh, if_neg hl]
 
 /-- **[GE.E29o]** For a term without `hardPlus` whose hard loop is not pinned, [GE.E29n] is the old
 value [GE.E29d]. -/

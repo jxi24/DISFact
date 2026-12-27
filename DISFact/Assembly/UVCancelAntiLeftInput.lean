@@ -29,14 +29,13 @@ theorem GE.ltCoeff_zero_of_apply {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ) 
     (hz : ∀ L j, ((t.lsub h).apply L j).perp = 0) : GE.ltCoeff t dir h = 0 := by
   simp [GE.ltCoeff, GE.Term.propMom, GE.lineMomentum, GE.lcAdd, GE.zlin, GE.lcZsmul, hz]
 
-/-- **[R.15a.3.p2.v150c]** The gluon `3`–`4` with the K-mark at the end `9`. -/
-theorem vertexLeft_gluonTermsD_kGluon (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+/-- **[R.15a.3.p2.v150c]** The gluon `3`–`4` with the K-mark at the end `9`, after B133 (A). -/
+theorem vertexLeft_gluonTermsD_kGluon_vtx (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (h4 : t.gnum 4 = .feynman) (h9 : t.gnum 9 = .kGluon) :
-    ∃ c : ℂ, GE.gluonTermsD t H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-      .lin (GE.fsmul (-1) (GE.momLine t H 4 (t.propMom 4 H.loops))))] := by
-  have h9' : t.gnum ((CtGraphs.vertexLeft f).g.pair 4) = .kGluon := h9
-  have hc : GE.Canon.isCut (CtGraphs.vertexLeft f) 4 = false := rfl
-  exact ⟨_, GE.gluonTermsD_kGluon_pair t H η 4 hc (by rw [h4]; simp) h9'⟩
+    ∃ (c : ℂ) (k : LC) (x : ℂ), GE.gluonTermsD t H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+      .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])]))] :=
+  ⟨_, _, _, GE.gluonTermsD_kGluon_pair_vtx t H η 4 rfl (by rw [h4]; simp) h9
+    (GE.lcNeg (t.vertexMom 9 H.loops)) (by simp [GE.lcNeg])⟩
 
 /-- **[R.15a.3.p2.v150d]** The hard one-cut value [R.15a.3.p2.v92g] of a term and of its mirror. -/
 theorem antiVertexLeft_hardFrameValue (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
@@ -79,9 +78,9 @@ theorem antiVertexLeft_hardFrameValue_pair (f : Fin th.nf) (t : GE.Term (CtGraph
     GE.hardFrameValue t (7 : Fin 12) o u ℓ 0 0 v η = GE.hardFrameValue m (7 : Fin 12) o u ℓ 0 0 v η := by
   subst hm
   refine antiVertexLeft_hardFrameValue f t o u ℓ v η fun L => ?_
-  obtain ⟨e, he⟩ := vertexLeft_gluonTermsD_kGluon f (antiMirror f t).factorTerm
+  obtain ⟨e, k, x, he⟩ := vertexLeft_gluonTermsD_kGluon_vtx f (antiMirror f t).factorTerm
     (mirrorSplit ⟨Pi.single u 1, L, 0, true⟩) η h4 h9
-  exact antiVertexLeft_preIntegrandD_pair f t hp hpdf _ η _ _ _ hins hres h8 h6
+  exact antiVertexLeft_preIntegrandD_pair_lin f t hp hpdf _ η _ _ _ _ hins hres h8 h6
     (GE.ltCoeff_zero_of_apply t.factorTerm _ 5 h5) (GE.ltCoeff_zero_of_apply t.factorTerm _ 7 h7) he
 
 set_option maxHeartbeats 3200000 in
@@ -177,7 +176,7 @@ theorem antiVertexLeft_integral_uvLogCoeff (f : Fin th.nf) (b : GE.Term (CtGraph
     (hp : b.pairProj = []) (hpdf : b.kin.pdf = none) (hins : ∀ h, b.ins h = 1)
     (hres : ∀ e, b.res e = none) (h4 : b.gnum 4 = .feynman) (h9 : b.gnum 9 = .feynman)
     (hξ : b.kin.gaugeParam = 1) (hv : b.vsub 0 = GE.MomSub.id _) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hh : b.hardPlus = none) {o u : Fin (CtGraphs.vertexLeftQ true f).g.loops}
+    (hv4 : b.vsub 4 = GE.MomSub.id _) (hh : b.hardPlus = none) {o u : Fin (CtGraphs.vertexLeftQ true f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame true f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0) (hq5 : b.route.qCoeff 5 = b.route.qCoeff 7)
     (ℓ : LoopMomenta (CtGraphs.vertexLeftQ true f)) (x : EuclideanSpace ℝ (Fin 2)) :
@@ -198,13 +197,13 @@ theorem antiVertexLeft_integral_uvLogCoeff (f : Fin th.nf) (b : GE.Term (CtGraph
   · refine (integral_congr_ae (ae_of_all _ fun l => congrArg uvLogCoeff (E _).1)).trans ?_
     exact (vertexLeft_integral_uvLogCoeff_exact f (antiMirror f b) hp' hpdf hins (fun _ => rfl) h4 h9 hξ hv hl hh hC'
       hq2 hq4 hq5 ℓ x ho).2
-  · have r := vertexLeft_integral_uvLogCoeff_regions f (antiMirror f b) hp' hpdf hins (fun _ => rfl) h4 h9 hξ hv hl hC'
+  · have r := vertexLeft_integral_uvLogCoeff_regions f (antiMirror f b) hp' hpdf hins (fun _ => rfl) h4 h9 hξ hv hl hv4 hC'
       hq2 hq4 hq5 ℓ x ho
     refine ⟨(integral_congr_ae (ae_of_all _ fun l => congrArg uvLogCoeff (E _).2.1)).trans ?_,
       (integral_congr_ae (ae_of_all _ fun l => congrArg uvLogCoeff (E _).2.2.1)).trans r.1.2,
       (integral_congr_ae (ae_of_all _ fun l => congrArg uvLogCoeff (E _).2.2.2)).trans
         ((integral_congr_ae r.2).trans (integral_zero _ _))⟩
-    exact (vertexLeft_integral_uvLogCoeff_target f (antiMirror f b) hp' hpdf hins (fun _ => rfl) h4 h9 hξ hv hl hC'
+    exact (vertexLeft_integral_uvLogCoeff_target f (antiMirror f b) hp' hpdf hins (fun _ => rfl) h4 h9 hξ hv hl hv4 hC'
       hq2 hq4 hq5 ℓ x ho).2
 
 end DISFact

@@ -37,13 +37,14 @@ theorem trace_gamma_six (a b c e f g : LC) :
 
 /-- **[R.15a.3.p3.h5zz13] The `labelsPaired` guard of [GE.E26e] for `T₁V`** on `vertexLeft`
 (single gluon term at `4`, either photon mode): every Lorentz label of the two pieces occurs twice
-(the photon labels sit in the hard piece; the gluon ends are vectors). -/
-theorem vertexLeft_labelsPaired_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (pm : GE.PhotonMode) (c : ℂ) (k : LC)
+(the photon labels sit in the hard piece; the gluon ends are vectors). Here with any coefficient `x`
+of `l̸_T` at the K-marked end (B133 (A)). -/
+theorem vertexLeft_labelsPaired_T1V_lin (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (pm : GE.PhotonMode) (c : ℂ) (k : LC) (x : ℂ)
     (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     (GE.pairPieceLines t H η pm [0, 2, 5, 7, 10] [(1, 4)]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]).all GE.labelsPaired = true := by
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]).all GE.labelsPaired = true := by
   rw [vertexLeft_pairPieceLines]
   cases pm <;>
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
@@ -52,14 +53,26 @@ theorem vertexLeft_labelsPaired_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h5, h7,
       GE.labelsPaired, GE.gPlusLine]
 
+/-- **[R.15a.3.p3.h5zz13] The `labelsPaired` guard of [GE.E26e] for `T₁V`** on `vertexLeft`
+(single gluon term at `4`, either photon mode): every Lorentz label of the two pieces occurs twice
+(the photon labels sit in the hard piece; the gluon ends are vectors). -/
+theorem vertexLeft_labelsPaired_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (pm : GE.PhotonMode) (c : ℂ) (k : LC)
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    (GE.pairPieceLines t H η pm [0, 2, 5, 7, 10] [(1, 4)]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]).all GE.labelsPaired = true :=
+  vertexLeft_labelsPaired_T1V_lin f t H η pm c k (GE.ltCoeff t H.dir 4) hins hres h5 h7
+
 /-- **[R.15a.3.p3.h5zz13]** [R.15a.3.p3.h5zz13] on the antiquark graph `vertexLeftQ true f` (reversed
-chain `1, 11, 8, 6, 3`, cut `(0, 3)`). -/
-theorem antiVertexLeft_labelsPaired_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
-    (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (pm : GE.PhotonMode) (c : ℂ) (k : LC)
+chain `1, 11, 8, 6, 3`, cut `(0, 3)`). Here with any coefficient `x`
+of `l̸_T` at the K-marked end (B133 (A)). -/
+theorem antiVertexLeft_labelsPaired_T1V_lin (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (pm : GE.PhotonMode) (c : ℂ) (k : LC) (x : ℂ)
     (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     (GE.pairPieceLines t H η pm [1, 11, 8, 6, 3] [(0, 3)]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]).all GE.labelsPaired = true := by
+          .lin (GE.fsmul (-1) [(1, [Chain.Atom.vec (GE.cvec k)]), (x, [Chain.Atom.lT])])))]).all GE.labelsPaired = true := by
   rw [show GE.pairPieceLines t H η pm [1, 11, 8, 6, 3] [(0, 3)] _ = _ from
     vertexLeftQ_pairPieceLines true f t H η pm _]
   simp only [Bool.cond_true]
@@ -69,6 +82,16 @@ theorem antiVertexLeft_labelsPaired_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.v
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h8, h7,
       GE.labelsPaired, GE.gPlusLine, FieldKind.dual]
+
+/-- **[R.15a.3.p3.h5zz13]** [R.15a.3.p3.h5zz13] on the antiquark graph `vertexLeftQ true f` (reversed
+chain `1, 11, 8, 6, 3`, cut `(0, 3)`). -/
+theorem antiVertexLeft_labelsPaired_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (pm : GE.PhotonMode) (c : ℂ) (k : LC)
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    (GE.pairPieceLines t H η pm [1, 11, 8, 6, 3] [(0, 3)]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]).all GE.labelsPaired = true :=
+  antiVertexLeft_labelsPaired_T1V_lin f t H η pm c k (GE.ltCoeff t H.dir 4) hins hres h8 h7
 
 /-- **[R.15a.3.p3.h5zz13]** [R.15a.3.p3.h5zz13] over `vertexLeftQ a f` (`cases a`). -/
 theorem vertexLeftQ_labelsPaired_T1V (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))

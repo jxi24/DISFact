@@ -26,6 +26,7 @@ structure LeftBare {a : Bool} {f : Fin th.nf} (b : Term (vertexLeftQ a f)) : Pro
   g9 : b.gnum (9 : Fin 12) = .feynman
   xi : b.kin.gaugeParam = 1
   vsub : b.vsub (0 : Fin 5) = MomSub.id _
+  vsub4 : b.vsub (4 : Fin 5) = MomSub.id _
   lsub : ∀ h, b.lsub h = MomSub.id _
   hard : b.hardPlus = none
 
@@ -183,11 +184,13 @@ theorem vertexLeft_frameLimit_T1 (f : Fin th.nf) (b : Term (vertexLeft f)) (h : 
   have a1p : ∀ (h : Fin 12) L j, (h = 5 ∨ h = 7) → ((vertexLeftT1 f b).lsub h).apply L j = ⟨(L j).plus, 0, 0⟩ := by
     rintro h L j (rfl | rfl) <;> rw [a1] <;> simp [LC.collinearProj]
   obtain ⟨-, g4, g9, -, v1⟩ := vertexLeft_region_marks f (.quark 2 1) b
-  have hE := vertexLeft_preIntegrandD_pair_line f (vertexLeftT1 f b)
+  have hE := vertexLeft_preIntegrandD_pair_line_vtx f (vertexLeftT1 f b)
     (by simp [vertexLeftT1, addPair, kGluonsExcept, onShellHard, momProj, h.proj]) h.pdf rfl h.ins h.res
     (by rw [show (vertexLeftT1 f b).gnum 4 = _ from g4, h.g4]; simp) g9 (v1.trans h.vsub) hC R.q2 R.q4 R.q5
     (fun L => a1p 7 L o (by simp)) (fun L j => a1p 5 L j (by simp)) (fun L => a1n 4 L u (by simp))
-    (fun L j => congrArg LC.plus (a1n 2 L j (by simp))) ℓ 0 (4 - 2 * 0)
+    (fun L j => congrArg LC.plus (a1n 2 L j (by simp)))
+    (fun L => (pairRegionTerm_vsub_plus _ _ b 4 L u).trans ((congrArg (fun s : MomSub (vertexLeft f) => (s.apply L u).plus) h.vsub4).trans
+      (congrArg (fun M : FullLoop (vertexLeft f) => (M u).plus) (MomSub.id_apply L)))) ℓ 0 (4 - 2 * 0)
   obtain ⟨ea, eb⟩ := vertexLeft_pair_denoms f (vertexLeftT1 f b).factorTerm hC R.q2 R.q4 R.q5 1
     (fun L => a1n 4 L u (by simp)) (fun L => a1n 2 L u (by simp)) (fun L => (a1n 2 L o (by simp)).trans (by rw [one_mul, one_smul]))
     (fun L => a1p 7 L o (by simp)) (fun L j => a1p 5 L j (by simp)) ℓ
@@ -236,10 +239,13 @@ theorem vertexLeft_frameLimit_T01 (f : Fin th.nf) (b : Term (vertexLeft f)) (h :
     · rw [u2]
   obtain ⟨-, g4, g9, -, v1⟩ := vertexLeft_region_marks f (.quark 2 1) b
   obtain ⟨g0, -, -, v0, -⟩ := vertexLeft_region_marks f (.quark 0 1) (vertexLeftT1 f b)
-  have hE := vertexLeft_preIntegrandD_pair_line f (vertexLeftT01 f b)
+  have hE := vertexLeft_preIntegrandD_pair_line_vtx f (vertexLeftT01 f b)
     (by simp [vertexLeftT01, vertexLeftT1, addPair, kGluonsExcept, onShellHard, momProj, h.proj]) h.pdf rfl h.ins h.res
     (by rw [show (vertexLeftT01 f b).gnum 4 = _ from (congrFun g0 4).trans g4, h.g4]; simp) ((congrFun g0 9).trans g9)
-    (v0.trans (v1.trans h.vsub)) hC R.q2 R.q4 R.q5 (fun L => (a2 7 (by simp) L).1) l5 u4 p2 ℓ 0 (4 - 2 * 0)
+    (v0.trans (v1.trans h.vsub)) hC R.q2 R.q4 R.q5 (fun L => (a2 7 (by simp) L).1) l5 u4 p2
+    (fun L => (pairRegionTerm_vsub_plus _ _ (vertexLeftT1 f b) 4 L u).trans ((pairRegionTerm_vsub_plus _ _ b 4 L u).trans
+      ((congrArg (fun s : MomSub (vertexLeft f) => (s.apply L u).plus) h.vsub4).trans
+      (congrArg (fun M : FullLoop (vertexLeft f) => (M u).plus) (MomSub.id_apply L))))) ℓ 0 (4 - 2 * 0)
   obtain ⟨ea, eb⟩ := vertexLeft_pair_denoms f (vertexLeftT01 f b).factorTerm hC R.q2 R.q4 R.q5 0 u4 u2
     (fun L => (a2 2 (by simp) L).1.trans (by rw [zero_mul, zero_smul])) (fun L => (a2 7 (by simp) L).1) l5 ℓ
   have ea' := ea.trans (show _ = ![2 * (ℓ u).1, 2 * vertexLeftE f (vertexLeftT1 f b) u, 2 * ((ℓ u).1 + 0)] by
@@ -298,7 +304,7 @@ theorem vertexLeft_inputLimits_regions (f : Fin th.nf) (b : Term (vertexLeft f))
     InputLimits (vertexLeftT0 f b) u ℓ ∧ InputLimits (vertexLeftT1 f b) u ℓ ∧ InputLimits (vertexLeftT01 f b) u ℓ := by
   have hs := vertexLeft_target_lsub f b h.lsub R.centre
   obtain ⟨⟨B, w, N, h1, h2, h3⟩, ⟨B', w', k1⟩, B₂, hB, k2⟩ := vertexLeft_shellForm_regions f b h.proj h.pdf h.ins h.res h.g4 h.g9 h.xi
-    h.vsub h.lsub R.centre R.q2 R.q4 R.q5 ℓ ho hi
+    h.vsub h.lsub h.vsub4 R.centre R.q2 R.q4 R.q5 ℓ ho hi
   rw [vertexLeft_pairNum_eq] at k1 k2
   refine ⟨?_, InputLimits.of_mul k1 (LF.tendsto_mul_shellSum_linear B' w' _ _ k1.slope (LF.pair_scaled_ne ho.2.1 ho.1)),
     InputLimits.of_mul k2 (LF.tendsto_mul_shellSum_same _ _ k2.slope (by simp) hB)⟩
