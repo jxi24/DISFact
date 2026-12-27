@@ -232,6 +232,9 @@ import DISFact.Assembly.HardKernelRegionRealWord
 import DISFact.Assembly.HardKernelRegionRealChain
 import DISFact.Assembly.HardKernelRegionRealPre
 import DISFact.Assembly.HardKernelRegionRealLadder
+import DISFact.Assembly.HardKernelRegionRealRungTrace
+import DISFact.Assembly.HardKernelRegionRealRungValue
+import DISFact.Assembly.HardKernelRegionRealRungClass
 import DISFact.Assembly.HardKernelVertexRelabel
 import DISFact.Assembly.HardKernelVertexAgree
 import DISFact.Assembly.HardKernelOneCut

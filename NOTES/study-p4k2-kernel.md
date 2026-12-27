@@ -250,9 +250,16 @@ Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGra
 - d5b: colour and spin sum for any target factor (`colourSum_real`).
 - `TwoCutReal.lg` now asks only for the `l_T` coefficient of the gluon line. The old field `t.lsub hg = MomSub.id` does not hold for `T_{T} Γ`, because `lsub` projects loop `k` on every hard line.
 
+- **The rung is done** (`HardKernelRegionRealRung{Trace,Value,Class}.lean`), structure function `F₂`, quark flow, no gauge condition, H3 only. Near `ε = 0`, `ε ≠ 0`:
+  - `evalD_ladder_relabel`, every labelling: `targetTermD ct T .F2 x Q μ ((ladderG f).relabel σV σH) = x · conv (disOneLoop … (ladderG f) .F2 Q μ ε) (ren.pdfBare T 0 (.quark f) μr ε) x`. The kernel contains `1/(5! 12!)`.
+  - `sum_targetTermD_ladder`: the class sum is `5! 12!` times this.
+  - Steps: `exists_loopRoute_ladder`; `hardMat_rung` with `trace_rungWord`, `trace_rungWordP`; `realHard_rung`; `realForm_ladder`; `rungH_zero`; `termEvalDBare_rung`.
+  - For the other graphs: `TwoCutReal.of_unrelabel` and `RealForm.of_unrelabel` hold for any graph. `termEvalDBare_rung` is written for `rungH`; only its kernel algebra (`hmain`) depends on the graph.
+  - This is `T_{T} Γ` alone. The regions `{T,x}`, `{T,y}`, `{T,x,y}` of the rung are not included (below).
+
 **Missing for reg.c:**
-1. Existence of a `LoopRoute` for each graph (pattern `exists_ladderRoute`), and `twoCutReal`, `preIntegrandD_real` applied to each graph. For the rung the second part is done (`twoCutReal_ladder`, `preIntegrandD_ladder`).
-2. `hardMat` per graph from `chain5_mat` and the word lemmas, then the traces with `γ⁻/2`. Values [P], hand calculation, now checked numerically (below), independent of `l_T²` (`κ = 2(pp − xP)q⁻`, `α = pp·l⁻`, `σ = pp·q⁻`, `c = Pp/pp`, `tr(p̸ M)`):
+1. Struck line and both interference cuts: existence of a `LoopRoute` (`exists_ladderRoute` is for the rung only; the coordinate lines follow as in `loopRoute_ladder`), and `twoCutReal`, `preIntegrandD_real` applied to each graph.
+2. For these three graphs: `hardMat` from `chain5_mat` and the word lemmas, then the traces with `γ⁻/2`. Values [P], hand calculation, now checked numerically (below), independent of `l_T²` (`κ = 2(pp − xP)q⁻`, `α = pp·l⁻`, `σ = pp·q⁻`, `c = Pp/pp`, `tr(p̸ M)`):
 
 | Graph | metric | momenta | denominators |
 |---|---|---|---|
@@ -267,8 +274,9 @@ Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGra
    - Word lemmas at `d = 3.3, 4.7, 5.21, 2.9` with `l_reg² = −ρ²`: agree to 1e-14. `crossMat` agrees with the contraction identities.
    - Limit `η → 0`, pointwise for `F₂`: `h₀ P⁺` is the numerator behind `disOneLoop` (`realPre (a X + b Y)`) to 2e-13. Integrated: region / (`x disOneLoop.plus ⊗ f⁰`) = 1 to 2e-6 (40 nodes), `ε = −0.3, −0.45`.
    - Not checked: `F₁`, complex `ε`, finite `η` in the integrals; labelling factor and charge are removed on both sides.
-3. `RealForm.pre` and `RealHard` from 2, then `region_limit_eq_kernel` and `exists_limCont_treePdf` with `polyFamily_real`.
-4. The second interference cut by the mirror; other labellings; antiquarks.
+3. For these three graphs: `RealForm.pre`, `RealHard` and the value, as for the rung.
+4. `F₁` for all graphs: `disOneLoop_ladder` and `polyFamily_real` are stated for `F₂` only.
+5. Antiquarks. The second interference cut can also come from the mirror.
 
 **Nested subtractions** (from the table in `study-b136-definition.md`, section 3; not proved in Lean): the rung also has the regions `{T,x}`, `{T,y}`, `{T,x,y}`, both interference cuts have `{T,x}`, the struck line has no larger region. For the rung and the interference the `T_{T}` value is therefore only the first term.
 
