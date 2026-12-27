@@ -242,6 +242,10 @@ import DISFact.Assembly.HardKernelRegionRealGraphs
 import DISFact.Assembly.HardKernelRegionRealTrace
 import DISFact.Assembly.HardKernelRegionRealTerms
 import DISFact.Assembly.HardKernelRealNestedTerms
+import DISFact.Assembly.HardKernelRealNested
+import DISFact.Assembly.HardKernelRealNestedPre
+import DISFact.Assembly.HardKernelRealNestedForms
+import DISFact.Assembly.HardKernelRealNestedClass
 import DISFact.Assembly.HardKernelVertexNested
 import DISFact.Assembly.HardKernelVertexNestedForms
 import DISFact.Assembly.HardKernelVertexNestedClass

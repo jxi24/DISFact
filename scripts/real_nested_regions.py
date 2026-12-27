@@ -228,11 +228,11 @@ def integrals():
                 rate = math.log(v[-2] / v[-1]) / math.log(100)
                 print(f'   eps={eps} F{i} {g} |T_T T_top / C_top|:       ', ' '.join(f'{u:.1e}' for u in v), f' rate eta^{rate:.2f}'); check(abs(rate + eps) < .02, f'{g} nested rate')
 
-def direct(g, chain, eps, i, Q, km, kT, n=101, nth=24):
+def direct(g, chain, eps, i, Q, km, kT, n=121, nth=24):
     """exact graph (chain = ()) or T_{T} (chain = (T0,)) at fixed (k^-, k_T), eta = 0; l_T in 2 - 2 eps dimensions.
     l^- = s K^-, l_T = s K_T + r with K = k + q, so r^2 = s (1 - s) K^2; dl^+ d(l_T)/(l^+ p'^-) = ds dK^2 (r^2)^(-eps) d(angle)/K^-"""
     d = 4 - 2 * eps; qm = Q * Q / (2 * x * Pp); m, t = (0., 0.) if chain else (km, kT); pm = qm + m
-    a, _, wa = de(n, 3.6); u, v, wu = de(n, 3.6); th, ang = np.array([PI / 2]), np.array([math.sqrt(PI) * G(.5 - eps) / G(1 - eps)])
+    a, _, wa = de(n, 4.2); u, v, wu = de(n, 4.2); th, ang = np.array([PI / 2]), np.array([math.sqrt(PI) * G(.5 - eps) / G(1 - eps)])
     if not chain:                                                       # Gauss rule for the weight sin^(-2 eps)(theta) d theta
         j = np.arange(1, nth); la = -eps; bb = np.sqrt(np.where(j == 1, 1 / (2 * (1 + la)), j * (j + 2 * la - 1) / (4 * (j + la) * (j + la - 1.0))))
         c, vec = np.linalg.eigh(np.diag(bb, 1) + np.diag(bb, -1)); th = np.arccos(c); ang = ang[0] * vec[0] ** 2
