@@ -150,6 +150,12 @@ So `conv C f = conv C' f` whenever the last integral converges absolutely for on
 - #226 was last merged with main at 43bef56 and has the B120 conflict in `PartonicPDFReduction.lean`. The coupling part does not use the gluon part: port `Coupling*.lean` and the `Hypotheses.lean` hunk alone.
 - Alternative to `else 0`: a separate one-loop `coeff` without these branches. Cleaner in principle, but it changes [A.1] and all its lemmas.
 
+**Implemented (2026-12-27, #260, branch `lead/fill-sorry-branches`).** The branches in the table are filled as proposed; no proof had to change.
+
+- `couplingPow`: only the coupling part of #226 was ported (`Coupling*.lean`, the `Hypotheses.lean` part, Q-H2d5-off with the decision of 2026-12-21). Nothing about gluon PDFs.
+- `#print axioms` [L]: `partonicDISValue`, `partonicPDFValue`, `MSbarScheme.couplingPow` use only `propext`, `Classical.choice`, `Quot.sound`. `dis_factorization_oneLoop` still shows `sorryAx`.
+- Walk over all constants in the types and values reachable from `dis_factorization_oneLoop` (80957 constants) [L]: the only one that itself contains `sorryAx` is `DISFact.tendsto_sum_regionTermValue` [P4], in `Assembly/Factorize.lean`.
+
 ## 8. Lemma plan
 Sizes are estimates from the length of the neighbouring files (one run ≈ 60 tool calls).
 
