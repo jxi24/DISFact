@@ -331,7 +331,7 @@ So `C_{T} = T_{T}Γ` in the continued limit for the rung and both interference c
 - `targetRegionD_outerLeft_relabel`, `targetRegionD_outerRight_relabel`: `C_{T}Γ` has the value of `T_{T}Γ`. With `x < 1`, `targetRegionD_outer{Left,Right}_value` gives it as `weight x · conv (disOneLoop …) (ren.pdfBare T 0 …) x`; class sums `sum_targetRegionD_outer{Left,Right}`.
 - Steps: `TwoCutNest` (two cut lines, `l_T` only in the gluon; `TwoCut` asks for `lsub hg = id`, false here), `NestForm` (pre-integrand = constant × density × `1/(K² ∓ iη)` × `1/(Ŝ² ± iη)`), `NestForm.termEvalDBare_eq_zero`, `preIntegrandD_nestLeft`, `preIntegrandD_nestRight`, `nestForm_outerLeft`, `nestForm_outerRight`.
 - The gluon must not carry `q` here: `qCoeff_gluon`, from [GE.7v] (its end at `x` is in a region).
-**Open:** the value of `C_{T,x} = T_{T,x}Γ` of both interference cuts (integrand done, next paragraph), and the other lines of the rung.
+**Also proved (2026-12-27):** the value of `C_{T,x} = T_{T,x}Γ` of both interference cuts, quark flow (status below). **Open:** the other lines of the rung, antiquarks.
 
 **`C_{T,x}` of the interference cuts against `pdfGraphValue`** (2026-12-27). PDF graphs: `chainWilsonGraph f true` for `outerLeftG`, its mirror `chainWilsonMirror f` (new) for `outerRightG`.
 - Numerics (`scripts/real_nested_cx_pdf.py`, 2 s; criterion in its docstring, fixed before the first run and not changed; all checks pass). It transliterates the rules by hand and does not run Lean. The factors match, with no extra constant:
@@ -345,7 +345,7 @@ So `C_{T} = T_{T}Γ` in the continued limit for the rung and both interference c
   - `colourSum_wilson` (`C_F`), `preIntegrandD_wilsonLeft`, `preIntegrandD_wilsonRight`: the PDF pre-integrand;
   - `preIntegrandD_xLeft_eq_pdf`, `preIntegrandD_xRight_eq_pdf`: region pre-integrand = Born × PDF pre-integrand up to the two eikonal factors, given equal line momenta on the two sides (hypotheses);
   - `preIntegrandD_topLeft`, `preIntegrandD_topRight`: the region pre-integrand at the momenta of the two cuts, for every `LoopRoute` without `q` in the gluon; `LoopRoute.twoCutTop`: its two-cut data.
-- Open, in this order: (a) routings, `hardShape` and closed value of the two PDF graphs on every labelling, as `pdfGraphValue_ladder_closed`; (b) the region value from `twoCutTop` and `TwoCutNest.termEvalDBlobAt_eq`; (c) the `l_T` integral with `S²` at `k⁻, k_T ≠ 0` and Fubini in `(k⁻, k_T, l⁺)`, whose order differs on the two sides; (d) `η → 0⁺` by dominated convergence, `|l⁺/(l⁺ ∓ iη)| ≤ 1`, `Re ε < 0`; (e) labellings and class sum.
+- Items (a) to (e) (closed PDF value, region value, `l_T` integral and Fubini, `η → 0⁺`, labellings and class sum) are proved, see the status after the intended statement.
 
 **Intended final statement for `C_{T,x}`** (fixed before the proof; (a) and (b) aim at the same integral). H3, `0 < x`, `0 < Q`, `i = F₁, F₂`, every labelling `Γ` of `outerLeftG f` and every labelling `Γ'` of `chainWilsonGraph f true` (`outerRightG f` and `chainWilsonMirror f`), near `ε = 0`, `ε ≠ 0`:
 `evalD (T_{T,x} (disExpr … Γ i x Q μ)) ε = weight x · e_f² · (½ | 1) · pdfGraphValue th radialDimReg ct T (.quark f) Γ' x μ ε`.
@@ -353,10 +353,17 @@ So `C_{T} = T_{T}Γ` in the continued limit for the rung and both interference c
 - PDF graph: `J(η, η)`, order `∫ d(p⁺, k_T) ∫ d^{2−2ε}S_T ∫ dk⁻`. Region: Born `× J(η, η/(2q⁻))`, order `∫ dy ∫ dl ∫ d^{2−2ε}l_T`. Lemma E (`MixedMass`) exchanges `k⁻` with the continued integral.
 - Both have the limit `J(0, 0)` for `Re ε < 0`; the two continued limits then agree without a formula for the continuation in `ε`.
 
+**Status: proved as stated**, for every `‖ε‖ < 1` (also `ε = 0`), no `sorry`:
+- `evalD_topLeft_eq_pdf`, `evalD_topRight_eq_pdf` (`HardKernelRealPdfMatch.lean`): the value identity on every pair of labellings. `sum_evalD_top_eq_pdf`: the class sums; the region `{T, x}` of a labelling enters as a function `A` with a hypothesis that fixes it on the class.
+- (a) `pdfGraphValue_wG`: both PDF graphs on every labelling (`HardKernelRealPdfRoute`, `PdfValue`; transport of the pre-integrand with a Wilson emission in `PdfRelabel`, `PdfMatch`).
+- (b) `evalD_topLeft_relabel`, `evalD_topRight_relabel` (`HardKernelRealTopValue.lean`), from `twoCutTop`. `q` is never on the gluon: `qCoeff_gluon`.
+- (c), (d) `HardKernelRealTopLimit.lean`: `splitDR_wilKer`, `splitDR_integral_wilKer`, `wilPhi_fubini`, `tendsto_integral_wilPhi`, `limCont_wil`. The domination uses H3 through `LadderAmp`; its `spacelike` clause makes the limiting mass nonnegative.
+- The two sides agree in the continued limit only, not at each `η`.
+
 Plan for the values, in this order (item 1 is done, as above):
 1. Interference, `T_{T}T_{T,x}Γ → 0`: two-cut data for the pair-projected term (as `ladderTerm_twoCut`: `TwoCut`, since `l_T` is not in the hard cut line), the pre-integrand as in `leftT01_preIntegrandD`, then the `l_T` integral and the bound of `norm_nestedX_le`. `NestedForm` does not apply as it is: it is for one cut line and an `l⁻` integral.
    With `targetRegionD_relabel` this gives `targetRegionD = targetTermD`, hence the values of `evalD_outerLeft_relabel_all`, `evalD_outerRight_relabel_all`.
-2. Interference, `C_{T,x}` (graphs and integrand done, see above; the rest of this item is the earlier plan): the same two-cut data; match with the quark–Wilson line PDF graph (`chainWilsonGraph f true` [GE.E32m] has the right pairings for `outerLeftG`, by reading only: quark-gluon vertex left of the cut, Wilson vertex right, cut gluon, `nV = 5`, `nH = 12`, so the same `1/(5! 12!)`. Its membership in `pdfGraphs`, its colour factor and its value are not proved or computed. `outerRightG` needs the mirror graph, which has no representative in `PdfChainGluon.lean`; pinned Wilson loop, first branch of [GE.E29n]) as in `evalD_ladder_top_eq_pdfLadder`; the factor `K²/(K² ∓ iη)` needs dominated convergence in `l⁺`, so the match holds in the limit only, not at each `η` as for the rung.
+2. Interference, `C_{T,x}` (done, see above; the rest of this item is the earlier plan): the same two-cut data; match with the quark–Wilson line PDF graph (`chainWilsonGraph f true` [GE.E32m] has the right pairings for `outerLeftG`, by reading only: quark-gluon vertex left of the cut, Wilson vertex right, cut gluon, `nV = 5`, `nH = 12`, so the same `1/(5! 12!)`. Its membership in `pdfGraphs`, its colour factor and its value are not proved or computed. `outerRightG` needs the mirror graph, which has no representative in `PdfChainGluon.lean`; pinned Wilson loop, first branch of [GE.E29n]) as in `evalD_ladder_top_eq_pdfLadder`; the factor `K²/(K² ∓ iη)` needs dominated convergence in `l⁺`, so the match holds in the limit only, not at each `η` as for the rung.
 3. Rung: a pre-integrand lemma "a hard line `∝ γ⁻` next to a K-gluon slash `∝ γ⁻` gives `0`" for the six terms with a K mark; then `T_{T}T_{T,x,y}Γ → 0` with `∫ t^{1−ε}/(t² + a²) dt`.
 
 ## 12. Counterterm region terms: status

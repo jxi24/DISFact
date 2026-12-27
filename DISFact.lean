@@ -280,6 +280,10 @@ import DISFact.Assembly.HardKernelRealTopPre
 import DISFact.Assembly.HardKernelRealTopForms
 import DISFact.Assembly.HardKernelRealTopLimit
 import DISFact.Assembly.HardKernelRealTopValue
+import DISFact.Assembly.HardKernelRealPdfRoute
+import DISFact.Assembly.HardKernelRealPdfValue
+import DISFact.Assembly.HardKernelRealPdfRelabel
+import DISFact.Assembly.HardKernelRealPdfMatch
 import DISFact.Assembly.PdfTwoEmission
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero
