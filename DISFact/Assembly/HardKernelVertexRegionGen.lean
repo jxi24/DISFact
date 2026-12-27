@@ -116,9 +116,7 @@ theorem hardValueOne_eq (h : VertexForm t s o u hq a b Q pp qm C dens) (hQ0 : 0 
     rw [hc, abs_inv, abs_div, abs_neg, abs_of_pos hp]
     rcases h.hb with e | e <;> rw [e] <;> simp
   have hX : ∀ lp : ℝ, -((b : ℝ) * lp) / pp = c * lp := fun lp => by rw [hc]; ring
-  unfold hardValueOne
-  rw [show pinPlus t u = none from pinPlus_dis _ h.pdf _, h.one.hard]
-  dsimp only
+  rw [hardValueOne_of_not_hasLT _ _ _ _ _ _ _ (pinPlus_dis _ h.pdf _) h.one.hard h.one.not_hasLT]
   have hae : (fun lp : ℝ => radialDimReg.integral (FR.transverseDim ε) 2 fun v ρ =>
       termEvalDBlobAt t true (Pi.single u 1) (-ρ ^ 2) (withHard u z lp v) η ε) =ᵐ[volume]
       fun lp => (vertexFormConst C qm ε * dn * (pp : ℂ)⁻¹) * G (c * lp) := by

@@ -300,7 +300,9 @@ theorem termEvalDBare_radial_eq_zero (t : Term Γ)
         split
         · simp only [hA, hI]
         split
-        · simp only [hB, hI, MeasureTheory.integral_zero]
+        · split_ifs
+          · simp only [hB, DR.lebesgueDR_zero, MeasureTheory.integral_zero]
+          · simp only [hB, hI, MeasureTheory.integral_zero]
         simp only [hardValue, hardPlusIntegrand, hardIntegrand, hA, hI, DR.endpointDR,
           DR.endpointRegAny_zero_fun, List.map_const', List.sum_replicate, smul_zero]
       simp only [hv, MeasureTheory.integral_zero]

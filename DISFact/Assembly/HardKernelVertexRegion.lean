@@ -103,6 +103,10 @@ theorem cutJac_eq (H : OneCutLoop t k j hq a) (ℓ : LoopMomenta Γ) : cutJac t 
   rw [cutJac, Matrix.det_unique, hmat, Fintype.prod_subsingleton _ i, ite_eq_left hc]
   rcases H.ha with h | h <;> simp [h]
 
+/-- **[P4.h13.reg.e9.h5a]** The hard cut line does not contain `l_T` [GE.E14v]. -/
+theorem not_hasLT (H : OneCutLoop t k j hq a) : ¬ hardCutHasLT t (Pi.single j 1) :=
+  not_hardCutHasLT t _ fun i _ => by rw [cutReps_get_of_oneCut hq H.reps i, H.lq]
+
 /-- **[P4.h13.reg.e9.h6] On-shell hard kinematics [GE.E29k] with one cut line and a virtual loop.** -/
 theorem hardMapBlob_eq (H : OneCutLoop t k j hq a) (lsq : ℝ) (ℓ : LoopMomenta Γ)
     (m : FreeLoop t → ℝ) : hardMapBlob t (Pi.single j 1) lsq ℓ m =

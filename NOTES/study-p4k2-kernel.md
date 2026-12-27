@@ -205,7 +205,11 @@ Order: decisions; then `reg.b`, `reg.d`, `reg.e`, h14.e, h14.f, y20–y36 in par
 | reg.e14.f, g | `evalD` of `approxTerm {T}` on `disExpr`, every labelling, both flows | `evalD_vertexLeft_relabel`, `evalD_vertexRight_relabel` | proved |
 | reg.e14.h | sum over the labellings of one graph, both flows | `sum_targetTermD_vertex` | proved |
 | reg.e14.i | quark, both classes: `2 e_f² F_V` × `ren.pdfBare T 0 (.quark f)` | `sum_targetTermD_vertex_pdfBare` | proved |
-| reg.g | nested term `T_{T} T_{T,3} Γ` of the region term `C_{T}` | – | open |
+| reg.g1 | nested kernel: `l⁻`, `l_T` integrals, limit `0`, any term of nested form has bare value `0` | `NestedForm`, `NestedForm.termEvalDBare_eq_zero` | proved |
+| reg.g2, g3 | nested form of `T_{T} T_{T,3} Γ` left / right of the cut, both flows | `leftNested`, `rightNested` | proved |
+| reg.g4 | the nested term is `0` near `ε = 0`, every labelling, both flows | `evalD_nestedLeft_relabel`, `evalD_nestedRight_relabel` | proved |
+| reg.g5 | full region term `C_{T}` = first term; sums over the labellings | `targetRegionD_vertex`, `sum_targetRegionD_vertex` | proved |
+| reg.g | quark, both classes, with `ren.pdfBare T 0 (.quark f)` | `sum_targetRegionD_vertex_pdfBare` | proved |
 
 Corrections to the proposals:
 - e9: the cut Jacobian is exactly 1 (the only cut line is the hard one). The `l⁻` integral is `LF.minusValue` (a damped limit). It is the Lebesgue integral only for an integrable integrand, i.e. for `X ≠ 0, 1` (`integrable_vertexMinus`). So e12 holds almost everywhere in `l⁺`, which is enough.
@@ -222,9 +226,15 @@ Corrections to the proposals:
 - `H3` (`CollinearScaling`) and `x < 1` are used only to write the `(k⁻, k_T)` integral in the order of `collinsTreePdf`.
 - `labellings_vertexG_eq`: the classes of `vertexLeft`, `vertexRight` are those of `vertexG`, `vertexRG` in `sum_oneCut_noCt`.
 
-**Not the full region term.** `{T}` is not minimal on these graphs: `{T, 3}` is a larger region, so `regionTermExpr {T} = T_{T} Γ − T_{T} T_{T,3} Γ` (`vertexLeftQ_regionRemainderExpr_eq_terms`). The theorems give the first term only.
+**reg.g, the nested term** (`HardKernelVertexNested{,Forms,Class,Sum}.lean`). `{T, 3}` is a larger region than `{T}`, so `regionTermExpr {T} = T_{T} Γ − T_{T} T_{T,3} Γ` (`regionTermExpr_of_two`).
+- Pre-integrand (after B133 (A)): constant × tree density at `k̂⁺` × `(1 − X)/[(2Xm − R + iη)(2Xm − R − 2m + iη)(−XQ² + iη)]`, with `m = k̂⁺l⁻`, `R = l_T²`. The `1/n·l` of the K gluon cancels against the slash, for `X ≠ 0`.
+- `∫dm` gives `πi/(R − iη)` for `0 < X < 1` and `0` outside. The `l_T` integral gives `π^{1−ε} Γ(ε) (−iη)^{−ε}`.
+- **The term is not `0` at fixed `η`.** It is of the size `η^{−Re ε} ln(1/η)`, so it is `0` only in the limit `η → 0⁺` for `Re ε < 0`; `limCont` continues this `0`. Numbers of the formula without the constant, `Q² = 4`: at `ε = −0.45`, `η = 10⁻³, 10⁻⁶, 10⁻⁹, 10⁻¹²`: `4.9, 0.42, 0.028, 0.0017`. The `l⁻` formula was checked by quadrature at two points inside and two outside `(0, 1)`.
+- Bound in the proof: `|−XQ² ± iη| ≥ (XQ²)^{1−θ} η^θ` with `θ = −Re ε/2`, which leaves `η^θ ∫₀¹ X^{θ−1} dX`.
+- The nested part needs neither `H3` nor the Feynman gauge as a hypothesis; the final values do, through the first term.
+- `targetRegionD` is the sum of `evalD (regionTermExpr …)` over the regions with collinear set = target vertices (exactly one here).
 
-Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGraphs 2` (other flavours and flows contribute their own PDFs), for which the classification behind `sum_oneCut_noCt` has to be used for the region side.
+Next: the region term of `{T, 3}`; then the sum over all one-cut graphs of `disGraphs 2` (other flavours and flows contribute their own PDFs), for which the classification behind `sum_oneCut_noCt` has to be used for the region side. The version with `ren.pdfBare` is written for the quark only; the antiquark value is in `sum_targetRegionD_vertex` (`a = true`) with `collinsTreePdf`.
 
 ## 12. Counterterm region terms: status
 **[P4.h13.reg.f] proved** (`HardKernelRegionCt.lean`), quark and antiquark flow, for every `ε ≠ 1`. `B f⁰` is `bornValue`: `i.weight x · e_f² · (½ | 1) ·` tree PDF.

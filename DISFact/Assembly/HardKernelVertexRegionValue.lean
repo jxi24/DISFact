@@ -133,9 +133,7 @@ theorem VertexRoute.hardValueOne_eq (h : VertexRoute R o u) (K : Kin th.nf) (hpd
     rw [ha, abs_inv, abs_div, abs_neg, abs_of_pos hp]
     rcases c2 with e | e <;> rw [e] <;> simp
   have hX : ∀ lp : ℝ, -((R.loopCoeff 2 u : ℝ) * lp) / pp = a * lp := fun lp => by rw [ha]; ring
-  unfold hardValueOne
-  rw [show pinPlus (vertexTerm f K R l) u = none from pinPlus_dis _ hpdf _, ho.hard]
-  dsimp only
+  rw [hardValueOne_of_not_hasLT _ _ _ _ _ _ _ (pinPlus_dis _ hpdf _) ho.hard ho.not_hasLT]
   have hae : (fun lp : ℝ => radialDimReg.integral (FR.transverseDim ε) 2 fun v ρ =>
       termEvalDBlobAt (vertexTerm f K R l) true (Pi.single u 1) (-ρ ^ 2) (withHard u b lp v) η ε) =ᵐ[volume]
       fun lp => (vertexRegionConst (factorKin K) f pp qm ε * dens * (pp : ℂ)⁻¹) * G (a * lp) := by
