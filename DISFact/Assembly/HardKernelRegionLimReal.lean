@@ -84,26 +84,30 @@ theorem mild_inv_two : Mild fun ε : ℂ => (2 - 2 * ε)⁻¹ := by
 theorem mild_cpow {c : ℂ} (hc : c ≠ 0) {g : ℂ → ℂ} (hg : Differentiable ℂ g) : Mild fun ε => c ^ g ε :=
   .of_diff (hg.const_cpow (Or.inl hc))
 
-/-- **[P4.h13.reg.d15]** The common form of the profiles [P4.h13.v3] with entire coefficients. -/
-theorem mild_profile (e : ℝ) {μ Q z : ℝ} (hμ : 0 < μ) (hQ : 0 < Q) (hz : z ∈ Ioo (0 : ℝ) 1)
+/-- **[P4.h13.reg.d15.all]** The common form of the profiles [P4.h13.v3.all] with entire coefficients. -/
+theorem mild_profile_all (i : StructFn) (e : ℝ) {μ Q z : ℝ} (hμ : 0 < μ) (hQ : 0 < Q) (hz : z ∈ Ioo (0 : ℝ) 1)
     {X0 X1 X2 Y0 Y1 Y2 : ℂ → ℂ} (h0 : Differentiable ℂ X0) (h1 : Differentiable ℂ X1) (h2 : Differentiable ℂ X2)
     (g0 : Differentiable ℂ Y0) (g1 : Differentiable ℂ Y1) (g2 : Differentiable ℂ Y2) :
     Mild fun ε => realNorm e μ ε * yInt (Q ^ 2) z ε
-        (2 * z / (2 - 2 * ε) * X0 ε + 8 * (3 - 2 * ε) * z ^ 3 / (Q ^ 2 * (2 - 2 * ε)) * Y0 ε)
-        (2 * z / (2 - 2 * ε) * X1 ε + 8 * (3 - 2 * ε) * z ^ 3 / (Q ^ 2 * (2 - 2 * ε)) * Y1 ε)
-        (2 * z / (2 - 2 * ε) * X2 ε + 8 * (3 - 2 * ε) * z ^ 3 / (Q ^ 2 * (2 - 2 * ε)) * Y2 ε) / z := by
+        (photonA i z ε * X0 ε + photonB i Q z ε * Y0 ε)
+        (photonA i z ε * X1 ε + photonB i Q z ε * Y1 ε)
+        (photonA i z ε * X2 ε + photonB i Q z ε * Y2 ε) / (i.weight z : ℂ) := by
   have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   have hs : ((PartonicR.shat (Q ^ 2) z : ℝ) : ℂ) ≠ 0 := by
     have : 0 < PartonicR.shat (Q ^ 2) z := by
       unfold PartonicR.shat
       exact div_pos (mul_pos (pow_pos hQ 2) (sub_pos.2 hz.2)) hz.1
     exact_mod_cast this.ne'
+  have hB : Differentiable ℂ (splitB i) := by
+    cases i
+    · exact differentiable_const (4 : ℂ)
+    · exact (by fun_prop : Differentiable ℂ fun ε : ℂ => 8 * (3 - 2 * ε))
   have c : ∀ {X Y : ℂ → ℂ}, Differentiable ℂ X → Differentiable ℂ Y →
-      Mild fun ε => 2 * z / (2 - 2 * ε) * X ε + 8 * (3 - 2 * ε) * z ^ 3 / (Q ^ 2 * (2 - 2 * ε)) * Y ε := by
+      Mild fun ε => photonA i z ε * X ε + photonB i Q z ε * Y ε := by
     intro X Y hX hY
-    refine (mild_inv_two.mul (.of_diff (g := fun ε => 2 * z * X ε +
-      8 * (3 - 2 * ε) * z ^ 3 / (Q : ℂ) ^ 2 * Y ε) (by fun_prop))).congr fun ε _ _ => ?_
-    simp only [div_eq_mul_inv, mul_inv]
+    refine (mild_inv_two.mul (.of_diff (g := fun ε => splitA i * (i.weight z : ℂ) * X ε +
+      splitB i ε * (i.weight z : ℂ) * z ^ 2 / (Q : ℂ) ^ 2 * Y ε) (by fun_prop))).congr fun ε _ _ => ?_
+    simp only [photonA_eq, photonB_eq, div_eq_mul_inv, mul_inv]
     ring
   have G : ∀ {a b : ℂ → ℂ}, Mild a → Differentiable ℂ b →
       Mild fun ε => a ε * Gamma (1 - ε) / Gamma (b ε) := fun ha hb => by
@@ -121,8 +125,58 @@ theorem mild_profile (e : ℝ) {μ Q z : ℝ} (hμ : 0 < μ) (hQ : 0 < Q) (hz : 
       ((((c h0 g0).mul (G mild_Gamma_neg (b := fun ε => 1 - 2 * ε) (by fun_prop))).add
         ((c h1 g1).mul (G (mild_Gamma (a := 1) (by simp)) (b := fun ε => 2 - 2 * ε) (by fun_prop)))).add
         ((c h2 g2).mul (G (mild_Gamma (a := 2) (by norm_num)) (b := fun ε => 3 - 2 * ε) (by fun_prop)))))
-  refine ((hN.mul hY).mul (.of_diff (differentiable_const ((z : ℂ)⁻¹)))).congr fun ε _ _ => ?_
+  refine ((hN.mul hY).mul (.of_diff (differentiable_const ((i.weight z : ℂ)⁻¹)))).congr fun ε _ _ => ?_
   simp only [yInt, div_eq_mul_inv]
+
+/-- **[P4.h13.reg.d15]** The common form of the profiles [P4.h13.v3] with entire coefficients. -/
+theorem mild_profile (e : ℝ) {μ Q z : ℝ} (hμ : 0 < μ) (hQ : 0 < Q) (hz : z ∈ Ioo (0 : ℝ) 1)
+    {X0 X1 X2 Y0 Y1 Y2 : ℂ → ℂ} (h0 : Differentiable ℂ X0) (h1 : Differentiable ℂ X1) (h2 : Differentiable ℂ X2)
+    (g0 : Differentiable ℂ Y0) (g1 : Differentiable ℂ Y1) (g2 : Differentiable ℂ Y2) :
+    Mild fun ε => realNorm e μ ε * yInt (Q ^ 2) z ε
+        (2 * z / (2 - 2 * ε) * X0 ε + 8 * (3 - 2 * ε) * z ^ 3 / (Q ^ 2 * (2 - 2 * ε)) * Y0 ε)
+        (2 * z / (2 - 2 * ε) * X1 ε + 8 * (3 - 2 * ε) * z ^ 3 / (Q ^ 2 * (2 - 2 * ε)) * Y1 ε)
+        (2 * z / (2 - 2 * ε) * X2 ε + 8 * (3 - 2 * ε) * z ^ 3 / (Q ^ 2 * (2 - 2 * ε)) * Y2 ε) / z :=
+  mild_profile_all .F2 e hμ hQ hz h0 h1 h2 g0 g1 g2
+
+/-- **[P4.h13.reg.d16.all] The four real-emission values are kernel families**, `F₁` and `F₂`, for `0 < ‖ε‖ < 1`. -/
+theorem polyFamily_real_all (i : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q μ : ℝ} (hQ : 0 < Q)
+    (hμ : 0 < μ) :
+    PolyFamily (fun ε => disOneLoop th radialDimReg ct (.quark f) (ladderG f) i Q μ ε) 1 ∧
+    PolyFamily (fun ε => disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) i Q μ ε) 1 ∧
+    PolyFamily (fun ε => disOneLoop th radialDimReg ct (.quark f) (outerRightG f) i Q μ ε) 1 ∧
+    PolyFamily (fun ε => disOneLoop th radialDimReg ct (.quark f) (struckG f) i Q μ ε) 1 := by
+  have mk : ∀ {K : ℂ → CoeffFn}, (∀ ε : ℂ, ε ≠ 0 → ‖ε‖ < 1 → IsPoly ε (K ε).plus) →
+      (∀ ε : ℂ, (K ε).delta = DR.endpointRegAny (K ε).plus 1 ∧ (K ε).reg = 0) →
+      (∀ z ∈ Ioo (0 : ℝ) 1, Mild fun ε => (K ε).plus z) → PolyFamily K 1 := fun hp hd hm =>
+    ⟨hp, fun ε _ _ => (hd ε).1, fun ε _ _ => (hd ε).2, fun z hz => (hm z hz).2, fun z hz => (hm z hz).1⟩
+  refine ⟨mk (fun ε h0 h1 => (isPoly_real_all th ct f μ hQ h0 h1 i).1) (fun ε => ?_) (fun z hz => ?_),
+    mk (fun ε h0 h1 => (isPoly_real_all th ct f μ hQ h0 h1 i).2.1) (fun ε => ?_) (fun z hz => ?_),
+    mk (fun ε h0 h1 => (isPoly_real_all th ct f μ hQ h0 h1 i).2.2.1) (fun ε => ?_) (fun z hz => ?_),
+    mk (fun ε h0 h1 => (isPoly_real_all th ct f μ hQ h0 h1 i).2.2.2) (fun ε => ?_) (fun z hz => ?_)⟩
+  · exact disOneLoop_two_parts_all i th ct f (data_ladder f).route (data_ladder f).ins (data_ladder f).cut
+      (data_ladder f).dis (legs_real f (data_ladder f).s0 (data_ladder f).s1) μ hQ ε
+  · exact (mild_profile_all i (th.charge f) hμ hQ hz (X0 := fun ε => 8 * (ε - 1) ^ 2 * (1 - z)) (X1 := fun _ => 0)
+      (X2 := fun _ => 0) (Y0 := fun _ => 0) (Y1 := fun ε => 4 * (1 - ε) * Q ^ 2 / z)
+      (Y2 := fun ε => -(4 * (1 - ε) * Q ^ 2 / z)) (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)
+      (by fun_prop) (by fun_prop)).congr fun ε h0 h1 => disOneLoop_ladder_all th ct f hQ hz.1 hz.2 h0 h1 i
+  · exact disOneLoop_two_parts_all i th ct f (data_outerLeft f).route (data_outerLeft f).ins (data_outerLeft f).cut
+      (data_outerLeft f).dis (legs_real f (data_outerLeft f).s0 (data_outerLeft f).s1) μ hQ ε
+  · exact (mild_profile_all i (th.charge f) hμ hQ hz (X0 := fun ε => 8 * (ε - 1) * z / (z - 1))
+      (X1 := fun ε => -8 * (ε - 1) * (ε * z - ε + z) / (z - 1)) (X2 := fun _ => 0) (Y0 := fun _ => 0)
+      (Y1 := fun _ => 0) (Y2 := fun _ => 0) (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)
+      (by fun_prop) (by fun_prop)).congr fun ε h0 h1 => disOneLoop_outerLeft_all th ct f hQ hz.1 hz.2 h0 h1 i
+  · exact disOneLoop_two_parts_all i th ct f (data_outerRight f).route (data_outerRight f).ins (data_outerRight f).cut
+      (data_outerRight f).dis (legs_real f (data_outerRight f).s0 (data_outerRight f).s1) μ hQ ε
+  · exact (mild_profile_all i (th.charge f) hμ hQ hz (X0 := fun ε => 8 * (ε - 1) * z / (z - 1))
+      (X1 := fun ε => -8 * (ε - 1) * (ε * z - ε + z) / (z - 1)) (X2 := fun _ => 0) (Y0 := fun _ => 0)
+      (Y1 := fun _ => 0) (Y2 := fun _ => 0) (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)
+      (by fun_prop) (by fun_prop)).congr fun ε h0 h1 => disOneLoop_outerRight_all th ct f hQ hz.1 hz.2 h0 h1 i
+  · exact disOneLoop_two_parts_all i th ct f (data_struck f).route (data_struck f).ins (data_struck f).cut
+      (data_struck f).dis (legs_real f (data_struck f).s0 (data_struck f).s1) μ hQ ε
+  · exact (mild_profile_all i (th.charge f) hμ hQ hz (X0 := fun _ => 0) (X1 := fun _ => 0)
+      (X2 := fun ε => -8 * (ε - 1) ^ 2 / (z - 1)) (Y0 := fun _ => 0) (Y1 := fun _ => 0) (Y2 := fun _ => 0)
+      (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)
+      (by fun_prop)).congr fun ε h0 h1 => disOneLoop_struck_all th ct f hQ hz.1 hz.2 h0 h1 i
 
 /-- **[P4.h13.reg.d16] The four real-emission values are kernel families** for `0 < ‖ε‖ < 1`. -/
 theorem polyFamily_real (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q μ : ℝ} (hQ : 0 < Q)
@@ -130,39 +184,8 @@ theorem polyFamily_real (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
     PolyFamily (fun ε => disOneLoop th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε) 1 ∧
     PolyFamily (fun ε => disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε) 1 ∧
     PolyFamily (fun ε => disOneLoop th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε) 1 ∧
-    PolyFamily (fun ε => disOneLoop th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) 1 := by
-  have mk : ∀ {K : ℂ → CoeffFn}, (∀ ε : ℂ, ε ≠ 0 → ‖ε‖ < 1 → IsPoly ε (K ε).plus) →
-      (∀ ε : ℂ, (K ε).delta = DR.endpointRegAny (K ε).plus 1 ∧ (K ε).reg = 0) →
-      (∀ z ∈ Ioo (0 : ℝ) 1, Mild fun ε => (K ε).plus z) → PolyFamily K 1 := fun hp hd hm =>
-    ⟨hp, fun ε _ _ => (hd ε).1, fun ε _ _ => (hd ε).2, fun z hz => (hm z hz).2, fun z hz => (hm z hz).1⟩
-  refine ⟨mk (fun ε h0 h1 => (isPoly_real th ct f μ hQ h0 h1).1) (fun ε => ?_) (fun z hz => ?_),
-    mk (fun ε h0 h1 => (isPoly_real th ct f μ hQ h0 h1).2.1) (fun ε => ?_) (fun z hz => ?_),
-    mk (fun ε h0 h1 => (isPoly_real th ct f μ hQ h0 h1).2.2.1) (fun ε => ?_) (fun z hz => ?_),
-    mk (fun ε h0 h1 => (isPoly_real th ct f μ hQ h0 h1).2.2.2) (fun ε => ?_) (fun z hz => ?_)⟩
-  · exact disOneLoop_two_parts th ct f (data_ladder f).route (data_ladder f).ins (data_ladder f).cut
-      (data_ladder f).dis (legs_real f (data_ladder f).s0 (data_ladder f).s1) μ hQ ε
-  · exact (mild_profile (th.charge f) hμ hQ hz (X0 := fun ε => 8 * (ε - 1) ^ 2 * (1 - z)) (X1 := fun _ => 0)
-      (X2 := fun _ => 0) (Y0 := fun _ => 0) (Y1 := fun ε => 4 * (1 - ε) * Q ^ 2 / z)
-      (Y2 := fun ε => -(4 * (1 - ε) * Q ^ 2 / z)) (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)
-      (by fun_prop) (by fun_prop)).congr fun ε h0 h1 => disOneLoop_ladder th ct f hQ hz.1 hz.2 h0 h1
-  · exact disOneLoop_two_parts th ct f (data_outerLeft f).route (data_outerLeft f).ins (data_outerLeft f).cut
-      (data_outerLeft f).dis (legs_real f (data_outerLeft f).s0 (data_outerLeft f).s1) μ hQ ε
-  · exact (mild_profile (th.charge f) hμ hQ hz (X0 := fun ε => 8 * (ε - 1) * z / (z - 1))
-      (X1 := fun ε => -8 * (ε - 1) * (ε * z - ε + z) / (z - 1)) (X2 := fun _ => 0) (Y0 := fun _ => 0)
-      (Y1 := fun _ => 0) (Y2 := fun _ => 0) (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)
-      (by fun_prop) (by fun_prop)).congr fun ε h0 h1 => disOneLoop_outerLeft th ct f hQ hz.1 hz.2 h0 h1
-  · exact disOneLoop_two_parts th ct f (data_outerRight f).route (data_outerRight f).ins (data_outerRight f).cut
-      (data_outerRight f).dis (legs_real f (data_outerRight f).s0 (data_outerRight f).s1) μ hQ ε
-  · exact (mild_profile (th.charge f) hμ hQ hz (X0 := fun ε => 8 * (ε - 1) * z / (z - 1))
-      (X1 := fun ε => -8 * (ε - 1) * (ε * z - ε + z) / (z - 1)) (X2 := fun _ => 0) (Y0 := fun _ => 0)
-      (Y1 := fun _ => 0) (Y2 := fun _ => 0) (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)
-      (by fun_prop) (by fun_prop)).congr fun ε h0 h1 => disOneLoop_outerRight th ct f hQ hz.1 hz.2 h0 h1
-  · exact disOneLoop_two_parts th ct f (data_struck f).route (data_struck f).ins (data_struck f).cut
-      (data_struck f).dis (legs_real f (data_struck f).s0 (data_struck f).s1) μ hQ ε
-  · exact (mild_profile (th.charge f) hμ hQ hz (X0 := fun _ => 0) (X1 := fun _ => 0)
-      (X2 := fun ε => -8 * (ε - 1) ^ 2 / (z - 1)) (Y0 := fun _ => 0) (Y1 := fun _ => 0) (Y2 := fun _ => 0)
-      (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)
-      (by fun_prop)).congr fun ε h0 h1 => disOneLoop_struck th ct f hQ hz.1 hz.2 h0 h1
+    PolyFamily (fun ε => disOneLoop th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) 1 :=
+  polyFamily_real_all .F2 th ct f hQ hμ
 
 /-- **[P4.h13.reg.d16a] The summed real-emission kernel** `realC2Coeff` [G.37.R14] is a kernel family. -/
 theorem polyFamily_realC2Coeff {μ Q2 : ℝ} (hμ : 0 < μ) (hQ : 0 < Q2) :

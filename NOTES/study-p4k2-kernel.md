@@ -54,7 +54,7 @@ For `ctCurrent`, `ctStruck` the shape is `.tree`: no hard loop, no `limCont`, th
 With `q̂ = (−xP⁺, q⁻)`, `q⁻ = Q²/(2xP⁺)`, `t = l_T²`, `l⁻ = t/(2l⁺)` [D]:
 `(2π)^{−8+2ε} μ^{2ε} (4π)²/(4π) ∫dk⁻d²k_T ∫dl⁺ ∫d^{2−2ε}l_T (π/l⁺)(π θ/(q⁻ − l⁻)) H(k̂⁺, l) ρ(k̂⁺, k⁻, k_T)`, `k̂⁺ = l⁺ + xP⁺ + t/(2(q⁻ − l⁻))`, `ρ` = `T.treeQuarkDensity f`.
 1. `TwoCut.termEvalDBlobAt_eq` [L] (`TwoCutValue.lean:218`) gives this form. It is stated for any graph; here the hard cut momentum contains `l`, so a variant is needed (its factor is `π/q⁻`; now `π/(q⁻ − l⁻)`).
-2. `splitDR` = Lebesgue integral in `(v, ρ)`: at fixed `l⁺ > 0` the integrand has compact support in `t`, and `−2ε` has positive real part [P].
+2. `splitDR` = Lebesgue integral in `(v, ρ)`: at fixed `l⁺ > 0` the integrand has compact support in `t`, and `−2ε` has positive real part [P]. **Correction (section 11, B136):** this also needs every radial slice to be `RadialAdmissible`; [H3] does not give that.
 3. `η → 0`: every propagator is spacelike or timelike off its zero, `|1/(D ± iη)| ≤ 1/|D|`, so the `η = 0` integrand dominates [P]. Do it after the trace: single terms are worse than the sum (`1/u²` cancels).
 4. Fubini: move `∫dk⁻d²k_T` inside. Majorant: `|H| ×` `treeDom T x` (`TreePdfHolder.lean:20`), integrable by `integrable_treeDom` [L]. Since `ξ ≥ x`, H3 `decay` suffices. Result `(2π)⁴ f⁰(k̂⁺/P⁺)`.
 5. At fixed `l⁺`: `t = 2l⁺q⁻u`, `0 < u < 1`. Then `k̂⁺ = xP⁺ + l⁺/(1−u)`. Swap. At fixed `u`: `l⁺ = (1−u)(ξ−x)P⁺`. Both maps are linear; no two-dimensional change of variables.
@@ -236,6 +236,72 @@ Corrections to the proposals:
 
 Next: the region term of `{T, 3}`; then the sum over all one-cut graphs of `disGraphs 2` (other flavours and flows contribute their own PDFs), for which the classification behind `sum_oneCut_noCt` has to be used for the region side. The version with `ren.pdfBare` is written for the quark only; the antiquark value is in `sum_targetRegionD_vertex` (`a = true`) with `collinsTreePdf`.
 
+## 11. Real cuts: status (2026-12-27)
+**Proved** (`HardKernelRegionReal{,Radial,Vars,Limit,Form,Jump}.lean`); no `sorry`.
+
+| ID | Statement | Lean |
+|---|---|---|
+| reg.a | value [GE.E29l] with the full `l` in the hard cut line: `k̂⁺ = l⁺ − q̂⁺ + l_T²/2(q̂⁻ − l⁻)`, factor `πθ/(q̂⁻ − l⁻)`. `TwoCut` does not apply (its `mom`, `lq` ask for no `l⁻`, `l_T`) | `TwoCutReal.termEvalDBlobAt_eq` |
+| step 2 | `splitDR` of `F(l_T²)`, bounded, bounded support, admissible slices = Lebesgue integral, `Re s > 2` | `splitDR_iso` |
+| step 5 | `(l⁺, l_T²) → (ξ, u)`; constant `2π²P⁺`, `l_T² = 2q⁻P⁺(ξ−x)u(1−u) = ŝu(1−u)` | `integral_region` |
+| steps 3, 4 | Fubini with `(k⁻, k_T)`, then `η → 0⁺` | `integral_regionInner`, `tendsto_integral_regionInner` |
+| steps 6, 7 | `z = x/ξ`; the `u` integral is `yInt` | `region_limit_eq_kernel` |
+| graph side | outer integral, limit and bare value for a term with the data `RealForm` | `RealForm.tendsto_integral_hardValueOne`, `.termEvalDBare_eq` |
+| density | `RealDens` from `HolderDensity` and the support | `realDens_of_holder` |
+
+**B136 is decided and implemented:** the transverse integral is the Lebesgue integral where it converges (`regionInner` uses `DR.lebesgueDR`). `RealAdmissible` is gone from the theorems. The jump lemmas remain only for the former functional `regionInnerSplit`.
+
+**Hypotheses on the hard factor** (`RealHard`): measurable; `≤ M/((ξ−x)u)` uniformly in `η`; bounded at fixed `η`, `l⁺`; limit `c₀/u + c₁ + c₂u`. By reading `HardKernelRealNum.lean` with `y = u`, `1 − z = (ξ−x)/ξ`, all four graphs fit at `η = 0` [P]; `|1/(D ± iη)| ≤ 1/|D|` carries the bound to `η > 0` if the numerator does not depend on `η` [P].
+
+**reg.c, proved so far** (`HardKernelRegionReal{Word,Chain,Pre,Ladder}.lean`, `HardKernelReal.lean`):
+- c1: matrices of the Dirac words with `l_T` (`rawMat_nested_lT`, `rawMat_crossed`, `rawMat_rung`, `rawMat_momenta`, `rawMat_odd`).
+- c2: the hard line of a five-line chain as a sum of eight words (`chain5_mat`), with the line and vertex rules.
+- c3, any `realG` with a `LoopRoute`: hard momenta (`LoopRoute.mom`), `l_T` coefficients (`.lt`), `hardShape = .one j (Pi.single j 1)` (`.shape`), two-cut data (`.twoCutReal`), pre-integrand = `C_F` × target density × projected trace (`preIntegrandD_real`).
+- d5b: colour and spin sum for any target factor (`colourSum_real`).
+- `TwoCutReal.lg` now asks only for the `l_T` coefficient of the gluon line. The old field `t.lsub hg = MomSub.id` does not hold for `T_{T} Γ`, because `lsub` projects loop `k` on every hard line.
+
+- **The rung is done** (`HardKernelRegionRealRung{Trace,Value,Class}.lean`), structure function `F₂` (`F₁` below), quark flow, no gauge condition, H3 only. Near `ε = 0`, `ε ≠ 0`:
+  - `evalD_ladder_relabel`, every labelling: `targetTermD ct T .F2 x Q μ ((ladderG f).relabel σV σH) = x · conv (disOneLoop … (ladderG f) .F2 Q μ ε) (ren.pdfBare T 0 (.quark f) μr ε) x`. The kernel contains `1/(5! 12!)`.
+  - `sum_targetTermD_ladder`: the class sum is `5! 12!` times this.
+  - Steps: `hardMat_rung` with `trace_rungWord`, `trace_rungWordP`; `realHard_rung`; `realForm_ladder`; `rungH_zero`; `termEvalDBare_rung`.
+  - This is `T_{T} Γ` alone. The regions `{T,x}`, `{T,y}`, `{T,x,y}` of the rung are not included (below).
+
+- **The struck line and both interference cuts are done** (`HardKernelRegionReal{Graphs,Trace,Terms}.lean`), with the hypotheses of the rung, `F₂`, quark flow:
+  - `evalD_struck_relabel`, `evalD_outerLeft_relabel`, `evalD_outerRight_relabel`: every labelling, the statement of `evalD_ladder_relabel` with `struckG`, `outerLeftG`, `outerRightG`.
+  - `sum_targetTermD_struck`, `sum_targetTermD_outerLeft`, `sum_targetTermD_outerRight`: the class sums.
+  - `outerRightG` is computed directly, not by the mirror. Its gluon end left of the cut is `11`.
+- **`F₁` is done for the same four graphs**, same hypotheses: `evalD_{ladder,struck,outerLeft,outerRight}_relabel_F1` and `sum_targetTermD_*_F1`.
+  - The factor is `1`, not `x`: region term `= conv (disOneLoop … .F1 …) (ren.pdfBare …) x`. Both structure functions are `evalD_*_relabel_all i`, with the factor `StructFn.weight x`. It comes from the division by `weight z` in [G.37.E33] and `photonA_eq`, `photonB_eq`: both photon weights are `weight` times a function common to `F₁` and `F₂`.
+  - Kernel side for any `i`: `disOneLoop_{ladder,struck,outerLeft,outerRight}_all`, `isPoly_real_all`, `polyFamily_real_all`. The `F₂` lemmas keep their statements and are now the case `i = .F2`.
+- **General steps**, used by these graphs (the rung uses the route, transport and value steps, but keeps its own hard factor):
+  - `exists_loopRoute` (`…Route.lean`): every routing of a labelling is a `LoopRoute`, if quark lines off the target join the other vertices and lines off all regions join the currents (`growSet`, decided by `decide`).
+  - `LoopRoute.hardLine`, `realForm_of_trace`, `realHard_red` (`…Line.lean`): from the two traces to `RealForm` and `RealHard`.
+  - `exists_form_relabel`, `termEvalDBare_real`, `sum_targetTermD_of_relabel` (`…Value.lean`): labelling, bare value, class sum.
+
+**The photon momentum may run through the gluon.** For some labellings of the struck line the canonical routing has `c_q = qCoeff (gluon) ≠ 0` (B126, B129; `exists_qCoeff_gluon_ne_zero`). The first version of `LoopRoute` and `TwoCutReal` on this branch asked for `c_q = 0`, which is false there. Both now allow any `c_q`: the gluon carries `l = ±l_j + c_q q̂`, with the on-shell condition for the full `l` and the same `q̂` as in the hard factor. The `l⁺` integral then shifts by `c_q q̂⁺`, so the value does not depend on `c_q`. No definition of `main` was changed.
+
+**Traces**, proved in Lean (`hardMat_rung`, `trace_struck`, `trace_outerLeft`, `trace_outerRight`; Lean uses `γ⁻/2`, which is the table divided by `2pp`). They do not depend on `l_T²` (`κ = 2(pp − xP)q⁻`, `α = pp·l⁻`, `σ = pp·q⁻`, `c = Pp/pp`, `tr(p̸ M)`):
+
+| Graph | metric | momenta | denominators |
+|---|---|---|---|
+| rung | `16(1−ε)²ακ` | `16(2−d)c²(σ−α)α²` | `D_r D_r` |
+| struck line | `16(1−ε)²ακ` | 0 | `D_K D_K` |
+| interference | `−16(1−ε)[(2σ−κ)(σ−α)+εακ]` | 0 | `D_r D_K` |
+
+   Here `D_r = feynmanDenom side (−2 pp l⁻) η`, `D_K = feynmanDenom side κ η`; at the point `(ξ, u)`: `l⁻ = q⁻u`, `κ = 2(ξ−x)Pq⁻`, `pp = ξP`.
+   **Checked** (`scripts/real_region_traces.py`, all four graphs with both interference cuts): no entry had to be corrected.
+   - Chains, words, line momenta and factors are built from the pairings in `HardKernelReal.lean` by the rules of `chain5_mat`, not from the table.
+   - Explicit gamma matrices in `D = 4, 6, 8, 10`, `l_T ≠ 0` in all `D − 2` directions, random points: traces and denominators agree to 2e-14. Degree ≤ 2 in `d`, so this fixes the `d`-dependence.
+   - Word lemmas at `d = 3.3, 4.7, 5.21, 2.9` with `l_reg² = −ρ²`: agree to 1e-14. `crossMat` agrees with the contraction identities.
+   - Limit `η → 0`, pointwise for `F₁` and `F₂`: the integrand of the region term over that of `disOneLoop.plus ⊗ f⁰` is `1` for `F₁` and `x` for `F₂`, to 5e-13, all four graphs. Integrated: region / (`disOneLoop.plus ⊗ f⁰`) = 1 (`F₁`) and 0.3 = `x` (`F₂`), relative 3e-6 (40 nodes), `ε = −0.3, −0.45`; the two interference cuts together.
+   - Not checked: complex `ε`, finite `η` in the integrals; labelling factor and charge are removed on both sides.
+
+**Missing for reg.c:**
+1. Antiquarks: the same statements for the reversed quark flow (the representatives with `anti = true`).
+2. The nested subtractions (next paragraph).
+
+**Nested subtractions** (from the table in `study-b136-definition.md`, section 3; not proved in Lean): the rung also has the regions `{T,x}`, `{T,y}`, `{T,x,y}`, both interference cuts have `{T,x}`, the struck line has no larger region. For the rung and the interference the `T_{T}` value is therefore only the first term.
+
 ## 12. Counterterm region terms: status
 **[P4.h13.reg.f] proved** (`HardKernelRegionCt.lean`), quark and antiquark flow, for every `ε ≠ 1`. `B f⁰` is `bornValue`: `i.weight x · e_f² · (½ | 1) ·` tree PDF.
 - `ctCurrent` triangle: each labelling `δ₁ B f⁰/(3! 6!)`, class sum `δ₁ B f⁰` (`sum_regionTerm_curG`, `sum_labellings_curG`).
@@ -250,4 +316,4 @@ Next: the region term of `{T, 3}`; then the sum over all one-cut graphs of `disG
 - `HolderAt.isLimCont_conv`: `IsLimCont` on the ball of radius `r ≤ α`, and `limCont v ε = conv (K ε) f x` for `0 < ‖ε‖ < r`. Input: `v η ε → ∫_x^1 dz/z K_ε(z) f(x/z)` for `Re ε < 0`.
 - `IsPoly` at each `ε` is not enough: the dependence on `ε` must be analytic. `PolyFamily` adds this. It holds for the four real graphs (`polyFamily_real`, representatives) and for `realC2Coeff`.
 - `exists_limCont_treePdf`: the form with `ren.pdfBare T 0`, one radius for all flavours and `x`. Only H3 is used.
-- Open for reg.c: the limit `η → 0` itself, and `ξ = x/z` in the integral.
+- The limit `η → 0` and `ξ = x/z` are done for all four real graphs (section 11), for `T_{T} Γ`, `F₂`, quark flow.
