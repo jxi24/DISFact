@@ -180,6 +180,9 @@ Runs (about 60 tool calls each; rough, from the plan in `design-p4-k2.md` §6):
 
 ## 3. Restated [R.15a.3.p2] and [R.15a.3.p3] (B95 (A), Q-TLEG)
 
+**Outdated on the finite part (2026-12-24):** the photon projector's `ε`-slope leaves a power-suppressed rest, so p2 and p3 now have a limit `L Q`, not `0`
+(project lead, 2026-12-23 and 2026-12-24). See B100 case 3 and the last section of B95.
+
 Names in `Assembly/Factorize.lean`; both are (TODO) at `gPower = 2`, proved at `gPower ≤ 1` ([R.15a.3.p2n]). [R.15a.3] is unchanged and follows from their sum.
 The graphs are the `Keep` graphs, split by [R.15a.3.struck] `StruckClass`: *every target leg ends at a vertex `.current f`*.
 

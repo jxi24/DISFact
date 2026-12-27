@@ -304,7 +304,8 @@ theorem preIntegrand_eq_zero_of_quarkLoop (hwf : Γ.g.WellFormed) (t : Term Γ)
         targetFactor t σ L vT := by
       intro σ
       unfold targetFactor
-      refine targetFactorOn_congr t L _ fun k hk => colShift_of_not _ σ fun h => ?_
+      refine congrArg (_ * ·) (targetFactorOn_congr t L _ fun k hk =>
+        colShift_of_not _ σ fun h => ?_)
       have hk' : Γ.g.vtx k = vT := by
         have hmem := (mem_targetFactorEdges t vT k).mp hk
         simpa [hList] using hmem

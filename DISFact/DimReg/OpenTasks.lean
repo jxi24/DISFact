@@ -9,6 +9,7 @@ import DISFact.DimReg.SplitMasslessCore
 import DISFact.DimReg.WilsonProof
 import DISFact.DimReg.WilsonScalingProof
 import DISFact.DimReg.WilsonTranslationProof
+import DISFact.DimReg.LebesgueProofOuter
 
 /-!
 # Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
@@ -139,7 +140,7 @@ theorem radialDimReg_wilsonAxioms : radialDimReg.WilsonAxioms where
   normalization := DR.radialDimReg_normalization
   meromorphic := fun r f _ => DR.radialDimReg_meromorphic r f
 
-/-- **[P0a.4] (TODO) Agreement with Lebesgue integration at integer dimension.** For
+/-- **[P0a.4] Agreement with Lebesgue integration at integer dimension.** For
 `m ≥ 1` extra dimensions, an admissible `f` whose lift `(v, k) ↦ f(v, |k|)` to `ℝ^r × ℝ^m` is
 integrable has regulated value in dimension `r + m` equal to the Lebesgue integral. -/
 theorem radialDimReg_eq_lebesgue (r m : ℕ) (hm : 1 ≤ m) (f : DRIntegrand r)
@@ -147,6 +148,11 @@ theorem radialDimReg_eq_lebesgue (r m : ℕ) (hm : 1 ≤ m) (f : DRIntegrand r)
     (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
       f x.1 ‖x.2‖) :
     radialDimReg.integral ((r + m : ℕ) : ℂ) r f =
-      ∫ x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m), f x.1 ‖x.2‖ := by sorry
+      ∫ x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m), f x.1 ‖x.2‖ := by
+  obtain ⟨⟨R₀, hst⟩, -⟩ := DR.splitGood_of_mem_admissible hf
+  obtain ⟨R₁, hR₁⟩ := DR.exists_continuesPiece_outer hm hf hint
+  obtain ⟨σ₁, σUV, hσ₁, hUV, ⟨G₂, hG₂⟩, h₁⟩ := hR₁ (max R₀ R₁) (le_max_right _ _)
+  exact DR.radialDimReg_eq_lebesgue_of_outer r m hm hf hint
+    (hst.mono (le_max_left _ _)) hσ₁ hUV hG₂ h₁
 
 end DISFact

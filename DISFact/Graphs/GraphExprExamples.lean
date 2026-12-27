@@ -145,7 +145,8 @@ theorem vertexCorrLeft_isRegion (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[GE.25d] The canonical routing violates Q-I6 here:** it exists, and it puts `q` on a
 half-edge at the target, so it does not avoid the region `A = {target}` [GE.25c]. The canonical

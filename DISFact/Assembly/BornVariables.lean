@@ -234,7 +234,7 @@ theorem assembleD_of_oneCut (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ) = [c
     intro i
     simp only [cutMat, hs, cutIdx_val_eq_zero c hc i, cutReps_get_of_oneCut c hc i]
     rfl
-  simp only [assembleD, hcl, hidx, dite_true, cutSolve]
+  simp only [assembleD, hcl, hidx, dite_true, cutSolve, cutTerm_of_subsingleton]
   rw [inv_mulVec_of_subsingleton _ _ (by rw [hA]; exact_mod_cast hne), hA,
     cutReps_get_of_oneCut c hc]
   simp only [cutTarget, mul_zero, zero_div, sub_zero, lfMom]
@@ -265,7 +265,7 @@ theorem assembleMinusD_of_oneCut (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ)
     cases h : hardCutOf t with
     | none => simp
     | some i' => simp [hsub.elim i' i]
-  simp only [assembleMinusD, hcl, hidx, dite_true, cutSolvePlus]
+  simp only [assembleMinusD, hcl, hidx, dite_true, cutSolvePlus, cutTerm_of_subsingleton]
   rw [inv_mulVec_of_subsingleton _ _ (by rw [hA]; exact_mod_cast hne), hA,
     cutReps_get_of_oneCut c hc]
   simp only [hh]
@@ -342,8 +342,10 @@ theorem termEvalPlusAt_eq_flip (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ) =
     intro f
     exact Fintype.prod_eq_single _ fun i hi =>
       (hi (Fin.ext (cutIdx_val_eq_zero c hc i))).elim
+  haveI : Subsingleton (Fin (cutReps (Γ := Γ)).length) := ⟨fun i i' => Fin.ext
+    ((cutIdx_val_eq_zero c hc i).trans (cutIdx_val_eq_zero c hc i').symm)⟩
   have hJ : cutJac t ℓ = if (hardCutOf t).isSome then 1 else LF.cutFactor pp := by
-    rw [cutJac, hdet, inv_one, mul_one, hprod, cutReps_get_of_oneCut c hc]
+    rw [cutJac, hdet, inv_one, mul_one, hprod, cutReps_get_of_oneCut c hc, cutTerm_of_subsingleton]
     change (if _ then _ else LF.cutFactor (lfMom t.route t.kin.q c ℓ).1) = _
     rw [hlf]
     cases h : hardCutOf t with
@@ -355,7 +357,7 @@ theorem termEvalPlusAt_eq_flip (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ) =
         ‖(ℓ j₀).2‖ ^ 2 / 2 / pp := by
       rw [← hpm]
       simp [lineMomentum, lcAdd, zlin, lcZsmul, hsum, freePartMinus, hadef, hcq]
-    rw [cutJacMinus, hdet, inv_one, mul_one, hprod, cutReps_get_of_oneCut c hc, hm]
+    rw [cutJacMinus, hdet, inv_one, mul_one, hprod, cutReps_get_of_oneCut c hc, cutTerm_of_subsingleton, hm]
     cases h : hardCutOf t with
     | none => simp
     | some i => simp [show i = ⟨0, by simp [hc]⟩ from Fin.ext (cutIdx_val_eq_zero c hc i)]

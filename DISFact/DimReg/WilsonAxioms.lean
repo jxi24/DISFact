@@ -162,6 +162,15 @@ noncomputable def transverseDR (s : ℂ) (r : ℕ) (f : DRIntegrand r)
 noncomputable def splitIntegral (s : ℂ) (r : ℕ) (f : DRIntegrand r) : ℂ :=
   ∫ v, transverseDR s r f v
 
+/-- **[P0.d43] The convergent transverse integral** `∫ dʳv Ω_{s−r} ∫₀^∞ dρ ρ^{s−r−1} f(v, ρ)`: [P0.d22] with the
+Lebesgue radial integral [P0.d2] instead of its continuation; by Fubini the integral over `ℝʳ × (0, ∞)`. Used where the integral converges absolutely. -/
+noncomputable def lebesgueDR (s : ℂ) (r : ℕ) (f : DRIntegrand r) : ℂ :=
+  ∫ v, sphereArea (s - r) * radialIntegral (s - r) (f v)
+
+/-- **[P0.d43a]** The convergent transverse integral [P0.d43] of `0` is `0`. -/
+theorem lebesgueDR_zero (s : ℂ) (r : ℕ) : lebesgueDR s r (fun _ _ => (0 : ℂ)) = 0 := by
+  simp [lebesgueDR, radialIntegral]
+
 /-- **[P0.d28] Right half-plane** `Re s > σ` (where IR pieces converge). -/
 def rightHalf (σ : ℝ) : Set ℂ := {s | σ < s.re}
 

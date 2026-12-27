@@ -32,7 +32,7 @@ theorem realCubic_base_zero (kin : Kin 0) (hx : kin.x = 0) (gauge : kin.gaugePar
     (other : GEnd → GEnd → ℂ)
     (cut uncut : HardSplit realCubic → ℝ → ℂ → GEnd → GEnd → ℂ) (z : ℝ) (ε : ℂ) :
     let t := Term.base kin realCubicRoute
-    hardShape t.route = .one ⟨0, by decide⟩ ![1,-1] ∧
+    hardShape t.route = .one ⟨1, by decide⟩ ![1,-1] ∧
     ∃ L, externalPoint t.route kin.q = some (0, 1, L) ∧
       pdfReal radialDimReg t L ![1,-1] 4 3
         (realCubicPorts.lines t g j e other cut uncut) z ε = 0 := by

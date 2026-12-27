@@ -200,6 +200,7 @@ theorem assembleD_two_loops {Γ : CutGraph nf} (hL : Γ.g.loops = 2) (t : Term �
       simp only [cutMat, hsl, cutIdx_val_eq_zero c hc l, cutReps_get_of_oneCut c hc k]
       exact hs
     unfold cutSolve
+    simp only [cutTerm_of_subsingleton]
     rw [inv_mulVec_of_subsingleton _ _ (by rw [hmat]; exact hs0), hmat,
       cutReps_get_of_oneCut c hc]
     rw [cutTarget_two_loops hL t hij hqc hs hr ℓ (freePart t ℓ m) (fun _ => rfl) (fun _ => rfl),
@@ -500,7 +501,8 @@ theorem preIntegrandD_congr_momenta {Γ : CutGraph nf} {hT hH : Fin Γ.g.nH}
     have he : targetFactorEdges t vT = targetFactorEdges t' vT := by
       unfold targetFactorEdges; rw [hkin]
     unfold targetFactor
-    rw [he]
+    rw [fermionOrderSign_congr he, he]
+    refine congrArg (_ * ·) ?_
     unfold targetFactorOn
     simp only [hv, hb, hkin]
   have hco : ∀ σ, colorFactorD t.factorTerm σ = colorFactorD t'.factorTerm σ := by
@@ -594,9 +596,7 @@ theorem exists_solveLoops_single {Γ : CutGraph nf} (t : Term Γ) {c : Fin Γ.g.
     (hc : cutReps (Γ := Γ) = [c]) (he : ∀ x, eikCoord t.route x = false)
     (hx : ∃ x, t.route.loopCoeff c x ≠ 0) :
     ∃ j, solveLoops t = [j] ∧ t.route.loopCoeff c j ≠ 0 := by
-  unfold solveLoops
-  rw [hc]
-  simp only [List.foldl_cons, List.foldl_nil]
+  rw [solveLoops_of_oneCut t hc]
   unfold solveStep
   cases hco : coordLoop t c with
   | some j =>

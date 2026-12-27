@@ -676,7 +676,7 @@ theorem preIntegrand_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gPower
     have hT : ∀ σ, targetFactor t (colShift B σ) L vT = targetFactor t σ L vT := by
       intro σ
       unfold targetFactor
-      refine targetFactorOn_congr t L _ fun k hk => colShift_of_not B σ ?_
+      refine congrArg (_ * ·) (targetFactorOn_congr t L _ fun k hk => colShift_of_not B σ ?_)
       have hk' : Γ.g.vtx k = vT := by
         have hmem := (mem_targetFactorEdges t vT k).mp hk
         simpa [hList] using hmem

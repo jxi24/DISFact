@@ -122,7 +122,7 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
   refine ⟨oneLoopCoeff ren, fun j i a rr rf => oneLoopCoeff_regular ren hren j i a rr rf,
     fun T hT hfin hLR hPC k hk i x μr μf hμr hμf => ?_⟩
   simpa only [sum_conv_oneLoopCoeff_eq ren T hk] using
-    oneLoop_bound_of_R15_P4_P3 ren hren T hT hfin hLR hPC hk i x hμr hμf
+    oneLoop_bound_of_R15_P4_P3 hξ ren hren T hT hfin hLR hPC hk i x hμr hμf
 
 /-- **[P5.V] (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a
 nontrivial target** (decision of the project lead, 2026-12-03). For every theory in Feynman gauge
@@ -139,7 +139,7 @@ quark-only target
 amplitude vanishes unless every leg has `k⁺ > 0` and `k⁻ < 0`, so `k² < 0` ([H3.1.i]): every
 one-loop external invariant is spacelike or lightlike, so the witness avoids the ring zeros of B15
 and the mixed-sign `i0` limits of B17 (decision of the project lead, 2026-12-04, Q-H3-witness
-amendment). `gaussQuarkTarget` stays the H3.1 witness. The finiteness, H4 and H5 clauses need the
+amendment). It is also the H3.1 witness (H3 clause `spacelike`, Q-TIMELIKE, project lead 2026-12-24). The finiteness, H4 and H5 clauses need the
 graph values ([G.34]–[G.36]) and the approximator ([A.1]), which are TODO-defs. The H5 clause
 `dimReg` (B21 (c2.0), 2026-12-07) for the witness follows from [R.15c] once its family tasks
 [R.15c.1]–[R.15c.4] are proved. -/

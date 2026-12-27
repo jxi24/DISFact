@@ -83,6 +83,7 @@ theorem targetFactor_tgtProj (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
     (hvT : Γ.g.kind vT = .target) :
     targetFactor t (tgtProj σ) ℓ vT = targetFactor t σ ℓ vT := by
   unfold targetFactor
+  refine congrArg (_ * ·) ?_
   apply targetFactorOn_congr
   intro k hk
   have hmem := (mem_targetFactorEdges t vT k).mp hk

@@ -186,8 +186,8 @@ theorem targetFactor_unrelabel_two_of (hkin : tR.kin = t₀.kin)
   have hs : ∀ h, (Γ.relabel σV σH).side ((Γ.relabel σV σH).g.vtx
       ((Γ.relabel σV σH).g.pair (σH h))) = Γ.side (Γ.g.vtx (Γ.g.pair h)) := fun h => by
     erw [relabel_pair, relabel_vtx, relabel_side]
-  unfold targetFactor
-  rw [h1, h2]
+  rw [targetFactor_eq_on_of_edges h1 (by simp)]
+  refine (targetFactor_eq_on_of_edges h2 (Nat.le_succ 2) _ L).trans ?_
   refine (targetFactorOn_pair_of tR hbR _ L _ _).trans ?_
   rw [hkin]
   refine key _ _ _ _ _ (σH.symm_apply_apply a) (σH.symm_apply_apply c) (hs a) (hs c) ?_

@@ -111,7 +111,11 @@ theorem pinned_shape (r : VirtualThree Γ) (ok : Γ.IsGluonPDF)
       · rw [eq, R.pair_loop, Pi.neg_apply, z, neg_zero] at one; contradiction
     · simp [eikCoord, f]
   refine ⟨R, l, k, L, j, hr, pin, hardShape_of_hardDirs R _ j
-    (hardDirs_of_rows legs R two i j ne rows) ?_⟩
+    (hardDirs_of_rows legs R two i j ne rows) ?_ ?_⟩
+  · intro k hk
+    by_cases eq : k = j
+    · exact eq.symm ▸ ordinary
+    · simp [eq] at hk
   refine find?_eq_some_of_unique (List.mem_finRange j) (by simp [ordinary]) ?_
   intro b _ hb
   by_contra h

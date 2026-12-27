@@ -424,8 +424,8 @@ theorem targetFactor_relabel_three (hkin : tR.kin = t₀.kin)
   have hs : ∀ h, (Γ.relabel σV σH).side ((Γ.relabel σV σH).g.vtx
       ((Γ.relabel σV σH).g.pair (σH h))) = Γ.side (Γ.g.vtx (Γ.g.pair h)) := fun h => by
     erw [relabel_pair, relabel_vtx, relabel_side]
-  unfold targetFactor
-  rw [he, he']
+  rw [targetFactor_eq_on_of_edges he (by simp)]
+  refine (targetFactor_eq_on_of_edges he' (Nat.le_refl 3) _ L).trans ?_
   refine (targetFactorOn_triple_of tR hbR _ L _ _ _).trans ?_
   rw [hkin]
   refine key _ _ _ _ _ _ _ (σH.symm_apply_apply a) (σH.symm_apply_apply b)

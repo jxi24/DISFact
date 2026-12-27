@@ -93,8 +93,8 @@ private theorem coordLoop_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.r
 private theorem solveLoops_single {G : CutGraph nf} (t : Term G) {x : Fin G.g.nH}
     (hx : cutReps (Γ := G) = [x]) :
     solveLoops t = solveStep t (coordLoop t x).toList [] x := by
-  simp only [solveLoops, hx, List.foldl_cons, List.foldl_nil, List.filterMap_cons,
-    List.filterMap_nil]
+  rw [solveLoops_of_oneCut t hx]
+  simp only [List.filterMap_cons, List.filterMap_nil]
   cases h : coordLoop t x <;> simp [h]
 
 /-- **[R.15a.3.p2i.r1.h18]** The hard-cut coordinate [RG.11.d12] of a relabelled base term is that of

@@ -92,7 +92,8 @@ theorem pdf_tree_eq_collins (ren : MSbarScheme th D) (hren : ren.Valid)
   let k := GE.disKin th ren.ct T .F2 ξ μr μr
   have hbare (a : Parton th.nf) (ε : ℂ) :
       ren.pdfBare T 0 a μr ε ξ = GE.treePdfD D k a ε ξ :=
-    (GE.treePdfD_eq_sum_pdfGraphValue D k a ε ξ).symm
+    (ren.pdfBare_of_ne_two T (by decide) a μr ε ξ).trans
+      (GE.treePdfD_eq_sum_pdfGraphValue D k a ε ξ).symm
   constructor
   · rw [pdf_zero ren hren]
     apply Filter.Tendsto.limUnder_eq
@@ -481,10 +482,12 @@ theorem bornHandbag_preIntegrandPPT (f : Fin nf) (t : Term (handbag f)) (u : Ter
   intro gp bornMatrix bornTrace label
   have hm pm μT := bornHandbag_pairHardMatD f t.factorTerm u.factorTerm ht hu htr hur H A hH hA η d pm μT
   have hcl : closedFermionLoops (Γ := handbag f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := false) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hcla : closedFermionLoops (Γ := antiHandbagB f) = 0 := by
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+    refine closedFermionLoops_of_uncut (a := true) rfl ?_
+    simp (config := {decide := true}) [uncutFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut, FieldKind.dual]
   constructor
   · simp only [preIntegrandPPT, htp, hcl, pow_zero, mul_one, List.head?_cons,
@@ -548,11 +551,11 @@ theorem bornHandbag_targetFactor (f : Fin nf) (t : Term (handbag f)) (u : Term (
   have hu' : targetFactorEdges u 0 = [0, 1] := by
     simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
   constructor
-  · rw [targetFactor, ht']
+  · rw [targetFactor_eq_on_of_edges ht' (by simp)]
     simp only [targetFactorOn, ht, reduceCtorEq, ↓reduceIte]
     congr 1
     all_goals funext j; fin_cases j <;> rfl
-  · rw [targetFactor, hu']
+  · rw [targetFactor_eq_on_of_edges hu' (by simp)]
     simp only [targetFactorOn, hu, reduceCtorEq, ↓reduceIte]
     congr 1
     all_goals funext j; fin_cases j <;> rfl

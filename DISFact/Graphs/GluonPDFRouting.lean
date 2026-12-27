@@ -18,12 +18,13 @@ def realCubicRoute : MomentumRouting realCubic where
   coord_loop := by decide
 
 /-- **[G.38]** Opposite shifts of the two cuts preserve both target
-momenta. The evaluator integrates along the physical cut. -/
+momenta. B102 selects the Wilson coordinate for the hard integration. -/
 theorem realCubic_hardShape :
-    hardShape realCubicRoute = .one ⟨0, by decide⟩ ![1,-1] := by
-  apply hardShape_of_hardDirs
-  · decide
-  · decide
+    hardShape realCubicRoute = .one ⟨1, by decide⟩ ![1,-1] := by
+  have dirs : hardDirs realCubicRoute = [![1,-1]] := by decide
+  unfold hardShape
+  rw [dirs]
+  rfl
 
 /-- **[G.38]** The target search chooses the incoming leg and pins the
 physical coordinate. The selected point enforces the parton momentum. -/

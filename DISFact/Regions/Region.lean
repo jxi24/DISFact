@@ -73,6 +73,17 @@ def NoTargetSelfEnergy (A : Finset (Fin Γ.g.nV)) : Prop :=
       (∃ v ∈ W, (Γ.g.kind v).photonFlavor.isSome) ∨
         (∃ e, Γ.g.vtx e ∈ W ∧ Γ.g.vtx (Γ.g.pair e) ∈ A ∧ Γ.IsCut e)
 
+/-- **[RG.5b] One hard scattering:** every connected piece of the hard part `Aᶜ` on one side of the
+cut contains a photon vertex: from every `v ∉ A` a path inside `Aᶜ`, on the side of `v` (so through
+uncut lines only), leads to a photon vertex ([G.9a]). Compare `photon_reach` in [G.20], where the
+path may cross the cut. Collins 2011, §5.3.3, §8.1.1, §11.2: the hard scattering is at the photon
+vertex; a piece without a photon, e.g. `gluon → q q̄` with `q`, `q̄` cut, has only collinear momentum
+coming in and no hard phase space (B107 (A), project lead 2026-12-23). -/
+def HardPhoton (A : Finset (Fin Γ.g.nV)) : Prop :=
+  ∀ v, v ∉ A → ∃ w, (Γ.g.kind w).photonFlavor.isSome ∧
+    Relation.ReflTransGen (fun a b => (a ∉ A ∧ Γ.side a = Γ.side v) ∧
+      (b ∉ A ∧ Γ.side b = Γ.side v) ∧ ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b) v w
+
 /-- **[RG.5] Region condition** on the collinear vertex set `A`. The clause `attach_not_cut`
 (decision Q-D3, 2026-12-02) says that no quark or antiquark `A`–`H` propagator is a cut line.
 Gluon `A`–`H` propagators may be cut (decision of the project lead, 2026-12-06, B29 option (a);
@@ -88,7 +99,11 @@ leg and no ghost leg; gluon legs are unrestricted. Graphs failing them have no r
 the remainder (H4/H5).
 
 Old → new (B65 (c), lead 2026-12-14): the previous clauses are augmented by
-`no_target_selfEnergy` [RG.5a], placing target-leg self-energies in `A`. -/
+`no_target_selfEnergy` [RG.5a], placing target-leg self-energies in `A`.
+
+Old → new (B107 (A), project lead 2026-12-23): the previous clauses are augmented by `H_photon`
+[RG.5b]: every connected piece of `H` on one side of the cut contains a photon vertex. At `k = 2`
+this removes 32 region terms (`NOTES/blockers/B107.md` §5); their graphs stay in the remainder. -/
 structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
   target_mem : ∀ v, Γ.g.kind v = .target → v ∈ A
   current_not_mem : ∀ v f, (Γ.g.kind v).photonFlavor = some f → v ∉ A
@@ -103,6 +118,7 @@ structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
     isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h'
   target_no_ghost : ∀ s, ∀ h ∈ Γ.targetLegs s, ¬ isGhostLike (Γ.g.field h)
   no_target_selfEnergy : Γ.NoTargetSelfEnergy A
+  H_photon : Γ.HardPhoton A
 
 end CutGraph
 

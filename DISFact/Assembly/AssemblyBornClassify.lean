@@ -386,7 +386,8 @@ private theorem antiHandbag_isRegion (f : Fin nf) : (antiHandbagB f).IsRegion {0
       intro s e he
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at he <;> subst he <;>
         simp [CutGraph.isGhostLike, FieldKind.dual]
-    no_target_selfEnergy := h.no_target_selfEnergy }
+    no_target_selfEnergy := h.no_target_selfEnergy
+    H_photon := h.H_photon }
 
 /-- **[P4.h7.h91]** In every order-zero DIS region the collinear vertex set consists of
 the target alone. -/

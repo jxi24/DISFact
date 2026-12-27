@@ -2,11 +2,11 @@
 
 Usage: python3 contrib_compare.py BASE.txt HEAD.txt [--approved]
 Fails (exit 1) if
-  * a declaration present on both has a different type or (for definitions) value, unless
-    --approved (label `statement-change-approved`);
+  * a declaration of the base is removed, or has a different type or (for definitions) value on
+    the head, unless --approved (label `statement-change-approved`), which only lists them;
   * a declaration present on both gained `sorryAx` or any non-standard axiom;
   * a new declaration depends on an axiom other than the standard ones or `sorryAx`.
-Reports (does not fail) declarations removed and new declarations that use `sorryAx`.
+Reports (does not fail) new declarations that use `sorryAx`.
 """
 import sys
 
@@ -31,8 +31,7 @@ def main():
     fails, notes = [], []
     for n, (th, vh, ty) in bs.items():
         if n not in hs:
-            notes.append(f"removed: `{n}`")
-            fails.append(f"declaration removed: `{n}`")
+            (notes if approved else fails).append(f"declaration removed: `{n}`")
             continue
         h = hs[n]
         if h[0] != th:

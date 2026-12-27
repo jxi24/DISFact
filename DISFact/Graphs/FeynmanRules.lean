@@ -141,7 +141,11 @@ Old → new (docstring only; Q-TLEG, project lead 2026-12-22): "the full blob is
 corrections on a single target leg are inside `amp` and excluded from the graphs ([G.20c]), but no
 ladder rungs. The correlator `Φ` written above also contains the rungs, which the graphs keep
 ([G.20], [G.21]); it fixes the orientation, field order and normalization of `amp`, not its
-diagram content. -/
+diagram content.
+
+Old → new (docstring only; Q-IDFERM (a), project lead 2026-12-25): for four or more quark legs `amp` is
+the correlator with its fields in reverse slot order, the right side of the cut first, as written above
+for one pair. The evaluators carry the matching sign of the open quark chains [GE.E11m]. -/
 structure TargetSubgraph (nf : ℕ) where
   /-- the target's plus momentum -/
   Pplus : ℝ
@@ -262,7 +266,14 @@ For `conv` [R.8], the proof route uses PDF Hölder estimates at `x` and kernel b
 CT18 and NNPDF3.x found no jumps or kinks (`NOTES/blockers.md` B19).
 
 **All-orders:** boost covariance (Q11), the small-`k⁺` option (b) and the Hölder option (A) are
-marked REVISIT for multi-leg blobs (#60). -/
+marked REVISIT for multi-leg blobs (#60).
+
+Spacelike total momentum (decision of the project lead, 2026-12-24, Q-TIMELIKE, option (A)), old → new:
+no condition on the sign of the square → new clause `spacelike`, the total momentum leaving `T` on the
+left of the cut has square `≤ 0`. Reason: a stable target. If the spectator system has mass `M_X ≥ M`,
+the total momentum `k` with `ξ = k⁺/P⁺` has `k² = ξM² − (ξM_X² + k_T²)/(1 − ξ) ≤ −ξ²M²/(1 − ξ) < 0`. For
+`k² > 0` the two propagators of the order-two ladder pinch at `η → 0`. The condition is not imposed leg by
+leg: with several target legs one leg may be timelike. The other clauses are unchanged. -/
 structure CollinearScaling : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
   `(0, 1]` of `P⁺` -/
@@ -309,6 +320,14 @@ structure CollinearScaling : Prop where
       T.GluonEndpointConserving δ legs i ks' →
       ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
         C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+  /-- spacelike total momentum: the total momentum leaving `T` on the left of the cut has square
+  `≤ 0` (stable target; decision of the project lead, 2026-12-24, Q-TIMELIKE, option (A)) -/
+  spacelike : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    LC.dot
+      ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
+        ∑ j with (legs.get j).2 = true, (ks j).perp⟩
+      ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
+        ∑ j with (legs.get j).2 = true, (ks j).perp⟩ ≤ 0
 
 end TargetSubgraph
 

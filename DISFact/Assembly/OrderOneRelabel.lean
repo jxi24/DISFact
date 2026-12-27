@@ -261,7 +261,7 @@ noncomputable def treeValueAt (vf : Fin m → Bool) (pre : (Fin m → LC) → �
 end TreeValue
 
 /-- **[P4.h8.r1.h7]** [GE.E29] at zero hard direction is [P4.h8.r1.d1] of the term's data. -/
-theorem termEvalDAt_eq_treeValueAt {Γ : CutGraph nf} (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ)
+theorem termEvalDAt_eq_treeValueAt {Γ : CutGraph nf} (t : Term Γ) (hu : ∀ i, cutTerm t i = t) (ℓ : LoopMomenta Γ) (η : ℝ)
     (ε : ℂ) :
     termEvalDAt t false 0 0 ℓ η ε =
       treeValueAt (cutReps (Γ := Γ)).length (cutReps (Γ := Γ)).get (solveLoops t)
@@ -280,6 +280,7 @@ theorem termEvalDAt_eq_treeValueAt {Γ : CutGraph nf} (t : Term Γ) (ℓ : LoopM
         treeTgt mom (ltCoeff t 0) (freePart t ℓ m) (r i) - (mom (r i) (freePart t ℓ m)).minus) := by
     intro m
     unfold cutSolve
+    simp only [hu]
     rw [hMat]
     rfl
   have hA : ∀ m : FreeLoop t → ℝ, assembleD t 0 0 ℓ m =
@@ -304,7 +305,9 @@ theorem termEvalDAt_eq_treeValueAt {Γ : CutGraph nf} (t : Term Γ) (ℓ : LoopM
     rcases l with _ | ⟨a, _ | ⟨b, l⟩⟩ <;> rfl
   have hJ : cutJac t ℓ =
       treeJac N r (solveLoops t) t.route.loopCoeff mom (plusCoeff t) t.hardPlus ℓ := by
-    unfold cutJac treeJac hardCutOf
+    unfold cutJac
+    simp only [hu]
+    unfold treeJac hardCutOf
     rw [hC, hMat]
     rfl
   have hM : ∀ m : FreeLoop t → ℝ, hardMap t 0 0 ℓ m =
@@ -359,12 +362,14 @@ theorem tgtLoop_unrelabel {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g.nV)}
 
 /-- **[P4.h8.r1.h10] Transport of [GE.E29] along a relabelling, for any number of loops**: two
 terms with corresponding routing, cut list, solve loops, `hardPlus`, propagator momenta and equal
-pre-integrands at equal loop momenta have equal values at fixed light-front variables. -/
+pre-integrands at equal loop momenta have equal values at fixed light-front variables. `hu₀`, `huR` (added for B126 (B)):
+every cut line reads the photon momentum of the term itself [GE.E14u], as for a single cut line. -/
 theorem termEvalDAt_unrelabel_of {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g.nV)}
     {σH : Equiv.Perm (Fin Γ.g.nH)} (t₀ : Term Γ) (tR : Term (Γ.relabel σV σH))
     (hr : t₀.route = tR.route.unrelabel) (hkin : tR.kin = t₀.kin)
     (hc : cutReps (Γ := Γ.relabel σV σH) = (cutReps (Γ := Γ)).map σH)
     (hs : solveLoops tR = solveLoops t₀) (hp : tR.hardPlus = t₀.hardPlus)
+    (hu₀ : ∀ i, cutTerm t₀ i = t₀) (huR : ∀ i, cutTerm tR i = tR)
     (hprop : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hpropF : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ),
       tR.factorTerm.propMom (σH h) L = t₀.factorTerm.propMom h L)
@@ -394,8 +399,8 @@ theorem termEvalDAt_unrelabel_of {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g.
   have h6 : (fun h => tR.route.loopCoeff (σH h)) = t₀.route.loopCoeff := by rw [hr]; rfl
   have h7 : (fun h => lineMomentum tR.route tR.kin.q (σH h)) =
       lineMomentum t₀.route t₀.kin.q := by rw [hr, hkin]; rfl
-  refine (termEvalDAt_eq_treeValueAt tR ℓ η ε).trans
-    (Eq.trans ?_ (termEvalDAt_eq_treeValueAt t₀ ℓ η ε).symm)
+  refine (termEvalDAt_eq_treeValueAt tR huR ℓ η ε).trans
+    (Eq.trans ?_ (termEvalDAt_eq_treeValueAt t₀ hu₀ ℓ η ε).symm)
   refine (treeValueAt_congr_cut (l := cutReps (Γ := Γ)) (l' := cutReps (Γ := Γ.relabel σV σH))
     σH hc _ _ _ _ _ _ _ _ _ _).trans ?_
   erw [h1, h2, h3, h4, h5, h6, h7, hs, hp]

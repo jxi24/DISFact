@@ -122,6 +122,21 @@ theorem noTargetSelfEnergy_map {A : Finset (Fin Γ.g.nV)} (hA : Γ.NoTargetSelfE
     rw [e.pair, e.vtx] at this
     exact (hW _).2 this
 
+/-- **[R.15a.3.p2i.r1.h9a]** The clause [RG.5b] transports along an isomorphism. -/
+theorem hardPhoton_map {A : Finset (Fin Γ.g.nV)} (hA : Γ.HardPhoton A) :
+    Γ'.HardPhoton (A.map e.eV.toEmbedding) := by
+  intro v' hv'
+  obtain ⟨v, rfl⟩ := e.eV.surjective v'
+  have hmem : ∀ a, e.eV a ∈ Finset.map e.eV.toEmbedding A ↔ a ∈ A := fun a => by simp
+  rw [hmem] at hv'
+  obtain ⟨w, hw, hp⟩ := hA v hv'
+  refine ⟨e.eV w, by rw [e.kind]; exact hw, hp.lift e.eV ?_⟩
+  rintro a b ⟨⟨ha, ha'⟩, ⟨hb, hb'⟩, h, h1, h2⟩
+  refine ⟨⟨by rwa [hmem], by rw [e.side, e.side, ha']⟩, ⟨by rwa [hmem], by rw [e.side, e.side, hb']⟩,
+    e.eH h, ?_, ?_⟩
+  · rw [e.vtx, h1]
+  · rw [e.pair, e.vtx, h2]
+
 /-- **[R.15a.3.p2i.r1.h10]** The region condition [RG.5] transports along an isomorphism. -/
 theorem isRegion_map {A : Finset (Fin Γ.g.nV)} (hA : Γ.IsRegion A) :
     Γ'.IsRegion (A.map e.eV.toEmbedding) where
@@ -169,6 +184,7 @@ theorem isRegion_map {A : Finset (Fin Γ.g.nV)} (hA : Γ.IsRegion A) :
     rw [e.field]
     exact hA.target_no_ghost s h hh
   no_target_selfEnergy := e.noTargetSelfEnergy_map hA.no_target_selfEnergy
+  H_photon := e.hardPhoton_map hA.H_photon
 
 /-- **[R.15a.3.p2i.r1.h11]** Quark attachments [RG.11.d9] transport along an isomorphism. -/
 theorem quarkAttach_map (A : Finset (Fin Γ.g.nV)) (s : Bool) :

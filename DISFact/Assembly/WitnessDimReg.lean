@@ -71,7 +71,8 @@ private theorem targetFactor_spacelike_eq_zero_of_legs (t : Term Γ) (f : Fin nf
     (hlegs : (targetFactorEdges t v).map (fun e => (Γ.g.field e, Γ.side (Γ.g.vtx (Γ.g.pair e)))) ≠
       [(.quark f, true), (.antiquark f, false)]) : targetFactor t σ L v = 0 := by
   by_contra hn
-  unfold targetFactor targetFactorOn at hn
+  replace hn := right_ne_zero_of_mul hn
+  unfold targetFactorOn at hn
   rw [hT] at hn
   exact hlegs (spacelikeQuarkTarget_legs_of_amp_ne_zero f hn)
 
@@ -1152,7 +1153,7 @@ private theorem integrable_born_exact_cut_node {nf : ℕ} {Γ : CutGraph nf}
   dsimp only
   rw [← lfMom_eq R k.q c j₀ hloop]
   change F (p ℓ) = _
-  rw [targetFactor, hab]
+  rw [targetFactor_eq_on_of_edges hab (by simp)]
   rw [targetFactorOn_pair k R]
   generalize hsa' : Γ.side (Γ.g.vtx (Γ.g.pair a)) = sa
   generalize hsb' : Γ.side (Γ.g.vtx (Γ.g.pair b)) = sb
@@ -1200,7 +1201,7 @@ private theorem integrable_born_exact_piece {nf : ℕ} {Γ : CutGraph nf}
     rfl
   have hJ (ℓ : LoopMomenta Γ) : cutJac t ℓ = LF.cutFactor (lfMom R k.q c ℓ).1 := by
     rw [cutJac, show hardCutOf t = none from rfl, Matrix.det_unique, hmat,
-      Fintype.prod_subsingleton _ default]
+      Fintype.prod_subsingleton _ default, cutTerm_of_subsingleton]
     simp only [reduceCtorEq, ite_false, cutReps_get_of_oneCut c hreps, lfMom]
     rcases ha with h | h <;> simp [h, t, Term.base]
   let S := [a, c, Γ.g.pair b]
@@ -1483,7 +1484,7 @@ private theorem integrable_born_projected_target {nf : ℕ} {Γ : CutGraph nf}
           (Fin.cons (σ a).1 (Fin.cons (σ b).1 finZeroElim))
           (Fin.cons (toColorIdx _ (σ a).2) (Fin.cons (toColorIdx _ (σ b).2) finZeroElim)) := by
     subst s₁; subst s₂
-    rw [targetFactor, hab]
+    rw [targetFactor_eq_on_of_edges hab (by simp)]
     dsimp only [targetFactorOn]
     rw [hkin]
     congr 2

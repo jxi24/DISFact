@@ -1,3 +1,4 @@
+import DISFact.Graphs.QuarkReturns
 import DISFact.Assembly.OrderOneRelabelPre
 import DISFact.Assembly.OrderOneWard
 import DISFact.Graphs.LegSymmetry
@@ -1097,14 +1098,9 @@ theorem closedFermionLoops_wilson_relabel :
       h ∉ walkQuark (orderOneWilsonGraph f left anti).g.nH h := by
     cases anti <;> intro h <;> fin_cases h <;> simp (config := {decide := true})
       [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter, FieldKind.dual]
-  have hzero (G : CutGraph nf) (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) :
-      closedFermionLoops (Γ := G) = 0 := by
-    unfold closedFermionLoops
-    rw [filter_eq_nil_of_none]
-    · rfl
-    · intro h _
-      simp [ha h]
-  refine hzero _ fun h => ?_
+  refine (closedFermionLoops_relabel_of_acyclic σV σH (fun h => ?_) hacyclic).trans
+    (closedFermionLoops_eq_zero_of_oneWay (a := anti) hacyclic
+      (by cases left <;> cases anti <;> rfl))
   obtain ⟨a, rfl⟩ := σH.surjective h
   erw [walkQuark_unrelabel hslots]
   intro hm

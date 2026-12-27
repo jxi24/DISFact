@@ -876,7 +876,8 @@ private theorem pdfMatD_single_gluon_ray {ρ : ℝ} (hρ : ρ ≠ 0)
     (hl : ∀ e, t.lsub e = MomSub.id Γ) (hins : ∀ e, t.ins e = 1)
     (hq : t.kin.q.minus = 0 ∧ t.kin.q.perp = 0)
     (hL : ∀ j, (L j).minus = 0 ∧ (L j).perp = 0)
-    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl)
+    (hvs : ∀ e, t.vsub e = MomSub.id Γ := by exact fun _ => rfl) :
     let M := pdfMatD t (hardPoint L c lp m 1) ((ρ ^ 2)⁻¹ * η) d hs₁ hs₂ s
     let k : ℤ := (hs₂.map quarkDeg).sum - 1 + (hs₁.map quarkDeg).sum + gluonDeg h -
       (if Γ.g.kind (Γ.g.vtx h) == .eikonalG then 1 else 0) -
@@ -889,8 +890,9 @@ private theorem pdfMatD_single_gluon_ray {ρ : ℝ} (hρ : ρ ≠ 0)
   have hsq := fun e => pdfSqD_scale t L c e lp m ρ (hl e) hq hL
   have hquark := fun e => quarkLineD_ray hρ t H₁ Hρ rfl rfl η e hins
     (fun e => (hm e).1) (fun e => (hm e).2.1) (hsq e) (hres e)
-  have hgl := gluonTermsD_ray_ends hρ t H₁ Hρ rfl rfl η h
-    (hm h).1 (hm h).2.1 (hm h).2.2 (hsq h)
+  have hgl := gluonTermsD_ray_ends_vtx hρ t H₁ Hρ rfl rfl η h
+    (hm h).1 (hm h).2.1 (hm h).2.2 (hsq h) (fun _ => (hvs _).trans (hl _).symm)
+    (fun _ => (hvs _).trans (hl _).symm)
   dsimp only
   apply pdfMatD_ray (by exact_mod_cast hρ) t H₁ Hρ rfl rfl rfl
   rw [hgluon]
@@ -1413,7 +1415,8 @@ private theorem quarkPDFNumerator_regulator_split (t : Term Γ) (L : FullLoop Γ
         Γ.g.kind (Γ.g.vtx (Γ.g.pair k)) = .target ∧
         (∃ f, Γ.g.field h₀ = .quark f ∨ Γ.g.field h₀ = .antiquark f) ∧
         (∃ f, Γ.g.field (Γ.g.pair k) = .quark f ∨ Γ.g.field (Γ.g.pair k) = .antiquark f))
-    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl)
+    (hvs : ∀ e, t.vsub e = MomSub.id Γ := by exact fun _ => rfl) :
     ∃ (F : ℝ → ℝ → ℝ → ℂ) (j : ℤ),
       (∀ ρ lm η, quarkPDFNumerator t (hardPoint L c lp lm ρ) η d =
         eikLinesD t (hardPoint L c lp 0 1) η * F ρ lm η) ∧
@@ -1440,7 +1443,7 @@ private theorem quarkPDFNumerator_regulator_split (t : Term Γ) (L : FullLoop Γ
         ring
       · intro ρ hρ m η
         have hM := pdfMatD_single_gluon_ray hρ.ne' t L c lp m η d (h₀ :: hs) ks s h
-          hgl hkind hh hslots hv hl hins hq hL hres
+          hgl hkind hh hslots hv hl hins hq hL hres hvs
         dsimp only at hM ⊢
         rw [hM, quarkContraction_ray hρ.ne' t _ _ hne h₀t hkt hf hkf]
         change C * ((ρ : ℂ) ^ (degree + 1) * _) = _

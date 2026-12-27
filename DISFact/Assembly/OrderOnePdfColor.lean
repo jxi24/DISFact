@@ -110,6 +110,7 @@ theorem targetFactor_congr_assign (t : Term Γ) {σ σ' : Assign Γ} (L : FullLo
     have h' := (mem_targetFactorEdges t vT e).mp he
     exact h e (by simpa [hList] using h')
   unfold targetFactor targetFactorOn
+  refine congrArg (_ * ·) ?_
   dsimp only
   congr 1
   · funext j
