@@ -50,17 +50,15 @@ theorem cubicLoop_not_target (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
   intro x y hx hy
   exact (unique x hx.1 hx.2.1).trans (unique y hy.1 hy.2.1).symm
 
-/-- **[G.38]** The target opposite the contact lands on the linear
-operator. This pins the Wilson coordinate and leaves one hard direction. -/
-theorem cubicLoop_pinned_shape (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
+/-- **[G.38]** The target opposite the contact lands on the linear operator. -/
+theorem cubicLoop_attachment (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
     (hu : Γ.g.kind u = .ggg) (h : Fin Γ.g.nH)
     (vh : Γ.g.vtx h = u) (vp : Γ.g.vtx (Γ.g.pair h) = u)
     (legs : partonicTreeLegs Γ .gluon) (order : Γ.g.gluonPower = 2)
     (count : Γ.g.gluonContacts.card = 1) (v : Fin Γ.g.nV)
-    (hv : Γ.g.IsGluonContact v) (s : ContactSlots Γ v) (q : LC) :
-    ∃ R l k L j, routing Γ = some R ∧ externalPoint R q = some (l, k, L) ∧
-      hardShape R = .one j (Pi.single j 1) := by
-  refine VirtualThree.pinned_shape_of_attachment hu hv s ?_ ok legs order count q
+    (s : ContactSlots Γ v) :
+    ∃ e, Γ.g.kind (Γ.g.vtx e) = .target ∧
+      Γ.g.vtx (Γ.g.pair e) = Γ.g.vtx (Γ.g.pair s.a) := by
   obtain ⟨k, _, only⟩ := one_contact_vertex ok order count
   have uk : u = k := by
     by_contra ne
@@ -77,6 +75,19 @@ theorem cubicLoop_pinned_shape (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
   have ne := cubicLoop_not_target ok u hu h vh vp e te
   have op := (free_vertex ok _ (only _ ne)).resolve_left (ok.wf.no_target_selfloop e te)
   exact ⟨e, te, operator_same_side ok _ _ op (cubic_wire ok order count u hu s.a s.ha).2 se⟩
+
+/-- **[G.38]** The target opposite the contact lands on the linear
+operator. This pins the Wilson coordinate and leaves one hard direction. -/
+theorem cubicLoop_pinned_shape (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
+    (hu : Γ.g.kind u = .ggg) (h : Fin Γ.g.nH)
+    (vh : Γ.g.vtx h = u) (vp : Γ.g.vtx (Γ.g.pair h) = u)
+    (legs : partonicTreeLegs Γ .gluon) (order : Γ.g.gluonPower = 2)
+    (count : Γ.g.gluonContacts.card = 1) (v : Fin Γ.g.nV)
+    (hv : Γ.g.IsGluonContact v) (s : ContactSlots Γ v) (q : LC) :
+    ∃ R l k L j, routing Γ = some R ∧ externalPoint R q = some (l, k, L) ∧
+      hardShape R = .one j (Pi.single j 1) := by
+  refine VirtualThree.pinned_shape_of_attachment hu hv s ?_ ok legs order count q
+  exact cubicLoop_attachment ok u hu h vh vp legs order count v s
 
 /-- **[G.38]** At a cubic tadpole the two loop ends have opposite rows.
 The remaining leg therefore carries no loop momentum in any routing. -/
@@ -170,6 +181,84 @@ theorem cubicLoop_metric_integrals (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
     rw [metricLine_same t H η h _ _ side gauge left right,
       cubicLoopNumerator_zero ok u hu ⟨h, vh, vp⟩, mul_zero]
   exact ⟨virtual_zero t L c num ε zero, real_zero t L c w j num z ε zero⟩
+
+/-- **[G.38]** A physical cut cannot use the target line of the linear
+operator. On that side it must meet the sole free leg of the tadpole. -/
+theorem cubicLoop_cut_rep (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
+    (hu : Γ.g.kind u = .ggg) (h : Fin Γ.g.nH)
+    (vh : Γ.g.vtx h = u) (vp : Γ.g.vtx (Γ.g.pair h) = u)
+    (legs : partonicTreeLegs Γ .gluon) (order : Γ.g.gluonPower = 2)
+    (count : Γ.g.gluonContacts.card = 1) (v : Fin Γ.g.nV)
+    (hv : Γ.g.IsGluonContact v) (s : ContactSlots Γ v)
+    (j : Fin Γ.g.nH) (vj : Γ.g.vtx j = u) (jh : j ≠ h) (jp : j ≠ Γ.g.pair h)
+    (b : Fin Γ.g.nH) (mem : b ∈ cutReps (Γ := Γ)) :
+    Γ.IsCut j ∧ b = if Γ.side u then j else Γ.g.pair j := by
+  have field := cut_gluon ok legs order count b mem
+  have test := (List.mem_filter.mp mem).2
+  simp only [Bool.and_eq_true] at test
+  have cb : Γ.IsCut b := by simpa [Canon.isCut, CutGraph.IsCut, and_assoc] using test.1.1
+  obtain ⟨wire, op⟩ := cubic_wire ok order count u hu s.a s.ha
+  obtain ⟨k, ck, side, fk, eq⟩ :=
+    cut_on_side ok b cb test.1.2 .gluon rfl field (Γ.side (Γ.g.vtx (Γ.g.pair s.a)))
+  have vk : Γ.g.vtx k = u := by
+    by_contra away
+    obtain ⟨x, _, only⟩ := one_contact_vertex ok order count
+    have ux : u = x := by
+      by_contra ne
+      have z := only u ne
+      simp [hu, VertexKind.gPower] at z
+    subst x
+    have pk := (free_vertex ok _ (only _ away)).resolve_left ck.1
+    have same := operator_same_side ok _ _ pk op side
+    have va : Γ.g.vtx s.a = v := by
+      have m : s.a ∈ (Γ.g.halfEdgesAt v).val := by rw [s.cover]; simp
+      change s.a ∈ Γ.g.halfEdgesAt v at m
+      exact (Finset.mem_filter.mp m).2
+    have opp := wire.2.2
+    rw [va] at opp
+    have single := (cubic_linear_wire ok order count u v _ hu hv op opp).1
+    obtain ⟨i, unique⟩ := linear_label ok _ op single
+    obtain ⟨e, te, ve⟩ := cubicLoop_attachment ok u hu h vh vp legs order count v s
+    obtain ⟨l, r, fl, fr, _, _, targets⟩ := gluon_legs legs
+    have fe : Γ.g.field e = .gluon := by
+      rcases (targets e).mp te with a | a
+      · rw [a, fl]
+      · rw [a, fr]
+    have ei := unique _ ve (by rw [ok.wf.dual, fe]; rfl)
+    exact ck.2.1 (by rw [unique k same fk, ← ei, Γ.g.pair_invol, te])
+  have m : k ∈ Γ.g.halfEdgesAt u := by simp [FGraph.halfEdgesAt, vk]
+  rw [cubicLoop_slots ok u hu h vh vp j vj jh jp] at m
+  simp only [Finset.mem_insert, Finset.mem_singleton] at m
+  rw [vk] at side
+  rw [← side] at eq
+  rcases m with e | e | e
+  · subst k
+    exact ⟨ck, eq⟩
+  · exact (ck.2.2 (by rw [e, vh, vp])).elim
+  · exact (ck.2.2 (by rw [e, vp, Γ.g.pair_invol, vh])).elim
+
+/-- **[G.38]** The complete physical cut list is empty or consists of
+the left-oriented third leg. The Wilson cut is measured separately. -/
+theorem cubicLoop_cuts (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
+    (hu : Γ.g.kind u = .ggg) (h : Fin Γ.g.nH)
+    (vh : Γ.g.vtx h = u) (vp : Γ.g.vtx (Γ.g.pair h) = u)
+    (legs : partonicTreeLegs Γ .gluon) (order : Γ.g.gluonPower = 2)
+    (count : Γ.g.gluonContacts.card = 1) (v : Fin Γ.g.nV)
+    (hv : Γ.g.IsGluonContact v) (s : ContactSlots Γ v)
+    (j : Fin Γ.g.nH) (vj : Γ.g.vtx j = u) (jh : j ≠ h) (jp : j ≠ Γ.g.pair h) :
+    (¬ Γ.IsCut j ∧ cutReps (Γ := Γ) = []) ∨
+      (Γ.IsCut j ∧ cutReps (Γ := Γ) = [if Γ.side u then j else Γ.g.pair j]) := by
+  have rep := cubicLoop_cut_rep ok u hu h vh vp legs order count v hv s j vj jh jp
+  by_cases cut : Γ.IsCut j
+  · refine .inr ⟨cut, ?_⟩
+    have field := (cubic_spare ok u hu h (Γ.g.pair h)).2.1 j vj
+    obtain ⟨hc, hs, hf⟩ := cut_to_left ok j cut .gluon rfl field u vj
+    unfold cutReps
+    refine filter_eq_singleton_of_unique (List.nodup_finRange _) (List.mem_finRange _) ?_ ?_
+    · simp [hc, hs, hf]
+    intro b m test
+    exact (rep b (List.mem_filter.mpr ⟨m, test⟩)).2
+  · exact .inl ⟨cut, List.eq_nil_iff_forall_not_mem.mpr fun b m => cut (rep b m).1⟩
 
 /-- **[G.38]** With no physical cut the cubic tadpole has a defined
 virtual endpoint, equal to zero for every regulator and scale. -/
