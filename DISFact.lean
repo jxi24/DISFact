@@ -278,6 +278,8 @@ import DISFact.Assembly.PdfChainGluonMem
 import DISFact.Assembly.PdfChainGluonPre
 import DISFact.Assembly.HardKernelRealTopPre
 import DISFact.Assembly.HardKernelRealTopForms
+import DISFact.Assembly.HardKernelRealTopLimit
+import DISFact.Assembly.HardKernelRealTopValue
 import DISFact.Assembly.PdfTwoEmission
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero

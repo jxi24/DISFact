@@ -347,6 +347,12 @@ So `C_{T} = T_{T}Γ` in the continued limit for the rung and both interference c
   - `preIntegrandD_topLeft`, `preIntegrandD_topRight`: the region pre-integrand at the momenta of the two cuts, for every `LoopRoute` without `q` in the gluon; `LoopRoute.twoCutTop`: its two-cut data.
 - Open, in this order: (a) routings, `hardShape` and closed value of the two PDF graphs on every labelling, as `pdfGraphValue_ladder_closed`; (b) the region value from `twoCutTop` and `TwoCutNest.termEvalDBlobAt_eq`; (c) the `l_T` integral with `S²` at `k⁻, k_T ≠ 0` and Fubini in `(k⁻, k_T, l⁺)`, whose order differs on the two sides; (d) `η → 0⁺` by dominated convergence, `|l⁺/(l⁺ ∓ iη)| ≤ 1`, `Re ε < 0`; (e) labellings and class sum.
 
+**Intended final statement for `C_{T,x}`** (fixed before the proof; (a) and (b) aim at the same integral). H3, `0 < x`, `0 < Q`, `i = F₁, F₂`, every labelling `Γ` of `outerLeftG f` and every labelling `Γ'` of `chainWilsonGraph f true` (`outerRightG f` and `chainWilsonMirror f`), near `ε = 0`, `ε ≠ 0`:
+`evalD (T_{T,x} (disExpr … Γ i x Q μ)) ε = weight x · e_f² · (½ | 1) · pdfGraphValue th radialDimReg ct T (.quark f) Γ' x μ ε`.
+- Common integral, `X = xP⁺`, `y = (k⁻, k_T)`, `t = l/(l + X)`, `μ_η = t(X k_T²/(l + X) − 2Xk⁻ ∓ iη)`: `J(η, η') = c(ε) ∫ dy ∫_{l>0} dl (π/l) E(l, η') 2X f(l + X, y) π^{1−ε} Γ(ε) (−t) μ_η^{−ε}`, `E` the eikonal propagator.
+- PDF graph: `J(η, η)`, order `∫ d(p⁺, k_T) ∫ d^{2−2ε}S_T ∫ dk⁻`. Region: Born `× J(η, η/(2q⁻))`, order `∫ dy ∫ dl ∫ d^{2−2ε}l_T`. Lemma E (`MixedMass`) exchanges `k⁻` with the continued integral.
+- Both have the limit `J(0, 0)` for `Re ε < 0`; the two continued limits then agree without a formula for the continuation in `ε`.
+
 Plan for the values, in this order (item 1 is done, as above):
 1. Interference, `T_{T}T_{T,x}Γ → 0`: two-cut data for the pair-projected term (as `ladderTerm_twoCut`: `TwoCut`, since `l_T` is not in the hard cut line), the pre-integrand as in `leftT01_preIntegrandD`, then the `l_T` integral and the bound of `norm_nestedX_le`. `NestedForm` does not apply as it is: it is for one cut line and an `l⁻` integral.
    With `targetRegionD_relabel` this gives `targetRegionD = targetTermD`, hence the values of `evalD_outerLeft_relabel_all`, `evalD_outerRight_relabel_all`.
