@@ -9135,10 +9135,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38 | `DISFact.GluonPDF.MixedSample.value` | `DISFact/Graphs/GluonPDFSum.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.ordinaryMixed` | `DISFact/Graphs/GluonPDFSum.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.sum_single_contacts` | `DISFact/Graphs/GluonPDFSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicLoopNumerator` | `DISFact/Graphs/GluonPDFTadpoleIntegral.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.cubicLoopNumerator_zero` | `DISFact/Graphs/GluonPDFTadpoleIntegral.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicLoop_integrals` | `DISFact/Graphs/GluonPDFTadpoleIntegral.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.sum_oneContactCubic_integrals` | `DISFact/Graphs/GluonPDFTadpoleIntegral.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.oneContactCubic` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.cubicFactor` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.cubicFactor.of_bosonRule` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.cubicFactor.zero` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.sum_oneContactCubic_of_zero` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.sum_oneContactCubic` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.cubic_vertex_line_zero` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.preIntegrand_cubic_loop` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |

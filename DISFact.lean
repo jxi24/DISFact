@@ -97,6 +97,7 @@ import DISFact.Graphs.GluonPDFVirtualProfile
 import DISFact.Graphs.GluonPDFEndpoint
 import DISFact.Graphs.GluonPDFVirtualSum
 import DISFact.Graphs.GluonPDFTadpoleSum
+import DISFact.Graphs.GluonPDFTadpoleIntegral
 import DISFact.Graphs.GluonPDFCubicSum
 import DISFact.Graphs.KGluonHardEnd
 import DISFact.Graphs.LightFront
