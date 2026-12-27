@@ -737,12 +737,15 @@ structure TargetSubgraph.CollinearScalingBase {nf : ℕ} (T : TargetSubgraph nf)
       ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
         C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
   /-- Hölder continuity across zero gluon plus momentum (decision of the project lead, 2026-12-18,
-  B82, option (A′)): the same estimate, two-sided and with no jump at `kᵢ⁺ = 0`, for pairs of
-  configurations in the gluon-endpoint neighbourhood [H3.d3g] of a gluon leg `i` (the zero-plus
-  configuration itself included) -/
+  B82, option (A′)): the same estimate, two-sided and with no jump at zero plus momentum, for pairs
+  of configurations in the neighbourhood [H3.d3s] of a nonempty set `S` of gluon legs, all of which
+  may reach `k⁺ = 0`, also at the same time, while the quark legs stay interior (decision of the
+  project lead, 2026-12-26, B134, option (A)). Old → new: one gluon leg `i` with
+  `GluonEndpointConserving δ legs i` [H3.d3g] → a set `S` with `GluonSetEndpointConserving δ legs S`;
+  the old clause is the case `S = {i}` ([H3.g1]) -/
   holder_gluon : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ,
-    ∃ C : ℝ, ∀ (i : Fin legs.length) ks ks', T.GluonEndpointConserving δ legs i ks →
-      T.GluonEndpointConserving δ legs i ks' →
+    ∃ C : ℝ, ∀ (S : Finset (Fin legs.length)) ks ks', T.GluonSetEndpointConserving δ legs S ks →
+      T.GluonSetEndpointConserving δ legs S ks' →
       ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
         C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
 
@@ -822,9 +825,9 @@ theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScal
       fun _ ⟨h1, h2, h3, h4⟩ => ⟨h1, h2, fun j => (h3 j).2, h4⟩⟩
   holder_gluon := ⟨1, one_pos, le_rfl, fun legs spins colors δ hδ N => by
     obtain ⟨C, hC⟩ := gaussTarget_holder_on nf legs spins colors hδ N
-      (fun k => ∃ i, (gaussTarget nf).GluonEndpointConserving δ legs i k)
-      fun _ ⟨_, _, h1, h2, h3, _, h4⟩ => ⟨h1, h2, h3, h4⟩
-    exact ⟨C, fun i ks ks' h h' => hC ks ks' ⟨i, h⟩ ⟨i, h'⟩⟩⟩
+      (fun k => ∃ S, (gaussTarget nf).GluonSetEndpointConserving δ legs S k)
+      fun _ ⟨_, _, _, h1, h2, h3, _, h4⟩ => ⟨h1, h2, h3, h4⟩
+    exact ⟨C, fun S ks ks' h h' => hC ks ks' ⟨S, h⟩ ⟨S, h'⟩⟩⟩
 
 /-! ### Joint non-vacuity: a quark-only witness (decision of the project lead, 2026-12-03)
 

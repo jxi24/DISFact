@@ -3,6 +3,7 @@ import DISFact.Renorm.MSbar
 import DISFact.Renorm.CouplingFactors
 import DISFact.Renorm.CouplingPower
 import DISFact.Graphs.FeynmanRules
+import DISFact.Graphs.Splitting
 
 /-!
 # Chapter 4 — Renormalization: the MS-bar scheme (H1 finiteness, H2)
@@ -248,6 +249,8 @@ theorem pdfRenEps_two (T : TargetSubgraph th.nf) (a : Parton th.nf) (μf μr : �
   times a pure pole (uniformly in `z`: pointwise in `z`); here `Z^{(j)}` is the coefficient of
   `a_s(μ_f)^j`, the scheme's own coupling (decision Q16/(A));
 * the one-loop current and quark-field counterterms agree, `δ₁ = δ₂` per flavor ([H2.w], B53);
+* the quark and antiquark block of `Z^{(1)}` is the one-loop MS-bar kernel, `−S_ε P⁽⁰⁾_qq/ε` on the
+  diagonal and `0` off it ([H2.z1], B132);
 * "pure pole" means near `ε = 0` ([R.1a] `IsPurePoleNear`, decision on B9, project lead,
   2026-12-02): the earlier for-all-`ε` form forced every order-`≥ 1` counterterm and `Z` to vanish,
   because `S_ε = 0` at `ε = 1, 2, …` in Mathlib (`Renorm.Vacuity`).
@@ -268,6 +271,13 @@ structure Valid : Prop where
   needs it for every flavor. -/
   ct_ward : ∀ f : Fin th.nf,
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ren.ct (.ctCurrent f 1) ε = ren.ct (.ctQuark f 1) ε
+  /-- **[H2.z1]** One-loop PDF kernel between quarks and antiquarks, near `ε = 0` with one
+  neighbourhood for all `z`: `Z^{(1)}_{ab} = δ_{ab} (−S_ε P⁽⁰⁾_qq/ε)` ([H.P2], value Q-H3; decision of
+  the project lead, 2026-12-26, B132 option (A)). Old → new: only the pure pole of `Z_msbar` → this
+  value. The pure pole and [H1.fin] for one target do not fix it: a change `Z_{uu} + D`, `Z_{ud} − D`
+  cancels for a target with equal `u` and `d` densities. Entries with a gluon are not constrained. -/
+  Z_one : ∀ a b : Parton th.nf, a ≠ .gluon → b ≠ .gluon →
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ren.Z 1 a b ε = if a = b then FR.expectedZ1qq ε else 0
 
 /-- **[H1.fin] Finiteness after renormalization, for one target, through order `K`** (the
 finiteness half of **[H1]**): for every `g_s` power `k ≤ K`, the DIS graph sum with UV
