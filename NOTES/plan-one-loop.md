@@ -20,7 +20,7 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 | D4 (#260) | the three `sorry` branches (B, section 7): `0` for graphs of order above two in `partonicDISValue`, `partonicPDFValue`; `0` for gluon in gluon at order two (derived: scaleless); `couplingPow` from PR #226 | **approved**, implemented 2026-12-27 on `lead/fill-sorry-branches`: the three definitions have no `sorryAx`; the only declaration with its own `sorry` under [P5.1] is `tendsto_sum_regionTermValue` [P4] | `#print axioms` of [P5.1] |
 | D5 (#271) | B135: [P5.V] and [R.15c.3] | open | [P5.V] only |
 
-[P4] is stated for every `k` and every `ξ`. A new theorem [P4.le2] with `k ≤ 2`, `ξ = 1` is enough for [P5.1a], which has both. Decision (project lead, 2026-12-27): [P4] `tendsto_sum_regionTermValue` is restricted to `k ≤ 2` as part of #261 (before: it keeps its general statement). Reason: with the value 0 above order two (#260) it is probably false at even `k ≥ 4`.
+[P4] is stated for every `k` and every `ξ`. A new theorem [P4.le2] with `k ≤ 2`, `ξ = 1` is enough for [P5.1a], which has both. Decision (project lead, 2026-12-27): [P4] `tendsto_sum_regionTermValue` is restricted to `k ≤ 2` and `ξ = 1` as part of #261 (before: it keeps its general statement); a separate [P4.le2] is not needed. Reason: with the value 0 above order two (#260) it is probably false at even `k ≥ 4`.
 
 ## 2. Tasks
 
@@ -28,7 +28,7 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 
 | ID | Content | Runs | Needs |
 |---|---|---|---|
-| P4.le2 (#261) | theorem for `k ≤ 2`, `ξ = 1`; use it in [P5.1a] | 0.2 | now |
+| P4.le2 (#261) | replaced: [P4] itself now has `k ≤ 2`, `ξ = 1` | — | done |
 | P4.h11.c3 (#262) | Lemma E (exchange for a radial integral), integrand identity, then the ladder | 3–4 | now |
 | P4.h10.c (#263) | PDF graphs at `k = 2`: 18 in scope, 8 partners, 10 zeros | 3–4 | now |
 | P4.h12.a1–a3 (#264) | comparison of continued limits; interference; vertex | 3–5 | now; a2, a3 after Lemma E |

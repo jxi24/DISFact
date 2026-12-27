@@ -598,6 +598,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c1.p10 | `DISFact.GE.flipLT_matLine` | `DISFact/Assembly/FlatParity.lean` | theorem | proved |  |
 | P4.h11.c1.p11 | `DISFact.GE.quarkLineD_neg_dir` | `DISFact/Assembly/FlatParity.lean` | theorem | proved |  |
 | P4.h11.c1.p12 | `DISFact.GE.labelsPaired_flipLT` | `DISFact/Assembly/FlatParity.lean` | theorem | proved |  |
+| P4.g0.a | `DISFact.pdfPreIntegrandD_eq_zero_of_gluonOp` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
+| P4.g0.b | `DISFact.exists_op_leg_target` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
+| P4.g0.c | `DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
+| P4.g0.d | `DISFact.pdfGraphValue_gluon_zero_eq_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
+| P4.g0 | `DISFact.MSbarScheme.pdfBare_zero_gluon` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved | The tree-level gluon PDF vanishes |
 | P4.h13.z1 | `DISFact.HardKernelReal.quarkContraction_line` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | Colour and spin contraction of a single quark line |
 | P4.h13.z2 | `DISFact.HardKernelReal.quarkDISNumerator_line` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z3 | `DISFact.HardKernelReal.lead_ctCurrent` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
