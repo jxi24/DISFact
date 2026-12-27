@@ -9139,6 +9139,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38 | `DISFact.GluonPDF.cubicLoopNumerator_zero` | `DISFact/Graphs/GluonPDFTadpoleIntegral.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.cubicLoop_integrals` | `DISFact/Graphs/GluonPDFTadpoleIntegral.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.sum_oneContactCubic_integrals` | `DISFact/Graphs/GluonPDFTadpoleIntegral.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicLoop_slots` | `DISFact/Graphs/GluonPDFTadpoleRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicLoop_not_target` | `DISFact/Graphs/GluonPDFTadpoleRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicLoop_pinned_shape` | `DISFact/Graphs/GluonPDFTadpoleRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicLoop_third_row` | `DISFact/Graphs/GluonPDFTadpoleRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realDirection_zero_row` | `DISFact/Graphs/GluonPDFTadpoleRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realBaseIntegral_zero_row_cut` | `DISFact/Graphs/GluonPDFTadpoleRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicLoop_cut_evaluation` | `DISFact/Graphs/GluonPDFTadpoleRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicLoop_metric_integrals` | `DISFact/Graphs/GluonPDFTadpoleRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicLoop_virtual_endpoint` | `DISFact/Graphs/GluonPDFTadpoleRouting.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.oneContactCubic` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.cubicFactor` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.cubicFactor.of_bosonRule` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
@@ -9198,8 +9207,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38 | `DISFact.GluonPDF.VirtualThree.contracted_density` | `DISFact/Graphs/GluonPDFVirtualProfile.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.numerator` | `DISFact/Graphs/GluonPDFVirtualProfile.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.profile_zero` | `DISFact/Graphs/GluonPDFVirtualProfile.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.linear_target_of_attachment` | `DISFact/Graphs/GluonPDFVirtualRouting.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.linear_target` | `DISFact/Graphs/GluonPDFVirtualRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.only_wire_of_contact` | `DISFact/Graphs/GluonPDFVirtualRouting.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.only_wire` | `DISFact/Graphs/GluonPDFVirtualRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.pinned_shape_of_attachment` | `DISFact/Graphs/GluonPDFVirtualRouting.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.pinned_shape` | `DISFact/Graphs/GluonPDFVirtualRouting.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.readVertex` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.readVertex_eq` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | theorem | proved |  |
