@@ -78,6 +78,25 @@ theorem pair_of_isPoly {ε : ℂ} (h1 : ‖ε‖ < 1) (hneg : ε.re < 0) {C : Co
   rw [hC]
   exact h
 
+/-- **[P4.h13.w4.all]** The two-cut value of [G.37.E33] on `realG`, `F₁` and `F₂`: the `δ` part is the endpoint-regulated plus part. -/
+theorem disOneLoop_two_parts_all (i : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
+    {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool} {e e' : Fin 12} {tab : Fin 12 → ℤ × ℤ}
+    (hroute : ∀ R : MomentumRouting (realG f p hp sx sy), RealRoute f R e tab)
+    (hins : ∀ (R : MomentumRouting (realG f p hp sx sy)) (t : Term (realG f p hp sx sy)), t.route = R →
+      externalInsertion R = false ∧ onShellInsertion t = false)
+    (hcut : cutReps (Γ := realG f p hp sx sy) = [e, e'])
+    (hD : (realG f p hp sx sy).IsDIS) (hlegs : partonicTreeLegs (realG f p hp sx sy) (.quark f))
+    {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) (ε : ℂ) :
+    let C := disOneLoop th radialDimReg ct (.quark f) (realG f p hp sx sy) i Q μ ε
+    C.delta = DR.endpointRegAny C.plus 1 ∧ C.reg = 0 := by
+  classical
+  obtain ⟨R, hR⟩ := exists_routing_of_canonical (realG f p hp sx sy)
+    (Canon.hasCutWilson_eq_false_of_isDIS hD.1)
+    (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ 4) (by simp [qSource, Fin.sum_univ_succ]))
+  obtain ⟨j, c, hshape, -, -⟩ := (hroute R).exists_hardShape
+  exact (disOneLoop_two_all i ct f hR hD hlegs (hins R (disTerm th ct R i Q μ 1 hQ one_pos) rfl).1
+    (fun t ht => (hins R t ht).2) hcut hshape μ hQ ε).1
+
 /-- **[P4.h13.w4]** The two-cut value of [G.37.E33] on `realG`: the `δ` part is the endpoint-regulated plus part. -/
 theorem disOneLoop_two_parts (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool} {e e' : Fin 12} {tab : Fin 12 → ℤ × ℤ}
@@ -88,22 +107,16 @@ theorem disOneLoop_two_parts (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin
     (hD : (realG f p hp sx sy).IsDIS) (hlegs : partonicTreeLegs (realG f p hp sx sy) (.quark f))
     {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) (ε : ℂ) :
     let C := disOneLoop th radialDimReg ct (.quark f) (realG f p hp sx sy) .F2 Q μ ε
-    C.delta = DR.endpointRegAny C.plus 1 ∧ C.reg = 0 := by
-  classical
-  obtain ⟨R, hR⟩ := exists_routing_of_canonical (realG f p hp sx sy)
-    (Canon.hasCutWilson_eq_false_of_isDIS hD.1)
-    (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ 4) (by simp [qSource, Fin.sum_univ_succ]))
-  obtain ⟨j, c, hshape, -, -⟩ := (hroute R).exists_hardShape
-  exact (disOneLoop_two ct f hR hD hlegs (hins R (disTerm th ct R .F2 Q μ 1 hQ one_pos) rfl).1
-    (fun t ht => (hins R t ht).2) hcut hshape μ hQ ε).1
+    C.delta = DR.endpointRegAny C.plus 1 ∧ C.reg = 0 :=
+  disOneLoop_two_parts_all .F2 th ct f hroute hins hcut hD hlegs μ hQ ε
 
-/-- **[P4.h13.w5]** A profile [P4.h13.v3] whose integrand coefficients combine to a quadratic polynomial over
-`1 − z`. -/
-theorem isPoly_of_yInt {Q : ℝ} (hQ : 0 < Q) (ε N : ℂ) {g : ℝ → ℂ} {c0 c1 c2 : ℝ → ℂ} (k0 k1 k2 : ℂ)
-    (hg : ∀ z ∈ Ioo (0 : ℝ) 1, g z = N * yInt (Q ^ 2) z ε (c0 z) (c1 z) (c2 z) / z)
+/-- **[P4.h13.w5.all]** A profile [P4.h13.v3] whose integrand coefficients combine to a quadratic polynomial over
+`1 − z`, with a general denominator `w`. -/
+theorem isPoly_of_yInt_all {Q : ℝ} (hQ : 0 < Q) (ε N : ℂ) {g w : ℝ → ℂ} {c0 c1 c2 : ℝ → ℂ} (k0 k1 k2 : ℂ)
+    (hg : ∀ z ∈ Ioo (0 : ℝ) 1, g z = N * yInt (Q ^ 2) z ε (c0 z) (c1 z) (c2 z) / w z)
     (hk : ∀ z ∈ Ioo (0 : ℝ) 1, (c0 z * (Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) +
       c1 z * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε)) +
-      c2 z * (Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε))) / z =
+      c2 z * (Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε))) / w z =
       (k0 + k1 * z + k2 * z ^ 2) / (1 - z)) : IsPoly ε g := by
   set W : ℂ := N * ((Real.pi : ℂ) ^ (1 - ε) / Gamma (1 - ε)) * ((Q ^ 2 : ℝ) : ℂ) ^ (-ε)
   refine ⟨W * k0, W * k1, W * k2, fun z hz => ?_⟩
@@ -113,6 +126,16 @@ theorem isPoly_of_yInt {Q : ℝ} (hQ : 0 < Q) (ε N : ℂ) {g : ℝ → ℂ} {c0
     W * ((k0 + k1 * z + k2 * z ^ 2) / (1 - z)) by ring, ← h]
   simp only [W]
   ring
+
+/-- **[P4.h13.w5]** A profile [P4.h13.v3] whose integrand coefficients combine to a quadratic polynomial over
+`1 − z`. -/
+theorem isPoly_of_yInt {Q : ℝ} (hQ : 0 < Q) (ε N : ℂ) {g : ℝ → ℂ} {c0 c1 c2 : ℝ → ℂ} (k0 k1 k2 : ℂ)
+    (hg : ∀ z ∈ Ioo (0 : ℝ) 1, g z = N * yInt (Q ^ 2) z ε (c0 z) (c1 z) (c2 z) / z)
+    (hk : ∀ z ∈ Ioo (0 : ℝ) 1, (c0 z * (Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) +
+      c1 z * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε)) +
+      c2 z * (Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε))) / z =
+      (k0 + k1 * z + k2 * z ^ 2) / (1 - z)) : IsPoly ε g :=
+  isPoly_of_yInt_all hQ ε N (w := fun z => z) k0 k1 k2 hg hk
 
 section Four
 
@@ -128,12 +151,12 @@ theorem ne_of_Ioo {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) : (z : ℂ) ≠ 0 ∧ (
 
 include hQ h0 h1
 
-/-- **[P4.h13.w7]** The plus parts of the four graphs are polynomial. -/
-theorem isPoly_real :
-    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε).plus ∧
-    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε).plus ∧
-    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε).plus ∧
-    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε).plus := by
+/-- **[P4.h13.w7.all]** The plus parts of the four graphs are polynomial, `F₁` and `F₂`. -/
+theorem isPoly_real_all (i : StructFn) :
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (ladderG f) i Q μ ε).plus ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) i Q μ ε).plus ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (outerRightG f) i Q μ ε).plus ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (struckG f) i Q μ ε).plus := by
   have hQC : (Q : ℂ) ≠ 0 := by exact_mod_cast hQ.ne'
   have hne : (2 - 2 * ε : ℂ) ≠ 0 := by
     intro h
@@ -141,52 +164,80 @@ theorem isPoly_real :
     have h' := congrArg Complex.re h
     simp at h'; linarith
   refine ⟨?_, ?_, ?_, ?_⟩
-  · refine isPoly_of_yInt hQ ε _
-      (16 * (ε - 1) ^ 2 / (2 - 2 * ε) * (Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)))
-      (-32 * (ε - 1) ^ 2 / (2 - 2 * ε) * (Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) +
-        32 * (3 - 2 * ε) * (1 - ε) / (2 - 2 * ε) * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε) -
-          Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε)))
-      (16 * (ε - 1) ^ 2 / (2 - 2 * ε) * (Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) -
-        32 * (3 - 2 * ε) * (1 - ε) / (2 - 2 * ε) * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε) -
-          Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε)))
-      (fun z hz => disOneLoop_ladder th ct f hQ hz.1 hz.2 h0 h1) fun z hz => ?_
+  · refine isPoly_of_yInt_all hQ ε _ (w := fun z => (i.weight z : ℂ))
+      (8 * splitA i * (ε - 1) ^ 2 / (2 - 2 * ε) * (Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)))
+      (-16 * splitA i * (ε - 1) ^ 2 / (2 - 2 * ε) * (Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) +
+        4 * splitB i ε * (1 - ε) / (2 - 2 * ε) *
+          (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε) - Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε)))
+      (8 * splitA i * (ε - 1) ^ 2 / (2 - 2 * ε) * (Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) -
+        4 * splitB i ε * (1 - ε) / (2 - 2 * ε) *
+          (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε) - Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε)))
+      (fun z hz => disOneLoop_ladder_all th ct f hQ hz.1 hz.2 h0 h1 i) fun z hz => ?_
     obtain ⟨z0, z1, z2⟩ := ne_of_Ioo hz
+    have hw := weight_ne_zero i hz.1
+    rw [photonA_eq, photonB_eq]
+    generalize (i.weight z : ℂ) = w at hw ⊢
+    generalize splitA i = a
+    generalize splitB i ε = b
     generalize Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε) = A
     generalize Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε) = B
     generalize Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε) = D
     field_simp
     ring
-  · refine isPoly_of_yInt hQ ε _
-      (-16 * (ε - 1) * ε / (2 - 2 * ε) * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε)))
-      (16 * (ε - 1) / (2 - 2 * ε) * (-(Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) +
+  · refine isPoly_of_yInt_all hQ ε _ (w := fun z => (i.weight z : ℂ))
+      (-8 * splitA i * (ε - 1) * ε / (2 - 2 * ε) * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε)))
+      (8 * splitA i * (ε - 1) / (2 - 2 * ε) * (-(Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) +
         (ε + 1) * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε)))) 0
-      (fun z hz => disOneLoop_outerLeft th ct f hQ hz.1 hz.2 h0 h1) fun z hz => ?_
+      (fun z hz => disOneLoop_outerLeft_all th ct f hQ hz.1 hz.2 h0 h1 i) fun z hz => ?_
     obtain ⟨z0, z1, z2⟩ := ne_of_Ioo hz
+    have hw := weight_ne_zero i hz.1
+    rw [photonA_eq, photonB_eq]
+    generalize (i.weight z : ℂ) = w at hw ⊢
+    generalize splitA i = a
+    generalize splitB i ε = b
     generalize Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε) = A
     generalize Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε) = B
     generalize Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε) = D
     field_simp
     ring
-  · refine isPoly_of_yInt hQ ε _
-      (-16 * (ε - 1) * ε / (2 - 2 * ε) * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε)))
-      (16 * (ε - 1) / (2 - 2 * ε) * (-(Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) +
+  · refine isPoly_of_yInt_all hQ ε _ (w := fun z => (i.weight z : ℂ))
+      (-8 * splitA i * (ε - 1) * ε / (2 - 2 * ε) * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε)))
+      (8 * splitA i * (ε - 1) / (2 - 2 * ε) * (-(Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε)) +
         (ε + 1) * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε)))) 0
-      (fun z hz => disOneLoop_outerRight th ct f hQ hz.1 hz.2 h0 h1) fun z hz => ?_
+      (fun z hz => disOneLoop_outerRight_all th ct f hQ hz.1 hz.2 h0 h1 i) fun z hz => ?_
     obtain ⟨z0, z1, z2⟩ := ne_of_Ioo hz
+    have hw := weight_ne_zero i hz.1
+    rw [photonA_eq, photonB_eq]
+    generalize (i.weight z : ℂ) = w at hw ⊢
+    generalize splitA i = a
+    generalize splitB i ε = b
     generalize Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε) = A
     generalize Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε) = B
     generalize Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε) = D
     field_simp
     ring
-  · refine isPoly_of_yInt hQ ε _
-      (16 * (ε - 1) ^ 2 / (2 - 2 * ε) * (Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε))) 0 0
-      (fun z hz => disOneLoop_struck th ct f hQ hz.1 hz.2 h0 h1) fun z hz => ?_
+  · refine isPoly_of_yInt_all hQ ε _ (w := fun z => (i.weight z : ℂ))
+      (8 * splitA i * (ε - 1) ^ 2 / (2 - 2 * ε) * (Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε))) 0 0
+      (fun z hz => disOneLoop_struck_all th ct f hQ hz.1 hz.2 h0 h1 i) fun z hz => ?_
     obtain ⟨z0, z1, z2⟩ := ne_of_Ioo hz
+    have hw := weight_ne_zero i hz.1
+    rw [photonA_eq, photonB_eq]
+    generalize (i.weight z : ℂ) = w at hw ⊢
+    generalize splitA i = a
+    generalize splitB i ε = b
     generalize Gamma (-ε) * Gamma (1 - ε) / Gamma (1 - 2 * ε) = A
     generalize Gamma (1 - ε) * Gamma (1 - ε) / Gamma (2 - 2 * ε) = B
     generalize Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε) = D
     field_simp
     ring
+
+/-- **[P4.h13.w7]** The plus parts of the four graphs are polynomial. -/
+theorem isPoly_real :
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε).plus ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε).plus ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε).plus ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε).plus :=
+  isPoly_real_all th ct f μ hQ h0 h1 .F2
 
 /-- **[P4.h13.w8] [G.37.R14.check] on the representatives.** For `Re ε < 0` the four labelled real-emission
 graphs, each with its factor `1/(5! 12!)`, pair with `φ` like `e_f²/(5! 12!)` times `realC2Coeff` [G.37.R14],
