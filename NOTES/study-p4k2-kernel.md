@@ -300,7 +300,36 @@ Next: the region term of `{T, 3}`; then the sum over all one-cut graphs of `disG
 1. Antiquarks: the same statements for the reversed quark flow (the representatives with `anti = true`).
 2. The nested subtractions (next paragraph).
 
-**Nested subtractions** (from the table in `study-b136-definition.md`, section 3; not proved in Lean): the rung also has the regions `{T,x}`, `{T,y}`, `{T,x,y}`, both interference cuts have `{T,x}`, the struck line has no larger region. For the rung and the interference the `T_{T}` value is therefore only the first term.
+**Nested subtractions** (2026-12-27): paper and numerics done for all terms; Lean: see the end of this paragraph. The struck line has no larger region.
+Notation: `x` is the vertex at the initial quark (`3` in `realG`), `y` the other end of the gluon (`4`). In the rung both are at the initial quark. `S = k − l`, `K = k + q`, `z = xP⁺/k⁺`, `T_A Γ` as in [RG.11.d8].
+
+| Term | Integrand from the definitions | Value |
+|---|---|---|
+| rung `C_{T,x} = T_{T,x}Γ − T_{T,x}T_{T,x,y}Γ`, and `C_{T,y}` | the K gluon enters next to a hard line with `Ŝ ∝ l̂ ∝ γ⁻`: `Ŝ̸ l̸̂ = 0` | both terms `0` at every `η`, no PDF partner |
+| rung `C_{T,x,y} = T_{T,x,y}Γ` | Born × PDF rung | `weight x` × Born × PDF ladder, already proved ([P4.h11.c]) |
+| interference `C_{T,x} = T_{T,x}Γ` (both cuts) | `p̸' l̸̂ K̸ = p̸' K²`: Born × (`n̸ S̸ n̸/(l⁺ S²)`, quark–Wilson line PDF graph) × `K²/(K² ∓ iη)`, `K² = 2l⁺q⁻` | Born ⊗ quark–Wilson line PDF graph for `η → 0⁺`, `Re ε < 0` |
+| rung `C_{T}`: `−T_{T}T_{T,x,y}Γ` | Born × PDF rung at `k̂` | scaleless, `∝ η^{−ε}`, limit `0` |
+| rung `C_{T}`: `∓T_{T}T_{T,x}…`, `∓T_{T}T_{T,y}…` (four terms) | contain `Ŝ̸ l̸̂` | `0` at every `η` |
+| interference `C_{T}`: `−T_{T}T_{T,x}Γ` | Born × PDF at `k̂`, `Ŝ² = −l_T²/(1 − z)` | scaleless, `∝ η^{−ε}`, limit `0` |
+
+So `C_{T} = T_{T}Γ` in the continued limit for the rung and both interference cuts, and `Σ_R C_R = T_{T}Γ + C_top`, `C_top = C_{T,x,y}` (rung), `C_{T,x}` (interference).
+- `l_T` integral for the interference: `∫ 1/(S² ± iη) = −(1−z) π^{1−ε} Γ(ε) [(1−z)(−z k² ∓ iη)]^{−ε}`, with `k̂² = 0` in the nested term. The `l⁺` integrand is then `∝ (l⁺)^{−1−ε}`, integrable at `l⁺ → 0` for `Re ε < 0`.
+
+**Checked** (`scripts/real_nested_regions.py`, 15 s; `F₁` and `F₂`; it transliterates the definitions, it does not run Lean):
+- 0: 300 random labellings of each forward graph (600 cut graphs), all 17 chains of regions: the hard cut line is the struck quark, the gluon does not contain the `hardPlus` loop, no `q` on the gluon, `l_T` in the hard cut line only for `T_{T}`. A sample, not all labellings; for all of them `q` is covered by [GE.7v] and the loops by `exists_loopRoute`.
+- 1: integrands at `η = 0.05` with an arbitrary target vector, `ε = −0.3, 0.2`: the zeros hold to 2e-12, the products to 1e-15.
+- 2: integrals at fixed `(k⁻, k_T)`, `ε = −0.3, −0.45`: interference `C_{T,x}`/(Born ⊗ PDF) − 1 is 1.1e-3 and 4.0e-5 at `η = 10⁻¹⁰`, falling like `η^{−ε}`; nested / `C_top` is 9e-4 to 1.2e-3 and 2.6e-5 to 4.4e-5 there, fitted rates `η^{0.30}`, `η^{0.45}`. The PDF side is the formula above at `η = 0`, not the evaluator of `pdfGraphValue`.
+- 3: (exact graph − `T_{T}Γ` − `C_top`)/`C_top` at `k⁻ = −0.05`, `k_T = 0.1`, `ε = −0.3`: rung `F₁` −4.3e-2 at `Q = 2`, −5.3e-4 at `Q = 64`; rung `F₂` −5.1e-2, −8.6e-4; interference (each cut, `F₁` and `F₂`) −3.7e-2, −3.7e-4. Last power of `1/Q` 1.34 to 1.37; `2 + 2ε = 1.4` is expected. This fixes the signs and the sum of the terms.
+- Not checked: colour and labelling factors, complex `ε`, antiquarks.
+
+**Lean** (`HardKernelRealNestedTerms.lean`, no `sorry`): the expansions of the recursion [RG.13.d1] in the table, for every graph with the skeleton of the shape (so every labelling, both quark flows), before any evaluation:
+`regionTermExpr_outer_x`, `regionTermExpr_outer_target` (interference, also the vertex), `regionTermExpr_ladder_x`, `_ladder_y`, `_ladder_target` (rung; `{T,x,y}` is `regionTermExpr_ladder_top`). **No value of the table is proved in Lean except `C_{T,x,y}` of the rung.**
+
+Plan for the values, in this order:
+1. Interference, `T_{T}T_{T,x}Γ → 0`: two-cut data for the pair-projected term (as `ladderTerm_twoCut`: `TwoCut`, since `l_T` is not in the hard cut line), the pre-integrand as in `leftT01_preIntegrandD`, then the `l_T` integral and the bound of `norm_nestedX_le`. `NestedForm` does not apply as it is: it is for one cut line and an `l⁻` integral.
+   With `targetRegionD_relabel` this gives `targetRegionD = targetTermD`, hence the values of `evalD_outerLeft_relabel_all`, `evalD_outerRight_relabel_all`.
+2. Interference, `C_{T,x}`: the same two-cut data; match with the quark–Wilson line PDF graph (`chainWilsonGraph` [GE.E32m] or a representative like it, not checked; pinned Wilson loop, first branch of [GE.E29n]) as in `evalD_ladder_top_eq_pdfLadder`; the factor `K²/(K² ∓ iη)` needs dominated convergence in `l⁺`, so the match holds in the limit only, not at each `η` as for the rung.
+3. Rung: a pre-integrand lemma "a hard line `∝ γ⁻` next to a K-gluon slash `∝ γ⁻` gives `0`" for the six terms with a K mark; then `T_{T}T_{T,x,y}Γ → 0` with `∫ t^{1−ε}/(t² + a²) dt`.
 
 ## 12. Counterterm region terms: status
 **[P4.h13.reg.f] proved** (`HardKernelRegionCt.lean`), quark and antiquark flow, for every `ε ≠ 1`. `B f⁰` is `bornValue`: `i.weight x · e_f² · (½ | 1) ·` tree PDF.
