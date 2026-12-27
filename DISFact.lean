@@ -233,8 +233,14 @@ import DISFact.Assembly.HardKernelRegionRealChain
 import DISFact.Assembly.HardKernelRegionRealPre
 import DISFact.Assembly.HardKernelRegionRealLadder
 import DISFact.Assembly.HardKernelRegionRealRungTrace
+import DISFact.Assembly.HardKernelRegionRealLine
+import DISFact.Assembly.HardKernelRegionRealRoute
+import DISFact.Assembly.HardKernelRegionRealValue
 import DISFact.Assembly.HardKernelRegionRealRungValue
 import DISFact.Assembly.HardKernelRegionRealRungClass
+import DISFact.Assembly.HardKernelRegionRealGraphs
+import DISFact.Assembly.HardKernelRegionRealTrace
+import DISFact.Assembly.HardKernelRegionRealTerms
 import DISFact.Assembly.HardKernelVertexNested
 import DISFact.Assembly.HardKernelVertexNestedForms
 import DISFact.Assembly.HardKernelVertexNestedClass
