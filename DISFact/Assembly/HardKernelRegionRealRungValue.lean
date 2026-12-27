@@ -1,8 +1,4 @@
-import DISFact.Assembly.HardKernelRegionRealRungTrace
-import DISFact.Assembly.HardKernelRegionLimReal
-import DISFact.Assembly.HardKernelVertexRegionSum
-import DISFact.Assembly.HardKernelTwoCut
-import DISFact.Assembly.OrderTwoLadderFlip
+import DISFact.Assembly.HardKernelRegionRealLine
 
 /-!
 # [P4.h13.reg.c6] The value of the region term `T_{T} Γ` of the rung
@@ -56,7 +52,7 @@ noncomputable def rungC2 (K : Kin nf) (f : Fin nf) (P x qm : ℝ) (ε : ℂ) : �
 
 /-- **[P4.h13.reg.c6.a] The region term `T_{T} Γ` of the rung is of real-emission form** [P4.h13.reg.b.d13]. -/
 theorem realForm_ladder {R : MomentumRouting (ladderG f)} {k j : Fin (ladderG f).g.loops}
-    (h : LoopRoute R (2 : Fin 12) k j) (K : Kin nf) (hpdf : K.pdf = none) (l : List (UVSub (ladderG f)))
+    (h : LoopRoute R (2 : Fin 12) (8 : Fin 12) k j) (K : Kin nf) (hpdf : K.pdf = none) (l : List (UVSub (ladderG f)))
     {P x qm : ℝ} (hq : (factorKin K).q = ⟨-(x * P), qm, 0⟩) (hP : (factorKin K).projectorP = ⟨P, 0, 0⟩) :
     RealForm (realT0 K R l) k j (2 : Fin 12) (8 : Fin 12) (R.loopCoeff (0 : Fin 12) k) (R.loopCoeff (8 : Fin 12) j)
       P x qm (fun ε => rungH (rungC1 K f P x qm ε) (rungC2 K f P x qm ε) P x qm) (K.T.treeQuarkDensity f) where
@@ -69,11 +65,12 @@ theorem realForm_ladder {R : MomentumRouting (ladderG f)} {k j : Fin (ladderG f)
   q := hq
   pre := by
     intro ℓ ρ η ε hε hη c1 c2
+    rw [show (realT0 K R l).route.qCoeff (8 : Fin 12) = R.qCoeff (8 : Fin 12) from rfl] at c1 c2 ⊢
     set a := R.loopCoeff (0 : Fin 12) k with ha
     set s := R.loopCoeff (8 : Fin 12) j with hs
     set tt := ‖(ℓ j).2‖ ^ 2 + ρ ^ 2 with htt
-    set lp : ℝ := s * (ℓ j).1 with hlp
-    set H : HardSplit (ladderG f) := ⟨Pi.single j 1, twoCutRealMom k j a s (-(x * P)) qm ρ ℓ, -ρ ^ 2, true⟩ with hH
+    set lp : ℝ := s * (ℓ j).1 + R.qCoeff (8 : Fin 12) * -(x * P) with hlp
+    set H : HardSplit (ladderG f) := ⟨Pi.single j 1, twoCutRealMom k j a s (R.qCoeff (8 : Fin 12)) (-(x * P)) qm ρ ℓ, -ρ ^ 2, true⟩ with hH
     have ha0 : (a : ℝ) ≠ 0 := by rcases h.pk with e | e <;> rw [ha, e] <;> norm_num
     have hss : (s : ℝ) * s = 1 := by rcases h.gj with e | e <;> rw [hs, e] <;> norm_num
     have r2 := fun i => (route_ladder R).eq (8 : Fin 12) i
@@ -91,56 +88,37 @@ theorem realForm_ladder {R : MomentumRouting (ladderG f)} {k j : Fin (ladderG f)
     have g6j : R.loopCoeff (6 : Fin 12) j = -s := by have := r6 j; omega
     have g4k : R.loopCoeff (4 : Fin 12) k = a := by have := r4 k; omega
     have g4j : R.loopCoeff (4 : Fin 12) j = -s := by have := r4 j; omega
-    obtain ⟨q2, q6, q4⟩ : R.qCoeff (2 : Fin 12) = 1 ∧ R.qCoeff (6 : Fin 12) = 0 ∧ R.qCoeff (4 : Fin 12) = 0 := by
+    obtain ⟨q2, q6, q4⟩ : R.qCoeff (2 : Fin 12) = 1 - R.qCoeff (8 : Fin 12) ∧
+        R.qCoeff (6 : Fin 12) = -R.qCoeff (8 : Fin 12) ∧ R.qCoeff (4 : Fin 12) = -R.qCoeff (8 : Fin 12) := by
       obtain ⟨pr, v0, v1, v2, v3, v4⟩ := flow_q f R
       have q0 := h.q0
-      have q8 := h.q8
       have p0 := pr 0
       have p1 := pr 1
       have p2 := pr 2
       have p3 := pr 3
       have p4 := pr 4
       have p8 := pr 8
-      simp at p0 p1 p2 p3 p4 p8 v0 v1 v2 v3 v4 q0 q8 ⊢
+      simp at p0 p1 p2 p3 p4 p8 v0 v1 v2 v3 v4 q0 ⊢
       omega
     set lm := gluonMinus lp tt with hlm
     set kh := realPlus (-(x * P)) qm lp tt with hkh
     have Lk : H.loops k = ⟨kh / a, (ℓ k).1, (ℓ k).2⟩ := ite_eq_left rfl
-    have Lj : H.loops j = ⟨(ℓ j).1, s * lm, (ℓ j).2⟩ := ite_eq_right h.ne.symm
-    have hm := fun (e : Fin 12) he => h.mom (by decide) (factorKin K) l (e := e) he H.loops
-    have hc := fun (e : Fin 12) he => h.lt (by decide) (factorKin K) l (e := e) he
     let r : LC := ⟨kh - lp, -lm, (-(s : ℝ)) • (ℓ j).2⟩
     let k' : LC := ⟨kh - lp - x * P, qm - lm, (-(s : ℝ)) • (ℓ j).2⟩
-    have m6 : (realT0 K R l).factorTerm.propMom (6 : Fin 12) H.loops = r := by
-      refine (hm 6 (by decide)).trans ?_
-      rw [Lk, Lj, g6k, g6j, q6]
-      simp only [r, LC.mk.injEq]
-      refine ⟨?_, ?_, ?_⟩
-      · push_cast; rw [hlp]; field_simp; ring
-      · push_cast; linear_combination (-lm) * hss
-      · push_cast; rfl
-    have m4 : (realT0 K R l).factorTerm.propMom (4 : Fin 12) H.loops = r := by
-      refine (hm 4 (by decide)).trans ?_
-      rw [Lk, Lj, g4k, g4j, q4]
-      simp only [r, LC.mk.injEq]
-      refine ⟨?_, ?_, ?_⟩
-      · push_cast; rw [hlp]; field_simp; ring
-      · push_cast; linear_combination (-lm) * hss
-      · push_cast; rfl
-    have m2 : (realT0 K R l).factorTerm.propMom (2 : Fin 12) H.loops = k' := by
-      refine (hm 2 (by decide)).trans ?_
-      rw [Lk, Lj, g2k, g2j, q2, hq]
-      simp only [k', LC.mk.injEq]
-      refine ⟨?_, ?_, ?_⟩
-      · push_cast; rw [hlp]; field_simp; ring
-      · push_cast; linear_combination (-lm) * hss
-      · push_cast; rfl
-    have t6 : ltCoeff (realT0 K R l).factorTerm H.dir (6 : Fin 12) = ((-s : ℤ) : ℂ) :=
-      (hc 6 (by decide)).trans (by rw [g6j])
-    have t4 : ltCoeff (realT0 K R l).factorTerm H.dir (4 : Fin 12) = ((-s : ℤ) : ℂ) :=
-      (hc 4 (by decide)).trans (by rw [g4j])
-    have t2 : ltCoeff (realT0 K R l).factorTerm H.dir (2 : Fin 12) = ((-s : ℤ) : ℂ) :=
-      (hc 2 (by decide)).trans (by rw [g2j])
+    have hL := fun (e : Fin 12) he (n : ℤ) ck cj cq => h.hardLine (by decide) K l hq ℓ ρ (H := H) rfl rfl (e := e) he
+      (m := 1) (n := n) ck cj cq hlp htt
+    have hr : hardVec (x * P) qm kh lp lm ((s : ℝ) • (ℓ j).2) 1 0 = r := by simp [hardVec, r, neg_smul]
+    have hk : hardVec (x * P) qm kh lp lm ((s : ℝ) • (ℓ j).2) 1 1 = k' := by simp [hardVec, k', neg_smul]
+    have hs1 : -(((1 : ℤ) : ℂ) * (s : ℂ)) = ((-s : ℤ) : ℂ) := by push_cast; ring
+    have L6 := hL 6 (by decide) 0 (g6k.trans ha) (by rw [g6j, one_mul]) (by rw [q6]; ring)
+    have L4 := hL 4 (by decide) 0 (g4k.trans ha) (by rw [g4j, one_mul]) (by rw [q4]; ring)
+    have L2 := hL 2 (by decide) 1 (g2k.trans ha) (by rw [g2j, one_mul]) (by rw [q2]; ring)
+    have m6 := L6.1.trans hr
+    have m4 := L4.1.trans hr
+    have m2 := L2.1.trans hk
+    have t6 := L6.2.trans hs1
+    have t4 := L4.2.trans hs1
+    have t2 := L2.2.trans hs1
     have hσ : ((-s : ℤ) : ℂ) * ((-s : ℤ) : ℂ) = 1 := by
       have : ((s : ℝ) : ℂ) * ((s : ℝ) : ℂ) = 1 := by exact_mod_cast hss
       push_cast at this ⊢

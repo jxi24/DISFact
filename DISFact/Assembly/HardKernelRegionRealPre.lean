@@ -17,19 +17,19 @@ open Complex MeasureTheory _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.
 
 variable {nf : ℕ} {f : Fin nf} {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool}
 
-/-- **[P4.h13.reg.c3.d1]** The routings in use: loop `k` on the target legs, loop `j` on the gluon `8`, `q` on
-neither; the coordinate lines are not the cut quark line `hq`. -/
-structure LoopRoute (R : MomentumRouting (realG f p hp sx sy)) (hq : Fin 12)
+/-- **[P4.h13.reg.c3.d1]** The routings in use: loop `k` on the target legs, loop `j` on the gluon `hg` (`8` or `11`,
+the end left of the cut), `q` off
+the target legs (it may run through the gluon); the coordinate lines are not the cut quark line `hq`. -/
+structure LoopRoute (R : MomentumRouting (realG f p hp sx sy)) (hq hg : Fin 12)
     (k j : Fin (realG f p hp sx sy).g.loops) : Prop where
   ne : k ≠ j
   all : ∀ i, i = k ∨ i = j
   pk : R.loopCoeff (0 : Fin 12) k = 1 ∨ R.loopCoeff (0 : Fin 12) k = -1
   pj : R.loopCoeff (0 : Fin 12) j = 0
-  gk : R.loopCoeff (8 : Fin 12) k = 0
-  gj : R.loopCoeff (8 : Fin 12) j = 1 ∨ R.loopCoeff (8 : Fin 12) j = -1
+  gk : R.loopCoeff hg k = 0
+  gj : R.loopCoeff hg j = 1 ∨ R.loopCoeff hg j = -1
   q0 : R.qCoeff (0 : Fin 12) = 0
-  q8 : R.qCoeff (8 : Fin 12) = 0
-  cg : R.coord j = (8 : Fin 12) ∨ R.coord j = p 8
+  cg : R.coord j = hg ∨ R.coord j = p hg
   cq : ∀ i, R.coord i ≠ hq ∧ R.coord i ≠ p hq
 
 /-- **[P4.h13.reg.c3.d2]** The region term `T_{T} Γ`, UV entries free. -/
@@ -48,16 +48,16 @@ theorem vtx_zero (e : Fin 12) : (realG f p hp sx sy).g.vtx e ∈ ({(0 : Fin 5)} 
 
 namespace LoopRoute
 
-variable {R : MomentumRouting (realG f p hp sx sy)} {hq : Fin 12} {k j : Fin (realG f p hp sx sy).g.loops}
+variable {R : MomentumRouting (realG f p hp sx sy)} {hq hg : Fin 12} {k j : Fin (realG f p hp sx sy).g.loops}
 
 /-- **[P4.h13.reg.c3.h3]** The right target leg. -/
-theorem one (_ : LoopRoute R hq k j) (i : Fin (realG f p hp sx sy).g.loops) :
+theorem one (_ : LoopRoute R hq hg k j) (i : Fin (realG f p hp sx sy).g.loops) :
     R.loopCoeff (1 : Fin 12) i = -R.loopCoeff (0 : Fin 12) i := by
   have := (flow_loop f R i).v0
   linarith
 
 /-- **[P4.h13.reg.c3.h4]** The inflow loops [RG.11.d3] of `{T}`. -/
-theorem inflow (h : LoopRoute R hq k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) :
+theorem inflow (h : LoopRoute R hq hg k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) :
     k ∈ inflowLoops R {(0 : Fin 5)} ∧ j ∉ inflowLoops R {(0 : Fin 5)} := by
   constructor
   · refine Finset.mem_filter.2 ⟨Finset.mem_univ _, p 0, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_, ?_⟩, ?_⟩
@@ -79,7 +79,7 @@ theorem inflow (h : LoopRoute R hq k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) :
     · rw [h.one, h.pj, neg_zero, neg_zero]
 
 /-- **[P4.h13.reg.c3.a]** The momentum of a hard line: `k⁺` from the target loop, the full gluon momentum. -/
-theorem mom (h : LoopRoute R hq k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) (K : Kin nf) (l : List (UVSub (realG f p hp sx sy)))
+theorem mom (h : LoopRoute R hq hg k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) (K : Kin nf) (l : List (UVSub (realG f p hp sx sy)))
     {e : Fin 12} (he : (e ≠ 0 ∧ e ≠ 1) ∧ p e ≠ 0 ∧ p e ≠ 1) (L : FullLoop (realG f p hp sx sy)) :
     (realT0 K R l).propMom e L =
       ⟨R.loopCoeff e k * (L k).plus + R.loopCoeff e j * (L j).plus + R.qCoeff e * K.q.plus,
@@ -100,7 +100,7 @@ theorem mom (h : LoopRoute R hq k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) (K : Kin nf)
   simp
 
 /-- **[P4.h13.reg.c3.b]** The regulated coefficient [GE.E21a] of a hard line. -/
-theorem lt (h : LoopRoute R hq k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) (K : Kin nf) (l : List (UVSub (realG f p hp sx sy)))
+theorem lt (h : LoopRoute R hq hg k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) (K : Kin nf) (l : List (UVSub (realG f p hp sx sy)))
     {e : Fin 12} (he : (e ≠ 0 ∧ e ≠ 1) ∧ p e ≠ 0 ∧ p e ≠ 1) :
     ltCoeff (realT0 K R l) (Pi.single j 1) e = R.loopCoeff e j := by
   unfold ltCoeff
@@ -109,7 +109,7 @@ theorem lt (h : LoopRoute R hq k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) (K : Kin nf) 
   simp
 
 /-- **[P4.h13.reg.c3.c]** The target legs of the region term see the full loop momenta. -/
-theorem leg (h : LoopRoute R hq k j) (K : Kin nf) (l : List (UVSub (realG f p hp sx sy)))
+theorem leg (h : LoopRoute R hq hg k j) (K : Kin nf) (l : List (UVSub (realG f p hp sx sy)))
     (L : FullLoop (realG f p hp sx sy)) :
     (realT0 K R l).vertexMom (0 : Fin 12) L = ⟨R.loopCoeff (0 : Fin 12) k * (L k).plus,
         R.loopCoeff (0 : Fin 12) k * (L k).minus, (R.loopCoeff (0 : Fin 12) k : ℝ) • (L k).perp⟩ ∧
@@ -137,7 +137,7 @@ theorem field_ne (e : Fin 12) : (realG f p hp sx sy).g.field e ≠ .eikonal := b
   fin_cases e <;> simp
 
 /-- **[P4.h13.reg.c3.h6]** The hard loop [GE.E27g] is the gluon loop. -/
-theorem shape (h : LoopRoute R hq k j) : hardShape R = .one j (Pi.single j 1) := by
+theorem shape (h : LoopRoute R hq hg k j) : hardShape R = .one j (Pi.single j 1) := by
   refine hardShape_of_target R (by simp [FGraph.loops]) h.ne h.all (e₀ := (0 : Fin 12)) rfl ?_ ?_ field_ne
   · rcases h.pk with e | e <;> rw [e] <;> decide
   · intro e he
@@ -147,23 +147,23 @@ theorem shape (h : LoopRoute R hq k j) : hardShape R = .one j (Pi.single j 1) :=
 
 /-- **[P4.h13.reg.c3.d] The two-cut data [P4.h13.reg.a.d1]** of the region term, for a cut quark line `hq` that
 carries `k̂ + q̂ − l`. -/
-theorem twoCutReal (h : LoopRoute R hq k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) (K : Kin nf)
-    (l : List (UVSub (realG f p hp sx sy))) (hc : cutReps (Γ := realG f p hp sx sy) = [hq, 8] ∨
-      cutReps (Γ := realG f p hp sx sy) = [8, hq]) (hq8 : hq ≠ 8)
-    (he : (hq ≠ 0 ∧ hq ≠ 1) ∧ p hq ≠ 0 ∧ p hq ≠ 1) (h8 : p 8 ≠ 0 ∧ p 8 ≠ 1)
-    (qk : R.loopCoeff hq k = R.loopCoeff (0 : Fin 12) k) (qj : R.loopCoeff hq j = -R.loopCoeff (8 : Fin 12) j)
-    (qq : R.qCoeff hq = 1) :
-    TwoCutReal (realT0 K R l) k j hq (8 : Fin 12) (R.loopCoeff (0 : Fin 12) k) (R.loopCoeff (8 : Fin 12) j) := by
+theorem twoCutReal (h : LoopRoute R hq hg k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) (K : Kin nf)
+    (l : List (UVSub (realG f p hp sx sy))) (hc : cutReps (Γ := realG f p hp sx sy) = [hq, hg] ∨
+      cutReps (Γ := realG f p hp sx sy) = [hg, hq]) (hq8 : hq ≠ hg)
+    (he : (hq ≠ 0 ∧ hq ≠ 1) ∧ p hq ≠ 0 ∧ p hq ≠ 1) (h8 : (hg ≠ 0 ∧ hg ≠ 1) ∧ p hg ≠ 0 ∧ p hg ≠ 1)
+    (qk : R.loopCoeff hq k = R.loopCoeff (0 : Fin 12) k) (qj : R.loopCoeff hq j = -R.loopCoeff hg j)
+    (qq : R.qCoeff hq = 1 - R.qCoeff hg) :
+    TwoCutReal (realT0 K R l) k j hq hg (R.loopCoeff (0 : Fin 12) k) (R.loopCoeff hg j) := by
   have hm := fun (K : Kin nf) L => h.mom h0 K l he L
-  have hm8 := fun L => h.mom h0 K l (e := 8) ⟨by decide, h8⟩ L
+  have hm8 := fun L => h.mom h0 K l (e := hg) h8 L
   rw [qk, qj, qq] at hm
-  rw [h.gk, h.q8] at hm8
+  rw [h.gk] at hm8
   have heik : ∀ i, eikCoord (realT0 K R l).route i = false := HardKernelReal.eikCoord_false R field_ne
   obtain ⟨s1, s2, s3⟩ := solveLoops_two_cut (realT0 K R l) h.ne h.all hc h.gk h.gj (by rw [show (realT0 K R l).route.loopCoeff hq k = _ from qk]; exact h.pk)
     heik h.cg h.cq
   refine
     { ne := h.ne, all := h.all, nqg := hq8, solve := s2, len := s1, det := s3, ha := h.pk, hs := h.gj, qk := qk
-      gk := h.gk, gj := rfl, gq := h.q8, reps := ?_, hard := ?_, pq := ?_, pg := ?_, lg := ?_, lq := ?_, mom := ?_ }
+      gk := h.gk, gj := rfl, reps := ?_, hard := ?_, pq := ?_, pg := ?_, lg := ?_, lq := ?_, mom := ?_ }
   · intro e
     rcases hc with hh | hh <;> rw [hh] <;> simp [or_comm]
   · change targetLoop _ = some k
@@ -199,11 +199,12 @@ theorem twoCutReal (h : LoopRoute R hq k j) (h0 : p 0 ≠ 0 ∧ p 0 ≠ 1) (K : 
     rw [hm8, hm8]
     simp [h.ne.symm]
   · intro i
-    exact h.lt h0 (cutTerm (realT0 K R l) i).kin l ⟨by decide, h8⟩
+    exact h.lt h0 (cutTerm (realT0 K R l) i).kin l h8
   · rw [h.lt h0 K l he, qj]; push_cast; ring
   · intro L
     refine (hm (factorKin K) L).trans ?_
-    rw [show (realT0 K R l).factorTerm.kin = factorKin K from rfl]
+    rw [show (realT0 K R l).factorTerm.kin = factorKin K from rfl,
+      show (realT0 K R l).route.qCoeff hg = R.qCoeff hg from rfl]
     congr 1
     · push_cast; ring
     · push_cast; ring

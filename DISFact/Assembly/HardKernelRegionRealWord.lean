@@ -62,14 +62,14 @@ theorem rawMat_append (H : HardSplit Γ) (d : ℂ) {ts us : List (FTerm (Fin 4 �
         · simp at hB
       · simp at hA
 
-/-- **[P4.h13.reg.c1.h3] [GE.E24g] is additive over words** whose matrices are known. -/
-theorem flatMatD_words (H : HardSplit Γ) (hx : H.extra = true) (d : ℂ) :
+/-- **[P4.h13.reg.c1.h3a] [GE.E24g] is additive over words**, the matrices needed only for nonzero coefficients. -/
+theorem flatMatD_words_of_ne (H : HardSplit Γ) (hx : H.extra = true) (d : ℂ) :
     ∀ L : List (ℂ × List (Atom (Fin 4 → ℂ)) × Matrix (Fin 4) (Fin 4) ℂ),
-      (∀ x ∈ L, ∀ c, c ≠ 0 → rawMat H d [(c, x.2.1)] = some (c • x.2.2)) →
+      (∀ x ∈ L, x.1 ≠ 0 → rawMat H d [(x.1, x.2.1)] = some (x.1 • x.2.2)) →
       flatMatD H d (L.map fun x => (x.1, x.2.1)) = (L.map fun x => x.1 • x.2.2).sum := by
   have h0 : rawMat H d [] = some 0 := by simp [rawMat, uncrossSplitEps, toWord, eval_wsum]
   have key : ∀ L : List (ℂ × List (Atom (Fin 4 → ℂ)) × Matrix (Fin 4) (Fin 4) ℂ),
-      (∀ x ∈ L, ∀ c, c ≠ 0 → rawMat H d [(c, x.2.1)] = some (c • x.2.2)) →
+      (∀ x ∈ L, x.1 ≠ 0 → rawMat H d [(x.1, x.2.1)] = some (x.1 • x.2.2)) →
       rawMat H d ((L.map fun x => (x.1, x.2.1)).filter fun t => decide (t.1 ≠ 0)) =
         some (L.map fun x => x.1 • x.2.2).sum := by
     intro L
@@ -80,7 +80,7 @@ theorem flatMatD_words (H : HardSplit Γ) (hx : H.extra = true) (d : ℂ) :
       have h1 := ih fun y hy => h y (List.mem_cons_of_mem _ hy)
       by_cases hc : x.1 = 0
       · simpa [List.filter_cons, hc] using h1
-      · have h2 := rawMat_append H d (h x List.mem_cons_self x.1 hc) h1
+      · have h2 := rawMat_append H d (h x List.mem_cons_self hc) h1
         simpa [List.filter_cons, hc] using h2
   intro L h
   have h1 := key L h
@@ -92,6 +92,13 @@ theorem flatMatD_words (H : HardSplit Γ) (hx : H.extra = true) (d : ℂ) :
   cases uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 d _ with
   | none => intro h1; simp at h1
   | some w => intro h1; simpa using h1
+
+/-- **[P4.h13.reg.c1.h3]** [P4.h13.reg.c1.h3a] for words whose matrices are known. -/
+theorem flatMatD_words (H : HardSplit Γ) (hx : H.extra = true) (d : ℂ)
+    (L : List (ℂ × List (Atom (Fin 4 → ℂ)) × Matrix (Fin 4) (Fin 4) ℂ))
+    (h : ∀ x ∈ L, ∀ c, c ≠ 0 → rawMat H d [(c, x.2.1)] = some (c • x.2.2)) :
+    flatMatD H d (L.map fun x => (x.1, x.2.1)) = (L.map fun x => x.1 • x.2.2).sum :=
+  flatMatD_words_of_ne H hx d L fun x hx' hc => h x hx' _ hc
 
 /-- **[P4.h13.reg.c1.h4]** A word with an odd number of `l̸_T` gives `0`. -/
 theorem rawMat_odd (H : HardSplit Γ) (d c : ℂ) {w : List (Atom (Fin 4 → ℂ))} (h : ltCount w % 2 = 1) :

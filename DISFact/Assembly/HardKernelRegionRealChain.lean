@@ -67,7 +67,8 @@ theorem vertex_qqg (t : Term Γ) (H : HardSplit Γ) (pm : PhotonMode) {ho hg r :
 /-- **[P4.h13.reg.c2.d3]** The atom `v̸` or `l̸_T` of a hard line. -/
 def lineAtom (v : Fin 4 → ℂ) (b : Bool) : Atom (Fin 4 → ℂ) := if b then .lT else .vec v
 
-/-- **[P4.h13.reg.c2.a] The matrix of the hard line** [GE.E26d], from the matrices `M` of its words. -/
+/-- **[P4.h13.reg.c2.a] The matrix of the hard line** [GE.E26d], from the matrices `M` of its words. A word with `l̸_T` on
+a line without `l_T` is not needed. -/
 theorem chain5_mat (t : Term Γ) (H : HardSplit Γ) (hx : H.extra = true) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (r : Fin Γ.g.nH) (c : ℂ) {h0 h1 h2 h3 h4 : Fin Γ.g.nH} {l1 l2 l3 s1 s2 s3 v1 v2 v3 v4 : ℂ}
     {p1 p2 p3 : Fin 4 → ℂ} {b1 b2 b3 b4 : Atom (Fin 4 → ℂ)}
@@ -79,7 +80,7 @@ theorem chain5_mat (t : Term Γ) (H : HardSplit Γ) (hx : H.extra = true) (η : 
     (V3 : vertexLineD t pm [(r, (c, .label, .label))] (Γ.g.vtx h3) ++ ctVertexLineD t H pm h3 = [(v3, [b3])])
     (V4 : vertexLineD t pm [(r, (c, .label, .label))] (Γ.g.vtx h4) ++ ctVertexLineD t H pm h4 = [(v4, [b4])])
     (M : Bool → Bool → Bool → Matrix (Fin 4) (Fin 4) ℂ)
-    (hM : ∀ i j k a, a ≠ 0 → rawMat H d [(a, [b4, lineAtom p3 i, b3, lineAtom p2 j, b2, lineAtom p1 k, b1])] =
+    (hM : ∀ i j k a, a ≠ 0 → (i = true → s3 ≠ 0) → (j = true → s2 ≠ 0) → (k = true → s1 ≠ 0) → rawMat H d [(a, [b4, lineAtom p3 i, b3, lineAtom p2 j, b2, lineAtom p1 k, b1])] =
       some (a • M i j k)) :
     flatMatD H d (pairHardLineD t H η pm [h0, h1, h2, h3, h4] [(r, (c, .label, .label))]) =
       (c * (v4 * l3 * v3 * l2 * v2 * l1 * v1)) • (M false false false + s1 • M false false true +
@@ -101,10 +102,13 @@ theorem chain5_mat (t : Term Γ) (H : HardSplit Γ) (hx : H.extra = true) (η : 
       List.prod_cons, List.prod_nil, mul_one, W, lineAtom, hC, ite_true, Bool.false_eq_true, ite_false,
       List.cons.injEq, Prod.mk.injEq, and_true, true_and]
     and_intros <;> ring
-  rw [e, flatMatD_words H hx d _ (by
-    intro x hx' a ha
+  rw [e, flatMatD_words_of_ne H hx d _ (by
+    intro x hx' ha
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hx'
-    rcases hx' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> exact hM _ _ _ a ha)]
+    rcases hx' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> refine hM _ _ _ _ ha ?_ ?_ ?_ <;>
+      first
+        | exact fun h => absurd h Bool.false_ne_true
+        | (rintro - rfl; exact ha (by simp)))]
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
   module
 

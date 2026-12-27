@@ -16,7 +16,7 @@ variable {nf : ℕ} {f : Fin nf}
 
 /-- **[P4.h13.reg.c4.a] Two-cut data [P4.h13.reg.a.d1]** of `T_{T} Γ` for the rung. -/
 theorem twoCutReal_ladder {R : MomentumRouting (ladderG f)} {k j : Fin (ladderG f).g.loops}
-    (h : LoopRoute R (2 : Fin 12) k j) (K : Kin nf) (l : List (UVSub (ladderG f))) :
+    (h : LoopRoute R (2 : Fin 12) (8 : Fin 12) k j) (K : Kin nf) (l : List (UVSub (ladderG f))) :
     TwoCutReal (realT0 K R l) k j (2 : Fin 12) (8 : Fin 12) (R.loopCoeff (0 : Fin 12) k)
       (R.loopCoeff (8 : Fin 12) j) := by
   have r8 := (route_ladder R).eq (8 : Fin 12)
@@ -34,20 +34,19 @@ theorem twoCutReal_ladder {R : MomentumRouting (ladderG f)} {k j : Fin (ladderG 
       | simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]
   · obtain ⟨pr, v0, v1, v2, v3, v4⟩ := flow_q f R
     have q0 := h.q0
-    have q8 := h.q8
     have p0 := pr 0
     have p1 := pr 1
     have p2 := pr 2
     have p3 := pr 3
     have p4 := pr 4
     have p8 := pr 8
-    simp at p0 p1 p2 p3 p4 p8 v0 v1 v2 v3 v4 q0 q8 ⊢
+    simp at p0 p1 p2 p3 p4 p8 v0 v1 v2 v3 v4 q0 ⊢
     omega
 
 /-- **[P4.h13.reg.c4.b] The pre-integrand of `T_{T} Γ`** for the rung: `C_F`, the density of the target at the full
 target momentum, and the projected trace of the hard line. -/
 theorem preIntegrandD_ladder {R : MomentumRouting (ladderG f)} {k j : Fin (ladderG f).g.loops}
-    (h : LoopRoute R (2 : Fin 12) k j) (K : Kin nf) (hpdf : K.pdf = none) (l : List (UVSub (ladderG f)))
+    (h : LoopRoute R (2 : Fin 12) (8 : Fin 12) k j) (K : Kin nf) (hpdf : K.pdf = none) (l : List (UVSub (ladderG f)))
     (H : HardSplit (ladderG f)) (η : ℝ) (d : ℂ) :
     preIntegrandD (realT0 K R l) H η d = 1 / ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)) *
       (1 / (4 * Real.pi : ℂ)) *

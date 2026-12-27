@@ -125,7 +125,7 @@ theorem hardMat_rung (t : Term (ladderG f)) (hins : ∀ h, t.ins h = 1) (hres : 
   constructor
   · have h := chain5_mat t H hx η d .metric (8 : Fin 12) (-1) (h0 := (0 : Fin 12)) L1 L2 L3 (V1 _) (V2 _) (V3 _) (V4 _)
       (rungWord d H.lsq (cvec r) (cvec k)) (by
-        intro i j l a ha
+        intro i j l a ha _ _ _
         have n0 := rawMat_nested H (d := d) (m := 8) (n := 12) ha (by decide) (cvec r) (cvec k) (cvec r)
         obtain ⟨n1, n2, -⟩ := rawMat_nested_lT H (k := a) (m := 8) (n := 12) hd (by decide) (.inl rfl) (.inr rfl) (cvec r)
         obtain ⟨-, -, n3⟩ := rawMat_nested_lT H (k := a) (m := 8) (n := 12) hd (by decide) (.inl rfl) (.inr rfl) (cvec k)
@@ -145,7 +145,7 @@ theorem hardMat_rung (t : Term (ladderG f)) (hins : ∀ h, t.ins h = 1) (hres : 
     abel
   · have h := chain5_mat t H hx η d .momenta (8 : Fin 12) (-1) (h0 := (0 : Fin 12)) L1 L2 L3 (V1 _) (V2 _) (V3 _) (V4 _)
       (rungWordP d H.lsq (cvec ⟨P, 0, 0⟩) (cvec r) (cvec k)) (by
-        intro i j l a ha
+        intro i j l a ha _ _ _
         obtain ⟨n0, n1, n2, -⟩ := rawMat_rung H (k := a) hd hPP (cvec r) (cvec k) (cvec r) (cvec r)
         obtain ⟨-, -, -, n3⟩ := rawMat_rung H (k := a) hd hPP (cvec r) (cvec k) (cvec r) (cvec k)
         simp only [photonAtom, hP]

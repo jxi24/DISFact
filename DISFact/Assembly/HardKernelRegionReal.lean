@@ -14,8 +14,9 @@ namespace DISFact.GE
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-/-- **[P4.h13.reg.a.d1]** Two loops and two cut lines: `hg` is the gluon and carries `s = ±1` times loop `j` only;
-the hard cut line `hq` carries `a k − s j + q̂`, with loop `k` projected on its plus component. -/
+/-- **[P4.h13.reg.a.d1]** Two loops and two cut lines: `hg` is the gluon and carries `l = s j + σ q̂`, `s = ±1`, `σ` its
+`q` coefficient; the hard cut line `hq` carries `a k − l + q̂`, with loop `k` projected on its plus component. `σ ≠ 0`
+occurs: in some labellings of the struck line the photon momentum runs through the gluon (`exists_qCoeff_gluon_ne_zero`). -/
 structure TwoCutReal (t : Term Γ) (k j : Fin Γ.g.loops) (hq hg : Fin Γ.g.nH) (a s : ℤ) : Prop where
   ne : k ≠ j
   all : ∀ i, i = k ∨ i = j
@@ -29,14 +30,14 @@ structure TwoCutReal (t : Term Γ) (k j : Fin Γ.g.loops) (hq hg : Fin Γ.g.nH) 
   qk : t.route.loopCoeff hq k = a
   gk : t.route.loopCoeff hg k = 0
   gj : t.route.loopCoeff hg j = s
-  gq : t.route.qCoeff hg = 0
   hard : t.hardPlus = some k
   pq : plusCoeff t k hq = a
   pg : plusCoeff t k hg = 0
   lg : ∀ i, ltCoeff (cutTerm t i) (Pi.single j 1) hg = s
   lq : ltCoeff t (Pi.single j 1) hq = -(s : ℂ)
   mom : ∀ L : FullLoop Γ, t.factorTerm.propMom hq L =
-    ⟨a * (L k).plus - s * (L j).plus + t.factorTerm.kin.q.plus, t.factorTerm.kin.q.minus - s * (L j).minus,
+    ⟨a * (L k).plus - (s * (L j).plus + t.route.qCoeff hg * t.factorTerm.kin.q.plus) + t.factorTerm.kin.q.plus,
+      t.factorTerm.kin.q.minus - (s * (L j).minus + t.route.qCoeff hg * t.factorTerm.kin.q.minus),
       -((s : ℝ) • (L j).perp)⟩
 
 /-- **[P4.h13.reg.a.d2]** The minus component of the on-shell gluon, `(‖l_T‖² + ρ²)/(2 l⁺)`. -/
@@ -47,28 +48,27 @@ noncomputable def gluonMinus (lp tt : ℝ) : ℝ := tt / (2 * lp)
 noncomputable def realPlus (qp qm lp tt : ℝ) : ℝ := lp - qp + tt / (2 * (qm - gluonMinus lp tt))
 
 /-- **[P4.h13.reg.a.d4]** The momenta of [GE.E29k]: loop `k` at the blob's `(k⁻, k_T)` with `a k⁺ = k̂⁺`, the
-gluon on shell. -/
-noncomputable def twoCutRealMom (k j : Fin Γ.g.loops) (a s : ℤ) (qp qm ρ : ℝ) (ℓ : LoopMomenta Γ) :
+gluon `s j + σ q̂` on shell. -/
+noncomputable def twoCutRealMom (k j : Fin Γ.g.loops) (a s σ : ℤ) (qp qm ρ : ℝ) (ℓ : LoopMomenta Γ) :
     FullLoop Γ := fun i =>
-  if i = k then ⟨realPlus qp qm (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) / a, (ℓ k).1, (ℓ k).2⟩
-  else ⟨(ℓ j).1, s * gluonMinus (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2), (ℓ j).2⟩
+  if i = k then ⟨realPlus qp qm (s * (ℓ j).1 + σ * qp) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) / a, (ℓ k).1, (ℓ k).2⟩
+  else ⟨(ℓ j).1, s * (gluonMinus (s * (ℓ j).1 + σ * qp) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) - σ * qm), (ℓ j).2⟩
 
 namespace TwoCutReal
 
 variable {t : Term Γ} {k j : Fin Γ.g.loops} {hq hg : Fin Γ.g.nH} {a s : ℤ}
 
 /-- **[P4.h13.reg.a.h1]** The momentum of the gluon line. -/
-theorem lineMom (H : TwoCutReal t k j hq hg a s) (q : LC) (L : FullLoop Γ) :
-    lineMomentum t.route q hg L =
-      ⟨s * (L j).plus, s * (L j).minus, (s : ℝ) • (L j).perp⟩ := by
+theorem lineMom (H : TwoCutReal t k j hq hg a s) (q : LC) (hq0 : q.perp = 0) (L : FullLoop Γ) :
+    lineMomentum t.route q hg L = ⟨s * (L j).plus + t.route.qCoeff hg * q.plus,
+      s * (L j).minus + t.route.qCoeff hg * q.minus, (s : ℝ) • (L j).perp⟩ := by
   have hR : ∀ x : Fin Γ.g.loops → ℝ, ∑ i, (t.route.loopCoeff hg i : ℝ) * x i = s * x j := fun x => by
     rw [Fintype.sum_eq_add k j H.ne (fun i hi => ((H.all i).elim hi.1 hi.2).elim), H.gk, H.gj]
     simp
   have hP : ∑ i, (t.route.loopCoeff hg i : ℝ) • (L i).perp = (s : ℝ) • (L j).perp := by
     rw [Fintype.sum_eq_add k j H.ne (fun i hi => ((H.all i).elim hi.1 hi.2).elim), H.gk, H.gj]
     simp
-  simp only [lineMomentum, zlin, lcAdd, lcZsmul, H.gq, hR, hP, Int.cast_zero, zero_mul, zero_smul,
-    add_zero]
+  simp only [lineMomentum, zlin, lcAdd, lcZsmul, hR, hP, hq0, smul_zero, add_zero]
 
 /-- **[P4.h13.reg.a.h2]** The two cut lines by index. -/
 theorem index (H : TwoCutReal t k j hq hg a s) : ∃ iq ig : Fin (cutReps (Γ := Γ)).length,
@@ -118,9 +118,20 @@ theorem hasLT (H : TwoCutReal t k j hq hg a s) : hardCutHasLT t (Pi.single j 1) 
   · rw [h1, H.lq, neg_ne_zero]
     exact_mod_cast (by rcases H.hs with e | e <;> rw [e] <;> norm_num : s ≠ 0)
 
+/-- **[P4.h13.reg.a.h3b]** The gluon reads the photon momentum of the hard factors [GE.E14u]. -/
+theorem cutTerm_gluon (H : TwoCutReal t k j hq hg a s) {iq ig : Fin (cutReps (Γ := Γ)).length}
+    (h1 : (cutReps (Γ := Γ)).get iq = hq) (h2 : (cutReps (Γ := Γ)).get ig = hg) (hne : iq ≠ ig)
+    (hall : ∀ i, i = iq ∨ i = ig) : (cutTerm t ig).kin = t.factorTerm.kin := by
+  have hc : hardCutOf t = some iq := by
+    unfold hardCutOf
+    rw [H.hard]
+    exact H.hardCut_eq h1 h2 hall
+  simp only [cutTerm, hc]
+  exact ite_eq_right hne.symm
+
 /-- **[P4.h13.reg.a.h4]** The cut Jacobian [GE.E14a]: the factor of the gluon. -/
 theorem cutJac_eq (H : TwoCutReal t k j hq hg a s) (ℓ : LoopMomenta Γ) :
-    cutJac t ℓ = LF.cutFactor (s * (ℓ j).1) := by
+    cutJac t ℓ = LF.cutFactor (s * (ℓ j).1 + t.route.qCoeff hg * t.factorTerm.kin.q.plus) := by
   obtain ⟨iq, ig, h1, h2, hne, hall⟩ := H.index
   have hc : hardCutOf t = some iq := by
     unfold hardCutOf
@@ -129,14 +140,16 @@ theorem cutJac_eq (H : TwoCutReal t k j hq hg a s) (ℓ : LoopMomenta Γ) :
   unfold cutJac
   rw [H.det, inv_one, mul_one, Fintype.prod_eq_mul iq ig hne
     (fun i hi => ((hall i).elim hi.1 hi.2).elim), ite_eq_left hc, one_mul,
-    ite_eq_right (by rw [hc]; exact fun h => hne (Option.some.inj h)), h2, H.lineMom]
+    ite_eq_right (by rw [hc]; exact fun h => hne (Option.some.inj h)), h2, H.lineMom _ rfl,
+    H.cutTerm_gluon h1 h2 hne hall]
   rfl
 
 /-- **[P4.h13.reg.a.h5]** The solved gluon momentum [GE.E14c]. -/
 theorem assembleD_gluon (H : TwoCutReal t k j hq hg a s) (ρ : ℝ) (ℓ : LoopMomenta Γ)
     (m : FreeLoop t → ℝ) : assembleD t (Pi.single j 1) (-ρ ^ 2) ℓ m j =
-      ⟨(ℓ j).1, s * (LF.onShellMinus (s * (ℓ j).1) ((s : ℝ) • (ℓ j).2) +
-        ρ ^ 2 / (2 * (s * (ℓ j).1))), (ℓ j).2⟩ := by
+      ⟨(ℓ j).1, s * (LF.onShellMinus (s * (ℓ j).1 + t.route.qCoeff hg * t.factorTerm.kin.q.plus)
+        ((s : ℝ) • (ℓ j).2) + ρ ^ 2 / (2 * (s * (ℓ j).1 + t.route.qCoeff hg * t.factorTerm.kin.q.plus)) -
+          t.route.qCoeff hg * t.factorTerm.kin.q.minus), (ℓ j).2⟩ := by
   obtain ⟨iq, ig, h1, h2, hne, hall⟩ := H.index
   have hcl : ∀ i, cutLoop t i = true := fun i => by
     unfold cutLoop; exact List.contains_iff_mem.2 (H.solve i)
@@ -177,11 +190,13 @@ theorem assembleD_gluon (H : TwoCutReal t k j hq hg a s) (ρ : ℝ) (ℓ : LoopM
   have hlt : ltCoeff (cutTerm t ig) (Pi.single j 1) hg = s := H.lg ig
   have hr : cutTarget (cutTerm t ig) (Pi.single j 1) (-ρ ^ 2) (freePart t ℓ m) hg -
       (lineMomentum t.route (cutTerm t ig).kin.q hg (freePart t ℓ m)).minus =
-      LF.onShellMinus (s * (ℓ j).1) ((s : ℝ) • (ℓ j).2) + ρ ^ 2 / (2 * (s * (ℓ j).1)) := by
+      LF.onShellMinus (s * (ℓ j).1 + t.route.qCoeff hg * t.factorTerm.kin.q.plus) ((s : ℝ) • (ℓ j).2) +
+        ρ ^ 2 / (2 * (s * (ℓ j).1 + t.route.qCoeff hg * t.factorTerm.kin.q.plus)) -
+          t.route.qCoeff hg * t.factorTerm.kin.q.minus := by
     unfold cutTarget
     dsimp only
-    rw [show (cutTerm t ig).route = t.route from rfl, H.lineMom, hfree, hlt]
-    simp only [mul_zero, sub_zero, Complex.intCast_re]
+    rw [show (cutTerm t ig).route = t.route from rfl, H.lineMom _ rfl, hfree, hlt, H.cutTerm_gluon h1 h2 hne hall]
+    simp only [mul_zero, zero_add, Complex.intCast_re]
     rw [show ((s : ℝ)) ^ 2 = 1 by rw [sq, hss]]
     ring
   rw [hent, h2, hr] at hrow
@@ -194,16 +209,17 @@ theorem assembleD_gluon (H : TwoCutReal t k j hq hg a s) (ρ : ℝ) (ℓ : LoopM
 /-- **[P4.h13.reg.a.h6] On-shell hard kinematics [GE.E29k]** with the gluon in the hard cut line. -/
 theorem hardMapBlob_eq (H : TwoCutReal t k j hq hg a s) (ρ : ℝ) (ℓ : LoopMomenta Γ)
     (m : FreeLoop t → ℝ) : hardMapBlob t (Pi.single j 1) (-ρ ^ 2) ℓ m =
-      (twoCutRealMom k j a s t.factorTerm.kin.q.plus t.factorTerm.kin.q.minus ρ ℓ,
-        LF.cutFactor (t.factorTerm.kin.q.minus - gluonMinus (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2))) := by
+      (twoCutRealMom k j a s (t.route.qCoeff hg) t.factorTerm.kin.q.plus t.factorTerm.kin.q.minus ρ ℓ,
+        LF.cutFactor (t.factorTerm.kin.q.minus - gluonMinus
+          (s * (ℓ j).1 + t.route.qCoeff hg * t.factorTerm.kin.q.plus) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2))) := by
   obtain ⟨iq, ig, h1, h2, hne, hall⟩ := H.index
   have hcl : cutLoop t k = true := by
     unfold cutLoop; exact List.contains_iff_mem.2 (H.solve k)
   have habs : |(a : ℝ)| = 1 := by rcases H.ha with h | h <;> rw [h] <;> norm_num
   have hss : (s : ℝ) * s = 1 := by rcases H.hs with h | h <;> rw [h] <;> norm_num
   have hsn : ‖(s : ℝ)‖ = 1 := by rcases H.hs with h | h <;> rw [h] <;> norm_num
-  have hgm : LF.onShellMinus (s * (ℓ j).1) ((s : ℝ) • (ℓ j).2) + ρ ^ 2 / (2 * (s * (ℓ j).1)) =
-      gluonMinus (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) := by
+  have hgm : ∀ lp : ℝ, LF.onShellMinus lp ((s : ℝ) • (ℓ j).2) + ρ ^ 2 / (2 * lp) =
+      gluonMinus lp (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) := fun lp => by
     rw [LF.onShellMinus, gluonMinus, norm_smul, hsn, one_mul, add_div]
   have hre : (-(s : ℂ)).re ^ 2 = 1 := by
     rw [Complex.neg_re, Complex.intCast_re, neg_sq, sq, hss]
@@ -215,7 +231,7 @@ theorem hardMapBlob_eq (H : TwoCutReal t k j hq hg a s) (ρ : ℝ) (ℓ : LoopMo
   rw [h1, H.mom, H.pq, H.lq, H.qk, ite_eq_left hcl, Function.update_self,
     Function.update_of_ne H.ne.symm, H.assembleD_gluon, habs, hgm]
   dsimp only
-  rw [← mul_assoc, hss, one_mul, norm_neg, norm_smul, hsn, one_mul, hre]
+  rw [← mul_assoc, hss, one_mul, sub_add_cancel, norm_neg, norm_smul, hsn, one_mul, hre]
   refine Prod.ext ?_ ?_
   · funext i
     dsimp only
@@ -236,10 +252,10 @@ theorem hardMapBlob_eq (H : TwoCutReal t k j hq hg a s) (ρ : ℝ) (ℓ : LoopMo
 theorem termEvalDBlobAt_eq (H : TwoCutReal t k j hq hg a s) (ρ η : ℝ) (ℓ : LoopMomenta Γ) (ε : ℂ) :
     termEvalDBlobAt t true (Pi.single j 1) (-ρ ^ 2) ℓ η ε =
       ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (2 * Real.pi : ℂ) ^ (2 * ε) *
-        (LF.cutFactor (s * (ℓ j).1) : ℂ) *
+        (LF.cutFactor (s * (ℓ j).1 + t.route.qCoeff hg * t.factorTerm.kin.q.plus) : ℂ) *
         ((LF.cutFactor (t.factorTerm.kin.q.minus -
-            gluonMinus (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2)) : ℂ) *
-          preIntegrandD t ⟨Pi.single j 1, twoCutRealMom k j a s t.factorTerm.kin.q.plus
+            gluonMinus (s * (ℓ j).1 + t.route.qCoeff hg * t.factorTerm.kin.q.plus) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2)) : ℂ) *
+          preIntegrandD t ⟨Pi.single j 1, twoCutRealMom k j a s (t.route.qCoeff hg) t.factorTerm.kin.q.plus
             t.factorTerm.kin.q.minus ρ ℓ, -ρ ^ 2, true⟩ η (4 - 2 * ε)) := by
   have : IsEmpty (FreeLoop t) := ⟨fun i => by
     have h : cutLoop t i.1 = true := by

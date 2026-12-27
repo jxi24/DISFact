@@ -119,7 +119,7 @@ variable {Γ : CutGraph nf}
 
 /-- **[P4.h13.reg.b.d13]** A two-loop term of real-emission form: two cut lines with the gluon (loop `j`) in the hard
 one, and a pre-integrand equal to `h` times the target density `dens` at `(k̂⁺, ±k⁻, ±k_T)`. The equation is asked only
-where both cut factors are nonzero. -/
+where both cut factors are nonzero. The gluon carries `s j + σ q̂`, `σ` its `q` coefficient. -/
 structure RealForm (t : Term Γ) (k j : Fin Γ.g.loops) (hq hg : Fin Γ.g.nH) (a s : ℤ) (P x qm : ℝ)
     (h : ℂ → ℝ → ℝ → ℝ → ℂ) (dens : LC → ℂ) : Prop where
   two : TwoCutReal t k j hq hg a s
@@ -129,11 +129,13 @@ structure RealForm (t : Term Γ) (k j : Fin Γ.g.loops) (hq hg : Fin Γ.g.nH) (a
   ons : onShellInsertion t = false
   shape : hardShape t.route = .one j (Pi.single j 1)
   q : t.factorTerm.kin.q = ⟨-(x * P), qm, 0⟩
-  pre : ∀ (ℓ : LoopMomenta Γ) (ρ η : ℝ) (ε : ℂ), ε ≠ 0 → 0 < η → 0 < s * (ℓ j).1 →
-    0 < qm - gluonMinus (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) →
-    preIntegrandD t ⟨Pi.single j 1, twoCutRealMom k j a s (-(x * P)) qm ρ ℓ, -ρ ^ 2, true⟩ η (4 - 2 * ε) =
-      h ε η (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) *
-        dens ⟨realPlus (-(x * P)) qm (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2), a * (ℓ k).1, (a : ℝ) • (ℓ k).2⟩
+  pre : ∀ (ℓ : LoopMomenta Γ) (ρ η : ℝ) (ε : ℂ), ε ≠ 0 → 0 < η →
+    0 < s * (ℓ j).1 + t.route.qCoeff hg * -(x * P) →
+    0 < qm - gluonMinus (s * (ℓ j).1 + t.route.qCoeff hg * -(x * P)) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) →
+    preIntegrandD t ⟨Pi.single j 1, twoCutRealMom k j a s (t.route.qCoeff hg) (-(x * P)) qm ρ ℓ, -ρ ^ 2, true⟩ η (4 - 2 * ε) =
+      h ε η (s * (ℓ j).1 + t.route.qCoeff hg * -(x * P)) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) *
+        dens ⟨realPlus (-(x * P)) qm (s * (ℓ j).1 + t.route.qCoeff hg * -(x * P)) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2),
+          a * (ℓ k).1, (a : ℝ) • (ℓ k).2⟩
 
 /-- **[P4.h13.reg.b.d14]** The factor `(2π)^{−8+2ε}` of [GE.E29l]. -/
 noncomputable def loopNorm (ε : ℂ) : ℂ := ((2 * Real.pi : ℂ) ^ 8)⁻¹ * (2 * Real.pi : ℂ) ^ (2 * ε)
@@ -148,7 +150,7 @@ theorem termEvalDBlobAt_eq (H : RealForm t k j hq hg a s P x qm h dens) (hP : 0 
     (ρ : ℝ) {η : ℝ} (hη : 0 < η) {ε : ℂ} (hε : ε ≠ 0) :
     termEvalDBlobAt t true (Pi.single j 1) (-ρ ^ 2) ℓ η ε =
       regionF (fun lp t => loopNorm ε * h ε η lp t) (fun ξ => dens ⟨ξ * P, a * (ℓ k).1, (a : ℝ) • (ℓ k).2⟩)
-        P x qm (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) := by
+        P x qm (s * (ℓ j).1 + t.route.qCoeff hg * -(x * P)) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2) := by
   have hL : 4 * Γ.g.loops = 8 := by rw [H.loops]
   have h1 : t.factorTerm.kin.q.minus = qm := congrArg LC.minus H.q
   have h2 : t.factorTerm.kin.q.plus = -(x * P) := congrArg LC.plus H.q
@@ -156,13 +158,13 @@ theorem termEvalDBlobAt_eq (H : RealForm t k j hq hg a s P x qm h dens) (hP : 0 
   unfold regionF
   dsimp only
   rw [div_mul_cancel₀ _ hP.ne']
-  by_cases c1 : 0 < s * (ℓ j).1
-  · by_cases c2 : 0 < qm - gluonMinus (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2)
+  by_cases c1 : 0 < s * (ℓ j).1 + t.route.qCoeff hg * -(x * P)
+  · by_cases c2 : 0 < qm - gluonMinus (s * (ℓ j).1 + t.route.qCoeff hg * -(x * P)) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2)
     · rw [H.pre ℓ ρ η ε hε hη c1 c2, loopNorm]; ring
-    · have e : LF.cutFactor (qm - gluonMinus (s * (ℓ j).1) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2)) = 0 := by
+    · have e : LF.cutFactor (qm - gluonMinus (s * (ℓ j).1 + t.route.qCoeff hg * -(x * P)) (‖(ℓ j).2‖ ^ 2 + ρ ^ 2)) = 0 := by
         unfold LF.cutFactor; exact ite_eq_right c2
       rw [e]; simp
-  · have e : LF.cutFactor (s * (ℓ j).1) = 0 := by unfold LF.cutFactor; exact ite_eq_right c1
+  · have e : LF.cutFactor (s * (ℓ j).1 + t.route.qCoeff hg * -(x * P)) = 0 := by unfold LF.cutFactor; exact ite_eq_right c1
     rw [e]; simp
 
 /-- **[P4.h13.reg.b.i2]** The hard loop's value [GE.E29n] is the abstract region term. -/
@@ -181,11 +183,12 @@ theorem hardValueOne_eq (H : RealForm t k j hq hg a s P x qm h dens) (hP : 0 < P
   unfold regionInner
   have hs : (s : ℝ) ≠ 0 := by rcases H.two.hs with e | e <;> rw [e] <;> norm_num
   have habs : |((s : ℝ))⁻¹| = 1 := by rcases H.two.hs with e | e <;> rw [e] <;> norm_num
-  refine (Measure.integral_comp_mul_left (fun lp : ℝ => DR.lebesgueDR (FR.transverseDim ε) 2 fun v ρ =>
+  let G : ℝ → ℂ := fun lp => DR.lebesgueDR (FR.transverseDim ε) 2 fun v ρ =>
     regionF (fun lp t => loopNorm ε * h ε η lp t)
       (fun ξ => dens ⟨ξ * P, a * (z ⟨k, H.two.ne⟩).1, (a : ℝ) • (z ⟨k, H.two.ne⟩).2⟩) P x qm lp
-        (‖v‖ ^ 2 + ρ ^ 2)) (s : ℝ)).trans ?_
-  rw [habs, one_smul]
+        (‖v‖ ^ 2 + ρ ^ 2)
+  refine (Measure.integral_comp_mul_left (fun lp : ℝ => G (lp + t.route.qCoeff hg * -(x * P))) (s : ℝ)).trans ?_
+  rw [habs, one_smul, integral_add_right_eq_self G]
   rfl
 
 /-- **[P4.h13.reg.b.i3] The limit `η → 0⁺` of the outer integral** of a term of real-emission form, `Re ε < 0`. -/
