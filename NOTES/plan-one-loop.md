@@ -41,7 +41,7 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 | P4.h14.e (#269) | `F₁` kernel from `F₂` | 1.5 | now |
 | P4.h14.f (#269) | `coeff` against a Hölder density | 1 | now |
 | P4.h14.g (#269) | pairing of `coeff` = kernel | 1 | D1, δ, e |
-| P4.g0 (#261) | tree gluon PDF is `0` | 0.3 | now |
+| P4.g0 (#261) | tree gluon PDF is `0` | 0.3 | **done** (`MSbarScheme.pdfBare_zero_gluon`) |
 | D1–D4 (#257–#260) | implement the decisions | 2–4 | decisions |
 | P4.h15, h16 (#270) | finite-`ε` identity, limit, axiom check of [P5.1] | 1.5 | all |
 
