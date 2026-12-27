@@ -8,8 +8,9 @@ c v4 l3 v3 l2 v2 l1 v1 (chain5_mat, line_prop, line_cut, vertex_current, vertex_
 1. Integer dimension D = 4, 6, 8, 10: explicit gamma matrices, l_T also in the extra directions, all index sums done as sums.
    The traces are polynomials of degree <= 2 in d, so three dimensions fix them; the fourth is a test.
 2. Generic d: four-dimensional matrices with the word lemmas (nestMat, crossMat, rungMat, rawMat_*), l_reg^2 = -rho^2.
-3. Limit eta -> 0 at (xi, u) against the numerators behind disOneLoop (numerator_*, disOneLoop_plus), pointwise.
-4. Integrated: region evaluator of study_b_region_kernel.py against x * disOneLoop.plus (Lean closed form) * f0.
+3. Limit eta -> 0 at (xi, u) against the numerators behind disOneLoop (numerator_*, disOneLoop_plus), pointwise, F1 and F2.
+4. Integrated: region evaluator of study_b_region_kernel.py over disOneLoop.plus (Lean closed form, divided by StructFn.weight z) * f0,
+   F1 and F2; the ratio is printed as it comes, the overall factor is read off (F1: 1, F2: x).
 """
 import math, os, re
 import numpy as np
@@ -171,8 +172,11 @@ def part2():
             if name == 'rung': w[1] = max(w[1], abs(np.trace(pv @ lemma_mat(name, 'momenta', at, X4, -rho2, d, P4)) - T[1]) / (16 * (P * qm) ** 2))
         print(f'   {name:15s} metric {w[0]:.1e}' + (f'   momenta {w[1]:.1e}' if name == 'rung' else '   momenta: P-slash at an end of the word, trace with P-slash is 0'))
 
-def split2(d, Pq, Q2):                                                  # photonSplit F2, P^2 = 0
-    Pt2 = Pq ** 2 / Q2; return Pq / ((d - 2) * Pt2), Pq * (d - 1) / ((d - 2) * Pt2 ** 2)
+def split(i, d, Pq, Q2):                                                # photonSplit F1, F2 with P^2 = 0
+    Pt2 = Pq ** 2 / Q2
+    return (1 / (d - 2), 1 / ((d - 2) * Pt2)) if i == 1 else (Pq / ((d - 2) * Pt2), Pq * (d - 1) / ((d - 2) * Pt2 ** 2))
+
+def weight(i, z): return 1 if i == 1 else z                             # StructFn.weight
 
 def numer(name, e, z, y, Q2):
     """X, Y of disOneLoop_plus: numerator = realPre (a X + b Y), as in disOneLoop_ladder .. and polyFamily_real"""
@@ -181,36 +185,42 @@ def numer(name, e, z, y, Q2):
     return 8 * (e - 1) * z / (z - 1) / y - 8 * (e - 1) * (e * z - e + z) / (z - 1), 0
 
 def part3():
-    """RealForm.h at eta = 0 against realPre * (a X + b Y) / P^+ (F2; labelling factor and charge removed on both sides)"""
-    for name in GRAPHS:
-        w = 0; wrong = 0
-        for D in (4, 6, 8):
-            for _ in range(3):
-                x, P, qm, xi, u, tt, k, q, l = kin(D); p, side, hs, at = word(name); X = momenta(p, side, k, q, l)
-                C = factor(p, side, hs, X, {h: dot(X[h], X[h]) for h in hs}); Q2 = 2 * x * P * qm; a, b = split2(D, P * qm, Q2)
-                tr = [C * trace_int(at, X, D, P, 1.0, m) for m in ('metric', 'momenta')]                # gamma(cvec <1,0,0>)
-                h = 1 / (4 * PI) * (-a * tr[0] + b * tr[1]) / 2 * 4 / 3
-                z = x / xi; e = (4 - D) / 2; ap, bp = split2(D, Q2 / (2 * z), Q2); A, B = numer(name, e, z, u, Q2)
-                ref = 2 / 3 * 4 * PI * (ap * A + bp * B) / P; w = max(w, abs(h / ref - 1))
-        print(f'   {name:15s} max |h0 P^+ / (realPre (a X + b Y)) - 1| = {w:.1e}')
+    """RealForm.h at eta = 0 against realPre * (a X + b Y) / P^+ (labelling factor and charge removed on both sides); the kernel of
+    disOneLoop has a further 1 / weight(z), the convolution d xi / xi = dz / z, and the region term an x / z^2 dz: ratio printed for
+    region x / z^2 over disOneLoop / z, not normalized"""
+    for i in (1, 2):
+        for name in GRAPHS:
+            r = []
+            for D in (4, 6, 8):
+                for _ in range(3):
+                    x, P, qm, xi, u, tt, k, q, l = kin(D); p, side, hs, at = word(name); X = momenta(p, side, k, q, l)
+                    C = factor(p, side, hs, X, {h: dot(X[h], X[h]) for h in hs}); Q2 = 2 * x * P * qm; a, b = split(i, D, P * qm, Q2)
+                    tr = [C * trace_int(at, X, D, P, 1.0, m) for m in ('metric', 'momenta')]            # gamma(cvec <1,0,0>)
+                    h = 1 / (4 * PI) * (-a * tr[0] + b * tr[1]) / 2 * 4 / 3
+                    z = x / xi; e = (4 - D) / 2; ap, bp = split(i, D, Q2 / (2 * z), Q2); A, B = numer(name, e, z, u, Q2)
+                    ref = 2 / 3 * 4 * PI * (ap * A + bp * B) / P
+                    r.append((h * x / z ** 2 / (ref / weight(i, z) / z), x, z))
+            print(f'   F{i} {name:15s} (x / z^2 h0) / (plus / z) = {r[0][0].real:.12f} at x = {r[0][1]:.6f}, z = {r[0][2]:.6f};'
+                  f'   max |ratio / weight(x) - 1| = {max(abs(v[0] / weight(i, v[1]) - 1) for v in r):.1e}')
 
 def part4():
     E = {'__file__': os.path.join(here, 'study_b_region_kernel.py'), '__name__': 'study_b'}
     exec(compile(open(E['__file__']).read(), 'study_b', 'exec'), E)
     x, Q, G = E['x'], E['Q'], math.gamma
-    def plus(name, e, z):
-        """Lean closed form without labelling, charge, C_F (mu = 1): realNorm * yInt / z"""
-        ap, bp = split2(4 - 2 * e, Q * Q / (2 * z), Q * Q)
+    def plus(i, name, e, z):
+        """Lean closed form without labelling, charge, C_F (mu = 1): realNorm * yInt / weight z"""
+        ap, bp = split(i, 4 - 2 * e, Q * Q / (2 * z), Q * Q)
         f = lambda y: np.array([ap * n + bp * m for n, m in [numer(name, e, z, y, Q * Q)]])[0]
         y = np.array([.2, .5, .8]); c = np.linalg.solve(np.array([1 / y, 1 + 0 * y, y]).T, np.array([f(v) for v in y]))
         sh = Q * Q * (1 - z) / z
         I = PI ** (1 - e) / G(1 - e) * sh ** -e * (c[0] * G(-e) * G(1 - e) / G(1 - 2 * e) + c[1] * G(1 - e) ** 2 / G(2 - 2 * e) + c[2] * G(2 - e) * G(1 - e) / G(3 - 2 * e))
-        return (2 * PI) ** (-4 + 2 * e) * 2 * PI ** 2 * (4 * PI) / 2 * I / z                            # realPre / C_F
+        return (2 * PI) ** (-4 + 2 * e) * 2 * PI ** 2 * (4 * PI) / 2 * I / weight(i, z)                 # realPre / C_F
     for e in (-0.3, -0.45):
-        for name, part, k in (('rung', 'a', 1), ('interference L', 'b', 2), ('struck line', 'c', 1)):
-            n = 60; pw = 1 / (-e); a, wa = E['gl'](0, 1, n); z = 1 - (1 - x) * a ** pw; w = wa * (1 - x) * pw * a ** (pw - 1)
-            K = k * x * (w * np.array([plus(name, e, v) for v in z]) * E['f0'](x / z) / z).sum()
-            print(f'   eps={e} F2 {name:15s} region / (x disOneLoop.plus * f0) = ' + ' '.join(f"{E['region_real'](part, 2, e, m) / K:.8f}" for m in (24, 40)), flush=True)
+        for i in (1, 2):
+            for name, part, k in (('rung', 'a', 1), ('interference L', 'b', 2), ('struck line', 'c', 1)):
+                n = 60; pw = 1 / (-e); a, wa = E['gl'](0, 1, n); z = 1 - (1 - x) * a ** pw; w = wa * (1 - x) * pw * a ** (pw - 1)
+                K = k * (w * np.array([plus(i, name, e, v) for v in z]) * E['f0'](x / z) / z).sum()
+                print(f'   eps={e} F{i} {name:15s} region / (disOneLoop.plus * f0) = ' + ' '.join(f"{E['region_real'](part, i, e, m) / K:.8f}" for m in (24, 40)) + f'   (x = {x})', flush=True)
 
 if __name__ == '__main__':
     for n in GRAPHS: print(f'   {n:15s} chain {word(n)[2]} word', ' '.join(a[0] + (str(a[1]) if len(a) > 1 else '') for a in word(n)[3]))

@@ -146,38 +146,16 @@ theorem one_sub_ne_zero_of_norm {ε : ℂ} (h1 : ‖ε‖ < 1) : (1 - ε : ℂ) 
   have h' := congrArg Complex.re h
   simp at h'; linarith
 
-/-- **[P4.h13.reg.c7.h7]** The photon weights of `F₂` in the region frame `P = (P⁺, 0, 0)`. -/
-theorem photonSplit_region {P x qm Q : ℝ} (hP : 0 < P) (hx : 0 < x) (hqm : 0 < qm) (hQ : 2 * qm * (x * P) = Q ^ 2)
-    {ε : ℂ} (h1 : ‖ε‖ < 1) :
-    photonSplit (4 - 2 * ε) ⟨P, 0, 0⟩ ⟨-(x * P), qm, 0⟩ Q .F2 =
-      (2 * x / (2 - 2 * ε), 2 * (3 - 2 * ε) * (2 * x ^ 2) / (P * qm * (2 - 2 * ε))) := by
-  have hne : (1 - ε : ℂ) ≠ 0 := by
-    intro h
-    have := SE.re_lt_one_of_norm_lt_one h1
-    have h' := congrArg Complex.re h
-    simp at h'; linarith
-  have h2 : (4 - 2 * ε - 2 : ℂ) = 2 * (1 - ε) := by ring
-  have h3 : (2 - 2 * ε : ℂ) = 2 * (1 - ε) := by ring
-  have h4 : (4 - 2 * ε - 1 : ℂ) = 3 - 2 * ε := by ring
-  have hPC : (P : ℂ) ≠ 0 := by exact_mod_cast hP.ne'
-  have hxC : (x : ℂ) ≠ 0 := by exact_mod_cast hx.ne'
-  have hqC : (qm : ℂ) ≠ 0 := by exact_mod_cast hqm.ne'
-  have hQC : (Q : ℂ) ^ 2 = 2 * qm * (x * P) := by exact_mod_cast hQ.symm
-  have e1 : LC.dot ⟨P, 0, 0⟩ ⟨-(x * P), qm, 0⟩ = P * qm := by simp [LC.dot]
-  have e2 : LC.dot ⟨P, 0, 0⟩ ⟨P, 0, 0⟩ = 0 := by simp [LC.dot]
-  simp only [photonSplit, e1, e2, h2, h3, h4, hQC]
-  push_cast
-  refine Prod.ext ?_ ?_ <;> field_simp <;> ring
-
 /-- **[P4.h13.reg.c7.h8]** `yInt` is linear in the coefficients. -/
 theorem yInt_mul (Q2 z : ℝ) (ε c c0 c1 c2 : ℂ) :
     yInt Q2 z ε (c * c0) (c * c1) (c * c2) = c * yInt Q2 z ε c0 c1 c2 := by unfold yInt; ring
 
 /-- **[P4.h13.reg.c10.a] The bare value [GE.E30] of a term of real-emission form**, for any kernel `Ker` whose plus part
-is the `y` integral of the limit of the hard factor times `P⁺`: `x` times the convolution with the bare tree PDF. -/
-theorem termEvalDBare_real {D : DimReg} (ren : MSbarScheme th D) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+is the `y` integral of the limit of the hard factor times `P⁺`: the convolution
+with the bare tree PDF times `StructFn.weight x` (`F₁`: `1`, `F₂`: `x`). -/
+theorem termEvalDBare_real {i : StructFn} {D : DimReg} (ren : MSbarScheme th D) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
     (hT : T.CollinearScaling) {x Q μ : ℝ} (hx : 0 < x) (hx1 : x < 1) (hQ : 0 < Q) (hμ : 0 < μ) (μr : ℝ) (f : Fin th.nf)
-    {Γ : CutGraph th.nf} {t : Term Γ} (hk : t.kin = disKin th ct T .F2 x Q μ) (hct : ∀ ε, ctCoeff t ε = 1)
+    {Γ : CutGraph th.nf} {t : Term Γ} (hk : t.kin = disKin th ct T i x Q μ) (hct : ∀ ε, ctCoeff t ε = 1)
     (hg : ∀ ε, FR.couplingFactor μ ε (Γ.g.gPower - 2 * ctOrderSum (Γ := Γ)) = FR.couplingFactor μ ε 2) {k j : Fin Γ.g.loops} {hq hg' : Fin Γ.g.nH} {a s : ℤ}
     {h : ℂ → ℝ → ℝ → ℝ → ℂ} {h0 : ℂ → ℝ → ℝ → ℂ} {c0 c1 c2 d0 d1 d2 : ℂ → ℝ → ℂ}
     (F : RealForm t k j hq hg' a s T.Pplus x (Q ^ 2 / (2 * x * T.Pplus)) h (T.treeQuarkDensity f))
@@ -185,10 +163,12 @@ theorem termEvalDBare_real {D : DimReg} (ren : MSbarScheme th D) (ct : CounterTe
       ∀ z ∈ Ioo x 1, ∀ u ∈ Ioo (0 : ℝ) 1, h0 ε (x / z) u = c0 ε z / u + c1 ε z + c2 ε z * u)
     {Ker : ℂ → CoeffFn} (hfam : PolyFamily Ker 1)
     (hplus : ∀ ε : ℂ, ε ≠ 0 → ‖ε‖ < 1 → ∀ z ∈ Ioo x 1, (Ker ε).plus z =
-      realNorm (th.charge f) μ ε * yInt (Q ^ 2) z ε (d0 ε z) (d1 ε z) (d2 ε z) / z)
-    (hcd : ∀ ε : ℂ, ε ≠ 0 → ‖ε‖ < 1 → ∀ z ∈ Ioo x 1, T.Pplus * c0 ε z = realPre (th.charge f) * d0 ε z ∧
-      T.Pplus * c1 ε z = realPre (th.charge f) * d1 ε z ∧ T.Pplus * c2 ε z = realPre (th.charge f) * d2 ε z) :
-    termEvalDBare radialDimReg t =ᶠ[𝓝[≠] 0] fun ε => (x : ℂ) *
+      realNorm (th.charge f) μ ε * yInt (Q ^ 2) z ε (d0 ε z) (d1 ε z) (d2 ε z) / (i.weight z : ℂ))
+    (hcd : ∀ ε : ℂ, ε ≠ 0 → ‖ε‖ < 1 → ∀ z ∈ Ioo x 1,
+      x * (i.weight z : ℂ) * (T.Pplus * c0 ε z) = (i.weight x : ℂ) * z * (realPre (th.charge f) * d0 ε z) ∧
+      x * (i.weight z : ℂ) * (T.Pplus * c1 ε z) = (i.weight x : ℂ) * z * (realPre (th.charge f) * d1 ε z) ∧
+      x * (i.weight z : ℂ) * (T.Pplus * c2 ε z) = (i.weight x : ℂ) * z * (realPre (th.charge f) * d2 ε z)) :
+    termEvalDBare radialDimReg t =ᶠ[𝓝[≠] 0] fun ε => (i.weight x : ℂ) *
       conv (Ker ε) (ren.pdfBare T 0 (.quark f) μr ε) x := by
   have hP := T.Pplus_pos
   set qm := Q ^ 2 / (2 * x * T.Pplus) with hqmd
@@ -216,7 +196,7 @@ theorem termEvalDBare_real {D : DimReg} (ren : MSbarScheme th D) (ct : CounterTe
     exact ⟨mem_ball_zero_iff.1 h1, h2⟩
   have hv := F.termEvalDBare_eq hP hqm hx hx1
     Hh
-    HD (K := fun ε => (FR.couplingFactor μ ε 2)⁻¹ * (x * conv (Ker ε) f0 x))
+    HD (K := fun ε => (FR.couplingFactor μ ε 2)⁻¹ * (i.weight x * conv (Ker ε) f0 x))
     (hcm.fun_mul ((MeromorphicAt.const _ 0).fun_mul hmer)) (by
       filter_upwards [hball] with ε hε
       have hε0 : ε ≠ 0 := by rintro rfl; simpa using hε.2
@@ -229,7 +209,7 @@ theorem termEvalDBare_real {D : DimReg} (ren : MSbarScheme th D) (ct : CounterTe
       have hxz : x / z < 1 := (div_lt_one hz0).2 hz.1
       have hpdf : ∫ p : LF.Momentum, T.treeQuarkDensity f ⟨x / z * T.Pplus, p.1, p.2⟩ =
           (2 * Real.pi : ℂ) ^ 4 * f0 (x / z) := by
-        have h := collinsTreePdf_eq_integral (disKin th ct T .F2 x Q μ) hT true f (div_pos hx hz0) hxz
+        have h := collinsTreePdf_eq_integral (disKin th ct T i x Q μ) hT true f (div_pos hx hz0) hxz
         have h2 : ((2 * Real.pi : ℂ) ^ 4)⁻¹ * ∫ p : LF.Momentum, T.treeQuarkDensity f ⟨x / z * T.Pplus, p.1, p.2⟩ =
           f0 (x / z) := h
         rw [← h2, mul_inv_cancel_left₀ (pow_ne_zero _ (by exact_mod_cast (by positivity : 2 * Real.pi ≠ 0)))]
@@ -246,34 +226,38 @@ theorem termEvalDBare_real {D : DimReg} (ren : MSbarScheme th D) (ct : CounterTe
           rw [Complex.cpow_def_of_ne_zero h2]; exact Complex.exp_ne_zero _
         field_simp
       obtain ⟨m0, m1, m2⟩ := hcd ε hε0 hε1 z hz
-      have hmain := hCc (w := T.Pplus * loopNorm ε) (v := loopNorm ε * realPre (th.charge f))
+      have hmain := hCc (w := x * (i.weight z : ℂ) * (T.Pplus * loopNorm ε))
+        (v := (i.weight x : ℂ) * z * (loopNorm ε * realPre (th.charge f)))
         (d0 := d0 ε z) (d1 := d1 ε z) (d2 := d2 ε z) (c0 := c0 ε z) (c1 := c1 ε z) (c2 := c2 ε z)
         (by linear_combination loopNorm ε * m0) (by linear_combination loopNorm ε * m1)
         (by linear_combination loopNorm ε * m2)
       rw [yInt_mul]
       unfold realNorm
       rw [← hpow]
-      have alg : ∀ Y1 Y2 F r c L : ℂ, c ≠ 0 → T.Pplus * L * Y1 = L * r * Y2 →
+      have hwC := weight_ne_zero i hz0
+      have alg : ∀ Y1 Y2 F r c L : ℂ, c ≠ 0 →
+          x * (i.weight z : ℂ) * (T.Pplus * L) * Y1 = (i.weight x : ℂ) * z * (L * r) * Y2 →
           2 * (Real.pi : ℂ) ^ 2 * T.Pplus * ((x / z ^ 2) * (L * Y1 * ((2 * Real.pi) ^ 4 * F))) =
-            c⁻¹ * (x * (c * (L * (2 * Real.pi) ^ 4) * (2 * (Real.pi : ℂ) ^ 2) * r * Y2 / z * (F / z))) := by
+            c⁻¹ * (i.weight x * (c * (L * (2 * Real.pi) ^ 4) * (2 * (Real.pi : ℂ) ^ 2) * r * Y2 / i.weight z * (F / z))) := by
         intro Y1 Y2 F r c L hc h
-        rw [show c⁻¹ * (x * (c * (L * (2 * Real.pi) ^ 4) * (2 * (Real.pi : ℂ) ^ 2) * r * Y2 / z * (F / z))) =
-          (c⁻¹ * c) * (x * ((2 * Real.pi) ^ 4 * (2 * (Real.pi : ℂ) ^ 2) * (L * r * Y2) / z * (F / z))) by ring,
-          inv_mul_cancel₀ hc, ← h]
-        ring
+        have e : 2 * (Real.pi : ℂ) ^ 2 * T.Pplus * ((x / z ^ 2) * (L * Y1 * ((2 * Real.pi) ^ 4 * F))) =
+            2 * (Real.pi : ℂ) ^ 2 * (2 * Real.pi) ^ 4 * F / (z ^ 2 * i.weight z) *
+              (x * (i.weight z : ℂ) * (T.Pplus * L) * Y1) := by field_simp
+        rw [e, h]
+        field_simp
       have hfin := alg _ _ (f0 (x / z)) _ _ _ (hcoup ε) hmain
       push_cast at hfin ⊢
       linear_combination -hfin)
   filter_upwards [hv] with ε hε
   have hpdf0 : ren.pdfBare T 0 (.quark f) μr ε = f0 := funext fun ξ => (pdfBare_zero_eq_collins ren T f μr ξ ε).1
-  rw [hε, hct, hk, show (disKin th ct T .F2 x Q μ).μ = μ from rfl, hg, hpdf0, one_mul]
+  rw [hε, hct, hk, show (disKin th ct T i x Q μ).μ = μ from rfl, hg, hpdf0, one_mul]
   exact mul_inv_cancel_left₀ (hcoup ε) _
 
 /-! ### One labelling and the class sum -/
 
 /-- **[P4.h13.reg.c10.b] The region term `T_{T} Γ` on a labelling** of `realG` is the bare value of one term of
 real-emission form, from the form for the representative. -/
-theorem exists_form_relabel {f : Fin th.nf} {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool}
+theorem exists_form_relabel {i : StructFn} {f : Fin th.nf} {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool}
     (hD : (realG f p hp sx sy).IsDIS) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {x Q μ : ℝ} {hq hg : Fin 12}
     (hs0 : (realG f p hp sx sy).side ((realG f p hp sx sy).g.vtx (p 0)) = true)
     (hs1 : (realG f p hp sx sy).side ((realG f p hp sx sy).g.vtx (p 1)) = false)
@@ -287,11 +271,11 @@ theorem exists_form_relabel {f : Fin th.nf} {p : Fin 12 → Fin 12} {hp : ∀ h,
     {h : ℂ → ℝ → ℝ → ℝ → ℂ}
     (form : ∀ {R : MomentumRouting (realG f p hp sx sy)} {k j : Fin (realG f p hp sx sy).g.loops},
       LoopRoute R hq hg k j → ∀ l : List (UVSub (realG f p hp sx sy)),
-        RealForm (realT0 (disKin th ct T .F2 x Q μ) R l) k j hq hg (R.loopCoeff (0 : Fin 12) k) (R.loopCoeff hg j)
+        RealForm (realT0 (disKin th ct T i x Q μ) R l) k j hq hg (R.loopCoeff (0 : Fin 12) k) (R.loopCoeff hg j)
           T.Pplus x (Q ^ 2 / (2 * x * T.Pplus)) h (T.treeQuarkDensity f)) :
     ∃ (t : Term ((realG f p hp sx sy).relabel σV σH)) (k j : Fin (realG f p hp sx sy).g.loops) (a s : ℤ),
-      targetTermD ct T .F2 x Q μ ((realG f p hp sx sy).relabel σV σH) = termEvalDBare radialDimReg t ∧
-      t.kin = disKin th ct T .F2 x Q μ ∧ (∀ ε, ctCoeff t ε = 1) ∧
+      targetTermD ct T i x Q μ ((realG f p hp sx sy).relabel σV σH) = termEvalDBare radialDimReg t ∧
+      t.kin = disKin th ct T i x Q μ ∧ (∀ ε, ctCoeff t ε = 1) ∧
       (∀ ε, FR.couplingFactor μ ε (((realG f p hp sx sy).relabel σV σH).g.gPower -
         2 * ctOrderSum (Γ := (realG f p hp sx sy).relabel σV σH)) = FR.couplingFactor μ ε 2) ∧
       RealForm (Γ := (realG f p hp sx sy).relabel σV σH) t k j (σH hq) (σH hg) a s T.Pplus x
@@ -330,7 +314,7 @@ theorem exists_form_relabel {f : Fin th.nf} {p : Fin 12 → Fin 12} {hp : ∀ h,
   have t2 : quarkAttach (realG f p hp sx sy) ({(0 : Fin 5)} : Finset (Fin 5)) false = {(1 : Fin 12)} :=
     Finset.ext fun e => (hatt false e).trans Finset.mem_singleton.symm
   obtain ⟨t, l, e1, e2, e3, e4⟩ := evalD_approx_relabel (Γ := realG f p hp sx sy) radialDimReg (σV := σV) (σH := σH)
-    ({(0 : Fin 5)} : Finset (Fin 5)) t1 t2 ct T .F2 x Q μ hR'
+    ({(0 : Fin 5)} : Finset (Fin 5)) t1 t2 ct T i x Q μ hR'
   have F := form hL l
   let S : Fin 12 → Fin 12 → Prop := fun a b =>
     (pairOnTargets (Γ := realG f p hp sx sy) hs [.quark a b] ||
@@ -348,7 +332,7 @@ theorem exists_form_relabel {f : Fin th.nf} {p : Fin 12 → Fin 12} {hp : ∀ h,
         realT0 (cutTerm t i).kin R'.unrelabel l := by rw [e3]; rfl
     exact (congrArg (fun u : Term (realG f p hp sx sy) => ltCoeff u (Pi.single j 1) hg) e).trans
       (hL.lt h0 (cutTerm t i).kin l hge)
-  have h3' : realT0 (disKin th ct T .F2 x Q μ) R'.unrelabel l = t.unrelabel := e3.symm
+  have h3' : realT0 (disKin th ct T i x Q μ) R'.unrelabel l = t.unrelabel := e3.symm
   rw [h3'] at F
   have G := F.of_unrelabel (by rw [hr]; exact HardKernelReal.eikCoord_false _ LoopRoute.field_ne)
     (by rw [hr]; exact hL.cg) (by rw [hr]; exact hL.cq) hlg e1 fun L lsq η d =>
@@ -365,10 +349,10 @@ theorem exists_form_relabel {f : Fin th.nf} {p : Fin 12 → Fin 12} {hp : ∀ h,
   · rw [couplingFactor_relabel]; rfl
 
 /-- **[P4.h13.reg.c10.c] The class sum** of region terms with one value on every labelling. -/
-theorem sum_targetTermD_of_relabel {Γ : CutGraph th.nf} (hc : (labellings Γ).card = Nat.factorial 5 * Nat.factorial 12)
+theorem sum_targetTermD_of_relabel {i : StructFn} {Γ : CutGraph th.nf} (hc : (labellings Γ).card = Nat.factorial 5 * Nat.factorial 12)
     {ct : CounterTerms th.nf} {T : TargetSubgraph th.nf} {x Q μ : ℝ} {V : ℂ → ℂ}
-    (h : ∀ σV σH, targetTermD ct T .F2 x Q μ (Γ.relabel σV σH) =ᶠ[𝓝[≠] 0] V) :
-    (fun ε => ∑ Γ' ∈ labellings Γ, targetTermD ct T .F2 x Q μ Γ' ε) =ᶠ[𝓝[≠] 0] fun ε =>
+    (h : ∀ σV σH, targetTermD ct T i x Q μ (Γ.relabel σV σH) =ᶠ[𝓝[≠] 0] V) :
+    (fun ε => ∑ Γ' ∈ labellings Γ, targetTermD ct T i x Q μ Γ' ε) =ᶠ[𝓝[≠] 0] fun ε =>
       ((Nat.factorial 5 * Nat.factorial 12 : ℕ) : ℂ) * V ε := by
   refine sum_labellings_eventuallyEq hc fun σV σH => ?_
   filter_upwards [h σV σH] with ε hε

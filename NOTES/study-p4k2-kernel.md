@@ -260,7 +260,7 @@ Next: the region term of `{T, 3}`; then the sum over all one-cut graphs of `disG
 - d5b: colour and spin sum for any target factor (`colourSum_real`).
 - `TwoCutReal.lg` now asks only for the `l_T` coefficient of the gluon line. The old field `t.lsub hg = MomSub.id` does not hold for `T_{T} Γ`, because `lsub` projects loop `k` on every hard line.
 
-- **The rung is done** (`HardKernelRegionRealRung{Trace,Value,Class}.lean`), structure function `F₂`, quark flow, no gauge condition, H3 only. Near `ε = 0`, `ε ≠ 0`:
+- **The rung is done** (`HardKernelRegionRealRung{Trace,Value,Class}.lean`), structure function `F₂` (`F₁` below), quark flow, no gauge condition, H3 only. Near `ε = 0`, `ε ≠ 0`:
   - `evalD_ladder_relabel`, every labelling: `targetTermD ct T .F2 x Q μ ((ladderG f).relabel σV σH) = x · conv (disOneLoop … (ladderG f) .F2 Q μ ε) (ren.pdfBare T 0 (.quark f) μr ε) x`. The kernel contains `1/(5! 12!)`.
   - `sum_targetTermD_ladder`: the class sum is `5! 12!` times this.
   - Steps: `hardMat_rung` with `trace_rungWord`, `trace_rungWordP`; `realHard_rung`; `realForm_ladder`; `rungH_zero`; `termEvalDBare_rung`.
@@ -270,6 +270,9 @@ Next: the region term of `{T, 3}`; then the sum over all one-cut graphs of `disG
   - `evalD_struck_relabel`, `evalD_outerLeft_relabel`, `evalD_outerRight_relabel`: every labelling, the statement of `evalD_ladder_relabel` with `struckG`, `outerLeftG`, `outerRightG`.
   - `sum_targetTermD_struck`, `sum_targetTermD_outerLeft`, `sum_targetTermD_outerRight`: the class sums.
   - `outerRightG` is computed directly, not by the mirror. Its gluon end left of the cut is `11`.
+- **`F₁` is done for the same four graphs**, same hypotheses: `evalD_{ladder,struck,outerLeft,outerRight}_relabel_F1` and `sum_targetTermD_*_F1`.
+  - The factor is `1`, not `x`: region term `= conv (disOneLoop … .F1 …) (ren.pdfBare …) x`. Both structure functions are `evalD_*_relabel_all i`, with the factor `StructFn.weight x`. It comes from the division by `weight z` in [G.37.E33] and `photonA_eq`, `photonB_eq`: both photon weights are `weight` times a function common to `F₁` and `F₂`.
+  - Kernel side for any `i`: `disOneLoop_{ladder,struck,outerLeft,outerRight}_all`, `isPoly_real_all`, `polyFamily_real_all`. The `F₂` lemmas keep their statements and are now the case `i = .F2`.
 - **General steps**, used by these graphs (the rung uses the route, transport and value steps, but keeps its own hard factor):
   - `exists_loopRoute` (`…Route.lean`): every routing of a labelling is a `LoopRoute`, if quark lines off the target join the other vertices and lines off all regions join the currents (`growSet`, decided by `decide`).
   - `LoopRoute.hardLine`, `realForm_of_trace`, `realHard_red` (`…Line.lean`): from the two traces to `RealForm` and `RealHard`.
@@ -290,13 +293,12 @@ Next: the region term of `{T, 3}`; then the sum over all one-cut graphs of `disG
    - Chains, words, line momenta and factors are built from the pairings in `HardKernelReal.lean` by the rules of `chain5_mat`, not from the table.
    - Explicit gamma matrices in `D = 4, 6, 8, 10`, `l_T ≠ 0` in all `D − 2` directions, random points: traces and denominators agree to 2e-14. Degree ≤ 2 in `d`, so this fixes the `d`-dependence.
    - Word lemmas at `d = 3.3, 4.7, 5.21, 2.9` with `l_reg² = −ρ²`: agree to 1e-14. `crossMat` agrees with the contraction identities.
-   - Limit `η → 0`, pointwise for `F₂`: `h₀ P⁺` is the numerator behind `disOneLoop` (`realPre (a X + b Y)`) to 2e-13. Integrated: region / (`x disOneLoop.plus ⊗ f⁰`) = 1 to 2e-6 (40 nodes), `ε = −0.3, −0.45`.
-   - Not checked: `F₁`, complex `ε`, finite `η` in the integrals; labelling factor and charge are removed on both sides.
+   - Limit `η → 0`, pointwise for `F₁` and `F₂`: the integrand of the region term over that of `disOneLoop.plus ⊗ f⁰` is `1` for `F₁` and `x` for `F₂`, to 5e-13, all four graphs. Integrated: region / (`disOneLoop.plus ⊗ f⁰`) = 1 (`F₁`) and 0.3 = `x` (`F₂`), relative 3e-6 (40 nodes), `ε = −0.3, −0.45`; the two interference cuts together.
+   - Not checked: complex `ε`, finite `η` in the integrals; labelling factor and charge are removed on both sides.
 
 **Missing for reg.c:**
-1. `F₁` for all graphs: `disOneLoop_ladder`, `disOneLoop_struck`, `disOneLoop_outerLeft`, `disOneLoop_outerRight` and `polyFamily_real` are stated for `F₂` only. Needed: their `F₁` versions; the traces are the same, only `photonSplit` changes.
-2. Antiquarks: the same statements for the reversed quark flow (the representatives with `anti = true`).
-3. The nested subtractions (next paragraph).
+1. Antiquarks: the same statements for the reversed quark flow (the representatives with `anti = true`).
+2. The nested subtractions (next paragraph).
 
 **Nested subtractions** (from the table in `study-b136-definition.md`, section 3; not proved in Lean): the rung also has the regions `{T,x}`, `{T,y}`, `{T,x,y}`, both interference cuts have `{T,x}`, the struck line has no larger region. For the rung and the interference the `T_{T}` value is therefore only the first term.
 
