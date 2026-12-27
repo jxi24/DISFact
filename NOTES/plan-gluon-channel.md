@@ -3,6 +3,8 @@
 Combines `study-gluon-code.md` (definitions), `study-gluon-physics.md` (formulas, end-to-end numerics), `study-gluon-pointwise.md` (H5 bounds). Paper and numerics only; nothing is proved in Lean.
 Marks: [N] numerics rerun or checked by the lead, [n] numerics by an agent only, [P] paper.
 
+**Order-two gluon PDF (B138 (B)): `design-gluon-pdf.md`.** It extends D1 and D3 and replaces `gluonOpPre` of g3.
+
 ## Result
 1. The gluon channel factorizes at one loop for the sum of the fusion graphs and an arbitrary target tensor `M^{μν}`; poles cancel for two targets, the rest falls about like `1/Q²`. [N]
 2. With `M^{+ν} = 0` and the corrected approximator (D2), every H5 bound tested holds graph by graph and pointwise. [n]
