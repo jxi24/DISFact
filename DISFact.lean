@@ -109,6 +109,16 @@ import DISFact.Graphs.Model.SMChecksExtra
 import DISFact.Subtraction.Identity
 import DISFact.Subtraction.Linear
 import DISFact.Subtraction.RemainderAbstract
+import DISFact.Renorm.CouplingFlavor
+import DISFact.Renorm.CouplingExpansion
+import DISFact.Renorm.CouplingMatching
+import DISFact.Renorm.CouplingComposition
+import DISFact.Renorm.CouplingSubstitution
+import DISFact.Renorm.CouplingPower
+import DISFact.Renorm.CouplingQQG
+import DISFact.Renorm.CouplingSeries
+import DISFact.Renorm.CouplingGhost
+import DISFact.Renorm.CouplingFactors
 import DISFact.Renorm.MSbar
 import DISFact.Renorm.Hypotheses
 import DISFact.Graphs.BornCheck

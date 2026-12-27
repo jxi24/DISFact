@@ -676,11 +676,13 @@ P4.h13.g5 | DISFact.HardKernelReal.graph_eq | HardKernelReal.lean:122 | The expl
 P4.h13.d3 | DISFact.HardKernelReal.field_real | HardKernelReal.lean:152 | The fields of `realG`
 P4.h13.d3 | DISFact.HardKernelReal.vertexColor_real | HardKernelReal.lean:161 | The colour factors of the vertices of `realG`
 P4.h13.d4 | DISFact.HardKernelReal.realAssign | HardKernelReal.lean:179 | Labels of the assignment with target spins `s`, `r`, line colours `i`, `j`, `...
-P4.h13.d5 | DISFact.HardKernelReal.colour_sum | HardKernelReal.lean:186 | The colour sum `Σ T^A_{ji} T^A_{lj} δ_{il} = tr(T^A T^A) = 4`
-P4.h13.d6 | DISFact.HardKernelReal.quarkContraction_real | HardKernelReal.lean:208 | Colour and spin contraction of a graph `realG` whose quark lines fall into th...
-P4.h13.e1 | DISFact.HardKernelReal.photonSub | HardKernelReal.lean:391 | Photon label to `p̸` ([G.37.E28], longitudinal part)
-P4.h13.e2 | DISFact.HardKernelReal.gluonTermsD_cut | HardKernelReal.lean:396 | A cut gluon line with Feynman numerators
-P4.h13.e3 | DISFact.HardKernelReal.quarkDISNumerator_eq | HardKernelReal.lean:403 | [G.37.E28] for an open chain with one cut gluon line, in terms of the word of...
+P4.h13.d5a | DISFact.HardKernelReal.colour_sum_open | HardKernelReal.lean:186 | The colour sum `Σ_A Σ_j T^A_{ji} T^A_{lj} = 4/3 δ_{il}`
+P4.h13.d5 | DISFact.HardKernelReal.colour_sum | HardKernelReal.lean:197 | The colour sum `Σ T^A_{ji} T^A_{lj} δ_{il} = tr(T^A T^A) = 4`
+P4.h13.d5b | DISFact.HardKernelReal.colourSum_real | HardKernelReal.lean:205 | Colour and spin sum of a graph `realG` whose quark lines fall into the three...
+P4.h13.d6 | DISFact.HardKernelReal.quarkContraction_real | HardKernelReal.lean:383 | Colour and spin contraction of a graph `realG` whose quark lines fall into th...
+P4.h13.e1 | DISFact.HardKernelReal.photonSub | HardKernelReal.lean:415 | Photon label to `p̸` ([G.37.E28], longitudinal part)
+P4.h13.e2 | DISFact.HardKernelReal.gluonTermsD_cut | HardKernelReal.lean:420 | A cut gluon line with Feynman numerators
+P4.h13.e3 | DISFact.HardKernelReal.quarkDISNumerator_eq | HardKernelReal.lean:427 | [G.37.E28] for an open chain with one cut gluon line, in terms of the word of...
 P4.h13.f1 | DISFact.HardKernelReal.RealKin | HardKernelRealNum.lean:26 | Invariants of the two-particle phase space
 P4.h13.f1 | DISFact.HardKernelReal.dot_symm | HardKernelRealNum.lean:38 | 
 P4.h13.f2 | DISFact.HardKernelReal.realPre | HardKernelRealNum.lean:42 | Common factor of the numerators
@@ -695,12 +697,15 @@ P4.h13.f7 | DISFact.HardKernelReal.sum_metric | HardKernelRealNum.lean:429 | The
 P4.h13.w1 | DISFact.HardKernelReal.IsPoly | HardKernelRealPair.lean:19 | The plus part is `z^ε (1−z)^{−1−ε}` times a quadratic polynomial on `(0, 1)`
 P4.h13.w2 | DISFact.HardKernelReal.poly_eq | HardKernelRealPair.lean:24 | The Beta form of a quadratic polynomial
 P4.h13.w3 | DISFact.HardKernelReal.pair_of_isPoly | HardKernelRealPair.lean:46 | For `Re ε < 0` a `CoeffFn` with such a plus part, the endpoint-regulated `δ`...
-P4.h13.w4 | DISFact.HardKernelReal.disOneLoop_two_parts | HardKernelRealPair.lean:82 | The two-cut value of [G.37.E33] on `realG`
-P4.h13.w5 | DISFact.HardKernelReal.isPoly_of_yInt | HardKernelRealPair.lean:102 | A profile [P4.h13.v3] whose integrand coefficients combine to a quadratic pol...
-P4.h13.w6 | DISFact.HardKernelReal.ne_of_Ioo | HardKernelRealPair.lean:123 | `z ≠ 0`, `1 − z ≠ 0`, `z − 1 ≠ 0` in `ℂ` on `(0, 1)`
-P4.h13.w7 | DISFact.HardKernelReal.isPoly_real | HardKernelRealPair.lean:132 | The plus parts of the four graphs are polynomial
-P4.h13.w8 | DISFact.HardKernelReal.sum_pair_oneLoop | HardKernelRealPair.lean:194 | [G.37.R14.check] on the representatives
-P4.h13.w9 | DISFact.HardKernelReal.sum_pair_real | HardKernelRealPair.lean:234 | [G.37.R14.check] on the representatives
+P4.h13.w4.all | DISFact.HardKernelReal.disOneLoop_two_parts_all | HardKernelRealPair.lean:82 | The two-cut value of [G.37.E33] on `realG`, `F₁` and `F₂`
+P4.h13.w4 | DISFact.HardKernelReal.disOneLoop_two_parts | HardKernelRealPair.lean:101 | The two-cut value of [G.37.E33] on `realG`
+P4.h13.w5.all | DISFact.HardKernelReal.isPoly_of_yInt_all | HardKernelRealPair.lean:115 | A profile [P4.h13.v3] whose integrand coefficients combine to a quadratic pol...
+P4.h13.w5 | DISFact.HardKernelReal.isPoly_of_yInt | HardKernelRealPair.lean:132 | A profile [P4.h13.v3] whose integrand coefficients combine to a quadratic pol...
+P4.h13.w6 | DISFact.HardKernelReal.ne_of_Ioo | HardKernelRealPair.lean:146 | `z ≠ 0`, `1 − z ≠ 0`, `z − 1 ≠ 0` in `ℂ` on `(0, 1)`
+P4.h13.w7.all | DISFact.HardKernelReal.isPoly_real_all | HardKernelRealPair.lean:155 | The plus parts of the four graphs are polynomial, `F₁` and `F₂`
+P4.h13.w7 | DISFact.HardKernelReal.isPoly_real | HardKernelRealPair.lean:235 | The plus parts of the four graphs are polynomial
+P4.h13.w8 | DISFact.HardKernelReal.sum_pair_oneLoop | HardKernelRealPair.lean:245 | [G.37.R14.check] on the representatives
+P4.h13.w9 | DISFact.HardKernelReal.sum_pair_real | HardKernelRealPair.lean:285 | [G.37.R14.check] on the representatives
 P4.h13.r0 | DISFact.HardKernelReal.loops_real | HardKernelRealRoute.lean:21 | `realG` has two loops
 P4.h13.r0 | DISFact.HardKernelReal.i0 | HardKernelRealRoute.lean:25 | The first loop
 P4.h13.r0 | DISFact.HardKernelReal.i1 | HardKernelRealRoute.lean:29 | The second loop
@@ -730,22 +735,37 @@ P4.h13.k2 | DISFact.HardKernelReal.photonMom_eq | HardKernelRealValue.lean:57 | 
 P4.h13.k3 | DISFact.HardKernelReal.realKin_of_point | HardKernelRealValue.lean:62 | The invariants [P4.h13.f1] of the on-shell cut quark with plus fraction `y`
 P4.h13.y1 | DISFact.HardKernelReal.yInt | HardKernelRealValue.lean:80 | The `y` integral of `S(ŝ y(1−y)) (c₀/y + c₁ + c₂ y)`, `S` the transverse sphere
 P4.h13.y2 | DISFact.HardKernelReal.endpointRegAny_yInt | HardKernelRealValue.lean:87 | [P4.h13.y1] is the endpoint-regulated integral, for `0 < ‖ε‖ < 1`
-P4.h13.v1 | DISFact.HardKernelReal.photonSplit_F2 | HardKernelRealValue.lean:143 | The photon weights of `F₂` at `p = (1, 0, 0)`, `d = 4 − 2ε`
-P4.h13.v2 | DISFact.HardKernelReal.realNorm | HardKernelRealValue.lean:163 | The common factor of the profiles
-P4.h13.v2a | DISFact.HardKernelReal.disOneLoop_two | HardKernelRealValue.lean:167 | The two-particle branch of [G.37.E33] for a quark target
-P4.h13.v3 | DISFact.HardKernelReal.disOneLoop_plus | HardKernelRealValue.lean:197 | The two-particle profile of [G.37.E33] for a graph `realG` with cut quark `e`...
-P4.h13.v4 | DISFact.HardKernelReal.legs_of | HardKernelRealValue.lean:323 | A graph with target legs `a`, `b` of a quark target
-P4.h13.v4 | DISFact.HardKernelReal.legs_real | HardKernelRealValue.lean:333 | The legs of `realG` are those of a quark target
-P4.h13.v5 | DISFact.HardKernelReal.isDIS_real | HardKernelRealValue.lean:344 | The four representatives are DIS graphs
-P4.h13.r10 | DISFact.HardKernelReal.insertions_ladder | HardKernelRealValue.lean:353 | No insertion on `ladderG`
-P4.h13.r10 | DISFact.HardKernelReal.insertions_outerLeft | HardKernelRealValue.lean:369 | No insertion on `outerLeftG`
-P4.h13.r10 | DISFact.HardKernelReal.insertions_outerRight | HardKernelRealValue.lean:385 | No insertion on `outerRightG`
-P4.h13.r10 | DISFact.HardKernelReal.insertions_struck | HardKernelRealValue.lean:401 | No insertion on `struckG`
-P4.h13.v6 | DISFact.HardKernelReal.disOneLoop_ladder | HardKernelRealValue.lean:424 | The rung
-P4.h13.v7 | DISFact.HardKernelReal.disOneLoop_outerLeft | HardKernelRealValue.lean:455 | The interference, gluon from the left target leg
-P4.h13.v8 | DISFact.HardKernelReal.disOneLoop_outerRight | HardKernelRealValue.lean:495 | The interference, gluon from the right target leg
-P4.h13.v9 | DISFact.HardKernelReal.disOneLoop_struck | HardKernelRealValue.lean:534 | The struck line
-P4.h13.v10 | DISFact.HardKernelReal.sum_disOneLoop_plus | HardKernelRealValue.lean:566 | The real part of the partonic side equals the kernel
+P4.h13.v1.a | DISFact.HardKernelReal.photonA | HardKernelRealValue.lean:143 | The metric weight of the photon at `p = (1, 0, 0)`, `d = 4 − 2ε`
+P4.h13.v1.b | DISFact.HardKernelReal.photonB | HardKernelRealValue.lean:148 | The momenta weight of the photon at `p = (1, 0, 0)`, `d = 4 − 2ε`
+P4.h13.v1.c | DISFact.HardKernelReal.splitA | HardKernelRealValue.lean:153 | The constant of the metric weight
+P4.h13.v1.d | DISFact.HardKernelReal.splitB | HardKernelRealValue.lean:158 | The `ε`-dependent constant of the momenta weight
+P4.h13.v1.e | DISFact.HardKernelReal.photonA_eq | HardKernelRealValue.lean:163 | Both photon weights are `StructFn.weight z` times a function common to `F₁` a...
+P4.h13.v1.f | DISFact.HardKernelReal.photonB_eq | HardKernelRealValue.lean:168 | As [P4.h13.v1.e], momenta weight
+P4.h13.v1.g | DISFact.HardKernelReal.weight_ne_zero | HardKernelRealValue.lean:173 | The weight `1` or `z` does not vanish for `z > 0`
+P4.h13.v1.h | DISFact.HardKernelReal.photonSplit_frame | HardKernelRealValue.lean:179 | The photon weights of `F₁` and `F₂` in a frame `P = (P⁺, 0, 0)`, `q = (−xP⁺,...
+P4.h13.v1.i | DISFact.HardKernelReal.photonSplit_all | HardKernelRealValue.lean:200 | The photon weights of `F₁` and `F₂` at `p = (1, 0, 0)`, `d = 4 − 2ε`
+P4.h13.v1 | DISFact.HardKernelReal.photonSplit_F2 | HardKernelRealValue.lean:209 | The photon weights of `F₂` at `p = (1, 0, 0)`, `d = 4 − 2ε`
+P4.h13.v2 | DISFact.HardKernelReal.realNorm | HardKernelRealValue.lean:229 | The common factor of the profiles
+P4.h13.v2a.all | DISFact.HardKernelReal.disOneLoop_two_all | HardKernelRealValue.lean:233 | The two-particle branch of [G.37.E33] for a quark target, `F₁` and `F₂`
+P4.h13.v2a | DISFact.HardKernelReal.disOneLoop_two | HardKernelRealValue.lean:260 | The two-particle branch of [G.37.E33] for a quark target
+P4.h13.v3.all | DISFact.HardKernelReal.disOneLoop_plus_all | HardKernelRealValue.lean:278 | The two-particle profile of [G.37.E33] , `F₁` and `F₂`, for a graph `realG` w...
+P4.h13.v3 | DISFact.HardKernelReal.disOneLoop_plus | HardKernelRealValue.lean:403 | The two-particle profile of [G.37.E33] for a graph `realG` with cut quark `e`...
+P4.h13.v4 | DISFact.HardKernelReal.legs_of | HardKernelRealValue.lean:432 | A graph with target legs `a`, `b` of a quark target
+P4.h13.v4 | DISFact.HardKernelReal.legs_real | HardKernelRealValue.lean:442 | The legs of `realG` are those of a quark target
+P4.h13.v5 | DISFact.HardKernelReal.isDIS_real | HardKernelRealValue.lean:453 | The four representatives are DIS graphs
+P4.h13.r10 | DISFact.HardKernelReal.insertions_ladder | HardKernelRealValue.lean:462 | No insertion on `ladderG`
+P4.h13.r10 | DISFact.HardKernelReal.insertions_outerLeft | HardKernelRealValue.lean:478 | No insertion on `outerLeftG`
+P4.h13.r10 | DISFact.HardKernelReal.insertions_outerRight | HardKernelRealValue.lean:494 | No insertion on `outerRightG`
+P4.h13.r10 | DISFact.HardKernelReal.insertions_struck | HardKernelRealValue.lean:510 | No insertion on `struckG`
+P4.h13.v6.all | DISFact.HardKernelReal.disOneLoop_ladder_all | HardKernelRealValue.lean:533 | The rung
+P4.h13.v6 | DISFact.HardKernelReal.disOneLoop_ladder | HardKernelRealValue.lean:563 | The rung
+P4.h13.v7.all | DISFact.HardKernelReal.disOneLoop_outerLeft_all | HardKernelRealValue.lean:576 | The interference, gluon from the left target leg
+P4.h13.v7 | DISFact.HardKernelReal.disOneLoop_outerLeft | HardKernelRealValue.lean:615 | The interference, gluon from the left target leg
+P4.h13.v8.all | DISFact.HardKernelReal.disOneLoop_outerRight_all | HardKernelRealValue.lean:627 | The interference, gluon from the right target leg
+P4.h13.v8 | DISFact.HardKernelReal.disOneLoop_outerRight | HardKernelRealValue.lean:665 | The interference, gluon from the right target leg
+P4.h13.v9.all | DISFact.HardKernelReal.disOneLoop_struck_all | HardKernelRealValue.lean:677 | The struck line
+P4.h13.v9 | DISFact.HardKernelReal.disOneLoop_struck | HardKernelRealValue.lean:707 | The struck line
+P4.h13.v10 | DISFact.HardKernelReal.sum_disOneLoop_plus | HardKernelRealValue.lean:719 | The real part of the partonic side equals the kernel
 P4.h13.reg.f1 | DISFact.RegionCt.bornValue | HardKernelRegionCt.lean:22 | The Born value of one flow
 P4.h13.reg.f1a | DISFact.RegionCt.bornValue_eq_pdfBare | HardKernelRegionCt.lean:27 | The value [P4.h13.reg.f1] with the bare PDF of order zero
 P4.h13.reg.f2 | DISFact.RegionCt.integral_bornTargetVal | HardKernelRegionCt.lean:36 | The projected Born integral [R.15a.3.p2.v122b] is [P4.h13.reg.f1] over `3! 6!`
@@ -799,10 +819,241 @@ P4.h13.reg.d14g | DISFact.RegionLim.mild_Gamma_neg | HardKernelRegionLimReal.lea
 P4.h13.reg.d14h | DISFact.RegionLim.mild_inv_Gamma | HardKernelRegionLimReal.lean:70 | `1/Γ` of an entire argument
 P4.h13.reg.d14i | DISFact.RegionLim.mild_inv_two | HardKernelRegionLimReal.lean:74 | `1/(2 − 2ε)`
 P4.h13.reg.d14j | DISFact.RegionLim.mild_cpow | HardKernelRegionLimReal.lean:84 | Powers `c^{g(ε)}` with `c > 0`
-P4.h13.reg.d15 | DISFact.RegionLim.mild_profile | HardKernelRegionLimReal.lean:88 | The common form of the profiles [P4.h13.v3] with entire coefficients
-P4.h13.reg.d16 | DISFact.RegionLim.polyFamily_real | HardKernelRegionLimReal.lean:128 | The four real-emission values are kernel families for `0 < ‖ε‖ < 1`
-P4.h13.reg.d16a | DISFact.RegionLim.polyFamily_realC2Coeff | HardKernelRegionLimReal.lean:168 | The summed real-emission kernel `realC2Coeff` [G.37.R14] is a kernel family
-P4.h13.reg.d17 | DISFact.RegionLim.exists_limCont_treePdf | HardKernelRegionLimReal.lean:220 | The form for the region terms of the real cuts
+P4.h13.reg.d15.all | DISFact.RegionLim.mild_profile_all | HardKernelRegionLimReal.lean:88 | The common form of the profiles [P4.h13.v3.all] with entire coefficients
+P4.h13.reg.d15 | DISFact.RegionLim.mild_profile | HardKernelRegionLimReal.lean:132 | The common form of the profiles [P4.h13.v3] with entire coefficients
+P4.h13.reg.d16.all | DISFact.RegionLim.polyFamily_real_all | HardKernelRegionLimReal.lean:142 | The four real-emission values are kernel families , `F₁` and `F₂`, for `0 < ‖...
+P4.h13.reg.d16 | DISFact.RegionLim.polyFamily_real | HardKernelRegionLimReal.lean:182 | The four real-emission values are kernel families for `0 < ‖ε‖ < 1`
+P4.h13.reg.d16a | DISFact.RegionLim.polyFamily_realC2Coeff | HardKernelRegionLimReal.lean:191 | The summed real-emission kernel `realC2Coeff` [G.37.R14] is a kernel family
+P4.h13.reg.d17 | DISFact.RegionLim.exists_limCont_treePdf | HardKernelRegionLimReal.lean:243 | The form for the region terms of the real cuts
+P4.h13.reg.a.d1 | DISFact.GE.TwoCutReal | HardKernelRegionReal.lean:20 | Two loops and two cut lines
+P4.h13.reg.a.d2 | DISFact.GE.gluonMinus | HardKernelRegionReal.lean:44 | The minus component of the on-shell gluon, `(‖l_T‖² + ρ²)/(2 l⁺)`
+P4.h13.reg.a.d3 | DISFact.GE.realPlus | HardKernelRegionReal.lean:48 | The plus component of the target line fixed by the hard cut line, `k̂⁺ = l⁺ −...
+P4.h13.reg.a.d4 | DISFact.GE.twoCutRealMom | HardKernelRegionReal.lean:52 | The momenta of [GE.E29k]
+P4.h13.reg.a.h1 | DISFact.GE.TwoCutReal.lineMom | HardKernelRegionReal.lean:62 | The momentum of the gluon line
+P4.h13.reg.a.h2 | DISFact.GE.TwoCutReal.index | HardKernelRegionReal.lean:74 | The two cut lines by index
+P4.h13.reg.a.h3 | DISFact.GE.TwoCutReal.hardCut_eq | HardKernelRegionReal.lean:87 | The hard cut line [GE.E14n]
+P4.h13.reg.a.h3a | DISFact.GE.TwoCutReal.hasLT | HardKernelRegionReal.lean:112 | The hard cut line contains `l_T` [GE.E14v]
+P4.h13.reg.a.h3b | DISFact.GE.TwoCutReal.cutTerm_gluon | HardKernelRegionReal.lean:122 | The gluon reads the photon momentum of the hard factors [GE.E14u]
+P4.h13.reg.a.h4 | DISFact.GE.TwoCutReal.cutJac_eq | HardKernelRegionReal.lean:133 | The cut Jacobian [GE.E14a]
+P4.h13.reg.a.h5 | DISFact.GE.TwoCutReal.assembleD_gluon | HardKernelRegionReal.lean:148 | The solved gluon momentum [GE.E14c]
+P4.h13.reg.a.h6 | DISFact.GE.TwoCutReal.hardMapBlob_eq | HardKernelRegionReal.lean:210 | On-shell hard kinematics [GE.E29k] with the gluon in the hard cut line
+P4.h13.reg.a | DISFact.GE.TwoCutReal.termEvalDBlobAt_eq | HardKernelRegionReal.lean:252 | The value [GE.E29l] with two cut lines and the gluon in the hard cut line
+P4.h13.reg.c2.h1 | DISFact.RegionReal.line_target | HardKernelRegionRealChain.lean:18 | A target leg
+P4.h13.reg.c2.d1 | DISFact.RegionReal.propFac | HardKernelRegionRealChain.lean:24 | The propagator factor of a hard quark line
+P4.h13.reg.c2.h2 | DISFact.RegionReal.line_prop | HardKernelRegionRealChain.lean:28 | An uncut quark line
+P4.h13.reg.c2.h3 | DISFact.RegionReal.line_cut | HardKernelRegionRealChain.lean:37 | A cut quark line, outgoing half-edge left of the cut
+P4.h13.reg.c2.d2 | DISFact.RegionReal.photonAtom | HardKernelRegionRealChain.lean:45 | The atom of a current vertex
+P4.h13.reg.c2.h4 | DISFact.RegionReal.vertex_current | HardKernelRegionRealChain.lean:50 | A current vertex
+P4.h13.reg.c2.h5 | DISFact.RegionReal.vertex_qqg | HardKernelRegionRealChain.lean:58 | A quark–gluon vertex on the gluon line `r` with the metric numerator
+P4.h13.reg.c2.d3 | DISFact.RegionReal.lineAtom | HardKernelRegionRealChain.lean:68 | The atom `v̸` or `l̸_T` of a hard line
+P4.h13.reg.c2.a | DISFact.RegionReal.chain5_mat | HardKernelRegionRealChain.lean:72 | The matrix of the hard line [GE.E26d], from the matrices `M` of its words
+P4.h13.reg.b.h1 | DISFact.RegionReal.treeDom_le_one | HardKernelRegionRealForm.lean:23 | The majorant [P4.h14.b1] is at most `1`
+P4.h13.reg.b.h2 | DISFact.RegionReal.continuousOn_of_holder | HardKernelRegionRealForm.lean:33 | A density with the [H3] bounds is continuous in `(ξ, k⁻, k_T)` for `0 < ξ < 1`
+P4.h13.reg.b.h3 | DISFact.RegionReal.realDens_of_holder | HardKernelRegionRealForm.lean:65 | The conditions [P4.h13.reg.b.d8] from the [H3] bounds and the support `0 < k⁺...
+P4.h13.reg.b.h4 | DISFact.RegionReal.RealHard.const_mul | HardKernelRegionRealForm.lean:105 | The conditions on the hard factor are stable under a constant
+P4.h13.reg.b.d13 | DISFact.RegionReal.RealForm | HardKernelRegionRealForm.lean:123 | A two-loop term of real-emission form
+P4.h13.reg.b.d14 | DISFact.RegionReal.loopNorm | HardKernelRegionRealForm.lean:141 | The factor `(2π)^{−8+2ε}` of [GE.E29l]
+P4.h13.reg.b.i1 | DISFact.RegionReal.RealForm.termEvalDBlobAt_eq | HardKernelRegionRealForm.lean:149 | The value [GE.E29l] is the region integrand [P4.h13.reg.b.d2]
+P4.h13.reg.b.i2 | DISFact.RegionReal.RealForm.hardValueOne_eq | HardKernelRegionRealForm.lean:171 | The hard loop's value [GE.E29n] is the abstract region term
+P4.h13.reg.b.i3 | DISFact.RegionReal.RealForm.tendsto_integral_hardValueOne | HardKernelRegionRealForm.lean:195 | The limit `η → 0⁺` of the outer integral of a term of real-emission form, `Re...
+P4.h13.reg.b.i | DISFact.RegionReal.RealForm.termEvalDBare_eq | HardKernelRegionRealForm.lean:216 | The bare value [GE.E30] near `ε = 0` of a term of real-emission form, for any...
+P4.h13.reg.c11.d1 | DISFact.RegionReal.LineCo | HardKernelRegionRealGraphs.lean:18 | The coefficients of the momentum `k̂ − m l + n q̂` on a hard line
+P4.h13.reg.c11.a1 | DISFact.RegionReal.struckG_oneGluonChain | HardKernelRegionRealGraphs.lean:26 | One gluon line on one open chain [R.15a.3.p2.v59w]
+P4.h13.reg.c11.a2 | DISFact.RegionReal.lines_struck | HardKernelRegionRealGraphs.lean:69 | The momenta of the hard lines
+P4.h13.reg.c11.a3 | DISFact.RegionReal.twoCutReal_struck | HardKernelRegionRealGraphs.lean:104 | Two-cut data [P4.h13.reg.a.d1] of `T_{T} Γ`
+P4.h13.reg.c11.a4 | DISFact.RegionReal.preIntegrandD_struck | HardKernelRegionRealGraphs.lean:114 | The pre-integrand of `T_{T} Γ`
+P4.h13.reg.c11.b1 | DISFact.RegionReal.outerLeftG_oneGluonChain | HardKernelRegionRealGraphs.lean:160 | One gluon line on one open chain [R.15a.3.p2.v59w]
+P4.h13.reg.c11.b2 | DISFact.RegionReal.lines_outerLeft | HardKernelRegionRealGraphs.lean:203 | The momenta of the hard lines
+P4.h13.reg.c11.b3 | DISFact.RegionReal.twoCutReal_outerLeft | HardKernelRegionRealGraphs.lean:238 | Two-cut data [P4.h13.reg.a.d1] of `T_{T} Γ`
+P4.h13.reg.c11.b4 | DISFact.RegionReal.preIntegrandD_outerLeft | HardKernelRegionRealGraphs.lean:248 | The pre-integrand of `T_{T} Γ`
+P4.h13.reg.c11.c1 | DISFact.RegionReal.outerRightG_oneGluonChain | HardKernelRegionRealGraphs.lean:294 | One gluon line on one open chain [R.15a.3.p2.v59w]
+P4.h13.reg.c11.c2 | DISFact.RegionReal.lines_outerRight | HardKernelRegionRealGraphs.lean:337 | The momenta of the hard lines
+P4.h13.reg.c11.c3 | DISFact.RegionReal.twoCutReal_outerRight | HardKernelRegionRealGraphs.lean:372 | Two-cut data [P4.h13.reg.a.d1] of `T_{T} Γ`
+P4.h13.reg.c11.c4 | DISFact.RegionReal.preIntegrandD_outerRight | HardKernelRegionRealGraphs.lean:382 | The pre-integrand of `T_{T} Γ`
+P4.h13.reg.b.d9 | DISFact.RegionReal.regionInnerSplit | HardKernelRegionRealJump.lean:21 | The region term at fixed target momentum with the split continuation [P0.d38]...
+P4.h13.reg.b.n | DISFact.RegionReal.region_eq_zero_of_jump | HardKernelRegionRealJump.lean:27 | The region term is `0` for a density that jumps at `ξ = 1`
+P4.h13.reg.b.n3 | DISFact.RegionReal.spacelike_density_plus | HardKernelRegionRealJump.lean:88 | On `0 < k⁺ ≤ 1` the density of the witness does not depend on `k⁺`
+P4.h13.reg.b.n4 | DISFact.RegionReal.spacelike_density_zero | HardKernelRegionRealJump.lean:104 | The density of the witness is `0` for `k⁺ > 1`
+P4.h13.reg.b.n5 | DISFact.RegionReal.region_eq_zero_of_const | HardKernelRegionRealJump.lean:114 | A density that is constant on `(0, 1]` and `0` beyond gives the region term `0`
+P4.h13.reg.b.n6 | DISFact.RegionReal.region_spacelike_eq_zero | HardKernelRegionRealJump.lean:146 | The region term is `0` for the witness , at every target momentum and every `...
+P4.h13.reg.c4.a | DISFact.RegionReal.twoCutReal_ladder | HardKernelRegionRealLadder.lean:18 | Two-cut data [P4.h13.reg.a.d1] of `T_{T} Γ` for the rung
+P4.h13.reg.c4.b | DISFact.RegionReal.preIntegrandD_ladder | HardKernelRegionRealLadder.lean:48 | The pre-integrand of `T_{T} Γ` for the rung
+P4.h13.reg.b.d7 | DISFact.RegionReal.RealHard | HardKernelRegionRealLimit.lean:23 | Conditions on the hard factor
+P4.h13.reg.b.d8 | DISFact.RegionReal.RealDens | HardKernelRegionRealLimit.lean:34 | Conditions on the target density as a function of `(ξ, (k⁻, k_T))`
+P4.h13.reg.b.d10 | DISFact.RegionReal.regionInner | HardKernelRegionRealLimit.lean:41 | The region term at fixed target momentum
+P4.h13.reg.b.d11 | DISFact.RegionReal.regionConst | HardKernelRegionRealLimit.lean:45 | The constant `π^{1−ε}/Γ(1−ε) · 2π² P⁺`
+P4.h13.reg.b.d12 | DISFact.RegionReal.uInt | HardKernelRegionRealLimit.lean:49 | The `u` integral of the hard factor
+P4.h13.reg.b.e1 | DISFact.RegionReal.regionF_of_nonpos | HardKernelRegionRealLimit.lean:57 | No gluon with `l⁺ ≤ 0`
+P4.h13.reg.b.e2 | DISFact.RegionReal.regulated_eq | HardKernelRegionRealLimit.lean:63 | The regulated `l_T` integral at fixed `l⁺` is convergent for `Re ε < 0`
+P4.h13.reg.b.e3 | DISFact.RegionReal.regionInner_eq | HardKernelRegionRealLimit.lean:99 | The region term at fixed target momentum in the variables `(ξ, u)`
+P4.h13.reg.b.e4 | DISFact.RegionReal.uMaj | HardKernelRegionRealLimit.lean:117 | The majorant of the `u` integral
+P4.h13.reg.b.e5 | DISFact.RegionReal.integrable_uMaj | HardKernelRegionRealLimit.lean:120 | The majorant of the `u` integral is integrable
+P4.h13.reg.b.e6 | DISFact.RegionReal.norm_uInt_le | HardKernelRegionRealLimit.lean:124 | The `u` integral is below its majorant
+P4.h13.reg.b.e7 | DISFact.RegionReal.stronglyMeasurable_uInt | HardKernelRegionRealLimit.lean:135 | Measurability of the `u` integral
+P4.h13.reg.b.e | DISFact.RegionReal.integral_regionInner | HardKernelRegionRealLimit.lean:140 | Fubini with the target momentum , at `i0 = η`
+P4.h13.reg.b.f | DISFact.RegionReal.tendsto_integral_regionInner | HardKernelRegionRealLimit.lean:164 | The limit `η → 0⁺` of the region term , `Re ε < 0`
+P4.h13.reg.b.g1 | DISFact.RegionReal.integral_ratio | HardKernelRegionRealLimit.lean:206 | `∫_x^1 dξ f(ξ) = ∫_x^1 dz (x/z²) f(x/z)`
+P4.h13.reg.b.g2 | DISFact.RegionReal.uIntegral_eq_yInt | HardKernelRegionRealLimit.lean:236 | The `u` integral of `c₀/u + c₁ + c₂ u` is that of the partonic side, [P4.h13.y1]
+P4.h13.reg.b.g | DISFact.RegionReal.region_limit_eq_kernel | HardKernelRegionRealLimit.lean:281 | The limit value as a kernel in `z`
+P4.h13.reg.c8.d1 | DISFact.RegionReal.hardVec | HardKernelRegionRealLine.lean:24 | The momentum `k̂ − m l + n q̂`, `k̂ = (kh, 0, 0)`, `l = (lp, lm, w)`, `q̂ = (...
+P4.h13.reg.c8.h1 | DISFact.RegionReal.dot_hardVec | HardKernelRegionRealLine.lean:28 | Scalar products of [P4.h13.reg.c8.d1]
+P4.h13.reg.c8.a | DISFact.RegionReal.LoopRoute.hardLine | HardKernelRegionRealLine.lean:43 | The momentum of a hard line at the momenta [P4.h13.reg.a.d4], for any `q` coe...
+P4.h13.reg.c8.d2 | DISFact.RegionReal.HardKin | HardKernelRegionRealLine.lean:75 | The kinematics of the hard part
+P4.h13.reg.c8.d3 | DISFact.RegionReal.redH | HardKernelRegionRealLine.lean:92 | The hard factor `C N(k̂⁺, l⁻) / (D D')` at gluon plus momentum `lp`, `t = l_T...
+P4.h13.reg.c8.d4 | DISFact.RegionReal.redC | HardKernelRegionRealLine.lean:98 | The constant of the hard factor
+P4.h13.reg.c8.b | DISFact.RegionReal.realForm_of_trace | HardKernelRegionRealLine.lean:103 | The real-emission form [P4.h13.reg.b.d13] from the two traces of the hard lin...
+P4.h13.reg.c8.h2 | DISFact.RegionReal.norm_feynmanDenom | HardKernelRegionRealLine.lean:187 | Lower bounds of a propagator denominator
+P4.h13.reg.c8.h3 | DISFact.RegionReal.kin_point | HardKernelRegionRealLine.lean:196 | `l⁻` and `k̂⁺` at the point `(ξ, u)`
+P4.h13.reg.c8.h5 | DISFact.RegionReal.tendsto_div_feynmanDenom | HardKernelRegionRealLine.lean:203 | The limit `η → 0` of a constant over two propagator denominators
+P4.h13.reg.c8.c | DISFact.RegionReal.realHard_red | HardKernelRegionRealLine.lean:217 | The conditions [P4.h13.reg.b.d7] for [P4.h13.reg.c8.d3], from the bound at `η...
+P4.h13.reg.c8.h4 | DISFact.RegionReal.redH_zero | HardKernelRegionRealLine.lean:271 | The limit value of the hard factor
+P4.h13.reg.c3.d1 | DISFact.RegionReal.LoopRoute | HardKernelRegionRealPre.lean:23 | The routings in use
+P4.h13.reg.c3.d2 | DISFact.RegionReal.realT0 | HardKernelRegionRealPre.lean:36 | The region term `T_{T} Γ`, UV entries free
+P4.h13.reg.c3.h1 | DISFact.RegionReal.kind_target | HardKernelRegionRealPre.lean:41 | The target legs
+P4.h13.reg.c3.h2 | DISFact.RegionReal.vtx_zero | HardKernelRegionRealPre.lean:46 | The vertex of a half-edge is the target only for the target legs
+P4.h13.reg.c3.h3 | DISFact.RegionReal.LoopRoute.one | HardKernelRegionRealPre.lean:54 | The right target leg
+P4.h13.reg.c3.h4 | DISFact.RegionReal.LoopRoute.inflow | HardKernelRegionRealPre.lean:60 | The inflow loops [RG.11.d3] of `{T}`
+P4.h13.reg.c3.a | DISFact.RegionReal.LoopRoute.mom | HardKernelRegionRealPre.lean:82 | The momentum of a hard line
+P4.h13.reg.c3.b | DISFact.RegionReal.LoopRoute.lt | HardKernelRegionRealPre.lean:103 | The regulated coefficient [GE.E21a] of a hard line
+P4.h13.reg.c3.c | DISFact.RegionReal.LoopRoute.leg | HardKernelRegionRealPre.lean:112 | The target legs of the region term see the full loop momenta
+P4.h13.reg.c3.h5 | DISFact.RegionReal.LoopRoute.field_ne | HardKernelRegionRealPre.lean:136 | No eikonal line
+P4.h13.reg.c3.h6 | DISFact.RegionReal.LoopRoute.shape | HardKernelRegionRealPre.lean:140 | The hard loop [GE.E27g] is the gluon loop
+P4.h13.reg.c3.d | DISFact.RegionReal.LoopRoute.twoCutReal | HardKernelRegionRealPre.lean:150 | The two-cut data [P4.h13.reg.a.d1] of the region term, for a cut quark line `...
+P4.h13.reg.c3.d3 | DISFact.RegionReal.hardMat | HardKernelRegionRealPre.lean:218 | The matrix of the hard line for a photon mode
+P4.h13.reg.c3.e | DISFact.RegionReal.sum_target | HardKernelRegionRealPre.lean:224 | The target sum
+P4.h13.reg.c3.h7 | DISFact.RegionReal.sum_outer | HardKernelRegionRealPre.lean:304 | The spin sum of the quark projector over the ends of the hard line
+P4.h13.reg.c3.f | DISFact.RegionReal.preIntegrandD_real | HardKernelRegionRealPre.lean:320 | The pre-integrand of the region term `T_{T} Γ`
+P4.h13.reg.b.d1 | DISFact.DR.isoInt | HardKernelRegionRealRadial.lean:20 | The integrand `F(l_T²)`
+P4.h13.reg.b.n1 | DISFact.DR.radialDRAny_of_eqOn_zero | HardKernelRegionRealRadial.lean:25 | The radial continuation of a function that is `0` on `(0, ∞)`
+P4.h13.reg.b.n2 | DISFact.DR.splitDR_iso_of_jump | HardKernelRegionRealRadial.lean:35 | A jump at the end of the support makes the regulated value `0`
+P4.h13.reg.b.a1 | DISFact.DR.integrableOn_cpow_mul_of_support | HardKernelRegionRealRadial.lean:69 | `c^{σ−1} F(c)` type integrals converge for `Re σ > 0`
+P4.h13.reg.b.a2 | DISFact.DR.integral_sq_subst | HardKernelRegionRealRadial.lean:87 | `2 ∫₀^∞ ρ^{2σ−1} g(ρ²) dρ = ∫₀^∞ c^{σ−1} g(c) dc`
+P4.h13.reg.b.a2i | DISFact.DR.integrableOn_sq_subst | HardKernelRegionRealRadial.lean:102 | Integrability under the same substitution
+P4.h13.reg.b.a3 | DISFact.DR.integral_shift_cpow | HardKernelRegionRealRadial.lean:118 | The two-dimensional convolution step
+P4.h13.reg.b.a4 | DISFact.DR.isoValue | HardKernelRegionRealRadial.lean:213 | The regulated value `π^{s/2}/Γ(s/2) ∫₀^∞ t^{s/2−1} F(t) dt`
+P4.h13.reg.b.a5 | DISFact.DR.transverseDR_iso | HardKernelRegionRealRadial.lean:217 | The transverse continuation at `Re s > 2`
+P4.h13.reg.b.a6 | DISFact.DR.integral_transverseDR_iso | HardKernelRegionRealRadial.lean:234 | The full parallel integral at `Re s > 2`
+P4.h13.reg.b.a8 | DISFact.DR.lebesgueDR_iso | HardKernelRegionRealRadial.lean:269 | The convergent transverse integral [P0.d43] of `F(l_T²)` with `F` bounded and...
+P4.h13.reg.b.a7 | DISFact.DR.analyticAt_isoValue | HardKernelRegionRealRadial.lean:301 | The value is holomorphic for `Re s > 0`
+P4.h13.reg.b.a | DISFact.DR.splitDR_iso | HardKernelRegionRealRadial.lean:333 | The split continuation of `F(l_T²)` with `F` bounded, `F = 0` beyond `B`, and...
+P4.h13.reg.c9.d1 | DISFact.RegionReal.UnionIn | HardKernelRegionRealRoute.lean:26 | The collinear vertices of a graph on five vertices
+P4.h13.reg.c9.h1 | DISFact.RegionReal.unionIn_shape | HardKernelRegionRealRoute.lean:31 | The collinear vertices from the list of contents [P4.h10.a.d12]
+P4.h13.reg.c9.h2 | DISFact.RegionReal.unionIn_real | HardKernelRegionRealRoute.lean:55 | The collinear vertices of the four graphs
+P4.h13.reg.c9.d2 | DISFact.RegionReal.growSet | HardKernelRegionRealRoute.lean:81 | The vertices reached from `s` in `n` sweeps through the half-edges `E` of `re...
+P4.h13.reg.c9.h3 | DISFact.RegionReal.reach_growSet | HardKernelRegionRealRoute.lean:86 | A search that sees the neighbours along `E` sees [P4.h13.reg.c9.d2]
+P4.h13.reg.c9.h4 | DISFact.RegionReal.photon_real | HardKernelRegionRealRoute.lean:105 | The photon vertices are `1` and `2`
+P4.h13.reg.c9.a | DISFact.RegionReal.exists_loopRoute | HardKernelRegionRealRoute.lean:110 | Every routing [GE.7] of a labelling of `realG` is a `LoopRoute` , if quark li...
+P4.h13.reg.c9.h5 | DISFact.RegionReal.not_mem_union | HardKernelRegionRealRoute.lean:224 | A vertex off the regions
+P4.h13.reg.c7.a | DISFact.RegionReal.exists_loopRoute_ladder | HardKernelRegionRealRoute.lean:230 | The rung
+P4.h13.reg.c9.b | DISFact.RegionReal.exists_loopRoute_struck | HardKernelRegionRealRoute.lean:244 | The struck line
+P4.h13.reg.c9.c | DISFact.RegionReal.exists_loopRoute_outerLeft | HardKernelRegionRealRoute.lean:256 | The interference, gluon from the left target leg
+P4.h13.reg.c9.d | DISFact.RegionReal.exists_loopRoute_outerRight | HardKernelRegionRealRoute.lean:270 | The interference, gluon from the right target leg
+P4.h13.reg.c7.h2 | DISFact.RegionReal.ladderG_oneGluonChain | HardKernelRegionRealRungClass.lean:21 | The rung has one gluon line on one open chain [R.15a.3.p2.v59w]
+P4.h13.reg.c7.c | DISFact.RegionReal.rungH_zero | HardKernelRegionRealRungClass.lean:39 | The limit value of the hard factor is `c₀/u + c₁ + c₂ u` with `P⁺ cᵢ` the num...
+P4.h13.reg.c7.d | DISFact.RegionReal.termEvalDBare_rung | HardKernelRegionRealRungClass.lean:59 | The bare value [GE.E30] of a term with the hard factor of the rung , `F₁` and...
+P4.h13.reg.c.ladder.all | DISFact.RegionReal.evalD_ladder_relabel_all | HardKernelRegionRealRungClass.lean:101 | The region term `T_{T} Γ` of the rung , `F₁` and `F₂`, on every labelling
+P4.h13.reg.c.ladder | DISFact.RegionReal.evalD_ladder_relabel | HardKernelRegionRealRungClass.lean:115 | The region term `T_{T} Γ` of the rung , `F₂`, on every labelling
+P4.h13.reg.c.ladder.F1 | DISFact.RegionReal.evalD_ladder_relabel_F1 | HardKernelRegionRealRungClass.lean:124 | The region term `T_{T} Γ` of the rung , `F₁`, on every labelling
+P4.h13.reg.c.sum | DISFact.RegionReal.sum_targetTermD_ladder | HardKernelRegionRealRungClass.lean:132 | The class sum of the region terms `T_{T} Γ` over the labellings of the rung
+P4.h13.reg.c.ladder.sum.F1 | DISFact.RegionReal.sum_targetTermD_ladder_F1 | HardKernelRegionRealRungClass.lean:141 | The class sum of the region terms `T_{T} Γ` over the labellings of the rung,...
+P4.h13.reg.c5.h1 | DISFact.RegionReal.trace_two | HardKernelRegionRealRungTrace.lean:19 | The trace of two slashes
+P4.h13.reg.c5.d1 | DISFact.RegionReal.rungWord | HardKernelRegionRealRungTrace.lean:23 | The matrices of the eight words of the rung in the metric photon mode
+P4.h13.reg.c5.d2 | DISFact.RegionReal.rungWordP | HardKernelRegionRealRungTrace.lean:31 | The matrices of the eight words of the rung in the momenta photon mode
+P4.h13.reg.c5.a | DISFact.RegionReal.trace_rungWord | HardKernelRegionRealRungTrace.lean:37 | The trace of the metric words with `γ⁻/2`
+P4.h13.reg.c5.b | DISFact.RegionReal.trace_rungWordP | HardKernelRegionRealRungTrace.lean:48 | The trace of the momenta words with `γ⁻/2`, for `P` along the lightlike `n`
+P4.h13.reg.c5.h2 | DISFact.RegionReal.rung_factor | HardKernelRegionRealRungTrace.lean:74 | The scalar factor of the hard line of the rung
+P4.h13.reg.c5.c | DISFact.RegionReal.hardMat_rung | HardKernelRegionRealRungTrace.lean:93 | The matrices of the hard line of the rung , for a term with plain insertions...
+P4.h13.reg.c5.d3 | DISFact.RegionReal.rungG1 | HardKernelRegionRealRungTrace.lean:169 | The metric part of the hard factor of the rung at gluon plus momentum `lp`, `...
+P4.h13.reg.c5.d4 | DISFact.RegionReal.rungG2 | HardKernelRegionRealRungTrace.lean:174 | The momenta part of the hard factor of the rung
+P4.h13.reg.c5.d5 | DISFact.RegionReal.rungH | HardKernelRegionRealRungTrace.lean:179 | The hard factor of the rung
+P4.h13.reg.c5.h3 | DISFact.RegionReal.rungG_at | HardKernelRegionRealRungTrace.lean:185 | The two parts at the point `(ξ, u)`
+P4.h13.reg.c5.h4 | DISFact.RegionReal.rungG_zero | HardKernelRegionRealRungTrace.lean:200 | The limit value of the two parts
+P4.h13.reg.c5.d | DISFact.RegionReal.realHard_rung | HardKernelRegionRealRungTrace.lean:209 | The conditions [P4.h13.reg.b.d7] hold for the hard factor of the rung
+P4.h13.reg.c6.h1 | DISFact.RegionReal.rung_kin | HardKernelRegionRealRungValue.lean:22 | The scalar products on the two cut lines, `lm` the gluon's minus component an...
+P4.h13.reg.c6.h2 | DISFact.RegionReal.cvec_plus | HardKernelRegionRealRungValue.lean:39 | The vector `(P, 0, 0)`
+P4.h13.reg.c6.d1 | DISFact.RegionReal.rungC1 | HardKernelRegionRealRungValue.lean:46 | The metric coefficient of the hard factor of the rung
+P4.h13.reg.c6.d2 | DISFact.RegionReal.rungC2 | HardKernelRegionRealRungValue.lean:50 | The momenta coefficient of the hard factor of the rung
+P4.h13.reg.c6.a | DISFact.RegionReal.realForm_ladder | HardKernelRegionRealRungValue.lean:54 | The region term `T_{T} Γ` of the rung is of real-emission form [P4.h13.reg.b....
+P4.h13.reg.c13.h1 | DISFact.RegionReal.den_point | HardKernelRegionRealTerms.lean:22 | The propagators at the point `(ξ, u)`
+P4.h13.reg.c13.h2 | DISFact.RegionReal.continuous_den | HardKernelRegionRealTerms.lean:36 | Continuity of the propagators and numerators
+P4.h13.reg.c13.h3 | DISFact.RegionReal.numS_bound | HardKernelRegionRealTerms.lean:43 | The bound for the numerator of the struck line
+P4.h13.reg.c13.h4 | DISFact.RegionReal.numO_bound | HardKernelRegionRealTerms.lean:66 | The bound for the numerator of the interference
+P4.h13.reg.c13.a | DISFact.RegionReal.redH_struck | HardKernelRegionRealTerms.lean:102 | The limit value of the hard factor of the struck line is `c₂ u`
+P4.h13.reg.c13.b | DISFact.RegionReal.redH_outer | HardKernelRegionRealTerms.lean:124 | The limit value of the hard factor of the interference is `c₀/u + c₁`, for bo...
+P4.h13.reg.c13.h5 | DISFact.RegionReal.redC_mul | HardKernelRegionRealTerms.lean:153 | The common constant
+P4.h13.reg.c.struck.all | DISFact.RegionReal.evalD_struck_relabel_all | HardKernelRegionRealTerms.lean:173 | The region term `T_{T} Γ` of the struck line , `F₁` and `F₂`, on every labelling
+P4.h13.reg.c.struck | DISFact.RegionReal.evalD_struck_relabel | HardKernelRegionRealTerms.lean:219 | The region term `T_{T} Γ` of the struck line , `F₂`, on every labelling
+P4.h13.reg.c.struck.F1 | DISFact.RegionReal.evalD_struck_relabel_F1 | HardKernelRegionRealTerms.lean:228 | The region term `T_{T} Γ` of the struck line , `F₁`, on every labelling
+P4.h13.reg.c.struck.sum | DISFact.RegionReal.sum_targetTermD_struck | HardKernelRegionRealTerms.lean:236 | The class sum of the region terms `T_{T} Γ` over the labellings of the struck...
+P4.h13.reg.c.struck.sum.F1 | DISFact.RegionReal.sum_targetTermD_struck_F1 | HardKernelRegionRealTerms.lean:246 | The class sum of the region terms `T_{T} Γ` over the labellings of the struck...
+P4.h13.reg.c.outerLeft.all | DISFact.RegionReal.evalD_outerLeft_relabel_all | HardKernelRegionRealTerms.lean:257 | The region term `T_{T} Γ` of the interference, gluon from the left target leg...
+P4.h13.reg.c.outerLeft | DISFact.RegionReal.evalD_outerLeft_relabel | HardKernelRegionRealTerms.lean:308 | The region term `T_{T} Γ` of the interference, gluon from the left target leg...
+P4.h13.reg.c.outerLeft.F1 | DISFact.RegionReal.evalD_outerLeft_relabel_F1 | HardKernelRegionRealTerms.lean:317 | The region term `T_{T} Γ` of the interference, gluon from the left target leg...
+P4.h13.reg.c.outerLeft.sum | DISFact.RegionReal.sum_targetTermD_outerLeft | HardKernelRegionRealTerms.lean:325 | The class sum of the region terms `T_{T} Γ` over the labellings of the interf...
+P4.h13.reg.c.outerLeft.sum.F1 | DISFact.RegionReal.sum_targetTermD_outerLeft_F1 | HardKernelRegionRealTerms.lean:335 | The class sum of the region terms `T_{T} Γ` over the labellings of the interf...
+P4.h13.reg.c.outerRight.all | DISFact.RegionReal.evalD_outerRight_relabel_all | HardKernelRegionRealTerms.lean:346 | The region term `T_{T} Γ` of the interference, gluon from the right target le...
+P4.h13.reg.c.outerRight | DISFact.RegionReal.evalD_outerRight_relabel | HardKernelRegionRealTerms.lean:397 | The region term `T_{T} Γ` of the interference, gluon from the right target le...
+P4.h13.reg.c.outerRight.F1 | DISFact.RegionReal.evalD_outerRight_relabel_F1 | HardKernelRegionRealTerms.lean:406 | The region term `T_{T} Γ` of the interference, gluon from the right target le...
+P4.h13.reg.c.outerRight.sum | DISFact.RegionReal.sum_targetTermD_outerRight | HardKernelRegionRealTerms.lean:414 | The class sum of the region terms `T_{T} Γ` over the labellings of the interf...
+P4.h13.reg.c.outerRight.sum.F1 | DISFact.RegionReal.sum_targetTermD_outerRight_F1 | HardKernelRegionRealTerms.lean:424 | The class sum of the region terms `T_{T} Γ` over the labellings of the interf...
+P4.h13.reg.c12.d1 | DISFact.RegionReal.wordMat | HardKernelRegionRealTrace.lean:20 | The matrices of the eight words of a hard line
+P4.h13.reg.c12.d2 | DISFact.RegionReal.denK | HardKernelRegionRealTrace.lean:27 | The propagator of the line `k̂ + q̂`
+P4.h13.reg.c12.d3 | DISFact.RegionReal.denR | HardKernelRegionRealTrace.lean:30 | The propagator of the line `k̂ − l`
+P4.h13.reg.c12.d4 | DISFact.RegionReal.numS | HardKernelRegionRealTrace.lean:33 | The metric trace of the struck line
+P4.h13.reg.c12.d5 | DISFact.RegionReal.numO | HardKernelRegionRealTrace.lean:36 | The metric trace of the interference
+P4.h13.reg.c12.h1 | DISFact.RegionReal.line_factor | HardKernelRegionRealTrace.lean:40 | The scalar factor of a hard line with couplings `a₁, …, a₄`
+P4.h13.reg.c12.h2 | DISFact.RegionReal.trace_half | HardKernelRegionRealTrace.lean:53 | `tr(a̸ n̸)/2`
+P4.h13.reg.c12.h3 | DISFact.RegionReal.trace_nestMat | HardKernelRegionRealTrace.lean:58 | The trace of the nested word
+P4.h13.reg.c12.h4 | DISFact.RegionReal.trace_crossMat | HardKernelRegionRealTrace.lean:64 | The trace of the crossed word
+P4.h13.reg.c12.h5 | DISFact.RegionReal.trace_left_P | HardKernelRegionRealTrace.lean:79 | A factor `P̸` at the end of the line kills the trace with `γ⁻`
+P4.h13.reg.c12.h6 | DISFact.RegionReal.trace_right_P | HardKernelRegionRealTrace.lean:87 | The same with `P̸` at the other end
+P4.h13.reg.c12.h7 | DISFact.RegionReal.sq_K | HardKernelRegionRealTrace.lean:101 | The invariant of the line `k̂ + q̂`
+P4.h13.reg.c12.h8 | DISFact.RegionReal.sq_r | HardKernelRegionRealTrace.lean:110 | The invariant of the line `k̂ − l`
+P4.h13.reg.c12.a1 | DISFact.RegionReal.trace_struck | HardKernelRegionRealTrace.lean:124 | The two traces of the hard line with `γ⁻/2`
+P4.h13.reg.c12.b1 | DISFact.RegionReal.trace_outerLeft | HardKernelRegionRealTrace.lean:213 | The two traces of the hard line with `γ⁻/2`
+P4.h13.reg.c12.c1 | DISFact.RegionReal.trace_outerRight | HardKernelRegionRealTrace.lean:304 | The two traces of the hard line with `γ⁻/2`
+P4.h13.reg.c7.h4 | DISFact.RegionReal.eq_pair_of_perm | HardKernelRegionRealValue.lean:23 | A list with the entries of a pair
+P4.h13.reg.c7.h4a | DISFact.RegionReal.eq_pair_of_mem | HardKernelRegionRealValue.lean:37 | A list without repetition whose members are `a ≠ b`
+P4.h13.reg.c7.b1 | DISFact.RegionReal.TwoCutReal.of_unrelabel | HardKernelRegionRealValue.lean:42 | The two-cut data of a term of a labelling, from those of its pull-back
+P4.h13.reg.c7.b2 | DISFact.RegionReal.RealForm.of_unrelabel | HardKernelRegionRealValue.lean:78 | The real-emission form of a term of a labelling, from that of its pull-back a...
+P4.h13.reg.c7.h5 | DISFact.RegionReal.exists_holderDensity_quark | HardKernelRegionRealValue.lean:105 | The quark density has the [H3] bounds
+P4.h13.reg.c7.h6 | DISFact.RegionReal.treeQuarkDensity_support | HardKernelRegionRealValue.lean:112 | The support of the quark density, from [H3]
+P4.h13.reg.c10.h1 | DISFact.RegionReal.one_sub_ne_zero_of_norm | HardKernelRegionRealValue.lean:143 | `1 − ε ≠ 0`
+P4.h13.reg.c7.h8 | DISFact.RegionReal.yInt_mul | HardKernelRegionRealValue.lean:150 | `yInt` is linear in the coefficients
+P4.h13.reg.c10.a | DISFact.RegionReal.termEvalDBare_real | HardKernelRegionRealValue.lean:156 | The bare value [GE.E30] of a term of real-emission form , for any kernel `Ker...
+P4.h13.reg.c10.b | DISFact.RegionReal.exists_form_relabel | HardKernelRegionRealValue.lean:260 | The region term `T_{T} Γ` on a labelling of `realG` is the bare value of one...
+P4.h13.reg.c10.c | DISFact.RegionReal.sum_targetTermD_of_relabel | HardKernelRegionRealValue.lean:352 | The class sum of region terms with one value on every labelling
+P4.h13.reg.b.c1 | DISFact.RegionReal.integral_scale_fubini | HardKernelRegionRealVars.lean:18 | A scaling of the first variable that depends on the second one, with Fubini
+P4.h13.reg.b.d2 | DISFact.RegionReal.regionF | HardKernelRegionRealVars.lean:55 | The integrand of the region term as a function of `t = l_T²`, at gluon plus m...
+P4.h13.reg.b.d3 | DISFact.RegionReal.lpOf | HardKernelRegionRealVars.lean:60 | The gluon plus momentum at `(ξ, u)`
+P4.h13.reg.b.d4 | DISFact.RegionReal.ttOf | HardKernelRegionRealVars.lean:63 | `l_T²` at `(ξ, u)`; with `ξ = x/z` it is `ŝ u(1 − u)`
+P4.h13.reg.b.d5 | DISFact.RegionReal.hardAt | HardKernelRegionRealVars.lean:66 | The hard factor at `(ξ, u)` with the transverse measure
+P4.h13.reg.b.c2 | DISFact.RegionReal.kin_at | HardKernelRegionRealVars.lean:74 | The kinematics
+P4.h13.reg.b.c3 | DISFact.RegionReal.frac_of_lp | HardKernelRegionRealVars.lean:91 | `k̂⁺/P⁺` for `l_T² = 2 l⁺ q⁻ u`
+P4.h13.reg.b.c4 | DISFact.RegionReal.regionF_eq_zero | HardKernelRegionRealVars.lean:104 | The integrand vanishes for `l_T² ≥ 2 l⁺ q⁻`
+P4.h13.reg.b.c5 | DISFact.RegionReal.norm_regionF_le | HardKernelRegionRealVars.lean:112 | The integrand is bounded at fixed `l⁺` if `h` and `D` are bounded on the support
+P4.h13.reg.b.d6 | DISFact.RegionReal.hardMaj | HardKernelRegionRealVars.lean:151 | The majorant in `(ξ, u)`
+P4.h13.reg.b.c6 | DISFact.RegionReal.integrable_hardMaj | HardKernelRegionRealVars.lean:155 | The majorant is integrable for `Re ε < 0`
+P4.h13.reg.b.c7 | DISFact.RegionReal.norm_hardAt_le | HardKernelRegionRealVars.lean:168 | The hard factor is below the majorant
+P4.h13.reg.b.c8 | DISFact.RegionReal.measurable_regionF | HardKernelRegionRealVars.lean:187 | Measurability of the region integrand
+P4.h13.reg.b.c8a | DISFact.RegionReal.measurable_hardAt | HardKernelRegionRealVars.lean:200 | Measurability of the hard factor in `(ξ, u)`
+P4.h13.reg.b.c8b | DISFact.RegionReal.measurable_scaled | HardKernelRegionRealVars.lean:211 | Measurability in `(l⁺, u)`
+P4.h13.reg.b.c9 | DISFact.RegionReal.scaled_eq | HardKernelRegionRealVars.lean:226 | The scaled integrand at `(ξ, u)`
+P4.h13.reg.b.c | DISFact.RegionReal.integral_region | HardKernelRegionRealVars.lean:245 | The change of variables at fixed target momentum and `i0 = η`, `Re ε < 0`
+P4.h13.reg.c1.d1 | DISFact.RegionReal.rawMat | HardKernelRegionRealWord.lean:22 | The matrix [GE.E24g] of a flat line without the removal of zero words; `none`...
+P4.h13.reg.c1.h1 | DISFact.RegionReal.eval_toWord_append | HardKernelRegionRealWord.lean:28 | The evaluation of a sum of words is additive
+P4.h13.reg.c1.h2 | DISFact.RegionReal.rawMat_append | HardKernelRegionRealWord.lean:34 | The pipeline is additive
+P4.h13.reg.c1.h3a | DISFact.RegionReal.flatMatD_words_of_ne | HardKernelRegionRealWord.lean:66 | [GE.E24g] is additive over words , the matrices needed only for nonzero coeff...
+P4.h13.reg.c1.h3 | DISFact.RegionReal.flatMatD_words | HardKernelRegionRealWord.lean:97 | [P4.h13.reg.c1.h3a] for words whose matrices are known
+P4.h13.reg.c1.h4 | DISFact.RegionReal.rawMat_odd | HardKernelRegionRealWord.lean:104 | A word with an odd number of `l̸_T` gives `0`
+P4.h13.reg.c1.d2 | DISFact.RegionReal.nestMat | HardKernelRegionRealWord.lean:110 | The matrix of `γ^m a̸ γ^n b̸ γ_n c̸ γ_m`
+P4.h13.reg.c1.a | DISFact.RegionReal.rawMat_nested | HardKernelRegionRealWord.lean:121 | The nested word
+P4.h13.reg.c1.b | DISFact.RegionReal.rawMat_nested_lT | HardKernelRegionRealWord.lean:130 | The nested word with `l̸_T` on two lines
+P4.h13.reg.c1.c | DISFact.RegionReal.rawMat_crossed | HardKernelRegionRealWord.lean:156 | The crossed word and its pairs of `l̸_T` next to each other in the loop
+P4.h13.reg.c1.d3 | DISFact.RegionReal.rungMat | HardKernelRegionRealWord.lean:178 | The matrix of `γ^m a̸ P̸ b̸ P̸ c̸ γ_m`
+P4.h13.reg.c1.h5 | DISFact.RegionReal.gamma_lc_sandwich_two | HardKernelRegionRealWord.lean:188 | The four-dimensional contraction around two vectors
+P4.h13.reg.c1.d | DISFact.RegionReal.rawMat_rung | HardKernelRegionRealWord.lean:203 | The rung in the momenta photon mode, `P̸ P̸ = 0`, with its pairs of `l̸_T`
+P4.h13.reg.c1.e | DISFact.RegionReal.rawMat_momenta | HardKernelRegionRealWord.lean:262 | The momenta photon mode of the struck line and of the interference
 P4.h13.l1 | DISFact.HardKernelReal.setLab | HardKernelRelabel.lean:23 | Replace the label `8` by `m`
 P4.h13.l1 | DISFact.HardKernelReal.relab | HardKernelRelabel.lean:28 | The same on the words of a flat line
 P4.h13.l2 | DISFact.HardKernelReal.map_fmul | HardKernelRelabel.lean:31 | Products
