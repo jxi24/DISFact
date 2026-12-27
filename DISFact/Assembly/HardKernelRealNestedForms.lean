@@ -83,7 +83,7 @@ theorem LoopRoute.nestLine {R : MomentumRouting (realG f p hp sx sy)} {hq hg : F
 /-- **[P4.h13.reg.c.q.a2]** The K-marked cut gluon, with the marked end at the vertex `y`. -/
 theorem gluonTermsD_nest (p8 : p 8 = 11) (hcut : Canon.isCut (realG f p hp sx sy) (8 : Fin 12) = true)
     (t : Term (realG f p hp sx sy)) (H : HardSplit (realG f p hp sx sy)) (η : ℝ)
-    (g8 : t.gnum (8 : Fin 12) = .feynman) (g11 : t.gnum (11 : Fin 12) = .kGluon) {w : ℝ → ℝ} {W : ℝ}
+    (g8 : t.gnum (8 : Fin 12) = .feynman) (g11 : t.gnum (11 : Fin 12) = .kGluon) {W : ℝ}
     (hv : ∀ L, (t.vertexMom (11 : Fin 12) L).perp = 0) (hW : t.vertexMom (11 : Fin 12) H.loops = ⟨W, 0, 0⟩) :
     gluonTermsD t H η (8 : Fin 12) = [(-(1 / (W : ℂ)), .lin [(1, [.vec (cvec wilsonDir)])],
       .lin (fsmul (-1) [(1, [.vec (cvec ⟨-W, 0, 0⟩)]), (-0, [.lT])]))] := by
@@ -197,7 +197,7 @@ theorem preIntegrandD_nestLeft {R : MomentumRouting (outerLeftG f)} {k j : Fin (
         | exact .inl rfl
         | exact .inr (by rw [hx]; push_cast; ring)
     rcases this with e | e <;> rw [e] at hh <;> linarith
-  have hgt := gluonTermsD_nest (w := id) (W := W) rfl rfl t H η g8 g11 (fun L => by rw [ht]; exact congrArg LC.perp (hv L))
+  have hgt := gluonTermsD_nest (W := W) rfl rfl t H η g8 g11 (fun L => by rw [ht]; exact congrArg LC.perp (hv L))
     (by refine (hv L).trans ?_; rw [Lj])
   have LK := line_prop t hins hres H η (ho := (9 : Fin 12)) rfl rfl
   have LQ := line_cut t hins hres H η (ho := (2 : Fin 12)) rfl rfl rfl
@@ -401,7 +401,7 @@ theorem preIntegrandD_nestRight {R : MomentumRouting (outerRightG f)} {k j : Fin
         | exact .inl rfl
         | exact .inr (by rw [hx]; push_cast; ring)
     rcases this with e | e <;> rw [e] at hh <;> linarith
-  have hgt := gluonTermsD_nest (w := id) (W := W) rfl rfl t H η g8 g11 (fun L => by rw [ht]; exact congrArg LC.perp (hv L))
+  have hgt := gluonTermsD_nest (W := W) rfl rfl t H η g8 g11 (fun L => by rw [ht]; exact congrArg LC.perp (hv L))
     (by refine (hv L).trans ?_; rw [Lj])
   have LK := line_prop t hins hres H η (ho := (2 : Fin 12)) rfl rfl
   have LQ := line_cut t hins hres H η (ho := (9 : Fin 12)) rfl rfl rfl

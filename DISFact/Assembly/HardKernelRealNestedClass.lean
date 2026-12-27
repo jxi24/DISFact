@@ -86,8 +86,8 @@ variable {nf : ℕ}
 
 variable {th : QCDTheory}
 
-/-- **[P4.h13.reg.c.w.r1]** The two regions of an interference graph: `{T}` and `{T, x}`. -/
-theorem exists_regions_outer (a b : Bool) (hab : ((OrderTwoShape.outer a b).sides = (a, b))) (f : Fin th.nf)
+/-- **[P4.h13.reg.c.w.g1]** The two regions of an interference graph: `{T}` and `{T, x}`. -/
+theorem exists_regions_outer (a b : Bool) (f : Fin th.nf)
     {V : Fin 5 → Fin ((OrderTwoShape.outer a b).graph f f false).g.nV}
     (H : HasSkel ((OrderTwoShape.outer a b).graph f f false) V ((OrderTwoShape.outer a b).flav f f)
       ((OrderTwoShape.outer a b).next false) (OrderTwoShape.outer a b).joined
@@ -114,7 +114,7 @@ theorem exists_regions_outer (a b : Bool) (hab : ((OrderTwoShape.outer a b).side
     refine (hm (true, false) i).trans ?_
     rw [hV]; fin_cases i <;> simp
 
-/-- **[P4.h13.reg.c.w.r2]** The regions `{0}` and `{0, 3}` of the two interference cuts. -/
+/-- **[P4.h13.reg.c.w.g2]** The regions `{0}` and `{0, 3}` of the two interference cuts. -/
 theorem regions_outer (f : Fin th.nf) :
     (∃ R₀ R₁ : Region (outerLeftG f), R₁ < R₀ ∧ (∀ R, R = R₀ ∨ R = R₁) ∧ R₀.A = ({(0 : Fin 5)} : Finset (Fin 5)) ∧
       R₁.A = ({(0 : Fin 5), 3} : Finset (Fin 5))) ∧
@@ -125,9 +125,9 @@ theorem regions_outer (f : Fin th.nf) :
     ext v; rw [h]; fin_cases v <;> simp
   have s1 : ∀ A : Finset (Fin 5), (∀ v, v ∈ A ↔ v.1 = 0 ∨ v.1 = 3) → A = {(0 : Fin 5), 3} := fun A h => by
     ext v; rw [h]; fin_cases v <;> simp
-  have k2 := exists_regions_outer true false rfl f (V := (id : Fin 5 → Fin 5))
+  have k2 := exists_regions_outer true false f (V := (id : Fin 5 → Fin 5))
     (repGraph_hasSkel _ _ _ _ _ _ _ _ _ (by decide) (by decide) rfl rfl) (fun _ => rfl)
-  have k3 := exists_regions_outer false true rfl f (V := (id : Fin 5 → Fin 5))
+  have k3 := exists_regions_outer false true f (V := (id : Fin 5 → Fin 5))
     (repGraph_hasSkel _ _ _ _ _ _ _ _ _ (by decide) (by decide) rfl rfl) (fun _ => rfl)
   rw [e2] at k2
   rw [e3] at k3
@@ -137,7 +137,7 @@ theorem regions_outer (f : Fin th.nf) :
 
 variable {f : Fin nf} {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool}
 
-/-- **[P4.h13.reg.c.w.r3]** No external momentum on the gluon of a labelling: its end at `x` is in a region. -/
+/-- **[P4.h13.reg.c.w.g3]** No external momentum on the gluon of a labelling: its end at `x` is in a region. -/
 theorem qCoeff_gluon (hD : (realG f p hp sx sy).IsDIS) (p8 : p 8 = 11) {hg : Fin 12} (hg8 : hg = 8 ∨ hg = 11)
     {R₁ : Region (realG f p hp sx sy)} (hR₁ : R₁.A = ({(0 : Fin 5), 3} : Finset (Fin 5)))
     (σV : Equiv.Perm (Fin (realG f p hp sx sy).g.nV)) (σH : Equiv.Perm (Fin (realG f p hp sx sy).g.nH))
@@ -242,7 +242,7 @@ theorem evalD_nest_relabel {i : StructFn} {f : Fin th.nf} {p : Fin 12 → Fin 12
   exact (congrArg (fun g : ℂ → ℂ => g =ᶠ[𝓝[≠] 0] fun _ => 0) e4).mpr
     (G.termEvalDBare_eq_zero hP (by positivity) hx (realDens_of_holder hβ hdens (treeQuarkDensity_support hT f) hx))
 
-/-- **[P4.h13.reg.c.w.r5]** Membership in the attached quark lines of a set of vertices of `realG`. -/
+/-- **[P4.h13.reg.c.w.g5]** Membership in the attached quark lines of a set of vertices of `realG`. -/
 theorem mem_quarkAttach_real {f : Fin th.nf} {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool}
     (A : Finset (Fin 5)) (b : Bool) (e : Fin 12) : e ∈ quarkAttach (realG f p hp sx sy) A b ↔
       (OrderTwo.repVtx e ∈ A ∧ OrderTwo.repVtx (p e) ∉ A ∧
@@ -250,7 +250,7 @@ theorem mem_quarkAttach_real {f : Fin th.nf} {p : Fin 12 → Fin 12} {hp : ∀ h
   unfold quarkAttach CutGraph.attachments
   exact Finset.mem_filter.trans (and_congr_left' (Finset.mem_filter.trans (and_iff_right (Finset.mem_univ _))))
 
-/-- **[P4.h13.reg.c.w.r4]** The quark lines that attach to the regions `{0}`, `{0, 3}`. -/
+/-- **[P4.h13.reg.c.w.g4]** The quark lines that attach to the regions `{0}`, `{0, 3}`. -/
 theorem quarkAttach_outer (f : Fin th.nf) :
     (quarkAttach (outerLeftG f) ({(0 : Fin 5)} : Finset (Fin 5)) true = {(0 : Fin 12)} ∧
       quarkAttach (outerLeftG f) ({(0 : Fin 5)} : Finset (Fin 5)) false = {(1 : Fin 12)} ∧
