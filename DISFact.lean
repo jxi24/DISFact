@@ -274,6 +274,8 @@ import DISFact.Assembly.OrderOneWardStep
 import DISFact.Assembly.OrderOneWardSum
 import DISFact.Assembly.PairParity
 import DISFact.Assembly.PdfChainGluon
+import DISFact.Assembly.PdfChainGluonMem
+import DISFact.Assembly.PdfChainGluonPre
 import DISFact.Assembly.PdfTwoEmission
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero
