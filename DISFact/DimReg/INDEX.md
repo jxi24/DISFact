@@ -1002,6 +1002,72 @@ P0.G4.h97 | DISFact.DR.benign_piece | SplitMasslessCore.lean:277 | Benign pieces
 P0.G4.h98 | DISFact.DR.exists_sep | SplitMasslessCore.lean:292 | Distinct massless points are uniformly separated
 P0.G4.h99 | DISFact.DR.splitGood_hardLoop_distinct | SplitMasslessCore.lean:311 | The massless hard loop with distinct massless points is good
 P0.G4.h100 | DISFact.DR.masslessHardLoopGood_of_pos | SplitMasslessCore.lean:432 | The massless hard loop is good ([P0.G4.d1], for `r ≥ 1`)
+P4.h11.c3.e1.d1 | DISFact.DR.MixedMass | SplitMixture.lean:22 | Mixture data
+P4.h11.c3.e1.d2 | DISFact.DR.mixProfile | SplitMixture.lean:35 | Radial profile of the mixture `∫ a(ω)/(M + ρ² + μ(ω)) dω`
+P4.h11.c3.e1.d3 | DISFact.DR.mixPower | SplitMixture.lean:39 | Mixture of powers `∫ a(ω) (M + μ(ω))^w dω` (principal branch)
+P4.h11.c3.e1.h1 | DISFact.DR.MixedMass.le_norm | SplitMixture.lean:45 | `|X + μ(ω)| ≥ η` for real `X`
+P4.h11.c3.e1.h2 | DISFact.DR.MixedMass.add_ne_zero | SplitMixture.lean:49 | `X + μ(ω) ≠ 0` for real `X`
+P4.h11.c3.e1.h3 | DISFact.DR.MixedMass.mem_slitPlane | SplitMixture.lean:53 | The masses lie in the slit plane
+P4.h11.c3.e1.h4 | DISFact.DR.MixedMass.moment_affine | SplitMixture.lean:57 | Moments of `c + d |μ|`
+P4.h11.c3.e1.h5 | DISFact.DR.MixedMass.integrable_norm_weight | SplitMixture.lean:68 | The weight is integrable
+P4.h11.c3.e1.h6 | DISFact.DR.MixedMass.shift | SplitMixture.lean:72 | Adding a real constant to the masses keeps the mixture data
+P4.h11.c3.e1.h7 | DISFact.DR.MixedMass.aestronglyMeasurable_mul_cpow | SplitMixture.lean:86 | The weighted power is measurable in `ω`
+P4.h11.c3.e1.h8 | DISFact.DR.exists_bound_cpow_of_le_norm | SplitMixture.lean:93 | Polynomial bound of `z^w` for `|z| ≥ η`, uniform for `w` near `w₀`
+P4.h11.c3.e1.h9 | DISFact.DR.MixedMass.exists_dominating | SplitMixture.lean:130 | An integrable bound of `a (M + μ)^w`, uniform for `|M| ≤ X₁` and `w` near `w₀`
+P4.h11.c3.e1.h10 | DISFact.DR.MixedMass.integrable_mul_cpow | SplitMixture.lean:145 | `a (M + μ)^w` is integrable
+P4.h11.c3.e1.h11 | DISFact.DR.MixedMass.differentiable_mixPower | SplitMixture.lean:152 | The mixture of powers is entire in the exponent
+P4.h11.c3.e1.h11a | DISFact.DR.MixedMass.analyticAt_mixPower_comp | SplitMixture.lean:163 | The mixture of powers along an analytic exponent is analytic
+P4.h11.c3.e1.h12 | DISFact.DR.MixedMass.continuous_mixPower | SplitMixture.lean:168 | The mixture of powers is continuous in `M`
+P4.h11.c3.e1.h13 | DISFact.DR.mixProfile_eq_mixPower | SplitMixture.lean:186 | The profile is the mixture of powers with exponent `−1`
+P4.h11.c3.e1.h14 | DISFact.DR.mixProfile_eq_shift | SplitMixture.lean:191 | The constant `M` can be absorbed in the masses
+P4.h11.c3.e1.h15 | DISFact.DR.geom_remainder | SplitMixture.lean:200 | Geometric expansion of `1/(x + m)` in `x/m` with its exact remainder
+P4.h11.c3.e1.d4 | DISFact.DR.mixIRTerms | SplitMixture.lean:211 | IR terms of the mixture
+P4.h11.c3.e1.d5 | DISFact.DR.mixUVTerms | SplitMixture.lean:216 | UV terms of the mixture
+P4.h11.c3.e1.h17 | DISFact.DR.MixedMass.le_norm_mass | SplitMixture.lean:223 | `|μ(ω)| ≥ η`
+P4.h11.c3.e1.h18 | DISFact.DR.MixedMass.integrable_inv_pow | SplitMixture.lean:227 | Negative moments of the masses are finite
+P4.h11.c3.e1.h19 | DISFact.DR.MixedMass.integrable_pow | SplitMixture.lean:238 | Positive moments of the masses are finite
+P4.h11.c3.e1.h20 | DISFact.DR.MixedMass.mixProfile_sub_sum | SplitMixture.lean:248 | The mixture at `M = 0` minus a finite sum of integrals is the integral of the...
+P4.h11.c3.e1.h21 | DISFact.DR.MixedMass.ir_bound | SplitMixture.lean:268 | IR remainder of the mixture
+P4.h11.c3.e1.h22 | DISFact.DR.MixedMass.uv_bound | SplitMixture.lean:294 | UV remainder of the mixture
+P4.h11.c3.e1.h23 | DISFact.DR.MixedMass.exists_radialAdmissible_zero | SplitMixture.lean:325 | Admissibility data at `M = 0`, with poles in `propagatorPoles 0 1`
+P4.h11.c3.e1 | DISFact.DR.MixedMass.exists_radialAdmissible | SplitMixture.lean:354 | The mixture is radially admissible
+P4.h11.c3.e2.h1 | DISFact.DR.MixedMass.one_add_le | SplitMixture.lean:362 | `1 + X ≤ L(ω) |X + μ(ω)|` with `L` affine in `|μ|`
+P4.h11.c3.e2.h2 | DISFact.DR.MixedMass.norm_cpow_le_decay | SplitMixture.lean:377 | Decay in `X ≥ 0` with a polynomial weight in `|μ|`
+P4.h11.c3.e2.h3 | DISFact.DR.MixedMass.integrable_prod | SplitMixture.lean:403 | Joint integrability of `k(v) a(ω) (X(v) + μ(ω))^{−c}` from that of `|k| (1 +...
+P4.h11.c3.e2.h4 | DISFact.DR.MixedMass.integral_mixPower | SplitMixture.lean:422 | Fubini for the mixture where the outer integral converges absolutely
+P4.h11.c3.e2.h5 | DISFact.DR.MixedMass.radialIntegral_mixProfile | SplitMixture.lean:443 | On the strip `0 < Re s < 2` the radial integral of the mixture converges and...
+P4.h11.c3.e2 | DISFact.DR.MixedMass.sphereArea_mul_radialDRAny_mixProfile | SplitMixture.lean:471 | The radial continuation commutes with the mixture
+P4.h11.c3.e3.d1 | DISFact.DR.mixIntegrand | SplitMixtureFull.lean:20 | The mixture as an integrand `∫ a(ω)/(‖v + q‖² + ρ² + μ(ω)) dω`
+P4.h11.c3.e4.d1 | DISFact.DR.mixIntegrandLin | SplitMixtureFull.lean:27 | The mixture with a numerator linear in `v + q`
+P4.h11.c3.e3.h1 | DISFact.DR.splitDR_eq_of_analyticAt | SplitMixtureFull.lean:33 | A regulated value known off a discrete set holds at every point where the rig...
+P4.h11.c3.e3.d2 | DISFact.DR.mixPrefactor | SplitMixtureFull.lean:41 | Prefactor of the transverse continuation, `π^{(s−r)/2} Γ(1 − (s−r)/2)`
+P4.h11.c3.e3.h2 | DISFact.DR.meromorphicOn_mixPrefactor | SplitMixtureFull.lean:45 | The prefactor is meromorphic
+P4.h11.c3.e3.h3 | DISFact.DR.integrable_one_add_sq_rpow | SplitMixtureFull.lean:49 | Integrability of `(1 + ‖v + q‖²)^{−t}` for `2t > r`
+P4.h11.c3.e3.h4 | DISFact.DR.MixedMass.nonempty_admissible | SplitMixtureFull.lean:61 | Every transverse profile of the mixture is admissible
+P4.h11.c3.e3.h5 | DISFact.DR.MixedMass.transverseDR_mixIntegrand | SplitMixtureFull.lean:66 | Transverse continuation of the mixture at each parallel point
+P4.h11.c3.e3.h6 | DISFact.DR.MixedMass.differentiable_ball | SplitMixtureFull.lean:75 | The ball integral with a continuous weight is entire in the exponent
+P4.h11.c3.e3.h7 | DISFact.DR.MixedMass.splitDR_weighted | SplitMixtureFull.lean:103 | Stable radius with a continuous weight
+P4.h11.c3.e3.h8 | DISFact.DR.MixedMass.full_integral | SplitMixtureFull.lean:135 | The full parallel integral of the mixture for `Re s < 2`
+P4.h11.c3.e3.h9 | DISFact.DR.MixedMass.splitGood_mixIntegrand | SplitMixtureFull.lean:159 | The mixture is a good integrand, with its value off a discrete set
+P4.h11.c3.e3.h10 | DISFact.DR.MixedMass.analyticAt_closed | SplitMixtureFull.lean:191 | The closed form is analytic off `s = 2, 4, 6, …`
+P4.h11.c3.e3 | DISFact.DR.MixedMass.splitDR_mixIntegrand | SplitMixtureFull.lean:207 | Lemma E
+P4.h11.c3.e4.h1 | DISFact.DR.MixedMass.full_integral_lin | SplitMixtureFull.lean:215 | The full parallel integral with a linear numerator vanishes for `Re s < 1`
+P4.h11.c3.e4.h2 | DISFact.DR.MixedMass.splitGood_mixIntegrandLin | SplitMixtureFull.lean:256 | The mixture with a linear numerator is a good integrand of value `0`
+P4.h11.c3.e4 | DISFact.DR.MixedMass.splitDR_mixIntegrandLin | SplitMixtureFull.lean:267 | A numerator linear in `v + q` gives `0` , at every `s`
+P4.h11.c3.e5.h1 | DISFact.DR.splitGood_finsetSum | SplitMixtureSum.lean:19 | Linearity on finite sums of good integrands
+P4.h11.c3.e5.h2 | DISFact.DR.MixedMass.add | SplitMixtureSum.lean:44 | Sums of weights
+P4.h11.c3.e5.h3 | DISFact.DR.MixedMass.const_mul | SplitMixtureSum.lean:58 | Constant multiples of weights
+P4.h11.c3.e5.h4 | DISFact.DR.MixedMass.mul_mass | SplitMixtureSum.lean:67 | Weights times the mass
+P4.h11.c3.e5.h5 | DISFact.DR.MixedMass.of_add_const | SplitMixtureSum.lean:76 | Masses shifted by a complex constant that stay away from the real axis
+P4.h11.c3.e5.h6 | DISFact.DR.MixedMass.integrable_div | SplitMixtureSum.lean:91 | One mixture denominator is integrable in `ω`
+P4.h11.c3.e5 | DISFact.DR.splitDR_sum_mixIntegrand | SplitMixtureSum.lean:100 | Finite sums of mixtures
+P4.h11.c3.e5.d1 | DISFact.DR.mixPair | SplitMixtureSum.lean:141 | The two-denominator mixture `∫ (a₀ + a₂ W + Σⱼ ⟨eⱼ, v + q⟩ a₁ⱼ)/((W + μ)(W +...
+P4.h11.c3.e5.h7 | DISFact.DR.mixPair_eq | SplitMixtureSum.lean:149 | Partial fractions for the two-denominator mixture
+P4.h11.c3.e5.h8 | DISFact.DR.splitDR_mixPair | SplitMixtureSum.lean:199 | Lemma E for the two-denominator mixture
+P4.h11.c3.e3.h11 | DISFact.DR.two_sub_two_mul_ne | SplitMixtureSum.lean:240 | For `0 < |ε| < 1` the dimension `2 − 2ε` is not a pole
+P4.h11.c3.e3.eps | DISFact.DR.MixedMass.splitDR_mixIntegrand_eps | SplitMixtureSum.lean:251 | Lemma E at `s = 2 − 2ε` , for every `ε` with `0 < |ε| < 1` (either sign of `R...
+P4.h11.c3.e5.eps | DISFact.DR.splitDR_mixPair_eps | SplitMixtureSum.lean:260 | The two-denominator mixture at `s = 2 − 2ε` , `0 < |ε| < 1`
+P4.h11.c3.e4.h3 | DISFact.DR.mixIntegrandLin_single | SplitMixtureSum.lean:275 | The coordinate numerator `(v + q)ᵢ` is the case `e = eᵢ` of [P4.h11.c3.e4.d1]
 R.15a.3.E.h2m11a | DISFact.DR.nonempty_radialAdmissible_neg | SplitNeg.lean:16 | Radial admissibility passes to the negated profile
 R.15a.3.E.h2m11b | DISFact.DR.radialDRAny_neg | SplitNeg.lean:21 | The radial continuation is odd (every profile, every `s`)
 R.15a.3.E.h2m11c | DISFact.DR.transverseDR_neg | SplitNeg.lean:35 | The transverse continuation is odd
@@ -1111,24 +1177,26 @@ P0.d20 | DISFact.DR.merContinuation | WilsonAxioms.lean:141 | Meromorphic contin
 P0.d21 | DISFact.DR.radialDRAny | WilsonAxioms.lean:149 | Radial continuation of `f` at `s`, choosing admissibility data if it exists (...
 P0.d27 | DISFact.DR.transverseDR | WilsonAxioms.lean:156 | Transverse continuation at a parallel point `v`
 P0.d22 | DISFact.DR.splitIntegral | WilsonAxioms.lean:162 | The parallel-space integral of the radially continued transverse integral
-P0.d28 | DISFact.DR.rightHalf | WilsonAxioms.lean:166 | Right half-plane `Re s > σ` (where IR pieces converge)
-P0.d29 | DISFact.DR.leftHalf | WilsonAxioms.lean:169 | Left half-plane `Re s < σ` (where UV pieces converge)
-P0.d30 | DISFact.DR.pieceIntegral | WilsonAxioms.lean:172 | A piece of the parallel-space integral
-P0.d31 | DISFact.DR.ContinuesPiece | WilsonAxioms.lean:178 | `G` continues the piece over `A` from `H`
-P0.d32 | DISFact.DR.IRContinues | WilsonAxioms.lean:185 | IR piece continued from a right half-plane (B3 repair, design-dimreg §4)
-P0.d33 | DISFact.DR.UVContinues | WilsonAxioms.lean:190 | UV piece continued from a left half-plane (B3 repair, design-dimreg §4)
-P0.d34 | DISFact.DR.irValue | WilsonAxioms.lean:194 | The continued IR piece (normal form), or `0` if there is none
-P0.d35 | DISFact.DR.uvValue | WilsonAxioms.lean:199 | The continued UV piece (normal form), or `0` if there is none
-P0.d36 | DISFact.DR.splitValue | WilsonAxioms.lean:205 | Value with split radius `R`
-P0.d37 | DISFact.DR.StableRadius | WilsonAxioms.lean:210 | Stable split radius
-P0.d38 | DISFact.DR.splitDR | WilsonAxioms.lean:216 | The split continuation (B3 repair, design-dimreg §4, approved 2026-12-02)
-P0.d24 | DISFact.DR.radialDRAny_eq | WilsonAxioms.lean:221 | `radialDRAny` is the continuation built from any admissibility data
-P0.d25 | DISFact.DR.merContinuation_eventuallyEq | WilsonAxioms.lean:229 | Identity theorem for `merContinuation`
-P0.d26 | DISFact.DR.merContinuation_zero | WilsonAxioms.lean:254 | The continuation of the zero function vanishes off a discrete set
-P0.d25a | DISFact.DR.merContinuation_eventuallyEq_of_eqOn | WilsonAxioms.lean:267 | Identity theorem for `merContinuation`, general form
-P0.B3a | DISFact.DR.scaleless_split_cancel | WilsonAxioms.lean:296 | Scaleless example of design-dimreg §2(c)
-P0 | DISFact.radialDimReg | WilsonAxioms.lean:347 | The radial-continuation dim-reg functional
-P0c.4 | DISFact.DimReg.WilsonAxioms.scaleless | WilsonAxioms.lean:360 | Scaleless integrals vanish, from the axioms alone
+P0.d43 | DISFact.DR.lebesgueDR | WilsonAxioms.lean:167 | The convergent transverse integral `∫ dʳv Ω_{s−r} ∫₀^∞ dρ ρ^{s−r−1} f(v, ρ)`
+P0.d43a | DISFact.DR.lebesgueDR_zero | WilsonAxioms.lean:171 | The convergent transverse integral [P0.d43] of `0` is `0`
+P0.d28 | DISFact.DR.rightHalf | WilsonAxioms.lean:175 | Right half-plane `Re s > σ` (where IR pieces converge)
+P0.d29 | DISFact.DR.leftHalf | WilsonAxioms.lean:178 | Left half-plane `Re s < σ` (where UV pieces converge)
+P0.d30 | DISFact.DR.pieceIntegral | WilsonAxioms.lean:181 | A piece of the parallel-space integral
+P0.d31 | DISFact.DR.ContinuesPiece | WilsonAxioms.lean:187 | `G` continues the piece over `A` from `H`
+P0.d32 | DISFact.DR.IRContinues | WilsonAxioms.lean:194 | IR piece continued from a right half-plane (B3 repair, design-dimreg §4)
+P0.d33 | DISFact.DR.UVContinues | WilsonAxioms.lean:199 | UV piece continued from a left half-plane (B3 repair, design-dimreg §4)
+P0.d34 | DISFact.DR.irValue | WilsonAxioms.lean:203 | The continued IR piece (normal form), or `0` if there is none
+P0.d35 | DISFact.DR.uvValue | WilsonAxioms.lean:208 | The continued UV piece (normal form), or `0` if there is none
+P0.d36 | DISFact.DR.splitValue | WilsonAxioms.lean:214 | Value with split radius `R`
+P0.d37 | DISFact.DR.StableRadius | WilsonAxioms.lean:219 | Stable split radius
+P0.d38 | DISFact.DR.splitDR | WilsonAxioms.lean:225 | The split continuation (B3 repair, design-dimreg §4, approved 2026-12-02)
+P0.d24 | DISFact.DR.radialDRAny_eq | WilsonAxioms.lean:230 | `radialDRAny` is the continuation built from any admissibility data
+P0.d25 | DISFact.DR.merContinuation_eventuallyEq | WilsonAxioms.lean:238 | Identity theorem for `merContinuation`
+P0.d26 | DISFact.DR.merContinuation_zero | WilsonAxioms.lean:263 | The continuation of the zero function vanishes off a discrete set
+P0.d25a | DISFact.DR.merContinuation_eventuallyEq_of_eqOn | WilsonAxioms.lean:276 | Identity theorem for `merContinuation`, general form
+P0.B3a | DISFact.DR.scaleless_split_cancel | WilsonAxioms.lean:305 | Scaleless example of design-dimreg §2(c)
+P0 | DISFact.radialDimReg | WilsonAxioms.lean:356 | The radial-continuation dim-reg functional
+P0c.4 | DISFact.DimReg.WilsonAxioms.scaleless | WilsonAxioms.lean:369 | Scaleless integrals vanish, from the axioms alone
 P0b.1 | DISFact.DR.wilsonGen | WilsonProof.lean:22 | The generator set of `radialDimReg.admissible`
 P0b.2 | DISFact.DR.radialDimReg_admissible_eq | WilsonProof.lean:31 | The admissible class is the span of `wilsonGen`
 P0b.3 | DISFact.DR.translate_rescale_one_zero | WilsonProof.lean:35 | Translating by `0` and rescaling by `1` change nothing
