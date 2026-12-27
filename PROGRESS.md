@@ -9459,8 +9459,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.R16a | `DISFact.PartonicR.one_sub_mul_betaGen` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved |  |
 | G.37.R16 | `DISFact.PartonicR.realC2Coeff_regular` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The real-emission coefficient function is regular |
 | G.37.R17 | `DISFact.PartonicR.realC2Delta_add_two_vertexFormFactor` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | Quark-number sum rule at one loop: real `δ` coefficient = −2 F_V |
-| G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/PartonicValues.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic target |
-| G.38 | `DISFact.partonicPDFValue` | `DISFact/Graphs/PartonicValues.lean` | def | TODO-def | TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target `a` |
+| G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/PartonicValues.lean` | def | def | Regulated value of a DIS cut graph on an on-shell massless partonic target |
+| G.38 | `DISFact.partonicPDFValue` | `DISFact/Graphs/PartonicValues.lean` | def | def | Regulated value of a PDF cut graph for parton `b` in partonic target `a` |
 | G.37.E8 | `DISFact.PartonicEval.disTree_eq` | `DISFact/Graphs/PartonicValues.lean` | theorem | proved |  |
 | G.37.E10 | `DISFact.PartonicEval.pdfTree_eq` | `DISFact/Graphs/PartonicValues.lean` | theorem | proved |  |
 | G.37.E34 | `DISFact.PartonicEval.sumWithResidue` | `DISFact/Graphs/PartonicValues.lean` | def | def |  |
@@ -10017,6 +10017,52 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.T8 | `DISFact.CutGraph.IsDISBase.isRegion_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | `{T}` is a region given a region and the clauses [RG.5a], [RG.5b] |
 | RG.T9 | `DISFact.CutGraph.IsDISBase.exists_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | The target vertex |
 | RG.T10 | `DISFact.CutGraph.IsDISBase.exists_top_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | B32 (g): the top region is target-only, with one parton per side |
+| H2.d5 | `DISFact.CouplingExpansion.coeff_comp_mul_pow` | `DISFact/Renorm/CouplingComposition.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.first_Za` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.square_coeff_two` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.offDiagonal_of_matching` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.factorSeries` | `DISFact/Renorm/CouplingFactors.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.factorSeries_coeff` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa` | `DISFact/Renorm/CouplingFactors.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_linear_pos` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_linear_zero` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_eq_ghostZa` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_eq_qqgZa` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.firstZaQQG` | `DISFact/Renorm/CouplingFlavor.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.firstZaQQG_eq_iff` | `DISFact/Renorm/CouplingFlavor.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.firstZaQQG_eq_zeroFlavor` | `DISFact/Renorm/CouplingFlavor.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.existsUnique_firstZaQQG_iff` | `DISFact/Renorm/CouplingFlavor.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa` | `DISFact/Renorm/CouplingGhost.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.eq_ghostZa_iff` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa_linear` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa_eq_qqgZa_iff` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa_eq_qqgZa_of_vertex_identity` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff` | `DISFact/Renorm/CouplingMatching.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_unique` | `DISFact/Renorm/CouplingMatching.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_diag` | `DISFact/Renorm/CouplingMatching.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_next` | `DISFact/Renorm/CouplingMatching.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower` | `DISFact/Renorm/CouplingPower.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.exists_scalePower_matching` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_diag` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_zero_of_pos` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_of_lt` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_one_two` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_one` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.linear_coeff_pow` | `DISFact/Renorm/CouplingQQG.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_next_QQG` | `DISFact/Renorm/CouplingQQG.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.universal_difference_of_QQG` | `DISFact/Renorm/CouplingQQG.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa` | `DISFact/Renorm/CouplingSeries.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.eq_qqgZa_iff` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa_constant` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.linear_product` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa_linear` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa_matched_next` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.coeff_matching_power` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.coeff_pow_eq_matchedCoeff` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.exists_matching_truncation` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_congr` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_trunc_stable` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.exists_matching_powers` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |
 | H2.d3a | `DISFact.pdfFieldCt` | `DISFact/Renorm/Hypotheses.lean` | def | def | Field counterterm of the PDF operator |
 | H2.d2 | `DISFact.MSbarScheme.disSum` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
@@ -10024,10 +10070,19 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H2.d3b | `DISFact.MSbarScheme.pdfBare_of_ne_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d3c | `DISFact.MSbarScheme.pdfBare_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.couplingPowDiagonal` | `DISFact/Renorm/Hypotheses.lean` | def | def | Leading coefficient of the coupling re-expansion |
-| H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | TODO-def | TODO-def (higher off-diagonal orders). Re-expansion of the coupling |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa_constant` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | def | Re-expansion of the coupling |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow_eq_scalePower` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow_one_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa_linear_quark` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa_linear_ghost` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.exists_couplingPow_matching` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow_same_scale` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.couplingPow_zero_of_pos` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.couplingPow_of_lt` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d4 | `DISFact.MSbarScheme.pdfRenEps` | `DISFact/Renorm/Hypotheses.lean` | def | def | Renormalized PDF at `ε ≠ 0` |
+| H2.d5 | `DISFact.MSbarScheme.pdfRenEps_same_scale` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.pdfRenEps_of_lt_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.pdfRenEps_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2 | `DISFact.MSbarScheme.Valid` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization is valid |
