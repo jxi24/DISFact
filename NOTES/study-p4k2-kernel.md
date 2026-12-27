@@ -252,7 +252,7 @@ Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGra
 
 **Missing for reg.c:**
 1. Existence of a `LoopRoute` for each graph (pattern `exists_ladderRoute`), and `twoCutReal`, `preIntegrandD_real` applied to each graph. For the rung the second part is done (`twoCutReal_ladder`, `preIntegrandD_ladder`).
-2. `hardMat` per graph from `chain5_mat` and the word lemmas, then the traces with `γ⁻/2`. Expected values [P], hand calculation, not checked numerically and not in Lean, independent of `l_T²` (`κ = 2(pp − xP)q⁻`, `α = pp·l⁻`, `σ = pp·q⁻`, `c = Pp/pp`, `tr(p̸ M)`):
+2. `hardMat` per graph from `chain5_mat` and the word lemmas, then the traces with `γ⁻/2`. Values [P], hand calculation, now checked numerically (below), independent of `l_T²` (`κ = 2(pp − xP)q⁻`, `α = pp·l⁻`, `σ = pp·q⁻`, `c = Pp/pp`, `tr(p̸ M)`):
 
 | Graph | metric | momenta | denominators |
 |---|---|---|---|
@@ -261,7 +261,13 @@ Next: the nested term ([reg.g]); then the sum over all one-cut graphs of `disGra
 | interference | `−16(1−ε)[(2σ−κ)(σ−α)+εακ]` | 0 | `D_r D_K` |
 
    Here `D_r = feynmanDenom side (−2 pp l⁻) η`, `D_K = feynmanDenom side κ η`; at the point `(ξ, u)`: `l⁻ = q⁻u`, `κ = 2(ξ−x)Pq⁻`, `pp = ξP`.
-3. `RealForm.pre` and `RealHard` from 2, then `region_limit_eq_kernel` and `exists_limCont_treePdf` with `polyFamily_real`. The normalization against `disOneLoop` has not been checked in `scripts/study_b_region_kernel.py`.
+   **Checked** (`scripts/real_region_traces.py`, all four graphs with both interference cuts): no entry had to be corrected.
+   - Chains, words, line momenta and factors are built from the pairings in `HardKernelReal.lean` by the rules of `chain5_mat`, not from the table.
+   - Explicit gamma matrices in `D = 4, 6, 8, 10`, `l_T ≠ 0` in all `D − 2` directions, random points: traces and denominators agree to 2e-14. Degree ≤ 2 in `d`, so this fixes the `d`-dependence.
+   - Word lemmas at `d = 3.3, 4.7, 5.21, 2.9` with `l_reg² = −ρ²`: agree to 1e-14. `crossMat` agrees with the contraction identities.
+   - Limit `η → 0`, pointwise for `F₂`: `h₀ P⁺` is the numerator behind `disOneLoop` (`realPre (a X + b Y)`) to 2e-13. Integrated: region / (`x disOneLoop.plus ⊗ f⁰`) = 1 to 2e-6 (40 nodes), `ε = −0.3, −0.45`.
+   - Not checked: `F₁`, complex `ε`, finite `η` in the integrals; labelling factor and charge are removed on both sides.
+3. `RealForm.pre` and `RealHard` from 2, then `region_limit_eq_kernel` and `exists_limCont_treePdf` with `polyFamily_real`.
 4. The second interference cut by the mirror; other labellings; antiquarks.
 
 **Nested subtractions** (from the table in `study-b136-definition.md`, section 3; not proved in Lean): the rung also has the regions `{T,x}`, `{T,y}`, `{T,x,y}`, both interference cuts have `{T,x}`, the struck line has no larger region. For the rung and the interference the `T_{T}` value is therefore only the first term.
