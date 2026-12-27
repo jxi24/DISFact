@@ -700,7 +700,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.d3 | `DISFact.HardKernelReal.field_real` | `DISFact/Assembly/HardKernelReal.lean` | theorem | proved |  |
 | P4.h13.d3 | `DISFact.HardKernelReal.vertexColor_real` | `DISFact/Assembly/HardKernelReal.lean` | theorem | proved |  |
 | P4.h13.d4 | `DISFact.HardKernelReal.realAssign` | `DISFact/Assembly/HardKernelReal.lean` | def | def |  |
+| P4.h13.d5a | `DISFact.HardKernelReal.colour_sum_open` | `DISFact/Assembly/HardKernelReal.lean` | theorem | proved |  |
 | P4.h13.d5 | `DISFact.HardKernelReal.colour_sum` | `DISFact/Assembly/HardKernelReal.lean` | theorem | proved |  |
+| P4.h13.d5b | `DISFact.HardKernelReal.colourSum_real` | `DISFact/Assembly/HardKernelReal.lean` | theorem | proved | Colour and spin sum |
 | P4.h13.d6 | `DISFact.HardKernelReal.quarkContraction_real` | `DISFact/Assembly/HardKernelReal.lean` | theorem | proved | Colour and spin contraction |
 | P4.h13.e1 | `DISFact.HardKernelReal.photonSub` | `DISFact/Assembly/HardKernelReal.lean` | def | def |  |
 | P4.h13.e2 | `DISFact.HardKernelReal.gluonTermsD_cut` | `DISFact/Assembly/HardKernelReal.lean` | theorem | proved |  |
@@ -719,9 +721,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.w1 | `DISFact.HardKernelReal.IsPoly` | `DISFact/Assembly/HardKernelRealPair.lean` | def | def |  |
 | P4.h13.w2 | `DISFact.HardKernelReal.poly_eq` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
 | P4.h13.w3 | `DISFact.HardKernelReal.pair_of_isPoly` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
+| P4.h13.w4.all | `DISFact.HardKernelReal.disOneLoop_two_parts_all` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
 | P4.h13.w4 | `DISFact.HardKernelReal.disOneLoop_two_parts` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
+| P4.h13.w5.all | `DISFact.HardKernelReal.isPoly_of_yInt_all` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
 | P4.h13.w5 | `DISFact.HardKernelReal.isPoly_of_yInt` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
 | P4.h13.w6 | `DISFact.HardKernelReal.ne_of_Ioo` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
+| P4.h13.w7.all | `DISFact.HardKernelReal.isPoly_real_all` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
 | P4.h13.w7 | `DISFact.HardKernelReal.isPoly_real` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved |  |
 | P4.h13.w8 | `DISFact.HardKernelReal.sum_pair_oneLoop` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved | [G.37.R14.check] on the representatives |
 | P4.h13.w9 | `DISFact.HardKernelReal.sum_pair_real` | `DISFact/Assembly/HardKernelRealPair.lean` | theorem | proved | [G.37.R14.check] on the representatives |
@@ -754,9 +759,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.k3 | `DISFact.HardKernelReal.realKin_of_point` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.y1 | `DISFact.HardKernelReal.yInt` | `DISFact/Assembly/HardKernelRealValue.lean` | def | def |  |
 | P4.h13.y2 | `DISFact.HardKernelReal.endpointRegAny_yInt` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
+| P4.h13.v1.a | `DISFact.HardKernelReal.photonA` | `DISFact/Assembly/HardKernelRealValue.lean` | def | def |  |
+| P4.h13.v1.b | `DISFact.HardKernelReal.photonB` | `DISFact/Assembly/HardKernelRealValue.lean` | def | def |  |
+| P4.h13.v1.c | `DISFact.HardKernelReal.splitA` | `DISFact/Assembly/HardKernelRealValue.lean` | def | def |  |
+| P4.h13.v1.d | `DISFact.HardKernelReal.splitB` | `DISFact/Assembly/HardKernelRealValue.lean` | def | def |  |
+| P4.h13.v1.e | `DISFact.HardKernelReal.photonA_eq` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
+| P4.h13.v1.f | `DISFact.HardKernelReal.photonB_eq` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
+| P4.h13.v1.g | `DISFact.HardKernelReal.weight_ne_zero` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
+| P4.h13.v1.h | `DISFact.HardKernelReal.photonSplit_frame` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The photon weights |
+| P4.h13.v1.i | `DISFact.HardKernelReal.photonSplit_all` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.v1 | `DISFact.HardKernelReal.photonSplit_F2` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.v2 | `DISFact.HardKernelReal.realNorm` | `DISFact/Assembly/HardKernelRealValue.lean` | def | def |  |
+| P4.h13.v2a.all | `DISFact.HardKernelReal.disOneLoop_two_all` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.v2a | `DISFact.HardKernelReal.disOneLoop_two` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
+| P4.h13.v3.all | `DISFact.HardKernelReal.disOneLoop_plus_all` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The two-particle profile of [G.37.E33] |
 | P4.h13.v3 | `DISFact.HardKernelReal.disOneLoop_plus` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The two-particle profile of [G.37.E33] |
 | P4.h13.v4 | `DISFact.HardKernelReal.legs_of` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.v4 | `DISFact.HardKernelReal.legs_real` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
@@ -765,9 +781,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.r10 | `DISFact.HardKernelReal.insertions_outerLeft` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.r10 | `DISFact.HardKernelReal.insertions_outerRight` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.r10 | `DISFact.HardKernelReal.insertions_struck` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
+| P4.h13.v6.all | `DISFact.HardKernelReal.disOneLoop_ladder_all` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The rung |
 | P4.h13.v6 | `DISFact.HardKernelReal.disOneLoop_ladder` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The rung |
+| P4.h13.v7.all | `DISFact.HardKernelReal.disOneLoop_outerLeft_all` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The interference, gluon from the left target leg |
 | P4.h13.v7 | `DISFact.HardKernelReal.disOneLoop_outerLeft` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The interference, gluon from the left target leg |
+| P4.h13.v8.all | `DISFact.HardKernelReal.disOneLoop_outerRight_all` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The interference, gluon from the right target leg |
 | P4.h13.v8 | `DISFact.HardKernelReal.disOneLoop_outerRight` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The interference, gluon from the right target leg |
+| P4.h13.v9.all | `DISFact.HardKernelReal.disOneLoop_struck_all` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The struck line |
 | P4.h13.v9 | `DISFact.HardKernelReal.disOneLoop_struck` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The struck line |
 | P4.h13.v10 | `DISFact.HardKernelReal.sum_disOneLoop_plus` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The real part of the partonic side equals the kernel |
 | P4.h13.reg.f1 | `DISFact.RegionCt.bornValue` | `DISFact/Assembly/HardKernelRegionCt.lean` | def | def |  |
@@ -823,10 +843,241 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.reg.d14h | `DISFact.RegionLim.mild_inv_Gamma` | `DISFact/Assembly/HardKernelRegionLimReal.lean` | theorem | proved |  |
 | P4.h13.reg.d14i | `DISFact.RegionLim.mild_inv_two` | `DISFact/Assembly/HardKernelRegionLimReal.lean` | theorem | proved |  |
 | P4.h13.reg.d14j | `DISFact.RegionLim.mild_cpow` | `DISFact/Assembly/HardKernelRegionLimReal.lean` | theorem | proved |  |
+| P4.h13.reg.d15.all | `DISFact.RegionLim.mild_profile_all` | `DISFact/Assembly/HardKernelRegionLimReal.lean` | theorem | proved |  |
 | P4.h13.reg.d15 | `DISFact.RegionLim.mild_profile` | `DISFact/Assembly/HardKernelRegionLimReal.lean` | theorem | proved |  |
+| P4.h13.reg.d16.all | `DISFact.RegionLim.polyFamily_real_all` | `DISFact/Assembly/HardKernelRegionLimReal.lean` | theorem | proved | The four real-emission values are kernel families |
 | P4.h13.reg.d16 | `DISFact.RegionLim.polyFamily_real` | `DISFact/Assembly/HardKernelRegionLimReal.lean` | theorem | proved | The four real-emission values are kernel families |
 | P4.h13.reg.d16a | `DISFact.RegionLim.polyFamily_realC2Coeff` | `DISFact/Assembly/HardKernelRegionLimReal.lean` | theorem | proved | The summed real-emission kernel |
 | P4.h13.reg.d17 | `DISFact.RegionLim.exists_limCont_treePdf` | `DISFact/Assembly/HardKernelRegionLimReal.lean` | theorem | proved | The form for the region terms of the real cuts |
+| P4.h13.reg.a.d1 | `DISFact.GE.TwoCutReal` | `DISFact/Assembly/HardKernelRegionReal.lean` | structure | def |  |
+| P4.h13.reg.a.d2 | `DISFact.GE.gluonMinus` | `DISFact/Assembly/HardKernelRegionReal.lean` | def | def |  |
+| P4.h13.reg.a.d3 | `DISFact.GE.realPlus` | `DISFact/Assembly/HardKernelRegionReal.lean` | def | def |  |
+| P4.h13.reg.a.d4 | `DISFact.GE.twoCutRealMom` | `DISFact/Assembly/HardKernelRegionReal.lean` | def | def |  |
+| P4.h13.reg.a.h1 | `DISFact.GE.TwoCutReal.lineMom` | `DISFact/Assembly/HardKernelRegionReal.lean` | theorem | proved |  |
+| P4.h13.reg.a.h2 | `DISFact.GE.TwoCutReal.index` | `DISFact/Assembly/HardKernelRegionReal.lean` | theorem | proved |  |
+| P4.h13.reg.a.h3 | `DISFact.GE.TwoCutReal.hardCut_eq` | `DISFact/Assembly/HardKernelRegionReal.lean` | theorem | proved |  |
+| P4.h13.reg.a.h3a | `DISFact.GE.TwoCutReal.hasLT` | `DISFact/Assembly/HardKernelRegionReal.lean` | theorem | proved |  |
+| P4.h13.reg.a.h3b | `DISFact.GE.TwoCutReal.cutTerm_gluon` | `DISFact/Assembly/HardKernelRegionReal.lean` | theorem | proved |  |
+| P4.h13.reg.a.h4 | `DISFact.GE.TwoCutReal.cutJac_eq` | `DISFact/Assembly/HardKernelRegionReal.lean` | theorem | proved |  |
+| P4.h13.reg.a.h5 | `DISFact.GE.TwoCutReal.assembleD_gluon` | `DISFact/Assembly/HardKernelRegionReal.lean` | theorem | proved |  |
+| P4.h13.reg.a.h6 | `DISFact.GE.TwoCutReal.hardMapBlob_eq` | `DISFact/Assembly/HardKernelRegionReal.lean` | theorem | proved | On-shell hard kinematics [GE.E29k] |
+| P4.h13.reg.a | `DISFact.GE.TwoCutReal.termEvalDBlobAt_eq` | `DISFact/Assembly/HardKernelRegionReal.lean` | theorem | proved | The value [GE.E29l] with two cut lines and the gluon in the hard cut line |
+| P4.h13.reg.c2.h1 | `DISFact.RegionReal.line_target` | `DISFact/Assembly/HardKernelRegionRealChain.lean` | theorem | proved |  |
+| P4.h13.reg.c2.d1 | `DISFact.RegionReal.propFac` | `DISFact/Assembly/HardKernelRegionRealChain.lean` | def | def |  |
+| P4.h13.reg.c2.h2 | `DISFact.RegionReal.line_prop` | `DISFact/Assembly/HardKernelRegionRealChain.lean` | theorem | proved |  |
+| P4.h13.reg.c2.h3 | `DISFact.RegionReal.line_cut` | `DISFact/Assembly/HardKernelRegionRealChain.lean` | theorem | proved |  |
+| P4.h13.reg.c2.d2 | `DISFact.RegionReal.photonAtom` | `DISFact/Assembly/HardKernelRegionRealChain.lean` | def | def |  |
+| P4.h13.reg.c2.h4 | `DISFact.RegionReal.vertex_current` | `DISFact/Assembly/HardKernelRegionRealChain.lean` | theorem | proved |  |
+| P4.h13.reg.c2.h5 | `DISFact.RegionReal.vertex_qqg` | `DISFact/Assembly/HardKernelRegionRealChain.lean` | theorem | proved |  |
+| P4.h13.reg.c2.d3 | `DISFact.RegionReal.lineAtom` | `DISFact/Assembly/HardKernelRegionRealChain.lean` | def | def |  |
+| P4.h13.reg.c2.a | `DISFact.RegionReal.chain5_mat` | `DISFact/Assembly/HardKernelRegionRealChain.lean` | theorem | proved | The matrix of the hard line |
+| P4.h13.reg.b.h1 | `DISFact.RegionReal.treeDom_le_one` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | theorem | proved |  |
+| P4.h13.reg.b.h2 | `DISFact.RegionReal.continuousOn_of_holder` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | theorem | proved |  |
+| P4.h13.reg.b.h3 | `DISFact.RegionReal.realDens_of_holder` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | theorem | proved |  |
+| P4.h13.reg.b.h4 | `DISFact.RegionReal.RealHard.const_mul` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | theorem | proved |  |
+| P4.h13.reg.b.d13 | `DISFact.RegionReal.RealForm` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | structure | def |  |
+| P4.h13.reg.b.d14 | `DISFact.RegionReal.loopNorm` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | def | def |  |
+| P4.h13.reg.b.i1 | `DISFact.RegionReal.RealForm.termEvalDBlobAt_eq` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | theorem | proved |  |
+| P4.h13.reg.b.i2 | `DISFact.RegionReal.RealForm.hardValueOne_eq` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | theorem | proved |  |
+| P4.h13.reg.b.i3 | `DISFact.RegionReal.RealForm.tendsto_integral_hardValueOne` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | theorem | proved | The limit `η → 0⁺` of the outer integral |
+| P4.h13.reg.b.i | `DISFact.RegionReal.RealForm.termEvalDBare_eq` | `DISFact/Assembly/HardKernelRegionRealForm.lean` | theorem | proved | The bare value [GE.E30] near `ε = 0` |
+| P4.h13.reg.c11.d1 | `DISFact.RegionReal.LineCo` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | def | def |  |
+| P4.h13.reg.c11.a1 | `DISFact.RegionReal.struckG_oneGluonChain` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved |  |
+| P4.h13.reg.c11.a2 | `DISFact.RegionReal.lines_struck` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved |  |
+| P4.h13.reg.c11.a3 | `DISFact.RegionReal.twoCutReal_struck` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved | Two-cut data [P4.h13.reg.a.d1] |
+| P4.h13.reg.c11.a4 | `DISFact.RegionReal.preIntegrandD_struck` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved | The pre-integrand of `T_{T} Γ` |
+| P4.h13.reg.c11.b1 | `DISFact.RegionReal.outerLeftG_oneGluonChain` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved |  |
+| P4.h13.reg.c11.b2 | `DISFact.RegionReal.lines_outerLeft` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved |  |
+| P4.h13.reg.c11.b3 | `DISFact.RegionReal.twoCutReal_outerLeft` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved | Two-cut data [P4.h13.reg.a.d1] |
+| P4.h13.reg.c11.b4 | `DISFact.RegionReal.preIntegrandD_outerLeft` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved | The pre-integrand of `T_{T} Γ` |
+| P4.h13.reg.c11.c1 | `DISFact.RegionReal.outerRightG_oneGluonChain` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved |  |
+| P4.h13.reg.c11.c2 | `DISFact.RegionReal.lines_outerRight` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved |  |
+| P4.h13.reg.c11.c3 | `DISFact.RegionReal.twoCutReal_outerRight` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved | Two-cut data [P4.h13.reg.a.d1] |
+| P4.h13.reg.c11.c4 | `DISFact.RegionReal.preIntegrandD_outerRight` | `DISFact/Assembly/HardKernelRegionRealGraphs.lean` | theorem | proved | The pre-integrand of `T_{T} Γ` |
+| P4.h13.reg.b.d9 | `DISFact.RegionReal.regionInnerSplit` | `DISFact/Assembly/HardKernelRegionRealJump.lean` | def | def |  |
+| P4.h13.reg.b.n | `DISFact.RegionReal.region_eq_zero_of_jump` | `DISFact/Assembly/HardKernelRegionRealJump.lean` | theorem | proved | The region term is `0` for a density that jumps at `ξ = 1` |
+| P4.h13.reg.b.n3 | `DISFact.RegionReal.spacelike_density_plus` | `DISFact/Assembly/HardKernelRegionRealJump.lean` | theorem | proved |  |
+| P4.h13.reg.b.n4 | `DISFact.RegionReal.spacelike_density_zero` | `DISFact/Assembly/HardKernelRegionRealJump.lean` | theorem | proved |  |
+| P4.h13.reg.b.n5 | `DISFact.RegionReal.region_eq_zero_of_const` | `DISFact/Assembly/HardKernelRegionRealJump.lean` | theorem | proved |  |
+| P4.h13.reg.b.n6 | `DISFact.RegionReal.region_spacelike_eq_zero` | `DISFact/Assembly/HardKernelRegionRealJump.lean` | theorem | proved | The region term is `0` for the witness |
+| P4.h13.reg.c4.a | `DISFact.RegionReal.twoCutReal_ladder` | `DISFact/Assembly/HardKernelRegionRealLadder.lean` | theorem | proved | Two-cut data [P4.h13.reg.a.d1] |
+| P4.h13.reg.c4.b | `DISFact.RegionReal.preIntegrandD_ladder` | `DISFact/Assembly/HardKernelRegionRealLadder.lean` | theorem | proved | The pre-integrand of `T_{T} Γ` |
+| P4.h13.reg.b.d7 | `DISFact.RegionReal.RealHard` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | structure | def |  |
+| P4.h13.reg.b.d8 | `DISFact.RegionReal.RealDens` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | structure | def |  |
+| P4.h13.reg.b.d10 | `DISFact.RegionReal.regionInner` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | def | def |  |
+| P4.h13.reg.b.d11 | `DISFact.RegionReal.regionConst` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | def | def |  |
+| P4.h13.reg.b.d12 | `DISFact.RegionReal.uInt` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | def | def |  |
+| P4.h13.reg.b.e1 | `DISFact.RegionReal.regionF_of_nonpos` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved |  |
+| P4.h13.reg.b.e2 | `DISFact.RegionReal.regulated_eq` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved |  |
+| P4.h13.reg.b.e3 | `DISFact.RegionReal.regionInner_eq` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved |  |
+| P4.h13.reg.b.e4 | `DISFact.RegionReal.uMaj` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | def | def |  |
+| P4.h13.reg.b.e5 | `DISFact.RegionReal.integrable_uMaj` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved |  |
+| P4.h13.reg.b.e6 | `DISFact.RegionReal.norm_uInt_le` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved |  |
+| P4.h13.reg.b.e7 | `DISFact.RegionReal.stronglyMeasurable_uInt` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved |  |
+| P4.h13.reg.b.e | `DISFact.RegionReal.integral_regionInner` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved | Fubini with the target momentum |
+| P4.h13.reg.b.f | `DISFact.RegionReal.tendsto_integral_regionInner` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved | The limit `η → 0⁺` of the region term |
+| P4.h13.reg.b.g1 | `integral_ratio` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved |  |
+| P4.h13.reg.b.g2 | `uIntegral_eq_yInt` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved |  |
+| P4.h13.reg.b.g | `region_limit_eq_kernel` | `DISFact/Assembly/HardKernelRegionRealLimit.lean` | theorem | proved | The limit value as a kernel in `z` |
+| P4.h13.reg.c8.d1 | `DISFact.RegionReal.hardVec` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | def | def |  |
+| P4.h13.reg.c8.h1 | `DISFact.RegionReal.dot_hardVec` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | theorem | proved |  |
+| P4.h13.reg.c8.a | `DISFact.RegionReal.LoopRoute.hardLine` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | theorem | proved | The momentum of a hard line |
+| P4.h13.reg.c8.d2 | `DISFact.RegionReal.HardKin` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | structure | def |  |
+| P4.h13.reg.c8.d3 | `DISFact.RegionReal.redH` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | def | def |  |
+| P4.h13.reg.c8.d4 | `DISFact.RegionReal.redC` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | def | def |  |
+| P4.h13.reg.c8.b | `DISFact.RegionReal.realForm_of_trace` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | theorem | proved | The real-emission form |
+| P4.h13.reg.c8.h2 | `DISFact.RegionReal.norm_feynmanDenom` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | theorem | proved |  |
+| P4.h13.reg.c8.h3 | `DISFact.RegionReal.kin_point` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | theorem | proved |  |
+| P4.h13.reg.c8.h5 | `DISFact.RegionReal.tendsto_div_feynmanDenom` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | theorem | proved |  |
+| P4.h13.reg.c8.c | `DISFact.RegionReal.realHard_red` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | theorem | proved | The conditions [P4.h13.reg.b.d7] |
+| P4.h13.reg.c8.h4 | `DISFact.RegionReal.redH_zero` | `DISFact/Assembly/HardKernelRegionRealLine.lean` | theorem | proved |  |
+| P4.h13.reg.c3.d1 | `DISFact.RegionReal.LoopRoute` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | structure | def |  |
+| P4.h13.reg.c3.d2 | `DISFact.RegionReal.realT0` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | abbrev | def |  |
+| P4.h13.reg.c3.h1 | `DISFact.RegionReal.kind_target` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.h2 | `DISFact.RegionReal.vtx_zero` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.h3 | `DISFact.RegionReal.LoopRoute.one` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.h4 | `DISFact.RegionReal.LoopRoute.inflow` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.a | `DISFact.RegionReal.LoopRoute.mom` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.b | `DISFact.RegionReal.LoopRoute.lt` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.c | `DISFact.RegionReal.LoopRoute.leg` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.h5 | `DISFact.RegionReal.LoopRoute.field_ne` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.h6 | `DISFact.RegionReal.LoopRoute.shape` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.d | `DISFact.RegionReal.LoopRoute.twoCutReal` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved | The two-cut data [P4.h13.reg.a.d1] |
+| P4.h13.reg.c3.d3 | `DISFact.RegionReal.hardMat` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | def | def |  |
+| P4.h13.reg.c3.e | `DISFact.RegionReal.sum_target` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved | The target sum |
+| P4.h13.reg.c3.h7 | `DISFact.RegionReal.sum_outer` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved |  |
+| P4.h13.reg.c3.f | `DISFact.RegionReal.preIntegrandD_real` | `DISFact/Assembly/HardKernelRegionRealPre.lean` | theorem | proved | The pre-integrand of the region term |
+| P4.h13.reg.b.d1 | `DISFact.DR.isoInt` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | def | def |  |
+| P4.h13.reg.b.n1 | `DISFact.DR.radialDRAny_of_eqOn_zero` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved |  |
+| P4.h13.reg.b.n2 | `DISFact.DR.splitDR_iso_of_jump` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved | A jump at the end of the support makes the regulated value `0` |
+| P4.h13.reg.b.a1 | `DISFact.DR.integrableOn_cpow_mul_of_support` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved |  |
+| P4.h13.reg.b.a2 | `DISFact.DR.integral_sq_subst` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved |  |
+| P4.h13.reg.b.a2i | `DISFact.DR.integrableOn_sq_subst` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved |  |
+| P4.h13.reg.b.a3 | `DISFact.DR.integral_shift_cpow` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved |  |
+| P4.h13.reg.b.a4 | `DISFact.DR.isoValue` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | def | def |  |
+| P4.h13.reg.b.a5 | `DISFact.DR.transverseDR_iso` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved |  |
+| P4.h13.reg.b.a6 | `DISFact.DR.integral_transverseDR_iso` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved |  |
+| P4.h13.reg.b.a8 | `DISFact.DR.lebesgueDR_iso` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved | The convergent transverse integral [P0.d43] of `F(l_T²)` |
+| P4.h13.reg.b.a7 | `DISFact.DR.analyticAt_isoValue` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved |  |
+| P4.h13.reg.b.a | `DISFact.DR.splitDR_iso` | `DISFact/Assembly/HardKernelRegionRealRadial.lean` | theorem | proved | The split continuation of `F(l_T²)` |
+| P4.h13.reg.c9.d1 | `DISFact.RegionReal.UnionIn` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | def | def |  |
+| P4.h13.reg.c9.h1 | `DISFact.RegionReal.unionIn_shape` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c9.h2 | `DISFact.RegionReal.unionIn_real` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c9.d2 | `DISFact.RegionReal.growSet` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | def | def |  |
+| P4.h13.reg.c9.h3 | `DISFact.RegionReal.reach_growSet` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c9.h4 | `DISFact.RegionReal.photon_real` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c9.a | `DISFact.RegionReal.exists_loopRoute` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved | Every routing [GE.7] of a labelling of `realG` is a `LoopRoute` |
+| P4.h13.reg.c9.h5 | `DISFact.RegionReal.not_mem_union` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved |  |
+| P4.h13.reg.c7.a | `DISFact.RegionReal.exists_loopRoute_ladder` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved | The rung |
+| P4.h13.reg.c9.b | `DISFact.RegionReal.exists_loopRoute_struck` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved | The struck line |
+| P4.h13.reg.c9.c | `DISFact.RegionReal.exists_loopRoute_outerLeft` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved | The interference, gluon from the left target leg |
+| P4.h13.reg.c9.d | `DISFact.RegionReal.exists_loopRoute_outerRight` | `DISFact/Assembly/HardKernelRegionRealRoute.lean` | theorem | proved | The interference, gluon from the right target leg |
+| P4.h13.reg.c7.h2 | `DISFact.RegionReal.ladderG_oneGluonChain` | `DISFact/Assembly/HardKernelRegionRealRungClass.lean` | theorem | proved |  |
+| P4.h13.reg.c7.c | `DISFact.RegionReal.rungH_zero` | `DISFact/Assembly/HardKernelRegionRealRungClass.lean` | theorem | proved | The limit value of the hard factor |
+| P4.h13.reg.c7.d | `DISFact.RegionReal.termEvalDBare_rung` | `DISFact/Assembly/HardKernelRegionRealRungClass.lean` | theorem | proved | The bare value [GE.E30] of a term with the hard factor of the rung |
+| P4.h13.reg.c.ladder.all | `DISFact.RegionReal.evalD_ladder_relabel_all` | `DISFact/Assembly/HardKernelRegionRealRungClass.lean` | theorem | proved | The region term `T_{T} Γ` of the rung |
+| P4.h13.reg.c.ladder | `DISFact.RegionReal.evalD_ladder_relabel` | `DISFact/Assembly/HardKernelRegionRealRungClass.lean` | theorem | proved | The region term `T_{T} Γ` of the rung |
+| P4.h13.reg.c.ladder.F1 | `DISFact.RegionReal.evalD_ladder_relabel_F1` | `DISFact/Assembly/HardKernelRegionRealRungClass.lean` | theorem | proved | The region term `T_{T} Γ` of the rung |
+| P4.h13.reg.c.sum | `DISFact.RegionReal.sum_targetTermD_ladder` | `DISFact/Assembly/HardKernelRegionRealRungClass.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c.ladder.sum.F1 | `DISFact.RegionReal.sum_targetTermD_ladder_F1` | `DISFact/Assembly/HardKernelRegionRealRungClass.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c5.h1 | `DISFact.RegionReal.trace_two` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c5.d1 | `DISFact.RegionReal.rungWord` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | def | def |  |
+| P4.h13.reg.c5.d2 | `DISFact.RegionReal.rungWordP` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | def | def |  |
+| P4.h13.reg.c5.a | `DISFact.RegionReal.trace_rungWord` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c5.b | `DISFact.RegionReal.trace_rungWordP` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c5.h2 | `DISFact.RegionReal.rung_factor` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c5.c | `DISFact.RegionReal.hardMat_rung` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | theorem | proved | The matrices of the hard line of the rung |
+| P4.h13.reg.c5.d3 | `DISFact.RegionReal.rungG1` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | def | def |  |
+| P4.h13.reg.c5.d4 | `DISFact.RegionReal.rungG2` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | def | def |  |
+| P4.h13.reg.c5.d5 | `DISFact.RegionReal.rungH` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | def | def |  |
+| P4.h13.reg.c5.h3 | `DISFact.RegionReal.rungG_at` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c5.h4 | `DISFact.RegionReal.rungG_zero` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c5.d | `DISFact.RegionReal.realHard_rung` | `DISFact/Assembly/HardKernelRegionRealRungTrace.lean` | theorem | proved | The conditions [P4.h13.reg.b.d7] |
+| P4.h13.reg.c6.h1 | `DISFact.RegionReal.rung_kin` | `DISFact/Assembly/HardKernelRegionRealRungValue.lean` | theorem | proved |  |
+| P4.h13.reg.c6.h2 | `DISFact.RegionReal.cvec_plus` | `DISFact/Assembly/HardKernelRegionRealRungValue.lean` | theorem | proved |  |
+| P4.h13.reg.c6.d1 | `DISFact.RegionReal.rungC1` | `DISFact/Assembly/HardKernelRegionRealRungValue.lean` | def | def |  |
+| P4.h13.reg.c6.d2 | `DISFact.RegionReal.rungC2` | `DISFact/Assembly/HardKernelRegionRealRungValue.lean` | def | def |  |
+| P4.h13.reg.c6.a | `DISFact.RegionReal.realForm_ladder` | `DISFact/Assembly/HardKernelRegionRealRungValue.lean` | theorem | proved | The region term `T_{T} Γ` of the rung is of real-emission form |
+| P4.h13.reg.c13.h1 | `DISFact.RegionReal.den_point` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c13.h2 | `DISFact.RegionReal.continuous_den` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c13.h3 | `DISFact.RegionReal.numS_bound` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c13.h4 | `DISFact.RegionReal.numO_bound` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c13.a | `DISFact.RegionReal.redH_struck` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The limit value of the hard factor of the struck line |
+| P4.h13.reg.c13.b | `DISFact.RegionReal.redH_outer` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The limit value of the hard factor of the interference |
+| P4.h13.reg.c13.h5 | `DISFact.RegionReal.redC_mul` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved |  |
+| P4.h13.reg.c.struck.all | `DISFact.RegionReal.evalD_struck_relabel_all` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The region term `T_{T} Γ` of the struck line |
+| P4.h13.reg.c.struck | `DISFact.RegionReal.evalD_struck_relabel` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The region term `T_{T} Γ` of the struck line |
+| P4.h13.reg.c.struck.F1 | `DISFact.RegionReal.evalD_struck_relabel_F1` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The region term `T_{T} Γ` of the struck line |
+| P4.h13.reg.c.struck.sum | `DISFact.RegionReal.sum_targetTermD_struck` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c.struck.sum.F1 | `DISFact.RegionReal.sum_targetTermD_struck_F1` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c.outerLeft.all | `DISFact.RegionReal.evalD_outerLeft_relabel_all` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The region term `T_{T} Γ` of the interference, gluon from the left target leg |
+| P4.h13.reg.c.outerLeft | `DISFact.RegionReal.evalD_outerLeft_relabel` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The region term `T_{T} Γ` of the interference, gluon from the left target leg |
+| P4.h13.reg.c.outerLeft.F1 | `DISFact.RegionReal.evalD_outerLeft_relabel_F1` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The region term `T_{T} Γ` of the interference, gluon from the left target leg |
+| P4.h13.reg.c.outerLeft.sum | `DISFact.RegionReal.sum_targetTermD_outerLeft` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c.outerLeft.sum.F1 | `DISFact.RegionReal.sum_targetTermD_outerLeft_F1` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c.outerRight.all | `DISFact.RegionReal.evalD_outerRight_relabel_all` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The region term `T_{T} Γ` of the interference, gluon from the right target leg |
+| P4.h13.reg.c.outerRight | `DISFact.RegionReal.evalD_outerRight_relabel` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The region term `T_{T} Γ` of the interference, gluon from the right target leg |
+| P4.h13.reg.c.outerRight.F1 | `DISFact.RegionReal.evalD_outerRight_relabel_F1` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The region term `T_{T} Γ` of the interference, gluon from the right target leg |
+| P4.h13.reg.c.outerRight.sum | `DISFact.RegionReal.sum_targetTermD_outerRight` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c.outerRight.sum.F1 | `DISFact.RegionReal.sum_targetTermD_outerRight_F1` | `DISFact/Assembly/HardKernelRegionRealTerms.lean` | theorem | proved | The class sum |
+| P4.h13.reg.c12.d1 | `DISFact.RegionReal.wordMat` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | def | def |  |
+| P4.h13.reg.c12.d2 | `DISFact.RegionReal.denK` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | def | def |  |
+| P4.h13.reg.c12.d3 | `DISFact.RegionReal.denR` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | def | def |  |
+| P4.h13.reg.c12.d4 | `DISFact.RegionReal.numS` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | def | def |  |
+| P4.h13.reg.c12.d5 | `DISFact.RegionReal.numO` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | def | def |  |
+| P4.h13.reg.c12.h1 | `DISFact.RegionReal.line_factor` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c12.h2 | `DISFact.RegionReal.trace_half` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c12.h3 | `DISFact.RegionReal.trace_nestMat` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c12.h4 | `DISFact.RegionReal.trace_crossMat` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c12.h5 | `DISFact.RegionReal.trace_left_P` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c12.h6 | `DISFact.RegionReal.trace_right_P` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c12.h7 | `DISFact.RegionReal.sq_K` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c12.h8 | `DISFact.RegionReal.sq_r` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved |  |
+| P4.h13.reg.c12.a1 | `DISFact.RegionReal.trace_struck` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved | The two traces |
+| P4.h13.reg.c12.b1 | `DISFact.RegionReal.trace_outerLeft` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved | The two traces |
+| P4.h13.reg.c12.c1 | `DISFact.RegionReal.trace_outerRight` | `DISFact/Assembly/HardKernelRegionRealTrace.lean` | theorem | proved | The two traces |
+| P4.h13.reg.c7.h4 | `DISFact.RegionReal.eq_pair_of_perm` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved |  |
+| P4.h13.reg.c7.h4a | `DISFact.RegionReal.eq_pair_of_mem` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved |  |
+| P4.h13.reg.c7.b1 | `DISFact.RegionReal.TwoCutReal.of_unrelabel` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved |  |
+| P4.h13.reg.c7.b2 | `DISFact.RegionReal.RealForm.of_unrelabel` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved |  |
+| P4.h13.reg.c7.h5 | `DISFact.RegionReal.exists_holderDensity_quark` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved |  |
+| P4.h13.reg.c7.h6 | `DISFact.RegionReal.treeQuarkDensity_support` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved |  |
+| P4.h13.reg.c10.h1 | `DISFact.RegionReal.one_sub_ne_zero_of_norm` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved |  |
+| P4.h13.reg.c7.h8 | `DISFact.RegionReal.yInt_mul` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved |  |
+| P4.h13.reg.c10.a | `DISFact.RegionReal.termEvalDBare_real` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved | The bare value [GE.E30] of a term of real-emission form |
+| P4.h13.reg.c10.b | `DISFact.RegionReal.exists_form_relabel` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved | The region term `T_{T} Γ` on a labelling |
+| P4.h13.reg.c10.c | `DISFact.RegionReal.sum_targetTermD_of_relabel` | `DISFact/Assembly/HardKernelRegionRealValue.lean` | theorem | proved | The class sum |
+| P4.h13.reg.b.c1 | `DISFact.RegionReal.integral_scale_fubini` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.d2 | `DISFact.RegionReal.regionF` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | def | def |  |
+| P4.h13.reg.b.d3 | `DISFact.RegionReal.lpOf` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | def | def |  |
+| P4.h13.reg.b.d4 | `DISFact.RegionReal.ttOf` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | def | def |  |
+| P4.h13.reg.b.d5 | `DISFact.RegionReal.hardAt` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | def | def |  |
+| P4.h13.reg.b.c2 | `DISFact.RegionReal.kin_at` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.c3 | `DISFact.RegionReal.frac_of_lp` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.c4 | `DISFact.RegionReal.regionF_eq_zero` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.c5 | `DISFact.RegionReal.norm_regionF_le` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.d6 | `DISFact.RegionReal.hardMaj` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | def | def |  |
+| P4.h13.reg.b.c6 | `DISFact.RegionReal.integrable_hardMaj` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.c7 | `DISFact.RegionReal.norm_hardAt_le` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.c8 | `DISFact.RegionReal.measurable_regionF` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.c8a | `DISFact.RegionReal.measurable_hardAt` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.c8b | `DISFact.RegionReal.measurable_scaled` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.c9 | `DISFact.RegionReal.scaled_eq` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved |  |
+| P4.h13.reg.b.c | `DISFact.RegionReal.integral_region` | `DISFact/Assembly/HardKernelRegionRealVars.lean` | theorem | proved | The change of variables |
+| P4.h13.reg.c1.d1 | `DISFact.RegionReal.rawMat` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | def | def |  |
+| P4.h13.reg.c1.h1 | `DISFact.RegionReal.eval_toWord_append` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
+| P4.h13.reg.c1.h2 | `DISFact.RegionReal.rawMat_append` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
+| P4.h13.reg.c1.h3a | `DISFact.RegionReal.flatMatD_words_of_ne` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved | [GE.E24g] is additive over words |
+| P4.h13.reg.c1.h3 | `DISFact.RegionReal.flatMatD_words` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
+| P4.h13.reg.c1.h4 | `DISFact.RegionReal.rawMat_odd` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
+| P4.h13.reg.c1.d2 | `DISFact.RegionReal.nestMat` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | def | def |  |
+| P4.h13.reg.c1.a | `DISFact.RegionReal.rawMat_nested` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
+| P4.h13.reg.c1.b | `DISFact.RegionReal.rawMat_nested_lT` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
+| P4.h13.reg.c1.c | `DISFact.RegionReal.rawMat_crossed` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
+| P4.h13.reg.c1.d3 | `DISFact.RegionReal.rungMat` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | def | def |  |
+| P4.h13.reg.c1.h5 | `DISFact.RegionReal.gamma_lc_sandwich_two` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
+| P4.h13.reg.c1.d | `DISFact.RegionReal.rawMat_rung` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
+| P4.h13.reg.c1.e | `DISFact.RegionReal.rawMat_momenta` | `DISFact/Assembly/HardKernelRegionRealWord.lean` | theorem | proved |  |
 | P4.h13.l1 | `DISFact.HardKernelReal.setLab` | `DISFact/Assembly/HardKernelRelabel.lean` | def | def |  |
 | P4.h13.l1 | `DISFact.HardKernelReal.relab` | `DISFact/Assembly/HardKernelRelabel.lean` | def | def |  |
 | P4.h13.l2 | `DISFact.HardKernelReal.map_fmul` | `DISFact/Assembly/HardKernelRelabel.lean` | theorem | proved |  |
@@ -9459,8 +9710,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.R16a | `DISFact.PartonicR.one_sub_mul_betaGen` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved |  |
 | G.37.R16 | `DISFact.PartonicR.realC2Coeff_regular` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The real-emission coefficient function is regular |
 | G.37.R17 | `DISFact.PartonicR.realC2Delta_add_two_vertexFormFactor` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | Quark-number sum rule at one loop: real `δ` coefficient = −2 F_V |
-| G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/PartonicValues.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic target |
-| G.38 | `DISFact.partonicPDFValue` | `DISFact/Graphs/PartonicValues.lean` | def | TODO-def | TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target `a` |
+| G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/PartonicValues.lean` | def | def | Regulated value of a DIS cut graph on an on-shell massless partonic target |
+| G.38 | `DISFact.partonicPDFValue` | `DISFact/Graphs/PartonicValues.lean` | def | def | Regulated value of a PDF cut graph for parton `b` in partonic target `a` |
 | G.37.E8 | `DISFact.PartonicEval.disTree_eq` | `DISFact/Graphs/PartonicValues.lean` | theorem | proved |  |
 | G.37.E10 | `DISFact.PartonicEval.pdfTree_eq` | `DISFact/Graphs/PartonicValues.lean` | theorem | proved |  |
 | G.37.E34 | `DISFact.PartonicEval.sumWithResidue` | `DISFact/Graphs/PartonicValues.lean` | def | def |  |
@@ -10017,6 +10268,52 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.T8 | `DISFact.CutGraph.IsDISBase.isRegion_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | `{T}` is a region given a region and the clauses [RG.5a], [RG.5b] |
 | RG.T9 | `DISFact.CutGraph.IsDISBase.exists_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | The target vertex |
 | RG.T10 | `DISFact.CutGraph.IsDISBase.exists_top_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | B32 (g): the top region is target-only, with one parton per side |
+| H2.d5 | `DISFact.CouplingExpansion.coeff_comp_mul_pow` | `DISFact/Renorm/CouplingComposition.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.first_Za` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.square_coeff_two` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.offDiagonal_of_matching` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.factorSeries` | `DISFact/Renorm/CouplingFactors.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.factorSeries_coeff` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa` | `DISFact/Renorm/CouplingFactors.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_linear_pos` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_linear_zero` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_eq_ghostZa` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_eq_qqgZa` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.firstZaQQG` | `DISFact/Renorm/CouplingFlavor.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.firstZaQQG_eq_iff` | `DISFact/Renorm/CouplingFlavor.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.firstZaQQG_eq_zeroFlavor` | `DISFact/Renorm/CouplingFlavor.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.existsUnique_firstZaQQG_iff` | `DISFact/Renorm/CouplingFlavor.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa` | `DISFact/Renorm/CouplingGhost.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.eq_ghostZa_iff` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa_linear` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa_eq_qqgZa_iff` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa_eq_qqgZa_of_vertex_identity` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff` | `DISFact/Renorm/CouplingMatching.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_unique` | `DISFact/Renorm/CouplingMatching.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_diag` | `DISFact/Renorm/CouplingMatching.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_next` | `DISFact/Renorm/CouplingMatching.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower` | `DISFact/Renorm/CouplingPower.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.exists_scalePower_matching` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_diag` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_zero_of_pos` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_of_lt` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_one_two` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_one` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.linear_coeff_pow` | `DISFact/Renorm/CouplingQQG.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_next_QQG` | `DISFact/Renorm/CouplingQQG.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.universal_difference_of_QQG` | `DISFact/Renorm/CouplingQQG.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa` | `DISFact/Renorm/CouplingSeries.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.eq_qqgZa_iff` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa_constant` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.linear_product` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa_linear` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa_matched_next` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.coeff_matching_power` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.coeff_pow_eq_matchedCoeff` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.exists_matching_truncation` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_congr` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_trunc_stable` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.exists_matching_powers` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |
 | H2.d3a | `DISFact.pdfFieldCt` | `DISFact/Renorm/Hypotheses.lean` | def | def | Field counterterm of the PDF operator |
 | H2.d2 | `DISFact.MSbarScheme.disSum` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
@@ -10024,10 +10321,19 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H2.d3b | `DISFact.MSbarScheme.pdfBare_of_ne_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d3c | `DISFact.MSbarScheme.pdfBare_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.couplingPowDiagonal` | `DISFact/Renorm/Hypotheses.lean` | def | def | Leading coefficient of the coupling re-expansion |
-| H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | TODO-def | TODO-def (higher off-diagonal orders). Re-expansion of the coupling |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa_constant` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | def | Re-expansion of the coupling |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow_eq_scalePower` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow_one_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa_linear_quark` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa_linear_ghost` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.exists_couplingPow_matching` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow_same_scale` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.couplingPow_zero_of_pos` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.couplingPow_of_lt` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d4 | `DISFact.MSbarScheme.pdfRenEps` | `DISFact/Renorm/Hypotheses.lean` | def | def | Renormalized PDF at `ε ≠ 0` |
+| H2.d5 | `DISFact.MSbarScheme.pdfRenEps_same_scale` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.pdfRenEps_of_lt_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.pdfRenEps_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2 | `DISFact.MSbarScheme.Valid` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization is valid |
