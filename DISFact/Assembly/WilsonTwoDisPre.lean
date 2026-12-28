@@ -21,7 +21,7 @@ theorem closedFermionLoops_wilD (f : Fin nf) (anti sx sy : Bool) : closedFermion
   have hacyclic : ∀ h : Fin (wilD f anti sx sy).g.nH, h ∉ walkQuark (wilD f anti sx sy).g.nH h := by
     cases anti <;> intro h <;> fin_cases h <;> simp (config := {decide := true})
       [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter, FieldKind.dual]
-  exact closedFermionLoops_eq_zero_of_oneWay (a := anti) hacyclic (by cases anti <;> rfl)
+  exact closedFermionLoops_eq_zero_of_oneWay (a := anti) hacyclic (by cases sx <;> cases sy <;> cases anti <;> rfl)
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h12.b.f2]** Pair-projected pre-integrand [GE.E26d] of `wilD` on its quark flow. -/
