@@ -78,3 +78,4 @@ Not multiplied out in the scripts: colour, labelling factors, common measure fac
 ## 4. After [P5.1]
 - [P5.V]: witness route of study C, section 6. Start with V0, V2, V4.
 - [R.15c]: only if dropping `dimReg` from H5 is a goal. [R.15c.1] and [R.15c.4] need the power-growth condition of B77; [R.15c.3] is not usable now (B135).
+- Beyond one loop (project lead, 2026-12-28): roadmap #307, shared infrastructure for Drell–Yan #308. Now only audits and paper studies: A02, B01, SF01, G01 (B170), SF08 (#316), target identities (#321). A01 on hold; issues with the label `parked` wait.
