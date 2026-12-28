@@ -4741,9 +4741,10 @@ def openChainG (t : Term Γ) : Option (List (Fin Γ.g.nH)) :=
       then some hs else none
 
 /-- **[GE.E24g2] Lorentz part of a three-gluon vertex** `v` (B85 (A)): the UFO `GC_10 · VVV1` of
-`V_36` (its colour `f(1,2,3)` is in [GE.E25] through [N.R3c]; `GC_10 = −g_s` is real, so the same on
-both sides of the cut, [N.R3a]), `g_s = 4π`, `e = 1` (Q-G5, as [GE.E9]); slots in the order
-`slotKinds`, slot vectors `xs` except `y` at the half-edge `hc`, momenta of the vertex's half-edges
+`V_36` (its colour `f(1,2,3)` is in [GE.E25] through [N.R3c]). Right of the cut, old → new (B148
+(A), project lead 2026-12-27): the same as left, since `GC_10 = −g_s` is real → with the factor `−1` of
+[N.R3], since `VVV1` is odd in the momenta. `g_s = 4π`, `e = 1` (Q-G5, as [GE.E9]); slots in the
+order `slotKinds`, slot vectors `xs` except `y` at the half-edge `hc`, momenta of the vertex's half-edges
 as in [GE.E9]. -/
 noncomputable def gggLorentzD (t : Term Γ) (H : HardSplit Γ) (v : Fin Γ.g.nV)
     (xs : Fin Γ.g.nH → (Fin 4 → ℂ)) (hc : Fin Γ.g.nH) (y : Fin 4 → ℂ) : ℂ :=
@@ -4754,7 +4755,8 @@ noncomputable def gggLorentzD (t : Term Γ) (H : HardSplit Γ) (v : Fin Γ.g.nV)
   let p : Fin 3 → (Fin 4 → ℂ) := fun i => match he (i : ℕ) with
     | some h => cvec (t.vertexMom h H.loops)
     | none => 0
-  Model.SM.GC_10 (4 * Real.pi) 1 * Model.SM.VVV1 DiracModel4.g x p
+  (if Γ.side v then 1 else -1 : ℂ) * Model.SM.GC_10 (4 * Real.pi) 1 *
+    Model.SM.VVV1 DiracModel4.g x p
 
 /-- **[GE.E24g2]** The vector `∑ c v` of a flat line of single slashed vectors `∑ c v̸` (other words
 contribute `0`). -/
