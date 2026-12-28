@@ -261,7 +261,11 @@ import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.FactorizeRemainder
 import DISFact.Assembly.GluonTreePdf
+import DISFact.Assembly.HardKernelAntiChain
+import DISFact.Assembly.HardKernelAntiData
+import DISFact.Assembly.HardKernelAntiKernel
 import DISFact.Assembly.HardKernelAntiRev
+import DISFact.Assembly.HardKernelAntiRoute
 import DISFact.Assembly.HardKernelAntiWord
 import DISFact.Assembly.HardKernelLimit
 import DISFact.Assembly.HardKernelQuark
