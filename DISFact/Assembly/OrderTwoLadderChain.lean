@@ -95,6 +95,31 @@ theorem ladder_quarkAttach (s : Bool) :
       {(cond s (6 : Fin 12) (10 : Fin 12))} :=
   ladderLit_quarkAttach f anti s
 
+/-- **[P4.h11.c1.g8]** The quark attachments of the region `{T}`, on the literal graph. -/
+theorem ladderLit_quarkAttach_target (s : Bool) :
+    quarkAttach (ladderLit f anti) ({0} : Finset (Fin 5)) s = {(cond s (0 : Fin 12) (1 : Fin 12))} := by
+  ext h
+  cases s <;> cases anti <;> fin_cases h <;>
+    simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_singleton] <;>
+    simp (config := {decide := true}) [CutGraph.isQuarkLike, repField, FieldKind.dual]
+
+/-- **[P4.h11.c1.g8]** The quark attachments of the region `{T}`: the two target legs. -/
+theorem ladder_quarkAttach_target (s : Bool) :
+    quarkAttach (ladderRep f anti) ({0} : Finset (Fin 5)) s = {(cond s (0 : Fin 12) (1 : Fin 12))} :=
+  ladderLit_quarkAttach_target f anti s
+
+/-- **[P4.h11.c1.g8a]** The pairs of `{T}` and `{T, x, y}` are strictly nested cut positions [GE.E24y3] of the
+chain, so the evaluator [GE.E26e] reads a term with both projections (B137 (A)). -/
+theorem ladder_pairCuts_nested :
+    pairCuts (Γ := ladderRep f anti) (ladderChain anti)
+      [.quark (0 : Fin 12) (1 : Fin 12), .quark (6 : Fin 12) (10 : Fin 12)] = some [(0, 4), (1, 3)] := by
+  change pairCuts (Γ := ladderLit f anti) (ladderChain anti) [.quark 0 1, .quark 6 10] = _
+  have hm : [((0 : ℕ), (4 : ℕ)), (1, 3)].mergeSort (fun x y => decide (x.1 ≤ y.1)) = [(0, 4), (1, 3)] :=
+    List.mergeSort_of_pairwise (by simp)
+  cases anti <;> simp (config := {decide := true}) [ladderChain, pairCuts, pairPos, pairFlow,
+    pairPosAt, pairNested, repField, FieldKind.dual, List.idxOf_cons, hm]
+
 /-- **[P4.h11.c1.g5b]** Membership in the hard ends [RG.11.d2]. -/
 theorem mem_hardAttach_iff {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (e : Fin Γ.g.nH) :
     e ∈ hardAttach Γ A ↔ Γ.g.vtx e ∉ A ∧ Γ.g.vtx (Γ.g.pair e) ∈ A := by

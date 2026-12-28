@@ -464,7 +464,8 @@ theorem vertexLeftQ_nested_term (a : Bool) (f : Fin th.nf)
   rw [e₁, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₁
   rw [e₂, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₂
   subst h₀ h₁ h₂
-  simp only [addPair, kGluonsExcept, onShellHard, momProj, hb, targetLoop]
+  simp only [addPair, kGluonsExcept, onShellHard, momProj, hb, targetLoop, List.any_nil, List.any_cons, sharesEnd_quark,
+    Bool.false_eq_true, Bool.or_false, decide_eq_true_eq, or_true, true_or, ↓reduceIte]
   congr 1
   · funext v; fin_cases v <;> simp [← GE.MomSub.comp_assoc, hc]
   · funext h; fin_cases h <;> simp [← GE.MomSub.comp_assoc, hc]
