@@ -7252,10 +7252,10 @@ R.15a.3.p2.v29 | DISFact.CtGraphs.sum_keep_eq_sum_card_vertexClass | VertexClass
 R.15a.3.p2.v30 | DISFact.CtGraphs.card_labellings_of_rigid_nbr | VertexClassRegroup.lean:216 | A graph whose vertices are told apart by (kind, side) and the (species, far-e...
 R.15a.3.p2.v32 | DISFact.CtGraphs.card_labellings_repVtx | VertexClassRegroup.lean:283 | (V7) Each vertex skeleton has `nV! · nH!` labellings (no nontrivial automorphism
 R.15a.3.p2.v33 | DISFact.CtGraphs.card_labellings_repVtx_mul_label | VertexClassRegroup.lean:315 | (V7) With the label factor `1/(nV! nH!)` of the evaluator, each vertex labell...
-P4.h12.a.c.h1 | DISFact.WilsonOne.bij_outer_vertex | WilsonOneClasses.lean:21 | The half-edge maps between `outer s s` and `vertexLeft`, `vertexRight` are bi...
-P4.h12.a.c.d0 | DISFact.WilsonOne.realA | WilsonOneClasses.lean:25 | The antiquark graphs `realG` with dual fields
-P4.h12.a.c.h1a | DISFact.WilsonOne.graph_anti | WilsonOneClasses.lean:30 | The antiquark representatives `outer s s` have the explicit form
-P4.h12.a.c.h1b | DISFact.WilsonOne.labellings_eq_of_both | WilsonOneClasses.lean:52 | Graphs that are relabellings of each other have the same class
+P4.h12.a.c.h1b | DISFact.WilsonOne.labellings_eq_of_both | WilsonOneClasses.lean:19 | Graphs that are relabellings of each other have the same class
+P4.h12.a.c.h1 | DISFact.WilsonOne.bij_outer_vertex | WilsonOneClasses.lean:30 | The half-edge maps between `outer s s` and `vertexLeft`, `vertexRight` are bi...
+P4.h12.a.c.d0 | DISFact.WilsonOne.realA | WilsonOneClasses.lean:34 | The antiquark graphs `realG` with dual fields
+P4.h12.a.c.h1a | DISFact.WilsonOne.graph_anti | WilsonOneClasses.lean:39 | The antiquark representatives `outer s s` have the explicit form
 P4.h12.a.c.h1c | DISFact.WilsonOne.anti_vertex_left | WilsonOneClasses.lean:61 | The antiquark vertex graphs in the two numberings, left of the cut
 P4.h12.a.c.h1c | DISFact.WilsonOne.anti_vertex_right | WilsonOneClasses.lean:74 | The antiquark vertex graphs in the two numberings, right of the cut
 P4.h12.a.c.h2 | DISFact.WilsonOne.labellings_outer_vertex | WilsonOneClasses.lean:87 | The class `outer s s` is that of the vertex graph, both flows
