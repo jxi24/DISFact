@@ -72,6 +72,8 @@ The project lead works from several agent sessions at once, so all changes reach
 GitHub pull requests on `jxi24/DISFact`:
 - Work on a branch named for the task (e.g. `agent-g-lightfront`, `lead/<topic>`), never
   directly on `main`. Start from the current `origin/main` (skill `merge-main` for later merges).
+- Other sessions work at the same time. Before starting a task run `scripts/lead/claims.sh` and claim the task's
+  issue; rules in `NOTES/COORDINATION.md` (project lead, 2026-12-27).
 - Before opening or updating a PR, the full build must pass (ICER for the project's own agents, see
   above; outside contributors: a local capped build or GitHub CI). GitHub CI also builds every PR.
 - Push the branch and open the PR with `gh pr create`. Keep the description short (at most ~60 lines;
