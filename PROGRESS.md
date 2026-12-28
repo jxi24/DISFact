@@ -240,8 +240,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h187 | `DISFact.even_card_quarkAttach_of_target_mem` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h181 | `DISFact.even_card_quarkAttach` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h182 | `DISFact.quarkAttach_card_one_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
-| R.15c.1.h183 | `DISFact.regionRemainderExpr_pairProj_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h184 | `DISFact.region_target_or_hard_photon_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h183a | `DISFact.sharesEnd_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h183 | `DISFact.regionRemainderExpr_pairProj_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h185 | `DISFact.exists_cut_of_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h186 | `DISFact.hard_halfEdges_of_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h188 | `DISFact.quarkAttach_one_at_target_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
@@ -696,6 +697,29 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.y55 | `DISFact.HardKernelReal.pair_partonicDISOrderTwo` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved | The order-two partonic coefficient [G.37.E35] of `F₂/x` for a quark target |
 | P4.h13.y56 | `DISFact.HardKernelReal.pair_quarkKernel` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
 | P4.h13.y57 | `DISFact.HardKernelReal.eventually_pair_quarkKernel` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved | The partonic side of P4 at `k = 2`, quark channel of `F₂/x` |
+| P4.h14.e1 | `DISFact.HardKernel.longCoef` | `DISFact/Assembly/HardKernelF1.lean` | def | def |  |
+| P4.h14.e2 | `DISFact.HardKernel.longKernel` | `DISFact/Assembly/HardKernelF1.lean` | def | def |  |
+| P4.h14.e3 | `DISFact.HardKernel.continuousAt_longCoef` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e4 | `DISFact.HardKernel.tendsto_longKernel` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e5 | `DISFact.HardKernel.exists_longKernel_bound` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved | Majorant of the regular term |
+| P4.h14.e6 | `DISFact.HardKernel.measurable_longKernel` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e7 | `DISFact.HardKernel.hardKernel` | `DISFact/Assembly/HardKernelF1.lean` | def | def | The one-loop quark kernel at finite `ε` |
+| P4.h14.e8 | `DISFact.HardKernel.hardLimit` | `DISFact/Assembly/HardKernelF1.lean` | def | def |  |
+| P4.h14.e9 | `DISFact.HardKernel.exists_hardKernel_bound` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e10 | `DISFact.HardKernel.tendsto_hardKernel` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e11 | `DISFact.HardKernel.eventually_hardKernel_delta` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e12 | `DISFact.HardKernel.hardLimit_regular` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e13 | `DISFact.HardKernel.exists_hardLimit_bound` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e14 | `DISFact.HardKernel.exists_hardKernel_reg_bound` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e15 | `DISFact.HardKernel.aestronglyMeasurable_hardKernel_plus` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved |  |
+| P4.h14.e16 | `DISFact.HardKernel.isCoeffLimit_hardKernel` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved | The limit predicate for the kernel |
+| P4.h14.e | `DISFact.HardKernel.tendsto_conv_hardKernel_treePdf` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved | The kernel against the tree PDF |
+| P4.h14.f9 | `DISFact.HardKernel.conv_chooseCoeff_hardLimit_treePdf` | `DISFact/Assembly/HardKernelF1.lean` | theorem | proved | The chosen coefficient against the tree PDF |
+| P4.h14.e0.a | `DISFact.HardKernelReal.realNorm_mul_sphere` | `DISFact/Assembly/HardKernelF1Value.lean` | theorem | proved |  |
+| P4.h14.e0.b | `DISFact.HardKernelReal.gamma_half` | `DISFact/Assembly/HardKernelF1Value.lean` | theorem | proved |  |
+| P4.h14.e0.c | `DISFact.HardKernelReal.realNorm_yInt_long` | `DISFact/Assembly/HardKernelF1Value.lean` | theorem | proved |  |
+| P4.h14.e0.d | `DISFact.HardKernelReal.sum_disOneLoop_plus_F1` | `DISFact/Assembly/HardKernelF1Value.lean` | theorem | proved | The real-emission profile of `F₁` |
+| P4.h14.e0 | `DISFact.HardKernelReal.sum_pair_oneLoop_F1` | `DISFact/Assembly/HardKernelF1Value.lean` | theorem | proved | The real-emission part of `F₁` as a distribution |
 | P4.h14.a1 | `DISFact.norm_plusTest_le` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved |  |
 | P4.h14.a2 | `DISFact.tendsto_conv_of_dominated` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved | Limit of a kernel against a Hölder function |
 | P4.h14.c1 | `DISFact.isCoeffLimit_of_dominated` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved | `IsCoeffLimit` witness from a dominated kernel |
@@ -1677,6 +1701,22 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.u13 | `DISFact.HardKernelReal.endpoint_vertex_reflect` | `DISFact/Assembly/HardKernelVertexValue.lean` | theorem | proved |  |
 | P4.h13.u14 | `DISFact.HardKernelReal.endpoint_vertex_const` | `DISFact/Assembly/HardKernelVertexValue.lean` | theorem | proved |  |
 | P4.h13.u15 | `DISFact.HardKernelReal.radialDimReg_vertexMinus` | `DISFact/Assembly/HardKernelVertexValue.lean` | theorem | proved | The transverse integral of the limit [P4.h13.u10] |
+| P4.h14.f1 | `DISFact.contDiff_reciprocal_test` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f2 | `DISFact.CoeffFn.Regular.integrableOn_weighted` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f3 | `DISFact.conv_reciprocal_test` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f4 | `DISFact.ae_plus_add_reg_eq` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved | The smooth convolutions at one `x` fix `plus + reg` on `(x, 1)` |
+| P4.h14.f5 | `DISFact.conv_sub_conv_eq` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved | Difference of two convolutions |
+| P4.h14.f5a | `DISFact.aestronglyMeasurable_rescale` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f5b | `DISFact.CoeffFn.Regular.integrableOn_reg_mul` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f5c | `DISFact.CoeffFn.Regular.integrableOn_plus_one` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f5d | `DISFact.PairingIntegrable` | `DISFact/Assembly/HolderPairing.lean` | def | def |  |
+| P4.h14.f5e | `DISFact.exists_conv_sub_conv_eq` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f5f | `DISFact.CoeffFn.Regular.integrableOn_plus_const` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f5g | `DISFact.CoeffFn.Regular.integrableOn_reg_const` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f5h | `DISFact.pairingIntegrable_const` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved |  |
+| P4.h14.f6 | `DISFact.conv_eq_of_smooth` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved | Two regular coefficient functions with the same smooth convolutions at `x` |
+| P4.h14.f7 | `DISFact.conv_eq_of_smooth_of_holder` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved | The same for a Hölder density |
+| P4.h14.f | `DISFact.conv_chooseCoeff_eq` | `DISFact/Assembly/HolderPairing.lean` | theorem | proved | The chosen coefficient against a Hölder density |
 | R.15a.3.p2.v93a | `DISFact.LF.linePole` | `DISFact/Assembly/LinePoles.lean` | def | def |  |
 | R.15a.3.p2.v93b | `DISFact.LF.lineSum` | `DISFact/Assembly/LinePoles.lean` | def | def |  |
 | R.15a.3.p2.v93c | `DISFact.LF.linePole_injective` | `DISFact/Assembly/LinePoles.lean` | theorem | proved |  |
@@ -2260,6 +2300,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c1.g3 | `DISFact.OrderTwo.ladder_openChain` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
 | P4.h11.c1.g4 | `DISFact.OrderTwo.ladderLit_quarkAttach` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
 | P4.h11.c1.g4 | `DISFact.OrderTwo.ladder_quarkAttach` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
+| P4.h11.c1.g8 | `DISFact.OrderTwo.ladderLit_quarkAttach_target` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
+| P4.h11.c1.g8 | `DISFact.OrderTwo.ladder_quarkAttach_target` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
+| P4.h11.c1.g8a | `DISFact.OrderTwo.ladder_pairCuts_nested` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
 | P4.h11.c1.g5b | `DISFact.OrderTwo.mem_hardAttach_iff` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
 | P4.h11.c1.g5a | `DISFact.OrderTwo.ladder_mem_hardAttach` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
 | P4.h11.c1.g5 | `DISFact.OrderTwo.ladder_gluon_not_mem_hardAttach` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
@@ -2478,6 +2521,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c1.t8 | `DISFact.OrderTwo.LadderRoute.hardMom` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |
 | P4.h11.c1.t8a | `DISFact.OrderTwo.LadderRoute.gluonMom` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |
 | P4.h11.c1.t9 | `DISFact.OrderTwo.ladder_field_ne` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |
+| P4.h11.c1.g8b | `DISFact.OrderTwo.ladder_nested_approxTerm` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved | The nested ladder term carries both projections |
+| P4.h11.c1.g8c | `DISFact.OrderTwo.ladder_nested_pairChain` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |
 | P4.h11.c1.t10 | `DISFact.OrderTwo.ladder_eikCoord` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |
 | P4.h11.c1.t11 | `DISFact.OrderTwo.ladder_cutReps_relabel` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |
 | P4.h11.c1.t11a | `DISFact.OrderTwo.ladder_quarkAttach_relabel` | `DISFact/Assembly/OrderTwoLadderTerm.lean` | theorem | proved |  |
@@ -3124,6 +3169,54 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.reg.c.y17 | `DISFact.RegionReal.preIntegrandD_wilson` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved |  |
 | P4.h13.reg.c.y18 | `DISFact.RegionReal.preIntegrandD_wilsonLeft` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved | Pre-integrand of the PDF graph of `outerLeftG` |
 | P4.h13.reg.c.y19 | `DISFact.RegionReal.preIntegrandD_wilsonRight` | `DISFact/Assembly/PdfChainGluonPre.lean` | theorem | proved | Pre-integrand of the PDF graph of `outerRightG`, |
+| P4.h10.c.d30 | `DISFact.PdfTwo.qf` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.d31 | `DISFact.PdfTwo.iKind` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.d32 | `DISFact.PdfTwo.leg1` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.d33 | `DISFact.PdfTwo.leg2` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.d34 | `DISFact.PdfTwo.nfield` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.d35 | `DISFact.PdfTwo.nkind` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.d36 | `DISFact.PdfTwo.Frame` | `DISFact/Assembly/PdfTwoClassify.lean` | structure | def | Frame |
+| P4.h10.c.d37a | `DISFact.PdfTwo.vexch` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.d37 | `DISFact.PdfTwo.HasPat` | `DISFact/Assembly/PdfTwoClassify.lean` | structure | def |  |
+| P4.h10.c.f1 | `DISFact.PdfTwo.nkind_eq_target` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f2 | `DISFact.PdfTwo.nvtx_ne_zero` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.d38 | `DISFact.PdfTwo.fsp` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.f3 | `DISFact.PdfTwo.fsp_dual` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f4 | `DISFact.PdfTwo.fsp_nfield` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f5 | `DISFact.PdfTwo.fsp_eq_two` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f6 | `DISFact.PdfTwo.Frame.target_iff` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f7 | `DISFact.PdfTwo.Frame.not_target` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f8 | `DISFact.PdfTwo.Frame.eq_zero` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f9 | `DISFact.PdfTwo.Frame.code` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f10 | `DISFact.PdfTwo.Frame.pvtx` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f11 | `DISFact.PdfTwo.Frame.at_vtx` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f12 | `DISFact.PdfTwo.Frame.exists_pat` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f13 | `DISFact.PdfTwo.Frame.symm` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f14 | `DISFact.PdfTwo.Frame.partner_ok` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.f15 | `DISFact.PdfTwo.Frame.cutE_iff` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g1 | `DISFact.PdfTwo.pdfChain_spec` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g2 | `DISFact.PdfTwo.Frame.code_quark` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g3 | `DISFact.PdfTwo.Frame.cLeg` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g4 | `DISFact.PdfTwo.Frame.cLoop` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g5 | `DISFact.PdfTwo.Frame.cCorr` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g6 | `DISFact.PdfTwo.Frame.cReach` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g7 | `DISFact.PdfTwo.Frame.cPath` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g8a | `DISFact.PdfTwo.Frame.rho_injective` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g8b | `DISFact.PdfTwo.Frame.rho_surj` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g8c | `DISFact.PdfTwo.Frame.nvtx_rho` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g8e | `DISFact.PdfTwo.Frame.nfield_vals` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g8f | `DISFact.PdfTwo.Frame.nfield_exch` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g8g | `DISFact.PdfTwo.Frame.nfield_slot` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g8d | `DISFact.PdfTwo.Frame.nfield_rho` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g8 | `DISFact.PdfTwo.Frame.reindex` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.g9 | `DISFact.PdfTwo.Frame._root_.DISFact.PdfTwo.HasPat.reindex` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.e1 | `DISFact.PdfTwo.exists_legs` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.e2 | `DISFact.PdfTwo.exists_frame` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.d39 | `DISFact.PdfTwo.Std.K` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.1 | `DISFact.PdfTwo.exists_std` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved | Classification |
+| P4.h10.c.d40 | `DISFact.PdfTwo.ends` | `DISFact/Assembly/PdfTwoClassify.lean` | def | def |  |
+| P4.h10.c.m1 | `DISFact.PdfTwo.ends_bijective` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved |  |
+| P4.h10.c.m2 | `DISFact.PdfTwo.mem_labellings_of_frame` | `DISFact/Assembly/PdfTwoClassify.lean` | theorem | proved | Matching |
 | GE.E32l | `DISFact.eikChain_stop` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32l | `DISFact.eikChain_step` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32l | `DISFact.eikNear_of_mem` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
@@ -3149,6 +3242,92 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E32j | `DISFact.orderOneWilson_outerGluons_right` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32j | `DISFact.eikPropagatorPlus_orderOneWilson` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32j | `DISFact.orderOnePdf_target_gluon_eikonalG` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| P4.h10.c.d41 | `DISFact.PdfTwo.PdfTwoShape` | `DISFact/Assembly/PdfTwoGraphs.lean` | inductive | def | Shapes of the live order-two PDF graphs |
+| P4.h10.c.d42 | `DISFact.PdfTwo.mixG` | `DISFact/Assembly/PdfTwoGraphs.lean` | abbrev | def |  |
+| P4.h10.c.d43 | `DISFact.PdfTwo.wilG` | `DISFact/Assembly/PdfTwoGraphs.lean` | abbrev | def |  |
+| P4.h10.c.d44 | `DISFact.PdfTwo.PdfTwoShape.graph` | `DISFact/Assembly/PdfTwoGraphs.lean` | def | def |  |
+| P4.h10.c.r1 | `DISFact.PdfTwo.PdfTwoShape.graph_named` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved | The named graphs |
+| P4.h10.c.r2 | `DISFact.PdfTwo.step_of_side` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r3 | `DISFact.PdfTwo.cut_of_side` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r4 | `DISFact.PdfTwo.paths_one` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r5 | `DISFact.PdfTwo.paths_two` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r6 | `DISFact.PdfTwo.mixG_paths` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r7 | `DISFact.PdfTwo.wilG_paths` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r8 | `DISFact.PdfTwo.mixG_isPDF` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r9 | `DISFact.PdfTwo.wilG_isPDF` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r9a | `DISFact.PdfTwo.mixG_gPower` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r9b | `DISFact.PdfTwo.wilG_gPower` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r10 | `DISFact.PdfTwo.PdfTwoShape.graph_mem_pdfGraphs` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r11 | `DISFact.PdfTwo.PdfTwoShape.labellings_subset` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r12 | `DISFact.PdfTwo.ladder_frame` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r13 | `DISFact.PdfTwo.mixG_frame` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.d45 | `DISFact.PdfTwo.wilN` | `DISFact/Assembly/PdfTwoGraphs.lean` | def | def |  |
+| P4.h10.c.r14 | `DISFact.PdfTwo.wilG_frame` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r15 | `DISFact.PdfTwo.side_vtx_of_mem` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.d46 | `DISFact.PdfTwo.PdfTwoShape.has` | `DISFact/Assembly/PdfTwoGraphs.lean` | def | def |  |
+| P4.h10.c.r16 | `DISFact.PdfTwo.PdfTwoShape.has_iff` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.r17 | `DISFact.PdfTwo.PdfTwoShape.eq_of_mem_labellings` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.d47 | `DISFact.PdfTwo.NearOp` | `DISFact/Assembly/PdfTwoGraphs.lean` | def | def |  |
+| P4.h10.c.r18 | `DISFact.PdfTwo.card_labellings_of_rigid_near` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved |  |
+| P4.h10.c.d48 | `DISFact.PdfTwo.PdfTwoShape.legs` | `DISFact/Assembly/PdfTwoGraphs.lean` | def | def |  |
+| P4.h10.c.r19 | `DISFact.PdfTwo.PdfTwoShape.card_labellings` | `DISFact/Assembly/PdfTwoGraphs.lean` | theorem | proved | Number of labellings |
+| P4.h10.c.d1 | `DISFact.PdfTwo.Pat` | `DISFact/Assembly/PdfTwoPattern.lean` | abbrev | def |  |
+| P4.h10.c.d2 | `DISFact.PdfTwo.nvtx` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d3 | `DISFact.PdfTwo.nsp` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d4 | `DISFact.PdfTwo.dsp` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d5 | `DISFact.PdfTwo.pv` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d6 | `DISFact.PdfTwo.sdv` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d7 | `DISFact.PdfTwo.CutE` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d8 | `DISFact.PdfTwo.vset` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d9 | `DISFact.PdfTwo.CLeg` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d10 | `DISFact.PdfTwo.CLoop` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d11 | `DISFact.PdfTwo.Out` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d12 | `DISFact.PdfTwo.CCorr` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d13 | `DISFact.PdfTwo.uset` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d14 | `DISFact.PdfTwo.CReach` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d15 | `DISFact.PdfTwo.wset` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d16a | `DISFact.PdfTwo.WClosed` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d16 | `DISFact.PdfTwo.CPath` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d17 | `DISFact.PdfTwo.Std` | `DISFact/Assembly/PdfTwoPattern.lean` | inductive | def | The five patterns |
+| P4.h10.c.d18 | `DISFact.PdfTwo.Std.pat` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d19 | `DISFact.PdfTwo.Std.eik` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d20 | `DISFact.PdfTwo.slot` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d21 | `DISFact.PdfTwo.exch` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d22 | `DISFact.PdfTwo.rho` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d23 | `DISFact.PdfTwo.Concl` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d24 | `DISFact.PdfTwo.Leaf` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d25 | `DISFact.PdfTwo.st` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d26 | `DISFact.PdfTwo.vals` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.d27 | `DISFact.PdfTwo.search` | `DISFact/Assembly/PdfTwoPattern.lean` | def | def |  |
+| P4.h10.c.p1 | `DISFact.PdfTwo.mem_vals` | `DISFact/Assembly/PdfTwoPattern.lean` | theorem | proved |  |
+| P4.h10.c.p2 | `DISFact.PdfTwo.leaf_of_search` | `DISFact/Assembly/PdfTwoPattern.lean` | theorem | proved |  |
+| P4.h10.c.p3 | `DISFact.PdfTwo.search_ok` | `DISFact/Assembly/PdfTwoPattern.lean` | theorem | proved |  |
+| P4.h10.c.p4 | `DISFact.PdfTwo.concl_of_pat` | `DISFact/Assembly/PdfTwoPattern.lean` | theorem | proved | Patterns of the order-two PDF graphs |
+| P4.h10.c.s1 | `DISFact.PdfTwo.Frame.legs_side` | `DISFact/Assembly/PdfTwoSum.lean` | theorem | proved |  |
+| P4.h10.c.2 | `DISFact.PdfTwo.pdfGraphValue_two_eq_zero_of_not_class` | `DISFact/Assembly/PdfTwoSum.lean` | theorem | proved | Zeros |
+| P4.h10.c | `DISFact.PdfTwo.sum_pdfGraphs_two_eq_classes` | `DISFact/Assembly/PdfTwoSum.lean` | theorem | proved | The order-two PDF sum over classes |
+| P4.h10.c.d49 | `DISFact.PdfTwo.classSum` | `DISFact/Assembly/PdfTwoSum.lean` | def | def |  |
+| P4.h10.c.5 | `DISFact.PdfTwo.sum_pdfGraphs_two_eq_classSum` | `DISFact/Assembly/PdfTwoSum.lean` | theorem | proved |  |
+| P4.h10.c.3 | `DISFact.PdfTwo.sum_shapes` | `DISFact/Assembly/PdfTwoSum.lean` | theorem | proved |  |
+| P4.h10.c.6 | `DISFact.PdfTwo.sum_graph_named` | `DISFact/Assembly/PdfTwoSum.lean` | theorem | proved |  |
+| P4.h10.c.7 | `DISFact.PdfTwo.sum_pdfGraphs_two_named` | `DISFact/Assembly/PdfTwoSum.lean` | theorem | proved |  |
+| P4.h10.c.4 | `DISFact.PdfTwo.sum_pdfGraphs_two_quark` | `DISFact/Assembly/PdfTwoSum.lean` | theorem | proved | The order-two quark PDF by named graphs |
+| P4.h10.c.v1 | `DISFact.PdfTwo.pdfKin` | `DISFact/Assembly/PdfTwoVanish.lean` | abbrev | def |  |
+| P4.h10.c.v2 | `DISFact.PdfTwo.pdfGraphValue_eq_zero_of_pre` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v3 | `DISFact.PdfTwo.pre_eq_zero_of_chain` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v4 | `DISFact.PdfTwo.pdfGraphValue_gluon_eq_zero` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v5 | `DISFact.PdfTwo.targetFactor_eq_zero_of_side` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v6 | `DISFact.PdfTwo.pdfGraphValue_eq_zero_of_side` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v7 | `DISFact.PdfTwo.flatMatD_eq_zero` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v8 | `DISFact.PdfTwo.gluonTermsD_label` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v9 | `DISFact.PdfTwo.pdfLineD_coeff` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v10 | `DISFact.PdfTwo.pdfGraphValue_eq_zero_of_eikonal_gluon` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v11 | `DISFact.PdfTwo.ae_pinMeasure` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v12 | `DISFact.PdfTwo.radial_zero` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v13 | `DISFact.PdfTwo.endpoint_zero` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v14 | `DISFact.PdfTwo.pdfGraphValue_eq_zero_of_pinned` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v15 | `DISFact.PdfTwo.termEvalDAt_eq_zero_of_cut` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
+| P4.h10.c.v16 | `DISFact.PdfTwo.pdfGraphValue_eq_zero_of_op_cut` | `DISFact/Assembly/PdfTwoVanish.lean` | theorem | proved |  |
 | GE.E12b26 | `DISFact.GE.mem_walkQuark_iff` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved |  |
 | GE.E12b27 | `DISFact.GE.mem_walkQuark_of_iterate` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved |  |
 | GE.E12b28 | `DISFact.GE.walkQuark_toFinset_eq` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved |  |
@@ -3253,9 +3432,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v64 | `DISFact.GE.PairClass` | `DISFact/Assembly/RelabelPairClass.lean` | structure | def | The class of terms |
 | R.15a.3.p2.v64a | `DISFact.GE.PairClass.base` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v64b | `DISFact.GE.PairClass.approx` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v64b1 | `DISFact.GE.PairClass.mono` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v64c | `DISFact.GE.unrelabel_of_mem_approxTerm` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v65a | `DISFact.GE.PairProj.eq_of_unrelabel_quark` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v65 | `DISFact.GE.PairClass.preIntegrandD` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hpre` on the class |
+| R.15a.3.p2.v66e | `DISFact.sharesEnd_of_oneCut_oneGluon` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | Quark pairs of two regions share a half-edge |
 | R.15a.3.p2.v66 | `DISFact.remainderUVValueDAt_unrelabel_oneGluon` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hterm` of [R.15a.3.p2.v57] from finite checks |
 | R.15a.3.p2.v66a | `DISFact.vertexLeftQ_region_checks` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v66b | `DISFact.vertexRightQ_region_checks` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
@@ -3314,6 +3495,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v52a | `DISFact.GE.momProj_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
 | R.15a.3.p2.v52b | `DISFact.GE.onShellHard_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
 | R.15a.3.p2.v52c | `DISFact.GE.kGluonsExcept_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v52c1 | `DISFact.GE.sharesEnd_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
 | R.15a.3.p2.v52d | `DISFact.GE.addPair_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
 | R.15a.3.p2.v53a | `DISFact.GE.quarkAttach_relabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
 | R.15a.3.p2.v53b | `DISFact.GE.gluonAttach_relabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
@@ -4004,6 +4186,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5zz62 | `DISFact.hardSub_comp_hardSub_of_subset'` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | Nested hard-part substitutions, other order |
 | R.15a.3.p3.h5zz63 | `DISFact.vertexLeftQ_chain_term` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `vertexLeftQ a f` |
 | R.15a.3.p3.h5zz64 | `DISFact.vertexLeftQ_chain_fields` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | Fields of `T_{0}(T_{0,3} b)` on `vertexLeftQ a f` |
+| R.15a.3.p3.h5zz64a | `DISFact.vertexLeftQ_chain_pairProj` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | Vertex-type nesting keeps the inner projection |
 | R.15a.3.p3.h5zz63 | `DISFact.vertexLeft_chain_term` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz64 | `DISFact.vertexLeft_chain_fields` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
 | R.15a.3.p3.h5z1 | `DISFact.vertexLeftQ_scalar_factors` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Colour and target factors of `T₁V` and `T₀T₁V` agree |
@@ -6371,6 +6554,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v230g | `DISFact.region_mirror_sub` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
 | R.15a.3.p2.v230h | `DISFact.region_mirror_ins` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
 | R.15a.3.p2.v230i | `DISFact.region_mirror_gnum` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230j1 | `DISFact.sharesEnd_mirrorPair` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
 | R.15a.3.p2.v230j | `DISFact.region_mirror_pairProj` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
 | R.15a.3.p2.v230k | `DISFact.region_mirror_blobMap` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
 | R.15a.3.p2.v230l | `DISFact.region_mirror_hardPlus` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
@@ -8908,7 +9092,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.d2 | `DISFact.TargetSubgraph.collinearDist` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Distance of two leg configurations in collinear units |
 | H3.d3 | `DISFact.TargetSubgraph.InteriorConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Interior, momentum-conserving leg configurations |
 | H3.d3g | `DISFact.TargetSubgraph.GluonEndpointConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Gluon-endpoint, momentum-conserving leg configurations |
+| H3.d3s | `DISFact.TargetSubgraph.GluonSetEndpointConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Gluon-set-endpoint, momentum-conserving leg configurations |
+| H3.d3s1 | `DISFact.TargetSubgraph.GluonEndpointConserving.toSet` | `DISFact/Graphs/FeynmanRules.lean` | theorem | proved |  |
 | H3 | `DISFact.TargetSubgraph.CollinearScaling` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Collinear scaling of the target subgraph |
+| H3.g1 | `DISFact.TargetSubgraph.CollinearScaling.holder_gluon_single` | `DISFact/Graphs/FeynmanRules.lean` | theorem | proved | One gluon leg at zero plus momentum |
 | G.31 | `DISFact.LoopMomenta` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Loop momenta |
 | G.32 | `DISFact.Integrand` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Integrands |
 | G.31a | `DISFact.cutMeasure` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Cut measure |
@@ -10777,10 +10964,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.d4 | `DISFact.hardSub` | `DISFact/Regions/Approximator.lean` | def | def | Hard-part substitution |
 | RG.11.d5 | `DISFact.momProj` | `DISFact/Regions/Approximator.lean` | def | def | Momentum projection of one term |
 | RG.11.d6 | `DISFact.kGluonsExcept` | `DISFact/Regions/Approximator.lean` | def | def | K-gluons of one term |
+| RG.11.d7c | `DISFact.pairEnds` | `DISFact/Regions/Approximator.lean` | def | def |  |
+| RG.11.d7d | `DISFact.sharesEnd` | `DISFact/Regions/Approximator.lean` | def | def |  |
+| RG.11.d7e | `DISFact.sharesEnd_comm` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.11.d7 | `DISFact.addPair` | `DISFact/Regions/Approximator.lean` | def | def | Add a collinear pair projection to a term |
 | RG.11.d7a | `DISFact.mem_addPair_pairProj` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.11.d7b | `DISFact.addPair_pairProj_ne_nil` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d7f | `DISFact.addPair_pairProj_of_nil` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d7g | `DISFact.addPair_pairProj_of_shared` | `DISFact/Regions/Approximator.lean` | theorem | proved | Vertex-type nesting |
+| RG.11.d7h | `DISFact.addPair_pairProj_of_disjoint` | `DISFact/Regions/Approximator.lean` | theorem | proved | Ladder-type nesting |
 | RG.11.d9 | `DISFact.quarkAttach` | `DISFact/Regions/Approximator.lean` | def | def | Quark or antiquark attachments |
+| RG.11.d9a | `DISFact.mem_quarkAttach_of_side` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d9b | `DISFact.sharesEnd_of_side` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.11.d10 | `DISFact.gluonAttach` | `DISFact/Regions/Approximator.lean` | def | def | Gluon attachments |
 | RG.11.d14 | `DISFact.physGluonAttach` | `DISFact/Regions/Approximator.lean` | def | def | Candidates for the physically polarized gluon |
 | RG.11.d12 | `DISFact.targetLoop` | `DISFact/Regions/Approximator.lean` | def | def | Hard-cut coordinate of a term |
@@ -11081,8 +11276,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H2.v12 | `DISFact.isPurePoleNear_const_mul_msbar_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
 | H2.v13 | `DISFact.isPurePoleNear_zero_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
 | H2.d6 | `DISFact.MSbarScheme.oneLoop` | `DISFact/Renorm/Vacuity.lean` | def | def | One-loop MS-bar scheme from its pole coefficients |
+| H2.d7 | `DISFact.MSbarScheme.quarkBlockKernel` | `DISFact/Renorm/Vacuity.lean` | def | def |  |
+| H2.d7a | `DISFact.MSbarScheme.quarkBlockKernel_of_ne_gluon` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
 | H2.v14 | `DISFact.MSbarScheme.oneLoop_valid` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | H2 is not vacuous |
 | H2.v15 | `DISFact.MSbarScheme.exists_valid_ct_ne_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
+| H2.v16 | `DISFact.MSbarScheme.exists_valid` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | H2 can be satisfied |
 | P2.d1 | `DISFact.Subtraction.subtractionTerm` | `DISFact/Subtraction/Identity.lean` | def | def | Subtraction terms |
 | P2.d2 | `DISFact.Subtraction.beforeRegion` | `DISFact/Subtraction/Identity.lean` | def | def |  |
 | P2.d3 | `DISFact.Subtraction.remainder` | `DISFact/Subtraction/Identity.lean` | def | def | Remainder |
