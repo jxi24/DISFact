@@ -432,6 +432,7 @@ import DISFact.Assembly.OrderTwoLadderPre
 import DISFact.Assembly.OrderTwoLadderDis
 import DISFact.Assembly.OrderTwoLadderDisPoint
 import DISFact.Assembly.OrderTwoLadderMatch
+import DISFact.Assembly.OrderTwoLadderNest
 import DISFact.Assembly.OrderTwoLadderIntegral
 import DISFact.Assembly.OrderTwoLadderSum
 import DISFact.Assembly.OrderTwoLadderValue
@@ -465,6 +466,7 @@ import DISFact.Assembly.RelabelChainMat
 import DISFact.Assembly.RelabelFlat
 import DISFact.Assembly.RelabelGluon
 import DISFact.Assembly.RelabelPairClass
+import DISFact.Assembly.RelabelPairList
 import DISFact.Assembly.RelabelPairPre
 import DISFact.Assembly.RelabelPreint
 import DISFact.Assembly.RelabelTermEval
