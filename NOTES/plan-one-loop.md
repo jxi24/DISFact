@@ -39,7 +39,7 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 | P4.h12 labels (#264) | labellings of the new classes | 1–2 | a2, a3 |
 | P4.h13.reg.a–g (#266) | region terms = weight × kernel ⊗ `f⁰`; nested terms `0` | 9–12 | now, c after a and b |
 | P4.h13.y, δ (#267) | counterterm graphs, their sum | 0 | done: #286 |
-| P4.h13.anti (#268) | antiquark target from the quark one | 1–2 | now |
+| P4.h13.anti (#268) | antiquark target from the quark one | 0 | done: `HardKernelAntiValue.lean` (partonic side) |
 | P4.h14.e (#269) | `F₁` kernel from `F₂` | 0.5 | #295; open: sum over labellings and one-cut graphs for `F₁` |
 | P4.h14.f (#269) | `coeff` against a Hölder density | 0 | done: #295 |
 | P4.h14.g (#269) | pairing of `coeff` = kernel | 1 | now |
