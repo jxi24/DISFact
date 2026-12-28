@@ -359,6 +359,11 @@ import DISFact.Assembly.HardKernelRealPdfValue
 import DISFact.Assembly.HardKernelRealPdfRelabel
 import DISFact.Assembly.HardKernelRealPdfMatch
 import DISFact.Assembly.PdfTwoEmission
+import DISFact.Assembly.PdfTwoClassify
+import DISFact.Assembly.PdfTwoGraphs
+import DISFact.Assembly.PdfTwoPattern
+import DISFact.Assembly.PdfTwoSum
+import DISFact.Assembly.PdfTwoVanish
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero
 import DISFact.Assembly.StruckLineCheck

@@ -3145,6 +3145,54 @@ P4.h13.reg.c.y16 | DISFact.RegionReal.pdfMatD_wilsonRight | PdfChainGluonPre.lea
 P4.h13.reg.c.y17 | DISFact.RegionReal.preIntegrandD_wilson | PdfChainGluonPre.lean:531 | The pre-integrand [GE.E26a] of a PDF graph `wilsonG` from its chain and Dirac...
 P4.h13.reg.c.y18 | DISFact.RegionReal.preIntegrandD_wilsonLeft | PdfChainGluonPre.lean:571 | Pre-integrand of the PDF graph of `outerLeftG`
 P4.h13.reg.c.y19 | DISFact.RegionReal.preIntegrandD_wilsonRight | PdfChainGluonPre.lean:596 | Pre-integrand of the PDF graph of `outerRightG`, uncut quark line `4`
+P4.h10.c.d30 | DISFact.PdfTwo.qf | PdfTwoClassify.lean:23 | The quark species along the flow of the operator (`anti`
+P4.h10.c.d31 | DISFact.PdfTwo.iKind | PdfTwoClassify.lean:26 | Kind of an order-one vertex
+P4.h10.c.d32 | DISFact.PdfTwo.leg1 | PdfTwoClassify.lean:31 | First leg of an order-one vertex
+P4.h10.c.d33 | DISFact.PdfTwo.leg2 | PdfTwoClassify.lean:36 | Second leg of an order-one vertex
+P4.h10.c.d34 | DISFact.PdfTwo.nfield | PdfTwoClassify.lean:41 | Species of the numbered half-edges [P4.h10.c.d2]
+P4.h10.c.d35 | DISFact.PdfTwo.nkind | PdfTwoClassify.lean:46 | Kinds of the numbered vertices
+P4.h10.c.d36 | DISFact.PdfTwo.Frame | PdfTwoClassify.lean:50 | Frame
+P4.h10.c.d37a | DISFact.PdfTwo.vexch | PdfTwoClassify.lean:61 | Exchange of the two order-one vertices, on vertices
+P4.h10.c.d37 | DISFact.PdfTwo.HasPat | PdfTwoClassify.lean:64 | The graph has the pattern `P` in the numbering
+P4.h10.c.f1 | DISFact.PdfTwo.nkind_eq_target | PdfTwoClassify.lean:69 | Only the vertex `0` is the target
+P4.h10.c.f2 | DISFact.PdfTwo.nvtx_ne_zero | PdfTwoClassify.lean:74 | No numbered half-edge is at the target
+P4.h10.c.d38 | DISFact.PdfTwo.fsp | PdfTwoClassify.lean:77 | Species code [P4.h10.c.d3] of a species
+P4.h10.c.f3 | DISFact.PdfTwo.fsp_dual | PdfTwoClassify.lean:84 | Code of the dual species
+P4.h10.c.f4 | DISFact.PdfTwo.fsp_nfield | PdfTwoClassify.lean:88 | Codes of the numbered half-edges
+P4.h10.c.f5 | DISFact.PdfTwo.fsp_eq_two | PdfTwoClassify.lean:93 | Code `2` is the Wilson line
+P4.h10.c.f6 | DISFact.PdfTwo.Frame.target_iff | PdfTwoClassify.lean:102 | A numbered vertex is the target only for the number `0`
+P4.h10.c.f7 | DISFact.PdfTwo.Frame.not_target | PdfTwoClassify.lean:106 | Numbered half-edges are off the target
+P4.h10.c.f8 | DISFact.PdfTwo.Frame.eq_zero | PdfTwoClassify.lean:110 | The target is the vertex `0`
+P4.h10.c.f9 | DISFact.PdfTwo.Frame.code | PdfTwoClassify.lean:115 | Species codes of the half-edges
+P4.h10.c.f10 | DISFact.PdfTwo.Frame.pvtx | PdfTwoClassify.lean:120 | The vertex at the other end
+P4.h10.c.f11 | DISFact.PdfTwo.Frame.at_vtx | PdfTwoClassify.lean:128 | The half-edges at the vertex `k ≠ 0`
+P4.h10.c.f12 | DISFact.PdfTwo.Frame.exists_pat | PdfTwoClassify.lean:134 | Every frame of a well-formed graph has a pattern
+P4.h10.c.f13 | DISFact.PdfTwo.Frame.symm | PdfTwoClassify.lean:145 | The pattern is an involution
+P4.h10.c.f14 | DISFact.PdfTwo.Frame.partner_ok | PdfTwoClassify.lean:159 | Species of partners
+P4.h10.c.f15 | DISFact.PdfTwo.Frame.cutE_iff | PdfTwoClassify.lean:173 | Cut Wilson lines in the pattern
+P4.h10.c.g1 | DISFact.PdfTwo.pdfChain_spec | PdfTwoClassify.lean:189 | What the existence of the quark chain [GE.E32] says about the graph
+P4.h10.c.g2 | DISFact.PdfTwo.Frame.code_quark | PdfTwoClassify.lean:247 | Quark-like half-edges have the codes `0`, `1`
+P4.h10.c.g3 | DISFact.PdfTwo.Frame.cLeg | PdfTwoClassify.lean:252 | The chain gives the target a quark leg
+P4.h10.c.g4 | DISFact.PdfTwo.Frame.cLoop | PdfTwoClassify.lean:267 | The chain passes through every `qqg` vertex, so there is no closed quark line
+P4.h10.c.g5 | DISFact.PdfTwo.Frame.cCorr | PdfTwoClassify.lean:320 | No correction on a target leg, in the pattern
+P4.h10.c.g6 | DISFact.PdfTwo.Frame.cReach | PdfTwoClassify.lean:385 | Every vertex reaches the target, in the pattern
+P4.h10.c.g7 | DISFact.PdfTwo.Frame.cPath | PdfTwoClassify.lean:403 | The Wilson lines, in the pattern
+P4.h10.c.g8a | DISFact.PdfTwo.Frame.rho_injective | PdfTwoClassify.lean:457 | The renumbering [P4.h10.c.d22] is injective
+P4.h10.c.g8b | DISFact.PdfTwo.Frame.rho_surj | PdfTwoClassify.lean:462 | The renumbering is surjective
+P4.h10.c.g8c | DISFact.PdfTwo.Frame.nvtx_rho | PdfTwoClassify.lean:465 | The vertices of the renumbered half-edges
+P4.h10.c.g8e | DISFact.PdfTwo.Frame.nfield_vals | PdfTwoClassify.lean:468 | The species [P4.h10.c.d34], one by one
+P4.h10.c.g8f | DISFact.PdfTwo.Frame.nfield_exch | PdfTwoClassify.lean:482 | The exchange of the order-one vertices exchanges the species
+P4.h10.c.g8g | DISFact.PdfTwo.Frame.nfield_slot | PdfTwoClassify.lean:501 | The exchange of the Wilson-line slots keeps the species
+P4.h10.c.g8d | DISFact.PdfTwo.Frame.nfield_rho | PdfTwoClassify.lean:516 | The species of the renumbered half-edges
+P4.h10.c.g8 | DISFact.PdfTwo.Frame.reindex | PdfTwoClassify.lean:527 | A frame after the renumbering [P4.h10.c.d22]
+P4.h10.c.g9 | DISFact.PdfTwo.HasPat.reindex | PdfTwoClassify.lean:545 | The pattern after the renumbering
+P4.h10.c.e1 | DISFact.PdfTwo.exists_legs | PdfTwoClassify.lean:559 | The legs of an order-one vertex
+P4.h10.c.e2 | DISFact.PdfTwo.exists_frame | PdfTwoClassify.lean:591 | An order-two PDF graph with only `qqg` and `eikonalG` vertices has a frame
+P4.h10.c.d39 | DISFact.PdfTwo.Std.K | PdfTwoClassify.lean:707 | Kinds of the order-one vertices of [P4.h10.c.d17]
+P4.h10.c.1 | DISFact.PdfTwo.exists_std | PdfTwoClassify.lean:714 | Classification
+P4.h10.c.d40 | DISFact.PdfTwo.ends | PdfTwoClassify.lean:783 | All half-edges from a frame and a pattern
+P4.h10.c.m1 | DISFact.PdfTwo.ends_bijective | PdfTwoClassify.lean:787 | The map [P4.h10.c.d40] is a bijection
+P4.h10.c.m2 | DISFact.PdfTwo.mem_labellings_of_frame | PdfTwoClassify.lean:813 | Matching
 GE.E32l | DISFact.eikChain_stop | PdfTwoEmission.lean:23 | The outward walk [GE.E9d] ends at a cut segment
 GE.E32l | DISFact.eikChain_step | PdfTwoEmission.lean:29 | One outward step of the walk [GE.E9d] through an emission
 GE.E32l | DISFact.eikNear_of_mem | PdfTwoEmission.lean:34 | The half-edges on the walk from an operator are near ends [GE.E9a]
@@ -3170,6 +3218,92 @@ GE.E32j | DISFact.orderOneWilson_outerGluons_left | PdfTwoEmission.lean:349 | Th
 GE.E32j | DISFact.orderOneWilson_outerGluons_right | PdfTwoEmission.lean:368 | The uncut Wilson segment of [P4.h8.d2], emission on the right, sees the one g...
 GE.E32j | DISFact.eikPropagatorPlus_orderOneWilson | PdfTwoEmission.lean:387 | One emission
 GE.E32j | DISFact.orderOnePdf_target_gluon_eikonalG | PdfTwoEmission.lean:407 | On order-one quark or antiquark PDF graphs without `ggg` and ghost vertices (...
+P4.h10.c.d41 | DISFact.PdfTwo.PdfTwoShape | PdfTwoGraphs.lean:27 | Shapes of the live order-two PDF graphs
+P4.h10.c.d42 | DISFact.PdfTwo.mixG | PdfTwoGraphs.lean:35 | The graphs `mixed m s` [P4.h10.c.d41]
+P4.h10.c.d43 | DISFact.PdfTwo.wilG | PdfTwoGraphs.lean:50 | The graphs `wilson c` [P4.h10.c.d41], numbered as [GE.E32g]
+P4.h10.c.d44 | DISFact.PdfTwo.PdfTwoShape.graph | PdfTwoGraphs.lean:66 | The representative of a shape
+P4.h10.c.r1 | DISFact.PdfTwo.PdfTwoShape.graph_named | PdfTwoGraphs.lean:73 | The named graphs among the representatives
+P4.h10.c.r2 | DISFact.PdfTwo.step_of_side | PdfTwoGraphs.lean:89 | One outward step, from the sides
+P4.h10.c.r3 | DISFact.PdfTwo.cut_of_side | PdfTwoGraphs.lean:95 | A cut Wilson line, from the sides
+P4.h10.c.r4 | DISFact.PdfTwo.paths_one | PdfTwoGraphs.lean:101 | Wilson paths of a line `e₀ – e₁ e₂ – e₃` with one emission
+P4.h10.c.r5 | DISFact.PdfTwo.paths_two | PdfTwoGraphs.lean:127 | Wilson paths of a line `e₀ – e₁ e₂ – e₃ e₄ – e₅` with two emissions, sides or...
+P4.h10.c.r6 | DISFact.PdfTwo.mixG_paths | PdfTwoGraphs.lean:180 | Wilson paths of the graphs [P4.h10.c.d42]
+P4.h10.c.r7 | DISFact.PdfTwo.wilG_paths | PdfTwoGraphs.lean:195 | Wilson paths of the graphs [P4.h10.c.d43]
+P4.h10.c.r8 | DISFact.PdfTwo.mixG_isPDF | PdfTwoGraphs.lean:213 | The graphs [P4.h10.c.d42] are PDF graphs of their operator
+P4.h10.c.r9 | DISFact.PdfTwo.wilG_isPDF | PdfTwoGraphs.lean:295 | The graphs [P4.h10.c.d43] are PDF graphs of their operator
+P4.h10.c.r9a | DISFact.PdfTwo.mixG_gPower | PdfTwoGraphs.lean:345 | The power of `g_s` of the graphs [P4.h10.c.d42]
+P4.h10.c.r9b | DISFact.PdfTwo.wilG_gPower | PdfTwoGraphs.lean:349 | The power of `g_s` of the graphs [P4.h10.c.d43]
+P4.h10.c.r10 | DISFact.PdfTwo.PdfTwoShape.graph_mem_pdfGraphs | PdfTwoGraphs.lean:353 | Every representative is an order-two PDF graph of its operator
+P4.h10.c.r11 | DISFact.PdfTwo.PdfTwoShape.labellings_subset | PdfTwoGraphs.lean:363 | All labellings of the representatives are order-two PDF graphs of the operator
+P4.h10.c.r12 | DISFact.PdfTwo.ladder_frame | PdfTwoGraphs.lean:374 | The ladder has the pattern `lad`
+P4.h10.c.r13 | DISFact.PdfTwo.mixG_frame | PdfTwoGraphs.lean:399 | The graphs [P4.h10.c.d42] have the pattern `mix`
+P4.h10.c.d45 | DISFact.PdfTwo.wilN | PdfTwoGraphs.lean:424 | Numbering of the half-edges of [P4.h10.c.d43]
+P4.h10.c.r14 | DISFact.PdfTwo.wilG_frame | PdfTwoGraphs.lean:428 | The graphs [P4.h10.c.d43] have the pattern `wil false`
+P4.h10.c.r15 | DISFact.PdfTwo.side_vtx_of_mem | PdfTwoGraphs.lean:455 | Kinds with sides are the same in two graphs with a common labelling
+P4.h10.c.d46 | DISFact.PdfTwo.PdfTwoShape.has | PdfTwoGraphs.lean:468 | Whether a shape has an `eikonalG` (`true`) or `qqg` (`false`) vertex on side `s`
+P4.h10.c.r16 | DISFact.PdfTwo.PdfTwoShape.has_iff | PdfTwoGraphs.lean:475 | The data [P4.h10.c.d46] are those of the representative
+P4.h10.c.r17 | DISFact.PdfTwo.PdfTwoShape.eq_of_mem_labellings | PdfTwoGraphs.lean:497 | The labelling classes of the representatives are disjoint
+P4.h10.c.d47 | DISFact.PdfTwo.NearOp | PdfTwoGraphs.lean:507 | The vertex is joined to a left operator
+P4.h10.c.r18 | DISFact.PdfTwo.card_labellings_of_rigid_near | PdfTwoGraphs.lean:512 | Rigid graphs have `nV! nH!` labellings
+P4.h10.c.d48 | DISFact.PdfTwo.PdfTwoShape.legs | PdfTwoGraphs.lean:564 | The number of half-edges of a representative
+P4.h10.c.r19 | DISFact.PdfTwo.PdfTwoShape.card_labellings | PdfTwoGraphs.lean:570 | Number of labellings of each class
+P4.h10.c.d1 | DISFact.PdfTwo.Pat | PdfTwoPattern.lean:22 | Partner of each half-edge off the target; `none` = target
+P4.h10.c.d2 | DISFact.PdfTwo.nvtx | PdfTwoPattern.lean:26 | Vertices of the numbered half-edges
+P4.h10.c.d3 | DISFact.PdfTwo.nsp | PdfTwoPattern.lean:30 | Species of the numbered half-edges
+P4.h10.c.d4 | DISFact.PdfTwo.dsp | PdfTwoPattern.lean:34 | The dual species
+P4.h10.c.d5 | DISFact.PdfTwo.pv | PdfTwoPattern.lean:37 | The vertex at the other end of a half-edge
+P4.h10.c.d6 | DISFact.PdfTwo.sdv | PdfTwoPattern.lean:42 | Sides of the vertices
+P4.h10.c.d7 | DISFact.PdfTwo.CutE | PdfTwoPattern.lean:45 | A cut Wilson line
+P4.h10.c.d8 | DISFact.PdfTwo.vset | PdfTwoPattern.lean:52 | A set of order-one vertices
+P4.h10.c.d9 | DISFact.PdfTwo.CLeg | PdfTwoPattern.lean:55 | The target has a quark or antiquark leg
+P4.h10.c.d10 | DISFact.PdfTwo.CLoop | PdfTwoPattern.lean:58 | No closed quark line through the `qqg` vertices
+P4.h10.c.d11 | DISFact.PdfTwo.Out | PdfTwoPattern.lean:63 | A line leaving a set of order-one vertices, not to the target
+P4.h10.c.d12 | DISFact.PdfTwo.CCorr | PdfTwoPattern.lean:70 | No correction on a single target leg [G.20c]
+P4.h10.c.d13 | DISFact.PdfTwo.uset | PdfTwoPattern.lean:76 | A set of vertices without the target
+P4.h10.c.d14 | DISFact.PdfTwo.CReach | PdfTwoPattern.lean:79 | Every vertex reaches the target without a cut Wilson line [G.21]
+P4.h10.c.d15 | DISFact.PdfTwo.wset | PdfTwoPattern.lean:84 | A set of Wilson-line half-edges with those of the operators
+P4.h10.c.d16a | DISFact.PdfTwo.WClosed | PdfTwoPattern.lean:87 | The set [P4.h10.c.d15] is closed under the outward steps [G.21b] that start a...
+P4.h10.c.d16 | DISFact.PdfTwo.CPath | PdfTwoPattern.lean:97 | Every Wilson line is on a path from an operator to the cut [G.21]
+P4.h10.c.d17 | DISFact.PdfTwo.Std | PdfTwoPattern.lean:104 | The five patterns
+P4.h10.c.d18 | DISFact.PdfTwo.Std.pat | PdfTwoPattern.lean:111 | The pattern of [P4.h10.c.d17]
+P4.h10.c.d19 | DISFact.PdfTwo.Std.eik | PdfTwoPattern.lean:119 | Which order-one vertices of [P4.h10.c.d17] are `eikonalG`
+P4.h10.c.d20 | DISFact.PdfTwo.slot | PdfTwoPattern.lean:125 | Exchange of the two Wilson-line slots of the first (`a`) and second (`b`) vertex
+P4.h10.c.d21 | DISFact.PdfTwo.exch | PdfTwoPattern.lean:129 | Exchange of the two order-one vertices, on half-edges
+P4.h10.c.d22 | DISFact.PdfTwo.rho | PdfTwoPattern.lean:132 | Renumbering of the half-edges
+P4.h10.c.d23 | DISFact.PdfTwo.Concl | PdfTwoPattern.lean:136 | The conclusion
+P4.h10.c.d24 | DISFact.PdfTwo.Leaf | PdfTwoPattern.lean:143 | The check at a complete pattern
+P4.h10.c.d25 | DISFact.PdfTwo.st | PdfTwoPattern.lean:163 | Condition on the partner of one half-edge
+P4.h10.c.d26 | DISFact.PdfTwo.vals | PdfTwoPattern.lean:168 | The partner values
+P4.h10.c.d27 | DISFact.PdfTwo.search | PdfTwoPattern.lean:172 | Search over all patterns, half-edge by half-edge
+P4.h10.c.p1 | DISFact.PdfTwo.mem_vals | PdfTwoPattern.lean:179 | Every value is in the list [P4.h10.c.d26]
+P4.h10.c.p2 | DISFact.PdfTwo.leaf_of_search | PdfTwoPattern.lean:182 | The search [P4.h10.c.d27] covers every pattern
+P4.h10.c.p3 | DISFact.PdfTwo.search_ok | PdfTwoPattern.lean:215 | The search succeeds
+P4.h10.c.p4 | DISFact.PdfTwo.concl_of_pat | PdfTwoPattern.lean:221 | Patterns of the order-two PDF graphs
+P4.h10.c.s1 | DISFact.PdfTwo.Frame.legs_side | PdfTwoSum.lean:24 | The side of the target legs, from a pattern
+P4.h10.c.2 | DISFact.PdfTwo.pdfGraphValue_two_eq_zero_of_not_class | PdfTwoSum.lean:42 | Zeros
+P4.h10.c | DISFact.PdfTwo.sum_pdfGraphs_two_eq_classes | PdfTwoSum.lean:117 | The order-two PDF sum over classes
+P4.h10.c.d49 | DISFact.PdfTwo.classSum | PdfTwoSum.lean:130 | The sum of the PDF values over the labellings of `Γ₀`
+P4.h10.c.5 | DISFact.PdfTwo.sum_pdfGraphs_two_eq_classSum | PdfTwoSum.lean:135 | [P4.h10.c] with the class sums [P4.h10.c.d49]
+P4.h10.c.3 | DISFact.PdfTwo.sum_shapes | PdfTwoSum.lean:144 | The sum over a type of shapes, written out
+P4.h10.c.6 | DISFact.PdfTwo.sum_graph_named | PdfTwoSum.lean:156 | The sum over the classes of the quark operator by named graphs, for any funct...
+P4.h10.c.7 | DISFact.PdfTwo.sum_pdfGraphs_two_named | PdfTwoSum.lean:168 | [P4.h10.c.5] by named graphs, with names for the operator, the class sums and...
+P4.h10.c.4 | DISFact.PdfTwo.sum_pdfGraphs_two_quark | PdfTwoSum.lean:188 | The order-two quark PDF by named graphs
+P4.h10.c.v1 | DISFact.PdfTwo.pdfKin | PdfTwoVanish.lean:25 | The kinematic data of a PDF graph value [GE.20]
+P4.h10.c.v2 | DISFact.PdfTwo.pdfGraphValue_eq_zero_of_pre | PdfTwoVanish.lean:30 | A PDF graph has value `0` if its pre-integrand [GE.E26a] vanishes for every r...
+P4.h10.c.v3 | DISFact.PdfTwo.pre_eq_zero_of_chain | PdfTwoVanish.lean:64 | Outside the scope of the quark chain [GE.E32] the pre-integrand is `0`
+P4.h10.c.v4 | DISFact.PdfTwo.pdfGraphValue_gluon_eq_zero | PdfTwoVanish.lean:71 | The gluon operator is outside the scope of [GE.E32]
+P4.h10.c.v5 | DISFact.PdfTwo.targetFactor_eq_zero_of_side | PdfTwoVanish.lean:88 | If all legs of the target end on the same side of the cut, the target factor...
+P4.h10.c.v6 | DISFact.PdfTwo.pdfGraphValue_eq_zero_of_side | PdfTwoVanish.lean:113 | A PDF graph whose target legs all end on the same side of the cut has value `...
+P4.h10.c.v7 | DISFact.PdfTwo.flatMatD_eq_zero | PdfTwoVanish.lean:133 | Flat lines with zero coefficients have the zero matrix
+P4.h10.c.v8 | DISFact.PdfTwo.gluonTermsD_label | PdfTwoVanish.lean:142 | In Feynman gauge a gluon line without mark has equal Lorentz labels at its en...
+P4.h10.c.v9 | DISFact.PdfTwo.pdfLineD_coeff | PdfTwoVanish.lean:157 | The PDF line [GE.E32e] has zero coefficients if the gluon `g` of the `eikonal...
+P4.h10.c.v10 | DISFact.PdfTwo.pdfGraphValue_eq_zero_of_eikonal_gluon | PdfTwoVanish.lean:189 | In Feynman gauge a PDF graph with a gluon between two `eikonalG` vertices has...
+P4.h10.c.v11 | DISFact.PdfTwo.ae_pinMeasure | PdfTwoVanish.lean:255 | A pinned loop has its plus value almost everywhere in the loop measure [GE.E31a]
+P4.h10.c.v12 | DISFact.PdfTwo.radial_zero | PdfTwoVanish.lean:273 | The radial functional of the zero integrand
+P4.h10.c.v13 | DISFact.PdfTwo.endpoint_zero | PdfTwoVanish.lean:279 | The endpoint functional of the zero integrand
+P4.h10.c.v14 | DISFact.PdfTwo.pdfGraphValue_eq_zero_of_pinned | PdfTwoVanish.lean:289 | A PDF graph with one cut Wilson line `c` has value `0` if its integrand [GE.E...
+P4.h10.c.v15 | DISFact.PdfTwo.termEvalDAt_eq_zero_of_cut | PdfTwoVanish.lean:378 | If a cut line has a plus momentum `≤ 0` from left to right, [GE.E29] is `0`
+P4.h10.c.v16 | DISFact.PdfTwo.pdfGraphValue_eq_zero_of_op_cut | PdfTwoVanish.lean:395 | If the parton line `y` and the Wilson line `c` of the left operator are both...
 GE.E12b26 | DISFact.GE.mem_walkQuark_iff | QuarkLoopsRelabel.lean:18 | Membership in a walk [GE.E12a], by the number of steps
 GE.E12b27 | DISFact.GE.mem_walkQuark_of_iterate | QuarkLoopsRelabel.lean:46 | A closed walk contains every half-edge reached from its start
 GE.E12b28 | DISFact.GE.walkQuark_toFinset_eq | QuarkLoopsRelabel.lean:59 | Each half-edge of a closed walk has the same closed walk, as a set
