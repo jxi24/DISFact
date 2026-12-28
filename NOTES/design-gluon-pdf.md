@@ -162,3 +162,39 @@ D1 (A) changes H3, E3 an approved definition, D3 H2: each needs the project lead
 **Order of the changes.** `Z_gq` and `Z_gg` of D3 enter H2 only **together with the switch N7**. Before it the bare gluon PDF at k = 2 is 0 in the evaluator; with the QCD `Z_gq` fixed in H2,
 H1 `pdf_finite` would then be false for every target with `P_gq ⊗ Σ_q f⁰_q ≠ 0`, and the theorem would be empty for it. The quark block (#257) is independent and comes first; `Z_qg` is harmless as long as
 `f⁰_g = 0`. E3 and the D1 clause also go with the switch, so that every version of `main` has one consistent set of definitions. N6 is therefore prepared earlier but merged with N7.
+
+## 8. N0: check in d dimensions (2026-12-27)
+Scripts: `gluon_pdf_lean_defs.py` (the definitions, term lists as in Lean, own colour and Dirac algebra, `d` a parameter), `gluon_pdf_check_d.py` (checks, 45 s). Sections 0–5 stand; the definitions of section 3 need the additions marked **(+)**.
+
+**Definitions, ready for Lean.** `t : Term Γ`, `H : HardSplit Γ`, `K := ξ·P⁺ : ℝ`, `n = wilsonDir`, `n̄ = ⟨1,0,0⟩`, `c_h = ltCoeff t H.dir h`, `g = 4π`. Conjugation right of the cut: `sideConj`.
+
+| Name | Type and content |
+|---|---|
+| `gluonOpTerms t H K hL hR` | `List (ℂ × GEnd × GEnd)`, ends at the gluon half-edges of the left and right operator. `q = −propMom hL`, `q' = +propMom hR`. The six terms of section 3. **(+)** `q_T` is the flat line `[(1, vec q_⊥), (−c_hL, lT)]`, `q'_T` is `[(1, vec q'_⊥), (+c_hR, lT)]`, and `q_T·q'_T = q_⊥·q'_⊥ + c_hL c_hR lsq`. Phases `(−i)(+i) = 1` and `1/K` are included |
+| `gggTermsD t H v` | **(+)** `List (ℂ × (hᵢ,hⱼ joined) × h_k × end)`, slots from `slotHE`, `p = vertexMom`: `(γ; 0,1; 2; p₀−p₁), (γ; 0,2; 1; p₂−p₀), (γ; 1,2; 0; p₁−p₂)`, `γ = −g` left, `+g` right (**B148**: `bosonRule` has `−g` on both sides). The end is a `momLine` difference with its `lT` part. Colour `f` must read the same slots |
+| `wilsonColor` | `Σ_c (T^{g_m}⋯T^{g_1})_{c a_L} · conj((T^{g'_m'}⋯T^{g'_1})_{c a_R})`, `(T^a)_{bc} = adjointGenerator a b c`, `g_1` next to the operator |
+| `gluonColorD` | **(+)** `colorFactorD` cannot be used: at a gluon operator it compares `col3` of a gluon (always 0), and it gives `eikonalG` the fundamental `T^a`. New: `f^{abc}`, `T^a`, `δ` on the non-eikonal lines, times `wilsonColor`. The sum over `Assign` must fix the `Fin 3` labels of the eikonal half-edges (as `tgtSpinOnly` does for spins), else each one gives a factor 3 |
+| `lorentzNetD t H η d μT` | ends at a half-edge: line side from `gluonTermsD` or `tgtGluonEntry`, vertex side from `gluonOpTerms`, `gggTermsD`, chain slot (`qqg`), or `n` with `±ig` (`eikonalG`; not `eikVertexD`). Follow the labels: cycle → `d`; open path between two linear ends → scalar product; with a chain slot → that end; two slots → shared label. Then `flatMatD` for the chain |
+| scalar product of ends | **(+)** `vec·vec` = `LC.dot`, `lT·lT = lsq`, `vec·lT = 0`. Exact for `H.extra = true` (`r = 2`), the scheme of [GE.E29]. Products need `lsq²`, so the net returns a number and not a pair `(w₀, w₁)` |
+| `H.extra = false` | **(+)** ambiguous: `vec·lT` must then be averaged jointly over all scalar products and the chain. Proposed: value 0 if some `c_h ≠ 0` and `extra = false` |
+| `gluonOpPre` | `1/(nV! nH!) · (−1)^closedFermionLoops · eikLinesD · Σ_σ gluonColorD · targetFactor · lorentzNetD`; `eikLinesD`, `quarkLineD`, `gluonTermsD` unchanged |
+
+**Results**
+
+| Check | Result |
+|---|---|
+| (i) `d = 4`, single endpoint, random colour and Lorentz tensors on all target legs (1, 2, 3, 4 legs), `η = 0.1` | [N] 68 classes, 33 not 0: largest rel. difference 2.0e−13. Not compared: 18 classes of order 2 with a ghost or `gggg` vertex (out of scope, 0 by section 2 or ghost legs) |
+| (iii) the same with explicit components in `n = 5, 6, 7` dimensions, loop momentum with an extra component | [N] same 68 classes, 2.0e−13 for each `n`; the value is of degree 1 in `d` for all kept real graphs (second difference 1e−15), so three integer dimensions fix it |
+| (iii) `P_gq(d)`, real pole, `r = 0`, sympy | [N] `2C_F[(1+(1−z)²)/z − εz]`: difference to the **literature value** exactly 0 |
+| (iii) `P_gg(d)`, `z < 1`: 4-dimensional target, and average over `d − 2` polarizations | [N] both `4C_A[z/(1−z) + (1−z)/z + z(1−z)]` without `ε`: difference to the **literature value** exactly 0 |
+| (iii) the same with `r = 2`, three pairs `(z, d)`, `d = 3.7, 3.2, 4.6` | [N] equal to 10 decimals: `r = 0` and `r = 2` agree |
+| (ii) 4 random label orders for 33 classes; all slot orders of `ggg`, `d = 3.3` | [N] 8.8e−15 both |
+| (iv) poles, off-shell `k`, no `A⁺` | [N] `P_gq` (quark, antiquark) and `P_gg` at four `z` to 8 decimals; `δ(1−z)`: 6.00000000 = `2C_A` |
+| (v) order 0 | [N] `(1/K)Σ_j(KA^j − k^jA⁺)(KB^j − k^jB⁺)`, colour `δ_ab`; `K M^{jj}` without `A⁺`; density [G.37.E15] gives `k⁺` for all `d` |
+| (vi) sign of `ggg` on the right | [N] with the present rule the ladder is negative (−23.28) and mirror graphs are minus the conjugate: B148 |
+
+- Literature: the `d`-dimensional splitting functions `P̂_gq`, `P̂_gg` averaged over polarizations (Catani, Seymour, hep-ph/9605323), quoted from memory, not looked up. The explicit-component comparison is the independent derivation.
+- `gluon_pdf_lib.py` had an error that the comparison found: for two emissions on one side the end of the middle Wilson segment was chosen by the size of the momenta. Fixed; it concerns only classes that section 4 does not use, and the output of section 4 is unchanged.
+
+**Not checked:** `ξ_gauge ≠ 1`; K-gluon and transverse marks, momentum substitutions (region terms); `d`-dimensional finite parts of the virtual graphs after integration (only the integrand); closed quark lines except where colour gives 0;
+one Lorentz label shared by two Dirac chains (order four; `flatMatD` cannot do it, the script raises an error); `gggg` and ghost vertices; the labelled sum itself (the script uses classes with `1/|Aut|`).
