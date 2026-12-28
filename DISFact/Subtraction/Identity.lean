@@ -5,7 +5,7 @@ import Mathlib
 
 Pure combinatorics over a finite partially ordered set `ι` of regions and an arbitrary family of
 additive maps `T R : M →+ M` (the approximators) on an additive group `M` (the integrands).
-The subtraction terms are defined by the recursion of Collins (2011) §10.8:
+The subtraction terms are defined by the recursion of Collins (2011) §10.1.4, (10.3) and (10.4):
 `C_R Γ = T_R (Γ − ∑_{R' < R} C_{R'} Γ)`.
 Nothing here depends on the graph chapter; `Subtraction.Remainder` specializes it.
 -/

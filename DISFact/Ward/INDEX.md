@@ -11,4 +11,4 @@ W.1c | DISFact.ct_ctCurrent_eq_ctQuark_of_valid | CurrentWard.lean:126 | One-loo
 P1a.1 | DISFact.DiracTraceRules.slash_eq_sub | Eikonal.lean:18 | `k̸ = (p̸ + k̸) − p̸`
 P1a | DISFact.DiracTraceRules.ward_one_gluon | Eikonal.lean:23 | One-gluon eikonal (Ward) identity, propagator form
 P1a.2 | DISFact.DiracTraceRules.ward_one_gluon_onShell | Eikonal.lean:31 | Eikonal limit on an on-shell line
-P1b | DISFact.DiracTraceRules.ward_two_gluons_onShell | WardIdentity.lean:31 | Two longitudinal gluons on an on-shell line, abelian form
+P1b | DISFact.DiracTraceRules.ward_two_gluons_onShell | WardIdentity.lean:32 | Two longitudinal gluons on an on-shell line, abelian form
