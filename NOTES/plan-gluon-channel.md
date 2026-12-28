@@ -3,6 +3,8 @@
 Combines `study-gluon-code.md` (definitions), `study-gluon-physics.md` (formulas, end-to-end numerics), `study-gluon-pointwise.md` (H5 bounds). Paper and numerics only; nothing is proved in Lean.
 Marks: [N] numerics rerun or checked by the lead, [n] numerics by an agent only, [P] paper.
 
+**Order-two gluon PDF (B138 (B)): `design-gluon-pdf.md`.** It extends D1 and D3 and replaces `gluonOpPre` of g3.
+
 ## Result
 1. The gluon channel factorizes at one loop for the sum of the fusion graphs and an arbitrary target tensor `M^{μν}`; poles cancel for two targets, the rest falls about like `1/Q²`. [N]
 2. With `M^{+ν} = 0` and the corrected approximator (D2), every H5 bound tested holds graph by graph and pointwise. [n]
@@ -24,7 +26,7 @@ Marks: [N] numerics rerun or checked by the lead, [n] numerics by an agent only,
 Wrong region terms give no Lean error: H5 is a hypothesis and only becomes false. So each definition below is compared with the scripts before proofs start.
 
 ## Decisions
-- **D0a, D0b**: B137 (A), B138 (A). Independent of the gluon channel; do them first.
+- **D0a**: B137 (A), decided 2026-12-27. **D0b**: B138, decided 2026-12-27: option (B), evaluate the order-two gluon PDF (the plan proposed (A)). D1 (A), D3 (A: all four entries, with the switch) and E1, E3 of `design-gluon-pdf.md` decided 2026-12-27, see its section 7. D2, D4, D5: as proposed here, not yet confirmed.
 - **D1. H3:** a target with gluon legs only has no `A⁺` component. General targets later as a corollary: `Σ_graphs H·M = Σ_graphs H·M̃` exactly (Ward identity of the quark loop, checked to 1.5e−14).
   The rejected option is H5 for the sum of the four graphs, with two more regions.
 - **D2. Approximator** (changes Q-I5; nested rule as B137 (A)): `T_T: H_{μν}(k)M^{μν}(k) → + Σ_{i,j∈{1,2}} H_{ij}(k̂) M^{ij}(k̂⁺, k⁻, k_T)`. No `1/(d−2)`: it comes out of the phase-space integral.
