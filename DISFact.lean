@@ -160,6 +160,7 @@ import DISFact.Graphs.CDREps
 import DISFact.Graphs.CDREpsMoments
 import DISFact.Graphs.Model.SM
 import DISFact.Graphs.Model.SMChecks
+import DISFact.Graphs.WilsonOrientation
 import DISFact.Graphs.Model.Rules
 import DISFact.Graphs.Model.RulesConj
 import DISFact.Graphs.Model.SMChecksExtra
