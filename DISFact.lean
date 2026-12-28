@@ -262,10 +262,16 @@ import DISFact.Assembly.Factorize
 import DISFact.Assembly.FactorizeRemainder
 import DISFact.Assembly.GluonTreePdf
 import DISFact.Assembly.HardKernelAntiChain
+import DISFact.Assembly.HardKernelAntiColour
 import DISFact.Assembly.HardKernelAntiData
 import DISFact.Assembly.HardKernelAntiKernel
+import DISFact.Assembly.HardKernelAntiLines
+import DISFact.Assembly.HardKernelAntiOpen
+import DISFact.Assembly.HardKernelAntiPipe
 import DISFact.Assembly.HardKernelAntiRev
 import DISFact.Assembly.HardKernelAntiRoute
+import DISFact.Assembly.HardKernelAntiShape
+import DISFact.Assembly.HardKernelAntiTree
 import DISFact.Assembly.HardKernelAntiWord
 import DISFact.Assembly.HardKernelLimit
 import DISFact.Assembly.HardKernelQuark
