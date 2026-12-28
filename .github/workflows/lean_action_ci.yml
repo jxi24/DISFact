@@ -31,6 +31,14 @@ jobs:
         with:
           path: sigs/base-sigs.txt
           key: disfact-sigs-${{ github.sha }}
+      - name: One-loop dependency report
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          lake env lean --run scripts/DependencyReport.lean > "$RUNNER_TEMP/disfact-edges.jsonl"
+          python3 -I scripts/dependency_report.py "$RUNNER_TEMP/disfact-edges.jsonl" > "$RUNNER_TEMP/disfact-report.md"
+          cat "$RUNNER_TEMP/disfact-report.md" >> "$GITHUB_STEP_SUMMARY"
       # API docs (leanprover-community/docgen-action) removed 2026-12-02: it failed on the
       # dependencies' `srcUri.github` targets, and GitHub Pages is not configured for this repo.
       # Re-add it once Pages is set up.
