@@ -354,7 +354,8 @@ Since B137 (A) `T_{T}T_{T,x,y}Γ` is Born × PDF rung at `k̂` with the *project
 **The antiquark rung (2026-12-28, `OrderTwoAnti{Mirror,Region,LadderPre,Ladder,LadderSum}.lean`):** the same statements for `(ladderG f).rev`, names with `_anti`, by comparison with the quark rung on the target `cjTarget T`.
 The two theorems with the kernel need `gaugeParam = 1`, from `disOneLoop_rev`. General and reusable: `termEvalDBare_revTerm`, `approxChain_rev`, `collinearScaling_cjTarget`, `pdfBare_cjTarget`.
 Numerics: `scripts/antiquark_ladder_region.py` (8 s), agreement 2.5e-15; it prints FAIL because one control has no power on this graph (explained there).
-**Open for antiquarks:** interference, struck line, vertices: for each graph the equality of the pre-integrands of the reversed and the quark term (template `OrderTwoAntiLadderPre.lean`).
+**The other antiquark graphs (2026-12-28, `OrderTwoAntiReal{,Pre,Nest,Sum}.lean`):** `C_{T} Γ`, nested terms and class sums of both interference cuts, the struck line and both vertices (`sum_targetRegionD_{outerLeft,outerRight,struck}_anti`, `sum_targetRegionD_vertex_pdfBare_anti`), `F₁` and `F₂`, with `gaugeParam = 1`. Numerics: `scripts/antiquark_real_region.py` (PASS, 3 s; not the vertices).
+**Struck line (`RegionSumStruck.lean`):** `{T}` is its only region, so `C_{T} Γ = T_{T} Γ`, both flows (`sum_targetRegionD_struck{,_anti}`).
 
 **`C_{T,x}` of the interference cuts against `pdfGraphValue`** (2026-12-27). PDF graphs: `chainWilsonGraph f true` for `outerLeftG`, its mirror `chainWilsonMirror f` (new) for `outerRightG`.
 - Numerics (`scripts/real_nested_cx_pdf.py`, 2 s; criterion in its docstring, fixed before the first run and not changed; all checks pass). It transliterates the rules by hand and does not run Lean. The factors match, with no extra constant:
