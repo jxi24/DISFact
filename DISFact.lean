@@ -682,5 +682,9 @@ import DISFact.Assembly.UVStruckRight
 import DISFact.Assembly.VertexClass
 import DISFact.Assembly.VertexClassRegroup
 import DISFact.Assembly.WilsonPole
+import DISFact.Assembly.WilsonTwoDirac
+import DISFact.Assembly.WilsonTwoHard
+import DISFact.Assembly.WilsonTwoMatch
+import DISFact.Assembly.WilsonTwoPole
 import DISFact.Main
 import DISFact.Examples.B12Report
