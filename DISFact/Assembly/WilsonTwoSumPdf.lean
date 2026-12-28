@@ -65,9 +65,10 @@ theorem targetFactor_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term
     (h2 : (if c.getD true then t.vertexMom (2 : Fin 14) L else lcNeg (t.vertexMom (2 : Fin 14) L)) = g₁)
     (h3 : (if c.getD false then t.vertexMom (3 : Fin 14) L else lcNeg (t.vertexMom (3 : Fin 14) L)) = g₂)
     (x : TwoIdx) (m : Fin 3) : targetFactor t (asgG f anti c x m) L (0 : Fin 5) = twoAmpF t.kin.T f anti c K g₁ g₂ x := by
-  have hch : (legChains (Γ := wilG f anti c) (0 : Fin 5)).length = 1 := by
-    rcases c with _ | _ | _ <;> cases anti <;> rfl
-  rw [targetFactor, fermionOrderSign_eq_one t _ (by rw [hch]), one_mul, targetFactorEdges_wilG f anti c t]
+  have hch : ((hList (wilG f anti c) (0 : Fin 5)).filter fun h =>
+      match (wilG f anti c).g.field h with | .quark _ => true | _ => false).length ≤ 1 := by
+    rcases c with _ | _ | _ <;> cases anti <;> exact Nat.le_refl 1
+  rw [targetFactor, fermionOrderSign_eq_one t _ hch, one_mul, targetFactorEdges_wilG f anti c t]
   rcases c with _ | _ | _ <;> cases anti <;>
     simp only [Option.getD_none, Option.getD_some, ite_true, ite_false, Bool.false_eq_true, twoLegs] at h0 h1 h2 h3 <;>
     simp only [slotsG, ite_true, ite_false, Bool.false_eq_true, targetFactorOn, hb, reduceCtorEq, twoAmpF, twoAmp] <;>
@@ -83,10 +84,10 @@ theorem asgG_injective (f : Fin nf) (anti : Bool) (c : Option Bool) :
   have e2 := congrFun hxy (2 : Fin 14)
   have e3 := congrFun hxy (3 : Fin 14)
   have em := congrFun hxy (9 : Fin 14)
-  have e0' : (b1, a1) = (b1', a1') := by cases anti <;> exact e0
-  have e1' : (b2, a2) = (b2', a2') := by cases anti <;> exact e1
-  have e2' : (b3, a3) = (b3', a3') := by cases anti <;> exact e2
-  have e3' : (b4, a4) = (b4', a4') := by cases anti <;> exact e3
+  have e0' : (b1, a1) = (b1', a1') := by rcases c with _ | _ | _ <;> cases anti <;> exact e0
+  have e1' : (b2, a2) = (b2', a2') := by rcases c with _ | _ | _ <;> cases anti <;> exact e1
+  have e2' : (b3, a3) = (b3', a3') := by rcases c with _ | _ | _ <;> cases anti <;> exact e2
+  have e3' : (b4, a4) = (b4', a4') := by rcases c with _ | _ | _ <;> cases anti <;> exact e3
   have em' : m = m' := by rcases c with _ | _ | _ <;> cases anti <;> exact congrArg Prod.snd em
   simp only [Prod.mk.injEq] at e0' e1' e2' e3' ⊢
   exact ⟨⟨⟨e0'.2, e1'.2, e2'.2, e3'.2⟩, e0'.1, e1'.1, e2'.1, e3'.1⟩, em'⟩
@@ -101,7 +102,78 @@ def wilEnd : Option Bool → Fin 14 × Fin 14
   | some _ => (12, 11)
   | none => (11, 12)
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 4000000 in
+/-- **[P4.h12.b.g5a]** The Wilson generator at vertex `3` for the placement `none`, in quark flow. -/
+theorem eikColor_wilGN3 (f : Fin nf) (anti : Bool) (σ : Assign (wilG f anti none)) :
+    eikonalVertexColor σ (8 : Fin 14) (9 : Fin 14) (10 : Fin 14) =
+      (if anti then -Model.SM.eikonalColor (adjOf ((wilG f anti none).g.field (10 : Fin 14)) (σ (10 : Fin 14)).2) (colAt σ (8 : Fin 14)) (colAt σ (9 : Fin 14))
+      else Model.SM.eikonalColor (adjOf ((wilG f anti none).g.field (10 : Fin 14)) (σ (10 : Fin 14)).2) (colAt σ (9 : Fin 14)) (colAt σ (8 : Fin 14))) := by
+  cases anti <;> simp only [eikonalVertexColor, Bool.false_eq_true, ite_false, ite_true]
+  · change 1 * _ = _
+    exact one_mul _
+  · change (-1 : ℂ) * _ = _
+    exact neg_one_mul _
+
+set_option maxHeartbeats 4000000 in
+/-- **[P4.h12.b.g5b]** The Wilson generator at vertex `4` for the placement `none`, in quark flow. -/
+theorem eikColor_wilGN4 (f : Fin nf) (anti : Bool) (σ : Assign (wilG f anti none)) :
+    eikonalVertexColor σ (11 : Fin 14) (12 : Fin 14) (13 : Fin 14) =
+      (if anti then -Model.SM.eikonalColor (adjOf ((wilG f anti none).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2) (colAt σ (12 : Fin 14)) (colAt σ (11 : Fin 14))
+      else Model.SM.eikonalColor (adjOf ((wilG f anti none).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2) (colAt σ (11 : Fin 14)) (colAt σ (12 : Fin 14))) := by
+  cases anti <;> simp only [eikonalVertexColor, Bool.false_eq_true, ite_false, ite_true]
+  · change 1 * _ = _
+    exact one_mul _
+  · change (-1 : ℂ) * _ = _
+    exact neg_one_mul _
+
+set_option maxHeartbeats 4000000 in
+/-- **[P4.h12.b.g5c]** The Wilson generator at vertex `3` for the placement `(some false)`, in quark flow. -/
+theorem eikColor_wilGR3 (f : Fin nf) (anti : Bool) (σ : Assign (wilG f anti (some false))) :
+    eikonalVertexColor σ (8 : Fin 14) (9 : Fin 14) (10 : Fin 14) =
+      (if anti then -Model.SM.eikonalColor (adjOf ((wilG f anti (some false)).g.field (10 : Fin 14)) (σ (10 : Fin 14)).2) (colAt σ (8 : Fin 14)) (colAt σ (9 : Fin 14))
+      else Model.SM.eikonalColor (adjOf ((wilG f anti (some false)).g.field (10 : Fin 14)) (σ (10 : Fin 14)).2) (colAt σ (9 : Fin 14)) (colAt σ (8 : Fin 14))) := by
+  cases anti <;> simp only [eikonalVertexColor, Bool.false_eq_true, ite_false, ite_true]
+  · change 1 * _ = _
+    exact one_mul _
+  · change (-1 : ℂ) * _ = _
+    exact neg_one_mul _
+
+set_option maxHeartbeats 4000000 in
+/-- **[P4.h12.b.g5d]** The Wilson generator at vertex `4` for the placement `(some false)`, in quark flow. -/
+theorem eikColor_wilGR4 (f : Fin nf) (anti : Bool) (σ : Assign (wilG f anti (some false))) :
+    eikonalVertexColor σ (11 : Fin 14) (12 : Fin 14) (13 : Fin 14) =
+      (if anti then -Model.SM.eikonalColor (adjOf ((wilG f anti (some false)).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2) (colAt σ (11 : Fin 14)) (colAt σ (12 : Fin 14))
+      else Model.SM.eikonalColor (adjOf ((wilG f anti (some false)).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2) (colAt σ (12 : Fin 14)) (colAt σ (11 : Fin 14))) := by
+  cases anti <;> simp only [eikonalVertexColor, Bool.false_eq_true, ite_false, ite_true]
+  · change 1 * _ = _
+    exact one_mul _
+  · change (-1 : ℂ) * _ = _
+    exact neg_one_mul _
+
+set_option maxHeartbeats 4000000 in
+/-- **[P4.h12.b.g5e]** The Wilson generator at vertex `3` for the placement `(some true)`, in quark flow. -/
+theorem eikColor_wilGL3 (f : Fin nf) (anti : Bool) (σ : Assign (wilG f anti (some true))) :
+    eikonalVertexColor σ (8 : Fin 14) (9 : Fin 14) (10 : Fin 14) =
+      (if anti then -Model.SM.eikonalColor (adjOf ((wilG f anti (some true)).g.field (10 : Fin 14)) (σ (10 : Fin 14)).2) (colAt σ (8 : Fin 14)) (colAt σ (9 : Fin 14))
+      else Model.SM.eikonalColor (adjOf ((wilG f anti (some true)).g.field (10 : Fin 14)) (σ (10 : Fin 14)).2) (colAt σ (9 : Fin 14)) (colAt σ (8 : Fin 14))) := by
+  cases anti <;> simp only [eikonalVertexColor, Bool.false_eq_true, ite_false, ite_true]
+  · change 1 * _ = _
+    exact one_mul _
+  · change (-1 : ℂ) * _ = _
+    exact neg_one_mul _
+
+set_option maxHeartbeats 4000000 in
+/-- **[P4.h12.b.g5f]** The Wilson generator at vertex `4` for the placement `(some true)`, in quark flow. -/
+theorem eikColor_wilGL4 (f : Fin nf) (anti : Bool) (σ : Assign (wilG f anti (some true))) :
+    eikonalVertexColor σ (11 : Fin 14) (12 : Fin 14) (13 : Fin 14) =
+      (if anti then -Model.SM.eikonalColor (adjOf ((wilG f anti (some true)).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2) (colAt σ (11 : Fin 14)) (colAt σ (12 : Fin 14))
+      else Model.SM.eikonalColor (adjOf ((wilG f anti (some true)).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2) (colAt σ (12 : Fin 14)) (colAt σ (11 : Fin 14))) := by
+  cases anti <;> simp only [eikonalVertexColor, Bool.false_eq_true, ite_false, ite_true]
+  · change 1 * _ = _
+    exact one_mul _
+  · change (-1 : ℂ) * _ = _
+    exact neg_one_mul _
+
 /-- **[P4.h12.b.g5]** Wilson generators of `wilG` in quark flow. -/
 theorem eikonalVertexColor_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (σ : Assign (wilG f anti c)) :
     eikonalVertexColor σ (8 : Fin 14) (9 : Fin 14) (10 : Fin 14) = (if anti then -Model.SM.eikonalColor (adjOf ((wilG f anti c).g.field (10 : Fin 14)) (σ (10 : Fin 14)).2) (colAt σ (8 : Fin 14)) (colAt σ (9 : Fin 14))
@@ -109,11 +181,10 @@ theorem eikonalVertexColor_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (σ
     eikonalVertexColor σ (11 : Fin 14) (12 : Fin 14) (13 : Fin 14) =
       (if anti then -Model.SM.eikonalColor (adjOf ((wilG f anti c).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2) (colAt σ (wilEnd c).2) (colAt σ (wilEnd c).1)
       else Model.SM.eikonalColor (adjOf ((wilG f anti c).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2) (colAt σ (wilEnd c).1) (colAt σ (wilEnd c).2)) := by
-  constructor <;> rcases c with _ | _ | _ <;> cases anti <;>
-    simp only [eikonalVertexColor, Bool.false_eq_true, ite_false, ite_true] <;>
-    first
-    | (change 1 * _ = _; exact one_mul _)
-    | (change (-1 : ℂ) * _ = _; exact neg_one_mul _)
+  rcases c with _ | _ | _
+  · exact ⟨eikColor_wilGN3 f anti σ, eikColor_wilGN4 f anti σ⟩
+  · exact ⟨eikColor_wilGR3 f anti σ, eikColor_wilGR4 f anti σ⟩
+  · exact ⟨eikColor_wilGL3 f anti σ, eikColor_wilGL4 f anti σ⟩
 
 set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.g6]** Vertex colours of `wilG`. -/
@@ -172,10 +243,10 @@ theorem exists_asgG (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term (wilG
   obtain ⟨⟨⟨⟨⟨-, w1⟩, w2⟩, -⟩, -⟩, p0, p1, p2, p3, p5, p7, p9⟩ := h
   have w1 := of_ite_ne_zero w1
   have w2 := of_ite_ne_zero w2
-  have q0 : colAt σ (0 : Fin 14) = colAt σ (4 : Fin 14) := by cases anti <;> exact of_ite_ne_zero p0
-  have q1 : colAt σ (1 : Fin 14) = colAt σ (6 : Fin 14) := by cases anti <;> exact of_ite_ne_zero p1
-  have q2 : adjOf ((wilG f anti c).g.field (2 : Fin 14)) (σ (2 : Fin 14)).2 = adjOf ((wilG f anti c).g.field (10 : Fin 14)) (σ (10 : Fin 14)).2 := by cases anti <;> exact of_ite_ne_zero p2
-  have q3 : adjOf ((wilG f anti c).g.field (3 : Fin 14)) (σ (3 : Fin 14)).2 = adjOf ((wilG f anti c).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2 := by cases anti <;> exact of_ite_ne_zero p3
+  have q0 : colAt σ (0 : Fin 14) = colAt σ (4 : Fin 14) := by rcases c with _ | _ | _ <;> cases anti <;> exact of_ite_ne_zero p0
+  have q1 : colAt σ (1 : Fin 14) = colAt σ (6 : Fin 14) := by rcases c with _ | _ | _ <;> cases anti <;> exact of_ite_ne_zero p1
+  have q2 : adjOf ((wilG f anti c).g.field (2 : Fin 14)) (σ (2 : Fin 14)).2 = adjOf ((wilG f anti c).g.field (10 : Fin 14)) (σ (10 : Fin 14)).2 := by rcases c with _ | _ | _ <;> cases anti <;> exact of_ite_ne_zero p2
+  have q3 : adjOf ((wilG f anti c).g.field (3 : Fin 14)) (σ (3 : Fin 14)).2 = adjOf ((wilG f anti c).g.field (13 : Fin 14)) (σ (13 : Fin 14)).2 := by rcases c with _ | _ | _ <;> cases anti <;> exact of_ite_ne_zero p3
   have q5 : colAt σ (5 : Fin 14) = colAt σ (8 : Fin 14) := by rcases c with _ | _ | _ <;> cases anti <;> exact of_ite_ne_zero p5
   rcases c with _ | _ | _ <;> cases anti
   · have q7 : colAt σ (7 : Fin 14) = colAt σ (11 : Fin 14) := of_ite_ne_zero p7
@@ -351,7 +422,7 @@ theorem sum_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (t t' : Term (wilG
       colorFactorD t' (asgG f anti c x m) * (twoAmpF t.kin.T f anti c K g₁ g₂ x * N x.2.1 x.2.2.1 x.2.2.2.1 x.2.2.2.2) := by
     intro m
     rw [targetFactor_wilG f anti c t hb L h0 h1 h2 h3, mul_assoc]
-    cases anti <;> rfl
+    rcases c with _ | _ | _ <;> cases anti <;> rfl
   refine (Finset.sum_congr rfl fun m _ => e m).trans ?_
   rw [← Finset.sum_mul, mul_assoc]
   refine congrArg (· * _) ?_

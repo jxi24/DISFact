@@ -92,9 +92,10 @@ theorem targetFactor_wilD (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term
     (h2 : (if c.getD true then t.vertexMom (12 : Fin 14) L else lcNeg (t.vertexMom (12 : Fin 14) L)) = g₁)
     (h3 : (if c.getD false then t.vertexMom (13 : Fin 14) L else lcNeg (t.vertexMom (13 : Fin 14) L)) = g₂)
     (x : TwoIdx) (m : Fin 3) : targetFactor t (asgD f anti c x m) L (0 : Fin 5) = twoAmpF t.kin.T f anti c K g₁ g₂ x := by
-  have hch : (legChains (Γ := wilD f anti (c.getD true) (c.getD false)) (0 : Fin 5)).length = 1 := by
-    rcases c with _ | _ | _ <;> cases anti <;> rfl
-  rw [targetFactor, fermionOrderSign_eq_one t _ (by rw [hch]), one_mul, targetFactorEdges_wilD f anti c t]
+  have hch : ((hList (wilD f anti (c.getD true) (c.getD false)) (0 : Fin 5)).filter fun h =>
+      match (wilD f anti (c.getD true) (c.getD false)).g.field h with | .quark _ => true | _ => false).length ≤ 1 := by
+    rcases c with _ | _ | _ <;> cases anti <;> exact Nat.le_refl 1
+  rw [targetFactor, fermionOrderSign_eq_one t _ hch, one_mul, targetFactorEdges_wilD f anti c t]
   rcases c with _ | _ | _ <;> cases anti <;>
     simp only [Option.getD_none, Option.getD_some, ite_true, ite_false, Bool.false_eq_true, twoLegs] at h0 h1 h2 h3 <;>
     simp only [slotsD, ite_true, ite_false, Bool.false_eq_true, targetFactorOn, hb, reduceCtorEq, twoAmpF, twoAmp] <;>
