@@ -599,6 +599,29 @@ P4.g0.b | DISFact.exists_op_leg_target | GluonTreePdf.lean:52 | If a graph has o
 P4.g0.c | DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero | GluonTreePdf.lean:103 | In an order-zero PDF graph, for every parton, each line carries the loop mome...
 P4.g0.d | DISFact.pdfGraphValue_gluon_zero_eq_zero | GluonTreePdf.lean:154 | Every order-zero gluon PDF graph has value `0`, for every target, momentum fr...
 P4.g0 | DISFact.MSbarScheme.pdfBare_zero_gluon | GluonTreePdf.lean:169 | The tree-level gluon PDF vanishes
+P4.h14.g9 | DISFact.HardKernel.fermion | HardKernelCoeff.lean:20 | The flavour of a quark or antiquark; the parton `a` with `anti`
+P4.h14.g10 | DISFact.HardKernel.sum_disTree_fermion | HardKernelCoeff.lean:23 | The Born sum for a quark or antiquark target
+P4.h14.g11 | DISFact.HardKernel.eventually_coeffEpsPairing_one | HardKernelCoeff.lean:33 | The pairing [A.1e] of the one-loop coefficient for a quark or antiquark target
+P4.h14.g12 | DISFact.HardKernel.coeff_one_eq | HardKernelCoeff.lean:78 | `coeff` at order one is the choice for the pairing [A.1e] with the Born coeff...
+P4.h14.g13 | DISFact.HardKernelReal.sum_twoCut_gen | HardKernelCoeffOne.lean:29 | The two-cut order-two DIS graphs of a quark target
+P4.h14.g14 | DISFact.HardKernelReal.IsPoly.data | HardKernelCoeffOne.lean:107 | A polynomial profile [P4.h13.w2] has endpoint data for `‖ε‖ < 1`
+P4.h14.g15 | DISFact.HardKernelReal.hardKernel_reg_data | HardKernelCoeffOne.lean:119 | The regular part of the kernel [P4.h14.e7]
+P4.h14.g16 | DISFact.HardKernelReal.parts_real_all | HardKernelCoeffOne.lean:151 | The real graphs
+P4.h14.g17 | DISFact.HardKernelReal.sum_plus_real | HardKernelCoeffOne.lean:170 | The profile of the four real graphs, `F₁` and `F₂`
+P4.h14.g18 | DISFact.HardKernelReal.sum_twoCut_parts | HardKernelCoeffOne.lean:186 | The two-cut part of the order-two partonic sum , `F₁` and `F₂/x`, for `0 < ‖ε...
+P4.h14.g19 | DISFact.HardKernelReal.sum_not_twoCut_all | HardKernelCoeffOne.lean:238 | The `δ` part of the graphs without exactly two cut lines, `F₁` and `F₂` ([P4....
+P4.h14.g20 | DISFact.HardKernelReal.sum_treeResidue_all | HardKernelCoeffOne.lean:263 | The residue [G.37.E22] of the two external legs, `F₁` and `F₂` ([P4.h13.y53])
+P4.h14.g21 | DISFact.HardKernelReal.partonicDISOrderTwo_parts | HardKernelCoeffOne.lean:279 | The complete order-two partonic sum [G.37.E35] of a quark target , `F₁` and `...
+P4.h14.g22 | DISFact.HardKernelReal.conv_partonicDISOrderTwo_sub | HardKernelCoeffOne.lean:314 | The kernel from the partonic sum
+P4.h14.g23 | DISFact.HardKernel.chargedLimit | HardKernelCoeffOne.lean:385 | `e_f²` times the textbook coefficient [P4.h14.e8] at `ln(1/r_f²)`, `r_f = μ_f/Q`
+P4.h14.g24 | DISFact.HardKernel.isCoeffLimit_coeff_one | HardKernelCoeffOne.lean:392 | The limit predicate for `coeff` at order one , quark target, `F₁` and `F₂`
+P4.h14.g | DISFact.HardKernel.conv_coeff_one_treePdf | HardKernelCoeffOne.lean:414 | `coeff` at order one is the hard kernel on the tree PDF , quark target, `F₁`...
+P4.h14.g25 | DISFact.HardKernel.conv_coeff_one_treePdf_scales | HardKernelCoeffOne.lean:433 | [P4.h14.g] at the scales of [P4]
+P4.h14.g3 | DISFact.conv_congr_Ioo | HardKernelConv.lean:15 | `conv` only depends on the plus and the regular part on `(0, 1)`
+P4.h14.g4 | DISFact.CoeffFn.Regular.integrable_conv | HardKernelConv.lean:34 | The integrals of [R.7] converge for a regular coefficient function and a smoo...
+P4.h14.g5 | DISFact.conv_lin | HardKernelConv.lean:76 | `conv` is linear in the coefficient function, on smooth densities
+P4.h14.g6 | DISFact.conv_smul_coeff | HardKernelConv.lean:102 | `conv` commutes with a constant factor of the coefficient function
+P4.h14.g7 | DISFact.FR.expectedZ1qq_regular | HardKernelConv.lean:110 | `[H.P2]` is regular
 P4.h13.z1 | DISFact.HardKernelReal.quarkContraction_line | HardKernelCt.lean:25 | Colour and spin contraction of a single quark line
 P4.h13.z2 | DISFact.HardKernelReal.quarkDISNumerator_line | HardKernelCt.lean:94 | [G.37.E28] for a chain without gluons whose word is `γ^ρ k̸ γ_ρ` with coeffic...
 P4.h13.z3 | DISFact.HardKernelReal.lead_ctCurrent | HardKernelCt.lean:154 | A `ctCurrent` vertex in the metric mode
@@ -608,30 +631,41 @@ P4.h13.z4 | DISFact.HardKernelReal.lead_resProp | HardKernelCt.lean:187 | The ru
 P4.h13.z5 | DISFact.HardKernelReal.lead_chain3 | HardKernelCt.lean:199 | Chain of three lines
 P4.h13.z5 | DISFact.HardKernelReal.lead_chain4 | HardKernelCt.lean:213 | Chain of four lines
 P4.h13.z6 | DISFact.HardKernelReal.externalPoint_one | HardKernelCt.lean:232 | One loop
-P4.h13.z7 | DISFact.HardKernelReal.disEndpoint_line | HardKernelCt.lean:253 | The endpoint value [G.37.E32] of a tree term whose numerator is `C ×` the wor...
-P4.h13.z8 | DISFact.HardKernelReal.insertions_of_no_uncut | HardKernelCt.lean:289 | No uncut internal line, no insertion
-P4.h13.z9 | DISFact.HardKernelReal.disOneLoop_one | HardKernelCt.lean:310 | The one-particle branch of [G.37.E33]
-P4.h13.z9 | DISFact.HardKernelReal.disOneLoop_cutCt | HardKernelCt.lean:329 | The cut-line branch [G.37.E32r] of [G.37.E33]
-P4.h13.z10 | DISFact.HardKernelReal.lineMomentum_K | HardKernelCt.lean:357 | The line after the photon carries `K = p + q`
-P4.h13.z17 | DISFact.HardKernelReal.vertexColor_two | HardKernelCt.lean:365 | The colour `δ` of a current, `ctCurrent` or `ctQuark` vertex with quark half-...
-P4.h13.z17 | DISFact.HardKernelReal.vertexColor_ne_zero | HardKernelCt.lean:375 | 
-P4.h13.z17 | DISFact.HardKernelReal.vertexColor_line | HardKernelCt.lean:383 | Equal colours on all half-edges
-P4.h13.z15 | DISFact.HardKernelReal.onShellInsertion_of_same | HardKernelCt.lean:397 | An uncut internal line routed like a cut line is an on-shell insertion
-P4.h13.z15 | DISFact.HardKernelReal.vertexMom_base | HardKernelCt.lean:407 | Vertex momenta of a base term
-P4.h13.z13 | DISFact.HardKernelReal.ctCutRightG | HardKernelCt.lean:412 | The struck line with `ctQuark` right of the cut ([R.15a.3.c14] is the left one)
-P4.h13.z13 | DISFact.HardKernelReal.ctStruck_eq | HardKernelCt.lean:425 | They are the representatives [P4.h10.a.d11]
-P4.h13.z16 | DISFact.HardKernelReal.struckCt_ctCutRightG | HardKernelCt.lean:452 | The residue term [GE.E27r] of the right cut-line counterterm
-P4.h13.z14 | DISFact.HardKernelReal.ctCutLeft_isDIS | HardKernelCt.lean:476 | `ctCutLeft` is a DIS graph
-P4.h13.z14 | DISFact.HardKernelReal.ctCutRightG_isDIS | HardKernelCt.lean:514 | `ctCutRightG` is a DIS graph
-P4.h13.z11a | DISFact.HardKernelReal.endpoint_ctCurrentLeft | HardKernelCt.lean:560 | The same for every routing, before the case distinction of [G.37.E33]
-P4.h13.z11 | DISFact.HardKernelReal.disOneLoop_ctCurrentLeft | HardKernelCt.lean:631 | The left current counterterm
-P4.h13.z12a | DISFact.HardKernelReal.endpoint_ctCurrentRight | HardKernelCt.lean:642 | The same for every routing, before the case distinction of [G.37.E33]
-P4.h13.z12 | DISFact.HardKernelReal.disOneLoop_ctCurrentRight | HardKernelCt.lean:713 | The right current counterterm
-P4.h13.z18a | DISFact.HardKernelReal.endpoint_ctCutLeft | HardKernelCt.lean:724 | The endpoint value of the residue term for every routing, before the case dis...
-P4.h13.z18 | DISFact.HardKernelReal.disOneLoop_ctCutLeft | HardKernelCt.lean:874 | The cut-line `ctQuark` left of the cut
-P4.h13.z16a | DISFact.HardKernelReal.coeff_two_six_ctCutRightG | HardKernelCt.lean:885 | The two lines at the right cut-line counterterm have the same routing
-P4.h13.z19a | DISFact.HardKernelReal.endpoint_ctCutRight | HardKernelCt.lean:900 | The endpoint value of the residue term for every routing, before the case dis...
-P4.h13.z19 | DISFact.HardKernelReal.disOneLoop_ctCutRight | HardKernelCt.lean:1050 | The cut-line `ctQuark` right of the cut
+P4.h13.z7.all | DISFact.HardKernelReal.disEndpoint_line_all | HardKernelCt.lean:253 | The endpoint value [G.37.E32] of a tree term whose numerator is `C ×` the wor...
+P4.h13.z7 | DISFact.HardKernelReal.disEndpoint_line | HardKernelCt.lean:289 | The endpoint value [G.37.E32] of a tree term whose numerator is `C ×` the wor...
+P4.h13.z8 | DISFact.HardKernelReal.insertions_of_no_uncut | HardKernelCt.lean:302 | No uncut internal line, no insertion
+P4.h13.z9.all | DISFact.HardKernelReal.disOneLoop_one_all | HardKernelCt.lean:323 | The one-particle branch of [G.37.E33]
+P4.h13.z9 | DISFact.HardKernelReal.disOneLoop_one | HardKernelCt.lean:342 | The one-particle branch of [G.37.E33]
+P4.h13.z9.all | DISFact.HardKernelReal.disOneLoop_cutCt_all | HardKernelCt.lean:353 | The cut-line branch [G.37.E32r] of [G.37.E33]
+P4.h13.z9 | DISFact.HardKernelReal.disOneLoop_cutCt | HardKernelCt.lean:381 | The cut-line branch [G.37.E32r] of [G.37.E33]
+P4.h13.z10 | DISFact.HardKernelReal.lineMomentum_K | HardKernelCt.lean:393 | The line after the photon carries `K = p + q`
+P4.h13.z17 | DISFact.HardKernelReal.vertexColor_two | HardKernelCt.lean:401 | The colour `δ` of a current, `ctCurrent` or `ctQuark` vertex with quark half-...
+P4.h13.z17 | DISFact.HardKernelReal.vertexColor_ne_zero | HardKernelCt.lean:411 | 
+P4.h13.z17 | DISFact.HardKernelReal.vertexColor_line | HardKernelCt.lean:419 | Equal colours on all half-edges
+P4.h13.z15 | DISFact.HardKernelReal.onShellInsertion_of_same | HardKernelCt.lean:433 | An uncut internal line routed like a cut line is an on-shell insertion
+P4.h13.z15 | DISFact.HardKernelReal.vertexMom_base | HardKernelCt.lean:443 | Vertex momenta of a base term
+P4.h13.z13 | DISFact.HardKernelReal.ctCutRightG | HardKernelCt.lean:448 | The struck line with `ctQuark` right of the cut ([R.15a.3.c14] is the left one)
+P4.h13.z13 | DISFact.HardKernelReal.ctStruck_eq | HardKernelCt.lean:461 | They are the representatives [P4.h10.a.d11]
+P4.h13.z16 | DISFact.HardKernelReal.struckCt_ctCutRightG | HardKernelCt.lean:488 | The residue term [GE.E27r] of the right cut-line counterterm
+P4.h13.z14 | DISFact.HardKernelReal.ctCutLeft_isDIS | HardKernelCt.lean:512 | `ctCutLeft` is a DIS graph
+P4.h13.z14 | DISFact.HardKernelReal.ctCutRightG_isDIS | HardKernelCt.lean:550 | `ctCutRightG` is a DIS graph
+P4.h13.z11a.all | DISFact.HardKernelReal.endpoint_ctCurrentLeft_all | HardKernelCt.lean:596 | The same for every routing, before the case distinction of [G.37.E33]
+P4.h13.z11a | DISFact.HardKernelReal.endpoint_ctCurrentLeft | HardKernelCt.lean:667 | The same for every routing, before the case distinction of [G.37.E33]
+P4.h13.z11.all | DISFact.HardKernelReal.disOneLoop_ctCurrentLeft_all | HardKernelCt.lean:676 | The left current counterterm
+P4.h13.z11 | DISFact.HardKernelReal.disOneLoop_ctCurrentLeft | HardKernelCt.lean:686 | The left current counterterm
+P4.h13.z12a.all | DISFact.HardKernelReal.endpoint_ctCurrentRight_all | HardKernelCt.lean:693 | The same for every routing, before the case distinction of [G.37.E33]
+P4.h13.z12a | DISFact.HardKernelReal.endpoint_ctCurrentRight | HardKernelCt.lean:764 | The same for every routing, before the case distinction of [G.37.E33]
+P4.h13.z12.all | DISFact.HardKernelReal.disOneLoop_ctCurrentRight_all | HardKernelCt.lean:773 | The right current counterterm
+P4.h13.z12 | DISFact.HardKernelReal.disOneLoop_ctCurrentRight | HardKernelCt.lean:783 | The right current counterterm
+P4.h13.z18a.all | DISFact.HardKernelReal.endpoint_ctCutLeft_all | HardKernelCt.lean:790 | The endpoint value of the residue term for every routing, before the case dis...
+P4.h13.z18a | DISFact.HardKernelReal.endpoint_ctCutLeft | HardKernelCt.lean:940 | The endpoint value of the residue term for every routing, before the case dis...
+P4.h13.z18.all | DISFact.HardKernelReal.disOneLoop_ctCutLeft_all | HardKernelCt.lean:949 | The cut-line `ctQuark` left of the cut
+P4.h13.z18 | DISFact.HardKernelReal.disOneLoop_ctCutLeft | HardKernelCt.lean:959 | The cut-line `ctQuark` left of the cut
+P4.h13.z16a | DISFact.HardKernelReal.coeff_two_six_ctCutRightG | HardKernelCt.lean:966 | The two lines at the right cut-line counterterm have the same routing
+P4.h13.z19a.all | DISFact.HardKernelReal.endpoint_ctCutRight_all | HardKernelCt.lean:981 | The endpoint value of the residue term for every routing, before the case dis...
+P4.h13.z19a | DISFact.HardKernelReal.endpoint_ctCutRight | HardKernelCt.lean:1131 | The endpoint value of the residue term for every routing, before the case dis...
+P4.h13.z19.all | DISFact.HardKernelReal.disOneLoop_ctCutRight_all | HardKernelCt.lean:1140 | The cut-line `ctQuark` right of the cut
+P4.h13.z19 | DISFact.HardKernelReal.disOneLoop_ctCutRight | HardKernelCt.lean:1154 | The cut-line `ctQuark` right of the cut
 P4.h13.y20 | DISFact.HardKernelReal.ResRel | HardKernelCtRelabel.lean:28 | The residue rules [GE.11g] `cut` and `prop` of a relabelled term
 P4.h13.y21 | DISFact.HardKernelReal.quarkLineD_res_unrelabel | HardKernelCtRelabel.lean:33 | The quark line [GE.E22] with residue rules transports
 P4.h13.y22 | DISFact.HardKernelReal.chainElemsD_res_unrelabel | HardKernelCtRelabel.lean:49 | The chain factors [GE.E24f] without gluons transport
@@ -647,12 +681,16 @@ P4.h13.y28 | DISFact.HardKernelReal.struckLines_relabel | HardKernelCtRelabel.le
 P4.h13.y28a | DISFact.HardKernelReal.resPair | HardKernelCtRelabel.lean:244 | The residue rules of a struck pair [GE.E27r]
 P4.h13.y29 | DISFact.HardKernelReal.struckLines_of_struckCt | HardKernelCtRelabel.lean:248 | The struck lines read off from the residue term [GE.E27r]
 P4.h13.y30 | DISFact.HardKernelReal.struckCt_relabel | HardKernelCtRelabel.lean:277 | The residue term [GE.E27r] of a relabelled graph
-P4.h13.y31 | DISFact.HardKernelReal.disOneLoop_line_relabel | HardKernelCtRelabel.lean:306 | A labelling of a line graph without insertion
-P4.h13.y32 | DISFact.HardKernelReal.disOneLoop_cutLine_relabel | HardKernelCtRelabel.lean:326 | The same for a cut-line counterterm
-P4.h13.y33 | DISFact.HardKernelReal.line_ctCurrent | HardKernelCtRelabel.lean:359 | The `ctCurrent` graphs are line graphs
-P4.h13.y34 | DISFact.HardKernelReal.line_ctCut | HardKernelCtRelabel.lean:391 | The cut-line `ctQuark` graphs are line graphs
-P4.h13.y35 | DISFact.HardKernelReal.disOneLoop_ctCurrent_relabel | HardKernelCtRelabel.lean:421 | Every labelling of the two `ctCurrent` graphs has the value `ct(ctCurrent f 1...
-P4.h13.y36 | DISFact.HardKernelReal.disOneLoop_ctCut_relabel | HardKernelCtRelabel.lean:437 | Every labelling of the two cut-line `ctQuark` graphs has the value `−½ ct(ctQ...
+P4.h13.y31.all | DISFact.HardKernelReal.disOneLoop_line_relabel_all | HardKernelCtRelabel.lean:306 | A labelling of a line graph without insertion
+P4.h13.y31 | DISFact.HardKernelReal.disOneLoop_line_relabel | HardKernelCtRelabel.lean:326 | A labelling of a line graph without insertion
+P4.h13.y32.all | DISFact.HardKernelReal.disOneLoop_cutLine_relabel_all | HardKernelCtRelabel.lean:337 | The same for a cut-line counterterm
+P4.h13.y32 | DISFact.HardKernelReal.disOneLoop_cutLine_relabel | HardKernelCtRelabel.lean:368 | The same for a cut-line counterterm
+P4.h13.y33 | DISFact.HardKernelReal.line_ctCurrent | HardKernelCtRelabel.lean:385 | The `ctCurrent` graphs are line graphs
+P4.h13.y34 | DISFact.HardKernelReal.line_ctCut | HardKernelCtRelabel.lean:417 | The cut-line `ctQuark` graphs are line graphs
+P4.h13.y35.all | DISFact.HardKernelReal.disOneLoop_ctCurrent_relabel_all | HardKernelCtRelabel.lean:447 | Every labelling of the two `ctCurrent` graphs has the value `ct(ctCurrent f 1...
+P4.h13.y35 | DISFact.HardKernelReal.disOneLoop_ctCurrent_relabel | HardKernelCtRelabel.lean:463 | Every labelling of the two `ctCurrent` graphs has the value `ct(ctCurrent f 1...
+P4.h13.y36.all | DISFact.HardKernelReal.disOneLoop_ctCut_relabel_all | HardKernelCtRelabel.lean:471 | Every labelling of the two cut-line `ctQuark` graphs has the value `−½ ct(ctQ...
+P4.h13.y36 | DISFact.HardKernelReal.disOneLoop_ctCut_relabel | HardKernelCtRelabel.lean:492 | Every labelling of the two cut-line `ctQuark` graphs has the value `−½ ct(ctQ...
 P4.h13.y40 | DISFact.HardKernelReal.legs_cases | HardKernelDelta.lean:33 | The target legs of a quark target [G.37]
 P4.h13.y41 | DISFact.HardKernelReal.field_of_legs | HardKernelDelta.lean:47 | The leg left of the cut is a quark of flavour `f`
 P4.h13.y42 | DISFact.HardKernelReal.keep_of_legs | HardKernelDelta.lean:54 | One leg per side
@@ -661,18 +699,20 @@ P4.h13.y44 | DISFact.HardKernelReal.hasSideVtx_of_mem | HardKernelDelta.lean:120
 P4.h13.y44 | DISFact.HardKernelReal.disjoint_of_side | HardKernelDelta.lean:126 | Classes told apart by a vertex
 P4.h13.y45 | DISFact.HardKernelReal.disjoint_ct | HardKernelDelta.lean:131 | The four classes with a counterterm are disjoint
 P4.h13.y46 | DISFact.HardKernelReal.sum_delta_class | HardKernelDelta.lean:148 | The sum over a class whose members have the value `v ×` Born
-P4.h13.y47 | DISFact.HardKernelReal.disOneLoop_gluonCt | HardKernelDelta.lean:162 | A graph with a gluonic counterterm has the value `0`
-P4.h13.y48 | DISFact.HardKernelReal.sum_oneCut_ct | HardKernelDelta.lean:186 | The counterterm part of the partonic side
-P4.h13.y49 | DISFact.HardKernelReal.disCutCt_flat | HardKernelDelta.lean:259 | The cut-line branch [G.37.E32r] sits at the endpoint
-P4.h13.y49 | DISFact.HardKernelReal.disOneLoop_flat | HardKernelDelta.lean:269 | Without exactly two cut lines the value [G.37.E33] sits at the endpoint
-P4.h13.y50 | DISFact.HardKernelReal.disOneLoop_eq_zero_of_cuts | HardKernelDelta.lean:290 | Without one or two cut lines the value [G.37.E33] is `0`
-P4.h13.y51 | DISFact.HardKernelReal.parts_disOneLoop | HardKernelDelta.lean:316 | For `Re ε < 0` the plus part of every order-two graph is integrable, and ther...
-P4.h13.y52 | DISFact.HardKernelReal.pair_sum | HardKernelDelta.lean:354 | The pairing [H.C1] of a finite sum of coefficient functions without regular part
-P4.h13.y53 | DISFact.HardKernelReal.sum_treeResidue | HardKernelDelta.lean:380 | The residue [G.37.E22] of the two external legs
-P4.h13.y54 | DISFact.HardKernelReal.sum_not_twoCut | HardKernelDelta.lean:397 | The `δ` part of the graphs without exactly two cut lines
-P4.h13.y55 | DISFact.HardKernelReal.pair_partonicDISOrderTwo | HardKernelDelta.lean:425 | The order-two partonic coefficient [G.37.E35] of `F₂/x` for a quark target
-P4.h13.y56 | DISFact.HardKernelReal.pair_quarkKernel | HardKernelDelta.lean:469 | Pairing with the kernel [P4.h14.d]
-P4.h13.y57 | DISFact.HardKernelReal.eventually_pair_quarkKernel | HardKernelDelta.lean:501 | The partonic side of P4 at `k = 2`, quark channel of `F₂/x`
+P4.h13.y47.all | DISFact.HardKernelReal.disOneLoop_gluonCt_all | HardKernelDelta.lean:162 | A graph with a gluonic counterterm has the value `0`
+P4.h13.y47 | DISFact.HardKernelReal.disOneLoop_gluonCt | HardKernelDelta.lean:184 | A graph with a gluonic counterterm has the value `0`
+P4.h13.y48.all | DISFact.HardKernelReal.sum_oneCut_ct_all | HardKernelDelta.lean:193 | The counterterm part of the partonic side
+P4.h13.y48 | DISFact.HardKernelReal.sum_oneCut_ct | HardKernelDelta.lean:265 | The counterterm part of the partonic side
+P4.h13.y49 | DISFact.HardKernelReal.disCutCt_flat | HardKernelDelta.lean:275 | The cut-line branch [G.37.E32r] sits at the endpoint
+P4.h13.y49 | DISFact.HardKernelReal.disOneLoop_flat | HardKernelDelta.lean:285 | Without exactly two cut lines the value [G.37.E33] sits at the endpoint
+P4.h13.y50 | DISFact.HardKernelReal.disOneLoop_eq_zero_of_cuts | HardKernelDelta.lean:306 | Without one or two cut lines the value [G.37.E33] is `0`
+P4.h13.y51 | DISFact.HardKernelReal.parts_disOneLoop | HardKernelDelta.lean:332 | For `Re ε < 0` the plus part of every order-two graph is integrable, and ther...
+P4.h13.y52 | DISFact.HardKernelReal.pair_sum | HardKernelDelta.lean:370 | The pairing [H.C1] of a finite sum of coefficient functions without regular part
+P4.h13.y53 | DISFact.HardKernelReal.sum_treeResidue | HardKernelDelta.lean:396 | The residue [G.37.E22] of the two external legs
+P4.h13.y54 | DISFact.HardKernelReal.sum_not_twoCut | HardKernelDelta.lean:413 | The `δ` part of the graphs without exactly two cut lines
+P4.h13.y55 | DISFact.HardKernelReal.pair_partonicDISOrderTwo | HardKernelDelta.lean:441 | The order-two partonic coefficient [G.37.E35] of `F₂/x` for a quark target
+P4.h13.y56 | DISFact.HardKernelReal.pair_quarkKernel | HardKernelDelta.lean:485 | Pairing with the kernel [P4.h14.d]
+P4.h13.y57 | DISFact.HardKernelReal.eventually_pair_quarkKernel | HardKernelDelta.lean:517 | The partonic side of P4 at `k = 2`, quark channel of `F₂/x`
 P4.h14.e1 | DISFact.HardKernel.longCoef | HardKernelF1.lean:20 | The `ε`-dependent constant of the regular `F₁` term, `4(1 − ε) Γ(2 − ε)Γ(1 −...
 P4.h14.e2 | DISFact.HardKernel.longKernel | HardKernelF1.lean:25 | The regular term `L_ε(z)` of the `F₁` kernel, with the powers combined to `ex...
 P4.h14.e3 | DISFact.HardKernel.continuousAt_longCoef | HardKernelF1.lean:29 | `longCoef` is continuous at `0` with value `2`
@@ -713,12 +753,15 @@ P4.h13.y9 | DISFact.HardKernelReal.struckCt_eq_none | HardKernelOneCut.lean:203 
 P4.h13.y9 | DISFact.HardKernelReal.disCutCt_eq_zero | HardKernelOneCut.lean:218 | Then the cut-line branch [G.37.E32r] is `0`
 P4.h13.y10 | DISFact.HardKernelReal.endpointRegAny_zero' | HardKernelOneCut.lean:226 | The endpoint value of `0` on any interval
 P4.h13.y11 | DISFact.HardKernelReal.disEndpoint_eq_zero | HardKernelOneCut.lean:232 | No numerator, no endpoint value [G.37.E32]
-P4.h13.y12 | DISFact.HardKernelReal.disOneLoop_oneCut_eq_zero | HardKernelOneCut.lean:259 | A one-cut graph without an open chain and without `ctQuark` has the value `0`
-P4.h13.y13 | DISFact.HardKernelReal.se_same | HardKernelOneCut.lean:285 | In the self-energy graphs the lines before and after the insertion have the s...
-P4.h13.y14 | DISFact.HardKernelReal.onShellInsertion_se | HardKernelOneCut.lean:303 | They are on-shell insertions [GE.E27b]
-P4.h13.y15 | DISFact.HardKernelReal.disOneLoop_se | HardKernelOneCut.lean:318 | Every labelling of the self-energy graphs of the struck line has the value `0`
-P4.h13.y16 | DISFact.HardKernelReal.labellings_vertex | HardKernelOneCut.lean:347 | The two vertex classes have `5! 12!` labellings each and are disjoint
-P4.h13.y17 | DISFact.HardKernelReal.sum_oneCut_noCt | HardKernelOneCut.lean:375 | The virtual part of the partonic side
+P4.h13.y12.all | DISFact.HardKernelReal.disOneLoop_oneCut_eq_zero_all | HardKernelOneCut.lean:259 | A one-cut graph without an open chain and without `ctQuark` has the value `0`
+P4.h13.y12 | DISFact.HardKernelReal.disOneLoop_oneCut_eq_zero | HardKernelOneCut.lean:285 | A one-cut graph without an open chain and without `ctQuark` has the value `0`
+P4.h13.y13 | DISFact.HardKernelReal.se_same | HardKernelOneCut.lean:292 | In the self-energy graphs the lines before and after the insertion have the s...
+P4.h13.y14 | DISFact.HardKernelReal.onShellInsertion_se | HardKernelOneCut.lean:310 | They are on-shell insertions [GE.E27b]
+P4.h13.y15.all | DISFact.HardKernelReal.disOneLoop_se_all | HardKernelOneCut.lean:325 | Every labelling of the self-energy graphs of the struck line has the value `0`
+P4.h13.y15 | DISFact.HardKernelReal.disOneLoop_se | HardKernelOneCut.lean:351 | Every labelling of the self-energy graphs of the struck line has the value `0`
+P4.h13.y16 | DISFact.HardKernelReal.labellings_vertex | HardKernelOneCut.lean:360 | The two vertex classes have `5! 12!` labellings each and are disjoint
+P4.h13.y17.all | DISFact.HardKernelReal.sum_oneCut_noCt_all | HardKernelOneCut.lean:388 | The virtual part of the partonic side
+P4.h13.y17 | DISFact.HardKernelReal.sum_oneCut_noCt | HardKernelOneCut.lean:463 | The virtual part of the partonic side
 P4.h14.d0 | DISFact.HardKernel.eventually_norm_lt | HardKernelQuark.lean:24 | `‖ε‖ < r` near `ε = 0`
 P4.h14.d1 | DISFact.HardKernel.gammaRatio | HardKernelQuark.lean:30 | `Γ(1 − ε)²/Γ(1 − 2ε)`, the regular factor of `realB1` [G.37.R12b]
 P4.h14.d2 | DISFact.HardKernel.coefReg | HardKernelQuark.lean:34 | `ε/(d − 2)` times the coefficients `realCoef` [G.37.R12c], in a form regular...
@@ -1041,28 +1084,31 @@ P4.h13.v1.f | DISFact.HardKernelReal.photonB_eq | HardKernelRealValue.lean:168 |
 P4.h13.v1.g | DISFact.HardKernelReal.weight_ne_zero | HardKernelRealValue.lean:173 | The weight `1` or `z` does not vanish for `z > 0`
 P4.h13.v1.h | DISFact.HardKernelReal.photonSplit_frame | HardKernelRealValue.lean:179 | The photon weights of `F₁` and `F₂` in a frame `P = (P⁺, 0, 0)`, `q = (−xP⁺,...
 P4.h13.v1.i | DISFact.HardKernelReal.photonSplit_all | HardKernelRealValue.lean:200 | The photon weights of `F₁` and `F₂` at `p = (1, 0, 0)`, `d = 4 − 2ε`
-P4.h13.v1 | DISFact.HardKernelReal.photonSplit_F2 | HardKernelRealValue.lean:209 | The photon weights of `F₂` at `p = (1, 0, 0)`, `d = 4 − 2ε`
-P4.h13.v2 | DISFact.HardKernelReal.realNorm | HardKernelRealValue.lean:229 | The common factor of the profiles
-P4.h13.v2a.all | DISFact.HardKernelReal.disOneLoop_two_all | HardKernelRealValue.lean:233 | The two-particle branch of [G.37.E33] for a quark target, `F₁` and `F₂`
-P4.h13.v2a | DISFact.HardKernelReal.disOneLoop_two | HardKernelRealValue.lean:260 | The two-particle branch of [G.37.E33] for a quark target
-P4.h13.v3.all | DISFact.HardKernelReal.disOneLoop_plus_all | HardKernelRealValue.lean:278 | The two-particle profile of [G.37.E33] , `F₁` and `F₂`, for a graph `realG` w...
-P4.h13.v3 | DISFact.HardKernelReal.disOneLoop_plus | HardKernelRealValue.lean:403 | The two-particle profile of [G.37.E33] for a graph `realG` with cut quark `e`...
-P4.h13.v4 | DISFact.HardKernelReal.legs_of | HardKernelRealValue.lean:432 | A graph with target legs `a`, `b` of a quark target
-P4.h13.v4 | DISFact.HardKernelReal.legs_real | HardKernelRealValue.lean:442 | The legs of `realG` are those of a quark target
-P4.h13.v5 | DISFact.HardKernelReal.isDIS_real | HardKernelRealValue.lean:453 | The four representatives are DIS graphs
-P4.h13.r10 | DISFact.HardKernelReal.insertions_ladder | HardKernelRealValue.lean:462 | No insertion on `ladderG`
-P4.h13.r10 | DISFact.HardKernelReal.insertions_outerLeft | HardKernelRealValue.lean:478 | No insertion on `outerLeftG`
-P4.h13.r10 | DISFact.HardKernelReal.insertions_outerRight | HardKernelRealValue.lean:494 | No insertion on `outerRightG`
-P4.h13.r10 | DISFact.HardKernelReal.insertions_struck | HardKernelRealValue.lean:510 | No insertion on `struckG`
-P4.h13.v6.all | DISFact.HardKernelReal.disOneLoop_ladder_all | HardKernelRealValue.lean:533 | The rung
-P4.h13.v6 | DISFact.HardKernelReal.disOneLoop_ladder | HardKernelRealValue.lean:563 | The rung
-P4.h13.v7.all | DISFact.HardKernelReal.disOneLoop_outerLeft_all | HardKernelRealValue.lean:576 | The interference, gluon from the left target leg
-P4.h13.v7 | DISFact.HardKernelReal.disOneLoop_outerLeft | HardKernelRealValue.lean:615 | The interference, gluon from the left target leg
-P4.h13.v8.all | DISFact.HardKernelReal.disOneLoop_outerRight_all | HardKernelRealValue.lean:627 | The interference, gluon from the right target leg
-P4.h13.v8 | DISFact.HardKernelReal.disOneLoop_outerRight | HardKernelRealValue.lean:665 | The interference, gluon from the right target leg
-P4.h13.v9.all | DISFact.HardKernelReal.disOneLoop_struck_all | HardKernelRealValue.lean:677 | The struck line
-P4.h13.v9 | DISFact.HardKernelReal.disOneLoop_struck | HardKernelRealValue.lean:707 | The struck line
-P4.h13.v10 | DISFact.HardKernelReal.sum_disOneLoop_plus | HardKernelRealValue.lean:719 | The real part of the partonic side equals the kernel
+P4.h14.g8 | DISFact.HardKernelReal.bornWeight | HardKernelRealValue.lean:209 | The Born weight of a structure function divided by its weight [G.3a]
+P4.h14.g8 | DISFact.HardKernelReal.bornWeight_F2 | HardKernelRealValue.lean:212 | 
+P4.h14.g8a | DISFact.HardKernelReal.photonA_one | HardKernelRealValue.lean:215 | The metric weight at the endpoint `z = 1` is the Born weight times that of `F₂`
+P4.h13.v1 | DISFact.HardKernelReal.photonSplit_F2 | HardKernelRealValue.lean:222 | The photon weights of `F₂` at `p = (1, 0, 0)`, `d = 4 − 2ε`
+P4.h13.v2 | DISFact.HardKernelReal.realNorm | HardKernelRealValue.lean:242 | The common factor of the profiles
+P4.h13.v2a.all | DISFact.HardKernelReal.disOneLoop_two_all | HardKernelRealValue.lean:246 | The two-particle branch of [G.37.E33] for a quark target, `F₁` and `F₂`
+P4.h13.v2a | DISFact.HardKernelReal.disOneLoop_two | HardKernelRealValue.lean:273 | The two-particle branch of [G.37.E33] for a quark target
+P4.h13.v3.all | DISFact.HardKernelReal.disOneLoop_plus_all | HardKernelRealValue.lean:291 | The two-particle profile of [G.37.E33] , `F₁` and `F₂`, for a graph `realG` w...
+P4.h13.v3 | DISFact.HardKernelReal.disOneLoop_plus | HardKernelRealValue.lean:416 | The two-particle profile of [G.37.E33] for a graph `realG` with cut quark `e`...
+P4.h13.v4 | DISFact.HardKernelReal.legs_of | HardKernelRealValue.lean:445 | A graph with target legs `a`, `b` of a quark target
+P4.h13.v4 | DISFact.HardKernelReal.legs_real | HardKernelRealValue.lean:455 | The legs of `realG` are those of a quark target
+P4.h13.v5 | DISFact.HardKernelReal.isDIS_real | HardKernelRealValue.lean:466 | The four representatives are DIS graphs
+P4.h13.r10 | DISFact.HardKernelReal.insertions_ladder | HardKernelRealValue.lean:475 | No insertion on `ladderG`
+P4.h13.r10 | DISFact.HardKernelReal.insertions_outerLeft | HardKernelRealValue.lean:491 | No insertion on `outerLeftG`
+P4.h13.r10 | DISFact.HardKernelReal.insertions_outerRight | HardKernelRealValue.lean:507 | No insertion on `outerRightG`
+P4.h13.r10 | DISFact.HardKernelReal.insertions_struck | HardKernelRealValue.lean:523 | No insertion on `struckG`
+P4.h13.v6.all | DISFact.HardKernelReal.disOneLoop_ladder_all | HardKernelRealValue.lean:546 | The rung
+P4.h13.v6 | DISFact.HardKernelReal.disOneLoop_ladder | HardKernelRealValue.lean:576 | The rung
+P4.h13.v7.all | DISFact.HardKernelReal.disOneLoop_outerLeft_all | HardKernelRealValue.lean:589 | The interference, gluon from the left target leg
+P4.h13.v7 | DISFact.HardKernelReal.disOneLoop_outerLeft | HardKernelRealValue.lean:628 | The interference, gluon from the left target leg
+P4.h13.v8.all | DISFact.HardKernelReal.disOneLoop_outerRight_all | HardKernelRealValue.lean:640 | The interference, gluon from the right target leg
+P4.h13.v8 | DISFact.HardKernelReal.disOneLoop_outerRight | HardKernelRealValue.lean:678 | The interference, gluon from the right target leg
+P4.h13.v9.all | DISFact.HardKernelReal.disOneLoop_struck_all | HardKernelRealValue.lean:690 | The struck line
+P4.h13.v9 | DISFact.HardKernelReal.disOneLoop_struck | HardKernelRealValue.lean:720 | The struck line
+P4.h13.v10 | DISFact.HardKernelReal.sum_disOneLoop_plus | HardKernelRealValue.lean:732 | The real part of the partonic side equals the kernel
 P4.h13.reg.f1 | DISFact.RegionCt.bornValue | HardKernelRegionCt.lean:22 | The Born value of one flow
 P4.h13.reg.f1a | DISFact.RegionCt.bornValue_eq_pdfBare | HardKernelRegionCt.lean:27 | The value [P4.h13.reg.f1] with the bare PDF of order zero
 P4.h13.reg.f2 | DISFact.RegionCt.integral_bornTargetVal | HardKernelRegionCt.lean:36 | The projected Born integral [R.15a.3.p2.v122b] is [P4.h13.reg.f1] over `3! 6!`
@@ -1382,50 +1428,58 @@ P4.h13.n1 | DISFact.HardKernelReal.endpointRegAny_yInt_reflect | HardKernelRelab
 P4.h13.n2 | DISFact.HardKernelReal.disTwoBody_point | HardKernelRelabelValue.lean:80 | The two-particle value at an on-shell cut line `e₁` with plus fraction `y`, f...
 P4.h13.n3 | DISFact.HardKernelReal.RealData | HardKernelRelabelValue.lean:142 | Data of a two-cut graph `realG` besides [P4.h13.m2]
 P4.h13.n4 | DISFact.HardKernelReal.lineMomentum_gluon | HardKernelRelabelValue.lean:155 | The gluon has the momentum `p + q − k`
-P4.h13.n5 | DISFact.HardKernelReal.disOneLoop_plus_relabel | HardKernelRelabelValue.lean:174 | The value of any labelling
-P4.h13.n6 | DISFact.HardKernelReal.data_ladder | HardKernelRelabelValue.lean:374 | Data of `ladderG`
-P4.h13.n7 | DISFact.HardKernelReal.chain_ladder | HardKernelRelabelValue.lean:399 | Chain data of `ladderG`
-P4.h13.n8a | DISFact.HardKernelReal.parts_relabel_ladder | HardKernelRelabelValue.lean:446 | The two parts of the value of every labelling of `ladderG`
-P4.h13.n8 | DISFact.HardKernelReal.pair_relabel_ladder | HardKernelRelabelValue.lean:486 | Every labelling of `ladderG` has the value of `ladderG` , `δ` part included
-P4.h13.n6 | DISFact.HardKernelReal.data_outerLeft | HardKernelRelabelValue.lean:501 | Data of `outerLeftG`
-P4.h13.n7 | DISFact.HardKernelReal.chain_outerLeft | HardKernelRelabelValue.lean:526 | Chain data of `outerLeftG`
-P4.h13.n8a | DISFact.HardKernelReal.parts_relabel_outerLeft | HardKernelRelabelValue.lean:573 | The two parts of the value of every labelling of `outerLeftG`
-P4.h13.n8 | DISFact.HardKernelReal.pair_relabel_outerLeft | HardKernelRelabelValue.lean:623 | Every labelling of `outerLeftG` has the value of `outerLeftG` , `δ` part incl...
-P4.h13.n6 | DISFact.HardKernelReal.data_outerRight | HardKernelRelabelValue.lean:638 | Data of `outerRightG`
-P4.h13.n7 | DISFact.HardKernelReal.chain_outerRight | HardKernelRelabelValue.lean:663 | Chain data of `outerRightG`
-P4.h13.n8a | DISFact.HardKernelReal.parts_relabel_outerRight | HardKernelRelabelValue.lean:710 | The two parts of the value of every labelling of `outerRightG`
-P4.h13.n8 | DISFact.HardKernelReal.pair_relabel_outerRight | HardKernelRelabelValue.lean:759 | Every labelling of `outerRightG` has the value of `outerRightG` , `δ` part in...
-P4.h13.n6 | DISFact.HardKernelReal.data_struck | HardKernelRelabelValue.lean:774 | Data of `struckG`
-P4.h13.n7 | DISFact.HardKernelReal.chain_struck | HardKernelRelabelValue.lean:799 | Chain data of `struckG`
-P4.h13.n8a | DISFact.HardKernelReal.parts_relabel_struck | HardKernelRelabelValue.lean:846 | The two parts of the value of every labelling of `struckG`
-P4.h13.n8 | DISFact.HardKernelReal.pair_relabel_struck | HardKernelRelabelValue.lean:888 | Every labelling of `struckG` has the value of `struckG` , `δ` part included
+P4.h13.n5.all | DISFact.HardKernelReal.disOneLoop_plus_relabel_all | HardKernelRelabelValue.lean:174 | The value of any labelling
+P4.h13.n5 | DISFact.HardKernelReal.disOneLoop_plus_relabel | HardKernelRelabelValue.lean:372 | The value of any labelling
+P4.h13.n6 | DISFact.HardKernelReal.data_ladder | HardKernelRelabelValue.lean:397 | Data of `ladderG`
+P4.h13.n7 | DISFact.HardKernelReal.chain_ladder | HardKernelRelabelValue.lean:422 | Chain data of `ladderG`
+P4.h13.n8a.all | DISFact.HardKernelReal.parts_relabel_ladder_all | HardKernelRelabelValue.lean:469 | The two parts of the value of every labelling of `ladderG`
+P4.h13.n8a | DISFact.HardKernelReal.parts_relabel_ladder | HardKernelRelabelValue.lean:508 | The two parts of the value of every labelling of `ladderG`
+P4.h13.n8 | DISFact.HardKernelReal.pair_relabel_ladder | HardKernelRelabelValue.lean:521 | Every labelling of `ladderG` has the value of `ladderG` , `δ` part included
+P4.h13.n6 | DISFact.HardKernelReal.data_outerLeft | HardKernelRelabelValue.lean:536 | Data of `outerLeftG`
+P4.h13.n7 | DISFact.HardKernelReal.chain_outerLeft | HardKernelRelabelValue.lean:561 | Chain data of `outerLeftG`
+P4.h13.n8a.all | DISFact.HardKernelReal.parts_relabel_outerLeft_all | HardKernelRelabelValue.lean:608 | The two parts of the value of every labelling of `outerLeftG`
+P4.h13.n8a | DISFact.HardKernelReal.parts_relabel_outerLeft | HardKernelRelabelValue.lean:657 | The two parts of the value of every labelling of `outerLeftG`
+P4.h13.n8 | DISFact.HardKernelReal.pair_relabel_outerLeft | HardKernelRelabelValue.lean:670 | Every labelling of `outerLeftG` has the value of `outerLeftG` , `δ` part incl...
+P4.h13.n6 | DISFact.HardKernelReal.data_outerRight | HardKernelRelabelValue.lean:685 | Data of `outerRightG`
+P4.h13.n7 | DISFact.HardKernelReal.chain_outerRight | HardKernelRelabelValue.lean:710 | Chain data of `outerRightG`
+P4.h13.n8a.all | DISFact.HardKernelReal.parts_relabel_outerRight_all | HardKernelRelabelValue.lean:757 | The two parts of the value of every labelling of `outerRightG`
+P4.h13.n8a | DISFact.HardKernelReal.parts_relabel_outerRight | HardKernelRelabelValue.lean:805 | The two parts of the value of every labelling of `outerRightG`
+P4.h13.n8 | DISFact.HardKernelReal.pair_relabel_outerRight | HardKernelRelabelValue.lean:818 | Every labelling of `outerRightG` has the value of `outerRightG` , `δ` part in...
+P4.h13.n6 | DISFact.HardKernelReal.data_struck | HardKernelRelabelValue.lean:833 | Data of `struckG`
+P4.h13.n7 | DISFact.HardKernelReal.chain_struck | HardKernelRelabelValue.lean:858 | Chain data of `struckG`
+P4.h13.n8a.all | DISFact.HardKernelReal.parts_relabel_struck_all | HardKernelRelabelValue.lean:905 | The two parts of the value of every labelling of `struckG`
+P4.h13.n8a | DISFact.HardKernelReal.parts_relabel_struck | HardKernelRelabelValue.lean:946 | The two parts of the value of every labelling of `struckG`
+P4.h13.n8 | DISFact.HardKernelReal.pair_relabel_struck | HardKernelRelabelValue.lean:959 | Every labelling of `struckG` has the value of `struckG` , `δ` part included
+P4.h14.g1 | DISFact.HardKernel.mem_pdfTreeLabellings_of_legs | HardKernelTreeWeight.lean:21 | An order-zero PDF graph with the target legs of the parton `b` is a labelling...
+P4.h14.g2 | DISFact.HardKernel.partonicPDFTreeWeight_eq_one | HardKernelTreeWeight.lean:183 | The tree weight [A.1c] of a quark or an antiquark is `1`
 P4.h13.x3 | DISFact.HardKernelReal.endpointRegAny_zero | HardKernelTwoCut.lean:24 | The endpoint value of `0`
 P4.h13.x3 | DISFact.HardKernelReal.disTwoBody_zero | HardKernelTwoCut.lean:32 | No numerator, no two-particle value
-P4.h13.x4 | DISFact.HardKernelReal.disOneLoop_eq_zero | HardKernelTwoCut.lean:42 | A two-cut graph without an open quark chain has the value `0`
-P4.h13.x5 | DISFact.HardKernelReal.openChain_cover | HardKernelTwoCut.lean:86 | What an open chain [GE.E24] says
-P4.h13.x6 | DISFact.HardKernelReal.stepn | HardKernelTwoCut.lean:126 | The vertex after `w` along the flow `n`, `j` steps
-P4.h13.x6 | DISFact.HardKernelReal.findField_spec | HardKernelTwoCut.lean:131 | The slot half-edge has the slot's vertex and species
-P4.h13.x7 | DISFact.HardKernelReal.walk_vertices | HardKernelTwoCut.lean:138 | The walk along the quark line follows the flow of the skeleton
-P4.h13.x8 | DISFact.HardKernelReal.cutCount | HardKernelTwoCut.lean:175 | The number of cut lines of a skeleton with joined gluons, by their left ends
-P4.h13.x9 | DISFact.HardKernelReal.IsReal | HardKernelTwoCut.lean:183 | The four shapes
-P4.h13.x9 | DISFact.HardKernelReal.cutCount_shape | HardKernelTwoCut.lean:192 | Finite check
-P4.h13.x10 | DISFact.HardKernelReal.cutInd | HardKernelTwoCut.lean:204 | The left end of a cut line, as a number
-P4.h13.x10 | DISFact.HardKernelReal.length_cutReps | HardKernelTwoCut.lean:208 | 
-P4.h13.x11 | DISFact.HardKernelReal.length_cutReps_skel | HardKernelTwoCut.lean:218 | The number of cut lines of a graph with a skeleton
-P4.h13.x12 | DISFact.HardKernelReal.length_cutReps_of_mem | HardKernelTwoCut.lean:308 | Relabelling keeps the number of cut lines
-P4.h13.x12a | DISFact.HardKernelReal.graph_cases | HardKernelTwoCut.lean:315 | The representatives of the four shapes
-P4.h13.x12c | DISFact.HardKernelReal.mem_labellings_of_eq | HardKernelTwoCut.lean:325 | Membership along one of four equalities
-P4.h13.x12b | DISFact.HardKernelReal.mem_real_of_skel | HardKernelTwoCut.lean:333 | A graph with the skeleton of one of the four shapes and a quark line of flavo...
-P4.h13.x16 | DISFact.HardKernelReal.skel_of_openChain | HardKernelTwoCut.lean:362 | The skeleton of an order-two graph of a quark target with an open chain and w...
-P4.h13.x13 | DISFact.HardKernelReal.mem_labellings_twoCut | HardKernelTwoCut.lean:594 | Two-cut graphs of a quark target with an open chain are the labellings of the...
-P4.h13.x14 | DISFact.HardKernelReal.card_labellings_real | HardKernelTwoCut.lean:676 | Each class has `5! 12!` labellings
-P4.h13.x15 | DISFact.HardKernelReal.nbKind | HardKernelTwoCut.lean:685 | The neighbours of the two currents distinguish the classes
-P4.h13.x15 | DISFact.HardKernelReal.nbKind_of_mem | HardKernelTwoCut.lean:691 | Invariance
-P4.h13.x15 | DISFact.HardKernelReal.disjoint_of_nbKind | HardKernelTwoCut.lean:712 | Classes with different neighbours are disjoint
-P4.h13.x15 | DISFact.HardKernelReal.nbKind_real | HardKernelTwoCut.lean:720 | Values on the representatives
-P4.h13.x1 | DISFact.HardKernelReal.sum_twoCut_oneLoop | HardKernelTwoCut.lean:739 | The two-cut order-two DIS graphs of a quark target
-P4.h13.x2 | DISFact.HardKernelReal.realEmission_oneLoop | HardKernelTwoCut.lean:820 | [G.37.R14.check] for `disOneLoop` [G.37.E33]
-P4.h13.x2a | DISFact.HardKernelReal.realEmission_agreement' | HardKernelTwoCut.lean:831 | [G.37.R14.check] (`PartonicEval.realEmission_agreement`, same statement up to...
+P4.h13.x4.all | DISFact.HardKernelReal.disOneLoop_eq_zero_all | HardKernelTwoCut.lean:42 | A two-cut graph without an open quark chain has the value `0`
+P4.h13.x4 | DISFact.HardKernelReal.disOneLoop_eq_zero | HardKernelTwoCut.lean:83 | A two-cut graph without an open quark chain has the value `0`
+P4.h13.x5 | DISFact.HardKernelReal.openChain_cover | HardKernelTwoCut.lean:93 | What an open chain [GE.E24] says
+P4.h13.x6 | DISFact.HardKernelReal.stepn | HardKernelTwoCut.lean:133 | The vertex after `w` along the flow `n`, `j` steps
+P4.h13.x6 | DISFact.HardKernelReal.findField_spec | HardKernelTwoCut.lean:138 | The slot half-edge has the slot's vertex and species
+P4.h13.x7 | DISFact.HardKernelReal.walk_vertices | HardKernelTwoCut.lean:145 | The walk along the quark line follows the flow of the skeleton
+P4.h13.x8 | DISFact.HardKernelReal.cutCount | HardKernelTwoCut.lean:182 | The number of cut lines of a skeleton with joined gluons, by their left ends
+P4.h13.x9 | DISFact.HardKernelReal.IsReal | HardKernelTwoCut.lean:190 | The four shapes
+P4.h13.x9 | DISFact.HardKernelReal.cutCount_shape | HardKernelTwoCut.lean:199 | Finite check
+P4.h13.x10 | DISFact.HardKernelReal.cutInd | HardKernelTwoCut.lean:211 | The left end of a cut line, as a number
+P4.h13.x10 | DISFact.HardKernelReal.length_cutReps | HardKernelTwoCut.lean:215 | 
+P4.h13.x11 | DISFact.HardKernelReal.length_cutReps_skel | HardKernelTwoCut.lean:225 | The number of cut lines of a graph with a skeleton
+P4.h13.x12 | DISFact.HardKernelReal.length_cutReps_of_mem | HardKernelTwoCut.lean:315 | Relabelling keeps the number of cut lines
+P4.h13.x12a | DISFact.HardKernelReal.graph_cases | HardKernelTwoCut.lean:322 | The representatives of the four shapes
+P4.h13.x12c | DISFact.HardKernelReal.mem_labellings_of_eq | HardKernelTwoCut.lean:332 | Membership along one of four equalities
+P4.h13.x12b | DISFact.HardKernelReal.mem_real_of_skel | HardKernelTwoCut.lean:340 | A graph with the skeleton of one of the four shapes and a quark line of flavo...
+P4.h13.x16 | DISFact.HardKernelReal.skel_of_openChain | HardKernelTwoCut.lean:369 | The skeleton of an order-two graph of a quark target with an open chain and w...
+P4.h13.x13 | DISFact.HardKernelReal.mem_labellings_twoCut | HardKernelTwoCut.lean:601 | Two-cut graphs of a quark target with an open chain are the labellings of the...
+P4.h13.x14 | DISFact.HardKernelReal.card_labellings_real | HardKernelTwoCut.lean:683 | Each class has `5! 12!` labellings
+P4.h13.x15 | DISFact.HardKernelReal.nbKind | HardKernelTwoCut.lean:692 | The neighbours of the two currents distinguish the classes
+P4.h13.x15 | DISFact.HardKernelReal.nbKind_of_mem | HardKernelTwoCut.lean:698 | Invariance
+P4.h13.x15 | DISFact.HardKernelReal.disjoint_of_nbKind | HardKernelTwoCut.lean:719 | Classes with different neighbours are disjoint
+P4.h13.x15 | DISFact.HardKernelReal.nbKind_real | HardKernelTwoCut.lean:727 | Values on the representatives
+P4.h13.x1 | DISFact.HardKernelReal.sum_twoCut_oneLoop | HardKernelTwoCut.lean:746 | The two-cut order-two DIS graphs of a quark target
+P4.h13.x2 | DISFact.HardKernelReal.realEmission_oneLoop | HardKernelTwoCut.lean:827 | [G.37.R14.check] for `disOneLoop` [G.37.E33]
+P4.h13.x2a | DISFact.HardKernelReal.realEmission_agreement' | HardKernelTwoCut.lean:838 | [G.37.R14.check] (`PartonicEval.realEmission_agreement`, same statement up to...
 P4.h13.u1 | DISFact.HardKernelReal.lead_append_zero | HardKernelVertex.lean:24 | Further words with coefficient `0`
 P4.h13.u2 | DISFact.HardKernelReal.gluonTermsD_uncut | HardKernelVertex.lean:33 | An uncut gluon line in Feynman gauge
 P4.h13.u3 | DISFact.HardKernelReal.quarkDISNumerator_eq_uncut | HardKernelVertex.lean:42 | [G.37.E28] for a chain with one uncut gluon line in Feynman gauge
@@ -1445,12 +1499,13 @@ P4.h13.u41 | DISFact.HardKernelReal.chain_vertexR | HardKernelVertexAgree.lean:1
 P4.h13.u42 | DISFact.HardKernelReal.data_vertex | HardKernelVertexAgree.lean:203 | Loop data of `vertexG`
 P4.h13.u42 | DISFact.HardKernelReal.data_vertexR | HardKernelVertexAgree.lean:231 | Loop data of `vertexRG`
 P4.h13.u49 | DISFact.HardKernelReal.exists_relabel_of_mem | HardKernelVertexAgree.lean:260 | A labelling is a relabelled graph
-P4.h13.u47 | DISFact.HardKernelReal.disOneLoop_vertex_relabel | HardKernelVertexAgree.lean:270 | Every labelling of the two vertex graphs has the value `e_f² F_V/(5! 12!)`
-P4.h13.u48 | DISFact.HardKernelReal.exists_relabel_of_bijective | HardKernelVertexAgree.lean:281 | Bijections as in [R.15a.3.p2h.h14] give a relabelling
-P4.h13.u48 | DISFact.HardKernelReal.bij_vertexCorr | HardKernelVertexAgree.lean:290 | The half-edge maps to [GE.25] and its conjugate are bijective
-P4.h13.u48 | DISFact.HardKernelReal.vertexCorrLeft_relabel | HardKernelVertexAgree.lean:297 | `vertexCorrLeft` [GE.25] is a labelling of `vertexG`
-P4.h13.u48 | DISFact.HardKernelReal.vertexCorrRight_relabel | HardKernelVertexAgree.lean:307 | The conjugate of `vertexCorrLeft` is a labelling of `vertexRG`
-P4.h13.u50 | DISFact.HardKernelReal.disOneLoop_vertexCorr | HardKernelVertexAgree.lean:319 | The value of `vertexCorrLeft` [GE.25] and of its conjugate, as used in [G.37....
+P4.h13.u47.all | DISFact.HardKernelReal.disOneLoop_vertex_relabel_all | HardKernelVertexAgree.lean:270 | Every labelling of the two vertex graphs has the value `e_f² F_V/(5! 12!)`
+P4.h13.u47 | DISFact.HardKernelReal.disOneLoop_vertex_relabel | HardKernelVertexAgree.lean:281 | Every labelling of the two vertex graphs has the value `e_f² F_V/(5! 12!)`
+P4.h13.u48 | DISFact.HardKernelReal.exists_relabel_of_bijective | HardKernelVertexAgree.lean:290 | Bijections as in [R.15a.3.p2h.h14] give a relabelling
+P4.h13.u48 | DISFact.HardKernelReal.bij_vertexCorr | HardKernelVertexAgree.lean:299 | The half-edge maps to [GE.25] and its conjugate are bijective
+P4.h13.u48 | DISFact.HardKernelReal.vertexCorrLeft_relabel | HardKernelVertexAgree.lean:306 | `vertexCorrLeft` [GE.25] is a labelling of `vertexG`
+P4.h13.u48 | DISFact.HardKernelReal.vertexCorrRight_relabel | HardKernelVertexAgree.lean:316 | The conjugate of `vertexCorrLeft` is a labelling of `vertexRG`
+P4.h13.u50 | DISFact.HardKernelReal.disOneLoop_vertexCorr | HardKernelVertexAgree.lean:328 | The value of `vertexCorrLeft` [GE.25] and of its conjugate, as used in [G.37....
 P4.h13.reg.e2c | DISFact.HardKernelReal.vertexN1 | HardKernelVertexEta.lean:18 | Numerator at the pole `l_T² = −a`; `q = Q²`
 P4.h13.reg.e2c | DISFact.HardKernelReal.vertexN2 | HardKernelVertexEta.lean:21 | Numerator at the pole `l_T² = −a − Δ`
 P4.h13.reg.e2d | DISFact.HardKernelReal.vertexEta | HardKernelVertexEta.lean:25 | The `x` integrand at finite `i0`, without the factor `π^{1−ε} Γ(ε)`
@@ -1659,8 +1714,10 @@ P4.h13.u35 | DISFact.HardKernelReal.numerator_uncut_unrelabel | HardKernelVertex
 P4.h13.u36 | DISFact.HardKernelReal.VertexData | HardKernelVertexRelabel.lean:220 | A one-cut graph `realG` with a vertex loop on the side `s`
 P4.h13.u37 | DISFact.HardKernelReal.lineMomentum_lin | HardKernelVertexRelabel.lean:248 | Every line momentum in terms of the target leg, the loop line and `q`
 P4.h13.u38 | DISFact.HardKernelReal.break_aux | HardKernelVertexRelabel.lean:265 | The two breakpoints
-P4.h13.u39 | DISFact.HardKernelReal.VertexData.endpoint | HardKernelVertexRelabel.lean:275 | The endpoint value [G.37.E32] of a vertex loop on either side of the cut, for...
-P4.h13.u40 | DISFact.HardKernelReal.VertexData.disOneLoop_relabel | HardKernelVertexRelabel.lean:463 | Every labelling of a vertex-loop graph has the value `e_f² F_V/(5! 12!)` [G.3...
+P4.h13.u39.all | DISFact.HardKernelReal.VertexData.endpoint_all | HardKernelVertexRelabel.lean:275 | The endpoint value [G.37.E32] of a vertex loop on either side of the cut, for...
+P4.h13.u39 | DISFact.HardKernelReal.VertexData.endpoint | HardKernelVertexRelabel.lean:464 | The endpoint value [G.37.E32] of a vertex loop on either side of the cut, for...
+P4.h13.u40.all | DISFact.HardKernelReal.VertexData.disOneLoop_relabel_all | HardKernelVertexRelabel.lean:475 | Every labelling of a vertex-loop graph has the value `e_f² F_V/(5! 12!)` [G.3...
+P4.h13.u40 | DISFact.HardKernelReal.VertexData.disOneLoop_relabel | HardKernelVertexRelabel.lean:550 | Every labelling of a vertex-loop graph has the value `e_f² F_V/(5! 12!)` [G.3...
 P4.h13.u22 | DISFact.HardKernelReal.vertexRG | HardKernelVertexRight.lean:20 | The vertex correction right of the cut, `T c | y c' x T`
 P4.h13.u23 | DISFact.HardKernelReal.sgI | HardKernelVertexRight.lean:24 | The factor `i` left of the cut, `−i` right of it
 P4.h13.u23 | DISFact.HardKernelReal.sgI_sq | HardKernelVertexRight.lean:27 | 

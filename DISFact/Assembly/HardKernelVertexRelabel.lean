@@ -271,20 +271,20 @@ end Value
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 6400000 in
-/-- **[P4.h13.u39] The endpoint value** [G.37.E32] of a vertex loop on either side of the cut, for every routing. -/
-theorem VertexData.endpoint (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin th.nf} (hG : th.gaugeParam = 1)
+/-- **[P4.h13.u39.all] The endpoint value** [G.37.E32] of a vertex loop on either side of the cut, for every routing. -/
+theorem VertexData.endpoint_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin th.nf} (hG : th.gaugeParam = 1)
     {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {s : Bool} {e u : Fin 12} {tab : Fin 12 → ℤ × ℤ} {qt : Fin 12 → ℤ}
     (D : VertexData f p hp s e u tab qt) (R : MomentumRouting (realG f p hp s s))
     {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) {L : FullLoop (realG f p hp s s)}
     (hL0 : lineMomentum R (photonMom 1 0 1 Q) (0 : Fin 12) L = momentum 1) (hLp : ∀ j, (L j).perp = 0) :
-    disEndpoint radialDimReg (disTerm th ct R .F2 Q μ 1 hQ one_pos) L ε =
+    disEndpoint radialDimReg (disTerm th ct R sf Q μ 1 hQ one_pos) L ε =
       partonicTreeDelta (realG f p hp s s)
-        ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
+        (bornWeight sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
   classical
   have hr := D.route R
   obtain ⟨j, c, hshape, hac, hbc⟩ := hr.exists_hardShape
-  set t := disTerm th ct R .F2 Q μ 1 hQ one_pos with ht
-  have hq : t.kin.q = photonMom 1 0 1 Q := disTerm_q th ct R .F2 Q μ 1 hQ one_pos
+  set t := disTerm th ct R sf Q μ 1 hQ one_pos with ht
+  have hq : t.kin.q = photonMom 1 0 1 Q := disTerm_q th ct R sf Q μ 1 hQ one_pos
   have hpm : ∀ (h : Fin 12) (M : FullLoop (realG f p hp s s)),
       t.propMom h M = lineMomentum R (photonMom 1 0 1 Q) h M := fun h M => by
     rw [← hq]; exact propMom_base t.kin R h M
@@ -350,22 +350,22 @@ theorem VertexData.endpoint (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin 
         rw [bne_iff_ne]; change (∑ k, R.loopCoeff u k * c k) ≠ 0
         rw [hsl, D.tu.1]; simpa using hσne
   -- the integrand at `l⁺ = X`
-  have hsp : (photonSplit (4 - 2 * ε) (momentum 1) t.kin.q t.kin.Q t.kin.i).1 = 2 / (2 - 2 * ε) := by
-    have h := photonSplit_F2 one_pos hQ h1
+  have hsp : (photonSplit (4 - 2 * ε) (momentum 1) t.kin.q t.kin.Q t.kin.i).1 = bornWeight sf * (2 / (2 - 2 * ε)) := by
+    have h := photonSplit_all sf one_pos hQ h1
     rw [hq]
-    refine (congrArg Prod.fst h).trans (by push_cast; ring)
+    refine (congrArg Prod.fst h).trans (photonA_one sf ε)
   have hin : ∀ (lp X : ℝ), 0 < X → X < 1 → X = -(s0.plus + (σ : ℝ) * lp) →
       radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
         ∫ lm : ℝ, quarkDISNumerator t (hardPoint L c lp lm ρ) η (4 - 2 * ε)) =
-      realPre (th.charge f) * (sgI s * (2 / (2 - 2 * ε))) * (-8 * Real.pi * sgI s * Q ^ 2 * (1 - ε)) *
+      realPre (th.charge f) * (sgI s * (bornWeight sf * (2 / (2 - 2 * ε)))) * (-8 * Real.pi * sgI s * Q ^ 2 * (1 - ε)) *
         PartonicV.vertexXIntegrand radialDimReg (Q ^ 2) ε X := by
     intro lp X hX0 hX1 hX
     refine radialDimReg_vertexM s hQ hX0 hX1 h0 h1 _ fun ρ hρ => ?_
     have hη : ∀ η : ℝ, (∫ lm : ℝ, quarkDISNumerator t (hardPoint L c lp lm ρ) η (4 - 2 * ε)) =
-        realPre (th.charge f) * (sgI s * (2 / (2 - 2 * ε))) * ∫ lm : ℝ, vertexM s Q X (ρ ^ 2) ε η lm := by
+        realPre (th.charge f) * (sgI s * (bornWeight sf * (2 / (2 - 2 * ε)))) * ∫ lm : ℝ, vertexM s Q X (ρ ^ 2) ε η lm := by
       intro η
       have hpt : ∀ lm : ℝ, quarkDISNumerator t (hardPoint L c lp lm ρ) η (4 - 2 * ε) =
-          realPre (th.charge f) * (sgI s * (2 / (2 - 2 * ε))) *
+          realPre (th.charge f) * (sgI s * (bornWeight sf * (2 / (2 - 2 * ε)))) *
             vertexM s Q X (ρ ^ 2) ε η (Q ^ 2 / 2 - s0.minus - (σ : ℝ) * lm) := by
         intro lm
         set H := hardPoint L c lp lm ρ with hH
@@ -398,7 +398,7 @@ theorem VertexData.endpoint (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin 
     rw [(ht'.const_mul _).limUnder_eq, ht'.limUnder_eq]
   -- the `x` integral
   have hloop : virtualLoop radialDimReg t L c (quarkDISNumerator t) ε = hardMeasure ε *
-      (realPre (th.charge f) * (sgI s * (2 / (2 - 2 * ε))) * (-8 * Real.pi * sgI s * Q ^ 2 * (1 - ε)) *
+      (realPre (th.charge f) * (sgI s * (bornWeight sf * (2 / (2 - 2 * ε)))) * (-8 * Real.pi * sgI s * Q ^ 2 * (1 - ε)) *
         DR.endpointDR (PartonicV.vertexXIntegrand radialDimReg (Q ^ 2)) 1 ε) := by
     unfold virtualLoop
     refine congrArg (hardMeasure ε * ·) ?_
@@ -446,6 +446,7 @@ theorem VertexData.endpoint (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin 
   change 2 * (Real.pi : ℂ) * _ / (Q : ℂ) ^ 2 = _ / ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ))
   have hJ := sgI_sq s
   simp only [PartonicV.vertexFormFactor, realPre, hardMeasure, FR.loopFactor, FR.CF_eq, h22]
+  generalize bornWeight sf = w
   generalize sgI s = J at hJ ⊢
   generalize DR.endpointDR (PartonicV.vertexXIntegrand radialDimReg (Q ^ 2)) 1 ε = E
   generalize ((2 * Real.pi : ℂ) ^ (4 - 2 * ε)) = P
@@ -454,21 +455,32 @@ theorem VertexData.endpoint (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin 
   simp only [div_eq_mul_inv, mul_inv]
   have hQ2 : (Q : ℂ) ^ 2 * ((Q : ℂ) ^ 2)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero 2 hQC)
   have he2 : (1 - ε) * (1 - ε)⁻¹ = 1 := mul_inv_cancel₀ hne
-  linear_combination (128 / 3 * (Real.pi : ℂ) ^ 3 * m * P⁻¹ * F⁻¹ * (th.charge f : ℂ) ^ 2 * E) *
+  linear_combination (128 / 3 * (Real.pi : ℂ) ^ 3 * m * w * P⁻¹ * F⁻¹ * (th.charge f : ℂ) ^ 2 * E) *
     ((1 - ε) * (1 - ε)⁻¹ * hQ2 + he2) -
-    (128 / 3 * (Real.pi : ℂ) ^ 3 * m * P⁻¹ * F⁻¹ * (th.charge f : ℂ) ^ 2 * E *
+    (128 / 3 * (Real.pi : ℂ) ^ 3 * m * w * P⁻¹ * F⁻¹ * (th.charge f : ℂ) ^ 2 * E *
       ((Q : ℂ) ^ 2 * ((Q : ℂ) ^ 2)⁻¹) * ((1 - ε) * (1 - ε)⁻¹)) * hJ
 
-/-- **[P4.h13.u40] Every labelling** of a vertex-loop graph has the value `e_f² F_V/(5! 12!)` [G.37.E33]. -/
-theorem VertexData.disOneLoop_relabel (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin th.nf}
+/-- **[P4.h13.u39] The endpoint value** [G.37.E32] of a vertex loop on either side of the cut, for every routing. -/
+theorem VertexData.endpoint (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin th.nf} (hG : th.gaugeParam = 1)
+    {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {s : Bool} {e u : Fin 12} {tab : Fin 12 → ℤ × ℤ} {qt : Fin 12 → ℤ}
+    (D : VertexData f p hp s e u tab qt) (R : MomentumRouting (realG f p hp s s))
+    {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) {L : FullLoop (realG f p hp s s)}
+    (hL0 : lineMomentum R (photonMom 1 0 1 Q) (0 : Fin 12) L = momentum 1) (hLp : ∀ j, (L j).perp = 0) :
+    disEndpoint radialDimReg (disTerm th ct R .F2 Q μ 1 hQ one_pos) L ε =
+      partonicTreeDelta (realG f p hp s s)
+        ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
+  simpa only [bornWeight_F2, one_mul] using VertexData.endpoint_all .F2 th ct hG D R μ hQ h0 h1 hL0 hLp
+
+/-- **[P4.h13.u40.all] Every labelling** of a vertex-loop graph has the value `e_f² F_V/(5! 12!)` [G.37.E33]. -/
+theorem VertexData.disOneLoop_relabel_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin th.nf}
     (hG : th.gaugeParam = 1) {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {s : Bool} {e u : Fin 12}
     {tab : Fin 12 → ℤ × ℤ} {qt : Fin 12 → ℤ} (D : VertexData f p hp s e u tab qt) {h1' h2' h3' h4' : Fin 12}
     (E : LoopChain f p hp s h1' h2' h3' h4') (σV : Equiv.Perm (Fin (realG f p hp s s).g.nV))
     (σH : Equiv.Perm (Fin (realG f p hp s s).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0)
     (h1 : ‖ε‖ < 1) :
-    disOneLoop th radialDimReg ct (.quark f) ((realG f p hp s s).relabel σV σH) .F2 Q μ ε =
+    disOneLoop th radialDimReg ct (.quark f) ((realG f p hp s s).relabel σV σH) sf Q μ ε =
       partonicTreeDelta ((realG f p hp s s).relabel σV σH)
-        ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
+        (bornWeight sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
   classical
   have hT : ∀ h : Fin (realG f p hp s s).g.nH, (realG f p hp s s).g.kind ((realG f p hp s s).g.vtx h) =
       .target ↔ h = (0 : Fin 12) ∨ h = (1 : Fin 12) := by
@@ -528,10 +540,22 @@ theorem VertexData.disOneLoop_relabel (th : QCDTheory) (ct : CounterTerms th.nf)
       (by erw [relabel_pair, relabel_vtx, relabel_side]; exact D.s1) hk
     rw [h, hLk]
     rfl
-  rw [disOneLoop_one ct f hR hD' hlegs hext hon hcut μ hQ ε hL']
+  rw [disOneLoop_one_all sf ct f hR hD' hlegs hext hon hcut μ hQ ε hL']
   refine (disEndpoint_unrelabel (Γ := realG f p hp s s) radialDimReg
-    (disTerm th ct R .F2 Q μ 1 hQ one_pos).kin R (fun H hH η d => ?_) L ε).trans ?_
+    (disTerm th ct R sf Q μ 1 hQ one_pos).kin R (fun H hH η d => ?_) L ε).trans ?_
   · exact numerator_uncut_unrelabel E σV σH _ rfl hG R H hH η d
-  · exact D.endpoint th ct hG R.unrelabel μ hQ h0 h1 hL0 hLp
+  · exact D.endpoint_all sf th ct hG R.unrelabel μ hQ h0 h1 hL0 hLp
+
+/-- **[P4.h13.u40] Every labelling** of a vertex-loop graph has the value `e_f² F_V/(5! 12!)` [G.37.E33]. -/
+theorem VertexData.disOneLoop_relabel (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin th.nf}
+    (hG : th.gaugeParam = 1) {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {s : Bool} {e u : Fin 12}
+    {tab : Fin 12 → ℤ × ℤ} {qt : Fin 12 → ℤ} (D : VertexData f p hp s e u tab qt) {h1' h2' h3' h4' : Fin 12}
+    (E : LoopChain f p hp s h1' h2' h3' h4') (σV : Equiv.Perm (Fin (realG f p hp s s).g.nV))
+    (σH : Equiv.Perm (Fin (realG f p hp s s).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0)
+    (h1 : ‖ε‖ < 1) :
+    disOneLoop th radialDimReg ct (.quark f) ((realG f p hp s s).relabel σV σH) .F2 Q μ ε =
+      partonicTreeDelta ((realG f p hp s s).relabel σV σH)
+        ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
+  simpa only [bornWeight_F2, one_mul] using VertexData.disOneLoop_relabel_all .F2 th ct hG D E σV σH μ hQ h0 h1
 
 end DISFact.HardKernelReal
