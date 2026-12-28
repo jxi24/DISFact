@@ -10,50 +10,58 @@ RG.11.d3 | DISFact.inflowLoops | Approximator.lean:64 | Inflow loops of `A` for 
 RG.11.d4 | DISFact.hardSub | Approximator.lean:70 | Hard-part substitution
 RG.11.d5 | DISFact.momProj | Approximator.lean:78 | Momentum projection of one term
 RG.11.d6 | DISFact.kGluonsExcept | Approximator.lean:87 | K-gluons of one term (Q13)
-RG.11.d7 | DISFact.addPair | Approximator.lean:104 | Add a collinear pair projection to a term ([GE.11d]; decisions of the project...
-RG.11.d7a | DISFact.mem_addPair_pairProj | Approximator.lean:108 | A pair projection of `addPair p t` is `p` or a projection of `t` (B65 (n))
-RG.11.d7b | DISFact.addPair_pairProj_ne_nil | Approximator.lean:116 | `addPair p t` carries a pair projection (B65 (n))
-RG.11.d9 | DISFact.quarkAttach | Approximator.lean:124 | Quark or antiquark attachments of `A` on side `s` of the cut (`A` ends)
-RG.11.d10 | DISFact.gluonAttach | Approximator.lean:130 | Gluon attachments of `A` on side `s` of the cut (`A` ends)
-RG.11.d14 | DISFact.physGluonAttach | Approximator.lean:138 | Candidates for the physically polarized gluon of `A` on side `s` (Q-I8)
-RG.11.d12 | DISFact.targetLoop | Approximator.lean:146 | Hard-cut coordinate of a term
-RG.11.d12a | DISFact.targetLoop_of_oneCut_oneLoop | Approximator.lean:152 | For a single ordinary cut and a single coordinate that enters it, the approxi...
-RG.11.d13 | DISFact.onShellHard | Approximator.lean:173 | On-shell hard kinematics of an approximated term (B24 (a), decision of the pr...
-RG.11.d8 | DISFact.approxTerm | Approximator.lean:204 | Approximation of one term for the collinear vertex set `A` (Q13; decisions Q-...
-RG.11.d8a | DISFact.approxTerm_gnum_cut | Approximator.lean:220 | A cut `A`–`H` gluon is a K-gluon at its `H` end (B29 (a), decision of the pro...
-RG.11 | DISFact.approx | Approximator.lean:261 | Approximator `T_R` for region `R` of `Γ`, linear on graph expressions
-RG.11.2 | DISFact.approx_single | Approximator.lean:266 | The approximator on a single term
-RG.11.d11 | DISFact.withBlob | Approximator.lean:272 | Set the B19 blob mapping of a term ([GE.12] `blobMap`)
-RG.11.3 | DISFact.approxTerm_withBlob | Approximator.lean:278 | The approximator commutes with the B19 blob mapping, term by term (lead's rev...
-RG.11.4 | DISFact.approx_mapDomain_withBlob | Approximator.lean:287 | The approximator commutes with the B19 blob mapping on graph expressions
-RG.11.8 | DISFact.approxTerm_hardPlus | Approximator.lean:300 | Approximated terms carry the on-shell hard kinematics (B24 (a), mapping (d))
-RG.11.5 | DISFact.momProj_vsub_of_mem | Approximator.lean:324 | The momentum projection leaves the substitutions of the vertices of `A` (in p...
-RG.11.6 | DISFact.hardSub_apply | Approximator.lean:329 | The hard-part substitution projects the inflow loops and fixes the others
-RG.11.7' | DISFact.vertexMom_momProj_attach_of_qAvoids | Approximator.lean:341 | The approximator projects every inflow exactly, given `QAvoids A` (Q-I6)
-RG.11.7 | DISFact.vertexMom_momProj_attach | Approximator.lean:383 | The approximator projects every inflow exactly (Q-I6)
-RG.12.d1 | DISFact.lineLF | Approximator.lean:396 | Light-front momentum of a line of a cut graph with routing `ρ`, at the loop v...
-RG.12.d2 | DISFact.scaleLines | Approximator.lean:403 | Lines measured by the region scale
-RG.12 | DISFact.regionScale | Approximator.lean:419 | Region scale `λ_R(ℓ)`, one per region (decision Q-RG17/D4 option 1, 2026-12-0...
-RG.12.1 | DISFact.regionScale_nonneg | Approximator.lean:428 | Region scales are nonnegative
-RG.12.2 | DISFact.regionScale_anti | Approximator.lean:435 | Monotonicity in the region
-RG.12a | DISFact.collinearScale | Approximator.lean:447 | Collinear scale `λ*(ℓ)` of a graph (decision Q-RG17/D4 option 1, 2026-12-02)
-RG.12b | DISFact.forwardGraphs | Approximator.lean:462 | Forward graphs with `gPower = k`
-RG.12c | DISFact.cutsOf | Approximator.lean:467 | Cuts of a forward graph `G`
-RG.12d | DISFact.FwdLoop | Approximator.lean:473 | Loop variables of a forward graph , shared by all its cuts (`LoopMomenta ⟨G,...
-RG.12e | DISFact.fwdMeasure | Approximator.lean:477 | Measure on the loop variables of a forward graph
-RG.12f | DISFact.cutMeasure_mk | Approximator.lean:481 | The cut measure of a cut of `G` is the measure of the forward graph
-RG.12g | DISFact.sumCuts | Approximator.lean:486 | Sum over the cuts of a forward graph `G` of a function of the cut graph, at t...
-RG.12i | DISFact.sum_disGraphs_eq_sum_forwardGraphs | Approximator.lean:492 | Regrouping by forward graph
-RG.12h | DISFact.fwdCollinearScale | Approximator.lean:517 | Collinear scale of a forward graph `λ*_G(ℓ)` (B25 option (i))
-RG.13.d1 | DISFact.regionTermExpr | Approximator.lean:527 | Subtraction terms of a DIS cut graph as graph expressions
-RG.15.d1 | DISFact.regionRemainderExpr | Approximator.lean:534 | Remainder of a DIS cut graph as a graph expression
-RG.13 | DISFact.regionTerm | Approximator.lean:544 | Subtraction terms of a DIS cut graph
-RG.14 | DISFact.regionBefore | Approximator.lean:551 | What remains of `Γ` before `R` is subtracted
-RG.15 | DISFact.regionRemainder | Approximator.lean:559 | Remainder of a DIS cut graph
-RG.15.1 | DISFact.regionRemainder_eq | Approximator.lean:566 | The remainder is the integrand minus the region terms
-RG.15a | DISFact.collinearSubtracted | Approximator.lean:574 | Collinear-subtracted integrand `Γ − ∑_{R not maximal} C_R Γ` (multi-scale H5,...
-RG.15b | DISFact.maximalTerms | Approximator.lean:583 | Maximal-region terms `∑_{R maximal} C_R Γ` (multi-scale H5, decision Q-RG17/D...
-RG.15c | DISFact.regionRemainder_eq_sub | Approximator.lean:591 | The remainder is the collinear-subtracted integrand minus the maximal-region...
+RG.11.d7.h1 | DISFact.projEdges | Approximator.lean:96 | The half-edges on the two lines of a pair projection, both ends (the list in...
+RG.11.d7.h2 | DISFact.overlapsPair | Approximator.lean:101 | `p` shares a line with a pair projection that `t` already carries (B137 (A))
+RG.11.d7 | DISFact.addPair | Approximator.lean:118 | Add a collinear pair projection to a term ([GE.11d]; decisions of the project...
+RG.11.d7.h3 | DISFact.overlapsPair_of_nil | Approximator.lean:122 | Nothing overlaps with a term without a pair projection
+RG.11.d7.h4 | DISFact.addPair_of_nil | Approximator.lean:127 | The first pair projection of a term
+RG.11.d7.h5 | DISFact.addPair_of_not_disjoint | Approximator.lean:132 | A pair that shares a line with the projections of `t` is not added (B65 (n))
+RG.11.d7.h6 | DISFact.addPair_of_disjoint | Approximator.lean:137 | A pair that shares no line with the projections of `t` is added (B137 (A))
+RG.11.d7.h7 | DISFact.overlapsPair_of_single | Approximator.lean:142 | Overlap with a term that carries one projection
+RG.11.d7.h8 | DISFact.addPair_pairProj_map | Approximator.lean:148 | `addPair` commutes with an injective map of the half-edges
+RG.11.d7a | DISFact.mem_addPair_pairProj | Approximator.lean:172 | A pair projection of `addPair p t` is `p` or a projection of `t`
+RG.11.d7b | DISFact.addPair_pairProj_ne_nil | Approximator.lean:180 | `addPair p t` carries a pair projection
+RG.11.d9 | DISFact.quarkAttach | Approximator.lean:191 | Quark or antiquark attachments of `A` on side `s` of the cut (`A` ends)
+RG.11.d10 | DISFact.gluonAttach | Approximator.lean:197 | Gluon attachments of `A` on side `s` of the cut (`A` ends)
+RG.11.d14 | DISFact.physGluonAttach | Approximator.lean:205 | Candidates for the physically polarized gluon of `A` on side `s` (Q-I8)
+RG.11.d12 | DISFact.targetLoop | Approximator.lean:213 | Hard-cut coordinate of a term
+RG.11.d12a | DISFact.targetLoop_of_oneCut_oneLoop | Approximator.lean:219 | For a single ordinary cut and a single coordinate that enters it, the approxi...
+RG.11.d13 | DISFact.onShellHard | Approximator.lean:240 | On-shell hard kinematics of an approximated term (B24 (a), decision of the pr...
+RG.11.d8 | DISFact.approxTerm | Approximator.lean:276 | Approximation of one term for the collinear vertex set `A` (Q13; decisions Q-...
+RG.11.d8a | DISFact.approxTerm_gnum_cut | Approximator.lean:292 | A cut `A`–`H` gluon is a K-gluon at its `H` end (B29 (a), decision of the pro...
+RG.11 | DISFact.approx | Approximator.lean:333 | Approximator `T_R` for region `R` of `Γ`, linear on graph expressions
+RG.11.2 | DISFact.approx_single | Approximator.lean:338 | The approximator on a single term
+RG.11.d11 | DISFact.withBlob | Approximator.lean:344 | Set the B19 blob mapping of a term ([GE.12] `blobMap`)
+RG.11.3 | DISFact.approxTerm_withBlob | Approximator.lean:350 | The approximator commutes with the B19 blob mapping, term by term (lead's rev...
+RG.11.4 | DISFact.approx_mapDomain_withBlob | Approximator.lean:359 | The approximator commutes with the B19 blob mapping on graph expressions
+RG.11.8 | DISFact.approxTerm_hardPlus | Approximator.lean:372 | Approximated terms carry the on-shell hard kinematics (B24 (a), mapping (d))
+RG.11.5 | DISFact.momProj_vsub_of_mem | Approximator.lean:396 | The momentum projection leaves the substitutions of the vertices of `A` (in p...
+RG.11.6 | DISFact.hardSub_apply | Approximator.lean:401 | The hard-part substitution projects the inflow loops and fixes the others
+RG.11.7' | DISFact.vertexMom_momProj_attach_of_qAvoids | Approximator.lean:413 | The approximator projects every inflow exactly, given `QAvoids A` (Q-I6)
+RG.11.7 | DISFact.vertexMom_momProj_attach | Approximator.lean:455 | The approximator projects every inflow exactly (Q-I6)
+RG.12.d1 | DISFact.lineLF | Approximator.lean:468 | Light-front momentum of a line of a cut graph with routing `ρ`, at the loop v...
+RG.12.d2 | DISFact.scaleLines | Approximator.lean:475 | Lines measured by the region scale
+RG.12 | DISFact.regionScale | Approximator.lean:491 | Region scale `λ_R(ℓ)`, one per region (decision Q-RG17/D4 option 1, 2026-12-0...
+RG.12.1 | DISFact.regionScale_nonneg | Approximator.lean:500 | Region scales are nonnegative
+RG.12.2 | DISFact.regionScale_anti | Approximator.lean:507 | Monotonicity in the region
+RG.12a | DISFact.collinearScale | Approximator.lean:519 | Collinear scale `λ*(ℓ)` of a graph (decision Q-RG17/D4 option 1, 2026-12-02)
+RG.12b | DISFact.forwardGraphs | Approximator.lean:534 | Forward graphs with `gPower = k`
+RG.12c | DISFact.cutsOf | Approximator.lean:539 | Cuts of a forward graph `G`
+RG.12d | DISFact.FwdLoop | Approximator.lean:545 | Loop variables of a forward graph , shared by all its cuts (`LoopMomenta ⟨G,...
+RG.12e | DISFact.fwdMeasure | Approximator.lean:549 | Measure on the loop variables of a forward graph
+RG.12f | DISFact.cutMeasure_mk | Approximator.lean:553 | The cut measure of a cut of `G` is the measure of the forward graph
+RG.12g | DISFact.sumCuts | Approximator.lean:558 | Sum over the cuts of a forward graph `G` of a function of the cut graph, at t...
+RG.12i | DISFact.sum_disGraphs_eq_sum_forwardGraphs | Approximator.lean:564 | Regrouping by forward graph
+RG.12h | DISFact.fwdCollinearScale | Approximator.lean:589 | Collinear scale of a forward graph `λ*_G(ℓ)` (B25 option (i))
+RG.13.d1 | DISFact.regionTermExpr | Approximator.lean:599 | Subtraction terms of a DIS cut graph as graph expressions
+RG.15.d1 | DISFact.regionRemainderExpr | Approximator.lean:606 | Remainder of a DIS cut graph as a graph expression
+RG.13 | DISFact.regionTerm | Approximator.lean:616 | Subtraction terms of a DIS cut graph
+RG.14 | DISFact.regionBefore | Approximator.lean:623 | What remains of `Γ` before `R` is subtracted
+RG.15 | DISFact.regionRemainder | Approximator.lean:631 | Remainder of a DIS cut graph
+RG.15.1 | DISFact.regionRemainder_eq | Approximator.lean:638 | The remainder is the integrand minus the region terms
+RG.15a | DISFact.collinearSubtracted | Approximator.lean:646 | Collinear-subtracted integrand `Γ − ∑_{R not maximal} C_R Γ` (multi-scale H5,...
+RG.15b | DISFact.maximalTerms | Approximator.lean:655 | Maximal-region terms `∑_{R maximal} C_R Γ` (multi-scale H5, decision Q-RG17/D...
+RG.15c | DISFact.regionRemainder_eq_sub | Approximator.lean:663 | The remainder is the collinear-subtracted integrand minus the maximal-region...
 G.42a | DISFact.FGraph.adj_symm | Examples.lean:31 | The propagator relation on vertices is symmetric (propagators are undirected)
 G.42b | DISFact.FGraph.connected_of_root | Examples.lean:38 | A graph is connected if every vertex is reachable from one root
 G.42c | DISFact.FGraph.inducedConnected_of_root | Examples.lean:55 | A vertex set induces a connected subgraph if every member is reachable from o...

@@ -240,6 +240,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h187 | `DISFact.even_card_quarkAttach_of_target_mem` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h181 | `DISFact.even_card_quarkAttach` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h182 | `DISFact.quarkAttach_card_one_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h183a | `DISFact.overlapsPair_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h183 | `DISFact.regionRemainderExpr_pairProj_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h184 | `DISFact.region_target_or_hard_photon_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h185 | `DISFact.exists_cut_of_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
@@ -2358,6 +2359,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c3.f.d20 | `DISFact.OrderTwo.ladConst` | `DISFact/Assembly/OrderTwoLadderMatch.lean` | def | def |  |
 | P4.h11.c3.f.h37 | `DISFact.OrderTwo.pdfInt_eq_ladK` | `DISFact/Assembly/OrderTwoLadderMatch.lean` | theorem | proved | The PDF integrand is the ladder kernel |
 | P4.h11.c3.f.h38 | `DISFact.OrderTwo.topInt_eq_ladK` | `DISFact/Assembly/OrderTwoLadderMatch.lean` | theorem | proved | The DIS integrand is the Born weight times the ladder kernel |
+| B137.chk.d1 | `DISFact.OrderTwo.nestTerm` | `DISFact/Assembly/OrderTwoLadderNest.lean` | def | def |  |
+| B137.chk.h1 | `DISFact.OrderTwo.nestTerm_pairProj` | `DISFact/Assembly/OrderTwoLadderNest.lean` | theorem | proved |  |
+| B137.chk.h2 | `DISFact.OrderTwo.ladder_pairCuts_two` | `DISFact/Assembly/OrderTwoLadderNest.lean` | theorem | proved |  |
+| B137.chk.h3 | `DISFact.OrderTwo.quarkLineD_shape` | `DISFact/Assembly/OrderTwoLadderNest.lean` | theorem | proved |  |
+| B137.chk.h3a | `DISFact.OrderTwo.pairPieceLines_five_two` | `DISFact/Assembly/OrderTwoLadderNest.lean` | theorem | proved |  |
+| B137.chk.h4 | `DISFact.OrderTwo.nest_labels` | `DISFact/Assembly/OrderTwoLadderNest.lean` | theorem | proved |  |
+| B137.chk | `DISFact.OrderTwo.nestTerm_twoPair` | `DISFact/Assembly/OrderTwoLadderNest.lean` | theorem | proved |  |
 | P4.h11.c2.v1 | `DISFact.GE.integral_fun_unique_real` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
 | P4.h11.c2.v.d1 | `DISFact.GE.pinnedMom` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | def | def |  |
 | P4.h11.c2.v2 | `DISFact.GE.lineMomentum_pinned` | `DISFact/Assembly/OrderTwoLadderPdf.lean` | theorem | proved |  |
@@ -3253,9 +3261,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v64 | `DISFact.GE.PairClass` | `DISFact/Assembly/RelabelPairClass.lean` | structure | def | The class of terms |
 | R.15a.3.p2.v64a | `DISFact.GE.PairClass.base` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v64b | `DISFact.GE.PairClass.approx` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v69 | `DISFact.GE.PairListClass` | `DISFact/Assembly/RelabelPairClass.lean` | structure | def | The class of terms |
+| R.15a.3.p2.v69 | `DISFact.GE.PairListClass.base` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v69a | `DISFact.GE.PairListClass.approx` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v64c | `DISFact.GE.unrelabel_of_mem_approxTerm` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v65a | `DISFact.GE.PairProj.eq_of_unrelabel_quark` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v65 | `DISFact.GE.PairClass.preIntegrandD` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hpre` on the class |
+| R.15a.3.p2.v69b | `DISFact.GE.PairListClass.preIntegrandD` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hpre` on the class |
 | R.15a.3.p2.v66 | `DISFact.remainderUVValueDAt_unrelabel_oneGluon` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hterm` of [R.15a.3.p2.v57] from finite checks |
 | R.15a.3.p2.v66a | `DISFact.vertexLeftQ_region_checks` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
 | R.15a.3.p2.v66b | `DISFact.vertexRightQ_region_checks` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
@@ -3268,6 +3280,27 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v67 | `DISFact.vertexRightQ_onShellInsertion_any` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | No term of `vertexRightQ a f` is an on-shell insertion |
 | R.15a.3.p2.v66c | `DISFact.vertexLeftQ_remainderUVValueDAt_unrelabel` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hterm` of [R.15a.3.p2.v57] on `vertexLeftQ a f` |
 | R.15a.3.p2.v66d | `DISFact.vertexRightQ_remainderUVValueDAt_unrelabel` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hterm` of [R.15a.3.p2.v57] on `vertexRightQ a f` |
+| R.15a.3.p2.v68a | `DISFact.GE.sliceLine` | `DISFact/Assembly/RelabelPairList.lean` | def | def |  |
+| R.15a.3.p2.v68a | `DISFact.GE.midPiece` | `DISFact/Assembly/RelabelPairList.lean` | def | def |  |
+| R.15a.3.p2.v68a | `DISFact.GE.outPiece` | `DISFact/Assembly/RelabelPairList.lean` | def | def |  |
+| R.15a.3.p2.v68a | `DISFact.GE.listPieces` | `DISFact/Assembly/RelabelPairList.lean` | def | def |  |
+| R.15a.3.p2.v68b | `DISFact.GE.elemSlice_prod_split` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68b | `DISFact.GE.elemSlice_prod_ne_zero` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68c | `DISFact.GE.innerAmp` | `DISFact/Assembly/RelabelPairList.lean` | def | def |  |
+| R.15a.3.p2.v68c | `DISFact.GE.pairNestAmpD_listPieces` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68d | `DISFact.GE.midPiece_rel` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68d | `DISFact.GE.outPiece_rel` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68e | `DISFact.GE.listPieces_labels` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68f | `DISFact.GE.innerAmp_rel` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68g | `DISFact.GE.listPieces_amp` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68h | `DISFact.GE.pairPos_bounds` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68h | `DISFact.GE.pairCuts_bounds` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68i | `DISFact.GE.pairPos_unrelabel` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68i | `DISFact.GE.pairCuts_unrelabel` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68i | `DISFact.GE.pairOnTargets_unrelabel` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68j | `DISFact.GE.nestAmp_unrelabel_list` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68k | `DISFact.GE.preIntegrandPPN_unrelabel_list` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved |  |
+| R.15a.3.p2.v68 | `DISFact.GE.preIntegrandD_unrelabel_oneGluon_list` | `DISFact/Assembly/RelabelPairList.lean` | theorem | proved | `hpre` on the terms with pair projections |
 | R.15a.3.p2.v61a | `DISFact.GE.chainSg_inner_prod` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
 | R.15a.3.p2.v61b | `DISFact.GE.length_chainSg` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
 | R.15a.3.p2.v61c | `DISFact.GE.preIntegrandPPT_unrelabel_oneGluon` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
@@ -10777,7 +10810,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.d4 | `DISFact.hardSub` | `DISFact/Regions/Approximator.lean` | def | def | Hard-part substitution |
 | RG.11.d5 | `DISFact.momProj` | `DISFact/Regions/Approximator.lean` | def | def | Momentum projection of one term |
 | RG.11.d6 | `DISFact.kGluonsExcept` | `DISFact/Regions/Approximator.lean` | def | def | K-gluons of one term |
+| RG.11.d7.h1 | `DISFact.projEdges` | `DISFact/Regions/Approximator.lean` | def | def |  |
+| RG.11.d7.h2 | `DISFact.overlapsPair` | `DISFact/Regions/Approximator.lean` | def | def |  |
 | RG.11.d7 | `DISFact.addPair` | `DISFact/Regions/Approximator.lean` | def | def | Add a collinear pair projection to a term |
+| RG.11.d7.h3 | `DISFact.addPair_of_nil` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d7.h5 | `DISFact.addPair_of_not_disjoint` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d7.h6 | `DISFact.addPair_of_disjoint` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d7.h7 | `DISFact.overlapsPair_of_single` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d7.h8 | `DISFact.addPair_pairProj_map` | `DISFact/Regions/Approximator.lean` | theorem | proved | `addPair` commutes with an injective map of the half-edges |
 | RG.11.d7a | `DISFact.mem_addPair_pairProj` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.11.d7b | `DISFact.addPair_pairProj_ne_nil` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.11.d9 | `DISFact.quarkAttach` | `DISFact/Regions/Approximator.lean` | def | def | Quark or antiquark attachments |
