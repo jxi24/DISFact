@@ -45,7 +45,8 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 | P4.h14.g (#269) | pairing of `coeff` = kernel | 0 | done: #300 (quark), `CoeffKernelAnti.lean` (antiquark) |
 | P4.g0 (#261) | tree gluon PDF is `0` | 0.3 | **done** (`MSbarScheme.pdfBare_zero_gluon`) |
 | D1–D4 (#257–#260) | implement the decisions | 2–4 | decisions |
-| P4.h15, h16 (#270) | finite-`ε` identity, limit, axiom check of [P5.1] | 1.5 | all |
+| P4.h15 (#270) | finite-`ε` identity | 0.2 | reduced to the class sums of #264 and #265: `sum_regionTermValue_two_finiteEps`, ledger `prep-270-h15.md` |
+| P4.h16 (#270) | limit, axiom check of [P5.1] | 1 | h15 |
 
 **Order**
 1. First, in parallel: Lemma E, h13.reg.b, h13.reg.e. They are used most or carry the most risk.
