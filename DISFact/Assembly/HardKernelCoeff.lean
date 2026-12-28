@@ -14,7 +14,7 @@ coefficient is `e_f²` (`F₂/x`) or `e_f²/2` (`F₁`), and by [H2.z1] only the
 namespace DISFact.HardKernel
 
 open Filter Topology MeasureTheory Set
-open HardKernelReal (bornWeight)
+open HardKernelReal (bornFactor)
 
 /-- **[P4.h14.g9]** The flavour of a quark or antiquark; the parton `a` with `anti`. -/
 def fermion {nf : ℕ} (anti : Bool) (f : Fin nf) : Parton nf := if anti then .antiquark f else .quark f
@@ -22,7 +22,7 @@ def fermion {nf : ℕ} (anti : Bool) (f : Fin nf) : Parton nf := if anti then .a
 /-- **[P4.h14.g10]** The Born sum for a quark or antiquark target. -/
 theorem sum_disTree_fermion (th : QCDTheory) (i : StructFn) (anti : Bool) (f : Fin th.nf) :
     ∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th (fermion anti f) Γ i).delta =
-      (th.charge f : ℂ) ^ 2 * bornWeight i := by
+      (th.charge f : ℂ) ^ 2 * bornFactor i := by
   rw [sum_disTree_eq_sum_bornLabellings]
   cases anti
   · exact (sum_bornHandbagLabellings_delta th f i).1
@@ -35,7 +35,7 @@ theorem eventually_coeffEpsPairing_one {th : QCDTheory} (ren : MSbarScheme th ra
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ (φ : ℝ → ℂ) (x : ℝ),
       coeffEpsPairing ren 1 i (fermion anti f) rr rf (fun l b => if l < 1 then coeff ren l i b rr rf else 0) ε φ x =
         conv (partonicDISOrderTwo th radialDimReg ren.ct (fermion anti f) i 1 rr ε) φ x -
-          (th.charge f : ℂ) ^ 2 * bornWeight i *
+          (th.charge f : ℂ) ^ 2 * bornFactor i *
             (((rf / rr : ℝ) : ℂ) ^ (-2 * ε) * conv (FR.expectedZ1qq ε) φ x) := by
   set a : Parton th.nf := fermion anti f with ha
   have hag : a ≠ .gluon := by cases anti <;> simp [ha, fermion]

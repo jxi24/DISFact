@@ -272,7 +272,7 @@ theorem disOneLoop_vertex_relabel_all (sf : StructFn) (th : QCDTheory) (ct : Cou
     {Γ : CutGraph th.nf} (hΓ : Γ ∈ labellings (vertexG f) ∨ Γ ∈ labellings (vertexRG f)) :
     disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε =
       partonicTreeDelta Γ
-        (bornWeight sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
+        (bornFactor sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
   rcases hΓ with hΓ | hΓ <;> obtain ⟨σV, σH, rfl⟩ := exists_relabel_of_mem hΓ
   · exact (data_vertex f).disOneLoop_relabel_all sf th ct hG (chain_vertex f) σV σH μ hQ h0 h1
   · exact (data_vertexR f).disOneLoop_relabel_all sf th ct hG (chain_vertexR f) σV σH μ hQ h0 h1
@@ -284,7 +284,7 @@ theorem disOneLoop_vertex_relabel (th : QCDTheory) (ct : CounterTerms th.nf) (f 
     disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε =
       partonicTreeDelta Γ
         ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
-  simpa only [bornWeight_F2, one_mul] using disOneLoop_vertex_relabel_all .F2 th ct f hG μ hQ h0 h1 hΓ
+  simpa only [bornFactor_F2, one_mul] using disOneLoop_vertex_relabel_all .F2 th ct f hG μ hQ h0 h1 hΓ
 
 /-- **[P4.h13.u48]** Bijections as in [R.15a.3.p2h.h14] give a relabelling. -/
 theorem exists_relabel_of_bijective {Γ₀ Γ : CutGraph nf}

@@ -1084,8 +1084,8 @@ P4.h13.v1.f | DISFact.HardKernelReal.photonB_eq | HardKernelRealValue.lean:168 |
 P4.h13.v1.g | DISFact.HardKernelReal.weight_ne_zero | HardKernelRealValue.lean:173 | The weight `1` or `z` does not vanish for `z > 0`
 P4.h13.v1.h | DISFact.HardKernelReal.photonSplit_frame | HardKernelRealValue.lean:179 | The photon weights of `F₁` and `F₂` in a frame `P = (P⁺, 0, 0)`, `q = (−xP⁺,...
 P4.h13.v1.i | DISFact.HardKernelReal.photonSplit_all | HardKernelRealValue.lean:200 | The photon weights of `F₁` and `F₂` at `p = (1, 0, 0)`, `d = 4 − 2ε`
-P4.h14.g8 | DISFact.HardKernelReal.bornWeight | HardKernelRealValue.lean:209 | The Born weight of a structure function divided by its weight [G.3a]
-P4.h14.g8 | DISFact.HardKernelReal.bornWeight_F2 | HardKernelRealValue.lean:212 | 
+P4.h14.g8 | DISFact.HardKernelReal.bornFactor | HardKernelRealValue.lean:209 | The Born weight of a structure function divided by its weight [G.3a]
+P4.h14.g8 | DISFact.HardKernelReal.bornFactor_F2 | HardKernelRealValue.lean:212 | 
 P4.h14.g8a | DISFact.HardKernelReal.photonA_one | HardKernelRealValue.lean:215 | The metric weight at the endpoint `z = 1` is the Born weight times that of `F₂`
 P4.h13.v1 | DISFact.HardKernelReal.photonSplit_F2 | HardKernelRealValue.lean:222 | The photon weights of `F₂` at `p = (1, 0, 0)`, `d = 4 − 2ε`
 P4.h13.v2 | DISFact.HardKernelReal.realNorm | HardKernelRealValue.lean:242 | The common factor of the profiles

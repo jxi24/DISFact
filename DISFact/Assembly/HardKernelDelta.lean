@@ -194,7 +194,7 @@ theorem sum_oneCut_ct_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms th
     {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ hasCt (Γ := Γ) = true),
       (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta) =
-      bornWeight sf * ((th.charge f : ℂ) ^ 2 * (2 * ct (.ctCurrent f 1) ε - ct (.ctQuark f 1) ε)) := by
+      bornFactor sf * ((th.charge f : ℂ) ^ 2 * (2 * ct (.ctCurrent f 1) ε - ct (.ctQuark f 1) ε)) := by
   classical
   let g : CutGraph th.nf → ℂ := fun Γ => (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta
   let s := (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ hasCt (Γ := Γ) = true)
@@ -267,7 +267,7 @@ theorem sum_oneCut_ct (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ hasCt (Γ := Γ) = true),
       (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta) =
       (th.charge f : ℂ) ^ 2 * (2 * ct (.ctCurrent f 1) ε - ct (.ctQuark f 1) ε) := by
-  simpa only [bornWeight_F2, one_mul] using sum_oneCut_ct_all .F2 th ct f hG μ hQ h0 h1
+  simpa only [bornFactor_F2, one_mul] using sum_oneCut_ct_all .F2 th ct f hG μ hQ h0 h1
 
 /-! ### Values by the number of cut lines -/
 

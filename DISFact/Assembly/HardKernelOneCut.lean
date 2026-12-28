@@ -389,7 +389,7 @@ theorem sum_oneCut_noCt_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms 
     {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ ¬ hasCt (Γ := Γ) = true),
       (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta) =
-      2 * (bornWeight sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
+      2 * (bornFactor sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
   classical
   obtain ⟨c1, c2, hd⟩ := labellings_vertex f
   let g : CutGraph th.nf → ℂ := fun Γ => (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta
@@ -438,7 +438,7 @@ theorem sum_oneCut_noCt_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms 
     rfl
   have hval : ∀ Γ₀ : CutGraph th.nf, (Γ₀ = vertexG f ∨ Γ₀ = vertexRG f) →
       (labellings Γ₀).card = Nat.factorial 5 * Nat.factorial 12 →
-      (∑ Γ ∈ labellings Γ₀, g Γ) = (bornWeight sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
+      (∑ Γ ∈ labellings Γ₀, g Γ) = (bornFactor sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
     intro Γ₀ h hc
     have hF : ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)) ≠ 0 :=
       mul_ne_zero (by exact_mod_cast Nat.factorial_ne_zero 5) (by exact_mod_cast Nat.factorial_ne_zero 12)
@@ -451,7 +451,7 @@ theorem sum_oneCut_noCt_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms 
         rcases h with rfl | rfl <;> exact ⟨rfl, rfl⟩
       change (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta = _
       rw [disOneLoop_vertex_relabel_all sf th ct f hG μ hQ h0 h1 hm, partonicTreeDelta, hn.1, hn.2] :
-        g Γ = ((bornWeight sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε))) /
+        g Γ = ((bornFactor sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε))) /
           ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ))), Finset.sum_const, hc, nsmul_eq_mul, Nat.cast_mul]
     exact mul_div_cancel₀ _ hF
   change (∑ Γ ∈ s, g Γ) = _
@@ -465,6 +465,6 @@ theorem sum_oneCut_noCt (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ ¬ hasCt (Γ := Γ) = true),
       (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta) =
       2 * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
-  simpa only [bornWeight_F2, one_mul] using sum_oneCut_noCt_all .F2 th ct f hG μ hQ h0 h1
+  simpa only [bornFactor_F2, one_mul] using sum_oneCut_noCt_all .F2 th ct f hG μ hQ h0 h1
 
 end DISFact.HardKernelReal

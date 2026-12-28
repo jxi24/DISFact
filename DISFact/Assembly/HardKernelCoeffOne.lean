@@ -173,24 +173,24 @@ theorem sum_plus_real (μf : ℝ) {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) :
       (disOneLoop th radialDimReg ct (.quark f) (outerRightG f) sf Q μ ε).plus z +
       (disOneLoop th radialDimReg ct (.quark f) (struckG f) sf Q μ ε).plus z =
     1 / ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)) * (th.charge f : ℂ) ^ 2 *
-      (bornWeight sf * PartonicR.realC2 μ (Q ^ 2) ε z + (HardKernel.hardKernel sf μ μf (Q ^ 2) ε).reg z) := by
+      (bornFactor sf * PartonicR.realC2 μ (Q ^ 2) ε z + (HardKernel.hardKernel sf μ μf (Q ^ 2) ε).reg z) := by
   cases sf
   · rw [sum_disOneLoop_plus_F1 th ct f hQ hμ h0 h1 hz.1 hz.2]
-    simp only [bornWeight, if_true, HardKernel.hardKernel]
+    simp only [bornFactor, if_true, HardKernel.hardKernel]
     ring
   · rw [sum_disOneLoop_plus th ct f hQ hz.1 hz.2 h0 h1]
-    simp only [bornWeight_F2, HardKernel.hardKernel, HardKernel.quarkKernel]
+    simp only [bornFactor_F2, HardKernel.hardKernel, HardKernel.quarkKernel]
     ring
 
 /-- **[P4.h14.g18] The two-cut part of the order-two partonic sum**, `F₁` and `F₂/x`, for `0 < ‖ε‖ < 1`. -/
 theorem sum_twoCut_parts (μf : ℝ) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
       (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta) = (th.charge f : ℂ) ^ 2 *
-        (bornWeight sf * PartonicR.realC2Delta μ (Q ^ 2) ε +
+        (bornFactor sf * PartonicR.realC2Delta μ (Q ^ 2) ε +
           ∫ z in (0 : ℝ)..1, (HardKernel.hardKernel sf μ μf (Q ^ 2) ε).reg z) ∧
     (∀ z ∈ Ioo (0 : ℝ) 1, (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
       (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).plus z) = (th.charge f : ℂ) ^ 2 *
-        (bornWeight sf * PartonicR.realC2 μ (Q ^ 2) ε z + (HardKernel.hardKernel sf μ μf (Q ^ 2) ε).reg z)) ∧
+        (bornFactor sf * PartonicR.realC2 μ (Q ^ 2) ε z + (HardKernel.hardKernel sf μ μf (Q ^ 2) ε).reg z)) ∧
     ∀ z, (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
       (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).reg z) = 0 := by
   have hF : ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)) ≠ 0 :=
@@ -220,7 +220,7 @@ theorem sum_twoCut_parts (μf : ℝ) :
     rw [r1.1, r2.1, r3.1, r4.1, ← DR.endpointRegAny_add D1 D2, ← DR.endpointRegAny_add (D1.add D2) D3,
       ← DR.endpointRegAny_add ((D1.add D2).add D3) D4,
       DR.endpointRegAny_congr (fun z hz => sum_plus_real sf th ct f hQ hμ h0 h1 μf hz),
-      DR.endpointRegAny_smul ((DR0.smul (bornWeight sf)).add DL), DR.endpointRegAny_add (DR0.smul (bornWeight sf)) DL,
+      DR.endpointRegAny_smul ((DR0.smul (bornFactor sf)).add DL), DR.endpointRegAny_add (DR0.smul (bornFactor sf)) DL,
       DR.endpointRegAny_smul DR0, hFF, DR.endpointRegAny_eq DL,
       DR.endpointReg_eq_integral DL ⟨by norm_num, by norm_num⟩ iL]
     rfl
@@ -238,7 +238,7 @@ omit hμ in
 theorem sum_not_twoCut_all (hG : th.gaugeParam = 1) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ (cutReps (Γ := Γ)).length = 2),
       (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta) =
-      (th.charge f : ℂ) ^ 2 * (bornWeight sf * (2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε +
+      (th.charge f : ℂ) ^ 2 * (bornFactor sf * (2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε +
         (2 * ct (.ctCurrent f 1) ε - ct (.ctQuark f 1) ε))) := by
   have a := sum_oneCut_noCt_all sf th ct f hG μ hQ h0 h1
   have b := sum_oneCut_ct_all sf th ct f hG μ hQ h0 h1
@@ -263,7 +263,7 @@ omit hQ h0 h1 hμ in
 theorem sum_treeResidue_all :
     (∑ Γ ∈ disGraphs th.nf 0,
       (treeResidue ct (.quark f) ε (partonicDISValue th radialDimReg ct (.quark f) Γ sf Q μ ε)).delta) =
-      -ct (.ctQuark f 1) ε * ((th.charge f : ℂ) ^ 2 * bornWeight sf) := by
+      -ct (.ctQuark f 1) ε * ((th.charge f : ℂ) ^ 2 * bornFactor sf) := by
   have hv : ∀ Γ ∈ disGraphs th.nf 0,
       (treeResidue ct (.quark f) ε (partonicDISValue th radialDimReg ct (.quark f) Γ sf Q μ ε)).delta =
         -ct (.ctQuark f 1) ε * (disTree th (.quark f) Γ sf).delta := by
@@ -278,13 +278,13 @@ theorem sum_treeResidue_all :
 `0 < ‖ε‖ < 1`: real emission, both vertices, the counterterm graphs and the external residue. -/
 theorem partonicDISOrderTwo_parts (hG : th.gaugeParam = 1) (μf : ℝ) :
     (partonicDISOrderTwo th radialDimReg ct (.quark f) sf Q μ ε).delta = (th.charge f : ℂ) ^ 2 *
-        (bornWeight sf * (PartonicR.realC2Delta μ (Q ^ 2) ε +
+        (bornFactor sf * (PartonicR.realC2Delta μ (Q ^ 2) ε +
             2 * (PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε +
               (ct (.ctCurrent f 1) ε - ct (.ctQuark f 1) ε))) +
           ∫ z in (0 : ℝ)..1, (HardKernel.hardKernel sf μ μf (Q ^ 2) ε).reg z) ∧
     (∀ z ∈ Ioo (0 : ℝ) 1, (partonicDISOrderTwo th radialDimReg ct (.quark f) sf Q μ ε).plus z =
       (th.charge f : ℂ) ^ 2 *
-        (bornWeight sf * PartonicR.realC2 μ (Q ^ 2) ε z + (HardKernel.hardKernel sf μ μf (Q ^ 2) ε).reg z)) ∧
+        (bornFactor sf * PartonicR.realC2 μ (Q ^ 2) ε z + (HardKernel.hardKernel sf μ μf (Q ^ 2) ε).reg z)) ∧
     ∀ z, (partonicDISOrderTwo th radialDimReg ct (.quark f) sf Q μ ε).reg z = 0 := by
   have hval : ∀ Γ ∈ disGraphs th.nf 2, partonicDISValue th radialDimReg ct (.quark f) Γ sf Q μ ε =
       disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε := by
@@ -314,22 +314,22 @@ the Born-weighted `ρ^{−2ε} Z¹_qq` is `e_f²` times the kernel [P4.h14.e7], 
 theorem conv_partonicDISOrderTwo_sub (hG : th.gaugeParam = 1) (hw : ct (.ctCurrent f 1) ε = ct (.ctQuark f 1) ε)
     (μf : ℝ) {φ : ℝ → ℂ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) :
     conv (partonicDISOrderTwo th radialDimReg ct (.quark f) sf Q μ ε) φ x -
-        (th.charge f : ℂ) ^ 2 * bornWeight sf *
+        (th.charge f : ℂ) ^ 2 * bornFactor sf *
           (((μf / μ : ℝ) : ℂ) ^ (-2 * ε) * conv (FR.expectedZ1qq ε) φ x) =
       (th.charge f : ℂ) ^ 2 * conv (HardKernel.hardKernel sf μ μf (Q ^ 2) ε) φ x := by
   obtain ⟨p1, p2, p3⟩ := partonicDISOrderTwo_parts sf th ct f hQ hμ h0 h1 hG μf
   rw [hw, sub_self, add_zero] at p1
   obtain ⟨-, iL⟩ := hardKernel_reg_data sf (μf := μf) hμ (pow_pos hQ 2) h1
   set r : ℝ → ℂ := (HardKernel.hardKernel sf μ μf (Q ^ 2) ε).reg with hr
-  set d : ℂ := bornWeight sf * (PartonicR.realC2Delta μ (Q ^ 2) ε +
+  set d : ℂ := bornFactor sf * (PartonicR.realC2Delta μ (Q ^ 2) ε +
     2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) with hd
-  let A : CoeffFn := ⟨d + ∫ z in (0 : ℝ)..1, r z, fun z => bornWeight sf * PartonicR.realC2 μ (Q ^ 2) ε z + r z, 0⟩
-  let B : CoeffFn := ⟨d, fun z => bornWeight sf * PartonicR.realC2 μ (Q ^ 2) ε z, r⟩
+  let A : CoeffFn := ⟨d + ∫ z in (0 : ℝ)..1, r z, fun z => bornFactor sf * PartonicR.realC2 μ (Q ^ 2) ε z + r z, 0⟩
+  let B : CoeffFn := ⟨d, fun z => bornFactor sf * PartonicR.realC2 μ (Q ^ 2) ε z, r⟩
   have hRR := PartonicR.realC2Coeff_regular μ (pow_pos hQ 2) h0 h1
   have hB : B.Regular := by
     refine ⟨fun δ hδ => (hRR.plus_int δ hδ).const_mul _, ?_, fun δ hδ => ?_⟩
-    · refine (hRR.plus_weighted.const_mul (bornWeight sf)).congr (Eventually.of_forall fun z => ?_)
-      change bornWeight sf * (_ * PartonicR.realC2 μ (Q ^ 2) ε z) = _ * (bornWeight sf * PartonicR.realC2 μ (Q ^ 2) ε z)
+    · refine (hRR.plus_weighted.const_mul (bornFactor sf)).congr (Eventually.of_forall fun z => ?_)
+      change bornFactor sf * (_ * PartonicR.realC2 μ (Q ^ 2) ε z) = _ * (bornFactor sf * PartonicR.realC2 μ (Q ^ 2) ε z)
       ring
     · rw [integrableOn_Icc_iff_integrableOn_Ioc]
       exact ((intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).1 iL).mono_set (Ioc_subset_Ioc_left hδ.1.le)
@@ -357,16 +357,16 @@ theorem conv_partonicDISOrderTwo_sub (hG : th.gaugeParam = 1) (hw : ct (.ctCurre
     rw [← conv_smul_coeff]
     exact conv_congr_Ioo hx p1 p2 fun z _ => (p3 z).trans (mul_zero _).symm
   have hK : conv (HardKernel.hardKernel sf μ μf (Q ^ 2) ε) φ x = 1 * conv B φ x +
-      (-(bornWeight sf * ((μf / μ : ℝ) : ℂ) ^ (-2 * ε))) * conv (FR.expectedZ1qq ε) φ x := by
+      (-(bornFactor sf * ((μf / μ : ℝ) : ℂ) ^ (-2 * ε))) * conv (FR.expectedZ1qq ε) φ x := by
     rw [← conv_lin hB (FR.expectedZ1qq_regular ε) _ _ hφ hx]
     have hz : ∀ z, (FR.expectedZ1qq ε).reg z = 0 := fun z => by simp [FR.expectedZ1qq, FR.P0qq]
     refine conv_congr_Ioo hx ?_ (fun z _ => ?_) fun z _ => ?_
     · change _ = 1 * d + _
       rw [hd]
-      cases sf <;> simp only [HardKernel.hardKernel, HardKernel.quarkKernel, bornWeight, if_true, reduceCtorEq, if_false]
+      cases sf <;> simp only [HardKernel.hardKernel, HardKernel.quarkKernel, bornFactor, if_true, reduceCtorEq, if_false]
         <;> ring
-    · change _ = 1 * (bornWeight sf * PartonicR.realC2 μ (Q ^ 2) ε z) + _
-      cases sf <;> simp only [HardKernel.hardKernel, HardKernel.quarkKernel, bornWeight, if_true, reduceCtorEq, if_false]
+    · change _ = 1 * (bornFactor sf * PartonicR.realC2 μ (Q ^ 2) ε z) + _
+      cases sf <;> simp only [HardKernel.hardKernel, HardKernel.quarkKernel, bornFactor, if_true, reduceCtorEq, if_false]
         <;> ring
     · change r z = 1 * r z + _
       rw [hz]; ring

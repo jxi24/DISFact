@@ -448,7 +448,7 @@ theorem disOneLoop_ctCurrent_relabel_all (sf : StructFn) (th : QCDTheory) (ct : 
     (hQ : 0 < Q) {ε : ℂ} (h1 : ‖ε‖ < 1) {Γ : CutGraph th.nf}
     (hΓ : Γ ∈ labellings (ctCurrentLeft f) ∨ Γ ∈ labellings (ctCurrentRight f)) :
     disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε =
-      partonicTreeDelta Γ (bornWeight sf * (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2)) := by
+      partonicTreeDelta Γ (bornFactor sf * (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2)) := by
   rcases hΓ with hΓ | hΓ <;> obtain ⟨σV, σH, rfl⟩ := exists_relabel_of_mem hΓ
   · refine disOneLoop_line_relabel_all sf ct (line_ctCurrent f).1 (e := 2)
       (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]) μ hQ ε (fun R => ?_) σV σH
@@ -465,14 +465,14 @@ theorem disOneLoop_ctCurrent_relabel (th : QCDTheory) (ct : CounterTerms th.nf) 
     (hΓ : Γ ∈ labellings (ctCurrentLeft f) ∨ Γ ∈ labellings (ctCurrentRight f)) :
     disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε =
       partonicTreeDelta Γ (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2) := by
-  simpa only [bornWeight_F2, one_mul] using disOneLoop_ctCurrent_relabel_all .F2 th ct f μ hQ h1 hΓ
+  simpa only [bornFactor_F2, one_mul] using disOneLoop_ctCurrent_relabel_all .F2 th ct f μ hQ h1 hΓ
 
 /-- **[P4.h13.y36.all]** Every labelling of the two cut-line `ctQuark` graphs has the value `−½ ct(ctQuark f 1) ×` Born. -/
 theorem disOneLoop_ctCut_relabel_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) (hG : th.gaugeParam = 1)
     {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h1 : ‖ε‖ < 1) {Γ : CutGraph th.nf}
     (hΓ : Γ ∈ labellings (ctCutLeft f) ∨ Γ ∈ labellings (ctCutRightG f)) :
     disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε =
-      partonicTreeDelta Γ (1 / 2 * (bornWeight sf * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2))) := by
+      partonicTreeDelta Γ (1 / 2 * (bornFactor sf * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2))) := by
   rcases hΓ with hΓ | hΓ <;> obtain ⟨σV, σH, rfl⟩ := exists_relabel_of_mem hΓ
   · refine disOneLoop_cutLine_relabel_all sf ct hG (by simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower])
       (line_ctCut f).1 (e := 6) (c := 6) (u := 2)
@@ -494,6 +494,6 @@ theorem disOneLoop_ctCut_relabel (th : QCDTheory) (ct : CounterTerms th.nf) (f :
     (hΓ : Γ ∈ labellings (ctCutLeft f) ∨ Γ ∈ labellings (ctCutRightG f)) :
     disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε =
       partonicTreeDelta Γ (1 / 2 * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2)) := by
-  simpa only [bornWeight_F2, one_mul] using disOneLoop_ctCut_relabel_all .F2 th ct f hG μ hQ h1 hΓ
+  simpa only [bornFactor_F2, one_mul] using disOneLoop_ctCut_relabel_all .F2 th ct f hG μ hQ h1 hΓ
 
 end DISFact.HardKernelReal

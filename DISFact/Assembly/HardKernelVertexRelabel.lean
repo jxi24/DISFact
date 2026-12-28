@@ -279,7 +279,7 @@ theorem VertexData.endpoint_all (sf : StructFn) (th : QCDTheory) (ct : CounterTe
     (hL0 : lineMomentum R (photonMom 1 0 1 Q) (0 : Fin 12) L = momentum 1) (hLp : ∀ j, (L j).perp = 0) :
     disEndpoint radialDimReg (disTerm th ct R sf Q μ 1 hQ one_pos) L ε =
       partonicTreeDelta (realG f p hp s s)
-        (bornWeight sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
+        (bornFactor sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
   classical
   have hr := D.route R
   obtain ⟨j, c, hshape, hac, hbc⟩ := hr.exists_hardShape
@@ -350,22 +350,22 @@ theorem VertexData.endpoint_all (sf : StructFn) (th : QCDTheory) (ct : CounterTe
         rw [bne_iff_ne]; change (∑ k, R.loopCoeff u k * c k) ≠ 0
         rw [hsl, D.tu.1]; simpa using hσne
   -- the integrand at `l⁺ = X`
-  have hsp : (photonSplit (4 - 2 * ε) (momentum 1) t.kin.q t.kin.Q t.kin.i).1 = bornWeight sf * (2 / (2 - 2 * ε)) := by
+  have hsp : (photonSplit (4 - 2 * ε) (momentum 1) t.kin.q t.kin.Q t.kin.i).1 = bornFactor sf * (2 / (2 - 2 * ε)) := by
     have h := photonSplit_all sf one_pos hQ h1
     rw [hq]
     refine (congrArg Prod.fst h).trans (photonA_one sf ε)
   have hin : ∀ (lp X : ℝ), 0 < X → X < 1 → X = -(s0.plus + (σ : ℝ) * lp) →
       radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
         ∫ lm : ℝ, quarkDISNumerator t (hardPoint L c lp lm ρ) η (4 - 2 * ε)) =
-      realPre (th.charge f) * (sgI s * (bornWeight sf * (2 / (2 - 2 * ε)))) * (-8 * Real.pi * sgI s * Q ^ 2 * (1 - ε)) *
+      realPre (th.charge f) * (sgI s * (bornFactor sf * (2 / (2 - 2 * ε)))) * (-8 * Real.pi * sgI s * Q ^ 2 * (1 - ε)) *
         PartonicV.vertexXIntegrand radialDimReg (Q ^ 2) ε X := by
     intro lp X hX0 hX1 hX
     refine radialDimReg_vertexM s hQ hX0 hX1 h0 h1 _ fun ρ hρ => ?_
     have hη : ∀ η : ℝ, (∫ lm : ℝ, quarkDISNumerator t (hardPoint L c lp lm ρ) η (4 - 2 * ε)) =
-        realPre (th.charge f) * (sgI s * (bornWeight sf * (2 / (2 - 2 * ε)))) * ∫ lm : ℝ, vertexM s Q X (ρ ^ 2) ε η lm := by
+        realPre (th.charge f) * (sgI s * (bornFactor sf * (2 / (2 - 2 * ε)))) * ∫ lm : ℝ, vertexM s Q X (ρ ^ 2) ε η lm := by
       intro η
       have hpt : ∀ lm : ℝ, quarkDISNumerator t (hardPoint L c lp lm ρ) η (4 - 2 * ε) =
-          realPre (th.charge f) * (sgI s * (bornWeight sf * (2 / (2 - 2 * ε)))) *
+          realPre (th.charge f) * (sgI s * (bornFactor sf * (2 / (2 - 2 * ε)))) *
             vertexM s Q X (ρ ^ 2) ε η (Q ^ 2 / 2 - s0.minus - (σ : ℝ) * lm) := by
         intro lm
         set H := hardPoint L c lp lm ρ with hH
@@ -398,7 +398,7 @@ theorem VertexData.endpoint_all (sf : StructFn) (th : QCDTheory) (ct : CounterTe
     rw [(ht'.const_mul _).limUnder_eq, ht'.limUnder_eq]
   -- the `x` integral
   have hloop : virtualLoop radialDimReg t L c (quarkDISNumerator t) ε = hardMeasure ε *
-      (realPre (th.charge f) * (sgI s * (bornWeight sf * (2 / (2 - 2 * ε)))) * (-8 * Real.pi * sgI s * Q ^ 2 * (1 - ε)) *
+      (realPre (th.charge f) * (sgI s * (bornFactor sf * (2 / (2 - 2 * ε)))) * (-8 * Real.pi * sgI s * Q ^ 2 * (1 - ε)) *
         DR.endpointDR (PartonicV.vertexXIntegrand radialDimReg (Q ^ 2)) 1 ε) := by
     unfold virtualLoop
     refine congrArg (hardMeasure ε * ·) ?_
@@ -446,7 +446,7 @@ theorem VertexData.endpoint_all (sf : StructFn) (th : QCDTheory) (ct : CounterTe
   change 2 * (Real.pi : ℂ) * _ / (Q : ℂ) ^ 2 = _ / ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ))
   have hJ := sgI_sq s
   simp only [PartonicV.vertexFormFactor, realPre, hardMeasure, FR.loopFactor, FR.CF_eq, h22]
-  generalize bornWeight sf = w
+  generalize bornFactor sf = w
   generalize sgI s = J at hJ ⊢
   generalize DR.endpointDR (PartonicV.vertexXIntegrand radialDimReg (Q ^ 2)) 1 ε = E
   generalize ((2 * Real.pi : ℂ) ^ (4 - 2 * ε)) = P
@@ -469,7 +469,7 @@ theorem VertexData.endpoint (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin 
     disEndpoint radialDimReg (disTerm th ct R .F2 Q μ 1 hQ one_pos) L ε =
       partonicTreeDelta (realG f p hp s s)
         ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
-  simpa only [bornWeight_F2, one_mul] using VertexData.endpoint_all .F2 th ct hG D R μ hQ h0 h1 hL0 hLp
+  simpa only [bornFactor_F2, one_mul] using VertexData.endpoint_all .F2 th ct hG D R μ hQ h0 h1 hL0 hLp
 
 /-- **[P4.h13.u40.all] Every labelling** of a vertex-loop graph has the value `e_f² F_V/(5! 12!)` [G.37.E33]. -/
 theorem VertexData.disOneLoop_relabel_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) {f : Fin th.nf}
@@ -480,7 +480,7 @@ theorem VertexData.disOneLoop_relabel_all (sf : StructFn) (th : QCDTheory) (ct :
     (h1 : ‖ε‖ < 1) :
     disOneLoop th radialDimReg ct (.quark f) ((realG f p hp s s).relabel σV σH) sf Q μ ε =
       partonicTreeDelta ((realG f p hp s s).relabel σV σH)
-        (bornWeight sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
+        (bornFactor sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
   classical
   have hT : ∀ h : Fin (realG f p hp s s).g.nH, (realG f p hp s s).g.kind ((realG f p hp s s).g.vtx h) =
       .target ↔ h = (0 : Fin 12) ∨ h = (1 : Fin 12) := by
@@ -556,6 +556,6 @@ theorem VertexData.disOneLoop_relabel (th : QCDTheory) (ct : CounterTerms th.nf)
     disOneLoop th radialDimReg ct (.quark f) ((realG f p hp s s).relabel σV σH) .F2 Q μ ε =
       partonicTreeDelta ((realG f p hp s s).relabel σV σH)
         ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
-  simpa only [bornWeight_F2, one_mul] using VertexData.disOneLoop_relabel_all .F2 th ct hG D E σV σH μ hQ h0 h1
+  simpa only [bornFactor_F2, one_mul] using VertexData.disOneLoop_relabel_all .F2 th ct hG D E σV σH μ hQ h0 h1
 
 end DISFact.HardKernelReal
