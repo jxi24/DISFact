@@ -684,3 +684,9 @@ import DISFact.Assembly.VertexClassRegroup
 import DISFact.Assembly.WilsonPole
 import DISFact.Main
 import DISFact.Examples.B12Report
+import DISFact.Assembly.WilsonOneLimit
+import DISFact.Assembly.WilsonOneReal
+import DISFact.Assembly.WilsonOneVertexKernel
+import DISFact.Assembly.WilsonOneVertexForm
+import DISFact.Assembly.WilsonOneVertexDis
+import DISFact.Assembly.WilsonOnePdfPre
