@@ -599,6 +599,12 @@ P4.g0.b | DISFact.exists_op_leg_target | GluonTreePdf.lean:52 | If a graph has o
 P4.g0.c | DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero | GluonTreePdf.lean:103 | In an order-zero PDF graph, for every parton, each line carries the loop mome...
 P4.g0.d | DISFact.pdfGraphValue_gluon_zero_eq_zero | GluonTreePdf.lean:154 | Every order-zero gluon PDF graph has value `0`, for every target, momentum fr...
 P4.g0 | DISFact.MSbarScheme.pdfBare_zero_gluon | GluonTreePdf.lean:169 | The tree-level gluon PDF vanishes
+H3.t1 | DISFact.TargetSubgraph.min_le_rpow_mul_rpow | H3TwoPole.lean:20 | A minimum is at most each geometric mean
+H3.t2 | DISFact.TargetSubgraph.CollinearScaling.gluon_zero_min | H3TwoPole.lean:32 | Size and difference at once
+H3.t3 | DISFact.TargetSubgraph.min_size_holder_le | H3TwoPole.lean:68 | The interpolated difference bound
+H3.t4 | DISFact.TargetSubgraph.exists_interp_exponent | H3TwoPole.lean:78 | The exponent is integrable
+H3.t5 | DISFact.TargetSubgraph.gluonSetConserving_twoLeft | H3TwoPole.lean:89 | Both gluons on the left
+H3.t6 | DISFact.TargetSubgraph.gluonSetConserving_oneEach | H3TwoPole.lean:116 | One gluon on each side
 P4.h13.z1 | DISFact.HardKernelReal.quarkContraction_line | HardKernelCt.lean:25 | Colour and spin contraction of a single quark line
 P4.h13.z2 | DISFact.HardKernelReal.quarkDISNumerator_line | HardKernelCt.lean:94 | [G.37.E28] for a chain without gluons whose word is `γ^ρ k̸ γ_ρ` with coeffic...
 P4.h13.z3 | DISFact.HardKernelReal.lead_ctCurrent | HardKernelCt.lean:154 | A `ctCurrent` vertex in the metric mode
