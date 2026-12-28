@@ -131,6 +131,7 @@ import DISFact.Graphs.StruckLine
 import DISFact.Graphs.LowOrderBubbleColor
 import DISFact.Graphs.LowOrderUV
 import DISFact.Graphs.BridgeColor
+import DISFact.Graphs.TwoLoopVertices
 import DISFact.Graphs.BridgeCutSign
 import DISFact.Graphs.BridgeFour
 import DISFact.Graphs.BridgeGgg
