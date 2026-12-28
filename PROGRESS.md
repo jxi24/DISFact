@@ -10716,6 +10716,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E25 | `DISFact.GE.TwoLoop.channelColorFactorD` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
 | GE.E25 | `DISFact.GE.TwoLoop.channelColorFactorD_eq` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
 | GE.CZ2 | `DISFact.GE.TwoLoop.pairedGhost_zero` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.TwoLoop.sum_channels` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| N.R3 | `DISFact.GE.TwoLoop.channelLorentz` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.E25 | `DISFact.GE.TwoLoop.pair_products` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.TwoLoop.channel_recombination` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ2 | `DISFact.GE.TwoLoop.ghost_slots` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ2 | `DISFact.GE.TwoLoop.ghostTadpole_sum` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.TwoLoop.sum_channelColorFactorD_eq` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
 | N.U1 | `DISFact.Chain.Atom` | `DISFact/Graphs/Uncross.lean` | inductive | def | Atom of a flat fermion line |
 | N.U1 | `DISFact.Chain.FTerm` | `DISFact/Graphs/Uncross.lean` | abbrev | def |  |
 | N.U1 | `DISFact.Chain.Atom.vecOf` | `DISFact/Graphs/Uncross.lean` | def | def |  |
