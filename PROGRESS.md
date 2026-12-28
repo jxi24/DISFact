@@ -10723,6 +10723,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.CZ2 | `DISFact.GE.TwoLoop.ghost_slots` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
 | GE.CZ2 | `DISFact.GE.TwoLoop.ghostTadpole_sum` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
 | GE.E25 | `DISFact.GE.TwoLoop.sum_channelColorFactorD_eq` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.slotAction` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.ghostColor_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.pairedColor` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.contracted_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.pairedColor_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.quarticColor_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.slotAction_scale` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.ghost_rule_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.weighted_quartic_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.quartic_rule_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
 | N.U1 | `DISFact.Chain.Atom` | `DISFact/Graphs/Uncross.lean` | inductive | def | Atom of a flat fermion line |
 | N.U1 | `DISFact.Chain.FTerm` | `DISFact/Graphs/Uncross.lean` | abbrev | def |  |
 | N.U1 | `DISFact.Chain.Atom.vecOf` | `DISFact/Graphs/Uncross.lean` | def | def |  |
