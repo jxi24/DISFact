@@ -301,12 +301,10 @@ theorem ghostColor_inv (e : Adj) (a : ℕ → Adj) :
   simpa [slotAction, act, ghostColor, adjointGenerator, Function.update] using!
     structConst_jacobi e (a 0) (a 1) (a 2)
 
-local notation "f₃" => SU3.su3.structConst
-
 /-- **[GE.CZ1]** One colour channel of the four-gluon rule with
 explicit arguments for the two pairs of external labels. -/
 noncomputable def pairedColor (x y z w : Adj) : ℂ :=
-  ∑ b, f₃ b x y * f₃ z w b
+  ∑ b, SU3.su3.structConst b x y * SU3.su3.structConst z w b
 
 /-- **[GE.CZ1]** The two actions on a contracted adjoint index cancel
 because the generator is antisymmetric in its matrix indices. -/
@@ -330,34 +328,37 @@ theorem pairedColor_inv (e x y z w : Adj) :
     (∑ c, adjointGenerator e w c * pairedColor x y z c) = 0 := by
   let M := adjointGenerator e
   have moveL (i : Adj) (P : Adj → Adj → ℂ) :
-      (∑ c, M i c * ∑ b, P c b * f₃ z w b) =
-        ∑ b, (∑ c, M i c * P c b) * f₃ z w b := by
+      (∑ c, M i c * ∑ b, P c b * SU3.su3.structConst z w b) =
+        ∑ b, (∑ c, M i c * P c b) * SU3.su3.structConst z w b := by
     simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]
     rw [Finset.sum_comm]
   have moveR (i : Adj) (P : Adj → Adj → ℂ) :
-      (∑ c, M i c * ∑ b, f₃ b x y * P c b) =
-        ∑ b, f₃ b x y * ∑ c, M i c * P c b := by
+      (∑ c, M i c * ∑ b, SU3.su3.structConst b x y * P c b) =
+        ∑ b, SU3.su3.structConst b x y * ∑ c, M i c * P c b := by
     simp only [Finset.mul_sum]
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun c _ => mul_left_comm _ _ _
   have left (b : Adj) :
-      (∑ c, M x c * f₃ b c y) + (∑ c, M y c * f₃ b x c) =
-        -(∑ c, M b c * f₃ c x y) := by
+      (∑ c, M x c * SU3.su3.structConst b c y) + (∑ c, M y c * SU3.su3.structConst b x c) =
+        -(∑ c, M b c * SU3.su3.structConst c x y) := by
     apply eq_neg_of_add_eq_zero_left
     rw [add_comm, ← add_assoc]
     exact structConst_jacobi e b x y
   have right (b : Adj) :
-      (∑ c, M z c * f₃ c w b) + (∑ c, M w c * f₃ z c b) =
-        -(∑ c, M b c * f₃ z w c) := by
+      (∑ c, M z c * SU3.su3.structConst c w b) + (∑ c, M w c * SU3.su3.structConst z c b) =
+        -(∑ c, M b c * SU3.su3.structConst z w c) := by
     exact eq_neg_of_add_eq_zero_left (structConst_jacobi e z w b)
   unfold pairedColor
-  rw [add_assoc (_ + _), moveL x (fun c b => f₃ b c y), moveL y (fun c b => f₃ b x c),
-    moveR z (fun c b => f₃ c w b), moveR w (fun c b => f₃ z c b)]
+  rw [add_assoc (_ + _), moveL x (fun c b => SU3.su3.structConst b c y),
+    moveL y (fun c b => SU3.su3.structConst b x c),
+    moveR z (fun c b => SU3.su3.structConst c w b),
+    moveR w (fun c b => SU3.su3.structConst z c b)]
   rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib (s := Finset.univ)
-    (f := fun b => f₃ b x y * ∑ c, M z c * f₃ c w b)]
+    (f := fun b => SU3.su3.structConst b x y * ∑ c, M z c * SU3.su3.structConst c w b)]
   simp only [← add_mul, ← mul_add, left, right, neg_mul, mul_neg, Finset.sum_neg_distrib,
     ← neg_add]
-  exact neg_eq_zero.mpr (contracted_inv e (fun b => f₃ b x y) (fun b => f₃ z w b))
+  exact neg_eq_zero.mpr (contracted_inv e
+    (fun b => SU3.su3.structConst b x y) (fun b => SU3.su3.structConst z w b))
 
 /-- **[GE.CZ1]** Each UFO colour channel is invariant in the original
 slot order. No relation between the three Lorentz weights is needed. -/
