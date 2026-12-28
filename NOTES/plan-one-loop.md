@@ -24,6 +24,8 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 
 ## 2. Tasks
 
+**Who works on what: `scripts/lead/claims.sh`** (claims are on the issues; rules in `COORDINATION.md`). Closed issue = done.
+
 "Now" = no decision needed. Runs from studies A and B.
 
 | ID | Content | Runs | Needs |
