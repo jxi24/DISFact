@@ -2498,6 +2498,90 @@ P4.h8.w.h36 | DISFact.OrderOne.sum_adjacent | OrderOneWardSum.lean:243 | Index s
 P4.h8.w.h37 | DISFact.OrderOne.colorFactorD_wilson_eq | OrderOneWardSum.lean:330 | Colour factor of the Wilson graph on an assignment
 P4.h8.w.h38 | DISFact.OrderOne.vertexColorFactor_wilson_op | OrderOneWardSum.lean:365 | Operator colour deltas of the Wilson graph
 P4.h8.w.h39 | DISFact.OrderOne.sum_wilson | OrderOneWardSum.lean:383 | Index sum of the Wilson graph; the antiquark orientation has the sign of Q7
+P4.h13.anti.m.a1 | DISFact.RegionReal.rawMat_rungWord | OrderTwoAntiLadder.lean:22 | The words of the rung are the values [P4.h13.reg.c5.d1], [P4.h13.reg.c5.d2]
+P4.h13.anti.m.a2 | DISFact.RegionReal.rungWord_neg | OrderTwoAntiLadder.lean:54 | The words with the opposite momentum on the uncut lines
+P4.h13.anti.m.a3 | DISFact.RegionReal.hardMat_rev | OrderTwoAntiLadder.lean:64 | The hard line of the reversed rung is the one of the rung, if the uncut lines...
+P4.h13.anti.m.b1 | DISFact.RegionReal.mom_six_four | OrderTwoAntiLadder.lean:132 | The two uncut quark lines carry one momentum
+P4.h13.anti.m.b2 | DISFact.RegionReal.lsub_six_four | OrderTwoAntiLadder.lean:147 | The line rules of the two terms
+P4.h13.anti.m.b3 | DISFact.RegionReal.preIntegrandD_ladder_rev | OrderTwoAntiLadder.lean:156 | The pre-integrand of `T_{T} Γ` on the reversed rung is the one on the rung wi...
+P4.h13.anti.m.b4 | DISFact.RegionReal.preIntegrandD_rungTT_rev | OrderTwoAntiLadder.lean:220 | The pre-integrand of `T_{T} T_{T,x,y} Γ` on the reversed rung is the one on t...
+P4.h13.anti.l.a1 | DISFact.RegionReal.line_cut_right | OrderTwoAntiLadderPre.lean:23 | A cut quark line whose outgoing half-edge is right of the cut
+P4.h13.anti.l.a2 | DISFact.RegionReal.ltCoeff_pair_neg | OrderTwoAntiLadderPre.lean:30 | The regulated coefficient at the other end of a line
+P4.h13.anti.l.a3 | DISFact.RegionReal.sqD_pair | OrderTwoAntiLadderPre.lean:40 | The regulated square at the other end of a line
+P4.h13.anti.l.a4 | DISFact.RegionReal.factor_rev | OrderTwoAntiLadderPre.lean:46 | The momenta and the gluon terms of the reversed term
+P4.h13.anti.l.a4b | DISFact.RegionReal.vertexMom_revTerm | OrderTwoAntiLadderPre.lean:57 | The vertex momenta of the reversed term
+P4.h13.anti.l.a5 | DISFact.RegionReal.lsub_pair_region | OrderTwoAntiLadderPre.lean:64 | The approximators keep the symmetry of the line rules
+P4.h13.anti.l.b1 | DISFact.RegionReal.ladderRep_true_eq | OrderTwoAntiLadderPre.lean:73 | The reversed rung is the antiquark representative [P4.h11.c1]
+P4.h13.anti.l.b2 | DISFact.RegionReal.rev_oneGluonChain | OrderTwoAntiLadderPre.lean:86 | One gluon line on one open chain [R.15a.3.p2.v59w]
+P4.h13.anti.l.b3 | DISFact.RegionReal.rev_hasSkel | OrderTwoAntiLadderPre.lean:96 | The skeleton of the reversed rung
+P4.h13.anti.l.b4 | DISFact.RegionReal.quarkLineKinds_ladder | OrderTwoAntiLadderPre.lean:108 | The colour data of the rung [P4.h13.i10]
+P4.h13.anti.l.b5 | DISFact.RegionReal.rev_cuts | OrderTwoAntiLadderPre.lean:120 | The places of the projected pairs on the reversed chain
+P4.h13.anti.l.b6 | DISFact.RegionReal.rev_target | OrderTwoAntiLadderPre.lean:135 | The target vertex and the closed loops of the reversed rung
+P4.h13.anti.l.c1 | DISFact.RegionReal.colour_ladder | OrderTwoAntiLadderPre.lean:144 | The colour sum of the rung [P4.h13.reg.c3.e]
+P4.h13.anti.l.c2 | DISFact.RegionReal.colour_rev | OrderTwoAntiLadderPre.lean:163 | The colour sum of the reversed rung
+P4.h13.anti.l.c3 | DISFact.RegionReal.sum_target_rev | OrderTwoAntiLadderPre.lean:178 | The target sum of the reversed rung
+P4.h13.anti.l.z1 | DISFact.RegionReal.preIntegrandD_rev_zero | OrderTwoAntiLadderPre.lean:236 | The pre-integrand of a term on the reversed chain is `0` if its pieces are
+P4.h13.anti.l.z2 | DISFact.RegionReal.rev_lines | OrderTwoAntiLadderPre.lean:254 | The lines of the reversed rung, for a term with plain insertions
+P4.h13.anti.l.z3 | DISFact.RegionReal.preIntegrandD_rev_x | OrderTwoAntiLadderPre.lean:296 | On the reversed rung every term with `T_{T,x}` has pre-integrand `0`
+P4.h13.anti.l.z4 | DISFact.RegionReal.preIntegrandD_rev_y | OrderTwoAntiLadderPre.lean:356 | On the reversed rung every term with `T_{T,y}` has pre-integrand `0`
+P4.h13.anti.n.a0 | DISFact.RegionReal.map_map_eq | OrderTwoAntiLadderSum.lean:23 | Two maps of a list in the two orders
+P4.h13.anti.n.a0b | DISFact.RegionReal.gPower_ladder | OrderTwoAntiLadderSum.lean:29 | The coupling power of the rung
+P4.h13.anti.n.a0c | DISFact.RegionReal.evalD_single_bare | OrderTwoAntiLadderSum.lean:32 | The value of one term without PDF counterterm
+P4.h13.anti.n.a1 | DISFact.RegionReal.preIntegrandD_rev_unrelabel | OrderTwoAntiLadderSum.lean:37 | The pre-integrand of a reversed term on a labelling is the one of its pull-back
+P4.h13.anti.n.a2 | DISFact.RegionReal.exists_routing_ladder_rev | OrderTwoAntiLadderSum.lean:69 | The routings of a labelling of the rung and of its reversal
+P4.h13.anti.n.a3 | DISFact.RegionReal.evalD_rev_chain_zero | OrderTwoAntiLadderSum.lean:80 | A list of approximators with a marked gluon gives `0` on every labelling of t...
+P4.h13.anti.n.a4 | DISFact.RegionReal.evalD_rev_chain | OrderTwoAntiLadderSum.lean:119 | A list of approximators has on the reversed rung the value on the rung with t...
+P4.h13.anti.n.b1 | DISFact.RegionReal.evalD_rev_xy | OrderTwoAntiLadderSum.lean:159 | The terms of the reversed rung with `T_{T,x}` or `T_{T,y}` are `0` at every `...
+P4.h13.anti.n.b2 | DISFact.RegionReal.evalD_rev_top | OrderTwoAntiLadderSum.lean:205 | The terms `T_{T} Γ` and `T_{T} T_{T,x,y} Γ` of the reversed rung have the val...
+P4.h13.anti.n.c1 | DISFact.RegionReal.evalD_regionTerm_rung_xy_anti | OrderTwoAntiLadderSum.lean:242 | `C_{T,x} Γ = C_{T,y} Γ = 0` for the antiquark rung , at every `ε`, on every l...
+P4.h13.anti.n.c2 | DISFact.RegionReal.targetTermD_ladder_anti | OrderTwoAntiLadderSum.lean:270 | The term `T_{T} Γ` of the antiquark rung is the one of the rung with the conj...
+P4.h13.anti.n.c3 | DISFact.RegionReal.targetRegionD_ladder_relabel_anti | OrderTwoAntiLadderSum.lean:282 | The region term `C_{T} Γ` of the antiquark rung has near `ε = 0` the value of...
+P4.h13.anti.n.c4 | DISFact.RegionReal.targetTermD_ladder_anti_value | OrderTwoAntiLadderSum.lean:327 | The term `T_{T} Γ` of the antiquark rung on every labelling, `F₁` and `F₂`, i...
+P4.h13.anti.n.c5 | DISFact.RegionReal.targetRegionD_ladder_value_anti | OrderTwoAntiLadderSum.lean:339 | The region term `C_{T} Γ` of the antiquark rung on every labelling, `F₁` and...
+P4.h13.anti.n.c6 | DISFact.RegionReal.sum_targetRegionD_ladder_anti | OrderTwoAntiLadderSum.lean:349 | The class sum of the region terms `C_{T} Γ` of the antiquark rung over the la...
+P4.h13.anti.r.d1 | DISFact.GE.revPair | OrderTwoAntiMirror.lean:20 | A pair projection [GE.11d], read on the reversed graph
+P4.h13.anti.r.d2 | DISFact.GE.revUV | OrderTwoAntiMirror.lean:25 | A UV entry [GE.11f], read on the reversed graph
+P4.h13.anti.r.d3 | DISFact.GE.revTerm | OrderTwoAntiMirror.lean:28 | A term, read on the reversed graph with the target `T`
+P4.h13.anti.r.v1 | DISFact.GE.solveLoops_revTerm | OrderTwoAntiMirror.lean:43 | The solve loops [GE.E14g] agree
+P4.h13.anti.r.d4 | DISFact.GE.EvData | OrderTwoAntiMirror.lean:70 | What [GE.E29l] reads of a term with `L` loops and `N` half-edges, apart from...
+P4.h13.anti.r.d5 | DISFact.GE.EvData.cut | OrderTwoAntiMirror.lean:92 | [GE.E14n]
+P4.h13.anti.r.d5 | DISFact.GE.EvData.cutOf | OrderTwoAntiMirror.lean:99 | [GE.E14q]
+P4.h13.anti.r.d5 | DISFact.GE.EvData.sel | OrderTwoAntiMirror.lean:102 | The lines that read the factor term in [GE.E14u]
+P4.h13.anti.r.d6 | DISFact.GE.EvData.mat | OrderTwoAntiMirror.lean:105 | [GE.E14h]
+P4.h13.anti.r.d7 | DISFact.GE.EvData.free | OrderTwoAntiMirror.lean:109 | [GE.E14i]
+P4.h13.anti.r.d8 | DISFact.GE.EvData.asm | OrderTwoAntiMirror.lean:113 | [GE.E14c]
+P4.h13.anti.r.d9 | DISFact.GE.EvData.mapAt | OrderTwoAntiMirror.lean:123 | [GE.E29k] at the hard cut line `i` of the loop `k`
+P4.h13.anti.r.d9 | DISFact.GE.EvData.map | OrderTwoAntiMirror.lean:135 | [GE.E29k]
+P4.h13.anti.r.d10 | DISFact.GE.EvData.blob | OrderTwoAntiMirror.lean:141 | [GE.E29l] for the pre-integrand `g`
+P4.h13.anti.r.d10 | DISFact.GE.EvData.hasLT | OrderTwoAntiMirror.lean:149 | The condition [GE.E14v]
+P4.h13.anti.r.d11 | DISFact.GE.evData | OrderTwoAntiMirror.lean:154 | The data [P4.h13.anti.r.d4] of a term
+P4.h13.anti.r.v2a | DISFact.GE.hardCut_eq | OrderTwoAntiMirror.lean:169 | The hard cut line [GE.E14n]
+P4.h13.anti.r.v2a | DISFact.GE.hardCutOf_eq | OrderTwoAntiMirror.lean:180 | The hard cut line [GE.E14q]
+P4.h13.anti.r.v2b | DISFact.GE.cutTerm_eq | OrderTwoAntiMirror.lean:186 | The term read by a cut line [GE.E14u]
+P4.h13.anti.r.v2c | DISFact.GE.cutMat_eq | OrderTwoAntiMirror.lean:199 | The cut matrix [GE.E14h]
+P4.h13.anti.r.v2d | DISFact.GE.assembleD_eq | OrderTwoAntiMirror.lean:206 | The loop momenta [GE.E14c]
+P4.h13.anti.r.v2e | DISFact.GE.hardMapBlob_eq | OrderTwoAntiMirror.lean:220 | The momenta and the factor [GE.E29k]
+P4.h13.anti.r.v2 | DISFact.GE.termEvalDBlobAt_eq | OrderTwoAntiMirror.lean:232 | [GE.E29l] as a function of the data
+P4.h13.anti.r.v3 | DISFact.GE.evData_revTerm | OrderTwoAntiMirror.lean:241 | The data of a term and of its reversal agree
+P4.h13.anti.r.v3a | DISFact.GE.limCont_congr_neg | OrderTwoAntiMirror.lean:270 | The continuation [P0.d40] sees only `Re ε < 0`
+P4.h13.anti.r.v3b | DISFact.GE.termEvalDBlobAt_revTerm | OrderTwoAntiMirror.lean:285 | The blob form [GE.E29l] agrees
+P4.h13.anti.r.v4 | DISFact.GE.hardValueOne_revTerm | OrderTwoAntiMirror.lean:295 | The hard loop's value [GE.E29n] agrees for a term with on-shell hard kinemati...
+P4.h13.anti.r.v5 | DISFact.GE.termEvalDBare_revTerm | OrderTwoAntiMirror.lean:324 | The bare value [GE.E30] of a term with one hard direction and of its reversal...
+P4.h13.anti.t.h1 | DISFact.cjAmp_pair | OrderTwoAntiRegion.lean:18 | The conjugate amplitude on the leg pair of a quark
+P4.h13.anti.t.h2 | DISFact.cjAmp_ne_zero | OrderTwoAntiRegion.lean:25 | A leg list with a nonzero conjugate amplitude is the pair of a quark
+P4.h13.anti.t.h3 | DISFact.exists_of_cjAmp_ne_zero | OrderTwoAntiRegion.lean:33 | The conjugate amplitude is nonzero only where the amplitude is
+P4.h13.anti.t.h4 | DISFact.side_eq | OrderTwoAntiRegion.lean:42 | The two leg lists have the same sides of the cut
+P4.h13.anti.t.h5 | DISFact.sum_side_eq | OrderTwoAntiRegion.lean:49 | A sum over the legs on one side of the cut is the same for the two leg lists
+P4.h13.anti.t.h6 | DISFact.norm_cj_sum_le | OrderTwoAntiRegion.lean:55 | A bound for the conjugate amplitude from bounds for each spin component
+P4.h13.anti.t.h7 | DISFact.cjAmp_sub | OrderTwoAntiRegion.lean:72 | The difference of two conjugate amplitudes
+P4.h13.anti.t1 | DISFact.collinearScaling_cjTarget | OrderTwoAntiRegion.lean:86 | The conjugate target obeys [H3] if the target does
+P4.h13.anti.t2 | DISFact.pdfBare_cjTarget | OrderTwoAntiRegion.lean:178 | The bare tree PDF of an antiquark is the one of the quark in the conjugate ta...
+P4.h13.anti.t.a1 | DISFact.GE.dual_eq_gluon | OrderTwoAntiRegion.lean:191 | A species is the gluon exactly when its dual is
+P4.h13.anti.t.a2 | DISFact.GE.quarkAttach_rev | OrderTwoAntiRegion.lean:195 | The quark attachments [RG.11.d9] agree
+P4.h13.anti.t.a3a | DISFact.GE.ite_map | OrderTwoAntiRegion.lean:202 | Three tests with values, under a map
+P4.h13.anti.t.a3 | DISFact.GE.uvSubsOf_rev | OrderTwoAntiRegion.lean:208 | The UV entries [GE.19a] of the reversed graph
+P4.h13.anti.t.a4 | DISFact.GE.revTerm_region | OrderTwoAntiRegion.lean:242 | The region term [RG.11.d8] of a reversed term
+P4.h13.anti.t.a5 | DISFact.GE.approxChain_rev | OrderTwoAntiRegion.lean:272 | A list of approximators on a labelling and on its reversal
 P4.h10.a.c0 | DISFact.OrderTwo.legVertexOK_of_inner | OrderTwoClassify.lean:27 | An inner vertex of a DIS graph may belong to a target-leg correction
 P4.h10.a.c1 | DISFact.OrderTwo.isTargetLegCorrection_one | OrderTwoClassify.lean:32 | One vertex with a line to the target, self-loops, and at most one other line...
 P4.h10.a.c2 | DISFact.OrderTwo.isTargetLegCorrection_pair | OrderTwoClassify.lean:52 | Two joined vertices with a line to the target and at most one line to other v...
