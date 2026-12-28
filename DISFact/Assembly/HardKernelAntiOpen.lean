@@ -41,6 +41,7 @@ theorem exists_step {α : Type*} {R : α → α → Prop} : ∀ {l : List α} {a
     · obtain ⟨y, hy, hr⟩ := exists_step h2 x hx
       exact ⟨y, List.mem_cons_of_mem _ hy, hr⟩
 
+/-- **[P4.h13.g1b]** The length of a walk along the quark flow. -/
 theorem length_walkQuark_le : ∀ (n : ℕ) (h : Fin Γ.g.nH), (walkQuark (Γ := Γ) n h).length ≤ n
   | 0, _ => by simp [walkQuark]
   | n + 1, h => by
@@ -49,6 +50,7 @@ theorem length_walkQuark_le : ∀ (n : ℕ) (h : Fin Γ.g.nH), (walkQuark (Γ :=
     | none => simp
     | some h' => simpa using length_walkQuark_le n h'
 
+/-- **[P4.h13.g1b]** A search with a unique solution finds it. -/
 theorem find?_eq_some_unique {α : Type*} {p : α → Bool} {l : List α} {a : α} (ha : a ∈ l) (hp : p a = true)
     (hu : ∀ e ∈ l, p e = true → e = a) : l.find? p = some a := by
   cases h : l.find? p with
@@ -76,8 +78,10 @@ def chainKind : VertexKind nf → Bool
   | .qqg _ | .current _ | .ctQuark _ _ | .ctCurrent _ _ => true
   | _ => false
 
+/-- **[P4.h13.g1c]** The test for quarks and antiquarks is self-dual. -/
 theorem isQQ_dual (k : FieldKind nf) : isQQ k.dual = isQQ k := by cases k <;> rfl
 
+/-- **[P4.h13.g1c]** The test for target species is self-dual. -/
 theorem legOK_dual (b : Bool) (k : FieldKind nf) : legOK b k.dual = legOK b k := by cases k <;> rfl
 
 /-- **[P4.h13.g1d]** The test of [GE.E24] for the chain `h₀, l`. -/

@@ -26,6 +26,7 @@ def spinPerm : (k : FieldKind nf) → Equiv.Perm (Fin 4) → Equiv.Perm k.spinId
   | .antighost, _ => Equiv.refl _
   | .eikonal, _ => Equiv.refl _
 
+/-- **[P4.h13.i1]** The spinor index after a permutation of the spins. -/
 theorem spin4_spinPerm {k : FieldKind nf} (hk : isQuarkLike k) (π : Equiv.Perm (Fin 4)) (i : k.spinIdx) :
     spin4 k (spinPerm k π i) = π (spin4 k i) := by
   cases k <;> first | rfl | exact absurd hk (by simp [isQuarkLike])

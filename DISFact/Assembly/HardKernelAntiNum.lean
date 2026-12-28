@@ -16,6 +16,7 @@ variable {nf : ℕ} {Γ : CutGraph nf}
 
 /-! ### Data of the chain -/
 
+/-- **[P4.h13.m1]** The vertex kind from its code [P4.h13.k6]. -/
 theorem kind_of_code {v : VertexKind nf} (hk : chainKind v = true) :
     (code v = 0 → ∃ g, v = .qqg g) ∧ (code v = 1 → ∃ g, v = .current g) ∧ (code v = 2 → ∃ g j, v = .ctQuark g j) ∧
       (code v = 3 → ∃ g j, v = .ctCurrent g j) := by
@@ -23,6 +24,7 @@ theorem kind_of_code {v : VertexKind nf} (hk : chainKind v = true) :
     | (simp [chainKind] at hk; done)
     | simp [code]
 
+/-- **[P4.h13.m1]** The kinds of the vertices of a graph with a chain. -/
 theorem QChain.kinds4 {f : Fin nf} {h0 : Fin Γ.g.nH} {l : List (Fin Γ.g.nH)} (Q : QChain Γ f h0 l) (v : Fin Γ.g.nV) :
     Γ.g.kind v = .target ∨ (∃ f, Γ.g.kind v = .qqg f) ∨ (∃ f, Γ.g.kind v = .current f) ∨ (∃ f j, Γ.g.kind v = .ctQuark f j) ∨
       ∃ f j, Γ.g.kind v = .ctCurrent f j := by
@@ -57,6 +59,7 @@ theorem gluon_data (hD : Γ.IsDIS) {f : Fin nf} (hl : partonicTreeLegs Γ (.quar
     · exact ⟨r, h5, by simp⟩
     · exact ⟨_, h6, by simp⟩
 
+/-- **[P4.h13.m2]** The sign of a line from the sides of its ends. -/
 theorem lineSign_eq {h : Fin Γ.g.nH} (h1 : Γ.g.kind (Γ.g.vtx h) ≠ .target) (h2 : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target) :
     lineSign Γ h = if Γ.side (Γ.g.vtx h) = Γ.side (Γ.g.vtx (Γ.g.pair h)) then -1 else 1 := by
   unfold lineSign Canon.isCut
@@ -72,6 +75,7 @@ structure RevData (Γ : CutGraph nf) (f : Fin nf) (h0 : Fin Γ.g.nH) (l : List (
   sa : Γ.side (Γ.g.vtx (Γ.g.pair h0)) = true
   sb : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false
 
+/-- **[P4.h13.m2]** The data of a chain with a quark target. -/
 theorem revData_of (hD : Γ.IsDIS) {f : Fin nf} (hl : partonicTreeLegs Γ (.quark f)) {h0 : Fin Γ.g.nH} {l : List (Fin Γ.g.nH)}
     (Q : QChain Γ f h0 l) : RevData Γ f h0 l (Γ.g.pair ((h0 :: l).getLast (by simp))) := by
   have hm : (h0 :: l).getLast (by simp) ∈ h0 :: l := List.getLast_mem _

@@ -17,12 +17,14 @@ variable {nf : ℕ} {Γ : CutGraph nf}
 def WordRev (H : HardSplit Γ) (H' : HardSplit Γ.rev) (d : ℂ) (v : Fin 4 → ℂ) (w w' : List (Chain.Atom (Fin 4 → ℂ))) (s : ℂ) : Prop :=
   ∃ M : Matrix (Fin 4) (Fin 4) ℂ, (∀ C, flatMatD H d [(C, w)] = C • M) ∧ RevTr H H' d v w w' s
 
+/-- **[P4.h13.n1a]** A word with one contracted pair. -/
 theorem wordRev_one (H : HardSplit Γ) (H' : HardSplit Γ.rev) (d : ℂ) (v : Fin 4 → ℂ) (n : ℕ) {L M R L' M' R' : List (Fin 4 → ℂ)}
     {s : ℂ} (ho : Odd (L.length + M.length + R.length)) {l m r : ℂ} (hL : sl L' = l • sl R.reverse) (hM : sl M' = m • sl M.reverse)
     (hR : sl R' = r • sl L.reverse) (hs : s = l * m * r) :
     WordRev H H' d v (av L ++ .idx n :: (av M ++ .idx n :: av R)) (av L' ++ .idx n :: (av M' ++ .idx n :: av R')) s :=
   ⟨_, fun C => flatMatD_one H d C n L M R, revTr_one H H' d v n ho hL hM hR hs⟩
 
+/-- **[P4.h13.n1a]** A word of slashes. -/
 theorem wordRev_av (H : HardSplit Γ) (H' : HardSplit Γ.rev) (d : ℂ) (v : Fin 4 → ℂ) {L L' : List (Fin 4 → ℂ)}
     {s : ℂ} (ho : Odd L.length) (hL : sl L' = s • sl L.reverse) : WordRev H H' d v (av L) (av L') s :=
   ⟨_, fun C => flatMatD_av H d C L, revTr_av H H' d v ho hL⟩
@@ -146,6 +148,7 @@ theorem numerator_rev (hD : Γ.IsDIS) (h2 : Γ.g.gPower = 2) {f : Fin nf} (hl : 
 def struckRes (Γ : CutGraph nf) (c u : Fin Γ.g.nH) : Fin Γ.g.nH → Option (LineRes Γ) :=
   fun h => if h = c then some .cut else if h = u then some .prop else none
 
+/-- **[P4.h13.n4]** The residue rule of the cut line changes sign. -/
 theorem resCut_rev {c u : Fin Γ.g.nH} (η : ℝ) (h1 : Γ.g.kind (Γ.g.vtx c) ≠ .target) (h2 : Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target)
     (hc : Canon.isCut Γ c = true) : ∃ a : ℂ, Lead (quarkLineD ((Term.base k R).withRes (struckRes Γ c u)) H η c) a [] ∧
       Lead (quarkLineD ((Term.base k (revRouting R)).withRes (struckRes Γ.rev (Γ.g.pair c) (Γ.g.pair u))) (revSplit H) η (Γ.g.pair c)) (-a) [] := by
@@ -166,6 +169,7 @@ theorem resCut_rev {c u : Fin Γ.g.nH} (η : ℝ) (h1 : Γ.g.kind (Γ.g.vtx c) �
     cases Γ.side (Γ.g.vtx c) <;> cases Γ.side (Γ.g.vtx (Γ.g.pair c)) <;> simp
   rw [← e]; exact L'
 
+/-- **[P4.h13.n4]** The residue rule of the on-shell line does not change. -/
 theorem resProp_rev {c u : Fin Γ.g.nH} (η : ℝ) (h1 : Γ.g.kind (Γ.g.vtx u) ≠ .target) (h2 : Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target)
     (hc : Canon.isCut Γ u = false) (hcu : u ≠ c) : ∃ a : ℂ, Lead (quarkLineD ((Term.base k R).withRes (struckRes Γ c u)) H η u) a [] ∧
       Lead (quarkLineD ((Term.base k (revRouting R)).withRes (struckRes Γ.rev (Γ.g.pair c) (Γ.g.pair u))) (revSplit H) η (Γ.g.pair u)) a [] := by
@@ -303,17 +307,21 @@ def strOuts (Γ : CutGraph nf) : List (Fin Γ.g.nH) := (List.finRange Γ.g.nH).f
 def strSame (R : MomentumRouting Γ) (c u : Fin Γ.g.nH) : Bool :=
   !Canon.isCut Γ u && R.qCoeff u == R.qCoeff c && (List.finRange Γ.g.loops).all fun j => R.loopCoeff u j == R.loopCoeff c j
 
+/-- **[P4.h13.n6]** The struck pairs [GE.E27q] in terms of the two lists. -/
 theorem struckLines_eq (t : Term Γ) : struckLines t = if Γ.g.gPower = 2 then
     ((strOuts Γ).filter (Canon.isCut Γ)).flatMap fun c => ((strOuts Γ).filter (strSame t.route c)).map fun u => (c, u) else [] := rfl
 
+/-- **[P4.h13.n6]** The pairing of half-edges is injective. -/
 theorem pair_injective : Function.Injective Γ.g.pair := fun a b h => by rw [← Γ.g.pair_invol a, h, Γ.g.pair_invol]
 
+/-- **[P4.h13.n6]** The half-edges in the list. -/
 theorem mem_strOuts {h : Fin Γ.g.nH} : h ∈ strOuts Γ ↔ (∃ g, Γ.g.field h = .quark g) ∧ Γ.g.kind (Γ.g.vtx h) ≠ .target ∧
     Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target := by
   simp only [strOuts, List.mem_filter, List.mem_finRange, true_and, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_false_iff, beq_eq_false_iff_ne, ne_eq]
   refine and_congr_left fun _ => ?_
   cases Γ.g.field h <;> simp [isQ]
 
+/-- **[P4.h13.n6]** The list for the reversed graph. -/
 theorem strOuts_rev (hD : Γ.IsDIS) : (strOuts Γ.rev).Perm ((strOuts Γ).map Γ.g.pair) := by
   refine (List.perm_ext_iff_of_nodup ((List.nodup_finRange _).filter _) (((List.nodup_finRange _).filter _).map pair_injective)).2 fun h => ?_
   have e : h ∈ (strOuts Γ).map Γ.g.pair ↔ Γ.g.pair h ∈ strOuts Γ := by
@@ -326,6 +334,7 @@ theorem strOuts_rev (hD : Γ.IsDIS) : (strOuts Γ.rev).Perm ((strOuts Γ).map Γ
   rw [mem_strOuts, Γ.g.pair_invol, hD.wf.dual]
   exact and_congr_right fun _ => and_comm
 
+/-- **[P4.h13.n6]** The comparison of momenta on the reversed graph. -/
 theorem strSame_rev (R : MomentumRouting Γ) (c u : Fin Γ.g.nH) :
     strSame (revRouting R) (Γ.g.pair c) (Γ.g.pair u) = strSame R c u := by
   have h1 : Canon.isCut Γ.rev (Γ.g.pair u) = Canon.isCut Γ u := isCut_pair_eq u
@@ -368,6 +377,7 @@ def strCond (Γ : CutGraph nf) (c u : Fin Γ.g.nH) : Prop :=
   (Γ.g.vtx c = Γ.g.vtx (Γ.g.pair u) ∧ ∃ g j, Γ.g.kind (Γ.g.vtx c) = .ctQuark g j) ∨
     (Γ.g.vtx u = Γ.g.vtx (Γ.g.pair c) ∧ ∃ g j, Γ.g.kind (Γ.g.vtx u) = .ctQuark g j)
 
+/-- **[P4.h13.n8]** The condition on the reversed graph. -/
 theorem strCond_rev (c u : Fin Γ.g.nH) : strCond Γ.rev (Γ.g.pair c) (Γ.g.pair u) ↔ strCond Γ c u := by
   change ((Γ.g.vtx (Γ.g.pair c) = Γ.g.vtx (Γ.g.pair (Γ.g.pair u)) ∧ ∃ g j, Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) = .ctQuark g j) ∨
     (Γ.g.vtx (Γ.g.pair u) = Γ.g.vtx (Γ.g.pair (Γ.g.pair c)) ∧ ∃ g j, Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) = .ctQuark g j)) ↔ _
@@ -375,6 +385,7 @@ theorem strCond_rev (c u : Fin Γ.g.nH) : strCond Γ.rev (Γ.g.pair c) (Γ.g.pai
   refine or_congr ⟨fun h => ⟨h.1.symm, by rw [← h.1]; exact h.2⟩, fun h => ⟨h.1.symm, by rw [← h.1]; exact h.2⟩⟩
     ⟨fun h => ⟨h.1.symm, by rw [← h.1]; exact h.2⟩, fun h => ⟨h.1.symm, by rw [← h.1]; exact h.2⟩⟩
 
+/-- **[P4.h13.n8]** The residue term [GE.E27r] for one struck pair. -/
 open Classical in
 theorem struckCt_single {t : Term Γ} {c u : Fin Γ.g.nH} (h : struckLines t = [(c, u)]) :
     struckCt t = if strCond Γ c u then some (t.withRes (struckRes Γ c u)) else none := by
@@ -387,6 +398,7 @@ theorem struckCt_single {t : Term Γ} {c u : Fin Γ.g.nH} (h : struckLines t = [
   rw [Bool.or_eq_true, Bool.and_eq_true, Bool.and_eq_true, beq_iff_eq, beq_iff_eq]
   exact or_congr (and_congr_right fun _ => key _) (and_congr_right fun _ => key _)
 
+/-- **[P4.h13.n8]** There is no residue term without a single struck pair. -/
 theorem struckCt_none {t : Term Γ} (h : ∀ p, struckLines t ≠ [p]) : struckCt t = none := by
   unfold struckCt
   split
@@ -412,6 +424,7 @@ theorem struckCt_rev (hD : Γ.IsDIS) {t : Term Γ} {t' : Term Γ.rev} (hr : t'.r
     rw [hp, List.length_map] at hlen
     exact h (List.length_eq_one_iff.1 hlen.symm)
 
+/-- **[P4.h13.n9]** The two lines of a struck pair. -/
 theorem mem_struckLines {t : Term Γ} {c u : Fin Γ.g.nH} (h : (c, u) ∈ struckLines t) :
     c ∈ strOuts Γ ∧ Canon.isCut Γ c = true ∧ u ∈ strOuts Γ ∧ Canon.isCut Γ u = false := by
   rw [struckLines_eq] at h

@@ -23,17 +23,21 @@ section lines
 
 variable (k : Kin nf) (R : MomentumRouting Γ) (H : HardSplit Γ)
 
+/-- **[P4.h13.l1a]** The line momenta of the reversed routing. -/
 theorem propMom_rev (h : Fin Γ.g.nH) (L : FullLoop Γ) :
     (Term.base k (revRouting R)).propMom h L = (Term.base k R).propMom h L := rfl
 
+/-- **[P4.h13.l1a]** The two half-edges of a line have opposite momenta. -/
 theorem propMom_pair (h : Fin Γ.g.nH) (L : FullLoop Γ) :
     (Term.base k R).propMom (Γ.g.pair h) L = lcNeg ((Term.base k R).propMom h L) :=
   ((Term.base k R).vertexMom_eq_propMom (Γ.g.pair h) rfl L).symm.trans ((Term.base k R).vertexMom_rev_eq h rfl L)
 
+/-- **[P4.h13.l1a]** The complex vector of the opposite momentum. -/
 theorem cvec_lcNeg (v : LC) : cvec (lcNeg v) = (-1 : ℂ) • cvec v := by
   funext μ
   fin_cases μ <;> simp [cvec, lcNeg, LC.toMink] <;> ring
 
+/-- **[P4.h13.l1a]** The square of the opposite momentum. -/
 theorem dot_lcNeg (v : LC) : LC.dot (lcNeg v) (lcNeg v) = LC.dot v v := by
   simp [LC.dot, lcNeg]
 
@@ -51,6 +55,7 @@ theorem lead_cut_right (t : Term Γ) (hins : ∀ h, t.ins h = 1) (hres : ∀ h, 
 /-- **[P4.h13.l1c]** The sign of the momentum of a line on the reversed graph. -/
 noncomputable def lineSign (Γ : CutGraph nf) (h : Fin Γ.g.nH) : ℂ := if Canon.isCut Γ h then 1 else -1
 
+/-- **[P4.h13.l1c]** A line is cut in both of its orientations. -/
 theorem isCut_pair_eq (h : Fin Γ.g.nH) : Canon.isCut Γ (Γ.g.pair h) = Canon.isCut Γ h := by
   unfold Canon.isCut
   rw [Γ.g.pair_invol]
@@ -233,10 +238,12 @@ end lines
 noncomputable def numTerms (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (hs : List (Fin Γ.g.nH)) : List (Chain.FTerm (Fin 4 → ℂ)) :=
   ((gluonReps (Γ := Γ)).map fun h => (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (chainLineD t H η .metric hs)
 
+/-- **[P4.h13.l9]** The terms without gluon lines. -/
 theorem numTerms_nil (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (hs : List (Fin Γ.g.nH)) (hg : gluonReps (Γ := Γ) = []) :
     numTerms t H η hs = chainLineD t H η .metric hs [] := by
   simp only [numTerms, hg, List.map_nil, List.sections, List.flatMap_cons, List.flatMap_nil, List.append_nil]
 
+/-- **[P4.h13.l9]** The leading word of the terms with one gluon line. -/
 theorem lead_numTerms (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (hs : List (Fin Γ.g.nH)) {r : Fin Γ.g.nH} (hg : gluonReps (Γ := Γ) = [r])
     {c : ℂ} {u : List (ℂ × GEnd × GEnd)} (hr : gluonTermsD t H η r = (c, .label, .label) :: u) (hu : ∀ x ∈ u, x.1 = 0) {C : ℂ}
     {w : List (Chain.Atom (Fin 4 → ℂ))} (hL : Lead (chainLineD t H η .metric hs [(r, (c, .label, .label))]) C w) :
@@ -251,6 +258,7 @@ theorem lead_numTerms (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (hs : List (Fi
   obtain ⟨z, -, rfl⟩ := List.mem_map.1 hy
   simp [hu x hx]
 
+/-- **[P4.h13.l9]** The numerator [G.37.E28] from its leading word. -/
 theorem numerator_of_lead (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) {a b : Fin Γ.g.nH} {hs : List (Fin Γ.g.nH)}
     (hoc : openChain t = some (a :: hs)) (hb : Γ.g.pair ((a :: hs).getLast (by simp)) = b) {C : ℂ} {w : List (Chain.Atom (Fin 4 → ℂ))}
     (hL : Lead (numTerms t H η (a :: hs)) C w) :

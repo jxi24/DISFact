@@ -61,6 +61,7 @@ structure QChain (Γ : CutGraph nf) (f : Fin nf) (h0 : Fin Γ.g.nH) (l : List (F
   last : ∀ hk, (h0 :: l).getLast? = some hk → Γ.g.kind (Γ.g.vtx (Γ.g.pair hk)) = .target
   walk : l = walkQuark (Γ := Γ) Γ.g.nH h0
 
+/-- **[P4.h13.k3]** A DIS graph has one target vertex. -/
 theorem target_unique (hD : Γ.IsDIS) : ∀ v w, Γ.g.kind v = .target → Γ.g.kind w = .target → v = w := by
   intro v w hv hw
   have h := hD.one_target
@@ -75,6 +76,7 @@ theorem nextQuark_inj (hD : Γ.IsDIS) (a b c : Fin Γ.g.nH) (ha : nextQuark (Γ 
   have h3 := congrArg Γ.g.pair (Option.some.inj (h1.symm.trans h2))
   rwa [Γ.g.pair_invol, Γ.g.pair_invol] at h3
 
+/-- **[P4.h13.k4]** A vertex off the target has at most one outgoing quark of a flavour. -/
 theorem quark_unique (hD : Γ.IsDIS) {f : Fin nf} {a b : Fin Γ.g.nH} (hv : Γ.g.vtx a = Γ.g.vtx b) (hT : Γ.g.kind (Γ.g.vtx a) ≠ .target)
     (ha : Γ.g.field a = .quark f) (hb : Γ.g.field b = .quark f) : a = b := by
   have hc := count_quark_le_one hD.wf hD.no_pdfOp hT f
@@ -161,6 +163,7 @@ def code : VertexKind nf → Fin 4
 def orderTwoCodes : List (List (Fin 4)) :=
   [[1, 1, 0, 0], [0, 0, 1, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 0, 1], [0, 1, 1, 0], [2, 1, 1], [1, 2, 1], [1, 1, 2], [1, 3], [3, 1]]
 
+/-- **[P4.h13.k6]** Codes of total order two with two photons are in the list. -/
 theorem mem_orderTwoCodes : ∀ c : List (Fin 4), (c.map ![1, 0, 2, 2]).sum = 2 → (c.map ![0, 1, 0, 1]).sum = 2 → c ∈ orderTwoCodes
   | [], h, _ => by simp at h
   | [a], h, h' => by revert a; decide
@@ -213,11 +216,13 @@ theorem QChain.codes (hD : Γ.IsDIS) (h2 : Γ.g.gPower = 2) {f : Fin nf} {h0 : F
 
 /-! ### Half-edges on the chain -/
 
+/-- **[P4.h13.k7]** The species at a vertex of a DIS graph. -/
 theorem fields_eq_signature (hD : Γ.IsDIS) {v : Fin Γ.g.nV} {s : Multiset (FieldKind nf)} (hs : (Γ.g.kind v).signature = some s) :
     (Γ.g.halfEdgesAt v).val.map Γ.g.field = s := by
   rcases hD.wf.signature v s hs with h | ⟨a, ha, -⟩
   exacts [h, absurd ha (hD.no_pdfOp v a)]
 
+/-- **[P4.h13.k7]** The species of a half-edge is in the signature of its vertex. -/
 theorem field_mem_signature (hD : Γ.IsDIS) {h : Fin Γ.g.nH} {s : Multiset (FieldKind nf)} (hs : (Γ.g.kind (Γ.g.vtx h)).signature = some s) :
     Γ.g.field h ∈ s := by
   rw [← fields_eq_signature hD hs]
@@ -295,6 +300,7 @@ theorem QChain.closedFermionLoops (hD : Γ.IsDIS) {f : Fin nf} {h0 : Fin Γ.g.nH
 
 /-! ### The gluon line -/
 
+/-- **[P4.h13.k10]** A gluon half-edge is at a quark–gluon vertex. -/
 theorem kind_of_gluon (hD : Γ.IsDIS) {f : Fin nf} (hl : partonicTreeLegs Γ (.quark f)) {h0 : Fin Γ.g.nH} {l : List (Fin Γ.g.nH)}
     (Q : QChain Γ f h0 l) {h : Fin Γ.g.nH} (hg : Γ.g.field h = .gluon) : ∃ g, Γ.g.kind (Γ.g.vtx h) = .qqg g := by
   have hT : Γ.g.kind (Γ.g.vtx h) ≠ .target := fun hT => by

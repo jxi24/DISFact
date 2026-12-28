@@ -23,18 +23,23 @@ theorem sw_eq_swLin (d : ℂ) (M : List (Fin 4 → ℂ)) : sw d M = swLin (Dirac
 /-- **[P4.h13.h2]** Slashed vectors as atoms. -/
 def av (l : List (Fin 4 → ℂ)) : List (Atom (Fin 4 → ℂ)) := l.map Atom.vec
 
+/-- **[P4.h13.h2]** The value of a word of slashes. -/
 theorem wordEnv_av (d : ℂ) (l : List (Fin 4 → ℂ)) : wordEnv (DiracModelD.rules d) (fun _ => 0) 0 (av l) = sl l := by
   simp only [wordEnv, av, sl, List.map_map]
   rfl
 
+/-- **[P4.h13.h2]** A word of slashes has no labels. -/
 theorem labelFree_av (l : List (Fin 4 → ℂ)) : labelFree (av l) = true := by simp [labelFree, av]
 
+/-- **[P4.h13.h2]** The list of labels of a word of slashes is empty. -/
 theorem label_av (l : List (Fin 4 → ℂ)) : (av l).filterMap Atom.label? = [] := by
   simp [av, List.filterMap_map, Function.comp_def, Atom.label?]
 
+/-- **[P4.h13.h2]** A word of slashes has no `LT` atoms. -/
 theorem ltCount_av (l : List (Fin 4 → ℂ)) : (av l).countP Atom.isLT = 0 := by
   simp [av, List.countP_map, Function.comp_def, Atom.isLT]
 
+/-- **[P4.h13.h2]** The search for a label passes over slashes. -/
 theorem splitAux_av (n : ℕ) (l : List (Fin 4 → ℂ)) (s : List (Atom (Fin 4 → ℂ))) :
     splitAux n (av l ++ .idx n :: s) = some (av l, s) := by
   induction l with
@@ -43,6 +48,7 @@ theorem splitAux_av (n : ℕ) (l : List (Fin 4 → ℂ)) (s : List (Atom (Fin 4 
     change splitAux n (.vec x :: (av l ++ .idx n :: s)) = some (.vec x :: av l, s)
     simp [splitAux, Atom.hasLabel, ih]
 
+/-- **[P4.h13.h2]** Label elimination does not change a word of slashes. -/
 theorem elimN_av (d : ℂ) (k : ℕ) (c : ℂ) (l : List (Fin 4 → ℂ)) : elimN d k (c, av l) = [(c, av l)] := by
   cases k with
   | zero => rfl
@@ -108,6 +114,7 @@ theorem flatMatD_eq_fsum (H : GE.HardSplit Γ) (d C : ℂ) (hC : C ≠ 0) {w : L
   simp only [hF, e1, e2, ite_self]
   rw [h0, smul_zero, add_zero, eval_toWord _ (fun _ => 0) 0 _ hf]
 
+/-- **[P4.h13.h6]** A word with coefficient `0`. -/
 theorem flatMatD_zero (H : GE.HardSplit Γ) (d : ℂ) (w : List (Atom (Fin 4 → ℂ))) : GE.flatMatD H d [(0, w)] = 0 := by
   cases hx : H.extra <;>
     simp [GE.flatMatD, hx, uncrossSplit, uncrossSplitEps, toWord, wsum, LPoly.zeroW]
@@ -119,6 +126,7 @@ theorem flatMatD_av (H : GE.HardSplit Γ) (d C : ℂ) (L : List (Fin 4 → ℂ))
   rw [flatMatD_eq_fsum H d C hC (ltCount_av L) (by rw [elimN_av]; simp [labelFree_av]), elimN_av]
   simp [fsum, wordEnv_av]
 
+/-- **[P4.h13.h7]** Label elimination for one contracted pair. -/
 theorem elimN_one (d : ℂ) (k n : ℕ) (c : ℂ) (L M R : List (Fin 4 → ℂ)) :
     (∀ t ∈ elimN d (k + 1) (c, av L ++ .idx n :: (av M ++ .idx n :: av R)), labelFree t.2 = true) ∧
     fsum (DiracModelD.rules d) (fun _ => 0) 0 (elimN d (k + 1) (c, av L ++ .idx n :: (av M ++ .idx n :: av R))) =
@@ -187,6 +195,7 @@ variable {Γ' : CutGraph nf}
 def RevTr (H : GE.HardSplit Γ) (H' : GE.HardSplit Γ') (d : ℂ) (v : Fin 4 → ℂ) (w w' : List (Atom (Fin 4 → ℂ))) (s : ℂ) : Prop :=
   ∀ C : ℂ, (GE.flatMatD H' d [(C, w')] * γ v).trace = s * (GE.flatMatD H d [(C, w)] * γ v).trace
 
+/-- **[P4.h13.h9]** [P4.h13.h9] from the matrices of the two words. -/
 theorem revTr_of {H : GE.HardSplit Γ} {H' : GE.HardSplit Γ'} {d : ℂ} (v : Fin 4 → ℂ) {w w' : List (Atom (Fin 4 → ℂ))} {s : ℂ}
     {M N : Matrix (Fin 4) (Fin 4) ℂ} (h : ∀ C, GE.flatMatD H d [(C, w)] = C • M) (h' : ∀ C, GE.flatMatD H' d [(C, w')] = C • N)
     (hc : N = s • cjM M) : RevTr H H' d v w w' s := by
