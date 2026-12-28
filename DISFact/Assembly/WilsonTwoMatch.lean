@@ -14,7 +14,7 @@ namespace DISFact
 namespace OrderTwo
 
 open _root_.DISFact.PdfTwo (wilG)
-open _root_.DISFact.GE OrderOne
+open _root_.DISFact.GE CtGraphs OrderOne
 
 variable {nf : ℕ}
 
@@ -84,11 +84,16 @@ theorem wilG_emissions_both (f : Fin nf) (anti : Bool) :
     (by cases anti <;> rfl) (by cases anti <;> rfl) (by cases anti <;> rfl)
   exact ⟨by simp [eikEmissions, h1], by simp [eikEmissions, h2]⟩
 
+set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.6d]** With both gluons on the right, the far end `9` of a segment sees the emission of its near end `11`. -/
 theorem wilG_emissions_right_far (f : Fin nf) (anti : Bool) :
     eikEmissions (Γ := wilG f anti (some false)) (9 : Fin 14) = [(2 : Fin 14)] := by
   have h : eikNearEnd (Γ := wilG f anti (some false)) (9 : Fin 14) = eikNearEnd (Γ := wilG f anti (some false)) (11 : Fin 14) := by
-    cases anti <;> rfl
+    have n9 : eikNear (Γ := wilG f anti (some false)) (9 : Fin 14) = false := by cases anti <;> rfl
+    have n11 : eikNear (Γ := wilG f anti (some false)) (11 : Fin 14) = true := by cases anti <;> rfl
+    unfold eikNearEnd
+    rw [n9, n11]
+    rfl
   rw [← (wilG_emissions_right f anti).2]
   unfold eikEmissions eikOuterGluons
   rw [h]

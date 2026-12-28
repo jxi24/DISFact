@@ -12,6 +12,7 @@ namespace DISFact
 
 namespace OrderTwo
 
+open _root_.DISFact.PdfTwo (wilG)
 open _root_.DISFact.GE CtGraphs OrderOne
 
 variable {nf : ℕ}
@@ -29,10 +30,10 @@ theorem of_ite_ne_zero {p : Prop} [Decidable p] (h : (if p then (1 : ℂ) else 0
   by_contra hn; exact h (ite_eq_right hn)
 
 /-- **[P4.h12.b.d17]** Reindexing of an index sum whose summand vanishes off the image of an injective parametrization. -/
-theorem sum_reindex {Γ : CutGraph nf} (E : TwoIdx × Fin 3 → Assign Γ) (hE : Function.Injective E) (G : Assign Γ → ℂ)
+theorem sum_reindex {Γ : CutGraph nf} {α β : Type*} [Fintype α] [Fintype β] (E : α × β → Assign Γ) (hE : Function.Injective E) (G : Assign Γ → ℂ)
     (hs : ∀ z, tgtSpinOnly (E z)) (h0 : ∀ σ, tgtSpinOnly σ → G σ ≠ 0 → ∃ z, E z = σ) :
-    ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ), G σ = ∑ x : TwoIdx, ∑ m : Fin 3, G (E (x, m)) := by
-  rw [← Fintype.sum_prod_type' (fun x m => G (E (x, m)))]
+    ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ), G σ = ∑ x : α, ∑ m : β, G (E (x, m)) := by
+  refine Eq.trans ?_ (Fintype.sum_prod_type (fun z : α × β => G (E z)))
   symm
   refine Finset.sum_bij_ne_zero (fun z _ _ => E z) ?_ ?_ ?_ ?_
   · intro z _ _; exact Finset.mem_filter.2 ⟨Finset.mem_univ _, hs z⟩
@@ -68,18 +69,20 @@ theorem targetFactorEdges_wilD (f : Fin nf) (anti : Bool) (c : Option Bool) (t :
       (if c.getD false then 0 else 2 * nf + 4) + 2 * nf := by rcases c with _ | _ | _ <;> cases anti <;> rfl
   have hl : hList (wilD f anti (c.getD true) (c.getD false)) (0 : Fin 5) = ([0, 1, 12, 13] : List (Fin 14)) := by
     rcases c with _ | _ | _ <;> rfl
+  have hperm : ∀ c : Option Bool, ([0, 1, 12, 13] : List (Fin 14)).Perm (slotsD c) := by
+    intro c; rcases c with _ | _ | _ <;> decide
   have hsub : ([12, 13] : List (Fin 14)).Sublist [0, 1, 12, 13] := by decide
-  refine targetFactorEdges_four t (0 : Fin 5) (by rw [hl]; rfl) (by rw [hl]; rcases c with _ | _ | _ <;> decide) ?_
+  refine targetFactorEdges_four t (0 : Fin 5) (by rw [hl]; rfl) (by rw [hl]; exact hperm c) ?_
   rw [hl]
   rcases c with _ | _ | _ <;>
     simp only [slotsD, List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, k0, k1, k2, k3,
       Option.getD_none, Option.getD_some, ite_true, ite_false, Bool.false_eq_true]
   · refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, List.Pairwise.nil⟩ <;>
-      first | (intro x hx; exact absurd hx id) | (left; cases anti <;> simp <;> omega) | (right; exact ⟨rfl, hsub⟩)
+      first | (intro x hx; exact absurd hx id) | (left; cases anti <;> simp <;> omega) | (right; exact ⟨rfl, hsub⟩) | (right; exact ⟨trivial, hsub⟩)
   · refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, List.Pairwise.nil⟩ <;>
-      first | (intro x hx; exact absurd hx id) | (right; exact ⟨rfl, hsub⟩) | (left; cases anti <;> simp <;> omega)
+      first | (intro x hx; exact absurd hx id) | (right; exact ⟨rfl, hsub⟩) | (right; exact ⟨trivial, hsub⟩) | (left; cases anti <;> simp <;> omega)
   · refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, List.Pairwise.nil⟩ <;>
-      first | (intro x hx; exact absurd hx id) | (right; exact ⟨rfl, hsub⟩) | (left; cases anti <;> simp <;> omega)
+      first | (intro x hx; exact absurd hx id) | (right; exact ⟨rfl, hsub⟩) | (right; exact ⟨trivial, hsub⟩) | (left; cases anti <;> simp <;> omega)
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h12.b.d2]** Target factor of `wilD` on [P4.h12.b.dd2]. -/
@@ -89,7 +92,9 @@ theorem targetFactor_wilD (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term
     (h2 : (if c.getD true then t.vertexMom (12 : Fin 14) L else lcNeg (t.vertexMom (12 : Fin 14) L)) = g₁)
     (h3 : (if c.getD false then t.vertexMom (13 : Fin 14) L else lcNeg (t.vertexMom (13 : Fin 14) L)) = g₂)
     (x : TwoIdx) (m : Fin 3) : targetFactor t (asgD f anti c x m) L (0 : Fin 5) = twoAmpF t.kin.T f anti c K g₁ g₂ x := by
-  rw [targetFactor_eq_on_of_edges (targetFactorEdges_wilD f anti c t) (by rcases c with _ | _ | _ <;> simp [slotsD])]
+  have hch : (legChains (Γ := wilD f anti (c.getD true) (c.getD false)) (0 : Fin 5)).length = 1 := by
+    rcases c with _ | _ | _ <;> cases anti <;> rfl
+  rw [targetFactor, fermionOrderSign_eq_one t _ (by rw [hch]), one_mul, targetFactorEdges_wilD f anti c t]
   rcases c with _ | _ | _ <;> cases anti <;>
     simp only [Option.getD_none, Option.getD_some, ite_true, ite_false, Bool.false_eq_true, twoLegs] at h0 h1 h2 h3 <;>
     simp only [slotsD, ite_true, ite_false, Bool.false_eq_true, targetFactorOn, hb, reduceCtorEq, twoAmpF, twoAmp] <;>
@@ -136,6 +141,7 @@ theorem vertexColor_wilD (f : Fin nf) (anti sx sy : Bool) (t : Term (wilD f anti
     first
     | rfl
     | simp (config := {decide := true}) [Matrix.one_apply, eq_comm, colAt, Model.SM.qqg_color, Model.SM.V_74_color, Model.SM.eikonalColor, FieldKind.dual]
+  all_goals first | rfl | (split_ifs <;> first | rfl | (exfalso; simp_all))
 
 /-- **[P4.h12.b.d5b]** The colour factor of `wilD` as its vertex colours and line deltas. -/
 theorem colorFactorD_wilD (f : Fin nf) (anti sx sy : Bool) (t : Term (wilD f anti sx sy)) (σ : Assign (wilD f anti sx sy)) :
@@ -217,6 +223,7 @@ theorem exists_asgD (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term (wilD
     · rfl
     · rfl
 
+set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.d7a]** Colour factor of `wilD` on [P4.h12.b.dd2]. -/
 theorem colorFactorD_asgD (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term (wilD f anti (c.getD true) (c.getD false)))
     (x : TwoIdx) (m : Fin 3) : colorFactorD t (asgD f anti c x m) =
@@ -236,6 +243,8 @@ theorem colorFactorD_asgD (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term
   · exact mul_comm _ _
   · rfl
 
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.11] Index sum of the DIS graph with two target K gluons.** -/
 theorem sum_wilD (f : Fin nf) (anti : Bool) (c : Option Bool) (t t' : Term (wilD f anti (c.getD true) (c.getD false)))
     (hb : t.blobMap = none) (L : FullLoop (wilD f anti (c.getD true) (c.getD false))) {K g₁ g₂ : LC}

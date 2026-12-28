@@ -42,18 +42,20 @@ theorem targetFactorEdges_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (t :
       (if c.getD false then 0 else 2 * nf + 4) + 2 * nf := by rcases c with _ | _ | _ <;> cases anti <;> rfl
   have hl : hList (wilG f anti c) (0 : Fin 5) = ([0, 1, 2, 3] : List (Fin 14)) := by
     rcases c with _ | _ | _ <;> rfl
+  have hperm : ∀ c : Option Bool, ([0, 1, 2, 3] : List (Fin 14)).Perm (slotsG c) := by
+    intro c; rcases c with _ | _ | _ <;> decide
   have hsub : ([2, 3] : List (Fin 14)).Sublist [0, 1, 2, 3] := by decide
-  refine targetFactorEdges_four t (0 : Fin 5) (by rw [hl]; rfl) (by rw [hl]; rcases c with _ | _ | _ <;> decide) ?_
+  refine targetFactorEdges_four t (0 : Fin 5) (by rw [hl]; rfl) (by rw [hl]; exact hperm c) ?_
   rw [hl]
   rcases c with _ | _ | _ <;>
     simp only [slotsG, List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, k0, k1, k2, k3,
       Option.getD_none, Option.getD_some, ite_true, ite_false, Bool.false_eq_true]
   · refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, List.Pairwise.nil⟩ <;>
-      first | (intro x hx; exact absurd hx id) | (left; cases anti <;> simp <;> omega) | (right; exact ⟨rfl, hsub⟩)
+      first | (intro x hx; exact absurd hx id) | (left; cases anti <;> simp <;> omega) | (right; exact ⟨rfl, hsub⟩) | (right; exact ⟨trivial, hsub⟩)
   · refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, List.Pairwise.nil⟩ <;>
-      first | (intro x hx; exact absurd hx id) | (right; exact ⟨rfl, hsub⟩) | (left; cases anti <;> simp <;> omega)
+      first | (intro x hx; exact absurd hx id) | (right; exact ⟨rfl, hsub⟩) | (right; exact ⟨trivial, hsub⟩) | (left; cases anti <;> simp <;> omega)
   · refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, List.Pairwise.nil⟩ <;>
-      first | (intro x hx; exact absurd hx id) | (right; exact ⟨rfl, hsub⟩) | (left; cases anti <;> simp <;> omega)
+      first | (intro x hx; exact absurd hx id) | (right; exact ⟨rfl, hsub⟩) | (right; exact ⟨trivial, hsub⟩) | (left; cases anti <;> simp <;> omega)
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h12.b.g2]** Target factor of `wilG` on [P4.h12.b.gd2]. -/
@@ -63,7 +65,9 @@ theorem targetFactor_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term
     (h2 : (if c.getD true then t.vertexMom (2 : Fin 14) L else lcNeg (t.vertexMom (2 : Fin 14) L)) = g₁)
     (h3 : (if c.getD false then t.vertexMom (3 : Fin 14) L else lcNeg (t.vertexMom (3 : Fin 14) L)) = g₂)
     (x : TwoIdx) (m : Fin 3) : targetFactor t (asgG f anti c x m) L (0 : Fin 5) = twoAmpF t.kin.T f anti c K g₁ g₂ x := by
-  rw [targetFactor_eq_on_of_edges (targetFactorEdges_wilG f anti c t) (by rcases c with _ | _ | _ <;> simp [slotsG])]
+  have hch : (legChains (Γ := wilG f anti c) (0 : Fin 5)).length = 1 := by
+    rcases c with _ | _ | _ <;> cases anti <;> rfl
+  rw [targetFactor, fermionOrderSign_eq_one t _ (by rw [hch]), one_mul, targetFactorEdges_wilG f anti c t]
   rcases c with _ | _ | _ <;> cases anti <;>
     simp only [Option.getD_none, Option.getD_some, ite_true, ite_false, Bool.false_eq_true, twoLegs] at h0 h1 h2 h3 <;>
     simp only [slotsG, ite_true, ite_false, Bool.false_eq_true, targetFactorOn, hb, reduceCtorEq, twoAmpF, twoAmp] <;>
@@ -320,6 +324,8 @@ theorem colorFactorD_asgG (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term
   · refine (neg_mul_neg _ _).trans ?_
     rcases c with _ | _ | _ <;> rfl
 
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.12] Index sum of the PDF graph with two gluons on the Wilson line:** the same sum over target labels as [P4.h12.b.11]. -/
 theorem sum_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (t t' : Term (wilG f anti c))
     (hb : t.blobMap = none) (L : FullLoop (wilG f anti c)) {K g₁ g₂ : LC}
