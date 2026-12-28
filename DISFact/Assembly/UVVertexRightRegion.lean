@@ -82,12 +82,15 @@ theorem region_gnum (a : Bool) (f : Fin nf) (A : Finset (Fin 5)) (hA : A = {0} �
       (h ∈ hardAttach (vertexLeftQ a f) A ∧ (vertexLeftQ a f).g.field h = .gluon) := by
   rcases hA with rfl | rfl <;> cases a <;> fin_cases h <;> simp [hardAttach, rightPsi, FieldKind.dual]
 
-/-- **[R.15a.3.p2.v230e]** The fields of a region term that are those of the term, on any graph. -/
+/-- **[R.15a.3.p2.v230e]** The fields of a region term that are those of the term, on any graph; the last clause is the
+body of [RG.11.d7].
+
+Old → new (B137 (A), project lead 2026-12-27): last clause, old: `if t.pairProj.isEmpty then [p] else t.pairProj`. -/
 theorem region_same {Γ : CutGraph nf} (p : PairProj Γ) (A : Finset (Fin Γ.g.nV)) (t : Term Γ) :
     (pairRegionTerm p A t).kin = t.kin ∧ (pairRegionTerm p A t).route = t.route ∧ (pairRegionTerm p A t).ins = t.ins ∧
       (pairRegionTerm p A t).blobMap = t.blobMap ∧ (pairRegionTerm p A t).pdfCt = t.pdfCt ∧ (pairRegionTerm p A t).uvSub = t.uvSub ∧
       (pairRegionTerm p A t).res = t.res ∧ (pairRegionTerm p A t).leadingPower = true ∧
-      (pairRegionTerm p A t).pairProj = if t.pairProj.isEmpty then [p] else t.pairProj :=
+      (pairRegionTerm p A t).pairProj = if t.pairProj.any (sharesEnd p) then t.pairProj else p :: t.pairProj :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **[R.15a.3.p2.v230e]** The on-shell loop [RG.11.d13] on `vertexRightQ a f`, plain index type. -/
@@ -208,12 +211,25 @@ theorem region_mirror_gnum (a : Bool) (f : Fin nf) (t : Term (vertexRightQ a f))
       (e ∈ hardAttach (vertexLeftQ a f) A ∧ (vertexLeftQ a f).g.field e = .gluon) (t.gnum (rightPsi e)) Iff.rfl (m t)
   exact (m _).trans (e1.trans e2.symm)
 
+/-- **[R.15a.3.p2.v230j1]** The test [RG.11.d7d] is invariant under the mirror. -/
+theorem sharesEnd_mirrorPair (a : Bool) (f : Fin nf) (p q : PairProj (vertexRightQ a f)) :
+    sharesEnd (mirrorPair a f p) (mirrorPair a f q) = sharesEnd p q := by
+  have k : ∀ x y : Fin 12, rightPsi x = rightPsi y ↔ x = y := fun x y => rightPsiEquiv.injective.eq_iff
+  have o : ∀ A B C D : Prop, (D ∨ C ∨ B ∨ A) ↔ (A ∨ B ∨ C ∨ D) := fun A B C D => by tauto
+  unfold sharesEnd
+  cases p <;> cases q <;>
+    exact decide_eq_decide.mpr ((or_congr (k _ _) (or_congr (k _ _) (or_congr (k _ _) (k _ _)))).trans (o _ _ _ _))
+
 /-- **[R.15a.3.p2.v230j]** Pair projections. -/
 theorem region_mirror_pairProj (a : Bool) (f : Fin nf) (t : Term (vertexRightQ a f)) (p : PairProj (vertexRightQ a f)) (A : Finset (Fin 5)) :
     (rightMirror a f (pairRegionTerm p A t)).pairProj = (pairRegionTerm (mirrorPair a f p) A (rightMirror a f t)).pairProj := by
   rw [mirror_pairProj, (region_same p A t).2.2.2.2.2.2.2.2, (region_same (mirrorPair a f p) A (rightMirror a f t)).2.2.2.2.2.2.2.2,
     mirror_pairProj]
-  cases t.pairProj <;> rfl
+  have k : (t.pairProj.map (mirrorPair a f)).any (sharesEnd (mirrorPair a f p)) = t.pairProj.any (sharesEnd p) := by
+    rw [List.any_map]
+    exact congrArg (fun g => t.pairProj.any g) (funext fun q => sharesEnd_mirrorPair a f p q)
+  rw [k]
+  split_ifs <;> rfl
 
 /-- **[R.15a.3.p2.v230k]** Blob map. -/
 theorem region_mirror_blobMap (a : Bool) (f : Fin nf) (t : Term (vertexRightQ a f)) (p : PairProj (vertexRightQ a f)) (A : Finset (Fin 5)) :

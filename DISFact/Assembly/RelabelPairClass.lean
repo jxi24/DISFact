@@ -47,10 +47,15 @@ theorem PairClass.base (Q : Fin Γ.g.nH → Fin Γ.g.nH → Prop) (vT : Fin Γ.g
   proj := .inl rfl
 
 /-- **[R.15a.3.p2.v64b]** The class is stable under the approximation with a quark pair projection
-[RG.11.d8] for a collinear set `A` that contains the target and not the `H` end `r`. -/
+[RG.11.d8] for a collinear set `A` that contains the target and not the `H` end `r`, if the pair of
+`A` shares a half-edge with the projections present.
+
+Old → new (B137 (A), project lead 2026-12-27): old: without `hS`. With the new [RG.11.d7] a pair that
+shares no half-edge is added, and the term leaves the class (the ladder). -/
 theorem PairClass.approx {Q : Fin Γ.g.nH → Fin Γ.g.nH → Prop} {vT : Fin Γ.g.nV} {r : Fin Γ.g.nH}
     {u : Term Γ} (h : PairClass Q vT r u) {A : Finset (Fin Γ.g.nV)} (hT : vT ∈ A)
-    (hr : r ∉ hardAttach Γ A) {a b : Fin Γ.g.nH} (hQ : Q a b) :
+    (hr : r ∉ hardAttach Γ A) {a b : Fin Γ.g.nH} (hQ : Q a b)
+    (hS : ∀ q ∈ u.pairProj, sharesEnd (.quark a b) q = true) :
     PairClass Q vT r (addPair (.quark a b) (kGluonsExcept A ∅ (onShellHard (momProj A u)))) where
   res := h.res
   lsub := by
@@ -71,8 +76,15 @@ theorem PairClass.approx {Q : Fin Γ.g.nH → Fin Γ.g.nH → Prop} {vT : Fin Γ
   proj := by
     refine .inr ?_
     rcases h.proj with h0 | ⟨a', b', hQ', h0⟩
-    · exact ⟨a, b, hQ, by simp [addPair, kGluonsExcept, onShellHard, momProj, h0]⟩
-    · exact ⟨a', b', hQ', by simp [addPair, kGluonsExcept, onShellHard, momProj, h0]⟩
+    · exact ⟨a, b, hQ, addPair_pairProj_of_nil _ h0⟩
+    · have hm : PairProj.quark a' b' ∈ u.pairProj := by rw [h0]; exact List.mem_singleton_self _
+      exact ⟨a', b', hQ', (addPair_pairProj_of_shared hm (hS _ hm)).trans h0⟩
+
+/-- **[R.15a.3.p2.v64b1]** The class is monotone in the set `Q` of pairs. -/
+theorem PairClass.mono {Q Q' : Fin Γ.g.nH → Fin Γ.g.nH → Prop} {vT : Fin Γ.g.nV} {r : Fin Γ.g.nH}
+    {u : Term Γ} (h : PairClass Q vT r u) (hQ : ∀ a b, Q a b → Q' a b) : PairClass Q' vT r u :=
+  ⟨h.res, h.lsub, h.gnum, h.mark, h.blob, h.vsub,
+    h.proj.imp_right fun ⟨a, b, h1, h2⟩ => ⟨a, b, hQ a b h1, h2⟩⟩
 
 /-- **[R.15a.3.p2.v64c]** On the relabelled graph, a term of the approximation [RG.11.d8] pulls back
 to the approximated pulled-back term, if `A` has one quark attachment on each side. -/
@@ -129,6 +141,160 @@ theorem PairClass.preIntegrandD {Q : Fin Γ.g.nH → Fin Γ.g.nH → Prop} {vT :
 
 end GE
 
+/-- **[R.15a.3.p2.v66e] Quark pairs of two regions share a half-edge** if the graph has one cut line, one
+gluon line and no counterterm. Otherwise a region has an inner attached vertex on the left and a region has one on the right.
+Both carry the gluon, so the gluon is the cut line; but the cut line is in the hard part of
+every region. -/
+theorem sharesEnd_of_oneCut_oneGluon {nf : ℕ} {Γ : CutGraph nf} (hwf : Γ.g.WellFormed)
+    {vT : Fin Γ.g.nV} {r : Fin Γ.g.nH} {hs : List (Fin Γ.g.nH)} (hG : OneGluonChain Γ vT r hs)
+    {c : Fin Γ.g.nH} (hc : GE.cutReps (Γ := Γ) = [c]) (hct : GE.hasCt (Γ := Γ) = false)
+    (R R' : Region Γ) {a b a' b' : Fin Γ.g.nH}
+    (hL : quarkAttach Γ R.A true = {a}) (hR : quarkAttach Γ R.A false = {b})
+    (hL' : quarkAttach Γ R'.A true = {a'}) (hR' : quarkAttach Γ R'.A false = {b'}) :
+    sharesEnd (Γ := Γ) (.quark a b) (.quark a' b') = true := by
+  classical
+  have hno : ∀ v, (Γ.g.kind v).ctOrder = none := fun v => by
+    have h := hct
+    unfold GE.hasCt at h
+    rw [List.any_eq_false] at h
+    exact Option.not_isSome_iff_eq_none.mp (h v (List.mem_finRange v))
+  have hfield : ∀ v, Γ.g.kind v ≠ .target → (∀ h, Γ.g.vtx h = v → Γ.g.field h ≠ .eikonal) ∧
+      ((Γ.g.kind v).photonFlavor = none → ∃ h, Γ.g.vtx h = v ∧ Γ.g.field h = .gluon) := by
+    intro v hv
+    have hp : ∀ o, Γ.g.kind v ≠ .pdfOp o := fun o h => by
+      have := (hG.slots v).1
+      simp [isPdfOp, h] at this
+    have hmem : ∀ sig, (Γ.g.kind v).signature = some sig →
+        ∀ g, g ∈ sig ↔ ∃ h, Γ.g.vtx h = v ∧ Γ.g.field h = g := by
+      intro sig h g
+      rw [← (hwf.signature v sig h).resolve_right (fun ⟨o, ho, _⟩ => hp o ho), Multiset.mem_map]
+      simp [FGraph.halfEdgesAt]
+    have hsig : ∃ sig, (Γ.g.kind v).signature = some sig ∧ FieldKind.eikonal ∉ sig ∧
+        ((Γ.g.kind v).photonFlavor = none → FieldKind.gluon ∈ sig) := by
+      have h1 := (hG.slots v).2.1
+      have h2 := hno v
+      clear hmem
+      revert hv hp h1 h2
+      generalize Γ.g.kind v = κ
+      intro hv hp h1 h2
+      cases κ <;> simp_all [VertexKind.signature, VertexKind.ctOrder, VertexKind.photonFlavor]
+    obtain ⟨sig, e, n1, n2⟩ := hsig
+    exact ⟨fun h hh he => n1 ((hmem sig e _).2 ⟨h, hh, he⟩), fun hp => (hmem sig e _).1 (n2 hp)⟩
+  have hcut : ∀ e, Γ.g.kind (Γ.g.vtx e) ≠ .target → Γ.g.kind (Γ.g.vtx (Γ.g.pair e)) ≠ .target →
+      Γ.side (Γ.g.vtx e) = true → Γ.side (Γ.g.vtx (Γ.g.pair e)) ≠ true → e = c := by
+    intro e h1 h2 h3 h4
+    have hm : e ∈ GE.cutReps (Γ := Γ) := by
+      unfold GE.cutReps
+      simp only [List.mem_filter, List.mem_finRange, true_and, Bool.and_eq_true, bne_iff_ne,
+        GE.Canon.isCut]
+      exact ⟨⟨⟨⟨h1, h2⟩, fun e => h4 (e.symm.trans h3)⟩, h3⟩, (hfield _ h1).1 e rfl⟩
+    rw [hc] at hm
+    exact List.mem_singleton.mp hm
+  have hH : ∀ (S : Region Γ) {x y : Fin Γ.g.nH}, quarkAttach Γ S.A true = {x} →
+      quarkAttach Γ S.A false = {y} → Γ.g.vtx c ∉ S.A := by
+    intro S x y hx hy
+    have mx : x ∈ quarkAttach Γ S.A true := by rw [hx]; exact Finset.mem_singleton_self x
+    have my : y ∈ quarkAttach Γ S.A false := by rw [hy]; exact Finset.mem_singleton_self y
+    simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and]
+      at mx my
+    have path := S.property.H_connected _ (Finset.mem_compl.mpr mx.1.2.1) _
+      (Finset.mem_compl.mpr my.1.2.1)
+    obtain ⟨u, w, ⟨hu, hw, e, he, hpe⟩, su, sw⟩ :=
+      CutGraph.exists_boundary_step path (fun v => Γ.side v = true) mx.1.2.2
+        (by rw [my.1.2.2]; decide)
+    have nu := Finset.mem_compl.mp hu
+    have nw := Finset.mem_compl.mp hw
+    have ec : e = c := hcut e (fun ht => nu (S.property.target_mem _ (by rw [← he]; exact ht)))
+      (fun ht => nw (S.property.target_mem _ (by rw [← hpe]; exact ht)))
+      (by rw [he]; exact su) (by rw [hpe]; exact sw)
+    rw [← ec, he]
+    exact nu
+  have hinner : ∀ (S : Region Γ) (s : Bool) (h : Fin Γ.g.nH), h ∈ quarkAttach Γ S.A s →
+      Γ.g.vtx h ≠ vT → Γ.g.vtx h ∈ S.A ∧ Γ.side (Γ.g.vtx h) = s ∧
+        ∃ g, Γ.g.vtx g = Γ.g.vtx h ∧ Γ.g.field g = .gluon := by
+    intro S s h hh hne
+    simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and] at hh
+    have ht : Γ.g.kind (Γ.g.vtx h) ≠ .target := fun k => hne ((hG.target _).1 k)
+    have hcu := S.property.attach_not_cut s h
+      (by unfold CutGraph.attachments; exact Finset.mem_filter.2 ⟨Finset.mem_univ _, hh.1⟩) hh.2
+    refine ⟨hh.1.1, ?_, (hfield _ ht).2 ?_⟩
+    · by_contra hs
+      exact hcu ⟨ht, fun k => hh.1.2.1 (S.property.target_mem _ k), fun e => hs (e.trans hh.1.2.2)⟩
+    · cases hp : (Γ.g.kind (Γ.g.vtx h)).photonFlavor with
+      | none => rfl
+      | some f => exact absurd hh.1.1 (S.property.current_not_mem _ f hp)
+  have hleg : ∀ (s : Bool) (h h' : Fin Γ.g.nH), Γ.g.vtx h = vT → Γ.g.vtx h' = vT →
+      Γ.side (Γ.g.vtx (Γ.g.pair h)) = s → Γ.side (Γ.g.vtx (Γ.g.pair h')) = s → h = h' := by
+    obtain ⟨l, m, hp, hl, hm⟩ := hG.legs
+    have hm' : ∀ h, Γ.g.vtx h = vT → h = l ∨ h = m := fun h hh => by
+      have h1 : h ∈ hList Γ vT := by simp [hList, hh]
+      simpa using hp.mem_iff.1 h1
+    intro s h h' e e' k k'
+    rcases hm' h e with e1 | e1 <;> rcases hm' h' e' with e2 | e2
+    · exact e1.trans e2.symm
+    · rw [e1, hl] at k; rw [e2, hm] at k'; exact absurd (k.trans k'.symm) (by decide)
+    · rw [e1, hm] at k; rw [e2, hl] at k'; exact absurd (k.trans k'.symm) (by decide)
+    · exact e1.trans e2.symm
+  have hglu : ∀ g, Γ.g.field g = .gluon → Γ.g.kind (Γ.g.vtx g) ≠ .target →
+      g = r ∨ Γ.g.pair g = r := by
+    have aux : ∀ g, g < Γ.g.pair g → Γ.g.field g = .gluon → g = r ∨
+        (Γ.g.kind (Γ.g.vtx g) = .target ∨ Γ.g.kind (Γ.g.vtx (Γ.g.pair g)) = .target) := by
+      intro g hlt hg
+      by_cases ht : Γ.g.kind (Γ.g.vtx g) = .target ∨ Γ.g.kind (Γ.g.vtx (Γ.g.pair g)) = .target
+      · exact Or.inr ht
+      · rw [not_or] at ht
+        have hm := (mem_innerGluonReps_iff g).2 ⟨hlt, hg, ht.1, ht.2⟩
+        rw [hG.line.inner] at hm
+        exact Or.inl (List.mem_singleton.mp hm)
+    have noT : ∀ g, g < Γ.g.pair g → Γ.g.field g = .gluon →
+        ¬ (Γ.g.kind (Γ.g.vtx g) = .target ∨ Γ.g.kind (Γ.g.vtx (Γ.g.pair g)) = .target) := by
+      intro g hlt hg ht
+      have hm : g ∈ tgtGluonReps (Γ := Γ) := by
+        simp only [tgtGluonReps, gluonReps, List.mem_filter, List.mem_finRange, true_and,
+          Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, beq_iff_eq]
+        exact ⟨⟨hlt, hg⟩, ht⟩
+      rw [hG.line.tgt] at hm
+      exact List.not_mem_nil hm
+    intro g hg _
+    rcases lt_or_gt_of_ne (hwf.no_external g).symm with hlt | hlt
+    · exact Or.inl ((aux g hlt hg).resolve_right (noT g hlt hg))
+    · have hg' := hG.line.sym g hg
+      have hlt' : Γ.g.pair g < Γ.g.pair (Γ.g.pair g) := by rw [Γ.g.pair_invol]; exact hlt
+      exact Or.inr ((aux _ hlt' hg').resolve_right (noT _ hlt' hg'))
+  have hv : ∀ (s : Bool) (x x' : Fin Γ.g.nH), x ∈ quarkAttach Γ R.A s → x' ∈ quarkAttach Γ R'.A s →
+      x ≠ x' → ∃ S : Region Γ, Γ.g.vtx c ∉ S.A ∧ ∃ g, Γ.g.field g = .gluon ∧ Γ.g.vtx g ∈ S.A ∧
+        Γ.side (Γ.g.vtx g) = s ∧ Γ.g.kind (Γ.g.vtx g) ≠ .target := by
+    intro s x x' hx hx' hne
+    by_cases e : Γ.g.vtx x = vT
+    · by_cases e' : Γ.g.vtx x' = vT
+      · have sx := hx
+        have sx' := hx'
+        simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and]
+          at sx sx'
+        exact absurd (hleg s x x' e e' sx.1.2.2 sx'.1.2.2) hne
+      · obtain ⟨h0, h1, g, h2, h3⟩ := hinner R' s x' hx' e'
+        exact ⟨R', hH R' hL' hR', g, h3, by rw [h2]; exact h0, by rw [h2]; exact h1,
+          by rw [h2]; exact fun k => e' ((hG.target _).1 k)⟩
+    · obtain ⟨h0, h1, g, h2, h3⟩ := hinner R s x hx e
+      exact ⟨R, hH R hL hR, g, h3, by rw [h2]; exact h0, by rw [h2]; exact h1,
+        by rw [h2]; exact fun k => e ((hG.target _).1 k)⟩
+  rw [sharesEnd_quark, decide_eq_true_eq]
+  by_contra hne
+  simp only [not_or] at hne
+  obtain ⟨S, s1, g, g1, g2, g3, g4⟩ := hv true a a' (by rw [hL]; exact Finset.mem_singleton_self a)
+    (by rw [hL']; exact Finset.mem_singleton_self a') hne.1
+  obtain ⟨-, -, g', g1', -, g3', g4'⟩ := hv false b b' (by rw [hR]; exact Finset.mem_singleton_self b)
+    (by rw [hR']; exact Finset.mem_singleton_self b') hne.2.2.2
+  have hgg : g ≠ g' := fun e => by rw [e, g3'] at g3; exact Bool.false_ne_true g3
+  have hp : Γ.g.pair g = g' := by
+    rcases hglu g g1 g4 with h | h <;> rcases hglu g' g1' g4' with h' | h'
+    · exact absurd (h.trans h'.symm) hgg
+    · rw [h, ← h', Γ.g.pair_invol]
+    · exact h.trans h'.symm
+    · exact absurd (by rw [← Γ.g.pair_invol g, h, ← h', Γ.g.pair_invol]) hgg
+  have hgc := hcut g g4 (by rw [hp]; exact g4') g3 (by rw [hp, g3']; decide)
+  exact s1 (by rw [← hgc]; exact g2)
+
 /-- **[R.15a.3.p2.v66] `hterm` of [R.15a.3.p2.v57] from finite checks:** the structural transport of
 the remainder UV value for a well-formed graph with one cut line and one gluon line on one open
 chain, whose regions each contain the target, have one quark attachment per side of the cut, in the
@@ -147,7 +313,8 @@ theorem remainderUVValueDAt_unrelabel_oneGluon (D : DimReg) (th : QCDTheory)
     remainderUVValueDAt D th ct T (Γ.relabel σV σH) i x Q μr R' =
       remainderUVValueDAt D th ct T Γ i x Q μr R'.unrelabel := by
   let S : Fin Γ.g.nH → Fin Γ.g.nH → Prop := fun a b =>
-    (pairOnTargets hs [.quark a b] || (pairCuts hs [.quark a b]).isSome) = true
+    (pairOnTargets hs [.quark a b] || (pairCuts hs [.quark a b]).isSome) = true ∧
+      ∃ R : Region Γ, quarkAttach Γ R.A true = {a} ∧ quarkAttach Γ R.A false = {b}
   refine remainderUVValueDAt_unrelabel_of_pre D th ct T Γ hwf σV σH i x Q μr R' hc hct hins
     (fun t => t.kin.pdf = none ∧ PairClass S vT r t.unrelabel)
     ⟨rfl, PairClass.base S vT r _ R'.unrelabel _⟩ ?_ ?_
@@ -157,9 +324,15 @@ theorem remainderUVValueDAt_unrelabel_oneGluon (D : DimReg) (th : QCDTheory)
     have hu := unrelabel_of_mem_approxTerm (σV := σV) (σH := σH) hL hR (t := t) (t' := t') ht'
     refine ⟨(congrArg GE.Kin.pdf (approxTerm_support_fields _ t t' ht').2.2.1).trans hk, ?_⟩
     rw [hu]
-    exact ht.approx hT hr hS
+    refine ht.approx hT hr ⟨hS, R, hL, hR⟩ fun q hq => ?_
+    rcases ht.proj with h0 | ⟨a', b', ⟨-, R₁, hL₁, hR₁⟩, h0⟩
+    · rw [h0] at hq
+      exact (List.not_mem_nil hq).elim
+    · rw [h0] at hq
+      rw [List.mem_singleton.mp hq]
+      exact sharesEnd_of_oneCut_oneGluon hwf hG hc hct R R₁ hL hR hL₁ hR₁
   · rintro t ⟨hk, ht⟩ u L lsq η d
-    exact ht.preIntegrandD hG (fun _ _ h => h) hk ⟨Pi.single u 1, L, lsq, true⟩ rfl η d
+    exact ht.preIntegrandD hG (fun _ _ h => h.1) hk ⟨Pi.single u 1, L, lsq, true⟩ rfl η d
 
 /-- **[R.15a.3.p2.v66a]** The regions of `vertexLeftQ a f` satisfy the checks of
 [R.15a.3.p2.v66]: `{0}` with projection `.quark 0 1` on the target lines, `{0, 3}` with `.quark 2 1`

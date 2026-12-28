@@ -442,7 +442,7 @@ theorem hardSub_comp_hardSub_of_subset' {Γ : CutGraph nf} (ρ : GE.MomentumRout
 projection; the nested term of the remainder [R.15a.3.p3.h5zz59], route (A) of the lead): for
 `t₁ ∈ T_{0,3} b` and `t₂ ∈ T_{0} t₁`, `t₂` is `t₁` with the extra target projection `hardSub {0}` at
 vertex `3` and on the lines `3`–`1` (half-edges `2`, `6`) and `3`–`4` (`4`, `9`). All other fields
-agree, including the pair projection `.quark 2 1` ([RG.11.d7]: the nested approximation adds none)
+agree, including the pair projection `.quark 2 1` ([RG.11.d7]: the pair of `{0}` shares the half-edge `1`)
 and the K-gluon marks. So this `t₂` is the old nested term of [R.15a.3.p3.h5s] with
 `pairProj := [.quark 2 1]` instead of `[.quark 0 1]` (B62, "Step 5 (A)"). -/
 theorem vertexLeftQ_chain_term (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeftQ a f)}
@@ -459,7 +459,8 @@ theorem vertexLeftQ_chain_term (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term
   rw [e₁, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₁
   rw [e₂, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₂
   subst h₁ h₂
-  simp only [addPair, kGluonsExcept, onShellHard, momProj, hb, targetLoop]
+  simp only [addPair, kGluonsExcept, onShellHard, momProj, hb, targetLoop, List.any_nil, List.any_cons, sharesEnd_quark,
+    Bool.false_eq_true, Bool.or_false, decide_eq_true_eq, or_true, true_or, ↓reduceIte]
   congr 1
   · funext v; fin_cases v <;> simp [← GE.MomSub.comp_assoc, hc]
   · funext h; fin_cases h <;> simp [← GE.MomSub.comp_assoc, hc]
@@ -477,6 +478,18 @@ theorem vertexLeftQ_chain_fields (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Te
       t₂.uvSub = t₁.uvSub := by
   obtain rfl := vertexLeftQ_chain_term a f hb h₁ h₂
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **[R.15a.3.p3.h5zz64a] Vertex-type nesting keeps the inner projection** (B65 (n), B137 (A)): the pair
+`.quark 0 1` of `{0}` shares the half-edge `1` with the pair `.quark 2 1` of `{0, 3}`, so
+`T_{0} T_{0,3} b` carries only `.quark 2 1`. Compare the ladder [P4.h11.c1.g8b]. -/
+theorem vertexLeftQ_chain_pairProj (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeftQ a f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) : t₂.pairProj = [.quark 2 1] := by
+  refine (vertexLeftQ_chain_fields a f hb h₁ h₂).1.trans ?_
+  rw [(vertexLeftQ_approxTerm a f b).2, Finsupp.support_single_ne_zero _ one_ne_zero,
+    Finset.mem_singleton] at h₁
+  rw [h₁]
+  exact addPair_pairProj_of_nil _ hb
 
 /-- **[R.15a.3.p3.h5zz63]** [R.15a.3.p3.h5zz63] at `a = false` (wrapper until the consumers use
 `vertexLeftQ`). -/

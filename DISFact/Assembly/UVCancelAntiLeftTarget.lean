@@ -375,10 +375,16 @@ theorem antiMirror_region (f : Fin nf) (t : Term (CtGraphs.vertexLeftQ true f)) 
     cases (CtGraphs.vertexLeft f).g.field e <;> simp [FieldKind.dual]
   · change (addPair _ _).pairProj.map _ = (addPair _ _).pairProj
     unfold addPair
-    change (if t.pairProj.isEmpty then _ else t.pairProj).map _ =
-      if (antiMirror f t).pairProj.isEmpty then _ else (antiMirror f t).pairProj
-    unfold antiMirror
-    cases t.pairProj <;> rfl
+    change (if t.pairProj.any (sharesEnd (.quark x y)) then t.pairProj else .quark x y :: t.pairProj).map _ =
+      if (antiMirror f t).pairProj.any (sharesEnd (.quark x y)) then (antiMirror f t).pairProj
+      else .quark x y :: (antiMirror f t).pairProj
+    have k : (antiMirror f t).pairProj.any (sharesEnd (.quark x y)) = t.pairProj.any (sharesEnd (.quark x y)) := by
+      unfold antiMirror
+      dsimp only
+      rw [List.any_map]
+      exact congrArg (fun g => t.pairProj.any g) (funext fun q => by cases q <;> rfl)
+    rw [k]
+    split_ifs <;> rfl
   · exact (h.region_hardPlus (.quark x y) A).trans (h'.region_hardPlus (.quark x y) A).symm
 
 end DISFact

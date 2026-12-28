@@ -154,6 +154,7 @@ theorem termEvalDBare_of_form {Γ : CutGraph th.nf} {σV : Equiv.Perm (Fin Γ.g.
     (pairOnTargets hs [.quark a b] || (pairCuts hs [.quark a b]).isSome) = true
   have hc : PairClass S vT r t.unrelabel := by
     rw [h3]; exact (PairClass.base S vT r _ R l).approx hvA hrA hyz
+      (fun _ h => (List.not_mem_nil h).elim)
   rw [← h3] at F
   have G := F.of_unrelabel h1 fun L lsq η d =>
     hc.preIntegrandD hG (fun _ _ h => h) (by rw [h2]; rfl) ⟨Pi.single u 1, L, lsq, true⟩ rfl η d

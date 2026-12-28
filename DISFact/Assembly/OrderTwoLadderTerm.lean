@@ -310,6 +310,36 @@ theorem LadderRoute.gluonMom {R : MomentumRouting (ladderRep f anti)}
 theorem ladder_field_ne (e : Fin 12) : ((ladderRep f anti).g.field e == .eikonal) = false := by
   cases anti <;> fin_cases e <;> rfl
 
+/-- **[P4.h11.c1.g8b] The nested ladder term carries both projections** (B137 (A), project lead 2026-12-27):
+`T_{T} T_{T,x,y} b` is one term, with the pair `.quark 0 1` of `{T}` and the pair `.quark 6 10` of
+`{T, x, y}`, which share no half-edge. Compare the vertex [R.15a.3.p3.h5zz64a]. -/
+theorem ladder_nested_approxTerm (t : Term (ladderRep f anti)) (hp : t.pairProj = []) :
+    approxTerm (Γ := ladderRep f anti) ({0} : Finset (Fin 5))
+        (quarkRegionTerm (Γ := ladderRep f anti) ladderTop (6 : Fin 12) (10 : Fin 12) t) =
+      Finsupp.single (quarkRegionTerm (Γ := ladderRep f anti) ({0} : Finset (Fin 5)) (0 : Fin 12) (1 : Fin 12)
+        (quarkRegionTerm (Γ := ladderRep f anti) ladderTop (6 : Fin 12) (10 : Fin 12) t)) 1 ∧
+    (quarkRegionTerm (Γ := ladderRep f anti) ({0} : Finset (Fin 5)) (0 : Fin 12) (1 : Fin 12)
+        (quarkRegionTerm (Γ := ladderRep f anti) ladderTop (6 : Fin 12) (10 : Fin 12) t)).pairProj =
+      [.quark (0 : Fin 12) (1 : Fin 12), .quark (6 : Fin 12) (10 : Fin 12)] := by
+  have h1 : (quarkRegionTerm (Γ := ladderRep f anti) ladderTop (6 : Fin 12) (10 : Fin 12) t).pairProj =
+      [.quark (6 : Fin 12) (10 : Fin 12)] := addPair_pairProj_of_nil _ hp
+  refine ⟨approxTerm_eq_quark _ _ (ladder_quarkAttach_target f anti true)
+    (ladder_quarkAttach_target f anti false), ?_⟩
+  refine (addPair_pairProj_of_disjoint fun q hq => ?_).trans (congrArg (List.cons _) h1)
+  have hq' : q ∈ (quarkRegionTerm (Γ := ladderRep f anti) ladderTop (6 : Fin 12) (10 : Fin 12) t).pairProj := hq
+  rw [h1] at hq'
+  rw [List.mem_singleton.mp hq']
+  rfl
+
+/-- **[P4.h11.c1.g8c]** The nested ladder term is in the scope [GE.E24u] of the `d`-dimensional evaluator. -/
+theorem ladder_nested_pairChain (t : Term (ladderRep f anti)) (hp : t.pairProj = [])
+    (hpdf : t.kin.pdf = none) :
+    pairChain (quarkRegionTerm (Γ := ladderRep f anti) ({0} : Finset (Fin 5)) (0 : Fin 12) (1 : Fin 12)
+      (quarkRegionTerm (Γ := ladderRep f anti) ladderTop (6 : Fin 12) (10 : Fin 12) t)) =
+      some (ladderChain anti) :=
+  pairChain_of_pairCuts _ _ [(0, 4), (1, 3)] (ladder_openChain f anti _ rfl hpdf)
+    (by rw [(ladder_nested_approxTerm t hp).2]; exact ladder_pairCuts_nested f anti)
+
 variable (σV : Equiv.Perm (Fin (ladderRep f anti).g.nV)) (σH : Equiv.Perm (Fin (ladderRep f anti).g.nH))
 
 /-- **[P4.h11.c1.t10]** No eikonal coordinates on a labelling of the ladder. -/
