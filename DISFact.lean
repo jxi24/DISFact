@@ -724,6 +724,7 @@ import DISFact.Assembly.WilsonPole
 import DISFact.Main
 import DISFact.Examples.B12Report
 import DISFact.Assembly.WilsonOneClasses
+import DISFact.Assembly.WilsonOneAnti
 import DISFact.Assembly.WilsonOneLimit
 import DISFact.Assembly.WilsonOnePdfAnti
 import DISFact.Assembly.WilsonOnePdfInt
