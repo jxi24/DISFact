@@ -248,6 +248,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h188 | `DISFact.quarkAttach_one_at_target_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h189 | `DISFact.targetQuark_card_one_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | R.15c.1.h190 | `DISFact.openChain_target_guards_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| P4.h14.g26 | `DISFact.HardKernel.isCoeffLimit_coeff_one_antiquark` | `DISFact/Assembly/CoeffKernelAnti.lean` | theorem | proved | The limit predicate for `coeff` at order one |
+| P4.h14.g27 | `DISFact.HardKernel.conv_coeff_one_antiquark_treePdf` | `DISFact/Assembly/CoeffKernelAnti.lean` | theorem | proved | `coeff` at order one is the hard kernel on the tree PDF |
+| P4.h14.g28 | `DISFact.HardKernel.conv_coeff_one_antiquark_treePdf_scales` | `DISFact/Assembly/CoeffKernelAnti.lean` | theorem | proved |  |
 | A.1a | `DISFact.coeffGraphSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Plain sum of finitely many graph values |
 | A.1b | `DISFact.partonicDISSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Partonic structure function |
 | A.1c | `DISFact.partonicPDFSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Bare partonic PDF |
