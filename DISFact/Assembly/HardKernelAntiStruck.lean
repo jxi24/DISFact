@@ -385,8 +385,8 @@ theorem strCond_rev (c u : Fin Γ.g.nH) : strCond Γ.rev (Γ.g.pair c) (Γ.g.pai
   refine or_congr ⟨fun h => ⟨h.1.symm, by rw [← h.1]; exact h.2⟩, fun h => ⟨h.1.symm, by rw [← h.1]; exact h.2⟩⟩
     ⟨fun h => ⟨h.1.symm, by rw [← h.1]; exact h.2⟩, fun h => ⟨h.1.symm, by rw [← h.1]; exact h.2⟩⟩
 
-/-- **[P4.h13.n8]** The residue term [GE.E27r] for one struck pair. -/
 open Classical in
+/-- **[P4.h13.n8]** The residue term [GE.E27r] for one struck pair. -/
 theorem struckCt_single {t : Term Γ} {c u : Fin Γ.g.nH} (h : struckLines t = [(c, u)]) :
     struckCt t = if strCond Γ c u then some (t.withRes (struckRes Γ c u)) else none := by
   have key : ∀ v : Fin Γ.g.nV, (match Γ.g.kind v with | .ctQuark _ _ => true | _ => false) = true ↔ ∃ g j, Γ.g.kind v = .ctQuark g j := by
