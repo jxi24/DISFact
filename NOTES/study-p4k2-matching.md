@@ -148,6 +148,10 @@ Lemmas: b1 `limUnder (f ∘ (·/r)) = limUnder f` for `r > 0` (no existence need
 b3 with (a): two-variable pole limit, 400 lines (extend `WilsonPole.lean`); with (b): nothing. b4 relabelling, 300 lines. 3–5 runs with (a), 2–3 with (b). Independent of c3 and h12.a.
 Colour [D]: both chains give `T^{a₂}T^{a₁}` in the same order; the antiquark sign `(−1)` per `eikonalG` [GE.E9e] was read, not run.
 
+**Status (2026-12-28), `scripts/study_wilson2.py`:** the integrands match for LL, LR and RR, quark and antiquark, both gluon orders, colour included (3e-16).
+Graphs where two target gluons meet in a `ggg` vertex have no region term of their own and no PDF partner: on both sides [G.20c] excludes them (60 DIS and 48 PDF graphs, none kept),
+because the vertex is a correction on one target leg and belongs to `T.amp` (Q-TLEG). Nothing has to cancel. Option (a) as implemented (B134) controls the corner but not the pole lines: B161.
+
 ## 6. P4.h10.c: PDF graphs at k = 2 [S3]
 
 Per quark flavour, up to labels; the antiquark operator has the same counts (45, 18). The gluon operator (77 graphs) is out of scope.
