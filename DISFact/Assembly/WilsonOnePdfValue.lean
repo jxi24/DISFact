@@ -16,6 +16,73 @@ open Complex MeasureTheory Set Filter Topology _root_.DISFact.DR _root_.DISFact.
   _root_.DISFact.GE _root_.DISFact.CtGraphs _root_.DISFact.RegionReal CutGraph
 
 variable {nf : ℕ} {f : Fin nf} {a s : Bool}
+/-! ### One free hard loop and one pinned loop -/
+
+section Generic
+
+variable {Γ : CutGraph nf}
+
+/-- **[P4.h12.a3.v.g1]** The value [GE.E29] of a term without cut lines and with two loops: both minus components by Lebesgue. -/
+theorem termEvalDAt_two_free (t : Term Γ) (hh : t.hardPlus = none) (hc : cutReps (Γ := Γ) = []) {w u : Fin Γ.g.loops} (ne : w ≠ u)
+    (all : ∀ i, i = w ∨ i = u) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) {G : ℝ × ℝ → ℂ}
+    (hG : Integrable G) (hpre : ∀ L : FullLoop Γ, L w = ⟨(ℓ w).1, (L w).minus, (ℓ w).2⟩ → L u = ⟨(ℓ u).1, (L u).minus, (ℓ u).2⟩ →
+      preIntegrandD t ⟨dir, L, lsq, true⟩ η (4 - 2 * ε) = G ((L w).minus, (L u).minus)) :
+    termEvalDAt t true dir lsq ℓ η ε = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (2 * Real.pi : ℂ) ^ (2 * ε) *
+      ∫ m : ℝ, ∫ τ : ℝ, G (m, τ) := by
+  have hs : solveLoops t = [] := solveLoops_of_noCut t hc
+  have hcl : ∀ j, cutLoop t j = false := fun j => by simp [cutLoop, hs]
+  have hL : ∀ (m : FreeLoop t → ℝ) (j : Fin Γ.g.loops), assembleD t dir lsq ℓ m j = ⟨(ℓ j).1, m ⟨j, hcl j⟩, (ℓ j).2⟩ := fun m j => by
+    unfold assembleD
+    rw [dif_neg (by rw [hcl j]; exact Bool.false_ne_true)]
+  have hfun : (fun m : FreeLoop t → ℝ => ((hardMap t dir lsq ℓ m).2 : ℂ) *
+      preIntegrandD t ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, true⟩ η (4 - 2 * ε)) = fun m => G (m ⟨w, hcl w⟩, m ⟨u, hcl u⟩) := by
+    funext m
+    rw [hardMap_of_none t hh]
+    dsimp only
+    rw [ofReal_one, one_mul, hpre _ (by rw [hL]) (by rw [hL]), hL, hL]
+  obtain ⟨h1, h2⟩ := integral_two_coords (ι := FreeLoop t) (w := ⟨w, hcl w⟩) (u := ⟨u, hcl u⟩) (fun x => ne (congrArg Subtype.val x))
+    (fun i => (all i.1).imp (fun x => Subtype.ext x) fun x => Subtype.ext x) hG
+  rw [termEvalDAt_of_integrable t true _ _ ℓ η ε (by rw [hfun]; exact h1), hfun, h2, cutJac_orderOneWilson t ℓ hc]
+  simp only [if_true, ofReal_one, mul_one]
+
+/-- **[P4.h12.a3.v.g2]** The value [GE.E29d] with two breakpoints. -/
+theorem hardValueOne_two_bps (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → ℤ)
+    (bf : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) (hp : pinPlus t j = none) (hh : t.hardPlus = none) {lo X : ℝ}
+    (hb : breakpoints t j (withHard j bf 0 0) = [lo, lo + X]) :
+    hardValueOne D t j c bf η ε = endpointRegAny (fun x => hardPlusIntegrand D t j c bf η ε (lo + x)) X := by
+  rw [hardValueOne_of_none _ _ _ _ _ _ _ hp hh]
+  unfold hardValue
+  rw [hb]
+  simp only [List.tail_cons, List.zip_cons_cons, List.zip_nil_right, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    add_zero, add_sub_cancel_left]
+  rfl
+
+/-- **[P4.h12.a3.v.g3]** The outer integral over the pinned loop. -/
+theorem integral_outer_pinned (t : Term Γ) {w u : Fin Γ.g.loops} (ne : w ≠ u) (all : ∀ i, i = w ∨ i = u) {X : ℝ}
+    (hp : pinPlus t w = some X) (F : ({k // k ≠ u} → LF.Momentum) → ℂ) :
+    ∫ bf, F bf ∂pinMeasure (fun k : {k // k ≠ u} => pinPlus t k.1) = ∫ v : EuclideanSpace ℝ (Fin 2), F fun _ => (X, v) := by
+  letI : Unique {k : Fin Γ.g.loops // k ≠ u} := ⟨⟨⟨w, ne⟩⟩, fun i => Subtype.ext ((all i.1).resolve_right i.2)⟩
+  have hun : ∀ bf : {k : Fin Γ.g.loops // k ≠ u} → LF.Momentum, bf = fun _ => bf default := fun bf =>
+    funext fun i => by rw [Unique.eq_default i]
+  refine (integral_congr_ae (.of_forall fun bf => congrArg F (hun bf))).trans ?_
+  exact integral_pin_one (pin := fun k : {k // k ≠ u} => pinPlus t k.1) hp fun p => F fun _ => p
+
+/-- **[P4.h12.a3.v.d3]** The loop momenta at which [GE.E29b] reads the plus components. -/
+def bpLoops (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) : FullLoop Γ := fun k => if k = u then ⟨0, 0, 0⟩ else ⟨(ℓ k).1, 0, (ℓ k).2⟩
+
+/-- **[P4.h12.a3.v.g4]** Two breakpoints from the lines. -/
+theorem breakpoints_eq_two (t : Term Γ) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) {lo hi : ℝ} (hlt : lo < hi)
+    (h : ∀ v : ℝ, (∃ y, plusCoeff t u y ≠ 0 ∧ -(t.factorTerm.propMom y (bpLoops u ℓ)).plus / plusCoeff t u y = v) ↔ v = lo ∨ v = hi) :
+    breakpoints t u ℓ = [lo, hi] := by
+  unfold breakpoints
+  refine breakpoints_two hlt fun v => Iff.trans ?_ (h v)
+  rw [List.mem_map]
+  refine exists_congr fun y => and_congr ?_ Iff.rfl
+  rw [List.mem_filter, bne_iff_ne]
+  exact and_iff_right (List.mem_finRange y)
+
+end Generic
+
 variable {σV : Equiv.Perm (Fin (vG a f s).g.nV)} {σH : Equiv.Perm (Fin (vG a f s).g.nH)}
 
 /-- **[P4.h12.a3.v.h1]** No cut line besides the Wilson line, on a labelling. -/
@@ -27,59 +94,68 @@ theorem vG_cutReps_relabel : cutReps (Γ := (vG a f s).relabel σV σH) = [] := 
 /-- **[P4.h12.a3.v.d1]** The lower breakpoint of the gluon loop. -/
 noncomputable def loBp (b e : ℤ) (X : ℝ) : ℝ := if b = 1 then -(e * X) else -((1 - e) * X)
 
+/-- **[P4.h12.a3.v.h2a]** The two cases of the lower breakpoint. -/
+theorem loBp_cases (e : ℤ) (X : ℝ) : loBp 1 e X = -(e * X) ∧ loBp (-1) e X = -((1 - e) * X) :=
+  ⟨if_pos rfl, if_neg (by decide)⟩
+
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h12.a3.v.h2]** The breakpoints [GE.E29b] of the gluon loop are `X` apart. -/
 theorem breakpoints_vG (K : Kin nf) (R' : MomentumRouting ((vG a f s).relabel σV σH)) {w u : Fin (vG a f s).g.loops} {b e : ℤ}
     (h : VRoute R'.unrelabel w u b e) {X : ℝ} (hX : 0 < X) (ℓ : LoopMomenta ((vG a f s).relabel σV σH)) (hw : (ℓ w).1 = X) :
     breakpoints (Term.base K R') u ℓ = [loBp b e X, loBp b e X + X] := by
   have hP : ∀ (x : Fin 12) (L : FullLoop (vG a f s)), ((Term.base K R').propMom (σH x) L).plus =
-      wα x * (L w).plus + wβ s x * (e * (L w).plus + b * (L u).plus) := fun x L => by
-    rw [propMom_base_unrelabel K R' x L, propMom_base_eq, h.lineMom]
+      wα x * (L w).plus + wβ s x * (e * (L w).plus + b * (L u).plus) := fun x L =>
+    (congrArg LC.plus ((propMom_base_unrelabel K R' x L).trans (propMom_base_eq K R'.unrelabel x L))).trans
+      (congrArg LC.plus (h.lineMom K.q L x))
   have hC : ∀ x : Fin 12, plusCoeff (Term.base K R') u (σH x) = wβ s x * b := fun x => by
     unfold plusCoeff
-    refine (congrArg₂ (· - ·) (hP x _) (hP x _)).trans ?_
+    refine (congrArg₂ (· - ·) (hP x (fun k : Fin (vG a f s).g.loops => if k = u then ⟨1, 0, 0⟩ else ⟨0, 0, 0⟩))
+      (hP x fun _ => ⟨0, 0, 0⟩)).trans ?_
     simp [h.ne]
   have ht : ∀ x : Fin 12, (wα x = 1 ∧ wβ s x = 0) ∨ (wα x = -1 ∧ wβ s x = 0) ∨ (wα x = 0 ∧ wβ s x = 1) ∨
       (wα x = 0 ∧ wβ s x = -1) ∨ (wα x = 1 ∧ wβ s x = -1) ∨ (wα x = -1 ∧ wβ s x = 1) := by cases s <;> decide
-  unfold breakpoints
-  refine breakpoints_two (by linarith) fun v => ?_
-  rw [List.mem_map]
-  have hV : ∀ x : Fin 12, -((Term.base K R').factorTerm.propMom (σH x) (fun k => if k = u then ⟨0, 0, 0⟩ else
-      ⟨(ℓ k).1, 0, (ℓ k).2⟩)).plus / plusCoeff (Term.base K R') u (σH x) = -((wα x + wβ s x * e) * X) / (wβ s x * b) := fun x => by
+  let L0 : FullLoop (vG a f s) := bpLoops (Γ := vG a f s) u ℓ
+  have L0w : (L0 w).plus = X := (congrArg LC.plus (if_neg h.ne)).trans hw
+  have L0u : (L0 u).plus = 0 := congrArg LC.plus (if_pos rfl)
+  have hV : ∀ x : Fin 12, -((Term.base K R').factorTerm.propMom (σH x) L0).plus / plusCoeff (Term.base K R') u (σH x) =
+      -((wα x + wβ s x * e) * X) / (wβ s x * b) := fun x => by
     rw [hC, Term.factorTerm_base]
     refine congrArg (fun z : ℝ => -z / _) ((hP x _).trans ?_)
-    simp only [h.ne, if_true, if_false, hw]
+    rw [L0w, L0u]
     ring
+  refine breakpoints_eq_two (Term.base K R') u ℓ (by linarith) fun v => ?_
   constructor
-  · rintro ⟨y, hy, rfl⟩
+  · rintro ⟨y, h0, rfl⟩
     obtain ⟨x, rfl⟩ := σH.surjective y
-    have h0 := (List.mem_filter.1 hy).2
-    rw [bne_iff_ne, hC] at h0
-    refine (?_ : _ ∨ _)
-    rw [hV x]
-    rcases ht x with ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩ <;> rw [p, q] at * <;>
-      rcases h.hb with hb | hb <;> subst hb <;> simp [loBp] at h0 ⊢ <;>
-      first | (left; ring) | (right; ring)
+    have h0' : (wβ s x * b : ℝ) ≠ 0 := fun z => h0 ((hC x).trans z)
+    have hG : -((wα x + wβ s x * e) * X) / (wβ s x * b) = loBp b e X ∨
+        -((wα x + wβ s x * e) * X) / (wβ s x * b) = loBp b e X + X := by
+      rcases ht x with ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩ <;> rw [q] at h0' <;> rw [p, q] <;>
+        rcases h.hb with hb | hb <;> rw [hb] at h0' ⊢ <;>
+        first
+          | (exfalso; apply h0'; norm_num; done)
+          | (left; simp only [loBp_cases]; rw [div_eq_iff (by norm_num)]; push_cast; ring1)
+          | (right; simp only [loBp_cases]; rw [div_eq_iff (by norm_num)]; push_cast; ring1)
+    exact hG.imp (hV x).trans (hV x).trans
   · intro hv
     have g1 : wα (gl s) = 0 ∧ wβ s (gl s) = 1 := by cases s <;> exact ⟨rfl, rfl⟩
     have g2 : wα (ql s) = 1 ∧ wβ s (ql s) = -1 := by cases s <;> exact ⟨rfl, rfl⟩
     have hb0 : (b : ℝ) ≠ 0 := by rcases h.hb with z | z <;> rw [z] <;> norm_num
     have mem : ∀ x : Fin 12, wβ s x = 1 ∨ wβ s x = -1 → -((wα x + wβ s x * e) * X) / (wβ s x * b) = v →
-        ∃ y, y ∈ (List.finRange ((vG a f s).relabel σV σH).g.nH).filter (fun h => plusCoeff (Term.base K R') u h != 0) ∧
-          -((Term.base K R').factorTerm.propMom y (fun k => if k = u then ⟨0, 0, 0⟩ else
-            ⟨(ℓ k).1, 0, (ℓ k).2⟩)).plus / plusCoeff (Term.base K R') u y = v := fun x hx hxv => by
-      refine ⟨σH x, List.mem_filter.2 ⟨List.mem_finRange _, ?_⟩, (hV x).trans hxv⟩
-      rw [bne_iff_ne, hC]
-      rcases hx with z | z <;> rw [z] <;> simp [hb0] <;> (rcases h.hb with z | z <;> rw [z] <;> decide)
+        ∃ y, plusCoeff (Term.base K R') u y ≠ 0 ∧
+          -((Term.base K R').factorTerm.propMom y L0).plus / plusCoeff (Term.base K R') u y = v := fun x hx hxv => by
+      refine ⟨σH x, ?_, (hV x).trans hxv⟩
+      rw [hC]
+      rcases hx with z | z <;> rw [z] <;> simpa using hb0
     rcases h.hb with hb | hb <;> rcases hv with rfl | rfl
     · refine mem (gl s) (.inl g1.2) ?_
-      rw [g1.1, g1.2, hb]; simp [loBp]
+      rw [g1.1, g1.2, hb]; simp only [loBp_cases]; rw [div_eq_iff (by norm_num)]; push_cast; ring1
     · refine mem (ql s) (.inr g2.2) ?_
-      rw [g2.1, g2.2, hb]; simp [loBp]; ring
+      rw [g2.1, g2.2, hb]; simp only [loBp_cases]; rw [div_eq_iff (by norm_num)]; push_cast; ring1
     · refine mem (ql s) (.inr g2.2) ?_
-      rw [g2.1, g2.2, hb]; simp [loBp]; ring
+      rw [g2.1, g2.2, hb]; simp only [loBp_cases]; rw [div_eq_iff (by norm_num)]; push_cast; ring1
     · refine mem (gl s) (.inl g1.2) ?_
-      rw [g1.1, g1.2, hb]; simp [loBp]; ring
+      rw [g1.1, g1.2, hb]; simp only [loBp_cases]; rw [div_eq_iff (by norm_num)]; push_cast; ring1
 
 /-- **[P4.h12.a3.v.d2]** The transport of the pre-integrand along a labelling, for one kinematics. -/
 def Transports (K : Kin nf) (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) : Prop :=
@@ -99,45 +175,28 @@ theorem hardIntegrand_vG (K : Kin nf) {ξ : ℝ} (hK : K.pdf = some (ladderParto
       ∫ m : ℝ, ∫ t : ℝ, virKer s X η η (fun k => loopNorm ε * virFac * (X : ℂ)⁻¹ * legDens (flowDensity (!a) K.T f) X k) y m kT t
         ((e : ℝ) • kT + (b : ℝ) • v) ρ := by
   have hbb : (b : ℝ) * b = 1 := by rcases h.hb with z | z <;> rw [z] <;> norm_num
-  set t := Term.base K R' with ht
-  set ℓ : LoopMomenta ((vG a f s).relabel σV σH) := withHard u bf lp v with hℓ
-  have lw : ℓ w = (X, kT) := (dite_eq_right h.ne).trans hbf
-  have lu : ℓ u = (lp, v) := dite_eq_left rfl
-  have hs : solveLoops t = [] := solveLoops_of_noCut t vG_cutReps_relabel
-  have hcl : ∀ j, cutLoop t j = false := fun j => by simp [cutLoop, hs]
   set dn := legDens (flowDensity (!a) K.T f) X with hdn
   let G : ℝ × ℝ → ℂ := fun z => virFac * virKer s X η η dn y z.1 kT (X * (e * z.1 + b * z.2)) ((e : ℝ) • kT + (b : ℝ) • v) ρ
   have hG : Integrable G := (integrable_virKer_two (s := s) (η' := η) hB hX hη h0 h1 kT _ ρ hbb e).const_mul virFac
-  have hfun : (fun m : FreeLoop t → ℝ => ((hardMap t (Pi.single u 1) (-ρ ^ 2) ℓ m).2 : ℂ) *
-      preIntegrandD t ⟨Pi.single u 1, (hardMap t (Pi.single u 1) (-ρ ^ 2) ℓ m).1, -ρ ^ 2, true⟩ η (4 - 2 * ε)) =
-      fun m => G (m ⟨w, hcl w⟩, m ⟨u, hcl u⟩) := by
-    funext m
-    rw [hardMap_of_none t rfl]
-    dsimp only
-    rw [ofReal_one, one_mul]
-    refine (htr R' _ rfl η _).trans ?_
-    have Lw : assembleD t (Pi.single u 1) (-ρ ^ 2) ℓ m w = ⟨X, m ⟨w, hcl w⟩, kT⟩ := by
-      unfold assembleD
-      rw [dif_neg (by rw [hcl w]; exact Bool.false_ne_true), lw]
-    have Lu : assembleD t (Pi.single u 1) (-ρ ^ 2) ℓ m u = ⟨lp, m ⟨u, hcl u⟩, v⟩ := by
-      unfold assembleD
-      rw [dif_neg (by rw [hcl u]; exact Bool.false_ne_true), lu]
-    have hp := h.pre hF K hK hg (assembleD t (Pi.single u 1) (-ρ ^ 2) ℓ m) (X := X) (y := y) (congrArg LC.plus Lw)
-      ((congrArg (fun z : LC => e * X + b * z.plus) Lu).trans hy) ρ η (4 - 2 * ε)
-    refine hp.trans ?_
-    rw [Lw, Lu]
-  have hint : ∫ m : FreeLoop t → ℝ, G (m ⟨w, hcl w⟩, m ⟨u, hcl u⟩) = ∫ m : ℝ, ∫ τ : ℝ, G (m, τ) ∧
-      Integrable fun m : FreeLoop t → ℝ => G (m ⟨w, hcl w⟩, m ⟨u, hcl u⟩) := by
-    have := integral_two_coords (ι := FreeLoop t) (w := ⟨w, hcl w⟩) (u := ⟨u, hcl u⟩) (fun x => h.ne (congrArg Subtype.val x))
-      (fun i => (h.all i.1).imp (fun x => Subtype.ext x) fun x => Subtype.ext x) hG
-    exact ⟨this.2, this.1⟩
-  change termEvalDAt t true (Pi.single u 1) (-ρ ^ 2) ℓ η ε = _
-  rw [termEvalDAt_of_integrable t true _ _ ℓ η ε (by rw [hfun]; exact hint.2), hfun, hint.1,
-    cutJac_orderOneWilson t ℓ vG_cutReps_relabel]
+  have lw : (withHard u bf lp v : LoopMomenta (vG a f s)) w = (X, kT) := (dif_neg h.ne).trans hbf
+  have lu : (withHard u bf lp v : LoopMomenta (vG a f s)) u = (lp, v) := dif_pos rfl
+  have hpre : ∀ L : FullLoop (vG a f s), L w = ⟨X, (L w).minus, kT⟩ → L u = ⟨lp, (L u).minus, v⟩ →
+      preIntegrandD (Term.base K R'.unrelabel) ⟨Pi.single u 1, L, -ρ ^ 2, true⟩ η (4 - 2 * ε) = G ((L w).minus, (L u).minus) := by
+    intro L Lw Lu
+    have h2 : (L u).plus = lp := congrArg LC.plus Lu
+    have h3 : (L w).perp = kT := congrArg LC.perp Lw
+    have h4 : (L u).perp = v := congrArg LC.perp Lu
+    refine (h.pre hF K hK hg L (X := X) (y := y) (congrArg LC.plus Lw) (by rw [h2]; exact hy) ρ η (4 - 2 * ε)).trans ?_
+    rw [h3, h4]
+  have hT := termEvalDAt_two_free (Term.base K R') rfl vG_cutReps_relabel (w := w) (u := u) h.ne h.all (Pi.single u 1) (-ρ ^ 2)
+    (withHard u bf lp v) η ε hG (fun L Lw Lu => (htr R' _ rfl η _).trans (hpre L
+      (Lw.trans (congrArg (fun z : LF.Momentum => (⟨z.1, (L w).minus, z.2⟩ : LC)) lw))
+      (Lu.trans (congrArg (fun z : LF.Momentum => (⟨z.1, (L u).minus, z.2⟩ : LC)) lu))))
+  refine hT.trans ?_
   have hn : ((2 * Real.pi : ℂ) ^ (4 * ((vG a f s).relabel σV σH).g.loops))⁻¹ = ((2 * Real.pi : ℂ) ^ 8)⁻¹ := by
-    rw [show ((vG a f s).relabel σV σH).g.loops = 2 from vG_loops]
+    rw [show ((vG a f s).relabel σV σH).g.loops = 2 from vG_loops (f := f) (a := a) (s := s)]
   rw [hn]
-  simp only [if_true, ofReal_one, mul_one, virKer_const_mul]
+  simp only [virKer_const_mul]
   rw [← integral_const_mul]
   refine integral_congr_ae (.of_forall fun m => ?_)
   dsimp only [G]
@@ -158,13 +217,10 @@ theorem hardValueOne_vG (K : Kin nf) {ξ : ℝ} (hK : K.pdf = some (ladderParton
         (fun k => loopNorm ε * virFac * (X : ℂ)⁻¹ * legDens (flowDensity (!a) K.T f) X k) y (m, kT)) 1 := by
   have hε0 : ε ≠ 0 := fun e => by simp [e] at hre
   have hbb : (b : ℝ) * b = 1 := by rcases h.hb with z | z <;> rw [z] <;> norm_num
-  rw [hardValueOne_of_none _ _ _ _ _ _ _ ((congrFun (pinPlus_unrelabel K R') u).trans (h.pin K hK).2) rfl]
-  unfold hardValue
-  have hbp := breakpoints_vG K R' h hX (withHard u bf 0 0) (congrArg Prod.fst ((dite_eq_right h.ne).trans hbf))
-  rw [hbp]
-  simp only [List.tail_cons, List.zip_cons_cons, List.zip_nil_right, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-    add_zero, add_sub_cancel_left]
-  unfold endpointDR
+  have lw : (withHard u bf 0 0 : LoopMomenta (vG a f s)) w = (X, kT) := (dif_neg h.ne).trans hbf
+  refine (hardValueOne_two_bps radialDimReg (Term.base K R') u (Pi.single u 1) bf η ε
+    ((congrFun (pinPlus_unrelabel K R') u).trans (h.pin K hK).2) rfl
+    (breakpoints_vG K R' h hX (withHard u bf 0 0) (congrArg Prod.fst lw))).trans ?_
   let Y : ℝ → ℝ := fun x => (e * X + b * (loBp b e X + x)) / X
   have hY : (∀ x, Y x = x / X) ∨ ∀ x, Y x = 1 - x / X := by
     rcases h.hb with z | z
@@ -220,15 +276,8 @@ theorem pdfGraphValue_vG_of_transport {th : QCDTheory} {f : Fin th.nf} {a s : Bo
   unfold virValue
   refine congrArg _ ((limCont_vir s hX hB (κ := 1) one_pos hs (w₀ := 1) (C := virConst) (fun ε' hre hε' η hη _ => ?_) hε).trans
     (one_mul _))
-  letI : Unique {i : Fin (vG a f s).g.loops // i ≠ u} :=
-    ⟨⟨⟨w, h.ne⟩⟩, fun i => Subtype.ext ((h.all i.1).resolve_right i.2)⟩
-  have hun : ∀ bf : {i : Fin (vG a f s).g.loops // i ≠ u} → LF.Momentum, bf = fun _ => bf default := fun bf =>
-    funext fun i => by rw [Unique.eq_default i]
-  have hp : (fun i : {i : Fin (vG a f s).g.loops // i ≠ u} => pinPlus (Term.base K R') i.1) default = some (ξ * T.Pplus) :=
-    (congrFun (pinPlus_unrelabel K R') w).trans (h.pin K hK).1
-  refine Eq.trans (integral_congr_ae (.of_forall fun bf => congrArg (fun z => hardValueOne radialDimReg (Term.base K R') u
-    (Pi.single u 1) z η ε') (hun bf))) ?_
-  refine (integral_pin_one hp fun p => hardValueOne radialDimReg (Term.base K R') u (Pi.single u 1) (fun _ => p) η ε').trans ?_
+  refine (integral_outer_pinned (Term.base K R') (w := w) (u := u) h.ne h.all
+    ((congrFun (pinPlus_unrelabel K R') w).trans (h.pin K hK).1) _).trans ?_
   refine Eq.trans (integral_congr_ae (.of_forall fun kT => hardValueOne_vG K hK hg hF (htr K hK hg) R' h hX hB _ rfl hη hre hε')) ?_
   rw [integral_const_mul, integral_endpoint_virPhi hX hη (hB.const_mul _) one_pos hre hε', ← integral_const_mul, one_mul,
     ← integral_const_mul]

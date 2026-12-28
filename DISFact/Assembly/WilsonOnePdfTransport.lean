@@ -60,7 +60,7 @@ theorem gluonTermsD_base (K : Kin nf) (hg : K.gaugeParam = 1) (R : MomentumRouti
     have hg' : (Term.base K R).kin.gaugeParam = 1 := hg
     rw [glCoeff, if_neg hc]
     simp only [gluonTermsD, hc, g, hg']
-    simp
+    try simp
 
 /-- **[P4.h12.a.u.h4]** The PDF matrix [GE.E32f] of a base term with one gluon line: one label term. -/
 theorem pdfMatD_base_one (K : Kin nf) (hg : K.gaugeParam = 1) (R : MomentumRouting Γ) {r : Fin Γ.g.nH}
@@ -88,7 +88,6 @@ theorem glCoeff_relabel (K : Kin nf) (R : MomentumRouting (Γ.relabel σV σH)) 
     have h2 := ltCoeff_base_unrelabel K R H.dir x
     simp only [sqD]
     rw [h1, h2]
-    rfl
   have key : ∀ x, glCoeff (Term.base K R) H η (σH x) = glCoeff (Term.base K R.unrelabel) H.unrelabel η x := fun x => by
     unfold glCoeff
     rw [q x]
@@ -140,7 +139,10 @@ theorem pdfMatD_xG_relabel (K : Kin nf) (hgp : K.gaugeParam = 1) (R : MomentumRo
   have q8 : ((xG a f m s).relabel σV σH).g.pair (σH (8 : Fin 12)) = σH (11 : Fin 12) := (relP _).trans (congrArg σH p8)
   have q11 : ((xG a f m s).relabel σV σH).g.pair (σH (11 : Fin 12)) = σH (8 : Fin 12) := (relP _).trans (congrArg σH p11)
   have hco : glCoeff (Term.base K R) H η r' = glCoeff (Term.base K R.unrelabel) H.unrelabel η (8 : Fin 12) :=
-    glCoeff_relabel K R H η hr' (by cases a <;> cases m <;> cases s <;> decide) (by cases a <;> cases m <;> cases s <;> rfl)
+    glCoeff_relabel K R H η hr' (by
+      intro h0
+      cases a <;> cases m <;> cases s <;> first | rfl | exact Bool.noConfusion (show true = false from h0))
+      (by cases a <;> cases m <;> cases s <;> rfl)
   rw [p8] at hr'
   obtain ⟨f3, f4⟩ := xG_gluon (a := a) (f := f) (m := m) (s := s)
   have F : ∀ (v : Fin 5) (x : Fin 12), findField (xG a f m s) v .gluon 0 = some x →

@@ -39,7 +39,7 @@ theorem field_wilsonA (h : Fin 12) :
     (Tri f ((wilsonA f p hp sx sy).g.field h) ∨ (wilsonA f p hp sx sy).g.field h = .gluon) ∧
       (h ≠ 8 → h ≠ 11 → Tri f ((wilsonA f p hp sx sy).g.field h)) ∧
       ((wilsonA f p hp sx sy).g.field h = .gluon → h = 8 ∨ h = 11) := by
-  fin_cases h <;> simp [Tri]
+  fin_cases h <;> simp [Tri, FieldKind.dual]
 
 set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.a.v7]** The colour factors of the vertices of `wilsonA`, with the Wilson generator in quark-flow order. -/
@@ -54,16 +54,16 @@ theorem vertexColor_wilsonA (t : Term (wilsonA f p hp sx sy))
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simp [vertexColor]
   · refine Eq.trans (b := if colAt σ (3 : Fin 12) = colAt σ (2 : Fin 12) then 1 else 0) ?_ (if_congr eq_comm rfl rfl)
-    simp (config := {decide := true}) only [vertexColor, isPdfOp, findField, hList, List.finRange_succ]
-    simp (config := {decide := true})
+    simp (config := {decide := true}) only [vertexColor, isPdfOp, findField, hList, List.finRange_succ, FieldKind.dual]
+    simp (config := {decide := true}) [FieldKind.dual]
     rfl
   · refine Eq.trans (b := if colAt σ (5 : Fin 12) = colAt σ (4 : Fin 12) then 1 else 0) ?_ (if_congr eq_comm rfl rfl)
-    simp (config := {decide := true}) only [vertexColor, isPdfOp, findField, hList, List.finRange_succ]
-    simp (config := {decide := true})
+    simp (config := {decide := true}) only [vertexColor, isPdfOp, findField, hList, List.finRange_succ, FieldKind.dual]
+    simp (config := {decide := true}) [FieldKind.dual]
     rfl
   · have h1 : vertexColor t σ (3 : Fin 5) = eikonalVertexColor (Γ := wilsonA f p hp sx sy) σ 6 7 8 := by
-      simp (config := {decide := true}) only [vertexColor, isPdfOp, findField, hList, List.finRange_succ]
-      simp (config := {decide := true})
+      simp (config := {decide := true}) only [vertexColor, isPdfOp, findField, hList, List.finRange_succ, FieldKind.dual]
+      simp (config := {decide := true}) [FieldKind.dual]
     rw [h1]
     unfold eikonalVertexColor
     rw [hsl]
@@ -71,8 +71,8 @@ theorem vertexColor_wilsonA (t : Term (wilsonA f p hp sx sy))
     refine (congrArg (fun b : Bool => (if b = true then (-1 : ℂ) else 1) * _) han).trans ?_
     exact neg_one_mul _
   · simp (config := {decide := true}) only [vertexColor, isPdfOp, findField, hList,
-      List.finRange_succ, slotHE, Model.SM.slotKinds, Model.SM.lineRule, slotField, id]
-    simp (config := {decide := true})
+      List.finRange_succ, slotHE, Model.SM.slotKinds, Model.SM.lineRule, slotField, id, FieldKind.dual]
+    simp (config := {decide := true}) [FieldKind.dual]
     rfl
 
 /-- **[P4.h12.a.v.d5]** Labels of the assignment with target spins `s`, `r`, line colours by the classes `lab` and gluon
@@ -236,7 +236,7 @@ theorem colourSum_wilsonA (t : Term (wilsonA f p hp sx sy)) (lab : Fin 12 → Fi
         fin_cases h
         · exact absurd rfl hh
         · exact absurd rfl hh
-        all_goals simp
+        all_goals simp [FieldKind.dual]
       rw [ite_eq_left hs, hval]
       have e0 := colE x (0 : Fin 12) (by decide) (by decide)
       have e1 := colE x (1 : Fin 12) (by decide) (by decide)
@@ -294,7 +294,7 @@ theorem sum_target_wilsonA (hs0 : (wilsonA f p hp sx sy).side ((wilsonA f p hp s
           (spin4 (.quark f) (σ (1 : Fin 12)).1)) = c * (-(4 / 3) * t.kin.T.treeAntiquarkDensity f m) := by
   have he : targetFactorEdges t (0 : Fin 5) = [(0 : Fin 12), (1 : Fin 12)] := by
     have hl : hList (wilsonA f p hp sx sy) (0 : Fin 5) = [(0 : Fin 12), (1 : Fin 12)] := by
-      simp (config := {decide := true}) [hList, List.finRange_succ]
+      simp (config := {decide := true}) [hList, List.finRange_succ, FieldKind.dual]
     have a0 : (wilsonA f p hp sx sy).side ((wilsonA f p hp sx sy).g.vtx ((wilsonA f p hp sx sy).g.pair (0 : Fin 12))) =
         true := hs0
     have a1 : (wilsonA f p hp sx sy).side ((wilsonA f p hp sx sy).g.vtx ((wilsonA f p hp sx sy).g.pair (1 : Fin 12))) =
@@ -370,28 +370,44 @@ variable {f : Fin nf} {m s : Bool}
 def ae (m : Bool) : Fin 12 := bif m then 2 else 9
 
 set_option maxHeartbeats 1600000 in
+/-- **[P4.h12.a.v.h1a]** The quark-gluon vertex of the antiquark graphs, free pairing. -/
+theorem vertex_wilsonA {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool} (t : Term (wilsonA f p hp sx sy))
+    (H : HardSplit (wilsonA f p hp sx sy)) (pm : PhotonMode) (p8 : p 8 = 11) (p11 : p 11 = 8) (c : ℂ) :
+    vertexLineD t pm [((8 : Fin 12), (c, .label, .label))] (4 : Fin 5) ++ ctVertexLineD t H pm (9 : Fin 12) =
+      [(Chain.sideConj sy (I * (4 * Real.pi : ℝ)), [.vec (cvec wilsonDir)])] := by
+  have hf : findField (wilsonA f p hp sx sy) (4 : Fin 5) .gluon 0 = some (11 : Fin 12) := by
+    simp (config := {decide := true}) [findField, hList, List.finRange_succ, FieldKind.dual]
+  simp (config := {decide := true}) [vertexLineD, ctVertexLineD, hf, p8, p11, Model.SM.lineRule, fsmul]
+  refine Eq.trans (b := Chain.sideConj sy (I * ((4 * Real.pi : ℝ) : ℂ))) rfl ?_
+  push_cast
+  rfl
+
+/-- **[P4.h12.a.v.h2a]** The Wilson vertex of the antiquark graphs, free pairing. -/
+theorem eikVertex_wilsonA {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool} (p8 : p 8 = 11) (c : ℂ) :
+    (((List.finRange (wilsonA f p hp sx sy).g.nV).filter fun v => (wilsonA f p hp sx sy).g.kind v == .eikonalG).map
+      (eikVertexD [((8 : Fin 12), (c, .label, .label))])).prod = Chain.sideConj sx (I * (4 * Real.pi : ℝ)) := by
+  have hE : ((List.finRange (wilsonA f p hp sx sy).g.nV).filter fun v => (wilsonA f p hp sx sy).g.kind v == .eikonalG) =
+      [(3 : Fin 5)] := by simp (config := {decide := true}) [List.finRange_succ]
+  have hf : findField (wilsonA f p hp sx sy) (3 : Fin 5) .gluon 0 = some (8 : Fin 12) := by
+    simp (config := {decide := true}) [findField, hList, List.finRange_succ, FieldKind.dual]
+  rw [hE]
+  simp (config := {decide := true}) [eikVertexD, hf, p8]
+
 /-- **[P4.h12.a.v.h1]** The quark-gluon vertex of the antiquark graphs. -/
 theorem vertex_xA (t : Term (xG true f m s)) (H : HardSplit (xG true f m s)) (pm : PhotonMode) (c : ℂ) :
     vertexLineD t pm [((8 : Fin 12), (c, .label, .label))] (4 : Fin 5) ++ ctVertexLineD t H pm (9 : Fin 12) =
       [(Chain.sideConj m (I * (4 * Real.pi : ℝ)), [.vec (cvec wilsonDir)])] := by
-  have hf := (xG_gluon (a := true) (f := f) (m := m) (s := s)).2
-  have p8 : (xG true f m s).g.pair (8 : Fin 12) = (11 : Fin 12) := by cases m <;> rfl
-  have p11 : (xG true f m s).g.pair (11 : Fin 12) = (8 : Fin 12) := by cases m <;> rfl
-  simp (config := {decide := true}) [vertexLineD, ctVertexLineD, hf, p8, p11, Model.SM.lineRule, fsmul]
-  refine Eq.trans (b := Chain.sideConj m (I * ((4 * Real.pi : ℝ) : ℂ))) rfl ?_
-  push_cast
-  rfl
+  cases m
+  · exact vertex_wilsonA (p := ![2, 10, 0, 6, 9, 7, 3, 5, 11, 4, 1, 8]) (hp := by decide) (sx := s) (sy := false) t H pm rfl rfl c
+  · exact vertex_wilsonA (p := ![9, 4, 10, 6, 1, 7, 3, 5, 11, 0, 2, 8]) (hp := by decide) (sx := s) (sy := true) t H pm rfl rfl c
 
 /-- **[P4.h12.a.v.h2]** The Wilson vertex of the antiquark graphs. -/
 theorem eikVertex_xA (c : ℂ) :
     (((List.finRange (xG true f m s).g.nV).filter fun v => (xG true f m s).g.kind v == .eikonalG).map
       (eikVertexD [((8 : Fin 12), (c, .label, .label))])).prod = Chain.sideConj s (I * (4 * Real.pi : ℝ)) := by
-  have hE : ((List.finRange (xG true f m s).g.nV).filter fun v => (xG true f m s).g.kind v == .eikonalG) =
-      [(3 : Fin 5)] := by simp (config := {decide := true}) [List.finRange_succ]
-  have hf := (xG_gluon (a := true) (f := f) (m := m) (s := s)).1
-  have p8 : (xG true f m s).g.pair (8 : Fin 12) = (11 : Fin 12) := by cases m <;> rfl
-  rw [hE]
-  simp (config := {decide := true}) [eikVertexD, hf, p8]
+  cases m
+  · exact eikVertex_wilsonA (f := f) (p := ![2, 10, 0, 6, 9, 7, 3, 5, 11, 4, 1, 8]) (hp := by decide) (sx := s) (sy := false) rfl c
+  · exact eikVertex_wilsonA (f := f) (p := ![9, 4, 10, 6, 1, 7, 3, 5, 11, 0, 2, 8]) (hp := by decide) (sx := s) (sy := true) rfl c
 
 set_option maxHeartbeats 3200000 in
 /-- **[P4.h12.a.v.m]** The Dirac matrix [GE.E32f] of the antiquark graphs, Feynman gauge. -/
@@ -490,14 +506,15 @@ theorem preIntegrandD_xA (K : Kin nf) {ξ : ℝ} (hK : K.pdf = some (.antiquark 
   refine h0.trans (congrArg _ (Eq.trans (Finset.sum_congr rfl fun σ _ => ?_) (sum_xA K R H.loops m0 m1 _)))
   refine congrArg₂ (· * ·) rfl ?_
   have hM := pdfMatD_xA K hg R H hx η d
-  have hM' : pdfMatD (Term.base K R) H η d ((ha true :: xa true m).map id) ((hb true :: xb true m).map id) 1 = _ :=
-    (by rw [List.map_id, List.map_id]; exact hM)
+  have hM' := (congrArg₂ (fun L₁ L₂ : List (Fin (xG true f m s).g.nH) => pdfMatD (Term.base K R) H η d L₁ L₂ 1)
+    (List.map_id (ha true :: xa true m)) (List.map_id (hb true :: xb true m))).trans hM
   have hl : ∀ e : Fin 12, e = 0 → spin4 ((xG true f m s).g.field e) (σ e).1 = spin4 (.antiquark f) (σ (0 : Fin 12)).1 := by
     rintro _ rfl; rfl
   have key2 : ∀ (A B : Matrix (Fin 4) (Fin 4) ℂ) (i i' j j' : Fin 4), A = B → i = i' → j = j' → A i j = B i' j' := by
     rintro _ _ _ _ _ _ rfl rfl rfl
     rfl
-  exact (key2 _ _ _ _ _ _ hM' (hl _ (by cases m <;> rfl)) rfl).trans (by rw [Matrix.smul_apply, smul_eq_mul])
+  exact (key2 _ _ _ _ _ _ hM' (hl _ (by cases m <;> rfl))
+    (show _ = spin4 (.quark f) (σ (1 : Fin 12)).1 from rfl)).trans (by rw [Matrix.smul_apply, smul_eq_mul]; first | rfl | simp [Matrix.smul_apply])
 
 /-- **[P4.h12.a.v.q]** The virtual antiquark graphs have the form [P4.h12.a3.p.d5]. -/
 theorem preForm_antiquark (f : Fin nf) (s : Bool) : PreForm true f s := by
@@ -511,7 +528,7 @@ theorem preForm_antiquark (f : Fin nf) (s : Bool) : PreForm true f s := by
   have e3 : glCoeff (Term.base K R) H η (8 : Fin 12) =
       Chain.sideConj s (-I) / Model.SM.feynmanDenom s (sqD (Term.base K R) H (8 : Fin 12)) η := by
     unfold glCoeff
-    exact if_neg (by cases s <;> decide)
+    exact if_neg (by cases s <;> exact Bool.false_ne_true)
   have e4 : propFac (Term.base K R) H η (ae s) = Chain.sideConj s I / Model.SM.feynmanDenom s (sqD (Term.base K R) H (ql s)) η := by
     unfold propFac
     rw [e2, show (xG true f s s).side ((xG true f s s).g.vtx (ae s)) = s by cases s <;> rfl]
