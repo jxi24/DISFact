@@ -11211,6 +11211,35 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33af | `DISFact.GE.treePdfD_eq_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The order-0 PDF is `3!·6!` times the value of the tree graph |
 | GE.E33ad | `DISFact.GE.treePdfD_quark_eq_collins` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The order-0 quark PDF is Collins's definition (6.31) at lowest order |
 | GE.E33ae | `DISFact.GE.treePdfD_antiquark_eq_collins` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The order-0 antiquark PDF is Collins's definition (6.33) at lowest order |
+| GE.E25 | `DISFact.GE.TwoLoop.ghostColor` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.E25 | `DISFact.GE.TwoLoop.quarticColor` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| N.R3 | `DISFact.GE.TwoLoop.ghostLorentz` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| N.R3 | `DISFact.GE.TwoLoop.quarticLorentz` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| N.R3 | `DISFact.GE.TwoLoop.ghost_rule` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| N.R3 | `DISFact.GE.TwoLoop.quartic_rule` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.TwoLoop.Channels` | `DISFact/Graphs/TwoLoopVertices.lean` | abbrev | def |  |
+| GE.E25 | `DISFact.GE.TwoLoop.slotColor` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.E25 | `DISFact.GE.TwoLoop.channelVertex` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.E25 | `DISFact.GE.TwoLoop.channelColorFactorD` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.E25 | `DISFact.GE.TwoLoop.channelColorFactorD_eq` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ2 | `DISFact.GE.TwoLoop.pairedGhost_zero` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.TwoLoop.sum_channels` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| N.R3 | `DISFact.GE.TwoLoop.channelLorentz` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.E25 | `DISFact.GE.TwoLoop.pair_products` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.TwoLoop.channel_recombination` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ2 | `DISFact.GE.TwoLoop.ghost_slots` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ2 | `DISFact.GE.TwoLoop.ghostTadpole_sum` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.TwoLoop.sum_channelColorFactorD_eq` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.slotAction` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.ghostColor_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.pairedColor` | `DISFact/Graphs/TwoLoopVertices.lean` | def | def |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.contracted_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.pairedColor_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.quarticColor_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.slotAction_scale` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.ghost_rule_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.weighted_quartic_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
+| GE.CZ1 | `DISFact.GE.TwoLoop.quartic_rule_inv` | `DISFact/Graphs/TwoLoopVertices.lean` | theorem | proved |  |
 | N.U1 | `DISFact.Chain.Atom` | `DISFact/Graphs/Uncross.lean` | inductive | def | Atom of a flat fermion line |
 | N.U1 | `DISFact.Chain.FTerm` | `DISFact/Graphs/Uncross.lean` | abbrev | def |  |
 | N.U1 | `DISFact.Chain.Atom.vecOf` | `DISFact/Graphs/Uncross.lean` | def | def |  |
