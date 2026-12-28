@@ -266,12 +266,15 @@ import DISFact.Assembly.HardKernelAntiColour
 import DISFact.Assembly.HardKernelAntiData
 import DISFact.Assembly.HardKernelAntiKernel
 import DISFact.Assembly.HardKernelAntiLines
+import DISFact.Assembly.HardKernelAntiNum
 import DISFact.Assembly.HardKernelAntiOpen
 import DISFact.Assembly.HardKernelAntiPipe
 import DISFact.Assembly.HardKernelAntiRev
 import DISFact.Assembly.HardKernelAntiRoute
 import DISFact.Assembly.HardKernelAntiShape
+import DISFact.Assembly.HardKernelAntiStruck
 import DISFact.Assembly.HardKernelAntiTree
+import DISFact.Assembly.HardKernelAntiValue
 import DISFact.Assembly.HardKernelAntiWord
 import DISFact.Assembly.HardKernelLimit
 import DISFact.Assembly.HardKernelQuark

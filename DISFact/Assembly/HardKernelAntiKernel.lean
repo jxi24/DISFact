@@ -4,7 +4,8 @@ import DISFact.Assembly.HardKernelAntiRev
 # The antiquark channel from the reversal of the graphs (P4.h13.f)
 
 The partonic side of P4 at `k = 2` for an antiquark target, with the reversal of the order-two values as a hypothesis `hrev`.
-`hrev` is checked numerically graph by graph in `scripts/antiquark_reversal.py`; it is not proved here.
+`hrev` is checked numerically graph by graph in `scripts/antiquark_reversal.py`; it is proved in
+`HardKernelAntiValue.lean`.
 -/
 
 namespace DISFact.HardKernelAnti
