@@ -6699,6 +6699,104 @@ R.15a.3.p2.v29 | DISFact.CtGraphs.sum_keep_eq_sum_card_vertexClass | VertexClass
 R.15a.3.p2.v30 | DISFact.CtGraphs.card_labellings_of_rigid_nbr | VertexClassRegroup.lean:216 | A graph whose vertices are told apart by (kind, side) and the (species, far-e...
 R.15a.3.p2.v32 | DISFact.CtGraphs.card_labellings_repVtx | VertexClassRegroup.lean:283 | (V7) Each vertex skeleton has `nV! · nH!` labellings (no nontrivial automorphism
 R.15a.3.p2.v33 | DISFact.CtGraphs.card_labellings_repVtx_mul_label | VertexClassRegroup.lean:315 | (V7) With the label factor `1/(nV! nH!)` of the evaluator, each vertex labell...
+P4.h12.a1.a | DISFact.WilsonOne.isLimCont_of_tendsto_sub | WilsonOneLimit.lean:15 | One direction of [P4.h12.a1]
+P4.h12.a1 | DISFact.WilsonOne.limCont_eq_of_tendsto_sub | WilsonOneLimit.lean:27 | Comparison of continued limits
+P4.h12.a1.c | DISFact.WilsonOne.limCont_eq_mul_of_tendsto_sub | WilsonOneLimit.lean:41 | The same with a constant factor, which may be `0`
+P4.h12.a3.g.d1 | DISFact.WilsonOne.virLeftG | WilsonOnePdfPre.lean:23 | The virtual PDF graph left of the cut
+P4.h12.a3.g.d2 | DISFact.WilsonOne.virRightG | WilsonOnePdfPre.lean:26 | The virtual PDF graph right of the cut
+P4.h12.a3.g.h1 | DISFact.WilsonOne.virG_eq | WilsonOnePdfPre.lean:29 | They are the graphs of the PDF sum [P4.h10.c.4]
+P4.h12.a3.g.h2 | DISFact.WilsonOne.gluonTermsD_wilson_uncut | WilsonOnePdfPre.lean:36 | The uncut gluon in Feynman gauge
+P4.h12.a3.g.h3 | DISFact.WilsonOne.vertex_wilson_coeff | WilsonOnePdfPre.lean:48 | The quark-gluon vertex does not read the coefficient of the gluon term
+P4.h12.a3.g.h4 | DISFact.WilsonOne.eikVertex_wilson_coeff | WilsonOnePdfPre.lean:60 | The same for the Wilson vertex
+P4.h12.a3.g.h5 | DISFact.WilsonOne.pdfLineD_zero_coeff | WilsonOnePdfPre.lean:71 | A gluon term with coefficient `0` gives a line with coefficients `0`
+P4.h12.a3.g.d3 | DISFact.WilsonOne.virGraphFac | WilsonOnePdfPre.lean:79 | The factor of the chain
+P4.h12.a3.g.h6 | DISFact.WilsonOne.coupling_same | WilsonOnePdfPre.lean:84 | The couplings of the two vertices on the same side of the cut, with the gluon...
+P4.h12.a3.g.l1 | DISFact.WilsonOne.pdfMatD_virLeftG | WilsonOnePdfPre.lean:94 | The Dirac matrix [GE.E32f] of `virLeftG`, Feynman gauge
+P4.h12.a3.g.r1 | DISFact.WilsonOne.pdfMatD_virRightG | WilsonOnePdfPre.lean:132 | The Dirac matrix [GE.E32f] of `virRightG`, Feynman gauge
+P4.h12.a3.g.h7 | DISFact.WilsonOne.virLeftG_pdfChain | WilsonOnePdfPre.lean:169 | The chains of the two graphs [GE.E32], for every term without pair projections
+P4.h12.a3.g.h7 | DISFact.WilsonOne.virRightG_pdfChain | WilsonOnePdfPre.lean:176 | Right of the cut
+P4.h12.a3.g.h8 | DISFact.WilsonOne.eikLinesD_virRightG | WilsonOnePdfPre.lean:183 | Eikonal factor of the graph right of the cut
+P4.h12.a3.g.l | DISFact.WilsonOne.preIntegrandD_virLeftG | WilsonOnePdfPre.lean:201 | Pre-integrand of the virtual PDF graph left of the cut , uncut quark line `10`
+P4.h12.a3.g.r | DISFact.WilsonOne.preIntegrandD_virRightG | WilsonOnePdfPre.lean:226 | Pre-integrand of the virtual PDF graph right of the cut , uncut quark line `4`
+P4.h12.a2.h1 | DISFact.WilsonOne.sum_region_card_two_relabel | WilsonOneReal.lean:23 | A graph with two regions `R₁ < R₀`, of which only `R₁` has two vertices
+P4.h12.a2.l | DISFact.WilsonOne.sum_region_interference_left | WilsonOneReal.lean:56 | The interference `T x c | y c' T`
+P4.h12.a2.r | DISFact.WilsonOne.sum_region_interference_right | WilsonOneReal.lean:74 | The mirror interference `T c y | c' x T` , with the mirror PDF graph
+P4.h12.a3.l.d1 | DISFact.WilsonOne.leftT1 | WilsonOneVertexDis.lean:20 | The region term `T_{T,x} Γ` left of the cut, UV entries free
+P4.h12.a3.l.d2 | DISFact.WilsonOne.virFac | WilsonOneVertexDis.lean:25 | The constant without the Born factor
+P4.h12.a3.l.d3 | DISFact.WilsonOne.virConst | WilsonOneVertexDis.lean:29 | The constant of the common integral
+P4.h12.a3.l.d4 | DISFact.WilsonOne.virPre | WilsonOneVertexDis.lean:32 | The constant of the pre-integrand of `T_{T,x} Γ`
+P4.h12.a3.l.h1 | DISFact.WilsonOne.inv_eikonalDenom | WilsonOneVertexDis.lean:35 | The hard quark line with `k̂⁺ + q̂⁺ = 0` is the eikonal propagator at `η/(2 q...
+P4.h12.a3.l.h2 | DISFact.WilsonOne.nestedPre_mul | WilsonOneVertexDis.lean:52 | The constant of the nested term [P4.h13.reg.g2.d3] and that of `T_{T,x} Γ`
+P4.h12.a3.l.h3 | DISFact.WilsonOne.leftT1_lsub | WilsonOneVertexDis.lean:83 | The line substitutions of `T_{T,x} Γ` on the lines `7`, `5`, `4`, `2`
+P4.h12.a3.l.h4 | DISFact.WilsonOne.leftT1_moms | WilsonOneVertexDis.lean:107 | The momenta of the lines `7`, `4`, `2`, `5` of `T_{T,x} Γ`
+P4.h12.a3.l.h5 | DISFact.WilsonOne.leftT1_lts | WilsonOneVertexDis.lean:133 | The regulated coefficients [GE.E21a] of the same lines
+P4.h12.a3.l.h6 | DISFact.WilsonOne.leftT1_marks | WilsonOneVertexDis.lean:147 | The marks of `T_{T,x} Γ`
+P4.h12.a3.l.p | DISFact.WilsonOne.leftT1_preIntegrandD | WilsonOneVertexDis.lean:157 | The pre-integrand of `T_{T,x} Γ` , quark flow
+P4.h12.a3.l.f1 | DISFact.WilsonOne.leftVir_quark | WilsonOneVertexDis.lean:309 | The form of `T_{T,x} Γ` left of the cut, quark flow
+P4.h12.a3.l.h7 | DISFact.WilsonOne.leftT1_mom | WilsonOneVertexDis.lean:329 | The momentum of the cut line of `T_{T,x} Γ` left of the cut, both flows
+P4.h12.a3.l.f | DISFact.WilsonOne.leftVir | WilsonOneVertexDis.lean:342 | The form of `T_{T,x} Γ` left of the cut, both flows ; the antiquark graph thr...
+P4.h12.a3.l.h8 | DISFact.WilsonOne.vertexFormConst_virPre | WilsonOneVertexDis.lean:383 | The constants of the form
+P4.h12.a3.l.h9 | DISFact.WilsonOne.termEvalDBare_of_virForm | WilsonOneVertexDis.lean:401 | From the form of the pull-back to the value on the labelling, for a graph wit...
+P4.h12.a3.l | DISFact.WilsonOne.evalD_virLeft_relabel | WilsonOneVertexDis.lean:427 | The value of `T_{T,x} Γ` of the vertex left of the cut , every labelling, bot...
+P4.h12.a3.r.d1 | DISFact.WilsonOne.rightT1 | WilsonOneVertexDisRight.lean:20 | The region term `T_{T,x} Γ` right of the cut, UV entries free
+P4.h12.a3.r.h1 | DISFact.WilsonOne.conj_virKer | WilsonOneVertexDisRight.lean:25 | The kernel right of the cut is the conjugate of the one left of it
+P4.h12.a3.r.h2 | DISFact.WilsonOne.conj_virPre | WilsonOneVertexDisRight.lean:35 | The constant of the pre-integrand is real-analytic
+P4.h12.a3.r.h3 | DISFact.WilsonOne.rightMirror_rightT1 | WilsonOneVertexDisRight.lean:45 | The mirror of `T_{T,x} Γ` right of the cut is `T_{T,x}` of the mirror graph
+P4.h12.a3.r.h4 | DISFact.WilsonOne.rightT1_lt | WilsonOneVertexDisRight.lean:55 | The lines `5`, `7` of `T_{T,x} Γ` right of the cut see no transverse momentum
+P4.h12.a3.r.h5 | DISFact.WilsonOne.rightT1_preIntegrandD | WilsonOneVertexDisRight.lean:63 | The pre-integrand right of the cut is the conjugate of that of the mirror
+P4.h12.a3.r.h6 | DISFact.WilsonOne.rightT1_pre_of_mirror | WilsonOneVertexDisRight.lean:79 | The pre-integrand right of the cut from the form of the mirror
+P4.h12.a3.r.h7 | DISFact.WilsonOne.rightT1_mom | WilsonOneVertexDisRight.lean:112 | The momentum of the cut line of `T_{T,x} Γ` right of the cut, from the mirror
+P4.h12.a3.r.f | DISFact.WilsonOne.rightVir | WilsonOneVertexDisRight.lean:127 | The form of `T_{T,x} Γ` right of the cut, both flows , by conjugation
+P4.h12.a3.r | DISFact.WilsonOne.evalD_virRight_relabel | WilsonOneVertexDisRight.lean:187 | The value of `T_{T,x} Γ` of the vertex right of the cut , every labelling, bo...
+P4.h12.a3.f.h1 | DISFact.WilsonOne.norm_feynmanDenom_side | WilsonOneVertexForm.lean:18 | The Feynman denominators on the two sides have the same size
+P4.h12.a3.f.h2 | DISFact.WilsonOne.integrable_virKer | WilsonOneVertexForm.lean:25 | The kernel is integrable in `l⁻` for `y ≠ 0, 1`
+P4.h12.a3.f.h3 | DISFact.WilsonOne.virKer_const_mul | WilsonOneVertexForm.lean:51 | The kernel is linear in the weight
+P4.h12.a3.f.d1 | DISFact.WilsonOne.legDens | WilsonOneVertexForm.lean:59 | A density of the target leg at fixed `k⁺ = X`
+P4.h12.a3.f.d2 | DISFact.WilsonOne.VirForm | WilsonOneVertexForm.lean:63 | The form of `T_{T,x} Γ` with one cut line and a virtual K gluon on the side `...
+P4.h12.a3.f.h4 | DISFact.WilsonOne.VirForm.termEvalDBlobAt_eq | WilsonOneVertexForm.lean:83 | The value [GE.E29l] at fixed `l⁺`, `l_T`, for `y ≠ 0, 1`
+P4.h12.a3.f.h5 | DISFact.WilsonOne.VirForm.hardValueOne_eq | WilsonOneVertexForm.lean:122 | The hard loop's value [GE.E29n]
+P4.h12.a3.f.h6 | DISFact.WilsonOne.VirForm.integral_hardValueOne | WilsonOneVertexForm.lean:169 | The outer integral, for `Re ε < 0`
+P4.h12.a3.f | DISFact.WilsonOne.VirForm.termEvalDBare_eq | WilsonOneVertexForm.lean:182 | The bare value [GE.E30] of a term of this form , for every `|ε| < 1`
+P4.h12.a3.f.h7 | DISFact.WilsonOne.VirForm.of_unrelabel | WilsonOneVertexForm.lean:199 | The form of a term of a labelling, from that of its pull-back
+P4.h12.a3.f.h8 | DISFact.WilsonOne.legAmp_flow | WilsonOneVertexForm.lean:219 | The tree densities of quark and antiquark at `k⁺ = X < P⁺` are weights and va...
+P4.h12.a3.k.h1 | DISFact.WilsonOne.integral_two_lines_left | WilsonOneVertexKernel.lean:22 | The `l⁻` integral of gluon and quark line left of the cut [LF.20]
+P4.h12.a3.k.h2 | DISFact.WilsonOne.integral_two_lines | WilsonOneVertexKernel.lean:97 | The same on the side `b` of the cut
+P4.h12.a3.k.d1 | DISFact.WilsonOne.virKer | WilsonOneVertexKernel.lean:119 | The integrand at the target leg `(X, m, k_T)` with weight `B`, at `l⁺ = y X`,...
+P4.h12.a3.k.d2 | DISFact.WilsonOne.virWt | WilsonOneVertexKernel.lean:126 | The factor in front of the tadpole
+P4.h12.a3.k.d3 | DISFact.WilsonOne.virMass | WilsonOneVertexKernel.lean:130 | The mass `y (1 − y)(k_T² − 2 X m) − s iη` of the tadpole
+P4.h12.a3.k.d4 | DISFact.WilsonOne.virPhi | WilsonOneVertexKernel.lean:134 | The integrand after the `l⁻` and `l_T` integrals
+P4.h12.a3.k.d5 | DISFact.WilsonOne.LegAmp | WilsonOneVertexKernel.lean:138 | Weights at fixed `k⁺`
+P4.h12.a3.k.h3 | DISFact.WilsonOne.sgI_eq | WilsonOneVertexKernel.lean:147 | `sgI = ± i`
+P4.h12.a3.k.h4 | DISFact.WilsonOne.integral_virKer | WilsonOneVertexKernel.lean:150 | The `l⁻` integral of the kernel
+P4.h12.a3.k.h5 | DISFact.WilsonOne.virMass_dist | WilsonOneVertexKernel.lean:170 | The mass is off the real axis
+P4.h12.a3.k.h6 | DISFact.WilsonOne.norm_virMass_le | WilsonOneVertexKernel.lean:176 | Size of the mass
+P4.h12.a3.k.h7 | DISFact.WilsonOne.LegAmp.mixedMass | WilsonOneVertexKernel.lean:198 | At fixed `(y, k_T)` a weight and the masses form mixture data in `m`
+P4.h12.a3.k.h8 | DISFact.WilsonOne.norm_smul_sub_sq | WilsonOneVertexKernel.lean:226 | The shift of the transverse momentum for either orientation `s = ±1` of the loop
+P4.h12.a3.k.a | DISFact.WilsonOne.splitDR_virKer | WilsonOneVertexKernel.lean:236 | Region side
+P4.h12.a3.k.b | DISFact.WilsonOne.splitDR_integral_virKer | WilsonOneVertexKernel.lean:255 | PDF side
+P4.h12.a3.k.h9 | DISFact.WilsonOne.norm_eikonalProp_le_add | WilsonOneVertexKernel.lean:276 | The eikonal propagator at `i0 = κη` is at most a constant times `1/(y + η)`
+P4.h12.a3.k.c | DISFact.WilsonOne.exists_virPhi_bound | WilsonOneVertexKernel.lean:299 | The majorant `y^{−1−Re ε}` times an integrable function of `(k⁻, k_T)`, unifo...
+P4.h12.a3.k.d6 | DISFact.WilsonOne.virInt | WilsonOneVertexKernel.lean:354 | The integrand on the space of `(y, (k⁻, k_T))`, `0` outside `0 < y < 1`
+P4.h12.a3.k.d7 | DISFact.WilsonOne.virDom | WilsonOneVertexKernel.lean:358 | The majorant on the same space
+P4.h12.a3.k.h10 | DISFact.WilsonOne.integrable_virDom | WilsonOneVertexKernel.lean:362 | It is integrable for `σ > 0`
+P4.h12.a3.k.h11 | DISFact.WilsonOne.norm_virInt_le_dom | WilsonOneVertexKernel.lean:368 | The integrand is below the majorant everywhere
+P4.h12.a3.k.h12a | DISFact.WilsonOne.continuousOn_virPhi | WilsonOneVertexKernel.lean:379 | The integrand is continuous in `(y, (k⁻, k_T))` for `0 < y < 1` at `η > 0`
+P4.h12.a3.k.h12 | DISFact.WilsonOne.aestronglyMeasurable_virInt | WilsonOneVertexKernel.lean:395 | Joint measurability
+P4.h12.a3.k.h13 | DISFact.WilsonOne.integrable_virInt | WilsonOneVertexKernel.lean:406 | The integrand is integrable in `(y, (k⁻, k_T))`; [P4.h13.reg.c.u.d] then give...
+P4.h12.a3.k.e | DISFact.WilsonOne.tendsto_integral_virInt | WilsonOneVertexKernel.lean:415 | The limit `η → 0⁺` , eikonal `i0` at `κη`
+P4.h12.a3.k.d8 | DISFact.WilsonOne.virU | WilsonOneVertexKernel.lean:453 | The common integral at equal `i0`
+P4.h12.a3.k.g | DISFact.WilsonOne.limCont_vir | WilsonOneVertexKernel.lean:458 | A family that is `w₀ C(ε)` times the integral at small `η`, with the eikonal...
+P4.h12.a3.k.h14 | DISFact.WilsonOne.legAmp_densW | WilsonOneVertexKernel.lean:477 | The quark density at fixed `k⁺ = X < P⁺` is a weight, and vanishes at timelik...
+P4.h12.a3.e.h1 | DISFact.WilsonOne.endpointRegAny_eq_integral_of_bound | WilsonOneVertexPdf.lean:18 | The endpoint integral [P0.E2.d4] of a continuous function below `C x^m`, `−1...
+P4.h12.a3.e.h2 | DISFact.WilsonOne.integrable_legDom_minus | WilsonOneVertexPdf.lean:44 | The majorant in the leg variables at fixed `k_T`
+P4.h12.a3.e.h3 | DISFact.WilsonOne.virPhi_minus_facts | WilsonOneVertexPdf.lean:50 | The `l⁺` integrand at fixed `k_T`
+P4.h12.a3.e.h4 | DISFact.WilsonOne.endpoint_virPhi | WilsonOneVertexPdf.lean:83 | The endpoint integral over `l⁺ = y X` between the breakpoints `0` and `X`, in...
+P4.h12.a3.e | DISFact.WilsonOne.integral_endpoint_virPhi | WilsonOneVertexPdf.lean:99 | The outer integral of the PDF side
+P4.h12.a3.s.d1 | DISFact.WilsonOne.virValue | WilsonOneVertexSum.lean:23 | The value of a virtual quark–Wilson line graph on the side `s` of the cut
+P4.h12.a3.s.h1 | DISFact.WilsonOne.sum_region_virLeft_relabel | WilsonOneVertexSum.lean:27 | The region terms with two collinear vertices on a labelling of the vertex lef...
+P4.h12.a3.s.h2 | DISFact.WilsonOne.sum_region_virRight_relabel | WilsonOneVertexSum.lean:40 | The same right of the cut
+P4.h12.a3.s.h3 | DISFact.WilsonOne.sum_labellings_eq_of_value | WilsonOneVertexSum.lean:54 | A class with one value
+P4.h12.a3.s | DISFact.WilsonOne.sum_region_vertex | WilsonOneVertexSum.lean:61 | The region terms `{T, x}` of the vertex cuts of a quark, summed over all labe...
 P4.h8.w1 | DISFact.wilsonCutoff | WilsonPole.lean:22 | The piecewise linear even cutoff `max 0 (min 1 (2 − |s|/a))`
 P4.h8.w2 | DISFact.continuous_wilsonCutoff | WilsonPole.lean:25 | The Wilson cutoff is continuous
 P4.h8.w3 | DISFact.wilsonCutoff_even | WilsonPole.lean:30 | The Wilson cutoff is even

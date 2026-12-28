@@ -689,4 +689,7 @@ import DISFact.Assembly.WilsonOneReal
 import DISFact.Assembly.WilsonOneVertexKernel
 import DISFact.Assembly.WilsonOneVertexForm
 import DISFact.Assembly.WilsonOneVertexDis
+import DISFact.Assembly.WilsonOneVertexDisRight
+import DISFact.Assembly.WilsonOneVertexSum
+import DISFact.Assembly.WilsonOneVertexPdf
 import DISFact.Assembly.WilsonOnePdfPre
