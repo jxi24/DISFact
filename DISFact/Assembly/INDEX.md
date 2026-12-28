@@ -673,6 +673,29 @@ P4.h13.y54 | DISFact.HardKernelReal.sum_not_twoCut | HardKernelDelta.lean:397 | 
 P4.h13.y55 | DISFact.HardKernelReal.pair_partonicDISOrderTwo | HardKernelDelta.lean:425 | The order-two partonic coefficient [G.37.E35] of `F₂/x` for a quark target
 P4.h13.y56 | DISFact.HardKernelReal.pair_quarkKernel | HardKernelDelta.lean:469 | Pairing with the kernel [P4.h14.d]
 P4.h13.y57 | DISFact.HardKernelReal.eventually_pair_quarkKernel | HardKernelDelta.lean:501 | The partonic side of P4 at `k = 2`, quark channel of `F₂/x`
+P4.h14.e1 | DISFact.HardKernel.longCoef | HardKernelF1.lean:20 | The `ε`-dependent constant of the regular `F₁` term, `4(1 − ε) Γ(2 − ε)Γ(1 −...
+P4.h14.e2 | DISFact.HardKernel.longKernel | HardKernelF1.lean:25 | The regular term `L_ε(z)` of the `F₁` kernel, with the powers combined to `ex...
+P4.h14.e3 | DISFact.HardKernel.continuousAt_longCoef | HardKernelF1.lean:29 | `longCoef` is continuous at `0` with value `2`
+P4.h14.e4 | DISFact.HardKernel.tendsto_longKernel | HardKernelF1.lean:57 | `L_ε(z) → 2 C_F z`
+P4.h14.e5 | DISFact.HardKernel.exists_longKernel_bound | HardKernelF1.lean:71 | Majorant of the regular term
+P4.h14.e6 | DISFact.HardKernel.measurable_longKernel | HardKernelF1.lean:100 | The regular term is measurable in `z`
+P4.h14.e7 | DISFact.HardKernel.hardKernel | HardKernelF1.lean:107 | The one-loop quark kernel at finite `ε` (order `a_s`, divided by `e_f²` and b...
+P4.h14.e8 | DISFact.HardKernel.hardLimit | HardKernelF1.lean:114 | The limit of the kernel, `lf = ln(Q²/μ_f²)`
+P4.h14.e9 | DISFact.HardKernel.exists_hardKernel_bound | HardKernelF1.lean:119 | Majorant of the plus part, `F₁` and `F₂` ([P4.h14.d21])
+P4.h14.e10 | DISFact.HardKernel.tendsto_hardKernel | HardKernelF1.lean:132 | Pointwise limits of the plus and the regular part on `(0, 1)`
+P4.h14.e11 | DISFact.HardKernel.eventually_hardKernel_delta | HardKernelF1.lean:144 | The `δ` coefficient vanishes near `ε = 0`
+P4.h14.e12 | DISFact.HardKernel.hardLimit_regular | HardKernelF1.lean:153 | The limit coefficient is regular ([R.5a])
+P4.h14.e13 | DISFact.HardKernel.exists_hardLimit_bound | HardKernelF1.lean:165 | Majorant of the limit coefficient's plus part
+P4.h14.e14 | DISFact.HardKernel.exists_hardKernel_reg_bound | HardKernelF1.lean:174 | Majorant and measurability of the regular part, `F₁` and `F₂`
+P4.h14.e15 | DISFact.HardKernel.aestronglyMeasurable_hardKernel_plus | HardKernelF1.lean:187 | The kernel's plus part is measurable near `ε = 0`
+P4.h14.e16 | DISFact.HardKernel.isCoeffLimit_hardKernel | HardKernelF1.lean:198 | The limit predicate for the kernel , `F₁` and `F₂`
+P4.h14.e | DISFact.HardKernel.tendsto_conv_hardKernel_treePdf | HardKernelF1.lean:217 | The kernel against the tree PDF , `F₁` and `F₂`
+P4.h14.f9 | DISFact.HardKernel.conv_chooseCoeff_hardLimit_treePdf | HardKernelF1.lean:242 | The chosen coefficient against the tree PDF
+P4.h14.e0.a | DISFact.HardKernelReal.realNorm_mul_sphere | HardKernelF1Value.lean:16 | Normalization of the profiles [P4.h13.v2] with the sphere factor of [P4.h13.y1]
+P4.h14.e0.b | DISFact.HardKernelReal.gamma_half | HardKernelF1Value.lean:32 | The Beta values in [P4.h13.y1]
+P4.h14.e0.c | DISFact.HardKernelReal.realNorm_yInt_long | HardKernelF1Value.lean:51 | The `P̂P̂` part of the ladder is the regular term [P4.h14.e2]
+P4.h14.e0.d | DISFact.HardKernelReal.sum_disOneLoop_plus_F1 | HardKernelF1Value.lean:86 | The real-emission profile of `F₁`
+P4.h14.e0 | DISFact.HardKernelReal.sum_pair_oneLoop_F1 | HardKernelF1Value.lean:135 | The real-emission part of `F₁` as a distribution
 P4.h14.a1 | DISFact.norm_plusTest_le | HardKernelLimit.lean:19 | Hölder estimate behind the plus prescription in [R.8] `conv`
 P4.h14.a2 | DISFact.tendsto_conv_of_dominated | HardKernelLimit.lean:61 | Limit of a kernel against a Hölder function
 P4.h14.c1 | DISFact.isCoeffLimit_of_dominated | HardKernelLimit.lean:161 | `IsCoeffLimit` witness from a dominated kernel
@@ -1654,6 +1677,22 @@ P4.h13.u12 | DISFact.HardKernelReal.radialDimReg_vertex | HardKernelVertexValue.
 P4.h13.u13 | DISFact.HardKernelReal.endpoint_vertex_reflect | HardKernelVertexValue.lean:119 | The `x` integral of [G.37.V2] at `1 − x`
 P4.h13.u14 | DISFact.HardKernelReal.endpoint_vertex_const | HardKernelVertexValue.lean:166 | The same without reflection
 P4.h13.u15 | DISFact.HardKernelReal.radialDimReg_vertexMinus | HardKernelVertexValue.lean:181 | The transverse integral of the limit [P4.h13.u10]
+P4.h14.f1 | DISFact.contDiff_reciprocal_test | HolderPairing.lean:18 | For `η` smooth with support in `(x, 1)`, `y ↦ (x/y)(1 − x/y) η(x/y)` is smoot...
+P4.h14.f2 | DISFact.CoeffFn.Regular.integrableOn_weighted | HolderPairing.lean:44 | The weighted sum of the plus and the regular part of a regular coefficient fu...
+P4.h14.f3 | DISFact.conv_reciprocal_test | HolderPairing.lean:54 | The convolution with the test function [P4.h14.f1]
+P4.h14.f4 | DISFact.ae_plus_add_reg_eq | HolderPairing.lean:94 | The smooth convolutions at one `x` fix `plus + reg` on `(x, 1)` , almost ever...
+P4.h14.f5 | DISFact.conv_sub_conv_eq | HolderPairing.lean:136 | Difference of two convolutions at `x` if `plus + reg` agree on `(x, 1)`
+P4.h14.f5a | DISFact.aestronglyMeasurable_rescale | HolderPairing.lean:168 | The rescaled density `f(x/z)/z` is measurable on `(x, 1]`
+P4.h14.f5b | DISFact.CoeffFn.Regular.integrableOn_reg_mul | HolderPairing.lean:186 | The regular part against a bounded density is integrable on `(x, 1]`
+P4.h14.f5c | DISFact.CoeffFn.Regular.integrableOn_plus_one | HolderPairing.lean:204 | The plus part against the constant density `1` is integrable on `(x, 1]`
+P4.h14.f5d | DISFact.PairingIntegrable | HolderPairing.lean:217 | The four integrability conditions of [P4.h14.f5] for a density `f` at `x`
+P4.h14.f5e | DISFact.exists_conv_sub_conv_eq | HolderPairing.lean:223 | [P4.h14.f5] with the number `k` abstracted
+P4.h14.f5f | DISFact.CoeffFn.Regular.integrableOn_plus_const | HolderPairing.lean:239 | The plus part against a constant density
+P4.h14.f5g | DISFact.CoeffFn.Regular.integrableOn_reg_const | HolderPairing.lean:250 | The regular part against a constant density
+P4.h14.f5h | DISFact.pairingIntegrable_const | HolderPairing.lean:263 | Constant densities satisfy [P4.h14.f5d]
+P4.h14.f6 | DISFact.conv_eq_of_smooth | HolderPairing.lean:271 | Two regular coefficient functions with the same smooth convolutions at `x` ha...
+P4.h14.f7 | DISFact.conv_eq_of_smooth_of_holder | HolderPairing.lean:290 | The same for a Hölder density
+P4.h14.f | DISFact.conv_chooseCoeff_eq | HolderPairing.lean:322 | The chosen coefficient against a Hölder density
 R.15a.3.p2.v93a | DISFact.LF.linePole | LinePoles.lean:23 | The zero of the denominator `a y + b + σ i η`
 R.15a.3.p2.v93b | DISFact.LF.lineSum | LinePoles.lean:27 | The residue sum of `P(y)/∏ⱼ (aⱼ y + bⱼ + σ i η)` over the poles in the upper...
 R.15a.3.p2.v93c | DISFact.LF.linePole_injective | LinePoles.lean:32 | The poles are distinct for every `η` if they are at `η = 0`

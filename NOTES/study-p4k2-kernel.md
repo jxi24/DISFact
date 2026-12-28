@@ -116,6 +116,9 @@ Majorant: `‖L_ε‖ ≤ M (z(1−z))^{−s}` for `‖ε‖ ≤ s ≤ ½`, inte
 `conv C f x = f(x) conv C 1 x + ∫_x^1 (plus + reg)(z)(f(x/z) − f(x))/z dz`.
 So `conv C f = conv C' f` whenever the last integral converges absolutely for one of them; it does for the textbook kernel. [S2] part 4: both sides −1.7530026 (Hölder ½); without the first term −6.75. This avoids the generic pairing refuted by #85.
 
+**Status 2026-12-27.** In Lean: `K₁` and its limit (`HardKernelF1.lean`, `hardKernel i`, `hardLimit i`), the four real-emission graphs for `F₁` (`HardKernelF1Value.lean`,
+[P4.h14.e0]), [P4.h14.f] (`HolderPairing.lean`, `conv_chooseCoeff_eq`; tree PDF: `conv_chooseCoeff_hardLimit_treePdf`). Open for `F₁`: the sum over labellings, the one-cut graphs (ratio ½), the region side.
+
 ## 6. [P4.h15], [P4.h16]
 **[P4.h15]** (with fix (A)): for `Q > 0`, `∀ᶠ ε in 𝓝[≠] 0`,
 
