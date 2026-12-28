@@ -3,7 +3,7 @@
 
 Enumeration: the predicates of [G.16], [G.21], [G.20c] from p4_k2_classify.py, plus the contact endpoint {g, g, eikonal}.
 Evaluator: product over vertices and lines, Feynman gauge, D = d - i g T A (Q4), g = 4 pi (so values are coefficients of a_s^{k/2}).
-Metric (+,-,-,-), n.v = v^+ = (v0+v3)/sqrt2. Four integer dimensions: enough for poles, not for O(eps) terms.
+Metric (+,-,-,-), n.v = v^+ = (v0+v3)/sqrt2. Four integer dimensions: enough for poles, not for O(eps) terms (gluon_pdf_check_d.py widens the arrays to 5, 6, 7).
 A graph is evaluated from half-edge data; vertex legs are read in the order given, so relabelling can be tested."""
 import importlib.util, os
 from math import pi, sqrt
@@ -100,7 +100,7 @@ class Val:
         for v in range(1, s.g.n):
             r = np.zeros(n)
             for h in s.at[v]: r[h[0]] += 1 if h[1] else -1
-            rows.append(r); rhs.append(np.zeros(4))
+            rows.append(r); rhs.append(np.zeros(len(gm)))
         for e, p in fixed.items():
             r = np.zeros(n); r[e] = 1; rows.append(r); rhs.append(p)
         A = np.array(rows)
@@ -123,6 +123,14 @@ class Val:
             came, v = out[0], s.vtx(s.other(out))
             if s.g.cut(s.E[came]): break
         return tot
+
+    def to_cut(s, v, came):
+        """does the Wilson line from vertex v, away from edge `came`, reach the cut (and not the operator)?"""
+        while s.g.kinds[v] == C.EIK:
+            out = [h for h in s.at[v] if s.fld(h) == 'e' and h[0] != came][0]
+            if s.g.cut(s.E[out[0]]): return True
+            came, v = out[0], s.vtx(s.other(out))
+        return False
 
     def value(s, target, den=True, eta=0.):
         """contracted product of all vertices and lines; den=False leaves out the denominators of uncut gluons."""
@@ -180,16 +188,16 @@ class Val:
                     a, b = s.vtx(h), s.vtx(w)
                     far = b if g.kinds[a] == C.OP else a if g.kinds[b] == C.OP else None
                     if far is None:
-                        far = b if abs(s.absorbed(b, n)) < abs(s.absorbed(a, n)) else a
+                        far = b if s.to_cut(b, n) else a
                     fac = i / (-s.absorbed(far, n) + (1j if L else -1j) * eta)
                 ops += [fac * np.eye(8), [ix[h][0], ix[w][0]]]
             elif s.fld(h) == 'g':
-                fac = -1. if cut else -i / (dot(p, p) if den else 1.)
+                fac = -1. if cut else -i / (dot(p, p) + i * eta if den else 1.)
                 ops += [np.eye(8), [ix[h][0], ix[w][0]], fac * gm, [ix[h][1], ix[w][1]]]
             else:
                 a, b = (h, w) if s.fld(h)[0] == 'q' else (w, h)       # quark flows a -> b
                 q = p if a == h else -p
-                ops += [np.eye(3), [ix[b][0], ix[a][0]], (1. if cut else i / dot(q, q)) * sl(q), [ix[b][1], ix[a][1]]]
+                ops += [np.eye(3), [ix[b][0], ix[a][0]], (1. if cut else i / (dot(q, q) + i * eta)) * sl(q), [ix[b][1], ix[a][1]]]
         tl.sort(key=lambda h: (not g.sides[s.vtx(h)],) if target.stable else 0)
         ops += target(s, tl, ix)
         return np.einsum(*ops, [], optimize='greedy') / C.aut(g)
