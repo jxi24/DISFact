@@ -97,6 +97,9 @@ import DISFact.Graphs.GluonPDFVirtualProfile
 import DISFact.Graphs.GluonPDFEndpoint
 import DISFact.Graphs.GluonPDFVirtualSum
 import DISFact.Graphs.GluonPDFTadpoleSum
+import DISFact.Graphs.GluonPDFTadpoleIntegral
+import DISFact.Graphs.GluonPDFTadpoleRouting
+import DISFact.Graphs.GluonPDFTadpoleComponents
 import DISFact.Graphs.GluonPDFCubicSum
 import DISFact.Graphs.KGluonHardEnd
 import DISFact.Graphs.LightFront
@@ -265,6 +268,8 @@ import DISFact.Assembly.HardKernelRealRoute
 import DISFact.Assembly.HardKernelRealValue
 import DISFact.Assembly.HardKernelRealPair
 import DISFact.Assembly.HardKernelCt
+import DISFact.Assembly.HardKernelCtRelabel
+import DISFact.Assembly.HardKernelDelta
 import DISFact.Assembly.HardKernelRelabel
 import DISFact.Assembly.HardKernelRelabelValue
 import DISFact.Assembly.HardKernelTwoCut

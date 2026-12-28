@@ -442,12 +442,16 @@ theorem chain_ladder (f : Fin nf) : ChainData f ![7, 9, 5, 6, 10, 2, 3, 0, 11, 1
     · rw [flatMatD_rung, flatMatD_rung]
 
 set_option maxHeartbeats 1600000 in
-/-- **[P4.h13.n8] Every labelling of `ladderG` has the value of `ladderG`**, `δ` part included. -/
-theorem pair_relabel_ladder (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
+/-- **[P4.h13.n8a]** The two parts of the value of every labelling of `ladderG`. -/
+theorem parts_relabel_ladder (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     (σV : Equiv.Perm (Fin (ladderG f).g.nV)) (σH : Equiv.Perm (Fin (ladderG f).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q)
-    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
-    FR.pair (disOneLoop th radialDimReg ct (.quark f) ((ladderG f).relabel σV σH) .F2 Q μ ε) φ =
-      FR.pair (disOneLoop th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε) φ := by
+    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
+    (∀ z ∈ Ioo (0 : ℝ) 1, (disOneLoop th radialDimReg ct (.quark f) ((ladderG f).relabel σV σH) .F2 Q μ ε).plus z =
+      (disOneLoop th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε).plus z) ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) ((ladderG f).relabel σV σH) .F2 Q μ ε).plus ∧
+    (disOneLoop th radialDimReg ct (.quark f) ((ladderG f).relabel σV σH) .F2 Q μ ε).delta =
+      DR.endpointRegAny (disOneLoop th radialDimReg ct (.quark f) ((ladderG f).relabel σV σH) .F2 Q μ ε).plus 1 ∧
+    (disOneLoop th radialDimReg ct (.quark f) ((ladderG f).relabel σV σH) .F2 Q μ ε).reg = 0 := by
   obtain ⟨hd, hv⟩ := disOneLoop_plus_relabel th ct f (data_ladder f) (chain_ladder f) σV σH μ hQ h0 h1
   have hz : ∀ z ∈ Ioo (0 : ℝ) 1,
       (disOneLoop th radialDimReg ct (.quark f) ((ladderG f).relabel σV σH) .F2 Q μ ε).plus z =
@@ -475,6 +479,17 @@ theorem pair_relabel_ladder (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin 
   have hP' : IsPoly ε (disOneLoop th radialDimReg ct (.quark f) ((ladderG f).relabel σV σH) .F2 Q μ ε).plus := by
     obtain ⟨k0, k1, k2, hk⟩ := hP
     exact ⟨k0, k1, k2, fun z hz' => (hz z hz').trans (hk z hz')⟩
+  exact ⟨hz, hP', hd.1, hd.2⟩
+
+set_option maxHeartbeats 1600000 in
+/-- **[P4.h13.n8] Every labelling of `ladderG` has the value of `ladderG`**, `δ` part included. -/
+theorem pair_relabel_ladder (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
+    (σV : Equiv.Perm (Fin (ladderG f).g.nV)) (σH : Equiv.Perm (Fin (ladderG f).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q)
+    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
+    FR.pair (disOneLoop th radialDimReg ct (.quark f) ((ladderG f).relabel σV σH) .F2 Q μ ε) φ =
+      FR.pair (disOneLoop th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε) φ := by
+  obtain ⟨hz, hP', hd⟩ := parts_relabel_ladder th ct f σV σH μ hQ h0 h1
+  have hP := (isPoly_real th ct f μ hQ h0 h1).1
   have d := disOneLoop_two_parts th ct f (data_ladder f).route (data_ladder f).ins (data_ladder f).cut
     (data_ladder f).dis (legs_real f (data_ladder f).s0 (data_ladder f).s1) μ hQ ε
   rw [(pair_of_isPoly h1 hneg hP' hd.1 hd.2).2.2 φ hφ, (pair_of_isPoly h1 hneg hP d.1 d.2).2.2 φ hφ]
@@ -554,12 +569,16 @@ theorem chain_outerLeft (f : Fin nf) : ChainData f ![7, 4, 10, 6, 1, 9, 3, 0, 11
     · exact label_left H d _ _ _ _ _ _ m
 
 set_option maxHeartbeats 1600000 in
-/-- **[P4.h13.n8] Every labelling of `outerLeftG` has the value of `outerLeftG`**, `δ` part included. -/
-theorem pair_relabel_outerLeft (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
+/-- **[P4.h13.n8a]** The two parts of the value of every labelling of `outerLeftG`. -/
+theorem parts_relabel_outerLeft (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     (σV : Equiv.Perm (Fin (outerLeftG f).g.nV)) (σH : Equiv.Perm (Fin (outerLeftG f).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q)
-    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
-    FR.pair (disOneLoop th radialDimReg ct (.quark f) ((outerLeftG f).relabel σV σH) .F2 Q μ ε) φ =
-      FR.pair (disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε) φ := by
+    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
+    (∀ z ∈ Ioo (0 : ℝ) 1, (disOneLoop th radialDimReg ct (.quark f) ((outerLeftG f).relabel σV σH) .F2 Q μ ε).plus z =
+      (disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε).plus z) ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) ((outerLeftG f).relabel σV σH) .F2 Q μ ε).plus ∧
+    (disOneLoop th radialDimReg ct (.quark f) ((outerLeftG f).relabel σV σH) .F2 Q μ ε).delta =
+      DR.endpointRegAny (disOneLoop th radialDimReg ct (.quark f) ((outerLeftG f).relabel σV σH) .F2 Q μ ε).plus 1 ∧
+    (disOneLoop th radialDimReg ct (.quark f) ((outerLeftG f).relabel σV σH) .F2 Q μ ε).reg = 0 := by
   obtain ⟨hd, hv⟩ := disOneLoop_plus_relabel th ct f (data_outerLeft f) (chain_outerLeft f) σV σH μ hQ h0 h1
   have hz : ∀ z ∈ Ioo (0 : ℝ) 1,
       (disOneLoop th radialDimReg ct (.quark f) ((outerLeftG f).relabel σV σH) .F2 Q μ ε).plus z =
@@ -597,6 +616,17 @@ theorem pair_relabel_outerLeft (th : QCDTheory) (ct : CounterTerms th.nf) (f : F
   have hP' : IsPoly ε (disOneLoop th radialDimReg ct (.quark f) ((outerLeftG f).relabel σV σH) .F2 Q μ ε).plus := by
     obtain ⟨k0, k1, k2, hk⟩ := hP
     exact ⟨k0, k1, k2, fun z hz' => (hz z hz').trans (hk z hz')⟩
+  exact ⟨hz, hP', hd.1, hd.2⟩
+
+set_option maxHeartbeats 1600000 in
+/-- **[P4.h13.n8] Every labelling of `outerLeftG` has the value of `outerLeftG`**, `δ` part included. -/
+theorem pair_relabel_outerLeft (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
+    (σV : Equiv.Perm (Fin (outerLeftG f).g.nV)) (σH : Equiv.Perm (Fin (outerLeftG f).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q)
+    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
+    FR.pair (disOneLoop th radialDimReg ct (.quark f) ((outerLeftG f).relabel σV σH) .F2 Q μ ε) φ =
+      FR.pair (disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε) φ := by
+  obtain ⟨hz, hP', hd⟩ := parts_relabel_outerLeft th ct f σV σH μ hQ h0 h1
+  have hP := (isPoly_real th ct f μ hQ h0 h1).2.1
   have d := disOneLoop_two_parts th ct f (data_outerLeft f).route (data_outerLeft f).ins (data_outerLeft f).cut
     (data_outerLeft f).dis (legs_real f (data_outerLeft f).s0 (data_outerLeft f).s1) μ hQ ε
   rw [(pair_of_isPoly h1 hneg hP' hd.1 hd.2).2.2 φ hφ, (pair_of_isPoly h1 hneg hP d.1 d.2).2.2 φ hφ]
@@ -676,12 +706,16 @@ theorem chain_outerRight (f : Fin nf) : ChainData f ![3, 6, 10, 0, 7, 9, 1, 4, 1
     · exact label_right H d _ _ _ _ _ _ m
 
 set_option maxHeartbeats 1600000 in
-/-- **[P4.h13.n8] Every labelling of `outerRightG` has the value of `outerRightG`**, `δ` part included. -/
-theorem pair_relabel_outerRight (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
+/-- **[P4.h13.n8a]** The two parts of the value of every labelling of `outerRightG`. -/
+theorem parts_relabel_outerRight (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     (σV : Equiv.Perm (Fin (outerRightG f).g.nV)) (σH : Equiv.Perm (Fin (outerRightG f).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q)
-    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
-    FR.pair (disOneLoop th radialDimReg ct (.quark f) ((outerRightG f).relabel σV σH) .F2 Q μ ε) φ =
-      FR.pair (disOneLoop th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε) φ := by
+    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
+    (∀ z ∈ Ioo (0 : ℝ) 1, (disOneLoop th radialDimReg ct (.quark f) ((outerRightG f).relabel σV σH) .F2 Q μ ε).plus z =
+      (disOneLoop th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε).plus z) ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) ((outerRightG f).relabel σV σH) .F2 Q μ ε).plus ∧
+    (disOneLoop th radialDimReg ct (.quark f) ((outerRightG f).relabel σV σH) .F2 Q μ ε).delta =
+      DR.endpointRegAny (disOneLoop th radialDimReg ct (.quark f) ((outerRightG f).relabel σV σH) .F2 Q μ ε).plus 1 ∧
+    (disOneLoop th radialDimReg ct (.quark f) ((outerRightG f).relabel σV σH) .F2 Q μ ε).reg = 0 := by
   obtain ⟨hd, hv⟩ := disOneLoop_plus_relabel th ct f (data_outerRight f) (chain_outerRight f) σV σH μ hQ h0 h1
   have hz : ∀ z ∈ Ioo (0 : ℝ) 1,
       (disOneLoop th radialDimReg ct (.quark f) ((outerRightG f).relabel σV σH) .F2 Q μ ε).plus z =
@@ -718,6 +752,17 @@ theorem pair_relabel_outerRight (th : QCDTheory) (ct : CounterTerms th.nf) (f : 
   have hP' : IsPoly ε (disOneLoop th radialDimReg ct (.quark f) ((outerRightG f).relabel σV σH) .F2 Q μ ε).plus := by
     obtain ⟨k0, k1, k2, hk⟩ := hP
     exact ⟨k0, k1, k2, fun z hz' => (hz z hz').trans (hk z hz')⟩
+  exact ⟨hz, hP', hd.1, hd.2⟩
+
+set_option maxHeartbeats 1600000 in
+/-- **[P4.h13.n8] Every labelling of `outerRightG` has the value of `outerRightG`**, `δ` part included. -/
+theorem pair_relabel_outerRight (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
+    (σV : Equiv.Perm (Fin (outerRightG f).g.nV)) (σH : Equiv.Perm (Fin (outerRightG f).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q)
+    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
+    FR.pair (disOneLoop th radialDimReg ct (.quark f) ((outerRightG f).relabel σV σH) .F2 Q μ ε) φ =
+      FR.pair (disOneLoop th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε) φ := by
+  obtain ⟨hz, hP', hd⟩ := parts_relabel_outerRight th ct f σV σH μ hQ h0 h1
+  have hP := (isPoly_real th ct f μ hQ h0 h1).2.2.1
   have d := disOneLoop_two_parts th ct f (data_outerRight f).route (data_outerRight f).ins (data_outerRight f).cut
     (data_outerRight f).dis (legs_real f (data_outerRight f).s0 (data_outerRight f).s1) μ hQ ε
   rw [(pair_of_isPoly h1 hneg hP' hd.1 hd.2).2.2 φ hφ, (pair_of_isPoly h1 hneg hP d.1 d.2).2.2 φ hφ]
@@ -797,12 +842,16 @@ theorem chain_struck (f : Fin nf) : ChainData f ![3, 4, 7, 0, 1, 9, 10, 2, 11, 5
     · exact label_struck H d _ _ _ _ 0 _ m
 
 set_option maxHeartbeats 1600000 in
-/-- **[P4.h13.n8] Every labelling of `struckG` has the value of `struckG`**, `δ` part included. -/
-theorem pair_relabel_struck (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
+/-- **[P4.h13.n8a]** The two parts of the value of every labelling of `struckG`. -/
+theorem parts_relabel_struck (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     (σV : Equiv.Perm (Fin (struckG f).g.nV)) (σH : Equiv.Perm (Fin (struckG f).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q)
-    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
-    FR.pair (disOneLoop th radialDimReg ct (.quark f) ((struckG f).relabel σV σH) .F2 Q μ ε) φ =
-      FR.pair (disOneLoop th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) φ := by
+    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
+    (∀ z ∈ Ioo (0 : ℝ) 1, (disOneLoop th radialDimReg ct (.quark f) ((struckG f).relabel σV σH) .F2 Q μ ε).plus z =
+      (disOneLoop th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε).plus z) ∧
+    IsPoly ε (disOneLoop th radialDimReg ct (.quark f) ((struckG f).relabel σV σH) .F2 Q μ ε).plus ∧
+    (disOneLoop th radialDimReg ct (.quark f) ((struckG f).relabel σV σH) .F2 Q μ ε).delta =
+      DR.endpointRegAny (disOneLoop th radialDimReg ct (.quark f) ((struckG f).relabel σV σH) .F2 Q μ ε).plus 1 ∧
+    (disOneLoop th radialDimReg ct (.quark f) ((struckG f).relabel σV σH) .F2 Q μ ε).reg = 0 := by
   obtain ⟨hd, hv⟩ := disOneLoop_plus_relabel th ct f (data_struck f) (chain_struck f) σV σH μ hQ h0 h1
   have hz : ∀ z ∈ Ioo (0 : ℝ) 1,
       (disOneLoop th radialDimReg ct (.quark f) ((struckG f).relabel σV σH) .F2 Q μ ε).plus z =
@@ -832,6 +881,17 @@ theorem pair_relabel_struck (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin 
   have hP' : IsPoly ε (disOneLoop th radialDimReg ct (.quark f) ((struckG f).relabel σV σH) .F2 Q μ ε).plus := by
     obtain ⟨k0, k1, k2, hk⟩ := hP
     exact ⟨k0, k1, k2, fun z hz' => (hz z hz').trans (hk z hz')⟩
+  exact ⟨hz, hP', hd.1, hd.2⟩
+
+set_option maxHeartbeats 1600000 in
+/-- **[P4.h13.n8] Every labelling of `struckG` has the value of `struckG`**, `δ` part included. -/
+theorem pair_relabel_struck (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
+    (σV : Equiv.Perm (Fin (struckG f).g.nV)) (σH : Equiv.Perm (Fin (struckG f).g.nH)) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q)
+    {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
+    FR.pair (disOneLoop th radialDimReg ct (.quark f) ((struckG f).relabel σV σH) .F2 Q μ ε) φ =
+      FR.pair (disOneLoop th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) φ := by
+  obtain ⟨hz, hP', hd⟩ := parts_relabel_struck th ct f σV σH μ hQ h0 h1
+  have hP := (isPoly_real th ct f μ hQ h0 h1).2.2.2
   have d := disOneLoop_two_parts th ct f (data_struck f).route (data_struck f).ins (data_struck f).cut
     (data_struck f).dis (legs_real f (data_struck f).s0 (data_struck f).s1) μ hQ ε
   rw [(pair_of_isPoly h1 hneg hP' hd.1 hd.2).2.2 φ hφ, (pair_of_isPoly h1 hneg hP d.1 d.2).2.2 φ hφ]
