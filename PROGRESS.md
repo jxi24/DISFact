@@ -2594,6 +2594,53 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.anti.r.v3b | `DISFact.GE.termEvalDBlobAt_revTerm` | `DISFact/Assembly/OrderTwoAntiMirror.lean` | theorem | proved |  |
 | P4.h13.anti.r.v4 | `DISFact.GE.hardValueOne_revTerm` | `DISFact/Assembly/OrderTwoAntiMirror.lean` | theorem | proved |  |
 | P4.h13.anti.r.v5 | `DISFact.GE.termEvalDBare_revTerm` | `DISFact/Assembly/OrderTwoAntiMirror.lean` | theorem | proved | The bare value [GE.E30] |
+| P4.h13.anti.o.a1 | `DISFact.RegionReal.rline_prop` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved |  |
+| P4.h13.anti.o.a2 | `DISFact.RegionReal.rline_cut` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved |  |
+| P4.h13.anti.o.a3 | `DISFact.RegionReal.trace_cj_half` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved |  |
+| P4.h13.anti.o.a4 | `DISFact.RegionReal.trace_hard_rev` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved | The trace of a hard line read backwards |
+| P4.h13.anti.o.a5 | `DISFact.RegionReal.word_rev` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved |  |
+| P4.h13.anti.o.a6 | `DISFact.RegionReal.words_momenta` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved |  |
+| P4.h13.anti.o.a7 | `DISFact.RegionReal.trace_hardThree_rev` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved |  |
+| P4.h13.anti.o.a8 | `DISFact.RegionReal.trace_modes` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved |  |
+| P4.h13.anti.o.b1 | `DISFact.RegionReal.sum_target_real_rev` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved | The target sum of the reversed graph |
+| P4.h13.anti.o.b2 | `DISFact.RegionReal.preIntegrandD_real_rev` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved | The pre-integrand of `T_{T} Γ` |
+| P4.h13.anti.o.b3 | `DISFact.RegionReal.preIntegrandD_nest_rev` | `DISFact/Assembly/OrderTwoAntiReal.lean` | theorem | proved | The pre-integrand of a nested term |
+| P4.h13.anti.q.l | `DISFact.RegionReal.preIntegrandD_nestLeft_rev` | `DISFact/Assembly/OrderTwoAntiRealNest.lean` | theorem | proved | The pre-integrand of `T_{T} T_{T,x} Γ` |
+| P4.h13.anti.q.r | `DISFact.RegionReal.preIntegrandD_nestRight_rev` | `DISFact/Assembly/OrderTwoAntiRealNest.lean` | theorem | proved | The pre-integrand of `T_{T} T_{T,x} Γ` |
+| P4.h13.anti.p.a1 | `DISFact.RegionReal.colour_three` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved |  |
+| P4.h13.anti.p.a2 | `DISFact.RegionReal.quarkLineKinds_three` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved |  |
+| P4.h13.anti.p.a3 | `DISFact.RegionReal.rev_oneGluonChain_outerLeft` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved |  |
+| P4.h13.anti.p.a3 | `DISFact.RegionReal.rev_oneGluonChain_outerRight` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved |  |
+| P4.h13.anti.p.a3 | `DISFact.RegionReal.rev_oneGluonChain_struck` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved |  |
+| P4.h13.anti.p.a4 | `DISFact.RegionReal.rev_loops` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved |  |
+| P4.h13.anti.p.a5 | `DISFact.RegionReal.LoopRoute.lt_zero` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved |  |
+| P4.h13.anti.p.a6 | `DISFact.RegionReal.mul_mul_eq` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved |  |
+| P4.h13.anti.p.b1 | `DISFact.RegionReal.preIntegrandD_outerLeft_rev` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved | The pre-integrand of `T_{T} Γ` |
+| P4.h13.anti.p.b2 | `DISFact.RegionReal.preIntegrandD_outerRight_rev` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved | The pre-integrand of `T_{T} Γ` |
+| P4.h13.anti.p.b3 | `DISFact.RegionReal.preIntegrandD_struck_rev` | `DISFact/Assembly/OrderTwoAntiRealPre.lean` | theorem | proved | The pre-integrand of `T_{T} Γ` |
+| P4.h13.anti.s.a1 | `DISFact.RegionReal.RevOk` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | structure | def |  |
+| P4.h13.anti.s.a2 | `DISFact.RegionReal.preIntegrandD_rev_unrelabel_gen` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.a3 | `DISFact.RegionReal.evalD_rev_chain_gen` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.a4 | `DISFact.RegionReal.targetRegionD_rev_relabel` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.b0 | `DISFact.RegionReal.card_labellings_real_rev` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.b1 | `DISFact.RegionReal.quarkAttach_struck` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.l1 | `DISFact.RegionReal.targetTermD_outerLeft_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.l2 | `DISFact.RegionReal.evalD_nestedLeft_relabel_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.l3 | `DISFact.RegionReal.targetRegionD_outerLeft_relabel_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.l4 | `DISFact.RegionReal.targetTermD_outerLeft_anti_value` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.l5 | `DISFact.RegionReal.targetRegionD_outerLeft_value_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved | The region term `C_{T} Γ` of the antiquark graph |
+| P4.h13.anti.s.l6 | `DISFact.RegionReal.sum_targetRegionD_outerLeft_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved | The class sum |
+| P4.h13.anti.s.r1 | `DISFact.RegionReal.targetTermD_outerRight_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.r2 | `DISFact.RegionReal.evalD_nestedRight_relabel_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.r3 | `DISFact.RegionReal.targetRegionD_outerRight_relabel_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.r4 | `DISFact.RegionReal.targetTermD_outerRight_anti_value` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.r5 | `DISFact.RegionReal.targetRegionD_outerRight_value_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved | The region term `C_{T} Γ` of the antiquark graph |
+| P4.h13.anti.s.r6 | `DISFact.RegionReal.sum_targetRegionD_outerRight_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved | The class sum |
+| P4.h13.anti.s.t1 | `DISFact.RegionReal.targetTermD_struck_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.t4 | `DISFact.RegionReal.targetTermD_struck_anti_value` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.t6 | `DISFact.RegionReal.sum_targetTermD_struck_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved | The class sum |
+| P4.h13.anti.s.v1 | `DISFact.RegionReal.labellings_vertexG_rev` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved |  |
+| P4.h13.anti.s.v2 | `DISFact.RegionReal.sum_targetRegionD_vertex_pdfBare_anti` | `DISFact/Assembly/OrderTwoAntiRealSum.lean` | theorem | proved | The region terms `C_{T} Γ` of the antiquark vertices |
 | P4.h13.anti.t.h1 | `DISFact.cjAmp_pair` | `DISFact/Assembly/OrderTwoAntiRegion.lean` | theorem | proved |  |
 | P4.h13.anti.t.h2 | `DISFact.cjAmp_ne_zero` | `DISFact/Assembly/OrderTwoAntiRegion.lean` | theorem | proved |  |
 | P4.h13.anti.t.h3 | `DISFact.exists_of_cjAmp_ne_zero` | `DISFact/Assembly/OrderTwoAntiRegion.lean` | theorem | proved |  |
@@ -3765,6 +3812,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E12b29 | `DISFact.GE.uncutFermionLoops_eq_card` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved |  |
 | GE.E12b30 | `DISFact.GE.closedFermionLoops_relabel` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved | The exponent [GE.E12b] does not depend on the labels |
 | GE.E12b31 | `DISFact.GE.closedFermionLoops_struck_return` | `DISFact/Assembly/QuarkLoopsRelabel.lean` | theorem | proved | A struck-line graph whose quark line returns |
+| P4.h13.reg.c.s1 | `DISFact.RegionReal.targetRegionD_of_unique` | `DISFact/Assembly/RegionSumStruck.lean` | theorem | proved |  |
+| P4.h13.reg.c.s2 | `DISFact.RegionReal.region_struck` | `DISFact/Assembly/RegionSumStruck.lean` | theorem | proved |  |
+| P4.h13.reg.c.s1a | `DISFact.RegionReal.sum_targetRegionD_congr` | `DISFact/Assembly/RegionSumStruck.lean` | theorem | proved |  |
+| P4.h13.reg.c.s3 | `DISFact.RegionReal.targetRegionD_struck_relabel` | `DISFact/Assembly/RegionSumStruck.lean` | theorem | proved |  |
+| P4.h13.anti.s.t7 | `DISFact.RegionReal.targetRegionD_struck_relabel_anti` | `DISFact/Assembly/RegionSumStruck.lean` | theorem | proved |  |
+| P4.h13.reg.c.s4 | `DISFact.RegionReal.sum_targetRegionD_struck` | `DISFact/Assembly/RegionSumStruck.lean` | theorem | proved | The class sum |
+| P4.h13.anti.s.t8 | `DISFact.RegionReal.sum_targetRegionD_struck_anti` | `DISFact/Assembly/RegionSumStruck.lean` | theorem | proved | The class sum |
 | R.15a.3.p2.v59q | `DISFact.GE.OneGluonLine` | `DISFact/Assembly/RelabelChainMat.lean` | structure | def |  |
 | R.15a.3.p2.v59q | `DISFact.GE.mem_innerGluonReps_iff` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
 | R.15a.3.p2.v59q | `DISFact.GE.mem_tgtGluonReps_iff` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
