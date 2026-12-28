@@ -11,7 +11,8 @@ color matrices) is added with the second wave.
 **P1 (graph level) — STATEMENT TODO.** The graphical Ward identity — summed over attachments, the
 `A⁺` gluons leaving `A` and attaching to `H` equal attachments to an eikonal (Wilson) line, with
 ghost terms handled explicitly — is a statement about the Feynman-rule integrands [G.35] and the
-approximator [RG.11], both TODO-defs. It is written once those are defined (see `PROGRESS.md`).
+approximator [RG.11]. Both are defined now; the general statement is not written yet (#56). The
+one-gluon case that [P4] needs at `k = 1` is proved in `Assembly/OrderOneWardMatch.lean`.
 -/
 
 namespace DISFact.DiracTraceRules

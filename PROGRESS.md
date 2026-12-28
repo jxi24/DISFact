@@ -6,18 +6,18 @@ merge: `(head -27 PROGRESS.md; python3 scripts/progress_table.py) > PROGRESS.md`
 exactly 27 lines; keep it so.
 
 Status legend: **def** = definition, no `sorry`; **TODO-def** = definition with a `sorry` body
-(waits on a convention decision or another agent's work); **sorry** = stated, proof TODO;
+(none left; the tag TODO-def on G.34–G.36, GE.14, GE.15 means partial scope); **sorry** = stated, proof TODO;
 **proved** = no `sorry` in the proof. A **proved** row can still depend on `sorryAx` through a
-TODO-def in its statement or a `sorry` lemma it uses: P3 `remainder_bound`, W.1
-`ct_ctCurrent_eq_ctQuark`, P5.1a and P5.1 `dis_factorization_oneLoop` are proved only conditionally.
+`sorry` lemma it uses: W.1 `ct_ctCurrent_eq_ctQuark` (through W.1b), P5.S.1, P5.1a and P5.1
+`dis_factorization_oneLoop` (through P4 at k = 2) are proved only conditionally.
 
 Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (k ≤ 2, Feynman gauge; orders in
 powers of g_s/(4π)) → **P5.F** `dis_factorization_feynmanGauge` (all orders; needs B1/Q10 and
 B5/Q18) → **P5** `dis_factorization` (general ξ). Joint non-vacuity of P5.1's hypotheses is
-**P5.V** `oneLoop_hypotheses_nonvacuous` (sorry; waits on G.34–G.36 and A.1).
+**P5.V** `oneLoop_hypotheses_nonvacuous` (sorry; waits on R.15c and H4/H5 of the witness; B135).
 
 Axiom-clean (only `propext`, `Classical.choice`, `Quot.sound`; `#print axioms` on ICER): the
-abstract P3 **[P3.A]**; the B9 certificate **[H2.v3]**, **[H2.v9]**; H2 non-vacuity **[H2.v10]**,
+P3 `remainder_bound`, abstract P3 **[P3.A]**; the split **[R.15]**; Wilson's axioms **[P0b]**; the B9 certificate **[H2.v3]**, **[H2.v9]**; H2 non-vacuity **[H2.v10]**,
 **[H2.v11]**, **[H2.v14]** `MSbarScheme.oneLoop_valid`; the Laurent expansion of `Γ` at `0`
 **[R.18]**; H3 non-vacuity **[H3.1]** and the quark-only witness **[H3.1.e]**, **[H3.1.f]**.
 Open questions: `NOTES/questions/INDEX.md`. Blockers: `NOTES/blockers/INDEX.md`.
@@ -2141,6 +2141,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h256 | `DISFact.GE.prod_vertexDirac_walk` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
 | R.15c.1.h257 | `DISFact.GE.diracBody_liftSpin_eq_paths` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
 | R.15c.1.h258 | `DISFact.GE.fibreSum_diracBody_openChains` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| P5.S.d1 | `DISFact.SummedRemainderSuppressed` | `DISFact/Assembly/MatchingSplit.lean` | def | def | The summed dim-reg remainder is power suppressed |
+| P5.S.d2 | `DISFact.GraphRemainderSuppressed` | `DISFact/Assembly/MatchingSplit.lean` | def | def | The dim-reg remainder of each forward graph is power suppressed |
+| P5.S.1 | `DISFact.factorization_of_summedRemainderSuppressed` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Matching |
+| P5.S.2 | `DISFact.summedRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Power counting |
+| P5.S.3 | `DISFact.graphRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | H4 and H5 give the bound for each forward graph |
 | P5.F | `DISFact.sum_conv_coeff_odd` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_coeff_eq_of_agree` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_oneLoopCoeff_three` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
@@ -8405,7 +8410,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.G4 | `DISFact.DR.splitGood_propagatorProductC` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every complex-mass generator is good |
 | P0.G4a | `DISFact.DR.splitGood_propagatorProduct` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every real-mass generator is good |
 | P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) Massless bubble |
-| P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) The radial construction obeys Wilson's axioms |
+| P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | The radial construction obeys Wilson's axioms |
 | P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Agreement with Lebesgue integration at integer dimension |
 | P0.d1 | `DISFact.DR.sphereArea` | `DISFact/DimReg/Radial.lean` | def | def | Area of the unit sphere in complex dimension `s` |
 | P0.d2 | `DISFact.DR.radialIntegral` | `DISFact/DimReg/Radial.lean` | def | def | Radial integral |

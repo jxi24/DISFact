@@ -128,7 +128,7 @@ theorem masslessBubble (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 
 
 end DR
 
-/-- **[P0b] (TODO) The radial construction obeys Wilson's axioms.** -/
+/-- **[P0b] The radial construction obeys Wilson's axioms.** -/
 theorem radialDimReg_wilsonAxioms : radialDimReg.WilsonAxioms where
   gaussian_mem := DR.radialDimReg_gaussian_mem
   propagatorProduct_mem := DR.radialDimReg_propagatorProduct_mem
