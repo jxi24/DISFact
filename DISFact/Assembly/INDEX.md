@@ -2377,6 +2377,88 @@ P4.h11.c3.f.h36 | DISFact.OrderTwo.ladK_eq | OrderTwoLadderMatch.lean:50 | The i
 P4.h11.c3.f.d20 | DISFact.OrderTwo.ladConst | OrderTwoLadderMatch.lean:69 | The constant of the PDF ladder at `d = 4 - 2ε`
 P4.h11.c3.f.h37 | DISFact.OrderTwo.pdfInt_eq_ladK | OrderTwoLadderMatch.lean:74 | The PDF integrand is the ladder kernel , integrated over `k⁻`
 P4.h11.c3.f.h38 | DISFact.OrderTwo.topInt_eq_ladK | OrderTwoLadderMatch.lean:95 | The DIS integrand is the Born weight times the ladder kernel
+B137.chk.d1 | DISFact.OrderTwo.nestTerm | OrderTwoLadderNest.lean:20 | The term of `T_{T} T_{T,x,y}` on the representative of the ladder
+B137.chk.h1 | DISFact.OrderTwo.nestTerm_pairProj | OrderTwoLadderNest.lean:24 | The nested term carries the pair of `{T}` and the pair of `{T, x, y}`
+B137.chk.h2 | DISFact.OrderTwo.ladder_pairCuts_two | OrderTwoLadderNest.lean:29 | The two pairs cut the chain at the nested positions `(0, 4)` and `(1, 3)`
+B137.chk.h3 | DISFact.OrderTwo.quarkLineD_shape | OrderTwoLadderNest.lean:37 | A quark line without insertion and residue rule is `1` or a slashed momentum
+B137.chk.h3a | DISFact.OrderTwo.pairPieceLines_five_two | OrderTwoLadderNest.lean:50 | The pieces [GE.E24z2] of a chain of five lines cut at the positions `(0, 4)`...
+B137.chk.h4 | DISFact.OrderTwo.nest_labels | OrderTwoLadderNest.lean:61 | The closed-label test of the three pieces of the ladder chain cut at `(0, 4)`...
+B137.chk | DISFact.OrderTwo.nestTerm_twoPair | OrderTwoLadderNest.lean:94 | The `d`-dimensional pre-integrand of the nested ladder term `T_{T} T_{T,x,y}`...
+P4.h13.reg.c.u.b2 | DISFact.RegionReal.RungForm.of_unrelabel | OrderTwoLadderNestClass.lean:17 | The scaleless form of a term of a labelling, from that of its pull-back and t...
+P4.h13.reg.c.u.l1 | DISFact.RegionReal.evalD_rung_top | OrderTwoLadderNestClass.lean:41 | The nested term `T_{T} T_{T,x,y} Γ` of the rung is `0` near `ε = 0` on every...
+P4.h13.reg.c.u.s1 | DISFact.RegionReal.skelSet_relabel | OrderTwoLadderNestClass.lean:94 | The region sets on a labelling
+P4.h13.reg.c.u.z | DISFact.RegionReal.evalD_regionTerm_rung_xy | OrderTwoLadderNestClass.lean:110 | `C_{T,x} Γ = C_{T,y} Γ = 0` for the rung , at every `ε`, on every labelling,...
+P4.h13.reg.c.u.l2 | DISFact.RegionReal.targetRegionD_ladder_relabel | OrderTwoLadderNestClass.lean:138 | The region term `C_{T} Γ` of the rung has near `ε = 0` the value of `T_{T} Γ`...
+P4.h13.reg.c.u.l3 | DISFact.RegionReal.targetRegionD_ladder_value | OrderTwoLadderNestClass.lean:178 | The region term `C_{T} Γ` of the rung on every labelling, `F₁` and `F₂`
+P4.h13.reg.c.u.l4 | DISFact.RegionReal.sum_targetRegionD_ladder | OrderTwoLadderNestClass.lean:187 | The class sum of the region terms `C_{T} Γ` of the rung over the labellings,...
+P4.h13.reg.c.s.d1 | DISFact.RegionReal.rungG | OrderTwoLadderNestForm.lean:18 | Numerator `t` over the propagators of `Ŝ² = −t (l⁺ + X)/l⁺` on both sides of...
+P4.h13.reg.c.s.d2 | DISFact.RegionReal.rungT | OrderTwoLadderNestForm.lean:23 | The value of the `l_T` integral of [P4.h13.reg.c.s.d1]
+P4.h13.reg.c.s.a | DISFact.RegionReal.radialDimReg_rungG | OrderTwoLadderNestForm.lean:28 | The `l_T` integral
+P4.h13.reg.c.s.b | DISFact.RegionReal.norm_rungT_le | OrderTwoLadderNestForm.lean:69 | The bound `O(η^{−Re ε} (l⁺)^{−Re ε})` of [P4.h13.reg.c.s.d2]
+P4.h13.reg.c.s.d3 | DISFact.RegionReal.RungForm | OrderTwoLadderNestForm.lean:107 | The scaleless form with two cut lines , as [P4.h13.reg.c.v.d4] with the propa...
+P4.h13.reg.c.s.d4 | DISFact.RegionReal.rungW | OrderTwoLadderNestForm.lean:122 | The `l⁺` integrand of the nested term after the `l_T` integral
+P4.h13.reg.c.s.c1 | DISFact.RegionReal.RungForm.hardValueOne_eq | OrderTwoLadderNestForm.lean:131 | The hard loop's value [GE.E29n] of the nested term
+P4.h13.reg.c.s.c2 | DISFact.RegionReal.RungForm.tendsto_integral_hardValueOne | OrderTwoLadderNestForm.lean:166 | The limit `η → 0⁺` of the outer integral is `0` for `Re ε < 0`
+P4.h13.reg.c.s.c | DISFact.RegionReal.RungForm.termEvalDBare_eq_zero | OrderTwoLadderNestForm.lean:235 | The bare value [GE.E30] of a term of the form [P4.h13.reg.c.s.d3] is `0` near...
+P4.h13.reg.c.t.a1 | DISFact.RegionReal.rawMat_one | OrderTwoLadderNestTop.lean:22 | One vector, and one vector between two equal labels or two vectors
+P4.h13.reg.c.t.a2 | DISFact.RegionReal.rawMat_mid | OrderTwoLadderNestTop.lean:34 | The middle word `γ^μ a̸ n̸ b̸ γ_μ c̸`, and with `l̸_T` on both lines
+P4.h13.reg.c.t.a0 | DISFact.RegionReal.gamma_sandwich_full | OrderTwoLadderNestTop.lean:66 | `a̸ v̸ a̸ = 2 (a v) a̸ − a² v̸`
+P4.h13.reg.c.t.a3 | DISFact.RegionReal.trace_mid | OrderTwoLadderNestTop.lean:72 | The trace of the middle word
+P4.h13.reg.c.t.a4 | DISFact.RegionReal.flatMatD_hardLine | OrderTwoLadderNestTop.lean:100 | The hard piece
+P4.h13.reg.c.t.a5 | DISFact.RegionReal.trace_midPiece | OrderTwoLadderNestTop.lean:120 | The trace of the middle piece
+P4.h13.reg.c.t.a6 | DISFact.RegionReal.flatMatD_outerLine | OrderTwoLadderNestTop.lean:142 | The outer piece
+P4.h13.reg.c.t.b1 | DISFact.RegionReal.preIntegrandPPN_three | OrderTwoLadderNestTop.lean:160 | The pre-integrand [GE.E26e] of a term with one gluon term and two projected p...
+P4.h13.reg.c.t.d1 | DISFact.RegionReal.rungTT | OrderTwoLadderNestTop.lean:205 | The nested term `T_{T} T_{T,x,y} Γ`, UV entries free
+P4.h13.reg.c.t.c1 | DISFact.RegionReal.lines_rung | OrderTwoLadderNestTop.lean:211 | The coefficients on the quark lines of the rung
+P4.h13.reg.c.t.c2 | DISFact.RegionReal.inflow_top | OrderTwoLadderNestTop.lean:250 | Both loops enter the hard part of `{T, x, y}`
+P4.h13.reg.c.t.c3 | DISFact.RegionReal.mom_top_in | OrderTwoLadderNestTop.lean:262 | Lines of the collinear part see the projection of `{T}` only
+P4.h13.reg.c.t.c4 | DISFact.RegionReal.mom_top_cut | OrderTwoLadderNestTop.lean:284 | The hard cut line sees the plus components only
+P4.h13.reg.c.t.c5 | DISFact.RegionReal.leg_top | OrderTwoLadderNestTop.lean:304 | The target legs see the full loop momenta
+P4.h13.reg.c.t.c6 | DISFact.RegionReal.twoCutNest_top | OrderTwoLadderNestTop.lean:318 | The two-cut data of the nested term
+P4.h13.reg.c.t.d2 | DISFact.RegionReal.rungC | OrderTwoLadderNestTop.lean:357 | The constant of the nested term
+P4.h13.reg.c.t.x | DISFact.RegionReal.preIntegrandD_rungTT | OrderTwoLadderNestTop.lean:364 | The pre-integrand of the nested term `T_{T} T_{T,x,y} Γ`
+P4.h13.reg.c.t.f | DISFact.RegionReal.rungForm_top | OrderTwoLadderNestTop.lean:555 | The scaleless form [P4.h13.reg.c.s.d3] of the nested term `T_{T} T_{T,x,y} Γ`
+P4.h13.reg.c.z.a1 | DISFact.RegionReal.gamma_plus_mul | OrderTwoLadderNestZero.lean:26 | Two slashed momenta along the plus direction multiply to `0`
+P4.h13.reg.c.z.a2 | DISFact.RegionReal.flatMatD_zero_of_words | OrderTwoLadderNestZero.lean:32 | A flat line is `0` if each word with a nonzero coefficient has the matrix `0`
+P4.h13.reg.c.z.a3 | DISFact.RegionReal.rawMat_head | OrderTwoLadderNestZero.lean:44 | Words that begin with two vectors whose slashes multiply to `0`
+P4.h13.reg.c.z.a4 | DISFact.RegionReal.rawMat_tail | OrderTwoLadderNestZero.lean:57 | Words that end with two vectors whose slashes multiply to `0`, or have one mo...
+P4.h13.reg.c.z.a5 | DISFact.RegionReal.pureLine | OrderTwoLadderNestZero.lean:71 | The flat line of a slashed momentum without `l̸_T`
+P4.h13.reg.c.z.a6 | DISFact.RegionReal.flatMatD_hard_zero | OrderTwoLadderNestZero.lean:75 | The hard piece with the K-gluon next to a projected line, at its left or righ...
+P4.h13.reg.c.z.a7 | DISFact.RegionReal.rawMat_lT | OrderTwoLadderNestZero.lean:90 | A word with one `l̸_T` has the matrix `0`
+P4.h13.reg.c.z.a8 | DISFact.RegionReal.flatMatD_outer_zero | OrderTwoLadderNestZero.lean:95 | The outer piece of a chain cut at `(1, 3)`
+P4.h13.reg.c.z.a9 | DISFact.RegionReal.flatMatD_mid_zero | OrderTwoLadderNestZero.lean:109 | The middle piece of a chain cut at `(0, 4)` and `(1, 3)`
+P4.h13.reg.c.z.b1 | DISFact.RegionReal.preIntegrandPPN_zero | OrderTwoLadderNestZero.lean:130 | The pre-integrand [GE.E26e] is `0` if the amplitude of the pieces is `0`
+P4.h13.reg.c.z.b2 | DISFact.RegionReal.pairPieceLines_rung | OrderTwoLadderNestZero.lean:149 | The pieces [GE.E24z2] of a chain of five lines cut at `(1, 3)`, and at `(0, 4...
+P4.h13.reg.c.z.b3 | DISFact.RegionReal.pairNestAmpD_zero | OrderTwoLadderNestZero.lean:163 | The amplitude [GE.E24z4] is `0` if one of the pieces is `0`
+P4.h13.reg.c.z.d1 | DISFact.RegionReal.RungCore | OrderTwoLadderNestZero.lean:178 | What every term of a chain of approximators keeps
+P4.h13.reg.c.z.c1 | DISFact.RegionReal.RungCore.base | OrderTwoLadderNestZero.lean:188 | The base term with any UV entries
+P4.h13.reg.c.z.c2 | DISFact.RegionReal.region_gnum | OrderTwoLadderNestZero.lean:198 | The numerator marks of a region term
+P4.h13.reg.c.z.c3 | DISFact.RegionReal.RungCore.step | OrderTwoLadderNestZero.lean:208 | The class [P4.h13.reg.c.z.d1] is stable under the approximators whose set con...
+P4.h13.reg.c.z.d2 | DISFact.RegionReal.RungNull | OrderTwoLadderNestZero.lean:228 | A term with the K-gluon mark at `m`, whose hard vertex, next quark line `e` a...
+P4.h13.reg.c.z.c4 | DISFact.RegionReal.region_plus | OrderTwoLadderNestZero.lean:236 | A line or vertex of the hard part sees only the plus components, and keeps th...
+P4.h13.reg.c.z.c5 | DISFact.RegionReal.RungCore.null | OrderTwoLadderNestZero.lean:253 | The approximator that marks the gluon
+P4.h13.reg.c.z.c6 | DISFact.RegionReal.RungNull.step | OrderTwoLadderNestZero.lean:267 | The outer approximator `T_{T}` keeps the class [P4.h13.reg.c.z.d2]
+P4.h13.reg.c.z.c7 | DISFact.RegionReal.lineMomentum_plus | OrderTwoLadderNestZero.lean:278 | The momentum of a line from plus components only
+P4.h13.reg.c.z.c8 | DISFact.RegionReal.inflow_rung | OrderTwoLadderNestZero.lean:284 | Both loops enter the hard part of `{T, x}` and of `{T, y}`
+P4.h13.reg.c.z.c9 | DISFact.RegionReal.q_rung | OrderTwoLadderNestZero.lean:298 | No external momentum on the lines next to the target and to the gluon
+P4.h13.reg.c.z.c10 | DISFact.RegionReal.gluonTermsD_markLeft | OrderTwoLadderNestZero.lean:309 | The K-marked cut gluon, with the marked end at the vertex `x`
+P4.h13.reg.c.z.c11 | DISFact.RegionReal.RungNull.mom | OrderTwoLadderNestZero.lean:329 | The momenta of a term of the class [P4.h13.reg.c.z.d2], and their coefficient...
+P4.h13.reg.c.z.c12 | DISFact.RegionReal.preIntegrandD_rung_zero | OrderTwoLadderNestZero.lean:352 | The pre-integrand of a term on the rung is `0` if the amplitude of its pieces...
+P4.h13.reg.c.z.c13 | DISFact.RegionReal.rung_cuts | OrderTwoLadderNestZero.lean:371 | The cut positions of the pairs that occur on the rung
+P4.h13.reg.c.z.x | DISFact.RegionReal.RungNull.preIntegrandD_x | OrderTwoLadderNestZero.lean:387 | The K-gluon marked at `y`
+P4.h13.reg.c.z.y | DISFact.RegionReal.RungNull.preIntegrandD_y | OrderTwoLadderNestZero.lean:446 | The K-gluon marked at `x`
+P4.h13.reg.c.z.e1 | DISFact.RegionReal.approxChain | OrderTwoLadderNestZero.lean:512 | Approximators applied one after the other on a labelling, the last one of the...
+P4.h13.reg.c.z.e2 | DISFact.RegionReal.regionChain | OrderTwoLadderNestZero.lean:517 | The term of the representative for a list of regions with their quark pairs
+P4.h13.reg.c.z.e3 | DISFact.RegionReal.approxChain_eq_single | OrderTwoLadderNestZero.lean:523 | A list of approximators applied to the DIS expression of a labelling is one term
+P4.h13.reg.c.z.e4 | DISFact.RegionReal.termEvalDBare_zero | OrderTwoLadderNestZero.lean:554 | A term without PDF counterterm and on-shell insertion whose pre-integrand is...
+P4.h13.reg.c.z.e5 | DISFact.RegionReal.quarkAttach_ladder | OrderTwoLadderNestZero.lean:589 | The quark lines that attach to the four regions of the rung
+P4.h13.reg.c.z.e6 | DISFact.RegionReal.ladderG_hasSkel | OrderTwoLadderNestZero.lean:604 | The skeleton numbering of the rung
+P4.h13.reg.c.z.e7 | DISFact.RegionReal.skelSet_id | OrderTwoLadderNestZero.lean:616 | The four region sets
+P4.h13.reg.c.z.e8 | DISFact.RegionReal.evalD_chain_zero | OrderTwoLadderNestZero.lean:622 | A list of approximators on a labelling of the rung has the value `0` if its t...
+P4.h13.reg.c.z.e9 | DISFact.RegionReal.rungNull_xy | OrderTwoLadderNestZero.lean:669 | The terms with `T_{T,x}` and with `T_{T,y}` are in the classes [P4.h13.reg.c....
+P4.h13.reg.c.z.e10 | DISFact.RegionReal.gluon_not_hard | OrderTwoLadderNestZero.lean:692 | The marks that `T_{T}` and `T_{T,x,y}` leave alone
+P4.h13.reg.c.z.X | DISFact.RegionReal.evalD_rung_x | OrderTwoLadderNestZero.lean:704 | The terms of the rung with `T_{T,x}` are `0` at every `ε`, on every labelling...
+P4.h13.reg.c.z.Y | DISFact.RegionReal.evalD_rung_y | OrderTwoLadderNestZero.lean:738 | The terms of the rung with `T_{T,y}` are `0` at every `ε`, on every labelling...
 P4.h11.c2.v1 | DISFact.GE.integral_fun_unique_real | OrderTwoLadderPdf.lean:22 | An integral over a one-element family of reals
 P4.h11.c2.v.d1 | DISFact.GE.pinnedMom | OrderTwoLadderPdf.lean:32 | Loop momenta with one cut line `B ℓ_w + A ℓ_s` (`A = ±1`)
 P4.h11.c2.v2 | DISFact.GE.lineMomentum_pinned | OrderTwoLadderPdf.lean:39 | A line without `q` in a graph with two loops
@@ -3429,6 +3511,31 @@ R.15a.3.p2.v67c | DISFact.vertexRightQ_not_multiple | RelabelPairClass.lean:570 
 R.15a.3.p2.v67 | DISFact.vertexRightQ_onShellInsertion_any | RelabelPairClass.lean:628 | No term of `vertexRightQ a f` is an on-shell insertion [GE.E27b], for any rou...
 R.15a.3.p2.v66c | DISFact.vertexLeftQ_remainderUVValueDAt_unrelabel | RelabelPairClass.lean:659 | `hterm` of [R.15a.3.p2.v57] on `vertexLeftQ a f` , for every routing
 R.15a.3.p2.v66d | DISFact.vertexRightQ_remainderUVValueDAt_unrelabel | RelabelPairClass.lean:670 | `hterm` of [R.15a.3.p2.v57] on `vertexRightQ a f` , for every routing
+R.15a.3.p2.v68a | DISFact.GE.sliceLine | RelabelPairList.lean:20 | The product of the factors `s, …, e` of a chain
+R.15a.3.p2.v68a | DISFact.GE.midPiece | RelabelPairList.lean:24 | The middle piece of [GE.E24z2] between the cuts `x` (outer) and `y` (inner)
+R.15a.3.p2.v68a | DISFact.GE.outPiece | RelabelPairList.lean:29 | The outer piece of [GE.E24z2] for the outermost cut `o`
+R.15a.3.p2.v68a | DISFact.GE.listPieces | RelabelPairList.lean:33 | The pieces [GE.E24z2] of a chain with factors `E` cut at `cs`
+R.15a.3.p2.v68b | DISFact.GE.elemSlice_prod_split | RelabelPairList.lean:41 | Adjacent slices multiply
+R.15a.3.p2.v68b | DISFact.GE.elemSlice_prod_ne_zero | RelabelPairList.lean:48 | Slices of a list with product `1` have non-zero products
+R.15a.3.p2.v68c | DISFact.GE.innerAmp | RelabelPairList.lean:55 | The factor of the hard and the middle pieces in [GE.E24z4], from the outermos...
+R.15a.3.p2.v68c | DISFact.GE.pairNestAmpD_listPieces | RelabelPairList.lean:62 | The amplitude [GE.E24z4] of the pieces is the inner factor times the outer piece
+R.15a.3.p2.v68d | DISFact.GE.midPiece_rel | RelabelPairList.lean:93 | Middle pieces of related chains are related
+R.15a.3.p2.v68d | DISFact.GE.outPiece_rel | RelabelPairList.lean:100 | Outer pieces of related chains are related
+R.15a.3.p2.v68e | DISFact.GE.listPieces_labels | RelabelPairList.lean:106 | The pieces of related chains pass the closed-label test [GE.E24z3] together
+R.15a.3.p2.v68f | DISFact.GE.innerAmp_rel | RelabelPairList.lean:117 | The inner factors of related chains differ by the sign of the factors inside...
+R.15a.3.p2.v68g | DISFact.GE.listPieces_amp | RelabelPairList.lean:149 | The pieces of related chains cut at nested positions have the same amplitude...
+R.15a.3.p2.v68h | DISFact.GE.pairPos_bounds | RelabelPairList.lean:169 | A chain position [GE.E24y1] is a pair `a < b` on the chain
+R.15a.3.p2.v68h | DISFact.GE.pairCuts_bounds | RelabelPairList.lean:186 | The cut positions [GE.E24y3] are pairs `a < b` on the chain and strictly nested
+R.15a.3.p2.v68i | DISFact.GE.pairPos_unrelabel | RelabelPairList.lean:220 | The chain position of any projection transports along the relabelling
+R.15a.3.p2.v68i | DISFact.GE.pairCuts_unrelabel | RelabelPairList.lean:230 | The cut positions of any list of projections transport along the relabelling
+R.15a.3.p2.v68i | DISFact.GE.pairOnTargets_unrelabel | RelabelPairList.lean:242 | The target-line test of any list of projections transports along the relabelling
+R.15a.3.p2.v68j | DISFact.GE.nestAmp_unrelabel_list | RelabelPairList.lean:256 | The amplitude in [GE.E26e] for one photon mode and nested cuts transports
+R.15a.3.p2.v68k | DISFact.GE.preIntegrandPPN_unrelabel_list | RelabelPairList.lean:303 | The nested pre-integrand [GE.E26e] with any pair projections transports for a...
+R.15a.3.p2.v68 | DISFact.GE.preIntegrandD_unrelabel_oneGluon_list | RelabelPairList.lean:356 | `hpre` on the terms with pair projections
+R.15a.3.p2.v69 | DISFact.GE.PairListClass | RelabelPairList.lean:420 | The class of terms [R.15a.3.p2.v64] without the condition on the pair project...
+R.15a.3.p2.v69 | DISFact.GE.PairListClass.base | RelabelPairList.lean:429 | The base term with any UV subtractions is in the class
+R.15a.3.p2.v69a | DISFact.GE.PairListClass.approx | RelabelPairList.lean:440 | The class is stable under the approximation [RG.11.d8] with any pair projecti...
+R.15a.3.p2.v69b | DISFact.GE.PairListClass.preIntegrandD | RelabelPairList.lean:462 | `hpre` on the class
 R.15a.3.p2.v61a | DISFact.GE.chainSg_inner_prod | RelabelPairPre.lean:22 | The two end lines of the chain carry no sign
 R.15a.3.p2.v61b | DISFact.GE.length_chainSg | RelabelPairPre.lean:39 | The number of chain factors [GE.E24f]
 R.15a.3.p2.v61c | DISFact.GE.preIntegrandPPT_unrelabel_oneGluon | RelabelPairPre.lean:54 | The target-line pre-integrand [GE.E26d] transports for a graph with one gluon...
