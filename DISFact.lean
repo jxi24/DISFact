@@ -100,6 +100,9 @@ import DISFact.Graphs.GluonPDFTadpoleSum
 import DISFact.Graphs.GluonPDFTadpoleIntegral
 import DISFact.Graphs.GluonPDFTadpoleRouting
 import DISFact.Graphs.GluonPDFTadpoleComponents
+import DISFact.Graphs.GluonPDFTadpoleContractions
+import DISFact.Graphs.GluonPDFTadpoleSelector
+import DISFact.Graphs.GluonPDFContactAssembly
 import DISFact.Graphs.GluonPDFCubicSum
 import DISFact.Graphs.KGluonHardEnd
 import DISFact.Graphs.LightFront
