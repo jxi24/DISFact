@@ -93,10 +93,14 @@ theorem gluonSetConserving_twoLeft (a b : FieldKind nf) {δ₀ δ : ℝ} {k l₁
     (h2 : |l₂.plus| ≤ (1 - δ) * T.Pplus) (hKδ : δ * T.Pplus ≤ |K.plus|) (hKδ' : |K.plus| ≤ (1 - δ) * T.Pplus) :
     T.GluonSetConserving δ₀ δ [(a, true), (.gluon, true), (.gluon, true), (b, false)]
       ({1, 2} : Finset (Fin 4)) ![k, l₁, l₂, K] := by
-  refine ⟨⟨(1 : Fin 4), by decide⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  have n0 : (0 : Fin 4) ∉ ({1, 2} : Finset (Fin 4)) := by decide
+  have m1 : (1 : Fin 4) ∈ ({1, 2} : Finset (Fin 4)) := by decide
+  have m2 : (2 : Fin 4) ∈ ({1, 2} : Finset (Fin 4)) := by decide
+  have n3 : (3 : Fin 4) ∉ ({1, 2} : Finset (Fin 4)) := by decide
+  refine ⟨⟨(1 : Fin 4), m1⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i hi
     change Fin 4 at i
-    fin_cases i <;> first | rfl | exact absurd hi (by decide)
+    fin_cases i <;> first | rfl | exact absurd hi n0 | exact absurd hi n3
   · simpa [Finset.sum_filter, Fin.sum_univ_four, ← hp] using hK
   · simpa [Finset.sum_filter, Fin.sum_univ_four, ← hp] using hK'
   · intro j
@@ -106,7 +110,7 @@ theorem gluonSetConserving_twoLeft (a b : FieldKind nf) {δ₀ δ : ℝ} {k l₁
   · intro j hj
     change Fin 4 at j
     fin_cases j
-    exacts [hk, absurd (by decide) hj, absurd (by decide) hj, hKδ]
+    exacts [hk, absurd m1 hj, absurd m2 hj, hKδ]
   · simp [Finset.sum_filter, Fin.sum_univ_four, hp]
   · simp [Finset.sum_filter, Fin.sum_univ_four, hm]
   · simp [Finset.sum_filter, Fin.sum_univ_four, ht]
@@ -121,10 +125,14 @@ theorem gluonSetConserving_oneEach (a b : FieldKind nf) {δ₀ δ : ℝ} {k₁ l
     (h2 : |l₂.plus| ≤ (1 - δ) * T.Pplus) (hkδ : δ * T.Pplus ≤ |k₂.plus|) (hkδ' : |k₂.plus| ≤ (1 - δ) * T.Pplus) :
     T.GluonSetConserving δ₀ δ [(a, true), (.gluon, true), (.gluon, false), (b, false)]
       ({1, 2} : Finset (Fin 4)) ![k₁, l₁, l₂, k₂] := by
-  refine ⟨⟨(1 : Fin 4), by decide⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  have n0 : (0 : Fin 4) ∉ ({1, 2} : Finset (Fin 4)) := by decide
+  have m1 : (1 : Fin 4) ∈ ({1, 2} : Finset (Fin 4)) := by decide
+  have m2 : (2 : Fin 4) ∈ ({1, 2} : Finset (Fin 4)) := by decide
+  have n3 : (3 : Fin 4) ∉ ({1, 2} : Finset (Fin 4)) := by decide
+  refine ⟨⟨(1 : Fin 4), m1⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i hi
     change Fin 4 at i
-    fin_cases i <;> first | rfl | exact absurd hi (by decide)
+    fin_cases i <;> first | rfl | exact absurd hi n0 | exact absurd hi n3
   · simpa [Finset.sum_filter, Fin.sum_univ_four] using hK
   · simpa [Finset.sum_filter, Fin.sum_univ_four] using hK'
   · intro j
@@ -134,7 +142,7 @@ theorem gluonSetConserving_oneEach (a b : FieldKind nf) {δ₀ δ : ℝ} {k₁ l
   · intro j hj
     change Fin 4 at j
     fin_cases j
-    exacts [hk, absurd (by decide) hj, absurd (by decide) hj, hkδ]
+    exacts [hk, absurd m1 hj, absurd m2 hj, hkδ]
   · simp [Finset.sum_filter, Fin.sum_univ_four, hp, add_comm]
   · simp [Finset.sum_filter, Fin.sum_univ_four, hm, add_comm]
   · simp [Finset.sum_filter, Fin.sum_univ_four, ht, add_comm]
