@@ -82,16 +82,20 @@ theorem StruckLab.labellings {Γ : CutGraph th.nf} {f : Fin th.nf} {T p q x y : 
       remainderUVValueDAt radialDimReg th ct Tg Γ i xB Q μr R'.unrelabel := by
     refine remainderUVValueDAt_unrelabel_of_term radialDimReg th ct Tg Γ G.dis.wf σV σH i xB Q μr R'
       (fun t => (t.route = R' ∧ t.kin = disKin th ct Tg i xB Q μr ∧ t.pdfCt = none) ∧
-        PairClass (fun a b => pairOnTargets hs [.quark a b] = true) T ρ t.unrelabel)
-      ⟨⟨rfl, rfl, rfl⟩, PairClass.base _ T ρ _ R'.unrelabel _⟩ ?_ ?_
-    · rintro R t ⟨⟨h1, h2, h3⟩, h4⟩ t' ht'
+        PairClass (fun a b => pairOnTargets hs [.quark a b] = true) T ρ t.unrelabel ∧
+        (t.unrelabel.pairProj = [] ∨ t.unrelabel.pairProj = [.quark h0 h1]))
+      ⟨⟨rfl, rfl, rfl⟩, PairClass.base _ T ρ _ R'.unrelabel _, .inl rfl⟩ ?_ ?_
+    · rintro R t ⟨⟨k1, h2, h3⟩, h4, h5⟩ t' ht'
       obtain ⟨e1, -, e2, -, e3⟩ := approxTerm_support_fields R.A t t' ht'
-      refine ⟨⟨e1.trans h1, e2.trans h2, e3.trans h3⟩, ?_⟩
+      refine ⟨⟨e1.trans k1, e2.trans h2, e3.trans h3⟩, ?_⟩
       obtain ⟨R, rfl⟩ := (CutGraph.relabelIso Γ σV σH).regionIso.surjective R
       obtain rfl := hall R
       rw [unrelabel_of_mem_approxTerm (σV := σV) (σH := σH) G.aL G.aR (t := t) (t' := t') ht']
-      exact h4.approx (Finset.mem_singleton_self T) G.hard G.onT
-    · rintro t ⟨⟨h1, h2, h3⟩, h4⟩
+      have hov : t.unrelabel.pairProj = [.quark h0 h1] → overlapsPair (.quark h0 h1) t.unrelabel = true := fun h =>
+        (overlapsPair_of_single _ h).trans (by simp [projEdges])
+      refine ⟨h4.approx (Finset.mem_singleton_self T) G.hard G.onT (h5.imp_right hov), .inr ?_⟩
+      exact h5.elim (fun h => addPair_of_nil _ h) fun h => (addPair_of_not_disjoint _ (hov h)).trans h
+    · rintro t ⟨⟨h1, h2, h3⟩, h4, -⟩
       have hr : t.unrelabel.route = R'.unrelabel :=
         congrArg (fun R : MomentumRouting (Γ.relabel σV σH) => R.unrelabel) h1
       have hk : t.kin.pdf = none := by rw [h2]; rfl

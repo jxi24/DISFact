@@ -373,12 +373,10 @@ theorem antiMirror_region (f : Fin nf) (t : Term (CtGraphs.vertexLeftQ true f)) 
     refine if_congr (and_congr Iff.rfl (and_congr ?_ Iff.rfl)) rfl rfl
     change ((CtGraphs.vertexLeft f).g.field e).dual = _ ↔ (CtGraphs.vertexLeft f).g.field e = _
     cases (CtGraphs.vertexLeft f).g.field e <;> simp [FieldKind.dual]
-  · change (addPair _ _).pairProj.map _ = (addPair _ _).pairProj
-    unfold addPair
-    change (if t.pairProj.isEmpty then _ else t.pairProj).map _ =
-      if (antiMirror f t).pairProj.isEmpty then _ else (antiMirror f t).pairProj
-    unfold antiMirror
-    cases t.pairProj <;> rfl
+  · refine (addPair_pairProj_map (Γ := CtGraphs.vertexLeftQ true f) (Γ' := CtGraphs.vertexLeft f)
+      (fun | .quark a b => .quark a b | .gluon a b => .gluon a b) id Function.injective_id (fun q y => ?_)
+      (.quark x y) (t := kGluonsExcept A ∅ (onShellHard (momProj A t))) rfl).symm
+    cases q <;> exact ⟨fun h => ⟨y, h, rfl⟩, fun ⟨_, h, e⟩ => e ▸ h⟩
   · exact (h.region_hardPlus (.quark x y) A).trans (h'.region_hardPlus (.quark x y) A).symm
 
 end DISFact

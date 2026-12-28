@@ -98,8 +98,8 @@ theorem antiVertexLeft_same (f : Fin th.nf) (b : Term (vertexLeftQ true f)) (H :
     simp [pairRegionTerm, addPair, kGluonsExcept, onShellHard, momProj, hp]
   have p1 : (pairRegionTerm (.quark 2 1) {0, 3} b).pairProj = [.quark 2 1] := by
     simp [pairRegionTerm, addPair, kGluonsExcept, onShellHard, momProj, hp]
-  have p2 : (pairRegionTerm (.quark 0 1) {0} (pairRegionTerm (.quark 2 1) {0, 3} b)).pairProj = [.quark 2 1] := by
-    simp [pairRegionTerm, addPair, kGluonsExcept, onShellHard, momProj, hp]
+  have p2 : (pairRegionTerm (.quark 0 1) {0} (pairRegionTerm (.quark 2 1) {0, 3} b)).pairProj = [.quark 2 1] :=
+    (addPair_of_not_disjoint _ ((overlapsPair_of_single _ p1).trans rfl)).trans p1
   have hid : ∀ h L, (b.lsub h).apply L = L := fun h L => by rw [hl, MomSub.id_apply]
   have a1 : ∀ h : Fin 12, h = 5 ∨ h = 7 → ∀ L j, (((pairRegionTerm (.quark 2 1) {0, 3} b).lsub h).apply L j).perp = 0 := by
     intro h hh L j

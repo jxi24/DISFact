@@ -165,7 +165,7 @@ theorem ladderTerm_preIntegrandD (K : Kin nf) (hK : K.pdf = none)
   have hP : PairClass Q (0 : Fin 5) (8 : Fin 12) (ladderTerm σV σH K R').unrelabel := by
     rw [ladderTerm_unrelabel]
     exact (PairClass.base Q (0 : Fin 5) (8 : Fin 12) K R'.unrelabel []).approx
-      (by decide : (0 : Fin 5) ∈ ladderTop) (ladder_gluon_not_mem_hardAttach f anti) hQ
+      (by decide : (0 : Fin 5) ∈ ladderTop) (ladder_gluon_not_mem_hardAttach f anti) hQ (.inl rfl)
   have h := hP.preIntegrandD (ladder_oneGluonChain f anti) (fun _ _ h => h) hK
     ⟨dir, L, lsq, true⟩ rfl η d
   rw [ladderTerm_unrelabel] at h

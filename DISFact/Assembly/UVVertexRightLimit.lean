@@ -240,7 +240,9 @@ theorem vertexLeft_frameLimit_T01 (f : Fin th.nf) (b : Term (vertexLeft f)) (h :
   obtain ⟨-, g4, g9, -, v1⟩ := vertexLeft_region_marks f (.quark 2 1) b
   obtain ⟨g0, -, -, v0, -⟩ := vertexLeft_region_marks f (.quark 0 1) (vertexLeftT1 f b)
   have hE := vertexLeft_preIntegrandD_pair_line_vtx f (vertexLeftT01 f b)
-    (by simp [vertexLeftT01, vertexLeftT1, addPair, kGluonsExcept, onShellHard, momProj, h.proj]) h.pdf rfl h.ins h.res
+    (by
+      have h1 : (vertexLeftT1 f b).pairProj = [.quark 2 1] := addPair_of_nil _ h.proj
+      exact (addPair_of_not_disjoint _ ((overlapsPair_of_single _ h1).trans rfl)).trans h1) h.pdf rfl h.ins h.res
     (by rw [show (vertexLeftT01 f b).gnum 4 = _ from (congrFun g0 4).trans g4, h.g4]; simp) ((congrFun g0 9).trans g9)
     (v0.trans (v1.trans h.vsub)) hC R.q2 R.q4 R.q5 (fun L => (a2 7 (by simp) L).1) l5 u4 p2
     (fun L => (pairRegionTerm_vsub_plus _ _ (vertexLeftT1 f b) 4 L u).trans ((pairRegionTerm_vsub_plus _ _ b 4 L u).trans

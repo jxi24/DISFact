@@ -232,13 +232,11 @@ theorem termEvalDBare_of_nestedForm {Γ : CutGraph th.nf} {σV : Equiv.Perm (Fin
       { Term.base K R with uvSub := l })) s o u hq α β Q pp qm C dens)
     (hQ : 0 < Q) (hp : 0 < pp) (hqm : 0 < qm) :
     termEvalDBare radialDimReg t =ᶠ[𝓝[≠] 0] fun _ => 0 := by
-  let S : Fin Γ.g.nH → Fin Γ.g.nH → Prop := fun a b =>
-    (pairOnTargets hs [.quark a b] || (pairCuts hs [.quark a b]).isSome) = true
-  have hc : PairClass S vT r t.unrelabel := by
-    rw [h3]; exact ((PairClass.base S vT r _ R l).approx hv₁ hr₁ h₁).approx hv₀ hr₀ h₀
+  have hc : PairListClass vT r t.unrelabel := by
+    rw [h3]; exact ((PairListClass.base vT r _ R l).approx hv₁ hr₁ _).approx hv₀ hr₀ _
   rw [← h3] at F
   exact (F.of_unrelabel h1 fun L lsq η d =>
-    hc.preIntegrandD hG (fun _ _ h => h) (by rw [h2]; exact hK) ⟨Pi.single u 1, L, lsq, true⟩ rfl η d).termEvalDBare_eq_zero
+    hc.preIntegrandD hG (by rw [h2]; exact hK) ⟨Pi.single u 1, L, lsq, true⟩ rfl η d).termEvalDBare_eq_zero
       hQ hp hqm
 
 /-- **[P4.h13.reg.g4.a] The nested term of the vertex graph left of the cut is `0`** near `ε = 0`, on every labelling,

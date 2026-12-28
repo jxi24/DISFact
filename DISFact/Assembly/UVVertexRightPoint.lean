@@ -115,7 +115,7 @@ theorem preConj_T0 (a : Bool) (f : Fin th.nf) (b : Term (vertexRightQ a f)) (D :
   obtain ⟨g4, g9, -, -⟩ := rightRegion_marks a f (.quark (0 : Fin 12) (1 : Fin 12)) b
   have c := vertexRightQ_oneCut a f b hC
   have p0 : (pairRegionTerm (.quark (0 : Fin 12) (1 : Fin 12)) {0} b).pairProj = [.quark (0 : Fin 12) (1 : Fin 12)] := by
-    rw [(region_same _ _ b).2.2.2.2.2.2.2.2, hp]; rfl
+    exact addPair_of_nil _ hp
   have x := vertexRightQ_cut_outside a f {0} (Or.inl rfl)
   have s0 := (OneCut.slope_hard (c.region (.quark (0 : Fin 12) (1 : Fin 12)) {0}) (region_lsub (.quark (0 : Fin 12) (1 : Fin 12)) x.1
     (c.mem_inflow (vertexRightQFrame a f) (6 : Fin 12) x.2 rfl (by simp [vertexRightQFrame]))
@@ -130,9 +130,9 @@ theorem preConj_T1 (a : Bool) (f : Fin th.nf) (b : Term (vertexRightQ a f)) (D :
   obtain ⟨n4, n9, -, -⟩ := rightRegion_marks a f (.quark (0 : Fin 12) (1 : Fin 12)) (pairRegionTerm (.quark (0 : Fin 12) (3 : Fin 12)) {0, 3} b)
   have D1 := D.region (.quark (0 : Fin 12) (3 : Fin 12)) {0, 3} k4
   have p1 : (pairRegionTerm (.quark (0 : Fin 12) (3 : Fin 12)) {0, 3} b).pairProj = [.quark (0 : Fin 12) (3 : Fin 12)] := by
-    rw [(region_same _ _ b).2.2.2.2.2.2.2.2, hp]; rfl
+    exact addPair_of_nil _ hp
   have p2 : (pairRegionTerm (.quark (0 : Fin 12) (1 : Fin 12)) {0} (pairRegionTerm (.quark (0 : Fin 12) (3 : Fin 12)) {0, 3} b)).pairProj = [.quark (0 : Fin 12) (3 : Fin 12)] := by
-    rw [(region_same _ _ (pairRegionTerm (.quark (0 : Fin 12) (3 : Fin 12)) {0, 3} b)).2.2.2.2.2.2.2.2, p1]; rfl
+    exact (addPair_of_not_disjoint _ ((overlapsPair_of_single _ p1).trans (by cases a <;> rfl))).trans p1
   exact ⟨preConj_pair_perp a f (pairRegionTerm (.quark (0 : Fin 12) (3 : Fin 12)) {0, 3} b) D1 p1 u η (rightRegion_perp a f (.quark (0 : Fin 12) (3 : Fin 12)) b) k9,
     preConj_pair_perp a f (pairRegionTerm (.quark (0 : Fin 12) (1 : Fin 12)) {0} (pairRegionTerm (.quark (0 : Fin 12) (3 : Fin 12)) {0, 3} b)) (D1.region (.quark (0 : Fin 12) (1 : Fin 12)) {0} n4) p2 u η
       (rightRegion_perp' a f (.quark (0 : Fin 12) (1 : Fin 12)) (.quark (0 : Fin 12) (3 : Fin 12)) b) (n9.trans k9)⟩

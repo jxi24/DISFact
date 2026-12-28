@@ -1,4 +1,4 @@
-import DISFact.Assembly.RelabelPairPre
+import DISFact.Assembly.RelabelPairList
 import DISFact.Assembly.RelabelTermEval
 import DISFact.Assembly.RelabelVertexFacts
 import DISFact.Assembly.UVCancelVertexLeftRemQ
@@ -47,10 +47,14 @@ theorem PairClass.base (Q : Fin Γ.g.nH → Fin Γ.g.nH → Prop) (vT : Fin Γ.g
   proj := .inl rfl
 
 /-- **[R.15a.3.p2.v64b]** The class is stable under the approximation with a quark pair projection
-[RG.11.d8] for a collinear set `A` that contains the target and not the `H` end `r`. -/
+[RG.11.d8] for a collinear set `A` that contains the target and not the `H` end `r`, if `u` has no
+pair projection or one that shares a line with the new pair.
+Old → new (B137 (A), lead 2026-12-27): added the hypothesis `hov`. Without it the nested term carries
+two projections ([RG.11.d7]); see [R.15a.3.p2.v69a] for the class without a condition on them. -/
 theorem PairClass.approx {Q : Fin Γ.g.nH → Fin Γ.g.nH → Prop} {vT : Fin Γ.g.nV} {r : Fin Γ.g.nH}
     {u : Term Γ} (h : PairClass Q vT r u) {A : Finset (Fin Γ.g.nV)} (hT : vT ∈ A)
-    (hr : r ∉ hardAttach Γ A) {a b : Fin Γ.g.nH} (hQ : Q a b) :
+    (hr : r ∉ hardAttach Γ A) {a b : Fin Γ.g.nH} (hQ : Q a b)
+    (hov : u.pairProj = [] ∨ overlapsPair (.quark a b) u = true) :
     PairClass Q vT r (addPair (.quark a b) (kGluonsExcept A ∅ (onShellHard (momProj A u)))) where
   res := h.res
   lsub := by
@@ -70,9 +74,52 @@ theorem PairClass.approx {Q : Fin Γ.g.nH → Fin Γ.g.nH → Prop} {vT : Fin Γ
     exact h.vsub
   proj := by
     refine .inr ?_
-    rcases h.proj with h0 | ⟨a', b', hQ', h0⟩
-    · exact ⟨a, b, hQ, by simp [addPair, kGluonsExcept, onShellHard, momProj, h0]⟩
-    · exact ⟨a', b', hQ', by simp [addPair, kGluonsExcept, onShellHard, momProj, h0]⟩
+    rcases hov with h0 | hov
+    · exact ⟨a, b, hQ, addPair_of_nil _ h0⟩
+    · rcases h.proj with h0 | ⟨a', b', hQ', h0⟩
+      · exact ⟨a, b, hQ, addPair_of_nil _ h0⟩
+      · exact ⟨a', b', hQ', (addPair_of_not_disjoint _ hov).trans h0⟩
+
+/-- **[R.15a.3.p2.v69] The class of terms** [R.15a.3.p2.v64] without the condition on the pair projections. -/
+structure PairListClass (vT : Fin Γ.g.nV) (r : Fin Γ.g.nH) (u : Term Γ) : Prop where
+  res : ∀ h, u.res h = none
+  lsub : u.lsub (Γ.g.pair r) = u.lsub r
+  gnum : ∀ h, u.gnum h ≠ .transverse
+  mark : u.gnum r ≠ .kGluon
+  blob : u.blobMap = none
+  vsub : u.vsub vT = MomSub.id Γ
+
+/-- **[R.15a.3.p2.v69]** The base term with any UV subtractions is in the class. -/
+theorem PairListClass.base (vT : Fin Γ.g.nV) (r : Fin Γ.g.nH) (k : Kin nf) (R : MomentumRouting Γ)
+    (us : List (UVSub Γ)) : PairListClass vT r { Term.base k R with uvSub := us } where
+  res _ := rfl
+  lsub := rfl
+  gnum _ := by simp [Term.base]
+  mark := by simp [Term.base]
+  blob := rfl
+  vsub := rfl
+
+/-- **[R.15a.3.p2.v69a]** The class is stable under the approximation [RG.11.d8] with any pair projection, for a
+collinear set `A` that contains the target and not the `H` end `r`. -/
+theorem PairListClass.approx {vT : Fin Γ.g.nV} {r : Fin Γ.g.nH} {u : Term Γ} (h : PairListClass vT r u)
+    {A : Finset (Fin Γ.g.nV)} (hT : vT ∈ A) (hr : r ∉ hardAttach Γ A) (p : PairProj Γ) :
+    PairListClass vT r (addPair p (kGluonsExcept A ∅ (onShellHard (momProj A u)))) where
+  res := h.res
+  lsub := by
+    simp only [addPair, kGluonsExcept, onShellHard, momProj, Γ.g.pair_invol, h.lsub]
+    exact if_congr and_comm rfl rfl
+  gnum x := by
+    simp only [addPair, kGluonsExcept, onShellHard, momProj]
+    split_ifs
+    · simp
+    · exact h.gnum x
+  mark := by
+    simp only [addPair, kGluonsExcept, onShellHard, momProj, hr, false_and, if_false]
+    exact h.mark
+  blob := h.blob
+  vsub := by
+    simp only [addPair, kGluonsExcept, onShellHard, momProj, hT, if_true]
+    exact h.vsub
 
 /-- **[R.15a.3.p2.v64c]** On the relabelled graph, a term of the approximation [RG.11.d8] pulls back
 to the approximated pulled-back term, if `A` has one quark attachment on each side. -/
@@ -127,6 +174,21 @@ theorem PairClass.preIntegrandD {Q : Fin Γ.g.nH → Fin Γ.g.nH → Prop} {vT :
       (hp.trans (congrArg (fun q => [q]) (PairProj.eq_of_unrelabel_quark hp'))) (hQ a b hab) hb
       h.vsub H hx η d
 
+/-- **[R.15a.3.p2.v69b] `hpre` on the class:** the pre-integrand [GE.E26] of a term whose pull-back is in
+[R.15a.3.p2.v69] transports, whatever pair projections it carries ([R.15a.3.p2.v68]). -/
+theorem PairListClass.preIntegrandD {vT : Fin Γ.g.nV} {r : Fin Γ.g.nH} {hs : List (Fin Γ.g.nH)}
+    (hG : OneGluonChain Γ vT r hs) {t : Term (Γ.relabel σV σH)} (h : PairListClass vT r t.unrelabel)
+    (hpdf : t.kin.pdf = none) (H : HardSplit (Γ.relabel σV σH)) (hx : H.extra = true) (η : ℝ) (d : ℂ) :
+    GE.preIntegrandD t H η d = GE.preIntegrandD t.unrelabel H.unrelabel η d := by
+  have hf : FlipTerm t r := by
+    refine ⟨fun x => ?_, h.lsub, h.gnum, fun hm => h.mark hm.1⟩
+    obtain ⟨y, rfl⟩ := σH.surjective x
+    exact Option.map_eq_none_iff.mp (h.res y)
+  have hb : t.blobMap = none := Option.map_eq_none_iff.mp h.blob
+  by_cases h0 : t.pairProj = []
+  · exact preIntegrandD_unrelabel_oneGluon t hG hf hpdf h0 hb h.vsub H hx η d
+  · exact preIntegrandD_unrelabel_oneGluon_list t hG hf hpdf h0 hb h.vsub H hx η d
+
 end GE
 
 /-- **[R.15a.3.p2.v66] `hterm` of [R.15a.3.p2.v57] from finite checks:** the structural transport of
@@ -146,20 +208,18 @@ theorem remainderUVValueDAt_unrelabel_oneGluon (D : DimReg) (th : QCDTheory)
     (hins : GE.onShellInsertion (GE.Term.base (GE.disKin th ct T i x Q μr) R'.unrelabel) = false) :
     remainderUVValueDAt D th ct T (Γ.relabel σV σH) i x Q μr R' =
       remainderUVValueDAt D th ct T Γ i x Q μr R'.unrelabel := by
-  let S : Fin Γ.g.nH → Fin Γ.g.nH → Prop := fun a b =>
-    (pairOnTargets hs [.quark a b] || (pairCuts hs [.quark a b]).isSome) = true
   refine remainderUVValueDAt_unrelabel_of_pre D th ct T Γ hwf σV σH i x Q μr R' hc hct hins
-    (fun t => t.kin.pdf = none ∧ PairClass S vT r t.unrelabel)
-    ⟨rfl, PairClass.base S vT r _ R'.unrelabel _⟩ ?_ ?_
+    (fun t => t.kin.pdf = none ∧ PairListClass vT r t.unrelabel)
+    ⟨rfl, PairListClass.base vT r _ R'.unrelabel _⟩ ?_ ?_
   · rintro R t ⟨hk, ht⟩ t' ht'
     obtain ⟨R, rfl⟩ := (CutGraph.relabelIso Γ σV σH).regionIso.surjective R
-    obtain ⟨hT, hr, a, b, hL, hR, hS⟩ := hreg R
+    obtain ⟨hT, hr, a, b, hL, hR, -⟩ := hreg R
     have hu := unrelabel_of_mem_approxTerm (σV := σV) (σH := σH) hL hR (t := t) (t' := t') ht'
     refine ⟨(congrArg GE.Kin.pdf (approxTerm_support_fields _ t t' ht').2.2.1).trans hk, ?_⟩
     rw [hu]
-    exact ht.approx hT hr hS
+    exact ht.approx hT hr _
   · rintro t ⟨hk, ht⟩ u L lsq η d
-    exact ht.preIntegrandD hG (fun _ _ h => h) hk ⟨Pi.single u 1, L, lsq, true⟩ rfl η d
+    exact ht.preIntegrandD hG hk ⟨Pi.single u 1, L, lsq, true⟩ rfl η d
 
 /-- **[R.15a.3.p2.v66a]** The regions of `vertexLeftQ a f` satisfy the checks of
 [R.15a.3.p2.v66]: `{0}` with projection `.quark 0 1` on the target lines, `{0, 3}` with `.quark 2 1`

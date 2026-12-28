@@ -209,18 +209,15 @@ theorem evalD_nest_relabel {i : StructFn} {f : Fin th.nf} {p : Fin 12 → Fin 12
   obtain ⟨t, l, e1, e2, e3, e4⟩ := evalD_nested_relabel (Γ := realG f p hp sx sy) radialDimReg (σV := σV) (σH := σH)
     ({(0 : Fin 5)} : Finset (Fin 5)) ({(0 : Fin 5), 3} : Finset (Fin 5)) t1 t2 t3 t4 ct T i x Q μ hR'
   have F := form hL hq0 l
-  let S : Fin 12 → Fin 12 → Prop := fun a b =>
-    (pairOnTargets (Γ := realG f p hp sx sy) hs [.quark a b] ||
-      (pairCuts (Γ := realG f p hp sx sy) hs [.quark a b]).isSome) = true
   have hr₀ : (8 : Fin 12) ∉ hardAttach (realG f p hp sx sy) ({(0 : Fin 5)} : Finset (Fin 5)) := by
     simp [hardAttach, h8]
   have hr₁ : (8 : Fin 12) ∉ hardAttach (realG f p hp sx sy) ({(0 : Fin 5), 3} : Finset (Fin 5)) := by
     simp [hardAttach, h8]
-  have hc : PairClass (Γ := realG f p hp sx sy) S (0 : Fin 5) (8 : Fin 12) t.unrelabel := by
+  have hc : PairListClass (Γ := realG f p hp sx sy) (0 : Fin 5) (8 : Fin 12) t.unrelabel := by
     rw [e3]
-    exact ((PairClass.base (Γ := realG f p hp sx sy) S (0 : Fin 5) (8 : Fin 12) _ R'.unrelabel l).approx
-      (Finset.mem_insert_self _ _) hr₁ (Bool.or_eq_true_iff.2 (.inr hcu))).approx
-      (Finset.mem_singleton_self _) hr₀ (Bool.or_eq_true_iff.2 (.inl hon))
+    exact ((PairListClass.base (Γ := realG f p hp sx sy) (0 : Fin 5) (8 : Fin 12) _ R'.unrelabel l).approx
+      (Finset.mem_insert_self _ _) hr₁ _).approx
+      (Finset.mem_singleton_self _) hr₀ _
   have hr : t.unrelabel.route = R'.unrelabel := by rw [e3]; rfl
   have hlg : ∀ i, ltCoeff (cutTerm t i) (Pi.single j 1) (σH hg) = (R'.unrelabel.loopCoeff hg j : ℂ) := by
     intro i
@@ -236,7 +233,7 @@ theorem evalD_nest_relabel {i : StructFn} {f : Fin th.nf} {p : Fin 12 → Fin 12
   rw [h3'] at F
   have G := F.of_unrelabel (by rw [hr]; exact HardKernelReal.eikCoord_false _ LoopRoute.field_ne)
     (by rw [hr]; exact hL.cg) (by rw [hr]; exact hL.cq) hlg e1 fun L lsq η d =>
-      hc.preIntegrandD hG (fun _ _ h => h) (by rw [e2]; rfl) ⟨Pi.single j 1, L, lsq, true⟩ rfl η d
+      hc.preIntegrandD hG (by rw [e2]; rfl) ⟨Pi.single j 1, L, lsq, true⟩ rfl η d
   obtain ⟨β, hβ, hdens⟩ := exists_holderDensity_quark hT f
   have hP := T.Pplus_pos
   exact (congrArg (fun g : ℂ → ℂ => g =ᶠ[𝓝[≠] 0] fun _ => 0) e4).mpr

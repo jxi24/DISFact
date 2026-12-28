@@ -193,6 +193,47 @@ theorem quarkAttach_card_one_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : �
   have hr := hle false
   cases s <;> omega
 
+/-- **[R.15c.1.h183a]** The quark pairs of two regions of a low-order DIS graph share a line. There is at most one inner
+vertex. On the other side of the cut both regions have the quark target leg as their attachment. -/
+theorem overlapsPair_quarkAttach_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (r r' : Region Γ) {hl hr hl' hr' : Fin Γ.g.nH} (h1 : hl ∈ quarkAttach Γ r.A true)
+    (h2 : hr ∈ quarkAttach Γ r.A false) (h3 : hl' ∈ quarkAttach Γ r'.A true) (h4 : hr' ∈ quarkAttach Γ r'.A false)
+    {t : GE.Term Γ} (ht : t.pairProj = [.quark hl' hr']) : overlapsPair (.quark hl hr) t = true := by
+  obtain ⟨s, hs⟩ : ∃ s, ∀ v, Γ.Inner v → Γ.side v ≠ s := by
+    by_cases h : ∃ v, Γ.Inner v
+    · obtain ⟨v, hv⟩ := h
+      refine ⟨!Γ.side v, fun w hw => ?_⟩
+      have hvw : v = w := by
+        by_contra hne
+        have := GE.two_le_gPower_of_ne hne (hD.one_le_gPower_of_inner hv) (hD.one_le_gPower_of_inner hw)
+        omega
+      subst hvw
+      cases Γ.side v <;> simp
+    · exact ⟨true, fun v hv => (h ⟨v, hv⟩).elim⟩
+  have key : ∀ (R : Region Γ) h, h ∈ quarkAttach Γ R.A s →
+      h ∈ Γ.targetLegs s ∧ CutGraph.isQuarkLike (Γ.g.field h) := by
+    intro R h hh
+    obtain ⟨ha, hq⟩ := Finset.mem_filter.mp hh
+    have ha' := ha
+    simp only [CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and] at ha'
+    obtain ⟨hA, hH, hside⟩ := ha'
+    refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, hside⟩, hq⟩
+    by_contra hnt
+    have hin : Γ.Inner (Γ.g.vtx h) := ⟨hnt, by
+      cases hp : (Γ.g.kind (Γ.g.vtx h)).photonFlavor with
+      | none => rfl
+      | some f => exact (R.property.current_not_mem _ f hp hA).elim⟩
+    exact R.property.attach_not_cut s h ha hq
+      ⟨hnt, fun e => hH (R.property.target_mem _ e), fun e => hs _ hin (e.trans hside)⟩
+  rw [overlapsPair_of_single _ ht]
+  cases s with
+  | true =>
+    obtain rfl := r.property.target_one_quark true _ (key r _ h1).1 _ (key r' _ h3).1 (key r _ h1).2 (key r' _ h3).2
+    simp [projEdges]
+  | false =>
+    obtain rfl := r.property.target_one_quark false _ (key r _ h2).1 _ (key r' _ h4).1 (key r _ h2).2 (key r' _ h4).2
+    simp [projEdges]
+
 /-- **[R.15c.1.h183]** A low-order DIS remainder term is the base graph term or carries
 the single quark pair of some region. B65 (n) preserves its ends under further approximations. -/
 theorem regionRemainderExpr_pairProj_lowOrder (th : QCDTheory) (ct : CounterTerms th.nf)
@@ -214,14 +255,13 @@ theorem regionRemainderExpr_pairProj_lowOrder (th : QCDTheory) (ct : CounterTerm
     simp only [approxTerm, hL, hR', Finset.toList_singleton]
     apply Finsupp.single_mem_supported
     right
-    change projected (if t.pairProj.isEmpty then _ else t.pairProj)
-    by_cases he : t.pairProj.isEmpty
-    · rw [ite_eq_left he]
-      exact ⟨r, hl, hr, rfl, by simp [hL], by simp [hR']⟩
-    · rw [ite_eq_right he]
-      rcases ht with rfl | h
-      · simp [base, GE.Term.base] at he
-      · exact h
+    have m1 : hl ∈ quarkAttach Γ r.A true := by simp [hL]
+    have m2 : hr ∈ quarkAttach Γ r.A false := by simp [hR']
+    rcases ht with rfl | h
+    · exact ⟨r, hl, hr, addPair_of_nil _ rfl, m1, m2⟩
+    · obtain ⟨r', hl', hr', hp, m3, m4⟩ := h
+      exact ⟨r', hl', hr', (addPair_of_not_disjoint _ (overlapsPair_quarkAttach_lowOrder hD hk r r' m1 m2 m3 m4 hp)).trans
+        hp, m3, m4⟩
   have hA (r : Region Γ) (m : GE.GraphExpr Γ) (hm : m ∈ S) : approx T Γ r x Q m ∈ S := by
     rw [approx, Finsupp.linearCombination_apply]
     exact S.sum_mem fun t ht => S.smul_mem _ (step r t ((Finsupp.mem_supported ℂ m).mp hm ht))

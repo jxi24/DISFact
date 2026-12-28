@@ -431,7 +431,10 @@ theorem vertexLeftQ_pairProj (a : Bool) (f : Fin th.nf)
   rw [e₁, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₁
   rw [e₂, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₂
   subst h₀ h₁ h₂
-  simp [addPair, kGluonsExcept, onShellHard, momProj, hb]
+  have h0 : (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} b)))).pairProj = [.quark 0 1] :=
+    addPair_of_nil _ hb
+  exact ⟨addPair_of_nil _ hb,
+    (addPair_of_not_disjoint _ ((overlapsPair_of_single _ h0).trans (by cases a <;> rfl))).trans h0⟩
 
 /-- **[R.15a.3.p3.h5r]** [R.15a.3.p3.h5r] at `a = false` (wrapper until the consumers use
 `vertexLeftQ`). -/

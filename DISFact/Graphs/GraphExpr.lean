@@ -3193,9 +3193,9 @@ assignments of the products of the vertex, line, pair-projection and target fact
   and the projector weights [GE.E7] summed over the photon slots;
 * PDF terms: no `1/(4π)` and no photon weights (Agent H's Born ledger); times the operator
   factor [GE.E13a].
-B65 (n), lead 2026-12-14: terms of [RG.11.d8] now carry at most one pair projection ([RG.11.d7]),
-old → new: the product of two pair factors in a nested approximator term → a single pair
-factor from the retained projection. -/
+A nested approximator term ([RG.11.d8]) carries the projections of all its regions that share no
+half-edge ([RG.11.d7], B65 (n), lead 2026-12-14, changed by B137 (A), project lead 2026-12-27); each
+gives one factor here. With `k ≤ 2` there are two factors only on the quark ladder. -/
 noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : ℂ :=
   let tE := t
   let t := t.factorTerm
@@ -4461,8 +4461,9 @@ def pairNested : List (ℕ × ℕ) → Bool
 project lead 2026-12-09): their positions [GE.E24y1], outermost first, if every projection has a
 position and they are strictly nested [GE.E24y2] (a region term `C_R Γ` with `R` larger than the
 target, or a nested term `T_{R'} C_R Γ`); `none` otherwise or for no projection.
-Old → new (B65 (n), lead 2026-12-14): two positions in a nested approximator term →
-the single projection of `C_R Γ` retained by [RG.11.d7]. -/
+A nested approximator term has one position for each projection kept by [RG.11.d7]: one if the pairs
+of its regions share a half-edge (B65 (n), lead 2026-12-14), several if they are disjoint (B137 (A),
+project lead 2026-12-27; the quark ladder: `[(0, 4), (1, 3)]`, [B137.chk]). -/
 def pairCuts (hs : List (Fin Γ.g.nH)) (ps : List (PairProj Γ)) : Option (List (ℕ × ℕ)) :=
   match ps.mapM (pairPos hs) with
   | some xs =>

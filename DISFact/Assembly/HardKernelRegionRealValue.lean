@@ -324,7 +324,7 @@ theorem exists_form_relabel {i : StructFn} {f : Fin th.nf} {p : Fin 12 → Fin 1
   have hc : PairClass (Γ := realG f p hp sx sy) S (0 : Fin 5) (8 : Fin 12) t.unrelabel := by
     rw [e3]
     exact (PairClass.base (Γ := realG f p hp sx sy) S (0 : Fin 5) (8 : Fin 12) _ R'.unrelabel l).approx
-      (Finset.mem_singleton_self _) hr8 (Bool.or_eq_true_iff.2 (.inl hon))
+      (Finset.mem_singleton_self _) hr8 (Bool.or_eq_true_iff.2 (.inl hon)) (.inl rfl)
   have hr : t.unrelabel.route = R'.unrelabel := by rw [e3]; rfl
   have hlg : ∀ i, ltCoeff (cutTerm t i) (Pi.single j 1) (σH hg) = (R'.unrelabel.loopCoeff hg j : ℂ) := by
     intro i

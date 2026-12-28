@@ -120,8 +120,8 @@ theorem antiVertexLeft_uvBarInput (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexL
     simp [GE.pairRegionTerm, addPair, kGluonsExcept, onShellHard, momProj, hp]
   have p1 : (GE.pairRegionTerm (.quark 2 1) {0, 3} b).pairProj = [.quark 2 1] := by
     simp [GE.pairRegionTerm, addPair, kGluonsExcept, onShellHard, momProj, hp]
-  have p2 : (GE.pairRegionTerm (.quark 0 1) {0} (GE.pairRegionTerm (.quark 2 1) {0, 3} b)).pairProj = [.quark 2 1] := by
-    simp [GE.pairRegionTerm, addPair, kGluonsExcept, onShellHard, momProj, hp]
+  have p2 : (GE.pairRegionTerm (.quark 0 1) {0} (GE.pairRegionTerm (.quark 2 1) {0, 3} b)).pairProj = [.quark 2 1] :=
+    (addPair_of_not_disjoint _ ((overlapsPair_of_single _ p1).trans rfl)).trans p1
   have hid : ∀ h L, (b.lsub h).apply L = L := fun h L => by rw [hl, GE.MomSub.id_apply]
   have a1 : ∀ h : Fin 12, h = 5 ∨ h = 7 → ∀ L j,
       (((GE.pairRegionTerm (.quark 2 1) {0, 3} b).lsub h).apply L j).perp = 0 := by

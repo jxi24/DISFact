@@ -148,9 +148,33 @@ theorem kGluonsExcept_unrelabel (A : Finset (Fin Γ.g.nV)) (S : Finset (Fin Γ.g
 /-- **[R.15a.3.p2.v52d]** Adding a pair projection [RG.11.d7] commutes with the pull-back. -/
 theorem addPair_unrelabel (p : PairProj (Γ.relabel σV σH)) (t : Term (Γ.relabel σV σH)) :
     (addPair p t).unrelabel = addPair p.unrelabel t.unrelabel := by
-  simp only [Term.unrelabel, addPair, List.isEmpty_map]
-  congr 1
-  split_ifs <;> simp
+  have h : ((addPair p t).unrelabel).pairProj = (addPair p.unrelabel t.unrelabel).pairProj := by
+    refine (addPair_pairProj_map PairProj.unrelabel σH.symm σH.symm.injective (fun q y => ?_) p rfl).symm
+    have key : ∀ a b : Fin (Γ.relabel σV σH).g.nH,
+        y ∈ [σH.symm a, Γ.g.pair (σH.symm a), σH.symm b, Γ.g.pair (σH.symm b)] ↔
+          ∃ x ∈ [a, (Γ.relabel σV σH).g.pair a, b, (Γ.relabel σV σH).g.pair b], σH.symm x = y := by
+      intro a b
+      have hp : ∀ c : Fin (Γ.relabel σV σH).g.nH,
+          σH.symm ((Γ.relabel σV σH).g.pair c) = Γ.g.pair (σH.symm c) := fun c => σH.symm_apply_apply _
+      constructor
+      · intro h
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+        rcases h with h | h | h | h
+        · exact ⟨a, by simp, h.symm⟩
+        · exact ⟨_, by simp, (hp a).trans h.symm⟩
+        · exact ⟨b, by simp, h.symm⟩
+        · exact ⟨_, by simp, (hp b).trans h.symm⟩
+      · rintro ⟨x, hx, rfl⟩
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+        rcases hx with rfl | rfl | rfl | rfl
+        · exact List.mem_cons_self
+        · rw [hp]; exact List.mem_cons_of_mem _ List.mem_cons_self
+        · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)
+        · rw [hp]; exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))
+    cases q with
+    | quark a b => exact key a b
+    | gluon a b => exact key a b
+  exact congrArg (fun ps => { t.unrelabel with pairProj := ps }) h
 
 /-- **[R.15a.3.p2.v53a]** Quark attachments [RG.11.d9] transport along the relabelling. -/
 theorem quarkAttach_relabel (A : Finset (Fin Γ.g.nV)) (s : Bool) :

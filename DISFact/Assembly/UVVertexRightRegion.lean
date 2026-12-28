@@ -87,7 +87,7 @@ theorem region_same {Γ : CutGraph nf} (p : PairProj Γ) (A : Finset (Fin Γ.g.n
     (pairRegionTerm p A t).kin = t.kin ∧ (pairRegionTerm p A t).route = t.route ∧ (pairRegionTerm p A t).ins = t.ins ∧
       (pairRegionTerm p A t).blobMap = t.blobMap ∧ (pairRegionTerm p A t).pdfCt = t.pdfCt ∧ (pairRegionTerm p A t).uvSub = t.uvSub ∧
       (pairRegionTerm p A t).res = t.res ∧ (pairRegionTerm p A t).leadingPower = true ∧
-      (pairRegionTerm p A t).pairProj = if t.pairProj.isEmpty then [p] else t.pairProj :=
+      (pairRegionTerm p A t).pairProj = (addPair p t).pairProj :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **[R.15a.3.p2.v230e]** The on-shell loop [RG.11.d13] on `vertexRightQ a f`, plain index type. -/
@@ -211,9 +211,13 @@ theorem region_mirror_gnum (a : Bool) (f : Fin nf) (t : Term (vertexRightQ a f))
 /-- **[R.15a.3.p2.v230j]** Pair projections. -/
 theorem region_mirror_pairProj (a : Bool) (f : Fin nf) (t : Term (vertexRightQ a f)) (p : PairProj (vertexRightQ a f)) (A : Finset (Fin 5)) :
     (rightMirror a f (pairRegionTerm p A t)).pairProj = (pairRegionTerm (mirrorPair a f p) A (rightMirror a f t)).pairProj := by
-  rw [mirror_pairProj, (region_same p A t).2.2.2.2.2.2.2.2, (region_same (mirrorPair a f p) A (rightMirror a f t)).2.2.2.2.2.2.2.2,
-    mirror_pairProj]
-  cases t.pairProj <;> rfl
+  rw [mirror_pairProj, (region_same p A t).2.2.2.2.2.2.2.2, (region_same (mirrorPair a f p) A (rightMirror a f t)).2.2.2.2.2.2.2.2]
+  refine (addPair_pairProj_map (mirrorPair a f) rightPsi rightPsiEquiv.injective (fun q y => ?_) p rfl).symm
+  have key : ∀ x z y : Fin 12, (y ∈ [rightPsi z, chiPairL (rightPsi z), rightPsi x, chiPairL (rightPsi x)]) ↔
+      ∃ w ∈ [x, chiPairR x, z, chiPairR z], rightPsi w = y := by decide +kernel
+  cases q with
+  | quark x z => exact key x z y
+  | gluon x z => exact key x z y
 
 /-- **[R.15a.3.p2.v230k]** Blob map. -/
 theorem region_mirror_blobMap (a : Bool) (f : Fin nf) (t : Term (vertexRightQ a f)) (p : PairProj (vertexRightQ a f)) (A : Finset (Fin 5)) :

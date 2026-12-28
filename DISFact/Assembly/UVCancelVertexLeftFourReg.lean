@@ -482,7 +482,9 @@ theorem vertexLeft_uvBarPoint_regions_line (f : Fin th.nf) (b : GE.Term (CtGraph
       (fun _ => hdeg _ _) (fun _ => continuous_const) ?_
     exact vertexLeft_preIntegrandD_pair_line_vtx f
       (GE.pairRegionTerm (.quark 0 1) {0} (GE.pairRegionTerm (.quark 2 1) {0, 3} b))
-      (by simp [addPair, kGluonsExcept, onShellHard, momProj, hp]) hpdf rfl hins hres
+      (by
+        have h1 : (GE.pairRegionTerm (.quark 2 1) {0, 3} b).pairProj = [.quark 2 1] := addPair_of_nil _ hp
+        exact (addPair_of_not_disjoint _ ((overlapsPair_of_single _ h1).trans rfl)).trans h1) hpdf rfl hins hres
       (by rw [g0', g4, h4]; simp) (by rw [g0', g9]) (v0'.trans (v1.trans hv)) hC hq2 hq4 hq5
       (fun L => (a2 7 L o).trans (collinearProj_ite _ _ (by simp) _))
       (fun L j => (a2 5 L j).trans (collinearProj_ite _ _ (by simp) _))
