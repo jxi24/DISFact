@@ -158,13 +158,13 @@ theorem sum_delta_class {Γ₀ : CutGraph nf} (hc : (labellings Γ₀).card = Na
   rw [Finset.sum_congr rfl e, Finset.sum_const, hc, nsmul_eq_mul, Nat.cast_mul]
   exact mul_div_cancel₀ _ hF
 
-/-- **[P4.h13.y47]** A graph with a gluonic counterterm has the value `0`: it has no open chain and no `ctQuark`. -/
-theorem disOneLoop_gluonCt {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
+/-- **[P4.h13.y47.all]** A graph with a gluonic counterterm has the value `0`: it has no open chain and no `ctQuark`. -/
+theorem disOneLoop_gluonCt_all (sf : StructFn) {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
     (hΓ : Γ ∈ disGraphs th.nf 2) (hc : (cutReps (Γ := Γ)).length = 1) {v : Fin Γ.g.nV}
     (hv : Γ.g.kind v = .ctGluon 1 ∨ Γ.g.kind v = .ctGhost 1) (hpow : ∀ w, w ≠ v → (Γ.g.kind w).gPower = 0)
-    (Q μ : ℝ) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) : disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 := by
+    (Q μ : ℝ) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) : disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε = 0 := by
   have hD : Γ.IsDIS := ((Set.Finite.mem_toFinset _).mp hΓ).1
-  refine disOneLoop_oneCut_eq_zero ct f hc (fun w g n hw => ?_) (fun k R => ?_) Q μ h0 h1
+  refine disOneLoop_oneCut_eq_zero_all sf ct f hc (fun w g n hw => ?_) (fun k R => ?_) Q μ h0 h1
   · by_cases e : w = v
     · rw [e] at hw
       rcases hv with h | h <;> rw [h] at hw <;> cases hw
@@ -180,16 +180,23 @@ theorem disOneLoop_gluonCt {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin t
       have hk := (hcov v (by rcases hv with h | h <;> rw [h] <;> simp)).2
       rcases hv with h | h <;> rw [h] at hk <;> simp at hk
 
+/-- **[P4.h13.y47]** A graph with a gluonic counterterm has the value `0`: it has no open chain and no `ctQuark`. -/
+theorem disOneLoop_gluonCt {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ disGraphs th.nf 2) (hc : (cutReps (Γ := Γ)).length = 1) {v : Fin Γ.g.nV}
+    (hv : Γ.g.kind v = .ctGluon 1 ∨ Γ.g.kind v = .ctGhost 1) (hpow : ∀ w, w ≠ v → (Γ.g.kind w).gPower = 0)
+    (Q μ : ℝ) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) : disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 :=
+  disOneLoop_gluonCt_all .F2 ct f hΓ hc hv hpow Q μ h0 h1
+
 set_option maxRecDepth 16384 in
-/-- **[P4.h13.y48] The counterterm part of the partonic side:** the one-cut order-two DIS graphs of a quark target with a
+/-- **[P4.h13.y48.all] The counterterm part of the partonic side:** the one-cut order-two DIS graphs of a quark target with a
 counterterm vertex sum to `e_f² (2 ct(ctCurrent f 1) − ct(ctQuark f 1))` at the endpoint. -/
-theorem sum_oneCut_ct (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) (hG : th.gaugeParam = 1)
+theorem sum_oneCut_ct_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) (hG : th.gaugeParam = 1)
     {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ hasCt (Γ := Γ) = true),
-      (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta) =
-      (th.charge f : ℂ) ^ 2 * (2 * ct (.ctCurrent f 1) ε - ct (.ctQuark f 1) ε) := by
+      (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta) =
+      bornFactor sf * ((th.charge f : ℂ) ^ 2 * (2 * ct (.ctCurrent f 1) ε - ct (.ctQuark f 1) ε)) := by
   classical
-  let g : CutGraph th.nf → ℂ := fun Γ => (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta
+  let g : CutGraph th.nf → ℂ := fun Γ => (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta
   let s := (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ hasCt (Γ := Γ) = true)
   have hsub : ∀ {Γ₀ : CutGraph th.nf}, Γ₀.IsDIS → Γ₀.g.gPower = 2 → (cutReps (Γ := Γ₀)).length = 1 →
       ∀ {k : VertexKind th.nf} {b : Bool}, HasSideVtx Γ₀ k b → k.ctOrder.isSome = true → labellings Γ₀ ⊆ s := by
@@ -223,13 +230,13 @@ theorem sum_oneCut_ct (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     refine Finset.sum_subset (Finset.union_subset s1 (Finset.union_subset s2 (Finset.union_subset s3 s4)))
       fun Γ hΓ hn => ?_
     obtain ⟨hΓ, hc, hct⟩ := Finset.mem_filter.1 hΓ
-    have hz : disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 := by
+    have hz : disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε = 0 := by
       by_cases hl : partonicTreeLegs Γ (.quark f)
       · rcases mem_labellings_ct hΓ hl hct with h | ⟨v, hv, hpow⟩
         · refine absurd ?_ hn
           simp only [Finset.mem_union]
           exact h
-        · exact disOneLoop_gluonCt ct f hΓ hc hv hpow Q μ h0 h1
+        · exact disOneLoop_gluonCt_all sf ct f hΓ hc hv hpow Q μ h0 h1
       · unfold disOneLoop
         rw [dite_eq_left hQ, ite_eq_right fun h => hl h.2]
     change CoeffFn.delta _ = 0
@@ -241,17 +248,26 @@ theorem sum_oneCut_ct (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
   rw [(ctStruck_eq f).1] at c3
   rw [(ctStruck_eq f).2] at c4
   have v1 := sum_delta_class c1 (g := g) fun Γ hΓ =>
-    congrArg CoeffFn.delta (disOneLoop_ctCurrent_relabel th ct f μ hQ h1 (.inl hΓ))
+    congrArg CoeffFn.delta (disOneLoop_ctCurrent_relabel_all sf th ct f μ hQ h1 (.inl hΓ))
   have v2 := sum_delta_class c2 (g := g) fun Γ hΓ =>
-    congrArg CoeffFn.delta (disOneLoop_ctCurrent_relabel th ct f μ hQ h1 (.inr hΓ))
+    congrArg CoeffFn.delta (disOneLoop_ctCurrent_relabel_all sf th ct f μ hQ h1 (.inr hΓ))
   have v3 := sum_delta_class c3 (g := g) fun Γ hΓ =>
-    congrArg CoeffFn.delta (disOneLoop_ctCut_relabel th ct f hG μ hQ h1 (.inl hΓ))
+    congrArg CoeffFn.delta (disOneLoop_ctCut_relabel_all sf th ct f hG μ hQ h1 (.inl hΓ))
   have v4 := sum_delta_class c4 (g := g) fun Γ hΓ =>
-    congrArg CoeffFn.delta (disOneLoop_ctCut_relabel th ct f hG μ hQ h1 (.inr hΓ))
+    congrArg CoeffFn.delta (disOneLoop_ctCut_relabel_all sf th ct f hG μ hQ h1 (.inr hΓ))
   change (∑ Γ ∈ s, g Γ) = _
   rw [hU, Finset.sum_union (Finset.disjoint_union_right.2 ⟨d12, Finset.disjoint_union_right.2 ⟨d13, d14⟩⟩),
     Finset.sum_union (Finset.disjoint_union_right.2 ⟨d23, d24⟩), Finset.sum_union d34, v1, v2, v3, v4]
   ring
+
+/-- **[P4.h13.y48] The counterterm part of the partonic side:** the one-cut order-two DIS graphs of a quark target with a
+counterterm vertex sum to `e_f² (2 ct(ctCurrent f 1) − ct(ctQuark f 1))` at the endpoint. -/
+theorem sum_oneCut_ct (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) (hG : th.gaugeParam = 1)
+    {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
+    (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ hasCt (Γ := Γ) = true),
+      (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta) =
+      (th.charge f : ℂ) ^ 2 * (2 * ct (.ctCurrent f 1) ε - ct (.ctQuark f 1) ε) := by
+  simpa only [bornFactor_F2, one_mul] using sum_oneCut_ct_all .F2 th ct f hG μ hQ h0 h1
 
 /-! ### Values by the number of cut lines -/
 

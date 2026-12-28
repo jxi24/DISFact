@@ -38,11 +38,11 @@ theorem disTwoBody_zero (t : Term Γ) (f : Fin nf) (h : ∀ H d, quarkDISNumerat
   unfold disTwoBody twoParticleCut
   simp only [h, hs, he, mul_zero, ite_self]
 
-/-- **[P4.h13.x4]** A two-cut graph without an open quark chain has the value `0`. -/
-theorem disOneLoop_eq_zero {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
+/-- **[P4.h13.x4.all]** A two-cut graph without an open quark chain has the value `0`. -/
+theorem disOneLoop_eq_zero_all (sf : StructFn) {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
     (hc2 : (cutReps (Γ := Γ)).length = 2)
     (hchain : ∀ (k : Kin th.nf) (R : MomentumRouting Γ), openChain (Term.base k R) = none)
-    (Q μ : ℝ) (ε : ℂ) : disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 := by
+    (Q μ : ℝ) (ε : ℂ) : disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε = 0 := by
   classical
   obtain ⟨a, b, hab⟩ := List.length_eq_two.1 hc2
   have key : ∀ P : ℂ → ℝ → ℂ, (∀ z, P ε z = 0) →
@@ -70,14 +70,21 @@ theorem disOneLoop_eq_zero {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin t
           · split
             · rw [disTwoBody_zero _ f (fun H d => ?_), zero_div]
               unfold quarkDISNumerator
-              have h := hchain (disTerm th ct R .F2 Q μ z hQ hz.1).kin R
-              change openChain (disTerm th ct R .F2 Q μ z hQ hz.1) = none at h
+              have h := hchain (disTerm th ct R sf Q μ z hQ hz.1).kin R
+              change openChain (disTerm th ct R sf Q μ z hQ hz.1) = none at h
               rw [h]
             · rfl
           · rfl
         · rfl
   · rfl
   · rfl
+
+/-- **[P4.h13.x4]** A two-cut graph without an open quark chain has the value `0`. -/
+theorem disOneLoop_eq_zero {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
+    (hc2 : (cutReps (Γ := Γ)).length = 2)
+    (hchain : ∀ (k : Kin th.nf) (R : MomentumRouting Γ), openChain (Term.base k R) = none)
+    (Q μ : ℝ) (ε : ℂ) : disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 :=
+  disOneLoop_eq_zero_all .F2 ct f hc2 hchain Q μ ε
 
 /-! ### The open chain -/
 

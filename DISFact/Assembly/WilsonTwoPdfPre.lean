@@ -30,7 +30,9 @@ theorem pdfChain_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term (wi
   · rcases c with _ | _ | _ <;> cases anti <;> rfl
   · intro v
     cases anti <;> fin_cases v <;> simp (config := {decide := true}) [isPdfOp, ladderParton]
-  · cases anti <;> decide
+  · cases anti
+    · exact (by decide : (1 : Fin 5) ≠ 2)
+    · exact (by decide : (2 : Fin 5) ≠ 1)
   · cases anti <;> rfl
   · cases anti <;> rfl
   · rcases c with _ | _ | _ <;> cases anti <;> rfl
@@ -71,19 +73,31 @@ theorem pdfTargetMatD_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Ter
   have v3 : eikVertexD (Γ := wilG f anti c) [((2 : Fin 14), (1, e 2, e 2)), ((3 : Fin 14), (1, e 3, e 3))] (3 : Fin 5) =
       Chain.sideConj (c.getD true) (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
         DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT 2)) := by
+    have hs : ([((2 : Fin 14), ((1 : ℂ), e 2, e 2)), ((3 : Fin 14), ((1 : ℂ), e 3, e 3))]).find?
+        (fun z => z.1 == (10 : Fin 14) || (wilG f anti c).g.pair z.1 == (10 : Fin 14)) = some ((2 : Fin 14), ((1 : ℂ), e 2, e 2)) := by
+      rcases c with _ | _ | _ <;> rfl
+    have hl : ndotLine [((1 : ℂ), [Chain.Atom.vec (Chain.basisSlot (μT 2))])] =
+        DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT 2)) := by
+      simp only [ndotLine, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, one_mul, add_zero]
     unfold eikVertexD
-    simp only [f3, List.find?_cons, p2, beq_self_eq_true, Bool.or_true, ite_self]
-    simp only [e, ndotLine, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, one_mul, add_zero]
-    rfl
+    rw [f3]
+    dsimp only
+    erw [hs]
+    exact congrArg₂ (· * ·) (by rcases c with _ | _ | _ <;> rfl) hl
   have v4 : eikVertexD (Γ := wilG f anti c) [((2 : Fin 14), (1, e 2, e 2)), ((3 : Fin 14), (1, e 3, e 3))] (4 : Fin 5) =
       Chain.sideConj (c.getD false) (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
         DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT 3)) := by
-    have n1 : ((2 : Fin 14) == (13 : Fin 14)) = false := by decide
-    have n2 : ((10 : Fin 14) == (13 : Fin 14)) = false := by decide
+    have hs : ([((2 : Fin 14), ((1 : ℂ), e 2, e 2)), ((3 : Fin 14), ((1 : ℂ), e 3, e 3))]).find?
+        (fun z => z.1 == (13 : Fin 14) || (wilG f anti c).g.pair z.1 == (13 : Fin 14)) = some ((3 : Fin 14), ((1 : ℂ), e 3, e 3)) := by
+      rcases c with _ | _ | _ <;> rfl
+    have hl : ndotLine [((1 : ℂ), [Chain.Atom.vec (Chain.basisSlot (μT 3))])] =
+        DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT 3)) := by
+      simp only [ndotLine, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, one_mul, add_zero]
     unfold eikVertexD
-    simp only [f4, List.find?_cons, p2, p3, n1, n2, beq_self_eq_true, Bool.or_true, Bool.or_false, ite_self]
-    simp only [e, ndotLine, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, one_mul, add_zero]
-    rfl
+    rw [f4]
+    dsimp only
+    erw [hs]
+    exact congrArg₂ (· * ·) (by rcases c with _ | _ | _ <;> rfl) hl
   have q1 : quarkLineD t H η (wilEnds anti).1 = fone :=
     quarkLineD_target t hins H η (by rcases c with _ | _ | _ <;> cases anti <;> rfl)
   have q2 : quarkLineD t H η (wilEnds anti).2 = fone :=
@@ -155,11 +169,11 @@ theorem preIntegrandD_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (k : Kin
   refine (congrArg _ ((Finset.sum_congr rfl fun σ _ => e σ).trans ((Finset.mul_sum _ _ _).symm.trans
     (congrArg (wilCoupling c * ·) hs)))).trans ?_
   change _ = twoConst * (P * ∑ x : TwoIdx, _)
+  refine (mul_assoc _ _ _).trans ?_
   unfold twoConst
-  have hP' := hP
-  generalize (∑ x : TwoIdx, twoColor anti x * twoAmpF k.T f anti c K g₁ g₂ x *
-    (DiracModel4.g (cvec wilsonDir) (Chain.basisSlot x.2.2.2.2) * wardProj anti x.2.1 x.2.2.1 x.2.2.2.1)) = S at *
-  linear_combination (1 / ((Nat.factorial 5 : ℂ) * (Nat.factorial 14 : ℂ)) * S) * hP
+  have key : ∀ z E W S : ℂ, E * W = (4 * Real.pi) ^ 2 * P → z * (E * (W * S)) = z * (4 * Real.pi) ^ 2 * (P * S) := by
+    intro z E W S h; linear_combination (z * S) * h
+  exact key _ _ _ _ hP
 
 end OrderTwo
 
