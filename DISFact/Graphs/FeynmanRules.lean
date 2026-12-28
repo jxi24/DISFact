@@ -227,6 +227,38 @@ def GluonEndpointConserving (δ : ℝ) (legs : List (FieldKind nf × Bool)) (i :
       (∑ j with (legs.get j).2 = true, (ks j).perp) =
         ∑ j with (legs.get j).2 = false, (ks j).perp
 
+/-- **[H3.d3s] Gluon-set-endpoint, momentum-conserving leg configurations** at margin `δ` around a
+nonempty set `S` of gluon legs (decision B134, option (A), project lead 2026-12-26): every leg in `S`
+is a gluon whose plus momentum may take any value with `|kᵢ⁺| ≤ (1 − δ) P⁺`, including `kᵢ⁺ = 0` and
+both signs, for all legs of `S` at the same time; every other leg, in particular every quark leg, is
+interior (`δ P⁺ ≤ |kⱼ⁺| ≤ (1 − δ) P⁺`); momentum is conserved across the cut and the total left plus
+fraction lies in `[δ, 1 − δ]`. For `S = {i}` this is [H3.d3g]. The condition gets weaker as `S`
+grows. -/
+def GluonSetEndpointConserving (δ : ℝ) (legs : List (FieldKind nf × Bool))
+    (S : Finset (Fin legs.length)) (ks : Fin legs.length → LC) : Prop :=
+  S.Nonempty ∧ (∀ i ∈ S, (legs.get i).1 = FieldKind.gluon) ∧
+    δ ≤ (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ∧
+    (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1 - δ ∧
+    (∀ j, |(ks j).plus| ≤ (1 - δ) * T.Pplus) ∧
+    (∀ j, j ∉ S → δ * T.Pplus ≤ |(ks j).plus|) ∧
+    (∑ j with (legs.get j).2 = true, (ks j).plus) =
+        ∑ j with (legs.get j).2 = false, (ks j).plus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).minus) =
+        ∑ j with (legs.get j).2 = false, (ks j).minus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).perp) =
+        ∑ j with (legs.get j).2 = false, (ks j).perp
+
+/-- **[H3.d3s1]** A configuration in the neighbourhood [H3.d3g] of one gluon leg `i` is in the
+neighbourhood [H3.d3s] of the set `{i}`. -/
+theorem GluonEndpointConserving.toSet {δ : ℝ} {legs : List (FieldKind nf × Bool)}
+    {i : Fin legs.length} {ks : Fin legs.length → LC} (h : T.GluonEndpointConserving δ legs i ks) :
+    T.GluonSetEndpointConserving δ legs {i} ks := by
+  obtain ⟨hg, h1, h2, h3, h4, h5⟩ := h
+  refine ⟨Finset.singleton_nonempty i, fun j hj => ?_, h1, h2, h3,
+    fun j hj => h4 j fun e => hj (Finset.mem_singleton.2 e), h5⟩
+  obtain rfl := Finset.mem_singleton.1 hj
+  exact hg
+
 /-- **[H3] Collinear scaling of the target subgraph** (DRAFT, for review). Under the boost
 `k ↦ (λk⁺, k⁻/λ, k_T)` of all legs together with `P⁺ ↦ λP⁺` the amplitude is invariant
 (boost covariance: not needed at one loop, since the decay variable is boost invariant and `P⁺`
@@ -273,7 +305,13 @@ no condition on the sign of the square → new clause `spacelike`, the total mom
 left of the cut has square `≤ 0`. Reason: a stable target. If the spectator system has mass `M_X ≥ M`,
 the total momentum `k` with `ξ = k⁺/P⁺` has `k² = ξM² − (ξM_X² + k_T²)/(1 − ξ) ≤ −ξ²M²/(1 − ξ) < 0`. For
 `k² > 0` the two propagators of the order-two ladder pinch at `η → 0`. The condition is not imposed leg by
-leg: with several target legs one leg may be timelike. The other clauses are unchanged. -/
+leg: with several target legs one leg may be timelike. The other clauses are unchanged.
+
+Several gluons at zero plus momentum (decision of the project lead, 2026-12-26, B134, option (A)), old → new:
+`holder_gluon` for one gluon leg at `k⁺ = 0`, every other leg interior → for a nonempty set of gluon legs, all
+of which may reach `k⁺ = 0`, the quark legs interior. Reason: at `k = 2` two target gluons end on the Wilson
+line, and `∫dl₁⁺dl₂⁺ T/((l₁⁺ + l₂⁺ − iη)(l₂⁺ − iη))` need not converge as `η → 0` if `T` depends on `l₁⁺/l₂⁺`
+near `l₁⁺ = l₂⁺ = 0`. The other clauses are unchanged. -/
 structure CollinearScaling : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
   `(0, 1]` of `P⁺` -/
@@ -312,12 +350,15 @@ structure CollinearScaling : Prop where
       ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
         C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
   /-- Hölder continuity across zero gluon plus momentum (decision of the project lead, 2026-12-18,
-  B82, option (A′)): the same estimate, two-sided and with no jump at `kᵢ⁺ = 0`, for pairs of
-  configurations in the gluon-endpoint neighbourhood [H3.d3g] of a gluon leg `i` (the zero-plus
-  configuration itself included) -/
+  B82, option (A′)): the same estimate, two-sided and with no jump at zero plus momentum, for pairs
+  of configurations in the neighbourhood [H3.d3s] of a nonempty set `S` of gluon legs, all of which
+  may reach `k⁺ = 0`, also at the same time, while the quark legs stay interior (decision of the
+  project lead, 2026-12-26, B134, option (A)). Old → new: one gluon leg `i` with
+  `GluonEndpointConserving δ legs i` [H3.d3g] → a set `S` with `GluonSetEndpointConserving δ legs S`;
+  the old clause is the case `S = {i}` ([H3.g1]) -/
   holder_gluon : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ,
-    ∃ C : ℝ, ∀ (i : Fin legs.length) ks ks', T.GluonEndpointConserving δ legs i ks →
-      T.GluonEndpointConserving δ legs i ks' →
+    ∃ C : ℝ, ∀ (S : Finset (Fin legs.length)) ks ks', T.GluonSetEndpointConserving δ legs S ks →
+      T.GluonSetEndpointConserving δ legs S ks' →
       ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
         C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
   /-- spacelike total momentum: the total momentum leaving `T` on the left of the cut has square
@@ -328,6 +369,20 @@ structure CollinearScaling : Prop where
         ∑ j with (legs.get j).2 = true, (ks j).perp⟩
       ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
         ∑ j with (legs.get j).2 = true, (ks j).perp⟩ ≤ 0
+
+variable {T} in
+/-- **[H3.g1] One gluon leg at zero plus momentum:** the clause `holder_gluon` for the sets `S = {i}`,
+which is its form before B134 (decision B82, option (A′), project lead 2026-12-18). -/
+theorem CollinearScaling.holder_gluon_single (hT : T.CollinearScaling) :
+    ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ,
+      ∃ C : ℝ, ∀ (i : Fin legs.length) ks ks', T.GluonEndpointConserving δ legs i ks →
+        T.GluonEndpointConserving δ legs i ks' →
+        ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
+          C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks') := by
+  obtain ⟨α, h0, h1, H⟩ := hT.holder_gluon
+  refine ⟨α, h0, h1, fun legs spins colors δ hδ N => ?_⟩
+  obtain ⟨C, hC⟩ := H legs spins colors δ hδ N
+  exact ⟨C, fun i ks ks' h h' => hC {i} ks ks' (h.toSet T) (h'.toSet T)⟩
 
 end TargetSubgraph
 

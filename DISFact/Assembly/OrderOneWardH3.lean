@@ -291,7 +291,7 @@ theorem continuousOn_sliceAmp (hT : T.CollinearScaling) (h : WardLegs T legs ks)
     ContinuousOn (Function.uncurry (sliceAmp T legs ks A spins colors))
       {p : WardVar × ℝ | |p.2| < T.Pplus ∧ |A - p.2| < T.Pplus ∧ 0 < |A - p.2|} := by
   have hP := T.Pplus_pos
-  obtain ⟨α, hα, -, H⟩ := hT.holder_gluon
+  obtain ⟨α, hα, -, H⟩ := hT.holder_gluon_single
   obtain ⟨i, hi⟩ := h.endpoint
   rintro p0 ⟨h1, h2, h3⟩
   refine ContinuousAt.continuousWithinAt ?_
@@ -547,7 +547,7 @@ theorem exists_poleRegular_sliceAmp (hT : T.CollinearScaling) (h : WardLegs T le
       (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx),
       PoleRegular a α (sliceAmp T legs ks A spins colors) := by
   have hP := T.Pplus_pos
-  obtain ⟨α, hα, -, H⟩ := hT.holder_gluon
+  obtain ⟨α, hα, -, H⟩ := hT.holder_gluon_single
   obtain ⟨i, hi⟩ := h.endpoint
   set a := min (A / 2) ((T.Pplus - A) / 2) with ha
   have ha0 : 0 < a := lt_min (by linarith) (by linarith)

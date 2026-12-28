@@ -107,7 +107,7 @@ theorem TargetSubgraph.CollinearScaling.interior_amp_le {nf : ℕ} {T : TargetSu
 /-- **[H3.3.e] The clauses [H3.b1] are preserved by a bounded Hölder momentum-dependent weight:** if `T`
 obeys them,
 `w` is permutation-invariant with `‖w‖ ≤ B` and is Hölder with exponent `β ∈ (0, 1]` in `collinearDist` on interior
-configurations and across zero gluon plus ([H3.d3g]; B83, option (B), project lead 2026-12-18),
+configurations and across zero gluon plus ([H3.d3s]; B83, option (B), project lead 2026-12-18; sets of gluon legs: B134 (A)),
 and the amplitude obeys the decay bound `‖amp‖ ≤ K w_N` on the gluon-endpoint domain, then the
 reweighted target obeys them, with the same `η` and Hölder exponent
 `min(α, β)`. -/
@@ -122,11 +122,11 @@ theorem TargetSubgraph.CollinearScalingBase.mulMomWeight {nf : ℕ} {T : TargetS
     (hL : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ ks ks', T.InteriorConserving δ legs ks →
       T.InteriorConserving δ legs ks' →
         ‖w legs ks spins colors - w legs ks' spins colors‖ ≤ L * T.collinearDist ks ks' ^ β)
-    (hLg : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ (i : Fin legs.length) ks ks',
-      T.GluonEndpointConserving δ legs i ks → T.GluonEndpointConserving δ legs i ks' →
+    (hLg : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ (S : Finset (Fin legs.length)) ks ks',
+      T.GluonSetEndpointConserving δ legs S ks → T.GluonSetEndpointConserving δ legs S ks' →
         ‖w legs ks spins colors - w legs ks' spins colors‖ ≤ L * T.collinearDist ks ks' ^ β)
     (hA : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ N : ℝ, ∃ K : ℝ, 0 ≤ K ∧
-      ∀ (i : Fin legs.length) ks, T.GluonEndpointConserving δ legs i ks →
+      ∀ (S : Finset (Fin legs.length)) ks, T.GluonSetEndpointConserving δ legs S ks →
         ‖T.amp legs ks spins colors‖ ≤ K * T.decayWeight N ks) :
     (T.mulMomWeight w hw).CollinearScalingBase where
   support legs ks spins colors h := hT.support legs ks spins colors (right_ne_zero_of_mul h)
@@ -266,7 +266,7 @@ theorem TargetSubgraph.CollinearScalingBase.mulMomWeight {nf : ℕ} {T : TargetS
 
 /-- **[H3.3] H3 is preserved by a bounded Hölder momentum-dependent weight:** if `T` obeys H3,
 `w` is permutation-invariant with `‖w‖ ≤ B` and is Hölder with exponent `β ∈ (0, 1]` in `collinearDist` on interior
-configurations and across zero gluon plus ([H3.d3g]; B83, option (B), project lead 2026-12-18),
+configurations and across zero gluon plus ([H3.d3s]; B83, option (B), project lead 2026-12-18; sets of gluon legs: B134 (A)),
 and the amplitude obeys the decay bound `‖amp‖ ≤ K w_N` on the gluon-endpoint domain, then the
 reweighted target obeys H3, with the same `η` and Hölder exponent
 `min(α, β)`. -/
@@ -281,11 +281,11 @@ theorem TargetSubgraph.CollinearScaling.mulMomWeight {nf : ℕ} {T : TargetSubgr
     (hL : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ ks ks', T.InteriorConserving δ legs ks →
       T.InteriorConserving δ legs ks' →
         ‖w legs ks spins colors - w legs ks' spins colors‖ ≤ L * T.collinearDist ks ks' ^ β)
-    (hLg : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ (i : Fin legs.length) ks ks',
-      T.GluonEndpointConserving δ legs i ks → T.GluonEndpointConserving δ legs i ks' →
+    (hLg : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ (S : Finset (Fin legs.length)) ks ks',
+      T.GluonSetEndpointConserving δ legs S ks → T.GluonSetEndpointConserving δ legs S ks' →
         ‖w legs ks spins colors - w legs ks' spins colors‖ ≤ L * T.collinearDist ks ks' ^ β)
     (hA : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ N : ℝ, ∃ K : ℝ, 0 ≤ K ∧
-      ∀ (i : Fin legs.length) ks, T.GluonEndpointConserving δ legs i ks →
+      ∀ (S : Finset (Fin legs.length)) ks, T.GluonSetEndpointConserving δ legs S ks →
         ‖T.amp legs ks spins colors‖ ≤ K * T.decayWeight N ks) :
     (T.mulMomWeight w hw).CollinearScaling :=
   (hT.toBase.mulMomWeight w hw hB0 hB hβ0 hL hLg hA).toCollinearScaling
@@ -411,11 +411,13 @@ theorem spacelikeQuarkTarget_collinearScalingBase (nf : ℕ) (f : Fin nf) :
       gaussTarget, one_pow, div_one, mul_one]
     exact Finset.sum_le_sum fun j _ => (abs_spacelikeCutoff_sub_le _ _).trans (by
       linarith [abs_nonneg ((ks j).plus - (ks' j).plus), norm_nonneg ((ks j).perp - (ks' j).perp)])
-  · intro i ks hg
+  · intro S ks hg
     have h0 : (gaussQuarkTarget nf f).amp legs ks spins colors = 0 := by
       by_contra h0
       obtain rfl := eq_of_quarkPairWeight_ne_zero (left_ne_zero_of_mul h0)
-      have hgl := hg.1
+      obtain ⟨i, hi⟩ := hg.1
+      have hgl := hg.2.1 i hi
+      clear hi
       fin_cases i <;> simp at hgl
     rw [h0, norm_zero, zero_mul]
 
