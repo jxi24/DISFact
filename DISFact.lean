@@ -466,6 +466,7 @@ import DISFact.Assembly.OrderTwoAntiLadderSum
 import DISFact.Assembly.OrderTwoAntiReal
 import DISFact.Assembly.OrderTwoAntiRealNest
 import DISFact.Assembly.OrderTwoAntiRealPre
+import DISFact.Assembly.OrderTwoAntiRealSum
 import DISFact.Assembly.OrderTwoLadderIntegral
 import DISFact.Assembly.OrderTwoLadderSum
 import DISFact.Assembly.OrderTwoLadderValue
