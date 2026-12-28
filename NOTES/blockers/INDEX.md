@@ -125,3 +125,4 @@ B138 | decided (B) 2026-12-27, not implemented | H1 `pdf_finite` for the gluon a
 B144 | decided (A) 2026-12-27, not implemented | the contact endpoint of B44 (a) can be replaced by a single endpoint with `ξP⁺` (Collins (7.52)): no new graph predicates; rec. (A) | NOTES/blockers/B144.md
 B145 | decided (A) 2026-12-27, not implemented | H1 `pdf_finite` for the gluon at k = 2 fails with the QCD `Z` if the gluon pair has an `A⁺` component; rec. (A) H3 clause | NOTES/blockers/B145.md
 B148 | OPEN (lead) 2026-12-27 | the `ggg` and ghost rules right of the cut lack a factor −1 (derivative coupling, physical outgoing momenta); mirror graphs get the wrong sign, also in `gggLorentzD` (B85); rec. (A) fix `bosonRule` | NOTES/blockers/B148.md
+B152 | decided 2026-12-27, not implemented | two loops: gluons on the Wilson line carry `g₀A₀`, so `pdfBare` needs a counterterm `δ_W` at `eikonalG` vertices from `g³` on; separate colour evaluator for `gggg` | NOTES/blockers/B152.md
