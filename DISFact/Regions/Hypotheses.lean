@@ -623,7 +623,7 @@ theorem gaussTarget_norm_amp_le (nf : ℕ) (legs : List (FieldKind nf × Bool))
     exact Finset.prod_nonneg fun j _ => (Real.exp_pos _).le
 
 /-- **[H3.1.c18] Hölder core of `gaussTarget`:** on any set of configurations with total left plus
-fraction in `[δ, 1 − δ]`, every leg `|kⱼ⁺| ≤ (1 − δ) P⁺` and momentum conservation, the Gaussian obeys
+fraction in `[δ, 1 − δ]`, every leg `|kⱼ⁺| ≤ P⁺` (B161; before: `≤ (1 − δ) P⁺`) and momentum conservation, the Gaussian obeys
 the H3 Hölder estimate with `α = 1` and `C = 2 (2 e ⌈M + 1⌉!)^{#legs} (2^M)^{#legs}`. Shared by the
 interior clause and the gluon-endpoint clause (B82 (A′)); no lower bound on `|kⱼ⁺|` is used. -/
 theorem gaussTarget_holder_on (nf : ℕ) (legs : List (FieldKind nf × Bool))
@@ -633,7 +633,7 @@ theorem gaussTarget_holder_on (nf : ℕ) (legs : List (FieldKind nf × Bool))
     (hQ : ∀ k, Q k →
       δ ≤ (∑ j with (legs.get j).2 = true, (k j).plus) / (gaussTarget nf).Pplus ∧
       (∑ j with (legs.get j).2 = true, (k j).plus) / (gaussTarget nf).Pplus ≤ 1 - δ ∧
-      (∀ j, |(k j).plus| ≤ (1 - δ) * (gaussTarget nf).Pplus) ∧
+      (∀ j, |(k j).plus| ≤ (gaussTarget nf).Pplus) ∧
       (∑ j with (legs.get j).2 = true, (k j).plus) =
           ∑ j with (legs.get j).2 = false, (k j).plus ∧
         (∑ j with (legs.get j).2 = true, (k j).minus) =
@@ -655,8 +655,7 @@ theorem gaussTarget_holder_on (nf : ℕ) (legs : List (FieldKind nf × Bool))
       ∀ j, |(k j).plus| ≤ 1 := by
     intro k hk j
     have := (hQ k hk).2.2.1 j
-    simp only [gaussTarget, mul_one] at this
-    linarith
+    simpa only [gaussTarget] using this
   have hamp : ∀ k : Fin legs.length → LC, Q k →
       (gaussTarget nf).amp legs k spins colors =
         ((Real.exp (-∑ j, (|(k j).minus| + ‖(k j).perp‖ ^ 2)) : ℝ) : ℂ) := by
@@ -666,7 +665,7 @@ theorem gaussTarget_holder_on (nf : ℕ) (legs : List (FieldKind nf × Bool))
     split_ifs with hc
     · simp only [one_pow, div_one, mul_one]
       rw [← Real.exp_sum, Finset.sum_neg_distrib]
-    · exact absurd ⟨hlegs, by linarith, by linarith, fun j => by linarith [h3 j], h4⟩ hc
+    · exact absurd ⟨hlegs, by linarith, by linarith, h3, h4⟩ hc
   rw [hamp ks h, hamp ks' h', ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs,
     Real.rpow_one]
   have hD : ∑ j, (|(ks j).minus - (ks' j).minus| + ‖(ks j).perp - (ks' j).perp‖) ≤
@@ -697,7 +696,7 @@ theorem gaussTarget_holder_on (nf : ℕ) (legs : List (FieldKind nf × Bool))
     _ = _ := by ring
 
 /-- **[H3.b1] The clauses of [H3] without `spacelike`** (Q-TIMELIKE, project lead 2026-12-24): support,
-per-leg support, conservation, decay and the two Hölder clauses, with the texts of [H3]. Used for the
+per-leg support, conservation, decay, `holder` and `gluon_zero`, with the texts of [H3]. Used for the
 Gaussian targets [H3.1.d1], [H3.1.d3], whose support contains timelike momenta. -/
 structure TargetSubgraph.CollinearScalingBase {nf : ℕ} (T : TargetSubgraph nf) : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
@@ -736,23 +735,43 @@ structure TargetSubgraph.CollinearScalingBase {nf : ℕ} (T : TargetSubgraph nf)
     ∀ ks ks', T.InteriorConserving δ legs ks → T.InteriorConserving δ legs ks' →
       ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
         C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
-  /-- Hölder continuity across zero gluon plus momentum (decision of the project lead, 2026-12-18,
-  B82, option (A′)): the same estimate, two-sided and with no jump at zero plus momentum, for pairs
-  of configurations in the neighbourhood [H3.d3s] of a nonempty set `S` of gluon legs, all of which
-  may reach `k⁺ = 0`, also at the same time, while the quark legs stay interior (decision of the
-  project lead, 2026-12-26, B134, option (A)). Old → new: one gluon leg `i` with
-  `GluonEndpointConserving δ legs i` [H3.d3g] → a set `S` with `GluonSetEndpointConserving δ legs S`;
-  the old clause is the case `S = {i}` ([H3.g1]) -/
-  holder_gluon : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ,
-    ∃ C : ℝ, ∀ (S : Finset (Fin legs.length)) ks ks', T.GluonSetEndpointConserving δ legs S ks →
-      T.GluonSetEndpointConserving δ legs S ks' →
-      ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
-        C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+  /-- the amplitude where a nonempty set `S` of gluon legs may reach zero plus momentum, all at the same
+  time and with both signs (decisions of the project lead: 2026-12-18, B82, option (A′); 2026-12-26, B134,
+  option (A); 2026-12-28, B161, option (A)): one exponent `α ∈ (0, 1]`, and for every margin `δ₀ > 0` of the
+  total left plus fraction and every power `N` numbers `β ∈ (0, 1]`, `M ≥ 0`, `C`, such that for **every**
+  margin `δ > 0` of the individual legs, on the configurations [H3.d3m],
+  (1) `∏_{j ∉ S} |kⱼ⁺/P⁺|^{1−β} · |amp| ≤ C w_N`: no growth in the gluon legs of `S`;
+  (2) `|amp ks − amp ks'| ≤ C δ^{−M} · dist(ks, ks')^α · (w_N(ks) + w_N(ks'))`: no jump at zero plus momentum,
+  and at most a power growth of the constant when a leg outside `S` reaches `k⁺ = 0` or a leg reaches `±P⁺`.
+  Old → new: `holder_gluon`, (2) with a constant `C(δ)` for `δ₀ = δ`, which follows ([H3.g0]) -/
+  gluon_zero : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ₀ : ℝ, 0 < δ₀ → ∀ N : ℝ,
+    ∃ β M C : ℝ, 0 < β ∧ β ≤ 1 ∧ 0 ≤ M ∧ ∀ (S : Finset (Fin legs.length)) (δ : ℝ), 0 < δ →
+      (∀ ks, T.GluonSetConserving δ₀ δ legs S ks →
+        (∏ j ∈ Sᶜ, |(ks j).plus / T.Pplus| ^ (1 - β)) * ‖T.amp legs ks spins colors‖ ≤
+          C * T.decayWeight N ks) ∧
+      ∀ ks ks', T.GluonSetConserving δ₀ δ legs S ks → T.GluonSetConserving δ₀ δ legs S ks' →
+        ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
+          C * δ ^ (-M) * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+
+/-- **[H3.b4] Hölder continuity across zero gluon plus momentum:** the clause `holder_gluon` of [H3.b1] in its form
+before B161 (decisions B82, option (A′), 2026-12-18, and B134, option (A), 2026-12-26): the second part of
+`gluon_zero` for `δ₀ = δ`. -/
+theorem TargetSubgraph.CollinearScalingBase.holder_gluon {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScalingBase) :
+    ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ,
+      ∃ C : ℝ, ∀ (S : Finset (Fin legs.length)) ks ks', T.GluonSetEndpointConserving δ legs S ks →
+        T.GluonSetEndpointConserving δ legs S ks' →
+        ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
+          C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks') := by
+  obtain ⟨α, h0, h1, H⟩ := hT.gluon_zero
+  refine ⟨α, h0, h1, fun legs spins colors δ hδ N => ?_⟩
+  obtain ⟨β, M, C, -, -, -, hC⟩ := H legs spins colors δ hδ N
+  exact ⟨C * δ ^ (-M), fun S ks ks' h h' => (hC S δ hδ).2 ks ks' h h'⟩
 
 /-- **[H3.b2]** H3 contains the clauses [H3.b1]. -/
 theorem TargetSubgraph.CollinearScaling.toBase {nf : ℕ} {T : TargetSubgraph nf}
     (hT : T.CollinearScaling) : T.CollinearScalingBase :=
-  ⟨hT.support, hT.leg_support, hT.conservation, hT.decay, hT.holder, hT.holder_gluon⟩
+  ⟨hT.support, hT.leg_support, hT.conservation, hT.decay, hT.holder, hT.gluon_zero⟩
 
 /-- **[H3.b3]** The clauses [H3.b1] and `spacelike` give H3. -/
 theorem TargetSubgraph.CollinearScalingBase.toCollinearScaling {nf : ℕ} {T : TargetSubgraph nf}
@@ -763,7 +782,44 @@ theorem TargetSubgraph.CollinearScalingBase.toCollinearScaling {nf : ℕ} {T : T
           ∑ j with (legs.get j).2 = true, (ks j).perp⟩
         ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
           ∑ j with (legs.get j).2 = true, (ks j).perp⟩ ≤ 0) : T.CollinearScaling :=
-  ⟨hT.support, hT.leg_support, hT.conservation, hT.decay, hT.holder, hT.holder_gluon, hs⟩
+  ⟨hT.support, hT.leg_support, hT.conservation, hT.decay, hT.holder, hT.gluon_zero, hs⟩
+
+/-- **[H3.1.c19] Decay of `gaussTarget` without a small-`k⁺` factor:** for every `N` there is `C ≥ 0` with
+`|amp| ≤ C w_N`, on all configurations, also with gluon legs at zero plus momentum. -/
+theorem gaussTarget_amp_le_decayWeight (nf : ℕ) (legs : List (FieldKind nf × Bool))
+    (spins : (j : Fin legs.length) → (legs.get j).1.spinIdx)
+    (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx) (N : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ ks, ‖(gaussTarget nf).amp legs ks spins colors‖ ≤
+      C * (gaussTarget nf).decayWeight N ks := by
+  refine ⟨(Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length *
+    (2 ^ max N 0) ^ legs.length, by positivity, fun ks => ?_⟩
+  have hw : (gaussTarget nf).decayWeight N ks =
+      ∏ j, (1 + (|LC.dot (ks j) (ks j)| + ‖(ks j).perp‖ ^ 2)) ^ (-N) := by
+    simp only [TargetSubgraph.decayWeight, gaussTarget, div_one, one_pow]
+  rw [hw]
+  have hK : 0 ≤ (Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length := by positivity
+  by_cases h0 : (gaussTarget nf).amp legs ks spins colors = 0
+  · rw [h0, norm_zero]
+    exact mul_nonneg (mul_nonneg hK (by positivity))
+      (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (by positivity) _)
+  have hle := gaussTarget_leg_le nf h0
+  have h1 : ‖(gaussTarget nf).amp legs ks spins colors‖ ≤
+      ∏ j, Real.exp (-(|(ks j).minus| + ‖(ks j).perp‖ ^ 2)) :=
+    (gaussTarget_norm_amp_le nf legs ks spins colors).trans_eq
+      (Finset.prod_congr rfl fun j _ => by simp only [gaussTarget, mul_one, one_pow, div_one])
+  have h2 : ∏ j, Real.exp (-(|(ks j).minus| + ‖(ks j).perp‖ ^ 2)) ≤
+      (Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length *
+        ∏ j, (1 + (|(ks j).minus| + ‖(ks j).perp‖ ^ 2)) ^ (-max N 0) := by
+    have hc : (Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length =
+        ∏ _j : Fin legs.length, (Real.exp 1 * (Nat.ceil (max N 0)).factorial) := by simp
+    rw [hc, ← Finset.prod_mul_distrib]
+    exact Finset.prod_le_prod₀ (fun j _ => (Real.exp_pos _).le)
+      fun j _ => exp_neg_le_mul_rpow (by positivity) _
+  have h3 := lc_prod_weight_le ks hle N
+  calc ‖(gaussTarget nf).amp legs ks spins colors‖ ≤ _ := h1
+    _ ≤ _ := h2
+    _ ≤ _ := mul_le_mul_of_nonneg_left h3 hK
+    _ = _ := by ring
 
 /-- **[H3.1.b]** `gaussTarget` obeys the clauses [H3.b1] of H3 (all but `spacelike`; old → new, Q-TIMELIKE,
 project lead 2026-12-24: `CollinearScaling` → `CollinearScalingBase`, since its support contains timelike
@@ -789,45 +845,32 @@ theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScal
     · exact hc.2.2.2.2
     · exact absurd rfl h
   decay := by
-    refine ⟨1, one_pos, le_rfl, fun legs spins colors N =>
-      ⟨(Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length *
-        (2 ^ max N 0) ^ legs.length, fun ks => ?_⟩⟩
-    simp only [sub_self, Real.rpow_zero, Finset.prod_const_one, one_mul]
-    have hw : (gaussTarget nf).decayWeight N ks =
-        ∏ j, (1 + (|LC.dot (ks j) (ks j)| + ‖(ks j).perp‖ ^ 2)) ^ (-N) := by
-      simp only [TargetSubgraph.decayWeight, gaussTarget, div_one, one_pow]
-    rw [hw]
-    have hK : 0 ≤ (Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length := by positivity
-    by_cases h0 : (gaussTarget nf).amp legs ks spins colors = 0
-    · rw [h0, norm_zero]
-      exact mul_nonneg (mul_nonneg hK (by positivity))
-        (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (by positivity) _)
-    have hle := gaussTarget_leg_le nf h0
-    have h1 : ‖(gaussTarget nf).amp legs ks spins colors‖ ≤
-        ∏ j, Real.exp (-(|(ks j).minus| + ‖(ks j).perp‖ ^ 2)) :=
-      (gaussTarget_norm_amp_le nf legs ks spins colors).trans_eq
-        (Finset.prod_congr rfl fun j _ => by simp only [gaussTarget, mul_one, one_pow, div_one])
-    have h2 : ∏ j, Real.exp (-(|(ks j).minus| + ‖(ks j).perp‖ ^ 2)) ≤
-        (Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length *
-          ∏ j, (1 + (|(ks j).minus| + ‖(ks j).perp‖ ^ 2)) ^ (-max N 0) := by
-      have hc : (Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length =
-          ∏ _j : Fin legs.length, (Real.exp 1 * (Nat.ceil (max N 0)).factorial) := by simp
-      rw [hc, ← Finset.prod_mul_distrib]
-      exact Finset.prod_le_prod₀ (fun j _ => (Real.exp_pos _).le)
-        fun j _ => exp_neg_le_mul_rpow (by positivity) _
-    have h3 := lc_prod_weight_le ks hle N
-    calc ‖(gaussTarget nf).amp legs ks spins colors‖ ≤ _ := h1
-      _ ≤ _ := h2
-      _ ≤ _ := mul_le_mul_of_nonneg_left h3 hK
-      _ = _ := by ring
+    refine ⟨1, one_pos, le_rfl, fun legs spins colors N => ?_⟩
+    obtain ⟨C, -, hC⟩ := gaussTarget_amp_le_decayWeight nf legs spins colors N
+    exact ⟨C, fun ks => by simpa using hC ks⟩
   holder := ⟨1, one_pos, le_rfl, fun legs spins colors δ hδ N =>
     gaussTarget_holder_on nf legs spins colors hδ N ((gaussTarget nf).InteriorConserving δ legs)
-      fun _ ⟨h1, h2, h3, h4⟩ => ⟨h1, h2, fun j => (h3 j).2, h4⟩⟩
-  holder_gluon := ⟨1, one_pos, le_rfl, fun legs spins colors δ hδ N => by
-    obtain ⟨C, hC⟩ := gaussTarget_holder_on nf legs spins colors hδ N
-      (fun k => ∃ S, (gaussTarget nf).GluonSetEndpointConserving δ legs S k)
-      fun _ ⟨_, _, _, h1, h2, h3, _, h4⟩ => ⟨h1, h2, h3, h4⟩
-    exact ⟨C, fun S ks ks' h h' => hC ks ks' ⟨S, h⟩ ⟨S, h'⟩⟩⟩
+      fun _ ⟨h1, h2, h3, h4⟩ => ⟨h1, h2, fun j => (h3 j).2.trans
+        (mul_le_of_le_one_left (gaussTarget nf).Pplus_pos.le (by linarith)), h4⟩⟩
+  gluon_zero := ⟨1, one_pos, le_rfl, fun legs spins colors δ₀ hδ₀ N => by
+    obtain ⟨C, hC⟩ := gaussTarget_holder_on nf legs spins colors hδ₀ N
+      (fun k => ∃ δ S, 0 < δ ∧ (gaussTarget nf).GluonSetConserving δ₀ δ legs S k)
+      fun _ ⟨_, _, hδ, _, _, h1, h2, h3, _, h4⟩ => ⟨h1, h2, fun j => (h3 j).trans
+        (mul_le_of_le_one_left (gaussTarget nf).Pplus_pos.le (by linarith)), h4⟩
+    obtain ⟨C', -, hC'⟩ := gaussTarget_amp_le_decayWeight nf legs spins colors N
+    have hW : ∀ k : Fin legs.length → LC, 0 ≤ (gaussTarget nf).decayWeight N k := fun k =>
+      Finset.prod_nonneg fun j _ => Real.rpow_nonneg
+        (by have := (gaussTarget nf).m_pos; positivity) _
+    have hd : ∀ k k' : Fin legs.length → LC, 0 ≤ (gaussTarget nf).collinearDist k k' :=
+      fun k k' => Finset.sum_nonneg fun j _ => by
+        have := (gaussTarget nf).Pplus_pos; have := (gaussTarget nf).m_pos; positivity
+    refine ⟨1, 0, max C C', one_pos, le_rfl, le_rfl, fun S δ hδ => ⟨fun ks _ => ?_, fun ks ks' h h' => ?_⟩⟩
+    · simp only [sub_self, Real.rpow_zero, Finset.prod_const_one, one_mul]
+      exact (hC' ks).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (hW ks))
+    · rw [neg_zero, Real.rpow_zero, mul_one]
+      refine (hC ks ks' ⟨δ, S, hδ, h⟩ ⟨δ, S, hδ, h'⟩).trans ?_
+      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _)
+        (Real.rpow_nonneg (hd _ _) _)) (add_nonneg (hW _) (hW _))⟩
 
 /-! ### Joint non-vacuity: a quark-only witness (decision of the project lead, 2026-12-03)
 
@@ -914,21 +957,25 @@ theorem TargetSubgraph.CollinearScalingBase.mulWeight {nf : ℕ} {T : TargetSubg
           mul_le_mul (hB legs spins colors) h1 (norm_nonneg _) hB0
       _ = B * C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks') := by
           ring
-  holder_gluon := by
-    obtain ⟨α, hα0, hα1, hh⟩ := hT.holder_gluon
-    refine ⟨α, hα0, hα1, fun legs spins colors δ hδ N => ?_⟩
-    obtain ⟨C, hC⟩ := hh legs spins colors δ hδ N
-    refine ⟨B * C, fun i ks ks' h h' => ?_⟩
-    have h1 := hC i ks ks' h h'
-    change ‖w legs spins colors * T.amp legs ks spins colors -
-        w legs spins colors * T.amp legs ks' spins colors‖ ≤
-      B * C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
-    rw [← mul_sub, norm_mul]
-    calc ‖w legs spins colors‖ * ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖
-        ≤ B * (C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')) :=
-          mul_le_mul (hB legs spins colors) h1 (norm_nonneg _) hB0
-      _ = B * C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks') := by
-          ring
+  gluon_zero := by
+    obtain ⟨α, hα0, hα1, hh⟩ := hT.gluon_zero
+    refine ⟨α, hα0, hα1, fun legs spins colors δ₀ hδ₀ N => ?_⟩
+    obtain ⟨β, M, C, hβ0, hβ1, hM, hC⟩ := hh legs spins colors δ₀ hδ₀ N
+    refine ⟨β, M, B * C, hβ0, hβ1, hM, fun S δ hδ => ⟨fun ks h => ?_, fun ks ks' h h' => ?_⟩⟩
+    · have h1 := (hC S δ hδ).1 ks h
+      have h0 : 0 ≤ (∏ j ∈ Sᶜ, |(ks j).plus / T.Pplus| ^ (1 - β)) * ‖T.amp legs ks spins colors‖ :=
+        mul_nonneg (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) _) (norm_nonneg _)
+      change (∏ j ∈ Sᶜ, |(ks j).plus / T.Pplus| ^ (1 - β)) *
+          ‖w legs spins colors * T.amp legs ks spins colors‖ ≤ B * C * T.decayWeight N ks
+      rw [norm_mul, mul_left_comm, mul_assoc B]
+      exact mul_le_mul (hB legs spins colors) h1 h0 hB0
+    · have h1 := (hC S δ hδ).2 ks ks' h h'
+      change ‖w legs spins colors * T.amp legs ks spins colors -
+          w legs spins colors * T.amp legs ks' spins colors‖ ≤
+        B * C * δ ^ (-M) * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+      rw [← mul_sub, norm_mul]
+      refine (mul_le_mul (hB legs spins colors) h1 (norm_nonneg _) hB0).trans_eq ?_
+      ring
 
 /-- **[H3.2] H3 is preserved by a bounded momentum-independent weight:** if `T` obeys H3 and
 `w` is permutation-invariant with `‖w‖ ≤ B`, then the reweighted target obeys H3 with the same
