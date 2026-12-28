@@ -51,33 +51,33 @@ H2.d5 | DISFact.CouplingExpansion.exists_matching_truncation | CouplingSubstitut
 H2.d5 | DISFact.CouplingExpansion.matchedCoeff_congr | CouplingSubstitution.lean:83 | Computing a coefficient with gap d uses the input series only through degree...
 H2.d5 | DISFact.CouplingExpansion.matchedCoeff_trunc_stable | CouplingSubstitution.lean:104 | Higher truncations of the same formal Z factor give the same matching result...
 H2.d5 | DISFact.CouplingExpansion.exists_matching_powers | CouplingSubstitution.lean:116 | One polynomial solution realizes the prescribed coefficients of every couplin...
-H2.d1 | DISFact.MSbarScheme | Hypotheses.lean:24 | MS-bar renormalization data for QCD and for the PDF operator
-H2.d3a | DISFact.pdfFieldCt | Hypotheses.lean:33 | Field counterterm of the PDF operator for parton `a`, order `a_s`
-H2.d2 | DISFact.MSbarScheme.disSum | Hypotheses.lean:45 | Sum of the regulated values of all DIS cut graphs with `gPower = k` (with cou...
-H2.d3 | DISFact.MSbarScheme.pdfBare | Hypotheses.lean:57 | Bare PDF at `g_s` power `k`
-H2.d3b | DISFact.MSbarScheme.pdfBare_of_ne_two | Hypotheses.lean:65 | Away from order two the bare PDF is the graph sum
-H2.d3c | DISFact.MSbarScheme.pdfBare_two | Hypotheses.lean:73 | At order two the bare PDF is the graph sum plus the field counterterm of the...
-H2.d5 | DISFact.MSbarScheme.couplingPowDiagonal | Hypotheses.lean:82 | Leading coefficient of the coupling re-expansion (Q-H2d5)
-H2.d5 | DISFact.MSbarScheme.couplingZa | Hypotheses.lean:89 | The coupling renormalization factor at fixed regulator
-H2.d5 | DISFact.MSbarScheme.couplingZa_constant | Hypotheses.lean:96 | Coupling renormalization starts with one in either flavor case
-H2.d5 | DISFact.MSbarScheme.couplingPow | Hypotheses.lean:114 | Re-expansion of the coupling (decisions Q16/(A), Q-H2d5, Q-H2d5-off)
-H2.d5 | DISFact.MSbarScheme.couplingPow_eq_scalePower | Hypotheses.lean:121 | The explicit low-order branches agree with the uniform coefficient formula, i...
-H2.d5 | DISFact.MSbarScheme.couplingPow_one_two | Hypotheses.lean:138 | First off-diagonal correction entering both order-four PDFs
-H2.d5 | DISFact.MSbarScheme.couplingZa_linear_quark | Hypotheses.lean:146 | The first correction for positive flavor count uses the vertex and field at t...
-H2.d5 | DISFact.MSbarScheme.couplingZa_linear_ghost | Hypotheses.lean:155 | In pure glue the first correction uses the ghost vertex and ghost field, with...
-H2.d5 | DISFact.MSbarScheme.exists_couplingPow_matching | Hypotheses.lean:164 | At each finite order a common solution of the bare coupling equation realizes...
-H2.d5 | DISFact.MSbarScheme.couplingPow_same_scale | Hypotheses.lean:173 | At equal scales only the diagonal survives
-H2.d5 | DISFact.MSbarScheme.couplingPow_diag | Hypotheses.lean:179 | The coefficient on the diagonal uses only the leading coupling relation
-H2.d5 | DISFact.MSbarScheme.couplingPow_zero_zero | Hypotheses.lean:184 | The constant term of the zeroth power is one
-H2.d5 | DISFact.MSbarScheme.couplingPow_one_one | Hypotheses.lean:189 | The one-loop diagonal coefficient keeps the exact scale factor
-H2.d5 | DISFact.MSbarScheme.couplingPow_zero_of_pos | Hypotheses.lean:194 | A positive-order coefficient of the zeroth power vanishes
-H2.d5 | DISFact.MSbarScheme.couplingPow_of_lt | Hypotheses.lean:199 | Re-expansion never lowers the coupling order
-H2.d4 | DISFact.MSbarScheme.pdfRenEps | Hypotheses.lean:208 | Renormalized PDF at `ε ≠ 0` at factorization scale `μf`, as the coefficient o...
-H2.d5 | DISFact.MSbarScheme.pdfRenEps_same_scale | Hypotheses.lean:215 | At a common nonzero scale the regulated PDF reduces to a single sum over kern...
-H2.d5 | DISFact.MSbarScheme.pdfRenEps_of_lt_two | Hypotheses.lean:229 | At `k < 2`, the renormalized PDF uses just the constant coupling coefficient
-H2.d5 | DISFact.MSbarScheme.pdfRenEps_two | Hypotheses.lean:236 | At `k = 2`, only the two known diagonal coupling coefficients enter the PDF
-H2 | DISFact.MSbarScheme.Valid | Hypotheses.lean:256 | MS-bar renormalization is valid
-H1.fin | DISFact.MSbarScheme.FiniteFor | Hypotheses.lean:306 | Finiteness after renormalization, for one target, through order `K` (the fini...
+H2.d1 | DISFact.MSbarScheme | Hypotheses.lean:25 | MS-bar renormalization data for QCD and for the PDF operator
+H2.d3a | DISFact.pdfFieldCt | Hypotheses.lean:34 | Field counterterm of the PDF operator for parton `a`, order `a_s`
+H2.d2 | DISFact.MSbarScheme.disSum | Hypotheses.lean:46 | Sum of the regulated values of all DIS cut graphs with `gPower = k` (with cou...
+H2.d3 | DISFact.MSbarScheme.pdfBare | Hypotheses.lean:58 | Bare PDF at `g_s` power `k`
+H2.d3b | DISFact.MSbarScheme.pdfBare_of_ne_two | Hypotheses.lean:66 | Away from order two the bare PDF is the graph sum
+H2.d3c | DISFact.MSbarScheme.pdfBare_two | Hypotheses.lean:74 | At order two the bare PDF is the graph sum plus the field counterterm of the...
+H2.d5 | DISFact.MSbarScheme.couplingPowDiagonal | Hypotheses.lean:83 | Leading coefficient of the coupling re-expansion (Q-H2d5)
+H2.d5 | DISFact.MSbarScheme.couplingZa | Hypotheses.lean:90 | The coupling renormalization factor at fixed regulator
+H2.d5 | DISFact.MSbarScheme.couplingZa_constant | Hypotheses.lean:97 | Coupling renormalization starts with one in either flavor case
+H2.d5 | DISFact.MSbarScheme.couplingPow | Hypotheses.lean:115 | Re-expansion of the coupling (decisions Q16/(A), Q-H2d5, Q-H2d5-off)
+H2.d5 | DISFact.MSbarScheme.couplingPow_eq_scalePower | Hypotheses.lean:122 | The explicit low-order branches agree with the uniform coefficient formula, i...
+H2.d5 | DISFact.MSbarScheme.couplingPow_one_two | Hypotheses.lean:139 | First off-diagonal correction entering both order-four PDFs
+H2.d5 | DISFact.MSbarScheme.couplingZa_linear_quark | Hypotheses.lean:147 | The first correction for positive flavor count uses the vertex and field at t...
+H2.d5 | DISFact.MSbarScheme.couplingZa_linear_ghost | Hypotheses.lean:156 | In pure glue the first correction uses the ghost vertex and ghost field, with...
+H2.d5 | DISFact.MSbarScheme.exists_couplingPow_matching | Hypotheses.lean:165 | At each finite order a common solution of the bare coupling equation realizes...
+H2.d5 | DISFact.MSbarScheme.couplingPow_same_scale | Hypotheses.lean:174 | At equal scales only the diagonal survives
+H2.d5 | DISFact.MSbarScheme.couplingPow_diag | Hypotheses.lean:180 | The coefficient on the diagonal uses only the leading coupling relation
+H2.d5 | DISFact.MSbarScheme.couplingPow_zero_zero | Hypotheses.lean:185 | The constant term of the zeroth power is one
+H2.d5 | DISFact.MSbarScheme.couplingPow_one_one | Hypotheses.lean:190 | The one-loop diagonal coefficient keeps the exact scale factor
+H2.d5 | DISFact.MSbarScheme.couplingPow_zero_of_pos | Hypotheses.lean:195 | A positive-order coefficient of the zeroth power vanishes
+H2.d5 | DISFact.MSbarScheme.couplingPow_of_lt | Hypotheses.lean:200 | Re-expansion never lowers the coupling order
+H2.d4 | DISFact.MSbarScheme.pdfRenEps | Hypotheses.lean:209 | Renormalized PDF at `ε ≠ 0` at factorization scale `μf`, as the coefficient o...
+H2.d5 | DISFact.MSbarScheme.pdfRenEps_same_scale | Hypotheses.lean:216 | At a common nonzero scale the regulated PDF reduces to a single sum over kern...
+H2.d5 | DISFact.MSbarScheme.pdfRenEps_of_lt_two | Hypotheses.lean:230 | At `k < 2`, the renormalized PDF uses just the constant coupling coefficient
+H2.d5 | DISFact.MSbarScheme.pdfRenEps_two | Hypotheses.lean:237 | At `k = 2`, only the two known diagonal coupling coefficients enter the PDF
+H2 | DISFact.MSbarScheme.Valid | Hypotheses.lean:259 | MS-bar renormalization is valid
+H1.fin | DISFact.MSbarScheme.FiniteFor | Hypotheses.lean:316 | Finiteness after renormalization, for one target, through order `K` (the fini...
 R.16 | DISFact.msbarFactor_eq_zero_iff | Laurent.lean:20 | Zeros of the MS-bar factor
 R.17 | DISFact.msbarFactor_ne_zero_near | Laurent.lean:33 | `S_ε ≠ 0` near `ε = 0` (on the disc `|ε| < 1`)
 R.18 | DISFact.Gamma_laurent_zero | Laurent.lean:44 | Laurent expansion of `Γ` at `0` (Peskin & Schroeder App
@@ -107,8 +107,11 @@ H2.v8 | DISFact.msbarFactor_mul_inv_neg_one_ne_zero | Vacuity.lean:50 | The coun
 H2.v9 | DISFact.not_isPurePole_msbarFactor_mul_inv_div | Vacuity.lean:59 | The pre-fix global form rejects `S_ε / ε`
 H2.v10 | DISFact.isPurePoleNear_div_msbarFactor_pow | Vacuity.lean:70 | Non-vacuity of the H2 clauses
 H2.v11 | DISFact.isPurePoleNear_msbarFactor_mul_inv_div | Vacuity.lean:79 | The nonzero one-loop counterterm `S_ε / ε` ([H2.v8]) satisfies the order-1 cl...
-H2.v12 | DISFact.isPurePoleNear_const_mul_msbar_div | Vacuity.lean:92 | `a · S_ε / ε`, divided by `S_ε`, is a pure pole near `0`
-H2.v13 | DISFact.isPurePoleNear_zero_div | Vacuity.lean:98 | `0 / S_ε ^ j` is a pure pole near `0`
-H2.d6 | DISFact.MSbarScheme.oneLoop | Vacuity.lean:112 | One-loop MS-bar scheme from its pole coefficients
-H2.v14 | DISFact.MSbarScheme.oneLoop_valid | Vacuity.lean:126 | H2 is not vacuous
-H2.v15 | DISFact.MSbarScheme.exists_valid_ct_ne_zero | Vacuity.lean:153 | There is a valid MS-bar scheme with a nonzero one-loop counterterm
+H2.v12 | DISFact.isPurePoleNear_const_mul_msbar_div | Vacuity.lean:93 | `a · S_ε / ε`, divided by `S_ε`, is a pure pole near `0`
+H2.v13 | DISFact.isPurePoleNear_zero_div | Vacuity.lean:99 | `0 / S_ε ^ j` is a pure pole near `0`
+H2.d6 | DISFact.MSbarScheme.oneLoop | Vacuity.lean:113 | One-loop MS-bar scheme from its pole coefficients
+H2.d7 | DISFact.MSbarScheme.quarkBlockKernel | Vacuity.lean:125 | Pole coefficients of the one-loop PDF kernel with only the quark and antiquar...
+H2.d7a | DISFact.MSbarScheme.quarkBlockKernel_of_ne_gluon | Vacuity.lean:131 | Between quarks and antiquarks [H2.d7] is `−δ_{ab} P⁽⁰⁾_qq`
+H2.v14 | DISFact.MSbarScheme.oneLoop_valid | Vacuity.lean:141 | H2 is not vacuous
+H2.v15 | DISFact.MSbarScheme.exists_valid_ct_ne_zero | Vacuity.lean:179 | There is a valid MS-bar scheme with a nonzero one-loop counterterm
+H2.v16 | DISFact.MSbarScheme.exists_valid | Vacuity.lean:189 | H2 can be satisfied
