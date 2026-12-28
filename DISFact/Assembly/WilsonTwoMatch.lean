@@ -13,6 +13,7 @@ namespace DISFact
 
 namespace OrderTwo
 
+open _root_.DISFact.PdfTwo (wilG)
 open _root_.DISFact.GE OrderOne
 
 variable {nf : ℕ}

@@ -192,6 +192,8 @@ private theorem pairHardMatD_wilLR_quark (f : Fin nf) (t : Term (wilD f false tr
   have d3 : ∀ g : ℝ, LC.dot ⟨g, -qm, 0⟩ ⟨g, -qm, 0⟩ = -(2 * qm * g) := fun g => by simp [LC.dot]; ring
   have E := pairHardMatD_two t ⟨0, L, 0, true⟩ η d pm μT (a := (0 : Fin 14)) (b := (2 : Fin 14))
     (c := (6 : Fin 14)) (e := (9 : Fin 14)) (k := (4 : Fin 14)) (r₁ := (8 : Fin 14)) (r₂ := (11 : Fin 14))
+    (c₁ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (12 : Fin 14))) / (r₁ : ℂ))
+    (c₂ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (13 : Fin 14))) / (r₂ : ℂ))
     rfl rfl
     (congrArg₂ (fun u v => [u, v]) (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (8 : Fin 14)) (h' := (12 : Fin 14)) rfl rfl hg8 h8)
       (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (11 : Fin 14)) (h' := (13 : Fin 14)) rfl rfl hg11 h11))
@@ -209,8 +211,13 @@ private theorem pairHardMatD_wilLR_quark (f : Fin nf) (t : Term (wilD f false tr
   refine congrArg (· • _) ?_
   have hrC₁ : (r₁ : ℂ) ≠ 0 := by exact_mod_cast hr₁
   have hrC₂ : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr₂
+  have S4 : (wilD f false true false).side ((wilD f false true false).g.vtx (4 : Fin 14)) = false := rfl
+  have S9 : (wilD f false true false).side ((wilD f false true false).g.vtx (9 : Fin 14)) = false := rfl
+  have S6 : (wilD f false true false).side ((wilD f false true false).g.vtx (6 : Fin 14)) = true := rfl
+  have S2 : (wilD f false true false).side ((wilD f false true false).g.vtx (2 : Fin 14)) = true := rfl
+  rw [S4, S9, S6, S2]
   clear * - hrC₁ hrC₂
-  simp only [wilD, Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
+  simp only [Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
   generalize Model.SM.feynmanDenom _ _ η = D
   generalize Model.SM.feynmanDenom _ _ η = E
   obtain ⟨i2, i4, i6, i8⟩ := I_pow_even_values
@@ -243,6 +250,8 @@ private theorem pairHardMatD_wilLR_anti (f : Fin nf) (t : Term (wilD f true true
   have d3 : ∀ g : ℝ, LC.dot ⟨g, -qm, 0⟩ ⟨g, -qm, 0⟩ = -(2 * qm * g) := fun g => by simp [LC.dot]; ring
   have E := pairHardMatD_two t ⟨0, L, 0, true⟩ η d pm μT (a := (1 : Fin 14)) (b := (5 : Fin 14))
     (c := (10 : Fin 14)) (e := (7 : Fin 14)) (k := (3 : Fin 14)) (r₁ := (8 : Fin 14)) (r₂ := (11 : Fin 14))
+    (c₁ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (12 : Fin 14))) / (r₁ : ℂ))
+    (c₂ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (13 : Fin 14))) / (r₂ : ℂ))
     rfl rfl
     (congrArg₂ (fun u v => [u, v]) (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (8 : Fin 14)) (h' := (12 : Fin 14)) rfl rfl hg8 h8)
       (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (11 : Fin 14)) (h' := (13 : Fin 14)) rfl rfl hg11 h11))
@@ -260,8 +269,13 @@ private theorem pairHardMatD_wilLR_anti (f : Fin nf) (t : Term (wilD f true true
   refine congrArg (· • _) ?_
   have hrC₁ : (r₁ : ℂ) ≠ 0 := by exact_mod_cast hr₁
   have hrC₂ : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr₂
+  have S3 : (wilD f true true false).side ((wilD f true true false).g.vtx (3 : Fin 14)) = true := rfl
+  have S7 : (wilD f true true false).side ((wilD f true true false).g.vtx (7 : Fin 14)) = true := rfl
+  have S10 : (wilD f true true false).side ((wilD f true true false).g.vtx (10 : Fin 14)) = false := rfl
+  have S5 : (wilD f true true false).side ((wilD f true true false).g.vtx (5 : Fin 14)) = false := rfl
+  rw [S3, S7, S10, S5]
   clear * - hrC₁ hrC₂
-  simp only [wilD, Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
+  simp only [Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
   generalize Model.SM.feynmanDenom _ _ η = D
   generalize Model.SM.feynmanDenom _ _ η = E
   obtain ⟨i2, i4, i6, i8⟩ := I_pow_even_values
@@ -294,6 +308,8 @@ private theorem pairHardMatD_wilRR_quark (f : Fin nf) (t : Term (wilD f false fa
   have d3 : ∀ g : ℝ, LC.dot ⟨g, -qm, 0⟩ ⟨g, -qm, 0⟩ = -(2 * qm * g) := fun g => by simp [LC.dot]; ring
   have E := pairHardMatD_two t ⟨0, L, 0, true⟩ η d pm μT (a := (0 : Fin 14)) (b := (2 : Fin 14))
     (c := (6 : Fin 14)) (e := (9 : Fin 14)) (k := (4 : Fin 14)) (r₁ := (8 : Fin 14)) (r₂ := (11 : Fin 14))
+    (c₁ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (12 : Fin 14))) / (r₁ : ℂ))
+    (c₂ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (13 : Fin 14))) / (r₂ : ℂ))
     rfl rfl
     (congrArg₂ (fun u v => [u, v]) (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (8 : Fin 14)) (h' := (12 : Fin 14)) rfl rfl hg8 h8)
       (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (11 : Fin 14)) (h' := (13 : Fin 14)) rfl rfl hg11 h11))
@@ -311,8 +327,13 @@ private theorem pairHardMatD_wilRR_quark (f : Fin nf) (t : Term (wilD f false fa
   refine congrArg (· • _) ?_
   have hrC₁ : (r₁ : ℂ) ≠ 0 := by exact_mod_cast hr₁
   have hrC₂ : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr₂
+  have S4 : (wilD f false false false).side ((wilD f false false false).g.vtx (4 : Fin 14)) = false := rfl
+  have S9 : (wilD f false false false).side ((wilD f false false false).g.vtx (9 : Fin 14)) = false := rfl
+  have S6 : (wilD f false false false).side ((wilD f false false false).g.vtx (6 : Fin 14)) = false := rfl
+  have S2 : (wilD f false false false).side ((wilD f false false false).g.vtx (2 : Fin 14)) = true := rfl
+  rw [S4, S9, S6, S2]
   clear * - hrC₁ hrC₂
-  simp only [wilD, Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
+  simp only [Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
   generalize Model.SM.feynmanDenom _ _ η = D
   generalize Model.SM.feynmanDenom _ _ η = E
   obtain ⟨i2, i4, i6, i8⟩ := I_pow_even_values
@@ -345,6 +366,8 @@ private theorem pairHardMatD_wilRR_anti (f : Fin nf) (t : Term (wilD f true fals
   have d3 : ∀ g : ℝ, LC.dot ⟨g, -qm, 0⟩ ⟨g, -qm, 0⟩ = -(2 * qm * g) := fun g => by simp [LC.dot]; ring
   have E := pairHardMatD_two t ⟨0, L, 0, true⟩ η d pm μT (a := (1 : Fin 14)) (b := (5 : Fin 14))
     (c := (10 : Fin 14)) (e := (7 : Fin 14)) (k := (3 : Fin 14)) (r₁ := (8 : Fin 14)) (r₂ := (11 : Fin 14))
+    (c₁ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (12 : Fin 14))) / (r₁ : ℂ))
+    (c₂ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (13 : Fin 14))) / (r₂ : ℂ))
     rfl rfl
     (congrArg₂ (fun u v => [u, v]) (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (8 : Fin 14)) (h' := (12 : Fin 14)) rfl rfl hg8 h8)
       (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (11 : Fin 14)) (h' := (13 : Fin 14)) rfl rfl hg11 h11))
@@ -362,8 +385,13 @@ private theorem pairHardMatD_wilRR_anti (f : Fin nf) (t : Term (wilD f true fals
   refine congrArg (· • _) ?_
   have hrC₁ : (r₁ : ℂ) ≠ 0 := by exact_mod_cast hr₁
   have hrC₂ : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr₂
+  have S3 : (wilD f true false false).side ((wilD f true false false).g.vtx (3 : Fin 14)) = true := rfl
+  have S7 : (wilD f true false false).side ((wilD f true false false).g.vtx (7 : Fin 14)) = false := rfl
+  have S10 : (wilD f true false false).side ((wilD f true false false).g.vtx (10 : Fin 14)) = false := rfl
+  have S5 : (wilD f true false false).side ((wilD f true false false).g.vtx (5 : Fin 14)) = false := rfl
+  rw [S3, S7, S10, S5]
   clear * - hrC₁ hrC₂
-  simp only [wilD, Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
+  simp only [Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
   generalize Model.SM.feynmanDenom _ _ η = D
   generalize Model.SM.feynmanDenom _ _ η = E
   obtain ⟨i2, i4, i6, i8⟩ := I_pow_even_values
@@ -396,6 +424,8 @@ private theorem pairHardMatD_wilLL_quark (f : Fin nf) (t : Term (wilD f false tr
   have d3 : ∀ g : ℝ, LC.dot ⟨g, -qm, 0⟩ ⟨g, -qm, 0⟩ = -(2 * qm * g) := fun g => by simp [LC.dot]; ring
   have E := pairHardMatD_two t ⟨0, L, 0, true⟩ η d pm μT (a := (0 : Fin 14)) (b := (2 : Fin 14))
     (c := (6 : Fin 14)) (e := (9 : Fin 14)) (k := (4 : Fin 14)) (r₁ := (8 : Fin 14)) (r₂ := (11 : Fin 14))
+    (c₁ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (12 : Fin 14))) / (r₁ : ℂ))
+    (c₂ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (13 : Fin 14))) / (r₂ : ℂ))
     rfl rfl
     (congrArg₂ (fun u v => [u, v]) (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (8 : Fin 14)) (h' := (12 : Fin 14)) rfl rfl hg8 h8)
       (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (11 : Fin 14)) (h' := (13 : Fin 14)) rfl rfl hg11 h11))
@@ -413,8 +443,13 @@ private theorem pairHardMatD_wilLL_quark (f : Fin nf) (t : Term (wilD f false tr
   refine congrArg (· • _) ?_
   have hrC₁ : (r₁ : ℂ) ≠ 0 := by exact_mod_cast hr₁
   have hrC₂ : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr₂
+  have S4 : (wilD f false true true).side ((wilD f false true true).g.vtx (4 : Fin 14)) = false := rfl
+  have S9 : (wilD f false true true).side ((wilD f false true true).g.vtx (9 : Fin 14)) = true := rfl
+  have S6 : (wilD f false true true).side ((wilD f false true true).g.vtx (6 : Fin 14)) = true := rfl
+  have S2 : (wilD f false true true).side ((wilD f false true true).g.vtx (2 : Fin 14)) = true := rfl
+  rw [S4, S9, S6, S2]
   clear * - hrC₁ hrC₂
-  simp only [wilD, Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
+  simp only [Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
   generalize Model.SM.feynmanDenom _ _ η = D
   generalize Model.SM.feynmanDenom _ _ η = E
   obtain ⟨i2, i4, i6, i8⟩ := I_pow_even_values
@@ -447,6 +482,8 @@ private theorem pairHardMatD_wilLL_anti (f : Fin nf) (t : Term (wilD f true true
   have d3 : ∀ g : ℝ, LC.dot ⟨g, -qm, 0⟩ ⟨g, -qm, 0⟩ = -(2 * qm * g) := fun g => by simp [LC.dot]; ring
   have E := pairHardMatD_two t ⟨0, L, 0, true⟩ η d pm μT (a := (1 : Fin 14)) (b := (5 : Fin 14))
     (c := (10 : Fin 14)) (e := (7 : Fin 14)) (k := (3 : Fin 14)) (r₁ := (8 : Fin 14)) (r₂ := (11 : Fin 14))
+    (c₁ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (12 : Fin 14))) / (r₁ : ℂ))
+    (c₂ := DiracModel4.g (cvec wilsonDir) (Chain.basisSlot (μT (13 : Fin 14))) / (r₂ : ℂ))
     rfl rfl
     (congrArg₂ (fun u v => [u, v]) (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (8 : Fin 14)) (h' := (12 : Fin 14)) rfl rfl hg8 h8)
       (tgtGluonKEntry_K t ⟨0, L, 0, true⟩ μT (h := (11 : Fin 14)) (h' := (13 : Fin 14)) rfl rfl hg11 h11))
@@ -464,8 +501,13 @@ private theorem pairHardMatD_wilLL_anti (f : Fin nf) (t : Term (wilD f true true
   refine congrArg (· • _) ?_
   have hrC₁ : (r₁ : ℂ) ≠ 0 := by exact_mod_cast hr₁
   have hrC₂ : (r₂ : ℂ) ≠ 0 := by exact_mod_cast hr₂
+  have S3 : (wilD f true true true).side ((wilD f true true true).g.vtx (3 : Fin 14)) = true := rfl
+  have S7 : (wilD f true true true).side ((wilD f true true true).g.vtx (7 : Fin 14)) = true := rfl
+  have S10 : (wilD f true true true).side ((wilD f true true true).g.vtx (10 : Fin 14)) = true := rfl
+  have S5 : (wilD f true true true).side ((wilD f true true true).g.vtx (5 : Fin 14)) = false := rfl
+  rw [S3, S7, S10, S5]
   clear * - hrC₁ hrC₂
-  simp only [wilD, Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
+  simp only [Chain.sideConj_left, Chain.sideConj_right, star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
   generalize Model.SM.feynmanDenom _ _ η = D
   generalize Model.SM.feynmanDenom _ _ η = E
   obtain ⟨i2, i4, i6, i8⟩ := I_pow_even_values

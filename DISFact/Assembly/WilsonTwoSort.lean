@@ -20,17 +20,19 @@ theorem not_pair_both {α : Type*} {m : List α} (hn : m.Nodup) {a b : α} (h1 :
   induction m with
   | nil => simp at h1
   | cons x m ih =>
-    have hx := (List.nodup_cons.1 hn)
-    rcases List.sublist_cons_iff.1 h1 with h1 | ⟨r, hr, h1⟩ <;> rcases List.sublist_cons_iff.1 h2 with h2 | ⟨r', hr', h2⟩
-    · exact ih hx.2 h1 h2
-    · obtain ⟨rfl, rfl⟩ := List.cons.inj hr'
-      exact hx.1 (h1.subset (by simp))
-    · obtain ⟨rfl, rfl⟩ := List.cons.inj hr
-      exact hx.1 (h2.subset (by simp))
-    · obtain ⟨rfl, rfl⟩ := List.cons.inj hr
-      obtain ⟨h, rfl⟩ := List.cons.inj hr'
-      subst h
-      exact hx.1 (h1.subset (by simp))
+    have hx := List.nodup_cons.1 hn
+    have key : ∀ u v : α, [u, v].Sublist (x :: m) → [u, v].Sublist m ∨ (u = x ∧ v ∈ m) := by
+      intro u v h
+      rcases List.sublist_cons_iff.1 h with h | ⟨r, hr, h⟩
+      · exact Or.inl h
+      · injection hr with e1 e2
+        rw [← e2] at h
+        exact Or.inr ⟨e1, List.singleton_sublist.1 h⟩
+    rcases key a b h1 with k1 | ⟨e1, k1⟩ <;> rcases key b a h2 with k2 | ⟨e2, k2⟩
+    · exact ih hx.2 k1 k2
+    · exact hx.1 (e2 ▸ k1.subset (show b ∈ [a, b] by simp))
+    · exact hx.1 (e1 ▸ k2.subset (show a ∈ [b, a] by simp))
+    · exact hx.1 (e1 ▸ k2)
 
 /-- **[P4.h12.b.s2] Stable sort by a key:** the sorted list of a repetition-free list `l` is the list `l'` with the same elements in
 which every pair is in key order, and in the order of `l` when the keys agree. -/
@@ -40,9 +42,9 @@ theorem mergeSort_eq_of_key {α : Type*} (key : α → ℕ) {l l' : List α} (hl
   set m := l.mergeSort fun a b => decide (key a ≤ key b) with hm
   have tr : ∀ a b c : α, decide (key a ≤ key b) = true → decide (key b ≤ key c) = true → decide (key a ≤ key c) = true :=
     fun a b c h1 h2 => by simp only [decide_eq_true_eq] at *; omega
-  have to : ∀ a b : α, (decide (key a ≤ key b) || decide (key b ≤ key a)) = true :=
+  have tot : ∀ a b : α, (decide (key a ≤ key b) || decide (key b ≤ key a)) = true :=
     fun a b => by simp only [Bool.or_eq_true, decide_eq_true_eq]; omega
-  have hs : m.Pairwise fun a b => decide (key a ≤ key b) = true := List.pairwise_mergeSort tr to l
+  have hs : m.Pairwise fun a b => decide (key a ≤ key b) = true := List.pairwise_mergeSort tr tot l
   have hpm : m.Perm l := List.mergeSort_perm l _
   have hmn : m.Nodup := hpm.nodup_iff.2 hl
   have hm' : m.Pairwise fun a b => key a < key b ∨ (key a = key b ∧ [a, b].Sublist m) := by
@@ -54,7 +56,7 @@ theorem mergeSort_eq_of_key {α : Type*} (key : α → ℕ) {l l' : List α} (hl
     · exact Or.inl h1
     · exact Or.inr ⟨h1, hab⟩
   have h' : l'.Pairwise fun a b => key a < key b ∨ (key a = key b ∧ [a, b].Sublist m) :=
-    h.imp fun {a b} hab => hab.imp id fun ⟨h1, h2⟩ => ⟨h1, List.pair_sublist_mergeSort tr to (by simp [h1]) h2⟩
+    h.imp fun {a b} hab => hab.imp id fun ⟨h1, h2⟩ => ⟨h1, List.pair_sublist_mergeSort tr tot (by simp [h1]) h2⟩
   refine List.Perm.eq_of_pairwise (le := fun a b => key a < key b ∨ (key a = key b ∧ [a, b].Sublist m)) ?_ hm' h' (hpm.trans hp)
   intro a b _ _ h1 h2
   rcases h1 with h1 | ⟨h1, h1'⟩ <;> rcases h2 with h2 | ⟨h2, h2'⟩

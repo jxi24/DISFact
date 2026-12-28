@@ -689,11 +689,14 @@ import DISFact.Assembly.VertexClass
 import DISFact.Assembly.VertexClassRegroup
 import DISFact.Assembly.WilsonPole
 import DISFact.Assembly.WilsonTwoDirac
+import DISFact.Assembly.WilsonTwoDisPre
 import DISFact.Assembly.WilsonTwoHard
 import DISFact.Assembly.WilsonTwoMatch
+import DISFact.Assembly.WilsonTwoPdfPre
 import DISFact.Assembly.WilsonTwoPole
 import DISFact.Assembly.WilsonTwoSlice
 import DISFact.Assembly.WilsonTwoSort
 import DISFact.Assembly.WilsonTwoSumDis
+import DISFact.Assembly.WilsonTwoSumPdf
 import DISFact.Main
 import DISFact.Examples.B12Report
