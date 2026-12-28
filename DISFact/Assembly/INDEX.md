@@ -604,7 +604,7 @@ H3.t2 | DISFact.TargetSubgraph.CollinearScaling.gluon_zero_min | H3TwoPole.lean:
 H3.t3 | DISFact.TargetSubgraph.min_size_holder_le | H3TwoPole.lean:68 | The interpolated difference bound
 H3.t4 | DISFact.TargetSubgraph.exists_interp_exponent | H3TwoPole.lean:78 | The exponent is integrable
 H3.t5 | DISFact.TargetSubgraph.gluonSetConserving_twoLeft | H3TwoPole.lean:89 | Both gluons on the left
-H3.t6 | DISFact.TargetSubgraph.gluonSetConserving_oneEach | H3TwoPole.lean:116 | One gluon on each side
+H3.t6 | DISFact.TargetSubgraph.gluonSetConserving_oneEach | H3TwoPole.lean:120 | One gluon on each side
 P4.h14.g9 | DISFact.HardKernel.fermion | HardKernelCoeff.lean:20 | The flavour of a quark or antiquark; the parton `a` with `anti`
 P4.h14.g10 | DISFact.HardKernel.sum_disTree_fermion | HardKernelCoeff.lean:23 | The Born sum for a quark or antiquark target
 P4.h14.g11 | DISFact.HardKernel.eventually_coeffEpsPairing_one | HardKernelCoeff.lean:33 | The pairing [A.1e] of the one-loop coefficient for a quark or antiquark target
