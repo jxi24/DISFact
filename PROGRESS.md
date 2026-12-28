@@ -623,6 +623,29 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.g0.c | `DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0.d | `DISFact.pdfGraphValue_gluon_zero_eq_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0 | `DISFact.MSbarScheme.pdfBare_zero_gluon` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved | The tree-level gluon PDF vanishes |
+| P4.h14.g9 | `DISFact.HardKernel.fermion` | `DISFact/Assembly/HardKernelCoeff.lean` | def | def |  |
+| P4.h14.g10 | `DISFact.HardKernel.sum_disTree_fermion` | `DISFact/Assembly/HardKernelCoeff.lean` | theorem | proved |  |
+| P4.h14.g11 | `DISFact.HardKernel.eventually_coeffEpsPairing_one` | `DISFact/Assembly/HardKernelCoeff.lean` | theorem | proved | The pairing [A.1e] of the one-loop coefficient |
+| P4.h14.g12 | `DISFact.HardKernel.coeff_one_eq` | `DISFact/Assembly/HardKernelCoeff.lean` | theorem | proved |  |
+| P4.h14.g13 | `DISFact.HardKernelReal.sum_twoCut_gen` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved |  |
+| P4.h14.g14 | `DISFact.HardKernelReal.IsPoly.data` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved |  |
+| P4.h14.g15 | `DISFact.HardKernelReal.hardKernel_reg_data` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved |  |
+| P4.h14.g16 | `DISFact.HardKernelReal.parts_real_all` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved |  |
+| P4.h14.g17 | `DISFact.HardKernelReal.sum_plus_real` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved |  |
+| P4.h14.g18 | `DISFact.HardKernelReal.sum_twoCut_parts` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved | The two-cut part of the order-two partonic sum |
+| P4.h14.g19 | `DISFact.HardKernelReal.sum_not_twoCut_all` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved |  |
+| P4.h14.g20 | `DISFact.HardKernelReal.sum_treeResidue_all` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved |  |
+| P4.h14.g21 | `DISFact.HardKernelReal.partonicDISOrderTwo_parts` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved | The complete order-two partonic sum [G.37.E35] of a quark target |
+| P4.h14.g22 | `DISFact.HardKernelReal.conv_partonicDISOrderTwo_sub` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved | The kernel from the partonic sum |
+| P4.h14.g23 | `DISFact.HardKernel.chargedLimit` | `DISFact/Assembly/HardKernelCoeffOne.lean` | def | def |  |
+| P4.h14.g24 | `DISFact.HardKernel.isCoeffLimit_coeff_one` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved | The limit predicate for `coeff` at order one |
+| P4.h14.g | `DISFact.HardKernel.conv_coeff_one_treePdf` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved | `coeff` at order one is the hard kernel on the tree PDF |
+| P4.h14.g25 | `DISFact.HardKernel.conv_coeff_one_treePdf_scales` | `DISFact/Assembly/HardKernelCoeffOne.lean` | theorem | proved |  |
+| P4.h14.g3 | `DISFact.conv_congr_Ioo` | `DISFact/Assembly/HardKernelConv.lean` | theorem | proved |  |
+| P4.h14.g4 | `DISFact.CoeffFn.Regular.integrable_conv` | `DISFact/Assembly/HardKernelConv.lean` | theorem | proved |  |
+| P4.h14.g5 | `DISFact.conv_lin` | `DISFact/Assembly/HardKernelConv.lean` | theorem | proved |  |
+| P4.h14.g6 | `DISFact.conv_smul_coeff` | `DISFact/Assembly/HardKernelConv.lean` | theorem | proved |  |
+| P4.h14.g7 | `DISFact.FR.expectedZ1qq_regular` | `DISFact/Assembly/HardKernelConv.lean` | theorem | proved |  |
 | P4.h13.z1 | `DISFact.HardKernelReal.quarkContraction_line` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | Colour and spin contraction of a single quark line |
 | P4.h13.z2 | `DISFact.HardKernelReal.quarkDISNumerator_line` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z3 | `DISFact.HardKernelReal.lead_ctCurrent` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
@@ -632,9 +655,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.z5 | `DISFact.HardKernelReal.lead_chain3` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z5 | `DISFact.HardKernelReal.lead_chain4` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z6 | `DISFact.HardKernelReal.externalPoint_one` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z7.all | `DISFact.HardKernelReal.disEndpoint_line_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z7 | `DISFact.HardKernelReal.disEndpoint_line` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z8 | `DISFact.HardKernelReal.insertions_of_no_uncut` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z9.all | `DISFact.HardKernelReal.disOneLoop_one_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z9 | `DISFact.HardKernelReal.disOneLoop_one` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z9.all | `DISFact.HardKernelReal.disOneLoop_cutCt_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z9 | `DISFact.HardKernelReal.disOneLoop_cutCt` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z10 | `DISFact.HardKernelReal.lineMomentum_K` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z17 | `DISFact.HardKernelReal.vertexColor_two` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
@@ -647,14 +673,22 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.z16 | `DISFact.HardKernelReal.struckCt_ctCutRightG` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z14 | `DISFact.HardKernelReal.ctCutLeft_isDIS` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z14 | `DISFact.HardKernelReal.ctCutRightG_isDIS` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z11a.all | `DISFact.HardKernelReal.endpoint_ctCurrentLeft_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z11a | `DISFact.HardKernelReal.endpoint_ctCurrentLeft` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z11.all | `DISFact.HardKernelReal.disOneLoop_ctCurrentLeft_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The left current counterterm |
 | P4.h13.z11 | `DISFact.HardKernelReal.disOneLoop_ctCurrentLeft` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The left current counterterm |
+| P4.h13.z12a.all | `DISFact.HardKernelReal.endpoint_ctCurrentRight_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z12a | `DISFact.HardKernelReal.endpoint_ctCurrentRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z12.all | `DISFact.HardKernelReal.disOneLoop_ctCurrentRight_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The right current counterterm |
 | P4.h13.z12 | `DISFact.HardKernelReal.disOneLoop_ctCurrentRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The right current counterterm |
+| P4.h13.z18a.all | `DISFact.HardKernelReal.endpoint_ctCutLeft_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z18a | `DISFact.HardKernelReal.endpoint_ctCutLeft` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z18.all | `DISFact.HardKernelReal.disOneLoop_ctCutLeft_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The cut-line `ctQuark` left of the cut |
 | P4.h13.z18 | `DISFact.HardKernelReal.disOneLoop_ctCutLeft` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The cut-line `ctQuark` left of the cut |
 | P4.h13.z16a | `DISFact.HardKernelReal.coeff_two_six_ctCutRightG` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z19a.all | `DISFact.HardKernelReal.endpoint_ctCutRight_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z19a | `DISFact.HardKernelReal.endpoint_ctCutRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
+| P4.h13.z19.all | `DISFact.HardKernelReal.disOneLoop_ctCutRight_all` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The cut-line `ctQuark` right of the cut |
 | P4.h13.z19 | `DISFact.HardKernelReal.disOneLoop_ctCutRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The cut-line `ctQuark` right of the cut |
 | P4.h13.y20 | `DISFact.HardKernelReal.ResRel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | def | def |  |
 | P4.h13.y21 | `DISFact.HardKernelReal.quarkLineD_res_unrelabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
@@ -671,11 +705,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.y28a | `DISFact.HardKernelReal.resPair` | `DISFact/Assembly/HardKernelCtRelabel.lean` | abbrev | def |  |
 | P4.h13.y29 | `DISFact.HardKernelReal.struckLines_of_struckCt` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
 | P4.h13.y30 | `DISFact.HardKernelReal.struckCt_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y31.all | `DISFact.HardKernelReal.disOneLoop_line_relabel_all` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
 | P4.h13.y31 | `DISFact.HardKernelReal.disOneLoop_line_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y32.all | `DISFact.HardKernelReal.disOneLoop_cutLine_relabel_all` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
 | P4.h13.y32 | `DISFact.HardKernelReal.disOneLoop_cutLine_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
 | P4.h13.y33 | `DISFact.HardKernelReal.line_ctCurrent` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
 | P4.h13.y34 | `DISFact.HardKernelReal.line_ctCut` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y35.all | `DISFact.HardKernelReal.disOneLoop_ctCurrent_relabel_all` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
 | P4.h13.y35 | `DISFact.HardKernelReal.disOneLoop_ctCurrent_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y36.all | `DISFact.HardKernelReal.disOneLoop_ctCut_relabel_all` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
 | P4.h13.y36 | `DISFact.HardKernelReal.disOneLoop_ctCut_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
 | P4.h13.y40 | `DISFact.HardKernelReal.legs_cases` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
 | P4.h13.y41 | `DISFact.HardKernelReal.field_of_legs` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
@@ -685,7 +723,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.y44 | `DISFact.HardKernelReal.disjoint_of_side` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
 | P4.h13.y45 | `DISFact.HardKernelReal.disjoint_ct` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
 | P4.h13.y46 | `DISFact.HardKernelReal.sum_delta_class` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y47.all | `DISFact.HardKernelReal.disOneLoop_gluonCt_all` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
 | P4.h13.y47 | `DISFact.HardKernelReal.disOneLoop_gluonCt` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y48.all | `DISFact.HardKernelReal.sum_oneCut_ct_all` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved | The counterterm part of the partonic side |
 | P4.h13.y48 | `DISFact.HardKernelReal.sum_oneCut_ct` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved | The counterterm part of the partonic side |
 | P4.h13.y49 | `DISFact.HardKernelReal.disCutCt_flat` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
 | P4.h13.y49 | `DISFact.HardKernelReal.disOneLoop_flat` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
@@ -737,11 +777,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.y9 | `DISFact.HardKernelReal.disCutCt_eq_zero` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
 | P4.h13.y10 | `DISFact.HardKernelReal.endpointRegAny_zero'` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
 | P4.h13.y11 | `DISFact.HardKernelReal.disEndpoint_eq_zero` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y12.all | `DISFact.HardKernelReal.disOneLoop_oneCut_eq_zero_all` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
 | P4.h13.y12 | `DISFact.HardKernelReal.disOneLoop_oneCut_eq_zero` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
 | P4.h13.y13 | `DISFact.HardKernelReal.se_same` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
 | P4.h13.y14 | `DISFact.HardKernelReal.onShellInsertion_se` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y15.all | `DISFact.HardKernelReal.disOneLoop_se_all` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
 | P4.h13.y15 | `DISFact.HardKernelReal.disOneLoop_se` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
 | P4.h13.y16 | `DISFact.HardKernelReal.labellings_vertex` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved |  |
+| P4.h13.y17.all | `DISFact.HardKernelReal.sum_oneCut_noCt_all` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved | The virtual part of the partonic side |
 | P4.h13.y17 | `DISFact.HardKernelReal.sum_oneCut_noCt` | `DISFact/Assembly/HardKernelOneCut.lean` | theorem | proved | The virtual part of the partonic side |
 | P4.h14.d0 | `DISFact.HardKernel.eventually_norm_lt` | `DISFact/Assembly/HardKernelQuark.lean` | theorem | proved |  |
 | P4.h14.d1 | `DISFact.HardKernel.gammaRatio` | `DISFact/Assembly/HardKernelQuark.lean` | def | def |  |
@@ -1065,6 +1108,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.v1.g | `DISFact.HardKernelReal.weight_ne_zero` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.v1.h | `DISFact.HardKernelReal.photonSplit_frame` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved | The photon weights |
 | P4.h13.v1.i | `DISFact.HardKernelReal.photonSplit_all` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
+| P4.h14.g8 | `DISFact.HardKernelReal.bornFactor` | `DISFact/Assembly/HardKernelRealValue.lean` | def | def |  |
+| P4.h14.g8 | `DISFact.HardKernelReal.bornFactor_F2` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
+| P4.h14.g8a | `DISFact.HardKernelReal.photonA_one` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.v1 | `DISFact.HardKernelReal.photonSplit_F2` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
 | P4.h13.v2 | `DISFact.HardKernelReal.realNorm` | `DISFact/Assembly/HardKernelRealValue.lean` | def | def |  |
 | P4.h13.v2a.all | `DISFact.HardKernelReal.disOneLoop_two_all` | `DISFact/Assembly/HardKernelRealValue.lean` | theorem | proved |  |
@@ -1406,25 +1452,33 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.n2 | `DISFact.HardKernelReal.disTwoBody_point` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | The two-particle value at an on-shell cut line `e₁` |
 | P4.h13.n3 | `DISFact.HardKernelReal.RealData` | `DISFact/Assembly/HardKernelRelabelValue.lean` | structure | def |  |
 | P4.h13.n4 | `DISFact.HardKernelReal.lineMomentum_gluon` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
+| P4.h13.n5.all | `DISFact.HardKernelReal.disOneLoop_plus_relabel_all` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | The value of any labelling |
 | P4.h13.n5 | `DISFact.HardKernelReal.disOneLoop_plus_relabel` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | The value of any labelling |
 | P4.h13.n6 | `DISFact.HardKernelReal.data_ladder` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n7 | `DISFact.HardKernelReal.chain_ladder` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
+| P4.h13.n8a.all | `DISFact.HardKernelReal.parts_relabel_ladder_all` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8a | `DISFact.HardKernelReal.parts_relabel_ladder` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8 | `DISFact.HardKernelReal.pair_relabel_ladder` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | Every labelling of `ladderG` has the value of `ladderG` |
 | P4.h13.n6 | `DISFact.HardKernelReal.data_outerLeft` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n7 | `DISFact.HardKernelReal.chain_outerLeft` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
+| P4.h13.n8a.all | `DISFact.HardKernelReal.parts_relabel_outerLeft_all` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8a | `DISFact.HardKernelReal.parts_relabel_outerLeft` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8 | `DISFact.HardKernelReal.pair_relabel_outerLeft` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | Every labelling of `outerLeftG` has the value of `outerLeftG` |
 | P4.h13.n6 | `DISFact.HardKernelReal.data_outerRight` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n7 | `DISFact.HardKernelReal.chain_outerRight` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
+| P4.h13.n8a.all | `DISFact.HardKernelReal.parts_relabel_outerRight_all` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8a | `DISFact.HardKernelReal.parts_relabel_outerRight` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8 | `DISFact.HardKernelReal.pair_relabel_outerRight` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | Every labelling of `outerRightG` has the value of `outerRightG` |
 | P4.h13.n6 | `DISFact.HardKernelReal.data_struck` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n7 | `DISFact.HardKernelReal.chain_struck` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
+| P4.h13.n8a.all | `DISFact.HardKernelReal.parts_relabel_struck_all` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8a | `DISFact.HardKernelReal.parts_relabel_struck` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8 | `DISFact.HardKernelReal.pair_relabel_struck` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | Every labelling of `struckG` has the value of `struckG` |
+| P4.h14.g1 | `DISFact.HardKernel.mem_pdfTreeLabellings_of_legs` | `DISFact/Assembly/HardKernelTreeWeight.lean` | theorem | proved |  |
+| P4.h14.g2 | `DISFact.HardKernel.partonicPDFTreeWeight_eq_one` | `DISFact/Assembly/HardKernelTreeWeight.lean` | theorem | proved |  |
 | P4.h13.x3 | `DISFact.HardKernelReal.endpointRegAny_zero` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
 | P4.h13.x3 | `DISFact.HardKernelReal.disTwoBody_zero` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
+| P4.h13.x4.all | `DISFact.HardKernelReal.disOneLoop_eq_zero_all` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
 | P4.h13.x4 | `DISFact.HardKernelReal.disOneLoop_eq_zero` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
 | P4.h13.x5 | `DISFact.HardKernelReal.openChain_cover` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
 | P4.h13.x6 | `DISFact.HardKernelReal.stepn` | `DISFact/Assembly/HardKernelTwoCut.lean` | def | def |  |
@@ -1469,6 +1523,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.u42 | `DISFact.HardKernelReal.data_vertex` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
 | P4.h13.u42 | `DISFact.HardKernelReal.data_vertexR` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
 | P4.h13.u49 | `DISFact.HardKernelReal.exists_relabel_of_mem` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
+| P4.h13.u47.all | `DISFact.HardKernelReal.disOneLoop_vertex_relabel_all` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
 | P4.h13.u47 | `DISFact.HardKernelReal.disOneLoop_vertex_relabel` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
 | P4.h13.u48 | `DISFact.HardKernelReal.exists_relabel_of_bijective` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
 | P4.h13.u48 | `DISFact.HardKernelReal.bij_vertexCorr` | `DISFact/Assembly/HardKernelVertexAgree.lean` | theorem | proved |  |
@@ -1683,7 +1738,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.u36 | `DISFact.HardKernelReal.VertexData` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | structure | def |  |
 | P4.h13.u37 | `DISFact.HardKernelReal.lineMomentum_lin` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved |  |
 | P4.h13.u38 | `DISFact.HardKernelReal.break_aux` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved |  |
+| P4.h13.u39.all | `DISFact.HardKernelReal.VertexData.endpoint_all` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved | The endpoint value |
 | P4.h13.u39 | `DISFact.HardKernelReal.VertexData.endpoint` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved | The endpoint value |
+| P4.h13.u40.all | `DISFact.HardKernelReal.VertexData.disOneLoop_relabel_all` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved | Every labelling |
 | P4.h13.u40 | `DISFact.HardKernelReal.VertexData.disOneLoop_relabel` | `DISFact/Assembly/HardKernelVertexRelabel.lean` | theorem | proved | Every labelling |
 | P4.h13.u22 | `DISFact.HardKernelReal.vertexRG` | `DISFact/Assembly/HardKernelVertexRight.lean` | abbrev | def |  |
 | P4.h13.u23 | `DISFact.HardKernelReal.sgI` | `DISFact/Assembly/HardKernelVertexRight.lean` | def | def |  |
@@ -6824,6 +6881,104 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v30 | `DISFact.CtGraphs.card_labellings_of_rigid_nbr` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2.v32 | `DISFact.CtGraphs.card_labellings_repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V7) |
 | R.15a.3.p2.v33 | `DISFact.CtGraphs.card_labellings_repVtx_mul_label` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V7) |
+| P4.h12.a1.a | `DISFact.WilsonOne.isLimCont_of_tendsto_sub` | `DISFact/Assembly/WilsonOneLimit.lean` | theorem | proved |  |
+| P4.h12.a1 | `DISFact.WilsonOne.limCont_eq_of_tendsto_sub` | `DISFact/Assembly/WilsonOneLimit.lean` | theorem | proved | Comparison of continued limits |
+| P4.h12.a1.c | `DISFact.WilsonOne.limCont_eq_mul_of_tendsto_sub` | `DISFact/Assembly/WilsonOneLimit.lean` | theorem | proved |  |
+| P4.h12.a3.g.d1 | `DISFact.WilsonOne.virLeftG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | abbrev | def |  |
+| P4.h12.a3.g.d2 | `DISFact.WilsonOne.virRightG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | abbrev | def |  |
+| P4.h12.a3.g.h1 | `DISFact.WilsonOne.virG_eq` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.h2 | `DISFact.WilsonOne.gluonTermsD_wilson_uncut` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.h3 | `DISFact.WilsonOne.vertex_wilson_coeff` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.h4 | `DISFact.WilsonOne.eikVertex_wilson_coeff` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.h5 | `DISFact.WilsonOne.pdfLineD_zero_coeff` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.d3 | `DISFact.WilsonOne.virGraphFac` | `DISFact/Assembly/WilsonOnePdfPre.lean` | def | def |  |
+| P4.h12.a3.g.h6 | `DISFact.WilsonOne.coupling_same` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.l1 | `DISFact.WilsonOne.pdfMatD_virLeftG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.r1 | `DISFact.WilsonOne.pdfMatD_virRightG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.h7 | `DISFact.WilsonOne.virLeftG_pdfChain` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.h7 | `DISFact.WilsonOne.virRightG_pdfChain` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.h8 | `DISFact.WilsonOne.eikLinesD_virRightG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
+| P4.h12.a3.g.l | `DISFact.WilsonOne.preIntegrandD_virLeftG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved | Pre-integrand of the virtual PDF graph left of the cut |
+| P4.h12.a3.g.r | `DISFact.WilsonOne.preIntegrandD_virRightG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved | Pre-integrand of the virtual PDF graph right of the cut |
+| P4.h12.a2.h1 | `DISFact.WilsonOne.sum_region_card_two_relabel` | `DISFact/Assembly/WilsonOneReal.lean` | theorem | proved |  |
+| P4.h12.a2.l | `DISFact.WilsonOne.sum_region_interference_left` | `DISFact/Assembly/WilsonOneReal.lean` | theorem | proved | The interference `T x c | y c' T` |
+| P4.h12.a2.r | `DISFact.WilsonOne.sum_region_interference_right` | `DISFact/Assembly/WilsonOneReal.lean` | theorem | proved | The mirror interference `T c y | c' x T` |
+| P4.h12.a3.l.d1 | `DISFact.WilsonOne.leftT1` | `DISFact/Assembly/WilsonOneVertexDis.lean` | abbrev | def |  |
+| P4.h12.a3.l.d2 | `DISFact.WilsonOne.virFac` | `DISFact/Assembly/WilsonOneVertexDis.lean` | def | def |  |
+| P4.h12.a3.l.d3 | `DISFact.WilsonOne.virConst` | `DISFact/Assembly/WilsonOneVertexDis.lean` | def | def |  |
+| P4.h12.a3.l.d4 | `DISFact.WilsonOne.virPre` | `DISFact/Assembly/WilsonOneVertexDis.lean` | def | def |  |
+| P4.h12.a3.l.h1 | `DISFact.WilsonOne.inv_eikonalDenom` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l.h2 | `DISFact.WilsonOne.nestedPre_mul` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l.h3 | `DISFact.WilsonOne.leftT1_lsub` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l.h4 | `DISFact.WilsonOne.leftT1_moms` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l.h5 | `DISFact.WilsonOne.leftT1_lts` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l.h6 | `DISFact.WilsonOne.leftT1_marks` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l.p | `DISFact.WilsonOne.leftT1_preIntegrandD` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved | The pre-integrand of `T_{T,x} Γ` |
+| P4.h12.a3.l.f1 | `DISFact.WilsonOne.leftVir_quark` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l.h7 | `DISFact.WilsonOne.leftT1_mom` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l.f | `DISFact.WilsonOne.leftVir` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved | The form of `T_{T,x} Γ` left of the cut, both flows |
+| P4.h12.a3.l.h8 | `DISFact.WilsonOne.vertexFormConst_virPre` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l.h9 | `DISFact.WilsonOne.termEvalDBare_of_virForm` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved |  |
+| P4.h12.a3.l | `DISFact.WilsonOne.evalD_virLeft_relabel` | `DISFact/Assembly/WilsonOneVertexDis.lean` | theorem | proved | The value of `T_{T,x} Γ` of the vertex left of the cut |
+| P4.h12.a3.r.d1 | `DISFact.WilsonOne.rightT1` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | abbrev | def |  |
+| P4.h12.a3.r.h1 | `DISFact.WilsonOne.conj_virKer` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | theorem | proved |  |
+| P4.h12.a3.r.h2 | `DISFact.WilsonOne.conj_virPre` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | theorem | proved |  |
+| P4.h12.a3.r.h3 | `DISFact.WilsonOne.rightMirror_rightT1` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | theorem | proved |  |
+| P4.h12.a3.r.h4 | `DISFact.WilsonOne.rightT1_lt` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | theorem | proved |  |
+| P4.h12.a3.r.h5 | `DISFact.WilsonOne.rightT1_preIntegrandD` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | theorem | proved |  |
+| P4.h12.a3.r.h6 | `DISFact.WilsonOne.rightT1_pre_of_mirror` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | theorem | proved |  |
+| P4.h12.a3.r.h7 | `DISFact.WilsonOne.rightT1_mom` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | theorem | proved |  |
+| P4.h12.a3.r.f | `DISFact.WilsonOne.rightVir` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | theorem | proved | The form of `T_{T,x} Γ` right of the cut, both flows |
+| P4.h12.a3.r | `DISFact.WilsonOne.evalD_virRight_relabel` | `DISFact/Assembly/WilsonOneVertexDisRight.lean` | theorem | proved | The value of `T_{T,x} Γ` of the vertex right of the cut |
+| P4.h12.a3.f.h1 | `DISFact.WilsonOne.norm_feynmanDenom_side` | `DISFact/Assembly/WilsonOneVertexForm.lean` | theorem | proved |  |
+| P4.h12.a3.f.h2 | `DISFact.WilsonOne.integrable_virKer` | `DISFact/Assembly/WilsonOneVertexForm.lean` | theorem | proved |  |
+| P4.h12.a3.f.h3 | `DISFact.WilsonOne.virKer_const_mul` | `DISFact/Assembly/WilsonOneVertexForm.lean` | theorem | proved |  |
+| P4.h12.a3.f.d1 | `DISFact.WilsonOne.legDens` | `DISFact/Assembly/WilsonOneVertexForm.lean` | def | def |  |
+| P4.h12.a3.f.d2 | `DISFact.WilsonOne.VirForm` | `DISFact/Assembly/WilsonOneVertexForm.lean` | structure | def | The form of `T_{T,x} Γ` with one cut line and a virtual K gluon |
+| P4.h12.a3.f.h4 | `DISFact.WilsonOne.VirForm.termEvalDBlobAt_eq` | `DISFact/Assembly/WilsonOneVertexForm.lean` | theorem | proved |  |
+| P4.h12.a3.f.h5 | `DISFact.WilsonOne.VirForm.hardValueOne_eq` | `DISFact/Assembly/WilsonOneVertexForm.lean` | theorem | proved |  |
+| P4.h12.a3.f.h6 | `DISFact.WilsonOne.VirForm.integral_hardValueOne` | `DISFact/Assembly/WilsonOneVertexForm.lean` | theorem | proved |  |
+| P4.h12.a3.f | `DISFact.WilsonOne.VirForm.termEvalDBare_eq` | `DISFact/Assembly/WilsonOneVertexForm.lean` | theorem | proved | The bare value [GE.E30] of a term of this form |
+| P4.h12.a3.f.h7 | `DISFact.WilsonOne.VirForm.of_unrelabel` | `DISFact/Assembly/WilsonOneVertexForm.lean` | theorem | proved |  |
+| P4.h12.a3.f.h8 | `DISFact.WilsonOne.legAmp_flow` | `DISFact/Assembly/WilsonOneVertexForm.lean` | theorem | proved |  |
+| P4.h12.a3.k.h1 | `DISFact.WilsonOne.integral_two_lines_left` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h2 | `DISFact.WilsonOne.integral_two_lines` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.d1 | `DISFact.WilsonOne.virKer` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | def | def | The integrand |
+| P4.h12.a3.k.d2 | `DISFact.WilsonOne.virWt` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | def | def |  |
+| P4.h12.a3.k.d3 | `DISFact.WilsonOne.virMass` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | def | def |  |
+| P4.h12.a3.k.d4 | `DISFact.WilsonOne.virPhi` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | def | def |  |
+| P4.h12.a3.k.d5 | `DISFact.WilsonOne.LegAmp` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | structure | def |  |
+| P4.h12.a3.k.h3 | `DISFact.WilsonOne.sgI_eq` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h4 | `DISFact.WilsonOne.integral_virKer` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h5 | `DISFact.WilsonOne.virMass_dist` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h6 | `DISFact.WilsonOne.norm_virMass_le` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h7 | `DISFact.WilsonOne.LegAmp.mixedMass` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h8 | `DISFact.WilsonOne.norm_smul_sub_sq` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.a | `DISFact.WilsonOne.splitDR_virKer` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved | Region side |
+| P4.h12.a3.k.b | `DISFact.WilsonOne.splitDR_integral_virKer` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved | PDF side |
+| P4.h12.a3.k.h9 | `DISFact.WilsonOne.norm_eikonalProp_le_add` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.c | `DISFact.WilsonOne.exists_virPhi_bound` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved | The majorant |
+| P4.h12.a3.k.d6 | `DISFact.WilsonOne.virInt` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | def | def |  |
+| P4.h12.a3.k.d7 | `DISFact.WilsonOne.virDom` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | def | def |  |
+| P4.h12.a3.k.h10 | `DISFact.WilsonOne.integrable_virDom` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h11 | `DISFact.WilsonOne.norm_virInt_le_dom` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h12a | `DISFact.WilsonOne.continuousOn_virPhi` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h12 | `DISFact.WilsonOne.aestronglyMeasurable_virInt` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h13 | `DISFact.WilsonOne.integrable_virInt` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.e | `DISFact.WilsonOne.tendsto_integral_virInt` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved | The limit `η → 0⁺` |
+| P4.h12.a3.k.d8 | `DISFact.WilsonOne.virU` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | def | def |  |
+| P4.h12.a3.k.g | `DISFact.WilsonOne.limCont_vir` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.k.h14 | `DISFact.WilsonOne.legAmp_densW` | `DISFact/Assembly/WilsonOneVertexKernel.lean` | theorem | proved |  |
+| P4.h12.a3.e.h1 | `DISFact.WilsonOne.endpointRegAny_eq_integral_of_bound` | `DISFact/Assembly/WilsonOneVertexPdf.lean` | theorem | proved |  |
+| P4.h12.a3.e.h2 | `DISFact.WilsonOne.integrable_legDom_minus` | `DISFact/Assembly/WilsonOneVertexPdf.lean` | theorem | proved |  |
+| P4.h12.a3.e.h3 | `DISFact.WilsonOne.virPhi_minus_facts` | `DISFact/Assembly/WilsonOneVertexPdf.lean` | theorem | proved |  |
+| P4.h12.a3.e.h4 | `DISFact.WilsonOne.endpoint_virPhi` | `DISFact/Assembly/WilsonOneVertexPdf.lean` | theorem | proved |  |
+| P4.h12.a3.e | `DISFact.WilsonOne.integral_endpoint_virPhi` | `DISFact/Assembly/WilsonOneVertexPdf.lean` | theorem | proved | The outer integral of the PDF side |
+| P4.h12.a3.s.d1 | `DISFact.WilsonOne.virValue` | `DISFact/Assembly/WilsonOneVertexSum.lean` | def | def |  |
+| P4.h12.a3.s.h1 | `DISFact.WilsonOne.sum_region_virLeft_relabel` | `DISFact/Assembly/WilsonOneVertexSum.lean` | theorem | proved |  |
+| P4.h12.a3.s.h2 | `DISFact.WilsonOne.sum_region_virRight_relabel` | `DISFact/Assembly/WilsonOneVertexSum.lean` | theorem | proved |  |
+| P4.h12.a3.s.h3 | `DISFact.WilsonOne.sum_labellings_eq_of_value` | `DISFact/Assembly/WilsonOneVertexSum.lean` | theorem | proved |  |
+| P4.h12.a3.s | `DISFact.WilsonOne.sum_region_vertex` | `DISFact/Assembly/WilsonOneVertexSum.lean` | theorem | proved | The region terms `{T, x}` of the vertex cuts |
 | P4.h8.w1 | `DISFact.wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | def | def |  |
 | P4.h8.w2 | `DISFact.continuous_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
 | P4.h8.w3 | `DISFact.wilsonCutoff_even` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
