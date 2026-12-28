@@ -133,18 +133,23 @@ theorem norm_mul_sub_mul_le_rpow {u u' a a' : ℂ} {d α β v v' C K B L : ℝ} 
         gcongr
     _ = _ := by ring
 
-/-- **[H3.3.h] Size on the neighbourhoods [H3.d3m]:** part (1) of `gluon_zero` gives
+/-- **[H3.3.h] Size on the neighbourhoods [H3.d3m]:** for `N ≥ 0` part (1) of `gluon_zero` gives
 `|amp| ≤ max(C, 0) δ^{−(1−β) n} w_N`, `n` the number of legs. -/
-theorem TargetSubgraph.gluonSet_amp_le {nf : ℕ} (T : TargetSubgraph nf) {δ₀ δ β C N : ℝ}
-    (hδ : 0 < δ) (hβ : β ≤ 1) {legs : List (FieldKind nf × Bool)} {S : Finset (Fin legs.length)}
+theorem TargetSubgraph.gluonSet_amp_le {nf : ℕ} (T : TargetSubgraph nf) {δ₀ δ β ρ C N : ℝ}
+    (hδ : 0 < δ) (hβ : β ≤ 1) (hN : 0 ≤ N) (hρ : 0 ≤ ρ) {legs : List (FieldKind nf × Bool)} {S : Finset (Fin legs.length)}
     {ks : Fin legs.length → LC} {spins : (j : Fin legs.length) → (legs.get j).1.spinIdx}
     {colors : (j : Fin legs.length) → (legs.get j).1.colorIdx}
     (h : T.GluonSetConserving δ₀ δ legs S ks)
     (h1 : (∏ j ∈ Sᶜ, |(ks j).plus / T.Pplus| ^ (1 - β)) * ‖T.amp legs ks spins colors‖ ≤
-      C * T.decayWeight N ks) :
+      C * (T.decayWeight N ks * T.totalWeight N ks * T.gluonMinusWeight ρ S ks)) :
     ‖T.amp legs ks spins colors‖ ≤ max C 0 * δ ^ (-((1 - β) * legs.length)) * T.decayWeight N ks := by
   have hW : 0 ≤ T.decayWeight N ks :=
     Finset.prod_nonneg fun j _ => Real.rpow_nonneg (by have := T.m_pos; positivity) _
+  have hV0 : 0 ≤ T.decayWeight N ks * T.totalWeight N ks * T.gluonMinusWeight ρ S ks :=
+    mul_nonneg (mul_nonneg hW (T.totalWeight_nonneg _ _)) (T.gluonMinusWeight_nonneg _ _ _)
+  have hV : T.decayWeight N ks * T.totalWeight N ks * T.gluonMinusWeight ρ S ks ≤ T.decayWeight N ks :=
+    (mul_le_of_le_one_right (mul_nonneg hW (T.totalWeight_nonneg _ _))
+      (T.gluonMinusWeight_le_one hρ _ _)).trans (mul_le_of_le_one_right hW (T.totalWeight_le_one hN _))
   have hq : 0 < δ ^ ((1 - β) * legs.length) := Real.rpow_pos_of_pos hδ _
   have hp1 : δ ^ (1 - β) ≤ 1 := Real.rpow_le_one hδ.le (h.margin_le_one T) (by linarith)
   have hp0 : 0 ≤ δ ^ (1 - β) := Real.rpow_nonneg hδ.le _
@@ -160,7 +165,7 @@ theorem TargetSubgraph.gluonSet_amp_le {nf : ℕ} (T : TargetSubgraph nf) {δ₀
           exact h.2.2.2.2.2.1 j (Finset.mem_compl.1 hj)
   rw [Real.rpow_neg hδ.le, mul_right_comm, ← div_eq_mul_inv, le_div_iff₀ hq, mul_comm]
   exact (mul_le_mul_of_nonneg_right hprod (norm_nonneg _)).trans
-    (h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hW))
+    (h1.trans (mul_le_mul (le_max_left _ _) hV hV0 (le_max_right _ _)))
 
 /-- **[H3.3.e] The clauses [H3.b1] are preserved by a bounded Hölder momentum-dependent weight:** if `T`
 obeys them,
@@ -266,8 +271,9 @@ theorem TargetSubgraph.CollinearScalingBase.mulMomWeight {nf : ℕ} {T : TargetS
     obtain ⟨α, hα0, hα1, hh⟩ := hT.gluon_zero
     refine ⟨min α β, lt_min hα0 hβ0, (min_le_left _ _).trans hα1,
       fun legs spins colors δ₀ hδ₀ N => ?_⟩
-    obtain ⟨b, M, C, hb0, hb1, hM, hC⟩ := hh legs spins colors δ₀ hδ₀ N
-    have hW : ∀ k : Fin legs.length → LC, 0 ≤ T.decayWeight N k := fun k =>
+    obtain ⟨b, ρ, M, C, hb0, hb1, hρ, hM, hC⟩ := hh legs spins colors δ₀ hδ₀ (max N 0)
+    have hN' : 0 ≤ max N 0 := le_max_right _ _
+    have hW : ∀ k : Fin legs.length → LC, 0 ≤ T.decayWeight (max N 0) k := fun k =>
       Finset.prod_nonneg fun j _ => Real.rpow_nonneg (by have := T.m_pos; positivity) _
     set e : ℝ := (1 - b) * legs.length with he_def
     have he : 0 ≤ e := mul_nonneg (by linarith) (Nat.cast_nonneg _)
@@ -275,29 +281,35 @@ theorem TargetSubgraph.CollinearScalingBase.mulMomWeight {nf : ℕ} {T : TargetS
     have hC0 : 0 ≤ C0 := le_max_right _ _
     set X := max (max L 0) (2 * B) with hX_def
     have hX : 0 ≤ X := (le_max_right L 0).trans (le_max_left _ _)
-    refine ⟨b, M + e, B * C0 + X * C0, hb0, hb1, add_nonneg hM he,
-      fun S δ hδ => ⟨fun ks h => ?_, fun ks ks' h h' => ?_⟩⟩
+    refine ⟨b, ρ, M + e, B * C0 + X * C0, hb0, hb1, hρ, add_nonneg hM he, ?_⟩
+    refine TargetSubgraph.GluonZeroBound.mono (le_max_left N 0)
+      (add_nonneg (mul_nonneg hB0 hC0) (mul_nonneg hX hC0)) ?_
+    refine (fun S δ hδ => ⟨fun ks h => ?_, fun ks ks' h h' => ?_⟩)
     · have h1 := (hC S δ hδ).1 ks h
       have h0 : 0 ≤ (∏ j ∈ Sᶜ, |(ks j).plus / T.Pplus| ^ (1 - b)) * ‖T.amp legs ks spins colors‖ :=
         mul_nonneg (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) _) (norm_nonneg _)
       change (∏ j ∈ Sᶜ, |(ks j).plus / T.Pplus| ^ (1 - b)) *
           ‖w legs ks spins colors * T.amp legs ks spins colors‖ ≤
-        (B * C0 + X * C0) * T.decayWeight N ks
+        (B * C0 + X * C0) *
+          (T.decayWeight (max N 0) ks * T.totalWeight (max N 0) ks * T.gluonMinusWeight ρ S ks)
+      have hV : 0 ≤ T.decayWeight (max N 0) ks * T.totalWeight (max N 0) ks * T.gluonMinusWeight ρ S ks :=
+        mul_nonneg (mul_nonneg (hW ks) (T.totalWeight_nonneg _ _)) (T.gluonMinusWeight_nonneg _ _ _)
       rw [norm_mul, mul_left_comm]
-      calc _ ≤ B * (C * T.decayWeight N ks) := mul_le_mul (hB legs ks spins colors) h1 h0 hB0
-        _ ≤ B * (C0 * T.decayWeight N ks) := mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_right (le_max_left _ _) (hW ks)) hB0
-        _ = B * C0 * T.decayWeight N ks := by ring
-        _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (mul_nonneg hX hC0)) (hW ks)
+      set V := T.decayWeight (max N 0) ks * T.totalWeight (max N 0) ks * T.gluonMinusWeight ρ S ks
+      calc _ ≤ B * (C * V) := mul_le_mul (hB legs ks spins colors) h1 h0 hB0
+        _ ≤ B * (C0 * V) := mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_right (le_max_left _ _) hV) hB0
+        _ = B * C0 * V := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (mul_nonneg hX hC0)) hV
     · have hδ1 := h.margin_le_one T
       have hamp : ∀ k, T.GluonSetConserving δ₀ δ legs S k →
-          ‖T.amp legs k spins colors‖ ≤ C0 * δ ^ (-e) * T.decayWeight N k := fun k hk =>
-        T.gluonSet_amp_le hδ hb1 hk ((hC S δ hδ).1 k hk)
+          ‖T.amp legs k spins colors‖ ≤ C0 * δ ^ (-e) * T.decayWeight (max N 0) k := fun k hk =>
+        T.gluonSet_amp_le hδ hb1 hN' (zero_le_one.trans hρ.le) hk ((hC S δ hδ).1 k hk)
       have hd : 0 ≤ T.collinearDist ks ks' := Finset.sum_nonneg fun j _ => by
         have := T.Pplus_pos; have := T.m_pos; positivity
       have hδM : 0 ≤ δ ^ (-M) := Real.rpow_nonneg hδ.le _
       have hδe : 0 ≤ δ ^ (-e) := Real.rpow_nonneg hδ.le _
-      have hS : 0 ≤ T.decayWeight N ks + T.decayWeight N ks' := add_nonneg (hW ks) (hW ks')
+      have hS : 0 ≤ T.decayWeight (max N 0) ks + T.decayWeight (max N 0) ks' := add_nonneg (hW ks) (hW ks')
       have hD := norm_mul_sub_mul_le_rpow hd hα0 hβ0 (hW ks) (hW ks') (mul_nonneg hC0 hδM)
         (mul_nonneg hC0 hδe) hB0 (le_max_right L 0)
         (((hC S δ hδ).2 ks ks' h h').trans (by gcongr; exact le_max_left _ _))
@@ -591,5 +603,68 @@ theorem exists_collinearScaling_quarkDensity_ne_zero (nf : ℕ) (f : Fin nf) :
   ⟨spacelikeQuarkTarget nf f, spacelikeQuarkTarget_collinearScaling nf f, ⟨1 / 2, -1, 0⟩, by
     rw [spacelikeQuarkTarget_treeQuarkDensity]
     exact mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.2 (Real.exp_pos _).ne')⟩
+
+/-- **[H3.1.d8] Spacelike target with gluon legs:** the Gaussian [H3.1.d1] on all its leg lists, times the spacelike
+weight [H3.1.d6]. -/
+noncomputable def spacelikeGaussTarget (nf : ℕ) : TargetSubgraph nf :=
+  (gaussTarget nf).mulMomWeight spacelikeWeight spacelikeWeight_exchange
+
+/-- **[H3.1.k1]** The target [H3.1.d8] obeys the clauses [H3.b1]. -/
+theorem spacelikeGaussTarget_collinearScalingBase (nf : ℕ) :
+    (spacelikeGaussTarget nf).CollinearScalingBase := by
+  have key : ∀ (legs : List (FieldKind nf × Bool)) (ks ks' : Fin legs.length → LC) spins colors,
+      ‖spacelikeWeight legs ks spins colors - spacelikeWeight legs ks' spins colors‖ ≤
+        1 * (gaussTarget nf).collinearDist ks ks' ^ (1 : ℝ) := by
+    intro legs ks ks' spins colors
+    rw [spacelikeWeight, spacelikeWeight, ← Complex.ofReal_sub, Complex.norm_real,
+      Real.norm_eq_abs, Real.rpow_one, one_mul]
+    refine (abs_prod_sub_prod_le_sum _ _ (fun j => abs_spacelikeCutoff_le _)
+      (fun j => abs_spacelikeCutoff_le _)).trans ?_
+    simp only [TargetSubgraph.collinearDist, gaussTarget, one_pow, div_one, mul_one]
+    exact Finset.sum_le_sum fun j _ => (abs_spacelikeCutoff_sub_le _ _).trans (by
+      linarith [abs_nonneg ((ks j).plus - (ks' j).plus), norm_nonneg ((ks j).perp - (ks' j).perp)])
+  refine (gaussTarget_collinearScaling nf).mulMomWeight spacelikeWeight spacelikeWeight_exchange zero_le_one
+    (fun legs ks spins colors => ?_) one_pos
+    (L := 1) (fun legs spins colors _ _ ks ks' _ _ => key legs ks ks' spins colors)
+    (fun legs spins colors _ _ _ ks ks' _ _ => key legs ks ks' spins colors)
+  rw [spacelikeWeight, Complex.norm_real, Real.norm_eq_abs, Finset.abs_prod]
+  exact Finset.prod_le_one₀ (fun j _ => abs_nonneg _) fun j _ => abs_spacelikeCutoff_le _
+
+/-- **[H3.1.k2] A target with gluon legs obeys all of H3** (B165): on its support every leg has `k⁻ < 0` and the
+total plus momentum is positive, so the total momentum is spacelike. -/
+theorem spacelikeGaussTarget_collinearScaling (nf : ℕ) : (spacelikeGaussTarget nf).CollinearScaling := by
+  refine (spacelikeGaussTarget_collinearScalingBase nf).toCollinearScaling
+    fun legs ks spins colors h => ?_
+  have hw : spacelikeWeight legs ks spins colors ≠ 0 := left_ne_zero_of_mul h
+  have hminus : ∀ i, (ks i).minus < 0 := by
+    intro i
+    rw [spacelikeWeight, Complex.ofReal_ne_zero, Finset.prod_ne_zero_iff] at hw
+    exact neg_of_spacelikeCutoff_ne_zero (hw i (Finset.mem_univ i))
+  have hP : 0 < ∑ j with (legs.get j).2 = true, (ks j).plus := by
+    have := ((spacelikeGaussTarget_collinearScalingBase nf).support legs ks spins colors h).1
+    simpa [spacelikeGaussTarget, TargetSubgraph.mulMomWeight, gaussTarget] using this
+  have hM : ∑ j with (legs.get j).2 = true, (ks j).minus ≤ 0 :=
+    Finset.sum_nonpos fun j _ => (hminus j).le
+  simp only [LC.dot, real_inner_self_eq_norm_sq]
+  nlinarith [mul_nonneg hP.le (neg_nonneg.2 hM),
+    sq_nonneg ‖∑ j with (legs.get j).2 = true, (ks j).perp‖]
+
+/-- **[H3.1.k3] The gluon clause of H3 is tested:** some target obeys all of H3 and has a nonzero amplitude with
+two gluon legs at zero plus momentum. -/
+theorem exists_collinearScaling_twoGluon (nf : ℕ) (f : Fin nf) :
+    ∃ T : TargetSubgraph nf, T.CollinearScaling ∧ ∀ spins colors,
+      T.amp [(.quark f, true), (.gluon, true), (.gluon, true), (.antiquark f, false)]
+        ![⟨1 / 2, -1, 0⟩, ⟨0, -1, 0⟩, ⟨0, -1, 0⟩, ⟨1 / 2, -3, 0⟩] spins colors ≠ 0 := by
+  refine ⟨spacelikeGaussTarget nf, spacelikeGaussTarget_collinearScaling nf, fun spins colors => ?_⟩
+  refine mul_ne_zero ?_ (gaussTarget_twoGluon_ne_zero nf f spins colors)
+  rw [spacelikeWeight, Complex.ofReal_ne_zero]
+  refine Finset.prod_ne_zero_iff.2 fun j _ => ?_
+  have h3 : spacelikeCutoff (-3) = 1 := by unfold spacelikeCutoff; norm_num
+  change Fin 4 at j
+  fin_cases j
+  · exact spacelikeCutoff_neg_one.trans_ne one_ne_zero
+  · exact spacelikeCutoff_neg_one.trans_ne one_ne_zero
+  · exact spacelikeCutoff_neg_one.trans_ne one_ne_zero
+  · exact h3.trans_ne one_ne_zero
 
 end DISFact
