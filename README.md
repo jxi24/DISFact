@@ -51,7 +51,9 @@ F_i(x, Q; μ_r)  −  Σ_j Σ_a  [ C^(j)_{i,a}( · ; μ_r/Q, μ_f/Q) ⊗ f_a( ·
 ```
 
 Here:
-- `a` runs over quarks, antiquarks and the gluon;
+- `a` runs over quarks, antiquarks and the gluon. At present every gluon term is 0, because the
+  graph evaluator does not cover the gluon operator and photon-gluon fusion yet. So the one-loop
+  theorem covers the quark and antiquark channels only (issue #288);
 - `f_a` is the MS-bar renormalized parton density at factorization scale `μ_f`, expanded in
   `α_s(μ_r)`;
 - `⊗` is the Mellin convolution `∫_x^1 dξ/ξ`;
@@ -85,10 +87,10 @@ Hypotheses are Lean `structure`s passed as explicit arguments. No `axiom` is use
 
 | | Name | Content |
 |---|---|---|
-| **H1/H2** | `MSbarScheme`, `MSbarScheme.Valid` | MS-bar counterterms and the PDF renormalization kernel `Z` are pure poles times `S_ε^j`, and renormalized quantities are finite at ε → 0 |
-| **H3** | `TargetSubgraph.CollinearScaling` | Support and collinear scaling of the target amplitude: plus-momentum fraction in (0, 1], and decay in `k⁻P⁺ + k_T²` on the scale `m²` |
+| **H1/H2** | `MSbarScheme`, `MSbarScheme.Valid`, `MSbarScheme.FiniteFor` | H2: MS-bar counterterms and the PDF renormalization kernel `Z` are pure poles times `S_ε^j`; at one loop the current and quark-field counterterms agree and the quark part of `Z` has its MS-bar value. H1 is a separate assumption per target, `MSbarScheme.FiniteFor`: renormalized quantities are finite at ε → 0 |
+| **H3** | `TargetSubgraph.CollinearScaling` | Support and collinear scaling of the target amplitude: plus-momentum fraction in (0, 1], momentum conservation, and decay in `\|k²\|` and `k_T²` of each leg on the scale `m²`. Also Hölder continuity of the amplitude and a total momentum that is not timelike |
 | **H4** | `LeadingRegions.InclusiveDIS` | Power counting: an envelope for each graph whose integral, weighted by the approximator accuracy, is power suppressed |
-| **H5** | `ApproximatorBounds` | Pointwise accuracy of the collinear and hard approximators relative to that envelope (multi-scale, one per region) |
+| **H5** | `ApproximatorBounds` | Pointwise accuracy of the collinear and hard approximators relative to that envelope (multi-scale, one per region), integrability of the remainder, and convergence of its dim-reg value to the 4-dimensional integral as ε → 0 |
 
 H4 and H5 are currently stated through one loop. Collins (§10.7) notes that the all-order version
 of the region argument is not fully rigorous in the literature; stating it is one of the open
@@ -147,11 +149,14 @@ Every declaration has a docstring that starts with its blueprint ID in bold, e.g
 
 ## Status and roadmap
 
-As of this writing, `PROGRESS.md` tracks:
-- **249 theorems and lemmas proved**, and **13 stated with `sorry`**;
-- **145 complete definitions**, and **11 definitions with a `sorry` body** (marked **TODO-def**):
-  the Feynman-rule graph values, the integrand, the cut measure, the approximators, the region
-  scales, the coefficient functions and the coupling re-expansion.
+As of 2026-12-28, `PROGRESS.md` tracks:
+- about **9,500 theorems and lemmas proved**, and **9 stated with `sorry`**;
+- about **2,500 definitions**, none with a `sorry` body. The graph values and the integrand still
+  carry the tag **TODO-def**: some graph classes outside the present scope evaluate to 0 (listed in
+  their docstrings).
+
+`dis_factorization_oneLoop` depends on one open statement: the assembly [P4]
+(`tendsto_sum_regionTermValue`) at order `k = 2`.
 
 Done so far:
 - **Subtraction method** (Collins §10.1, §10.7):
@@ -176,14 +181,12 @@ Done so far:
 
 Next steps:
 1. Dimensional regularization following Peskin & Schroeder App. A.3–A.4. Done: d-dimensional
-   numerator algebra, Feynman parameters (A.40), the Euclidean master formulas, and the scaleless
-   1/ε_IR − 1/ε_UV cancellation. Remaining: Wilson's axioms for the concrete construction (IR/UV
-   split at every singular point), scheduled with the roadmap in
-   `NOTES/design-hypotheses-roadmap.md`.
-2. Fill in the one-loop Feynman-rule definitions (graph values, integrand, cut measure,
-   approximators). Prove the Ward identity for one gluon.
-3. The renormalized-PDF limit (R.13/R.14) and assembly into C ⊗ f (R.15, P4).
-4. Assemble `dis_factorization_oneLoop`.
+   numerator algebra, Feynman parameters (A.40), the Euclidean master formulas, the scaleless
+   1/ε_IR − 1/ε_UV cancellation, and Wilson's axioms for the concrete construction.
+2. Finish [P4] at `k = 2`. This completes `dis_factorization_oneLoop`.
+3. Show that the hypotheses of the one-loop theorem can hold together for a nontrivial target
+   (`oneLoop_hypotheses_nonvacuous`).
+4. The gluon channel at one loop (issue #288).
 5. All-order H4/H5 and the QCD Ward/BRST argument (Collins §11.3).
 
 Open problems are listed in [`NOTES/blockers/INDEX.md`](NOTES/blockers/INDEX.md).
