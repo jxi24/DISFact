@@ -259,6 +259,7 @@ import DISFact.Assembly.AssemblyBornCutAnti
 import DISFact.Assembly.AssemblyBornEval
 import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.AssemblyBornRelabel
+import DISFact.Assembly.CoeffKernelAnti
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.FactorizeRemainder
 import DISFact.Assembly.GluonTreePdf
