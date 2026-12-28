@@ -9098,6 +9098,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many PDF cut graphs at each power of `g_s` |
 | G.25 | `DISFact.disGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.26 | `DISFact.pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
+| G.18 | `DISFact.CutMeasurement.crosses` | `DISFact/Graphs/CutMeasurement.lean` | def | def |  |
+| G.18 | `DISFact.CutMeasurement.crosses_map` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.18 | `DISFact.CutMeasurement.physicalCrossing` | `DISFact/Graphs/CutMeasurement.lean` | def | def |  |
+| G.18 | `DISFact.CutMeasurement.crossing_iff` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.21a | `DISFact.CutMeasurement.wilson_iff` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.20 | `DISFact.CutMeasurement.currents` | `DISFact/Graphs/CutMeasurement.lean` | def | def |  |
+| G.20 | `DISFact.CutMeasurement.selected` | `DISFact/Graphs/CutMeasurement.lean` | def | def |  |
+| G.20 | `DISFact.CutMeasurement.selected_iff` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.25 | `DISFact.CutMeasurement.filter_dis` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.25 | `DISFact.CutMeasurement.measured_dis` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.25 | `DISFact.CutMeasurement.measured_relabel` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.25 | `DISFact.CutMeasurement.distinguishing_weight` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.20 | `DISFact.CutMeasurement.dis_cut_not_wilson` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.21 | `DISFact.CutMeasurement.pdf_wilson_crossing` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
 | R.15c.1.h89 | `DISFact.Chain.PTerm` | `DISFact/Graphs/ElimPoly.lean` | abbrev | def | A flat term with a polynomial coefficient |
 | R.15c.1.h89 | `DISFact.Chain.PTerm.eval` | `DISFact/Graphs/ElimPoly.lean` | def | def | Evaluation of a polynomial term |
 | R.15c.1.h90 | `DISFact.Chain.cpairRevP` | `DISFact/Graphs/ElimPoly.lean` | def | def | [N.U3] with polynomial coefficients |
