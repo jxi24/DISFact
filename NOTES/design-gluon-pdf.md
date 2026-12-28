@@ -155,3 +155,10 @@ D1 (A) changes H3, E3 an approved definition, D3 H2: each needs the project lead
 - **Can start now** without touching the quark proofs: N0, N1, then N2, N3, N4, N5 in new files under unused names. N6 changes statements, N7 waits for the quark case.
 - **Why N7 cannot come earlier:** with `f⁰_g ≠ 0` and the fusion graphs still 0 by scope, [P4] is false for gluon targets; with the order-two value but `f⁰_g = 0`, H1 is false for them.
 - The order-two gluon PDF multiplies `C⁰_g = 0` in [P4] and [P5.1] at k = 2. So N8 and N9 check the definition; the one-loop theorem does not wait for them.
+
+## 7. Lead decisions (2026-12-27)
+**E1 (A), D1 (A), E3 (A), D3 (A)**, all as recommended. Slavnov–Taylor identities, D1 (C), are noted for later in B145.
+
+**Order of the changes.** `Z_gq` and `Z_gg` of D3 enter H2 only **together with the switch N7**. Before it the bare gluon PDF at k = 2 is 0 in the evaluator; with the QCD `Z_gq` fixed in H2,
+H1 `pdf_finite` would then be false for every target with `P_gq ⊗ Σ_q f⁰_q ≠ 0`, and the theorem would be empty for it. The quark block (#257) is independent and comes first; `Z_qg` is harmless as long as
+`f⁰_g = 0`. E3 and the D1 clause also go with the switch, so that every version of `main` has one consistent set of definitions. N6 is therefore prepared earlier but merged with N7.

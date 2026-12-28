@@ -26,7 +26,7 @@ Marks: [N] numerics rerun or checked by the lead, [n] numerics by an agent only,
 Wrong region terms give no Lean error: H5 is a hypothesis and only becomes false. So each definition below is compared with the scripts before proofs start.
 
 ## Decisions
-- **D0a**: B137 (A), decided 2026-12-27. **D0b**: B138, decided 2026-12-27: option (B), evaluate the order-two gluon PDF (the plan proposed (A)). D1–D5 are open.
+- **D0a**: B137 (A), decided 2026-12-27. **D0b**: B138, decided 2026-12-27: option (B), evaluate the order-two gluon PDF (the plan proposed (A)). D1 (A), D3 (A: all four entries, with the switch) and E1, E3 of `design-gluon-pdf.md` decided 2026-12-27, see its section 7. D2, D4, D5: as proposed here, not yet confirmed.
 - **D1. H3:** a target with gluon legs only has no `A⁺` component. General targets later as a corollary: `Σ_graphs H·M = Σ_graphs H·M̃` exactly (Ward identity of the quark loop, checked to 1.5e−14).
   The rejected option is H5 for the sum of the four graphs, with two more regions.
 - **D2. Approximator** (changes Q-I5; nested rule as B137 (A)): `T_T: H_{μν}(k)M^{μν}(k) → + Σ_{i,j∈{1,2}} H_{ij}(k̂) M^{ij}(k̂⁺, k⁻, k_T)`. No `1/(d−2)`: it comes out of the phase-space integral.
