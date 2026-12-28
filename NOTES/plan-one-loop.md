@@ -14,9 +14,9 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 
 | # | Question | Project lead, 2026-12-26 | Blocks |
 |---|---|---|---|
-| D1 (#257) | B132: fix the quark block of `Z⁽¹⁾` in H2 | **approved** (A) | h14.g, h15 |
+| D1 (#257) | B132: fix the quark block of `Z⁽¹⁾` in H2 | **done** (A), #293 | h14.g, h15 |
 | D2 (#258) | B133: projected momentum at the hard end of a K gluon | **approved** (A) | h12.a0, h15 |
-| D3 (#259) | B134: several gluons in `holder_gluon` | **approved** (A) | h12.b |
+| D3 (#259) | B134: several gluons in `holder_gluon` | **done** (A), #293 | h12.b |
 | D4 (#260) | the three `sorry` branches (B, section 7): `0` for graphs of order above two in `partonicDISValue`, `partonicPDFValue`; `0` for gluon in gluon at order two (derived: scaleless); `couplingPow` from PR #226 | **approved**, implemented 2026-12-27 on `lead/fill-sorry-branches`: the three definitions have no `sorryAx`; the only declaration with its own `sorry` under [P5.1] is `tendsto_sum_regionTermValue` [P4] | `#print axioms` of [P5.1] |
 | D5 (#271) | B135: [P5.V] and [R.15c.3] | open | [P5.V] only |
 
@@ -38,11 +38,11 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 | P4.h12.b (#265) | two target K gluons | 3–5 | D3 |
 | P4.h12 labels (#264) | labellings of the new classes | 1–2 | a2, a3 |
 | P4.h13.reg.a–g (#266) | region terms = weight × kernel ⊗ `f⁰`; nested terms `0` | 9–12 | now, c after a and b |
-| P4.h13.y, δ (#267) | counterterm graphs, their sum | 2–3 | now |
+| P4.h13.y, δ (#267) | counterterm graphs, their sum | 0 | done: #286 |
 | P4.h13.anti (#268) | antiquark target from the quark one | 1–2 | now |
-| P4.h14.e (#269) | `F₁` kernel from `F₂` | 1.5 | now |
-| P4.h14.f (#269) | `coeff` against a Hölder density | 1 | now |
-| P4.h14.g (#269) | pairing of `coeff` = kernel | 1 | D1, δ, e |
+| P4.h14.e (#269) | `F₁` kernel from `F₂` | 0.5 | #295; open: sum over labellings and one-cut graphs for `F₁` |
+| P4.h14.f (#269) | `coeff` against a Hölder density | 0 | done: #295 |
+| P4.h14.g (#269) | pairing of `coeff` = kernel | 1 | now |
 | P4.g0 (#261) | tree gluon PDF is `0` | 0.3 | **done** (`MSbarScheme.pdfBare_zero_gluon`) |
 | D1–D4 (#257–#260) | implement the decisions | 2–4 | decisions |
 | P4.h15, h16 (#270) | finite-`ε` identity, limit, axiom check of [P5.1] | 1.5 | all |
