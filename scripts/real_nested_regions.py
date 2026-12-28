@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """[P4.h13.reg.c] nested region terms of the real cuts (rung, both interference cuts), k = 2, quark flow.  numpy only, about 15 s.
 Run: OMP_NUM_THREADS=2 python3 -I scripts/real_nested_regions.py        Notes: NOTES/study-p4k2-kernel.md, section 11
-Transliterated by hand: approxTerm [RG.11.d8] (projection, K mark, pair projection kept by a nested term), gluonTermsD [GE.E23a] on a cut
+Transliterated by hand: approxTerm [RG.11.d8] (projection, K mark), addPair [RG.11.d7] (a nested term gains the pair of the
+outer region if it shares no half-edge with the pairs it has, B137 (A): of all chains only T_{T} ... T_{T,x,y} of the rung), gluonTermsD [GE.E23a] on a cut
 line, photonSplit [GE.E23b], hardMapBlob [GE.E29k], hardCut [GE.E14n], qCoeff [GE.7m].
 0. Labellings: hard cut line, its loops after projection, photon momentum on the gluon, for every chain of regions.
 1. Integrands with an arbitrary target matrix at finite eta: zero, or Born x PDF integrand x propagator ratio.
@@ -98,8 +99,15 @@ def split(d, i, Q, qm):
     Pq = Pp * qm; Pt2 = Pq ** 2 / Q ** 2
     return (1 / (d - 2), 1 / ((d - 2) * Pt2)) if i == 1 else (Pq / ((d - 2) * Pt2), Pq * (d - 1) / ((d - 2) * Pt2 ** 2))
 
+def two_pairs(chain):
+    """addPair with sharesEnd: pairs from the innermost operator outwards; half-edges ('T', side) target legs, ('S', side) lines of x, y"""
+    ps = []
+    for a in reversed(chain):
+        p = ('S' if 'x' in a else 'T', 'L'), ('S' if 'y' in a else 'T', 'R')
+        if not any(set(p) & set(q) for q in ps): ps.append(p)
+    return len(ps) == 2
 GRAPHS = ('rung', 'int L', 'int R')                                     # int L: emission off the initial quark on the left of the cut
-def term(g, chain, d, i, Q, k, l, eta, phi, w=None, K2=None):
+def term(g, chain, d, i, Q, k, l, eta, phi, w=None, K2=None, projected=None):
     """integrand of T_{A1} T_{A2} ... Gamma, chain = (A1 < A2 < ...), sets of 'x' (left end) and 'y' (right end); the target vertex is implicit.
     k, l: exact momenta; w = k^+ - x P^+ and K2 = (k + q)^2, given separately to avoid cancellations; phi: coefficients of the target matrix (a slash).  Without cut factors and density."""
     qm = Q * Q / (2 * x * Pp); zero = 0 * l[0]
@@ -142,6 +150,8 @@ def term(g, chain, d, i, Q, k, l, eta, phi, w=None, K2=None):
     nl = 2 if (g != 'int R' and 'x' in big) else 0                      # factors of the collinear part next to Phi
     nr = 2 if (g != 'int L' and 'y' in big) else 0
     HL, CL = left[:3 - nl], left[3 - nl:]; CR, HR = right[:nr], right[nr:]
+    if projected if projected is not None else two_pairs(chain):         # also (slash n/2) tr[slash N Phi]/2 on the target legs
+        PH = V(n=tr([V(N=1), PH], d, dot) / 4)
     col = tr([V(N=1)] + CL + [PH] + CR, d, dot) / 2
     return c * col * photon([top] + HL + [V(n=1)] + HR) / 2 / den
 
@@ -178,9 +188,14 @@ def integrands():
                 s = {'rung': Sh ** 2 / (Sh ** 2 + eta ** 2), 'int L': Sh / (Sh + 1j * eta) * K2 / (K2 - 1j * eta), 'int R': Sh / (Sh - 1j * eta) * K2 / (K2 + 1j * eta)}[g]
                 # nested: rung line k_hat - l in the propagators only (the K part of the trace needs r^+ only)
                 v = term(g, (T0, TOP[g]), d, i, Q, k, l, eta, phi)
-                if g != 'rung':
+                if g == 'rung':                                         # B137 (A): the target matrix is projected as well
+                    hat = np.array([phi[0], *(0 * phi[1:])]); e = B * pdf(g, d, kh, l, hat) * s
+                    worst['rung nested = Born x PDF(k_hat), projected target'] = np.max(abs(v / e - 1))
+                    old = term(g, (T0, XY), d, i, Q, k, l, eta, phi, projected=False)
+                    info = np.max(abs(old / e - 1)); worst['rung nested, before B137 (A) = Born x PDF(k_hat), full target'] = np.max(abs(old / (B * pdf(g, d, kh, l, phi) * s) - 1))
+                else:
                     e = B * pdf(g, d, kh, l, phi) * s; worst[f'{g} nested = Born x PDF(k_hat)'] = np.max(abs(v / e - 1))
-            print(f'   F{i} eps={eps}: ' + '; '.join(f'{a} {b:.0e}' for a, b in worst.items()))
+            print(f'   F{i} eps={eps}: ' + '; '.join(f'{a} {b:.0e}' for a, b in worst.items()) + f'; for information, |old/new nested rung - 1| up to {info:.1e}')
             for a, b in worst.items(): check(b < 1e-9, f'{a} F{i} eps={eps}: {b}')
 
 # ---------- 2, 3: integrals

@@ -344,7 +344,10 @@ So `C_{T} = T_{T}Γ` in the continued limit for the rung and both interference c
 - `targetRegionD_outerLeft_relabel`, `targetRegionD_outerRight_relabel`: `C_{T}Γ` has the value of `T_{T}Γ`. With `x < 1`, `targetRegionD_outer{Left,Right}_value` gives it as `weight x · conv (disOneLoop …) (ren.pdfBare T 0 …) x`; class sums `sum_targetRegionD_outer{Left,Right}`.
 - Steps: `TwoCutNest` (two cut lines, `l_T` only in the gluon; `TwoCut` asks for `lsub hg = id`, false here), `NestForm` (pre-integrand = constant × density × `1/(K² ∓ iη)` × `1/(Ŝ² ± iη)`), `NestForm.termEvalDBare_eq_zero`, `preIntegrandD_nestLeft`, `preIntegrandD_nestRight`, `nestForm_outerLeft`, `nestForm_outerRight`.
 - The gluon must not carry `q` here: `qCoeff_gluon`, from [GE.7v] (its end at `x` is in a region).
-**Also proved (2026-12-27):** the value of `C_{T,x} = T_{T,x}Γ` of both interference cuts, quark flow (status below). **Open:** the other lines of the rung, antiquarks.
+**Also proved (2026-12-27):** the value of `C_{T,x} = T_{T,x}Γ` of both interference cuts, quark flow (status below).
+**The rung (2026-12-28, `OrderTwoLadderNest{Zero,Form,Top,Class}.lean`, quark flow, `F₁` and `F₂`, every labelling):** `evalD_rung_x`, `evalD_rung_y` (the eight terms with `T_{T,x}` or `T_{T,y}` are `0` at every `ε`),
+`evalD_regionTerm_rung_xy` (`C_{T,x} = C_{T,y} = 0`), `evalD_rung_top` (`T_{T}T_{T,x,y}Γ` is `0` near `ε = 0`; integrand `∝ l_T²/((Ŝ²)² + η²)`), `targetRegionD_ladder_{relabel,value}`, `sum_targetRegionD_ladder` (`C_{T}Γ = T_{T}Γ`).
+Since B137 (A) `T_{T}T_{T,x,y}Γ` is Born × PDF rung at `k̂` with the *projected* target; the script includes this. **Open:** antiquarks.
 
 **`C_{T,x}` of the interference cuts against `pdfGraphValue`** (2026-12-27). PDF graphs: `chainWilsonGraph f true` for `outerLeftG`, its mirror `chainWilsonMirror f` (new) for `outerRightG`.
 - Numerics (`scripts/real_nested_cx_pdf.py`, 2 s; criterion in its docstring, fixed before the first run and not changed; all checks pass). It transliterates the rules by hand and does not run Lean. The factors match, with no extra constant:
