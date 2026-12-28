@@ -266,6 +266,15 @@ theorem evData_revTerm {T : TargetSubgraph nf} {t : Term Γ} (hT : t.kin.T = cjT
 
 end Aux
 
+/-- **[P4.h13.anti.r.v3a]** The continuation [P0.d40] sees only `Re ε < 0`. -/
+theorem limCont_congr_neg {v w : ℝ → ℂ → ℂ} (h : ∀ z : ℂ, z.re < 0 → ∀ η, v η z = w η z) : DR.limCont v = DR.limCont w := by
+  have he : DR.IsLimCont v = DR.IsLimCont w := funext₂ fun G r => propext <|
+    and_congr_right fun _ => forall₂_congr fun z _ => forall_congr' fun hz => by
+      rw [show (fun η => v η z) = fun η => w η z from funext (h z hz)]
+  funext ε
+  unfold DR.limCont
+  rw [he]
+
 section Value
 
 variable {T : TargetSubgraph nf} {t : Term Γ} (hT : t.kin.T = cjTarget T)
@@ -273,19 +282,19 @@ variable {T : TargetSubgraph nf} {t : Term Γ} (hT : t.kin.T = cjTarget T)
 include hT
 
 /-- **[P4.h13.anti.r.v3b]** The blob form [GE.E29l] agrees. -/
-theorem termEvalDBlobAt_revTerm
-    (h : ∀ H : HardSplit Γ, H.extra = true → ∀ η d, preIntegrandD (revTerm T t) (revSplit H) η d = preIntegrandD t H η d)
-    (hard : Bool) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) :
+theorem termEvalDBlobAt_revTerm {ε : ℂ}
+    (h : ∀ H : HardSplit Γ, H.extra = true → ∀ η, preIntegrandD (revTerm T t) (revSplit H) η (4 - 2 * ε) = preIntegrandD t H η (4 - 2 * ε))
+    (hard : Bool) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) :
     termEvalDBlobAt (revTerm T t) hard dir lsq ℓ η ε = termEvalDBlobAt t hard dir lsq ℓ η ε := by
   have h' : (fun L => preIntegrandD (revTerm T t) ⟨dir, L, lsq, true⟩ η (4 - 2 * ε)) =
-      fun L => preIntegrandD t ⟨dir, L, lsq, true⟩ η (4 - 2 * ε) := funext fun L => h ⟨dir, L, lsq, true⟩ rfl η _
+      fun L => preIntegrandD t ⟨dir, L, lsq, true⟩ η (4 - 2 * ε) := funext fun L => h ⟨dir, L, lsq, true⟩ rfl η
   refine (termEvalDBlobAt_eq (revTerm T t) hard dir lsq ℓ η ε).trans (Eq.trans ?_ (termEvalDBlobAt_eq t hard dir lsq ℓ η ε).symm)
   exact congrArg₂ (fun (X : EvData Γ.g.loops Γ.g.nH) g => X.blob g hard dir lsq ℓ ε) (evData_revTerm hT) h'
 
 /-- **[P4.h13.anti.r.v4]** The hard loop's value [GE.E29n] agrees for a term with on-shell hard kinematics and no PDF data. -/
-theorem hardValueOne_revTerm (D : DimReg) (hp : t.hardPlus ≠ none) (hpdf : t.kin.pdf = none)
-    (h : ∀ H : HardSplit Γ, H.extra = true → ∀ η d, preIntegrandD (revTerm T t) (revSplit H) η d = preIntegrandD t H η d)
-    (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) :
+theorem hardValueOne_revTerm (D : DimReg) (hp : t.hardPlus ≠ none) (hpdf : t.kin.pdf = none) {ε : ℂ}
+    (h : ∀ H : HardSplit Γ, H.extra = true → ∀ η, preIntegrandD (revTerm T t) (revSplit H) η (4 - 2 * ε) = preIntegrandD t H η (4 - 2 * ε))
+    (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) :
     hardValueOne D (revTerm T t) j c b η ε = hardValueOne D t j c b η ε := by
   have h1 : pinPlus (revTerm T t) j = none := by unfold pinPlus; rw [show (revTerm T t).kin.pdf = none from hpdf]
   have h2 : pinPlus t j = none := by unfold pinPlus; rw [hpdf]
@@ -300,7 +309,7 @@ theorem hardValueOne_revTerm (D : DimReg) (hp : t.hardPlus ≠ none) (hpdf : t.k
   unfold hardValueOne
   rw [h1, h2, hk, hk']
   dsimp only
-  have hb := fun lsq ℓ => termEvalDBlobAt_revTerm hT h true c lsq ℓ η ε
+  have hb := fun lsq ℓ => termEvalDBlobAt_revTerm hT h true c lsq ℓ η
   by_cases hc : hardCutHasLT t c
   · rw [ite_eq_left hc, ite_eq_left (hl.symm ▸ hc : hardCutHasLT (revTerm T t) c)]
     refine congrArg (fun F : ℝ → ℂ => ∫ lp : ℝ, F lp) (funext fun lp => ?_)
@@ -314,7 +323,8 @@ theorem hardValueOne_revTerm (D : DimReg) (hp : t.hardPlus ≠ none) (hpdf : t.k
 /-- **[P4.h13.anti.r.v5] The bare value [GE.E30]** of a term with one hard direction and of its reversal agree if the pre-integrands do. -/
 theorem termEvalDBare_revTerm (D : DimReg) (hct : t.pdfCt = none) (hon : onShellInsertion t = false) (hp : t.hardPlus ≠ none)
     (hpdf : t.kin.pdf = none) (hsh : hardShape t.route ≠ .tree)
-    (h : ∀ H : HardSplit Γ, H.extra = true → ∀ η d, preIntegrandD (revTerm T t) (revSplit H) η d = preIntegrandD t H η d) (ε : ℂ) :
+    (h : ∀ H : HardSplit Γ, H.extra = true → ∀ η (z : ℂ), z.re < 0 →
+      preIntegrandD (revTerm T t) (revSplit H) η (4 - 2 * z) = preIntegrandD t H η (4 - 2 * z)) (ε : ℂ) :
     termEvalDBare D (revTerm T t) ε = termEvalDBare D t ε := by
   have hpin : pinPlus (revTerm T t) = pinPlus t := by
     funext k
@@ -331,8 +341,8 @@ theorem termEvalDBare_revTerm (D : DimReg) (hct : t.pdfCt = none) (hon : onShell
   | tree => exact absurd hc hsh
   | one j c =>
     dsimp only
-    refine congrArg (fun F : ℝ → ℂ → ℂ => DR.limCont F ε) (funext fun η => funext fun ε' => ?_)
-    exact integral_congr_ae (.of_forall fun b => hardValueOne_revTerm hT D hp hpdf h j c b η ε')
+    refine congrFun (limCont_congr_neg fun z hz η => ?_) ε
+    exact integral_congr_ae (.of_forall fun b => hardValueOne_revTerm hT D hp hpdf (fun H hx η => h H hx η z hz) j c b η)
   | other => rfl
 
 end Value
