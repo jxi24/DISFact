@@ -152,6 +152,36 @@ theorem sum_shapes (g : PdfTwoShape → ℂ) :
   rw [Finset.sum_singleton]
   ring
 
+/-- **[P4.h10.c.6]** The sum over the classes of the quark operator by named graphs, for any function of the graph. -/
+theorem sum_graph_named {nf : ℕ} (f : Fin nf) (F : CutGraph nf → ℂ) :
+    ∑ S : PdfTwoShape, F (S.graph f false) =
+      F (pdfLadder f false) + (F (chainWilsonGraph f true) + F (chainWilsonMirror f)) +
+        (F (chainWilsonGraph f false) + F (mixG f false false false)) +
+        (F (twoEmissionLeft f) + F (twoEmissionBoth f) + F (wilG f false (some false))) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := PdfTwoShape.graph_named f false
+  have h7 : (PdfTwoShape.mixed false false).graph f false = mixG f false false false := rfl
+  have h8 : (PdfTwoShape.wilson (some false)).graph f false = wilG f false (some false) := rfl
+  rw [sum_shapes (fun S => F (S.graph f false)), h1, h2, h3, h4, h5, h6, h7, h8]
+
+/-- **[P4.h10.c.7]** [P4.h10.c.5] by named graphs, with names for the operator, the class sums and their values (the
+kernel then compares no sums of complex numbers by unfolding). -/
+theorem sum_pdfGraphs_two_named (ct : CounterTerms th.nf) (hξ : th.gaugeParam = 1) (T : TargetSubgraph th.nf)
+    (hT : T.CollinearScaling) (f : Fin th.nf) {a : Parton th.nf} (ha : ladderParton f false = a) {x : ℝ} (hx : 0 < x)
+    (μ : ℝ) (ε : ℂ) (F : CutGraph th.nf → ℂ) (hF : ∀ Γ₀, classSum ct T a Γ₀ x μ ε = F Γ₀)
+    {v1 v2 v3 v4 v5 v6 v7 v8 : ℂ} (e1 : F (pdfLadder f false) = v1)
+    (e2 : F (chainWilsonGraph f true) = v2)
+    (e3 : F (chainWilsonMirror f) = v3)
+    (e4 : F (chainWilsonGraph f false) = v4)
+    (e5 : F (mixG f false false false) = v5)
+    (e6 : F (twoEmissionLeft f) = v6)
+    (e7 : F (twoEmissionBoth f) = v7)
+    (e8 : F (wilG f false (some false)) = v8) :
+    ∑ Γ ∈ pdfGraphs th.nf a 2, pdfGraphValue th radialDimReg ct T a Γ x μ ε =
+      v1 + (v2 + v3) + (v4 + v5) + (v6 + v7 + v8) := by
+  subst ha
+  rw [← e1, ← e2, ← e3, ← e4, ← e5, ← e6, ← e7, ← e8, ← sum_graph_named f F]
+  exact (sum_pdfGraphs_two_eq_classSum ct hξ T hT f false hx μ ε).trans (Finset.sum_congr rfl fun S _ => hF _)
+
 /-- **[P4.h10.c.4] The order-two quark PDF by named graphs:** the ladder [P4.h11.c], the two real graphs with a gluon
 between quark and Wilson line (partners of the interference cuts, [P4.h13.reg.c.z.s]), the two virtual ones, and the
 three graphs with two target gluons. -/
@@ -165,13 +195,8 @@ theorem sum_pdfGraphs_two_quark (ct : CounterTerms th.nf) (hξ : th.gaugeParam =
           classSum ct T (.quark f) (mixG f false false false) x μ ε) +
         (classSum ct T (.quark f) (twoEmissionLeft f) x μ ε + classSum ct T (.quark f) (twoEmissionBoth f) x μ ε +
           classSum ct T (.quark f) (wilG f false (some false)) x μ ε) := by
-  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := PdfTwoShape.graph_named f false
-  have h7 : (PdfTwoShape.mixed false false).graph f false = mixG f false false false := rfl
-  have h8 : (PdfTwoShape.wilson (some false)).graph f false = wilG f false (some false) := rfl
-  have hp : ladderParton f false = .quark f := rfl
-  have e := sum_pdfGraphs_two_eq_classSum ct hξ T hT f false hx μ ε
-  rw [sum_shapes, h1, h2, h3, h4, h5, h6, h7, h8, hp] at e
-  exact e
+  exact sum_pdfGraphs_two_named ct hξ T hT f rfl hx μ ε (fun Γ₀ => classSum ct T (.quark f) Γ₀ x μ ε) (fun _ => rfl)
+    rfl rfl rfl rfl rfl rfl rfl rfl
 
 end PdfTwo
 
