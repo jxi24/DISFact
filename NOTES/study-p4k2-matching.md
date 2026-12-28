@@ -172,6 +172,14 @@ S3 uses the pairing of `p4_k2_classify.py` ("equal content"). Real Wilson graphs
 
 Independent of h11 and h12; can start now. 3–4 runs in total.
 
+**Status (2026-12-27): done in Lean**, `PdfTwo{Pattern,Vanish,Classify,Graphs,Sum}.lean`, for the quark and the antiquark operator, `radialDimReg`, `ξ = 1`, `x > 0`, every `ε`.
+
+- Sum: `sum_pdfGraphs_two_eq_classes` [P4.h10.c], over `PdfTwoShape` = `ladder`, `mixed m s`, `wilson c` (8 classes). Quark operator with the named graphs (`pdfLadder`, `chainWilsonGraph`, `chainWilsonMirror`, `twoEmissionLeft`, `twoEmissionBoth`): `sum_pdfGraphs_two_quark` [P4.h10.c.4].
+- Labellings per class: `PdfTwoShape.card_labellings`, `5! 12!` (ladder, mixed) and `5! 14!` (wilson).
+- Zeros: `pdfGraphValue_two_eq_zero_of_not_class` [P4.h10.c.2]. The finite check finds the same 18 graphs in scope as the script.
+- Gluon operator: value 0 at every order, by scope only (`pdfGraphValue_gluon_eq_zero`).
+- Correction to the table: of the 3 `qqg qqg` zeros only 2 have both target legs on one side. The third is the ladder with `x` right and `y` left; its legs are on both sides (swapped). It is 0 because the Wilson line of the left operator carries `ξP⁺` across the cut, so the cut quark line carries `−ξP⁺ < 0` (`pdfGraphValue_eq_zero_of_op_cut`). This needs `ξ > 0`, not H3.
+
 ## 7. Order of work
 
 **Hypotheses of [P4]** [D] (`Factorize.lean:649`): it has no `gaugeParam = 1`, and `k ≤ K` with `K` arbitrary, so its `sorry` covers all `k ≥ 2`. The commit 242f5cb statement of c3 and all of this study have `ξ = 1`

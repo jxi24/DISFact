@@ -347,7 +347,7 @@ theorem holder_gluon_slice (hT : T.CollinearScaling) :
         (∀ t, |t| < a → T.collinearDist (ks t) (ks 0) ≤ L * |t|) →
         ∀ t, |t| < a →
           ‖T.amp legs (ks t) spins colors - T.amp legs (ks 0) spins colors‖ ≤ C * |t| ^ α := by
-  obtain ⟨α, hα, hα1, H⟩ := hT.holder_gluon
+  obtain ⟨α, hα, hα1, H⟩ := hT.holder_gluon_single
   refine ⟨α, hα, hα1, fun legs spins colors δ hδ L hL => ?_⟩
   obtain ⟨C, hC⟩ := H legs spins colors δ hδ 0
   refine ⟨max C 0 * L ^ α * 2, fun i ks a hks hdist t ht => ?_⟩

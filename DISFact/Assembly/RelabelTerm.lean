@@ -145,10 +145,23 @@ theorem kGluonsExcept_unrelabel (A : Finset (Fin Γ.g.nV)) (S : Finset (Fin Γ.g
   · exact absurd (e.2 h2) h1
   · rfl
 
+/-- **[R.15a.3.p2.v52c1]** The test [RG.11.d7d] is invariant under the pull-back. -/
+theorem sharesEnd_unrelabel (p q : PairProj (Γ.relabel σV σH)) :
+    sharesEnd p.unrelabel q.unrelabel = sharesEnd p q := by
+  have k : ∀ x y : Fin Γ.g.nH, (σH.symm x = σH.symm y) ↔ (x = y) := fun x y =>
+    σH.symm.injective.eq_iff
+  unfold sharesEnd
+  cases p <;> cases q <;>
+    exact decide_eq_decide.mpr (or_congr (k _ _) (or_congr (k _ _) (or_congr (k _ _) (k _ _))))
+
 /-- **[R.15a.3.p2.v52d]** Adding a pair projection [RG.11.d7] commutes with the pull-back. -/
 theorem addPair_unrelabel (p : PairProj (Γ.relabel σV σH)) (t : Term (Γ.relabel σV σH)) :
     (addPair p t).unrelabel = addPair p.unrelabel t.unrelabel := by
-  simp only [Term.unrelabel, addPair, List.isEmpty_map]
+  have k : (t.pairProj.map PairProj.unrelabel).any (sharesEnd p.unrelabel) =
+      t.pairProj.any (sharesEnd p) := by
+    rw [List.any_map]
+    exact congrArg (fun g => t.pairProj.any g) (funext fun q => sharesEnd_unrelabel p q)
+  simp only [Term.unrelabel, addPair, k]
   congr 1
   split_ifs <;> simp
 

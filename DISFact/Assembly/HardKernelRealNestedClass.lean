@@ -216,11 +216,21 @@ theorem evalD_nest_relabel {i : StructFn} {f : Fin th.nf} {p : Fin 12 → Fin 12
     simp [hardAttach, h8]
   have hr₁ : (8 : Fin 12) ∉ hardAttach (realG f p hp sx sy) ({(0 : Fin 5), 3} : Finset (Fin 5)) := by
     simp [hardAttach, h8]
+  have hsh : sharesEnd (Γ := realG f p hp sx sy) (.quark (0 : Fin 12) (1 : Fin 12)) (.quark qa qb) = true := by
+    refine sharesEnd_of_side (Γ := realG f p hp sx sy) (A := ({(0 : Fin 5)} : Finset (Fin 5)))
+      (B := ({(0 : Fin 5), 3} : Finset (Fin 5))) (s₀ := (realG f p hp sx sy).side (3 : Fin 5))
+      (Finset.singleton_subset_iff.2 (Finset.mem_insert_self _ _)) (fun v h1 h2 => ?_) t1 t2 t3 t4
+    rcases Finset.mem_insert.1 h1 with h | h
+    · exact absurd (Finset.mem_singleton.2 h) h2
+    · exact congrArg (realG f p hp sx sy).side (Finset.mem_singleton.1 h)
   have hc : PairClass (Γ := realG f p hp sx sy) S (0 : Fin 5) (8 : Fin 12) t.unrelabel := by
     rw [e3]
     exact ((PairClass.base (Γ := realG f p hp sx sy) S (0 : Fin 5) (8 : Fin 12) _ R'.unrelabel l).approx
-      (Finset.mem_insert_self _ _) hr₁ (Bool.or_eq_true_iff.2 (.inr hcu))).approx
-      (Finset.mem_singleton_self _) hr₀ (Bool.or_eq_true_iff.2 (.inl hon))
+      (Finset.mem_insert_self _ _) hr₁ (Bool.or_eq_true_iff.2 (.inr hcu))
+      (fun _ h => (List.not_mem_nil h).elim)).approx
+      (Finset.mem_singleton_self _) hr₀ (Bool.or_eq_true_iff.2 (.inl hon)) fun q hq => by
+        rw [List.mem_singleton.mp (show q ∈ [PairProj.quark (Γ := realG f p hp sx sy) qa qb] from hq)]
+        exact hsh
   have hr : t.unrelabel.route = R'.unrelabel := by rw [e3]; rfl
   have hlg : ∀ i, ltCoeff (cutTerm t i) (Pi.single j 1) (σH hg) = (R'.unrelabel.loopCoeff hg j : ℂ) := by
     intro i

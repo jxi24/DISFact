@@ -99,27 +99,30 @@ noncomputable def cubicRead {A : Type*} [Zero A] (u : Fin Γ.g.nV)
   | none => 0
 
 /-- **[G.38]** Match the evaluator's bosonRule to any physical ordering
-of the three incident legs on either side of the cut. -/
+of the three incident legs on either side of the cut. Old → new: with the factor `−1` of
+[N.R3] right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem cubic_rule (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV) (hu : Γ.g.kind u = .ggg)
     (color : Fin Γ.g.nH → Adj) (pol mom : Fin Γ.g.nH → V)
     (i j k : Fin Γ.g.nH) (vi : Γ.g.vtx i = u) (vj : Γ.g.vtx j = u)
     (vk : Γ.g.vtx k = u) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     bosonRule B g 1 (Γ.side u) (Γ.g.kind u)
       (cubicRead (Γ := Γ) u color) (cubicRead (Γ := Γ) u pol) (cubicRead (Γ := Γ) u mom) =
-      some (cubicAt B g color pol mom i j k) := by
+      some ((if Γ.side u then 1 else -1 : ℂ) * cubicAt B g color pol mom i j k) := by
   obtain ⟨a,b,c,ha,hb,hc,cover⟩ := cubic_lookup ok u hu i
   rw [hu, ← cubic_reorder B g color pol mom sym a b c i j k
     ((cover i).mp vi) ((cover j).mp vj) ((cover k).mp vk) ij ik jk]
   simp [bosonRule, cubicAt, ggg, V_36, VVV1, cubicRead, ha, hb, hc]
 
 /-- **[G.38]** For real exchange the evaluator may read the cubic legs
-in cut, internal and target order. -/
+in cut, internal and target order. Old → new: with the factor `−1` of
+[N.R3] right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem RealThreePorts.rule (ok : Γ.IsGluonPDF) (r : RealThreePorts Γ)
     (color : Fin Γ.g.nH → Adj) (pol mom : Fin Γ.g.nH → V) :
     bosonRule B g 1 (Γ.side (Γ.g.vtx r.i)) (Γ.g.kind (Γ.g.vtx r.i))
       (cubicRead (Γ := Γ) (Γ.g.vtx r.i) color) (cubicRead (Γ := Γ) (Γ.g.vtx r.i) pol)
       (cubicRead (Γ := Γ) (Γ.g.vtx r.i) mom) =
-      some (cubicAt B g color pol mom (Γ.g.pair r.s.c) r.i r.ext) := by
+      some ((if Γ.side (Γ.g.vtx r.i) then 1 else -1 : ℂ) *
+        cubicAt B g color pol mom (Γ.g.pair r.s.c) r.i r.ext) := by
   refine cubic_rule B g sym ok _ r.cubic color pol mom _ _ _ r.first rfl r.third ?_ ?_ ?_
   · intro e
     apply r.internal
@@ -138,13 +141,15 @@ theorem RealThreePorts.rule (ok : Γ.IsGluonPDF) (r : RealThreePorts Γ)
     contradiction
 
 /-- **[G.38]** For virtual exchange both contact partners precede the
-target in the physical ordering of the UFO vertex. -/
+target in the physical ordering of the UFO vertex. Old → new: with the factor `−1` of
+[N.R3] right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem VirtualThree.rule (ok : Γ.IsGluonPDF) (r : VirtualThree Γ)
     (color : Fin Γ.g.nH → Adj) (pol mom : Fin Γ.g.nH → V) :
     bosonRule B g 1 (Γ.side r.u) (Γ.g.kind r.u)
       (cubicRead (Γ := Γ) r.u color) (cubicRead (Γ := Γ) r.u pol)
       (cubicRead (Γ := Γ) r.u mom) =
-      some (cubicAt B g color pol mom (Γ.g.pair r.s.b) (Γ.g.pair r.s.c) r.ext) := by
+      some ((if Γ.side r.u then 1 else -1 : ℂ) *
+        cubicAt B g color pol mom (Γ.g.pair r.s.b) (Γ.g.pair r.s.c) r.ext) := by
   have vb : Γ.g.vtx r.s.b = r.v := by
     have mem : r.s.b ∈ (Γ.g.halfEdgesAt r.v).val := by rw [r.s.cover]; simp
     change r.s.b ∈ Γ.g.halfEdgesAt r.v at mem

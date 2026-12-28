@@ -35,12 +35,13 @@ def quarticLorentz (g : LinearMap.BilinForm ℂ V) (x : ℕ → V) (i : Fin 3) :
   | 1 => a - c
   | 2 => b - c
 
-/-- **[N.R3]** Recombination gives V_35 on either side of the cut.
+/-- **[N.R3]** Recombination gives V_35 on the left and its negative on the
+right (B148 (A)), without reversing the ghost and antighost slots.
 The closed ghost loop sign is separate from the vertex. -/
 theorem ghost_rule (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (left : Bool)
     (a : ℕ → Adj) (x p : ℕ → V) :
     bosonRule g G ee left (VertexKind.ghost (nf := nf)) a x p =
-      some (GC_10 G ee * ghostColor a * ghostLorentz g x p) := by
+      some ((if left then 1 else -1) * (GC_10 G ee * ghostColor a * ghostLorentz g x p)) := by
   rfl
 
 /-- **[N.R3]** Recombination gives V_37 with the conjugated coupling
@@ -163,7 +164,8 @@ noncomputable def channelLorentz (g : LinearMap.BilinForm ℂ V) (G ee : ℝ)
     (ch : Channels Γ) (v : Fin Γ.g.nV) (x p : ℕ → V) : ℂ :=
   if h : Γ.g.kind v = .gggg then
     (if Γ.side v then 1 else -1) * GC_12 G ee * quarticLorentz g x (ch ⟨v, h⟩)
-  else if Γ.g.kind v = .ghost then GC_10 G ee * ghostLorentz g x p
+  else if Γ.g.kind v = .ghost then
+    (if Γ.side v then 1 else -1) * GC_10 G ee * ghostLorentz g x p
   else 1
 
 /-- **[GE.E25]** Pair the colour and Lorentz factors vertex by vertex,
@@ -194,8 +196,9 @@ theorem channel_recombination (t : Term Γ) (σ : Assign Γ)
     (GC_12 G ee * quarticColor (slotColor σ v [.gluon, .gluon, .gluon, .gluon]) i *
       quarticLorentz g (x v) i)
   let other := fun v => if Γ.g.kind v = .ghost then
-    GC_10 G ee * ghostColor (slotColor σ v [.ghost, .antighost, .gluon]) *
-      ghostLorentz g (x v) (p v) else vertexColor t σ v
+    (if Γ.side v then (1 : ℂ) else -1) *
+      (GC_10 G ee * ghostColor (slotColor σ v [.ghost, .antighost, .gluon]) *
+        ghostLorentz g (x v) (p v)) else vertexColor t σ v
   have localRule (ch : Channels Γ) (v : Fin Γ.g.nV) :
       channelVertex t σ ch v * channelLorentz g G ee ch v (x v) (p v) =
         if h : Γ.g.kind v = .gggg then four v (ch ⟨v, h⟩) else other v := by
@@ -386,7 +389,8 @@ theorem ghost_rule_inv (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (left : Bool
     let F := fun b => (bosonRule g G ee left (VertexKind.ghost (nf := nf)) b x p).getD 0
     slotAction e 0 F a + slotAction e 1 F a + slotAction e 2 F a = 0 := by
   intro F
-  have factor : F = fun b => ghostColor b * (GC_10 G ee * ghostLorentz g x p) := by
+  have factor : F = fun b => ghostColor b *
+      ((if left then 1 else -1) * GC_10 G ee * ghostLorentz g x p) := by
     funext b
     simp only [F, ghost_rule, Option.getD_some]
     ring

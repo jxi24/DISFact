@@ -161,6 +161,7 @@ import DISFact.Graphs.CDREpsMoments
 import DISFact.Graphs.Model.SM
 import DISFact.Graphs.Model.SMChecks
 import DISFact.Graphs.Model.Rules
+import DISFact.Graphs.Model.RulesConj
 import DISFact.Graphs.Model.SMChecksExtra
 import DISFact.Subtraction.Identity
 import DISFact.Subtraction.Linear
@@ -268,6 +269,9 @@ import DISFact.Assembly.HardKernelRealNum
 import DISFact.Assembly.HardKernelRealRoute
 import DISFact.Assembly.HardKernelRealValue
 import DISFact.Assembly.HardKernelRealPair
+import DISFact.Assembly.HolderPairing
+import DISFact.Assembly.HardKernelF1
+import DISFact.Assembly.HardKernelF1Value
 import DISFact.Assembly.HardKernelCt
 import DISFact.Assembly.HardKernelCtRelabel
 import DISFact.Assembly.HardKernelDelta
@@ -357,6 +361,11 @@ import DISFact.Assembly.HardKernelRealPdfValue
 import DISFact.Assembly.HardKernelRealPdfRelabel
 import DISFact.Assembly.HardKernelRealPdfMatch
 import DISFact.Assembly.PdfTwoEmission
+import DISFact.Assembly.PdfTwoClassify
+import DISFact.Assembly.PdfTwoGraphs
+import DISFact.Assembly.PdfTwoPattern
+import DISFact.Assembly.PdfTwoSum
+import DISFact.Assembly.PdfTwoVanish
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero
 import DISFact.Assembly.StruckLineCheck

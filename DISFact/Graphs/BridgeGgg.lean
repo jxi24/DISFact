@@ -23,10 +23,11 @@ open Finset
 /-! ### Colour split -/
 
 /-- **[GE.15.g4] Lorentz part of a three-gluon vertex, four-dimensional side:** `GC_10 · VVV1` of
-[GE.E9] at the spin labels of `σ`. -/
+[GE.E9] at the spin labels of `σ`; old → new: with the factor `−1` of [N.R3] right of the cut
+(B148 (A), project lead 2026-12-27). -/
 noncomputable def gggLorentz4 (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (v : Fin Γ.g.nV) : ℂ :=
   let he : ℕ → Option (Fin Γ.g.nH) := slotHE Γ v [.gluon, .gluon, .gluon]
-  Model.SM.GC_10 (4 * Real.pi) 1 * Model.SM.VVV1 DiracModel4.g
+  (if Γ.side v then 1 else -1 : ℂ) * Model.SM.GC_10 (4 * Real.pi) 1 * Model.SM.VVV1 DiracModel4.g
     (fun i : Fin 3 => match he (i : ℕ) with
       | some h => Chain.basisSlot (spinOf σ h)
       | none => 0)
@@ -49,7 +50,8 @@ theorem vertexFactor_eq_mulG (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
   · simp only [vertexFactor, vertexDiracG, vertexColor, hv, isPdfOp, Model.SM.slotKinds,
       Model.SM.lineRule, Model.SM.bosonRule_ggg, Model.SM.bosonColor, gggLorentz4, spinOf,
       reduceCtorEq, ite_false, ite_true, Option.getD_some, Bool.false_eq_true]
-    exact mul_right_comm _ _ _
+    rw [mul_assoc (if Γ.side v then (1 : ℂ) else -1), mul_assoc (if Γ.side v then (1 : ℂ) else -1)]
+    exact congrArg ((if Γ.side v then (1 : ℂ) else -1) * ·) (mul_right_comm _ _ _)
   · rw [vertexDiracG, if_neg hv]
     exact vertexFactor_eq_mul t σ ℓ ρL ρR v ⟨hv, hk.1, hk.2⟩
 

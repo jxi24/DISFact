@@ -85,7 +85,8 @@ theorem isPurePoleNear_msbarFactor_mul_inv_div :
 
 `MSbarScheme.oneLoop c P` has one-loop counterterms `c_k S_ε / ε`, the one-loop PDF kernel
 `P_{ab} S_ε / ε`, `Z^{(0)} = δ_{ab} δ(1 − z)`, and nothing at higher orders. It satisfies H2 for
-**every** choice of the pole coefficients `c` and `P`; the QCD values (`Z₂`, `Z_g`, …, `P_{ab}`,
+every `c` with the Ward relation [H2.w] and every `P` whose quark and antiquark block is `−δ_{ab} P⁽⁰⁾_qq`
+([H2.z1], B132 (A)); the other QCD values (`Z₂`, `Z_g`, …, the entries of `P` with a gluon,
 counterterm conventions Q-H1) are fixed by finiteness [H1.fin] and uniqueness [R.4], not by H2. -/
 
 /-- **[H2.v12]** `a · S_ε / ε`, divided by `S_ε`, is a pure pole near `0`. -/
@@ -119,12 +120,28 @@ noncomputable def oneLoop (c : VertexKind th.nf → ℂ) (P : Parton th.nf → P
         fun z => (P a b).reg z * (msbarFactor ε / ε)⟩
     else 0
 
+/-- **[H2.d7]** Pole coefficients of the one-loop PDF kernel with only the quark and antiquark block:
+`−δ_{ab} P⁽⁰⁾_qq` ([H.P1]) for quarks and antiquarks, `0` for every entry with a gluon. -/
+noncomputable def quarkBlockKernel {nf : ℕ} (a b : Parton nf) : CoeffFn :=
+  if a ≠ .gluon ∧ a = b then
+    ⟨-FR.P0qq.delta, fun z => -FR.P0qq.plus z, fun z => -FR.P0qq.reg z⟩
+  else 0
+
+/-- **[H2.d7a]** Between quarks and antiquarks [H2.d7] is `−δ_{ab} P⁽⁰⁾_qq`. -/
+theorem quarkBlockKernel_of_ne_gluon {nf : ℕ} (a b : Parton nf) (ha : a ≠ .gluon) (_ : b ≠ .gluon) :
+    quarkBlockKernel a b = if a = b then
+      ⟨-FR.P0qq.delta, fun z => -FR.P0qq.plus z, fun z => -FR.P0qq.reg z⟩ else 0 := by
+  simp only [quarkBlockKernel, ne_eq, ha, not_false_eq_true, true_and]
+
 /-- **[H2.v14] H2 is not vacuous:** every one-loop MS-bar scheme `oneLoop c P` with `c` obeying
 the Ward relation `c (ctCurrent f 1) = c (ctQuark f 1)` ([H2.w]; decision of the project lead,
-2026-12-08, B53) is valid, for all such pole coefficients `c` and all `P` (in particular for nonzero
-ones, [H2.v11]). -/
+2026-12-08, B53) and `P_{ab} = −δ_{ab} P⁽⁰⁾_qq` between quarks and antiquarks ([H2.z1]; decision of the
+project lead, 2026-12-26, B132 (A)) is valid, for all such pole coefficients `c` and `P` (in particular
+for nonzero ones, [H2.v11]). Old → new: every `P` → `P` with the hypothesis `hP`. -/
 theorem oneLoop_valid (c : VertexKind th.nf → ℂ) (P : Parton th.nf → Parton th.nf → CoeffFn)
-    (hc : ∀ f, c (.ctCurrent f 1) = c (.ctQuark f 1)) :
+    (hc : ∀ f, c (.ctCurrent f 1) = c (.ctQuark f 1))
+    (hP : ∀ a b, a ≠ .gluon → b ≠ .gluon → P a b = if a = b then
+      ⟨-FR.P0qq.delta, fun z => -FR.P0qq.plus z, fun z => -FR.P0qq.reg z⟩ else 0) :
     (oneLoop (D := D) c P).Valid where
   ct_none k hk := by
     funext ε
@@ -148,14 +165,30 @@ theorem oneLoop_valid (c : VertexKind th.nf → ℂ) (P : Parton th.nf → Parto
         fun _ => isPurePoleNear_zero_div j⟩
   ct_ward f := Eventually.of_forall fun ε => by
     simp [oneLoop, VertexKind.ctOrder, hc f]
+  Z_one a b ha hb := Eventually.of_forall fun ε => by
+    simp only [oneLoop, one_ne_zero, ite_false, ite_true, hP a b ha hb]
+    by_cases hab : a = b
+    · simp only [hab, ite_true, FR.expectedZ1qq, CoeffFn.mk.injEq]
+      exact ⟨by ring, by funext z; ring, by funext z; ring⟩
+    · simp only [hab, ite_false]
+      change (⟨(0 : ℂ) * (msbarFactor ε / ε), fun _ => (0 : ℂ) * (msbarFactor ε / ε),
+        fun _ => (0 : ℂ) * (msbarFactor ε / ε)⟩ : CoeffFn) = ⟨0, fun _ => 0, fun _ => 0⟩
+      simp only [zero_mul]
 
 /-- **[H2.v15]** There is a valid MS-bar scheme with a nonzero one-loop counterterm. -/
 theorem exists_valid_ct_ne_zero (k : VertexKind th.nf) (hk : k.ctOrder = some 1) :
     ∃ ren : MSbarScheme th D, ren.Valid ∧ ren.ct k ≠ 0 := by
-  refine ⟨oneLoop (fun _ => 1) (fun _ _ => 0), oneLoop_valid _ _ (fun _ => rfl), fun h => ?_⟩
+  refine ⟨oneLoop (fun _ => 1) quarkBlockKernel,
+    oneLoop_valid _ _ (fun _ => rfl) quarkBlockKernel_of_ne_gluon, fun h => ?_⟩
   have h1 := congrFun h (-1)
   simp only [oneLoop, hk, ite_true, one_mul, Pi.zero_apply] at h1
   exact msbarFactor_mul_inv_neg_one_ne_zero (by rw [← div_eq_mul_inv]; exact h1)
+
+/-- **[H2.v16] H2 can be satisfied:** for every theory there is a valid MS-bar scheme (with the clause
+[H2.z1] of B132 (A)): no counterterms and the PDF kernel [H2.d7]. -/
+theorem exists_valid (th : QCDTheory) (D : DimReg) : ∃ ren : MSbarScheme th D, ren.Valid :=
+  ⟨oneLoop (fun _ => 0) quarkBlockKernel,
+    oneLoop_valid _ _ (fun _ => rfl) quarkBlockKernel_of_ne_gluon⟩
 
 end MSbarScheme
 

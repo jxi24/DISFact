@@ -91,40 +91,118 @@ noncomputable def kGluonsExcept {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
     gnum := fun h => if h ∈ hardAttach Γ A ∧ Γ.g.field h = .gluon ∧ h ∉ S then .kGluon
       else t.gnum h }
 
+/-- **[RG.11.d7c]** The two half-edges named by a pair projection [GE.11d] (the `A` ends of its lines). -/
+def pairEnds {Γ : CutGraph nf} : GE.PairProj Γ → Fin Γ.g.nH × Fin Γ.g.nH
+  | .quark hL hR => (hL, hR)
+  | .gluon hL hR => (hL, hR)
+
+/-- **[RG.11.d7d]** Two pair projections share a half-edge [RG.11.d7c] (B137 (A)). -/
+def sharesEnd {Γ : CutGraph nf} (p q : GE.PairProj Γ) : Bool :=
+  decide ((pairEnds p).1 = (pairEnds q).1 ∨ (pairEnds p).1 = (pairEnds q).2 ∨
+    (pairEnds p).2 = (pairEnds q).1 ∨ (pairEnds p).2 = (pairEnds q).2)
+
+/-- **[RG.11.d7e]** The test [RG.11.d7d] for two quark projections. -/
+@[simp] theorem sharesEnd_quark {Γ : CutGraph nf} (a b c d : Fin Γ.g.nH) :
+    sharesEnd (Γ := Γ) (.quark a b) (.quark c d) = decide (a = c ∨ a = d ∨ b = c ∨ b = d) := rfl
+
+/-- **[RG.11.d7e]** The test [RG.11.d7d] is symmetric. -/
+theorem sharesEnd_comm {Γ : CutGraph nf} (p q : GE.PairProj Γ) : sharesEnd p q = sharesEnd q p := by
+  unfold sharesEnd
+  exact decide_eq_decide.mpr ⟨by rintro (h | h | h | h) <;> simp [h],
+    by rintro (h | h | h | h) <;> simp [h]⟩
+
 /-- **[RG.11.d7] Add a collinear pair projection to a term** ([GE.11d]; decisions of the project
 lead, 2026-12-03, Q-I4: Collins's trace form `(γ⁻/2) tr(γ⁺ A/2)` for the quark; Q-I5: the
-transverse projection over `d − 2` dimensions for the physical gluon). Starting from a base term,
-approximation produces at most one pair projection: a nested approximation (the recursion applies `T_H` to `C_c Γ`, whose terms
-already carry the projection at the `A_c` attachments) keeps the earlier projection and adds none,
-and only re-projects the momenta ([RG.11.d8]).
+transverse projection over `d − 2` dimensions for the physical gluon). A nested approximation (the
+recursion applies `T_H` to `C_c Γ`, whose terms already carry the projection at the `A_c`
+attachments) adds the projection `p` of the outer region if `p` shares no half-edge [RG.11.d7d] with
+the projections already present. If it shares one, it keeps the earlier projections and adds none, and
+only re-projects the momenta ([RG.11.d8]).
 
 Old → new (B65 (n), lead 2026-12-14): old body `{ t with pairProj := p :: t.pairProj }` (the term
 kept its earlier projections and gained `p`, so a nested term carried the product of two pair
-factors [GE.E13]); new body: `p` is added only to a term without a projection. -/
+factors [GE.E13]); new body: `p` is added only to a term without a projection.
+
+Old → new (B137 (A), project lead 2026-12-27): old body
+`{ t with pairProj := if t.pairProj.isEmpty then [p] else t.pairProj }`; new body: `p` is added also to
+a term whose projections share no half-edge with `p`. At order two (quark regions) this changes only the ladder, whose
+terms `T_{T} ⋯ T_{T,x,y} Γ` now carry the projections of both `{T}` and `{T,x,y}`. For the
+vertex, interference and struck-line graphs one leg of the target pair is in the inner
+projection, and nothing changes. -/
 def addPair {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) : GE.Term Γ :=
-  { t with pairProj := if t.pairProj.isEmpty then [p] else t.pairProj }
+  { t with pairProj := if t.pairProj.any (sharesEnd p) then t.pairProj else p :: t.pairProj }
 
 /-- **[RG.11.d7a]** A pair projection of `addPair p t` is `p` or a projection of `t` (B65 (n)). -/
 theorem mem_addPair_pairProj {Γ : CutGraph nf} {p q : GE.PairProj Γ} {t : GE.Term Γ}
     (h : q ∈ (addPair p t).pairProj) : q = p ∨ q ∈ t.pairProj := by
   simp only [addPair] at h
   split_ifs at h
-  · exact Or.inl (List.mem_singleton.mp h)
   · exact Or.inr h
+  · exact List.mem_cons.mp h
 
 /-- **[RG.11.d7b]** `addPair p t` carries a pair projection (B65 (n)). -/
 theorem addPair_pairProj_ne_nil {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) :
     (addPair p t).pairProj ≠ [] := by
   simp only [addPair]
   split_ifs with he
+  · intro e
+    rw [e] at he
+    exact absurd he (by simp)
   · exact List.cons_ne_nil _ _
-  · simpa [List.isEmpty_iff] using he
+
+/-- **[RG.11.d7f]** A term without a projection gains `p`. -/
+theorem addPair_pairProj_of_nil {Γ : CutGraph nf} (p : GE.PairProj Γ) {t : GE.Term Γ}
+    (h : t.pairProj = []) : (addPair p t).pairProj = [p] := by
+  simp [addPair, h]
+
+/-- **[RG.11.d7g] Vertex-type nesting:** if `p` shares a half-edge with a projection of `t`, `addPair`
+keeps the projections of `t` (B65 (n)). -/
+theorem addPair_pairProj_of_shared {Γ : CutGraph nf} {p q : GE.PairProj Γ} {t : GE.Term Γ}
+    (hq : q ∈ t.pairProj) (h : sharesEnd p q = true) : (addPair p t).pairProj = t.pairProj :=
+  if_pos (List.any_eq_true.2 ⟨q, hq, h⟩)
+
+/-- **[RG.11.d7h] Ladder-type nesting:** if `p` shares no half-edge with the projections of `t`,
+`addPair` adds `p` (B137 (A)). -/
+theorem addPair_pairProj_of_disjoint {Γ : CutGraph nf} {p : GE.PairProj Γ} {t : GE.Term Γ}
+    (h : ∀ q ∈ t.pairProj, sharesEnd p q = false) : (addPair p t).pairProj = p :: t.pairProj := by
+  refine if_neg fun h' => ?_
+  obtain ⟨q, hq, hs⟩ := List.any_eq_true.1 h'
+  rw [h q hq] at hs
+  exact Bool.false_ne_true hs
 
 /-- **[RG.11.d9] Quark or antiquark attachments** of `A` on side `s` of the cut (`A` ends). -/
 noncomputable def quarkAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
     Finset (Fin Γ.g.nH) :=
   open Classical in
   (Γ.attachments A s).filter fun h => CutGraph.isQuarkLike (Γ.g.field h)
+
+/-- **[RG.11.d9a]** For `A ⊆ B`, a quark attachment of `A` on side `s` is one of `B`, if `B` adds no
+vertex on side `s`. -/
+theorem mem_quarkAttach_of_side {Γ : CutGraph nf} {A B : Finset (Fin Γ.g.nV)} (hAB : A ⊆ B) {s : Bool}
+    (hB : ∀ v ∈ B, v ∉ A → Γ.side v ≠ s) {h : Fin Γ.g.nH} (hh : h ∈ quarkAttach Γ A s) :
+    h ∈ quarkAttach Γ B s := by
+  simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and] at hh ⊢
+  exact ⟨⟨hAB hh.1.1, fun hu => hB _ hu hh.1.2.1 hh.1.2.2, hh.1.2.2⟩, hh.2⟩
+
+/-- **[RG.11.d9b]** For `A ⊆ B`, the quark pairs of `A` and `B` share a half-edge [RG.11.d7d], if the
+vertices that `B` adds are all on one side of the cut (vertex, interference; not the ladder). -/
+theorem sharesEnd_of_side {Γ : CutGraph nf} {A B : Finset (Fin Γ.g.nV)} (hAB : A ⊆ B) {s₀ : Bool}
+    (hB : ∀ v ∈ B, v ∉ A → Γ.side v = s₀) {a b c d : Fin Γ.g.nH}
+    (ha : quarkAttach Γ A true = {a}) (hb : quarkAttach Γ A false = {b})
+    (hc : quarkAttach Γ B true = {c}) (hd : quarkAttach Γ B false = {d}) :
+    sharesEnd (Γ := Γ) (.quark a b) (.quark c d) = true := by
+  rw [sharesEnd_quark, decide_eq_true_eq]
+  cases s₀ with
+  | false =>
+    have h := mem_quarkAttach_of_side hAB (s := true) (fun v h1 h2 => by rw [hB v h1 h2]; decide)
+      (h := a) (by rw [ha]; exact Finset.mem_singleton_self a)
+    rw [hc] at h
+    exact Or.inl (Finset.mem_singleton.mp h)
+  | true =>
+    have h := mem_quarkAttach_of_side hAB (s := false) (fun v h1 h2 => by rw [hB v h1 h2]; decide)
+      (h := b) (by rw [hb]; exact Finset.mem_singleton_self b)
+    rw [hd] at h
+    exact Or.inr (Or.inr (Or.inr (Finset.mem_singleton.mp h)))
 
 /-- **[RG.11.d10] Gluon attachments** of `A` on side `s` of the cut (`A` ends). -/
 noncomputable def gluonAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
@@ -195,9 +273,10 @@ is always a K-gluon, marked at its `H` end across the cut; it is never the physi
 gluon (old body: the gluon choice ran over all of `gluonAttach`).
 
 Nested approximation (B65 (n), lead 2026-12-14): if `t` already carries a pair projection (a term
-of `C_c Γ`), `approxTerm A t` re-projects `k` (momentum projection and on-shell hard map of `A`)
-and keeps that single projection: [RG.11.d7] `addPair` adds none, and in the gluon case every
-gluon attachment is a K-gluon, with no sum over the polarized gluon. Old → new: old, the nested
+of `C_c Γ`), `approxTerm A t` re-projects `k` (momentum projection and on-shell hard map of `A`).
+In the quark case [RG.11.d7] `addPair` adds the pair of `A` only if it shares no half-edge with the
+projections of `t` (B137 (A), project lead 2026-12-27; old: it added none). In the gluon case every
+gluon attachment is a K-gluon, with no sum over the polarized gluon. Old → new (B65 (n)): old, the nested
 term gained a second pair projection (the product of two pair factors in [GE.E13], read by
 [GE.E24y3] as strictly nested cut positions), and the gluon case summed over the polarized gluon
 also for a projected `t`. -/

@@ -132,7 +132,7 @@ nonzero, and whose `g_s⁰` structure function is nonzero at some admissible poi
 last two clauses the zero target would satisfy every hypothesis and [P5.1] would say nothing.
 
 Intended witnesses: the scheme `MSbarScheme.oneLoop c P` ([H2.d6], valid by [H2.v14],
-with `c` obeying the Ward relation) with the one-loop QCD pole coefficients, and the spacelike
+with `c` obeying the Ward relation and `P` with the quark block [H2.z1]) with the one-loop QCD pole coefficients, and the spacelike
 quark-only target
 `spacelikeQuarkTarget th.nf f` ([H3.1.d4]: `gaussQuarkTarget` [H3.1.d3] times the Lipschitz cutoff
 `∏ⱼ ψ(kⱼ⁻)`, `ψ(u) = min(1, max(0, −u))`; H3 by [H3.1.h], nonzero density by [H3.1.j]). Its

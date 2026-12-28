@@ -25,8 +25,12 @@ evaluator matches slots to half-edges by `Γ.g.field h` (for equal species, e.g.
   slot is the separate argument `xγ`.
 
 **Side of the cut** (`left = true` is left, as `CutGraph.side`). Right of the cut the coupling is
-complex conjugated (Q4). The Lorentz tensors are real for real momenta and slots, so they are
-unchanged; for the counterterms the coefficient `ct` is not conjugated (Q-N1).
+complex conjugated (Q4); for the counterterms the coefficient `ct` is not conjugated (Q-N1).
+Lorentz tensors, old → new (B148 (A), project lead 2026-12-27): "real for real momenta and slots, so
+unchanged" → real, but the derivative vertices `ggg` and `ghost` are odd in the momenta. The slots
+carry the physical outgoing momenta on both sides, and a momentum that leaves a vertex enters its
+mirror vertex, so the conjugated rule at `−p` is minus the rule at `p`. In general a vertex is `iL`
+left and `−iL` right of the cut: every right rule is minus the left one ([N.R3d], [N.R3e]).
 
 **Kinds without a rule here** (`none`): the counterterms other than `ctQuark`, `ctCurrent`
 (no decision yet), `eikonalG` (Wilson line: `eikonalVertex`, `eikonalColor`, `eikonalProp` in
@@ -81,7 +85,9 @@ noncomputable def lineRule (th : QCDTheory) (G ee : ℝ) (ct : ℂ) (left : Bool
   | _ => none
 
 /-- **[N.R3a]** Right of the cut the bosonic couplings are conjugated (Q4): the `ggg` and ghost
-coupling `−g_s` is real, the `gggg` coupling `i g_s²` changes sign. -/
+coupling `−g_s` is real, the `gggg` coupling `i g_s²` changes sign. The real coupling does not mean
+that the `ggg` and ghost rules are the same on both sides: old → new, they get the factor `−1` of
+their momentum factor in [N.R3] (B148 (A), project lead 2026-12-27). -/
 theorem star_GC_10 (G ee : ℝ) : star (GC_10 G ee) = GC_10 G ee := by
   simp [GC_10, conj_ofReal]
 
@@ -90,13 +96,18 @@ theorem star_GC_12 (G ee : ℝ) : star (GC_12 G ee) = -GC_12 G ee := by
   simp [GC_12, conj_I, ← ofReal_pow, conj_ofReal]
 
 /-- **[N.R3] Bosonic vertex rules**, keyed by vertex kind: the generated UFO vertices
-([N.K3]–[N.K5]) with the coupling conjugated right of the cut ([N.R3a]): `ggg` and `ghost`
-unchanged, `gggg` with a sign. Slots `0, 1, 2(, 3)` in the order `slotKinds`. -/
+([N.K3]–[N.K5]), complex conjugated right of the cut. Right of the cut, old → new (B148 (A), project
+lead 2026-12-27): `ggg` and `ghost` unchanged, `gggg` with a sign → all three with the factor `−1`.
+For `gggg` it is the conjugated coupling ([N.R3a]); for `ggg` and `ghost` the coupling is real and
+the sign comes from the one power of momentum (`p` is the physical outgoing momentum on both sides).
+Slots `0, 1, 2(, 3)` in the order `slotKinds`. -/
 noncomputable def bosonRule (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (left : Bool) {nf : ℕ}
     (k : VertexKind nf) (a : ℕ → Adj) (x p : ℕ → V) : Option ℂ :=
   match k with
-  | .ggg => some (ggg g G ee (fun i => a i) (fun i => x i) (fun i => p i))
-  | .ghost => some (ghost g G ee (fun i => a i) (fun i => x i) (fun i => p i))
+  | .ggg => some ((if left then 1 else -1) *
+      ggg g G ee (fun i => a i) (fun i => x i) (fun i => p i))
+  | .ghost => some ((if left then 1 else -1) *
+      ghost g G ee (fun i => a i) (fun i => x i) (fun i => p i))
   | .gggg => some ((if left then 1 else -1) *
       gggg g G ee (fun i => a i) (fun i => x i) (fun i => p i))
   | _ => none
@@ -114,6 +125,13 @@ theorem bosonRule_gggg_right (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) {nf : 
     have h : GC_12 G ee ≠ 0 := by simp [GC_12, hG]
     rw [star_GC_12, neg_div, div_self h]
     simp [bosonRule]
+
+/-- **[N.R3d] Every bosonic rule right of the cut is minus the left rule** (B148 (A)), with the same
+slots and physical outgoing momenta: `iL` left, `−iL` right. -/
+theorem bosonRule_right_eq_neg (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) {nf : ℕ}
+    (k : VertexKind nf) (a : ℕ → Adj) (x p : ℕ → V) :
+    bosonRule g G ee false k a x p = (bosonRule g G ee true k a x p).map Neg.neg := by
+  cases k <;> simp [bosonRule]
 
 /-- **[N.R4] The current vertex agrees with the UFO photon vertex**: for a flavour of charge
 `−1/3` (resp. `2/3`) the line element of `current f` is the UFO `d~ d a` (resp. `u~ u a`)
@@ -136,12 +154,13 @@ noncomputable def bosonColor {nf : ℕ} (k : VertexKind nf) : Option ((ℕ → A
   | .ggg => some fun a => SU3.su3.structConst (a 0) (a 1) (a 2)
   | _ => none
 
-/-- **[N.R3c]** The `ggg` rule is the coupling times the colour part [N.R3c] times `VVV1`. -/
+/-- **[N.R3c]** The `ggg` rule is the coupling times the colour part [N.R3c] times `VVV1`;
+old → new: with the factor `−1` right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem bosonRule_ggg (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (left : Bool) {nf : ℕ}
     (a : ℕ → Adj) (x p : ℕ → V) :
     bosonRule g G ee left (VertexKind.ggg (nf := nf)) a x p =
-      some (GC_10 G ee * SU3.su3.structConst (a 0) (a 1) (a 2) *
-        VVV1 g (fun i => x i) (fun i => p i)) := rfl
+      some ((if left then 1 else -1) * (GC_10 G ee * SU3.su3.structConst (a 0) (a 1) (a 2) *
+        VVV1 g (fun i => x i) (fun i => p i))) := rfl
 
 end Model.SM
 

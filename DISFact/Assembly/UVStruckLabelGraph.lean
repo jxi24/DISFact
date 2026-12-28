@@ -82,7 +82,7 @@ theorem StruckLab.labellings {Γ : CutGraph th.nf} {f : Fin th.nf} {T p q x y : 
       remainderUVValueDAt radialDimReg th ct Tg Γ i xB Q μr R'.unrelabel := by
     refine remainderUVValueDAt_unrelabel_of_term radialDimReg th ct Tg Γ G.dis.wf σV σH i xB Q μr R'
       (fun t => (t.route = R' ∧ t.kin = disKin th ct Tg i xB Q μr ∧ t.pdfCt = none) ∧
-        PairClass (fun a b => pairOnTargets hs [.quark a b] = true) T ρ t.unrelabel)
+        PairClass (fun a b => pairOnTargets hs [.quark a b] = true ∧ a = h0 ∧ b = h1) T ρ t.unrelabel)
       ⟨⟨rfl, rfl, rfl⟩, PairClass.base _ T ρ _ R'.unrelabel _⟩ ?_ ?_
     · rintro R t ⟨⟨h1, h2, h3⟩, h4⟩ t' ht'
       obtain ⟨e1, -, e2, -, e3⟩ := approxTerm_support_fields R.A t t' ht'
@@ -90,14 +90,20 @@ theorem StruckLab.labellings {Γ : CutGraph th.nf} {f : Fin th.nf} {T p q x y : 
       obtain ⟨R, rfl⟩ := (CutGraph.relabelIso Γ σV σH).regionIso.surjective R
       obtain rfl := hall R
       rw [unrelabel_of_mem_approxTerm (σV := σV) (σH := σH) G.aL G.aR (t := t) (t' := t') ht']
-      exact h4.approx (Finset.mem_singleton_self T) G.hard G.onT
+      refine h4.approx (Finset.mem_singleton_self T) G.hard ⟨G.onT, rfl, rfl⟩ fun q hq => ?_
+      rcases h4.proj with hn | ⟨a', b', ⟨-, rfl, rfl⟩, hn⟩
+      · rw [hn] at hq
+        exact (List.not_mem_nil hq).elim
+      · rw [hn] at hq
+        rw [List.mem_singleton.mp hq, sharesEnd_quark, decide_eq_true_eq]
+        exact Or.inl rfl
     · rintro t ⟨⟨h1, h2, h3⟩, h4⟩
       have hr : t.unrelabel.route = R'.unrelabel :=
         congrArg (fun R : MomentumRouting (Γ.relabel σV σH) => R.unrelabel) h1
       have hk : t.kin.pdf = none := by rw [h2]; rfl
       obtain ⟨t', e1, ⟨r', rfl⟩, e3⟩ := struckSE_unrelabel G.S G.gP G.zw G.cz G.cw G.cb t (hr ▸ B)
       exact termUVValueD_unrelabel_struck radialDimReg t G.reps G.noCt h3 hk (G.ons _) e1 e3
-        fun u L lsq η d => preIntegrandD_withRes_unrelabel G.chain h4 hk r' ⟨Pi.single u 1, L, lsq, true⟩ rfl η d
+        fun u L lsq η d => preIntegrandD_withRes_unrelabel G.chain (h4.mono fun _ _ h => h.1) hk r' ⟨Pi.single u 1, L, lsq, true⟩ rfl η d
   filter_upwards [hv] with ε hε
   rw [remainderUVValueD_eq_at radialDimReg th ct Tg _ i xB Q μr R' hR', key]
   exact (remainderUVValueDAt_eq_two radialDimReg ct Tg hall h₀ G.noCt G.ons i xB Q μr R'.unrelabel ε).trans hε

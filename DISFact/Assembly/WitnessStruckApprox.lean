@@ -188,9 +188,7 @@ theorem StruckGraph.targetTerm (S : StruckGraph Γ f T p q x y a b c g l r) {t :
       · rw [h3, e, S.fl] at h2; cases h2
       · rw [h3, e, S.legs.wf.dual, S.fr] at h2; cases h2
   have hp : (struckTgt t T l r).pairProj = [.quark l (Γ.g.pair r)] := by
-    change (if t.pairProj.isEmpty then [_] else t.pairProj) = _
-    rw [E.pair]
-    rfl
+    exact addPair_pairProj_of_nil _ E.pair
   exact
   { pdf := E.pdf
     pair := hp

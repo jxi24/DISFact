@@ -193,45 +193,6 @@ theorem quarkAttach_card_one_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : �
   have hr := hle false
   cases s <;> omega
 
-/-- **[R.15c.1.h183]** A low-order DIS remainder term is the base graph term or carries
-the single quark pair of some region. B65 (n) preserves its ends under further approximations. -/
-theorem regionRemainderExpr_pairProj_lowOrder (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
-    (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting Γ} (hR : GE.routing Γ = some R)
-    {u : GE.Term Γ} (hu : u ∈ (regionRemainderExpr th ct T Γ i x Q μr).support) :
-    u = { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R } ∨
-      ∃ (r : Region Γ) (hl hr : Fin Γ.g.nH), u.pairProj = [.quark hl hr] ∧
-        hl ∈ quarkAttach Γ r.A true ∧ hr ∈ quarkAttach Γ r.A false := by
-  classical
-  let projected (ps : List (GE.PairProj Γ)) := ∃ (r : Region Γ) (hl hr : Fin Γ.g.nH),
-    ps = [.quark hl hr] ∧ hl ∈ quarkAttach Γ r.A true ∧ hr ∈ quarkAttach Γ r.A false
-  let base := { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R }
-  let P : Set (GE.Term Γ) := {t | t = base ∨ projected t.pairProj}
-  let S := Finsupp.supported ℂ ℂ P
-  have step (r : Region Γ) (t : GE.Term Γ) (ht : t ∈ P) : approxTerm r.A t ∈ S := by
-    obtain ⟨hl, hL⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD hk r true)
-    obtain ⟨hr, hR'⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD hk r false)
-    simp only [approxTerm, hL, hR', Finset.toList_singleton]
-    apply Finsupp.single_mem_supported
-    right
-    change projected (if t.pairProj.isEmpty then _ else t.pairProj)
-    by_cases he : t.pairProj.isEmpty
-    · rw [ite_eq_left he]
-      exact ⟨r, hl, hr, rfl, by simp [hL], by simp [hR']⟩
-    · rw [ite_eq_right he]
-      rcases ht with rfl | h
-      · simp [base, GE.Term.base] at he
-      · exact h
-  have hA (r : Region Γ) (m : GE.GraphExpr Γ) (hm : m ∈ S) : approx T Γ r x Q m ∈ S := by
-    rw [approx, Finsupp.linearCombination_apply]
-    exact S.sum_mem fun t ht => S.smul_mem _ (step r t ((Finsupp.mem_supported ℂ m).mp hm ht))
-  have hbase : GE.disExpr th ct T Γ i x Q μr ∈ S := by
-    rw [GE.disExpr, hR]
-    exact Finsupp.single_mem_supported ℂ _ (Or.inl rfl)
-  have hrem : regionRemainderExpr th ct T Γ i x Q μr ∈ S :=
-    Subtraction.remainder_mem S.toAddSubgroup _ hA hbase
-  exact (Finsupp.mem_supported ℂ _).mp hrem hu
-
 /-- **[R.15c.1.h184]** At order at most one, a region is either the target vertex set or
 contains the sole inner vertex. In the latter case, every hard vertex is a photon vertex. -/
 theorem region_target_or_hard_photon_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS)
@@ -257,6 +218,93 @@ theorem region_target_or_hard_photon_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS)
     cases hp : (Γ.g.kind v).photonFlavor with
     | none => exact h ⟨v, hv, hnt, hp⟩
     | some f => exact r.property.current_not_mem v f hp hv
+
+/-- **[R.15c.1.h183a]** At order at most one the quark pairs of any two regions share a half-edge
+[RG.11.d7d]: there is at most one inner vertex, on one side of the cut. -/
+theorem sharesEnd_quarkAttach_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (r r' : Region Γ) {a b a' b' : Fin Γ.g.nH}
+    (hL : quarkAttach Γ r.A true = {a}) (hR : quarkAttach Γ r.A false = {b})
+    (hL' : quarkAttach Γ r'.A true = {a'}) (hR' : quarkAttach Γ r'.A false = {b'}) :
+    sharesEnd (Γ := Γ) (.quark a b) (.quark a' b') = true := by
+  classical
+  have photon (S : Region Γ) (v : Fin Γ.g.nV) (hv : v ∈ S.A) : (Γ.g.kind v).photonFlavor = none := by
+    cases hp : (Γ.g.kind v).photonFlavor with
+    | none => rfl
+    | some f => exact absurd hv (S.property.current_not_mem v f hp)
+  have uniq (v w : Fin Γ.g.nV) (hv : Γ.Inner v) (hw : Γ.Inner w) : v = w := by
+    by_contra hne
+    have := GE.two_le_gPower_of_ne hne (hD.one_le_gPower_of_inner hv) (hD.one_le_gPower_of_inner hw)
+    omega
+  have side (S : Region Γ) : ∃ s₀, ∀ v ∈ S.A,
+      v ∉ Finset.univ.filter (fun v => Γ.g.kind v = .target) → Γ.side v = s₀ := by
+    have inn (v : Fin Γ.g.nV) (hv : v ∈ S.A)
+        (hn : v ∉ Finset.univ.filter (fun v => Γ.g.kind v = .target)) : Γ.Inner v :=
+      ⟨fun h => hn (Finset.mem_filter.2 ⟨Finset.mem_univ _, h⟩), photon S v hv⟩
+    by_cases h : ∃ w, Γ.Inner w
+    · obtain ⟨w, hw⟩ := h
+      exact ⟨Γ.side w, fun v hv hn => by rw [uniq v w (inn v hv hn) hw]⟩
+    · exact ⟨true, fun v hv hn => absurd ⟨v, inn v hv hn⟩ h⟩
+  have sub (S : Region Γ) : Finset.univ.filter (fun v => Γ.g.kind v = .target) ⊆ S.A := fun v hv =>
+    S.property.target_mem v (Finset.mem_filter.1 hv).2
+  rcases region_target_or_hard_photon_lowOrder hD hk r with h | h
+  · obtain ⟨s₀, hs⟩ := side r'
+    rw [← h] at hs
+    exact sharesEnd_of_side (by rw [h]; exact sub r') hs hL hR hL' hR'
+  · rcases region_target_or_hard_photon_lowOrder hD hk r' with h' | h'
+    · obtain ⟨s₀, hs⟩ := side r
+      rw [← h'] at hs
+      rw [sharesEnd_comm]
+      exact sharesEnd_of_side (by rw [h']; exact sub r) hs hL' hR' hL hR
+    · have e : r.A = r'.A := by
+        ext v
+        exact ⟨fun hv => by_contra fun hn => h' v hn (photon r v hv),
+          fun hv => by_contra fun hn => h v hn (photon r' v hv)⟩
+      rw [e, hL'] at hL
+      rw [sharesEnd_quark, decide_eq_true_eq]
+      exact Or.inl (Finset.singleton_injective hL).symm
+
+/-- **[R.15c.1.h183]** A low-order DIS remainder term is the base graph term or carries
+the single quark pair of some region. B65 (n) preserves its ends under further approximations. -/
+theorem regionRemainderExpr_pairProj_lowOrder (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting Γ} (hR : GE.routing Γ = some R)
+    {u : GE.Term Γ} (hu : u ∈ (regionRemainderExpr th ct T Γ i x Q μr).support) :
+    u = { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R } ∨
+      ∃ (r : Region Γ) (hl hr : Fin Γ.g.nH), u.pairProj = [.quark hl hr] ∧
+        hl ∈ quarkAttach Γ r.A true ∧ hr ∈ quarkAttach Γ r.A false := by
+  classical
+  let projected (ps : List (GE.PairProj Γ)) := ∃ (r : Region Γ) (hl hr : Fin Γ.g.nH),
+    ps = [.quark hl hr] ∧ hl ∈ quarkAttach Γ r.A true ∧ hr ∈ quarkAttach Γ r.A false
+  let base := { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R }
+  let P : Set (GE.Term Γ) := {t | t = base ∨ projected t.pairProj}
+  let S := Finsupp.supported ℂ ℂ P
+  have step (r : Region Γ) (t : GE.Term Γ) (ht : t ∈ P) : approxTerm r.A t ∈ S := by
+    obtain ⟨hl, hL⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD hk r true)
+    obtain ⟨hr, hR'⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD hk r false)
+    simp only [approxTerm, hL, hR', Finset.toList_singleton]
+    apply Finsupp.single_mem_supported
+    right
+    change projected (addPair (.quark hl hr) _).pairProj
+    rcases ht with h | ⟨r₁, a, b, hp, ha, hb⟩
+    · have h0 : t.pairProj = [] := by rw [h]; rfl
+      exact ⟨r, hl, hr, addPair_pairProj_of_nil _ h0, by simp [hL], by simp [hR']⟩
+    · obtain ⟨a', hA⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD hk r₁ true)
+      obtain ⟨b', hB⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD hk r₁ false)
+      have ea : a = a' := by rw [hA] at ha; exact Finset.mem_singleton.1 ha
+      have eb : b = b' := by rw [hB] at hb; exact Finset.mem_singleton.1 hb
+      have hs := sharesEnd_quarkAttach_lowOrder hD hk r r₁ hL hR' hA hB
+      rw [← ea, ← eb] at hs
+      have hm : GE.PairProj.quark a b ∈ t.pairProj := by rw [hp]; exact List.mem_singleton_self _
+      exact ⟨r₁, a, b, (addPair_pairProj_of_shared hm hs).trans hp, ha, hb⟩
+  have hA (r : Region Γ) (m : GE.GraphExpr Γ) (hm : m ∈ S) : approx T Γ r x Q m ∈ S := by
+    rw [approx, Finsupp.linearCombination_apply]
+    exact S.sum_mem fun t ht => S.smul_mem _ (step r t ((Finsupp.mem_supported ℂ m).mp hm ht))
+  have hbase : GE.disExpr th ct T Γ i x Q μr ∈ S := by
+    rw [GE.disExpr, hR]
+    exact Finsupp.single_mem_supported ℂ _ (Or.inl rfl)
+  have hrem : regionRemainderExpr th ct T Γ i x Q μr ∈ S :=
+    Subtraction.remainder_mem S.toAddSubgroup _ hA hbase
+  exact (Finsupp.mem_supported ℂ _).mp hrem hu
 
 /-- **[R.15c.1.h185]** When a low-order region contains more than the target, a cut quark
 line joins the photon vertices at the hard ends of its two quark attachments. -/

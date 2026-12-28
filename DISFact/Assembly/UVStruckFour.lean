@@ -144,8 +144,7 @@ theorem seG_input (hξ : th.gaugeParam = 1) (ct : CounterTerms th.nf) (T : Targe
       (hardSub b.route {(0 : Fin 5)}).comp (b.vsub (0 : Fin 5))) = _
     rw [if_pos (Finset.mem_singleton_self _), hv]
   have hp₀ : b₀.pairProj = [.quark (0 : Fin 12) (1 : Fin 12)] := by
-    change (if b.pairProj.isEmpty then [PairProj.quark (0 : Fin 12) (1 : Fin 12)] else b.pairProj) = _
-    rw [hp]; rfl
+    exact addPair_pairProj_of_nil _ hp
   have hg₀ : ∀ h, b₀.gnum h = .feynman := fun h => by
     simp only [hb₀, pairRegionTerm, onShellHard, addPair, kGluonsExcept, momProj]
     split_ifs with hh

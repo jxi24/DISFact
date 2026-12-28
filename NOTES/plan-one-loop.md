@@ -32,7 +32,7 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 |---|---|---|---|
 | P4.le2 (#261) | replaced: [P4] itself now has `k ≤ 2`, `ξ = 1` | — | done |
 | P4.h11.c3 (#262) | Lemma E (exchange for a radial integral), integrand identity, then the ladder | 3–4 | now |
-| P4.h10.c (#263) | PDF graphs at `k = 2`: 18 in scope, 8 partners, 10 zeros | 3–4 | now |
+| P4.h10.c (#263) | PDF graphs at `k = 2`: 18 in scope, 8 partners, 10 zeros | 0 | done: `PdfTwoSum.lean` |
 | P4.h12.a1–a3 (#264) | comparison of continued limits; interference; vertex | 3–5 | now; a2, a3 after Lemma E |
 | P4.h12.a0 (#264) | ladder `{T,x}`, `{T,y}` are `0` | 0.5 | D2 |
 | P4.h12.b (#265) | two target K gluons | 3–5 | D3 |

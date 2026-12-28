@@ -215,7 +215,11 @@ theorem evalD_nested_relabel (D : DimReg) {Γ : CutGraph th.nf} {σV : Equiv.Per
   · rw [disExpr_eq_single_of_routing ct T i x Q μ hR, Finsupp.linearCombination_single, one_smul, he₁,
       Finsupp.linearCombination_single, one_smul, he₀, evalD_single, one_smul, termEvalD_of_pdfCt_none _ _ rfl]
 
-/-- **[P4.h13.reg.g4.h2]** From the nested form of the pull-back to the value `0` on the labelling. -/
+/-- **[P4.h13.reg.g4.h2]** From the nested form of the pull-back to the value `0` on the labelling, if the
+pairs of the two regions share a half-edge.
+
+Old → new (B137 (A), project lead 2026-12-27): old: without `hS`. For pairs that share no half-edge the
+nested term now carries both projections [RG.11.d7] and is outside the class [R.15a.3.p2.v64]. -/
 theorem termEvalDBare_of_nestedForm {Γ : CutGraph th.nf} {σV : Equiv.Perm (Fin Γ.g.nV)}
     {σH : Equiv.Perm (Fin Γ.g.nH)}
     {vT : Fin Γ.g.nV} {r : Fin Γ.g.nH} {hs : List (Fin Γ.g.nH)} (hG : OneGluonChain Γ vT r hs)
@@ -223,6 +227,7 @@ theorem termEvalDBare_of_nestedForm {Γ : CutGraph th.nf} {σV : Equiv.Perm (Fin
     (hr₁ : r ∉ hardAttach Γ A₁) {y z y' z' : Fin Γ.g.nH}
     (h₀ : (pairOnTargets hs [.quark y z] || (pairCuts hs [.quark y z]).isSome) = true)
     (h₁ : (pairOnTargets hs [.quark y' z'] || (pairCuts hs [.quark y' z']).isSome) = true)
+    (hS : sharesEnd (Γ := Γ) (.quark y z) (.quark y' z') = true)
     {K : Kin th.nf} (hK : K.pdf = none)
     {t : Term (Γ.relabel σV σH)} (h1 : t.pdfCt = none) (h2 : t.kin = K)
     {R : MomentumRouting Γ} {l : List (UVSub Γ)}
@@ -235,7 +240,9 @@ theorem termEvalDBare_of_nestedForm {Γ : CutGraph th.nf} {σV : Equiv.Perm (Fin
   let S : Fin Γ.g.nH → Fin Γ.g.nH → Prop := fun a b =>
     (pairOnTargets hs [.quark a b] || (pairCuts hs [.quark a b]).isSome) = true
   have hc : PairClass S vT r t.unrelabel := by
-    rw [h3]; exact ((PairClass.base S vT r _ R l).approx hv₁ hr₁ h₁).approx hv₀ hr₀ h₀
+    rw [h3]; exact ((PairClass.base S vT r _ R l).approx hv₁ hr₁ h₁
+      (fun _ h => (List.not_mem_nil h).elim)).approx hv₀ hr₀ h₀
+      fun q hq => by rw [List.mem_singleton.mp (show q ∈ [PairProj.quark y' z'] from hq)]; exact hS
   rw [← h3] at F
   exact (F.of_unrelabel h1 fun L lsq η d =>
     hc.preIntegrandD hG (fun _ _ h => h) (by rw [h2]; exact hK) ⟨Pi.single u 1, L, lsq, true⟩ rfl η d).termEvalDBare_eq_zero
@@ -273,7 +280,7 @@ theorem evalD_nestedLeft_relabel (ct : CounterTerms th.nf) (T : TargetSubgraph t
     (qm := Q ^ 2 / (2 * x * T.Pplus)) k1 (by field_simp) (mul_pos hx hP).ne'
   rw [h4]
   refine termEvalDBare_of_nestedForm (vertexLeftQ_oneGluonChain a f) (A₀ := {0}) (A₁ := {0, 3})
-    (Finset.mem_singleton_self _) (Finset.mem_insert_self _ _) ?_ ?_ ?_ ?_ rfl h1 h2 h3 F hQ (mul_pos hx hP)
+    (Finset.mem_singleton_self _) (Finset.mem_insert_self _ _) ?_ ?_ ?_ ?_ rfl rfl h1 h2 h3 F hQ (mul_pos hx hP)
     (by positivity)
   · simp [hardAttach]
   · simp [hardAttach]
@@ -306,7 +313,7 @@ theorem evalD_nestedRight_relabel (ct : CounterTerms th.nf) (T : TargetSubgraph 
   obtain ⟨α, β, C, F⟩ := rightNested a f hC ⟨hC', q2, q4, q5, q7⟩ ct T i (Q := Q) hx μ l
   rw [h4]
   refine termEvalDBare_of_nestedForm (vertexRightQ_oneGluonChain a f) (A₀ := {0}) (A₁ := {0, 3})
-    (Finset.mem_singleton_self _) (Finset.mem_insert_self _ _) ?_ ?_ ?_ ?_ rfl h1 h2 h3 F hQ (mul_pos hx hP)
+    (Finset.mem_singleton_self _) (Finset.mem_insert_self _ _) ?_ ?_ ?_ ?_ rfl rfl h1 h2 h3 F hQ (mul_pos hx hP)
     (by positivity)
   · simp [hardAttach]
   · simp [hardAttach]
