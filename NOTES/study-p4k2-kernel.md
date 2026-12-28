@@ -121,8 +121,8 @@ So `conv C f = conv C' f` whenever the last integral converges absolutely for on
 **Status 2026-12-27.** In Lean: `K₁` and its limit (`HardKernelF1.lean`, `hardKernel i`, `hardLimit i`), the four real-emission graphs for `F₁` (`HardKernelF1Value.lean`,
 [P4.h14.e0]), [P4.h14.f] (`HolderPairing.lean`, `conv_chooseCoeff_eq`; tree PDF: `conv_chooseCoeff_hardLimit_treePdf`).
 **Status 2026-12-28.** Quark target complete for `F₁` and `F₂`: the order-two partonic sum for all `0 < ‖ε‖ < 1` (`partonicDISOrderTwo_parts`, `HardKernelCoeffOne.lean`)
-and [P4.h14.g] (`isCoeffLimit_coeff_one`, `conv_coeff_one_treePdf_scales`). The one-cut lemmas `*_all` take `i : StructFn`; the factor ½ is `bornFactor`.
-The subtraction (`eventually_coeffEpsPairing_one`) also covers an antiquark target. Open: the graph values for an antiquark target (#268), the region side of `F₁`.
+and [P4.h14.g] (`isCoeffLimit_coeff_one`, `conv_coeff_one_treePdf_scales`). Antiquark target: `isCoeffLimit_coeff_one_antiquark`, `conv_coeff_one_antiquark_treePdf_scales`. The one-cut lemmas `*_all` take `i : StructFn`; the factor ½ is `bornFactor`.
+The subtraction (`eventually_coeffEpsPairing_one`) also covers an antiquark target. Antiquark graph values: #304. Open: the region side of `F₁` (#264–#266).
 
 ## 6. [P4.h15], [P4.h16]
 **[P4.h15]** (with fix (A)): for `Q > 0`, `∀ᶠ ε in 𝓝[≠] 0`,
@@ -350,7 +350,12 @@ So `C_{T} = T_{T}Γ` in the continued limit for the rung and both interference c
 **Also proved (2026-12-27):** the value of `C_{T,x} = T_{T,x}Γ` of both interference cuts, quark flow (status below).
 **The rung (2026-12-28, `OrderTwoLadderNest{Zero,Form,Top,Class}.lean`, quark flow, `F₁` and `F₂`, every labelling):** `evalD_rung_x`, `evalD_rung_y` (the eight terms with `T_{T,x}` or `T_{T,y}` are `0` at every `ε`),
 `evalD_regionTerm_rung_xy` (`C_{T,x} = C_{T,y} = 0`), `evalD_rung_top` (`T_{T}T_{T,x,y}Γ` is `0` near `ε = 0`; integrand `∝ l_T²/((Ŝ²)² + η²)`), `targetRegionD_ladder_{relabel,value}`, `sum_targetRegionD_ladder` (`C_{T}Γ = T_{T}Γ`).
-Since B137 (A) `T_{T}T_{T,x,y}Γ` is Born × PDF rung at `k̂` with the *projected* target; the script includes this. **Open:** antiquarks.
+Since B137 (A) `T_{T}T_{T,x,y}Γ` is Born × PDF rung at `k̂` with the *projected* target; the script includes this.
+**The antiquark rung (2026-12-28, `OrderTwoAnti{Mirror,Region,LadderPre,Ladder,LadderSum}.lean`):** the same statements for `(ladderG f).rev`, names with `_anti`, by comparison with the quark rung on the target `cjTarget T`.
+The two theorems with the kernel need `gaugeParam = 1`, from `disOneLoop_rev`. General and reusable: `termEvalDBare_revTerm`, `approxChain_rev`, `collinearScaling_cjTarget`, `pdfBare_cjTarget`.
+Numerics: `scripts/antiquark_ladder_region.py` (8 s), agreement 2.5e-15; it prints FAIL because one control has no power on this graph (explained there).
+**The other antiquark graphs (2026-12-28, `OrderTwoAntiReal{,Pre,Nest,Sum}.lean`):** `C_{T} Γ`, nested terms and class sums of both interference cuts, the struck line and both vertices (`sum_targetRegionD_{outerLeft,outerRight,struck}_anti`, `sum_targetRegionD_vertex_pdfBare_anti`), `F₁` and `F₂`, with `gaugeParam = 1`. Numerics: `scripts/antiquark_real_region.py` (PASS, 3 s; not the vertices).
+**Struck line (`RegionSumStruck.lean`):** `{T}` is its only region, so `C_{T} Γ = T_{T} Γ`, both flows (`sum_targetRegionD_struck{,_anti}`).
 
 **`C_{T,x}` of the interference cuts against `pdfGraphValue`** (2026-12-27). PDF graphs: `chainWilsonGraph f true` for `outerLeftG`, its mirror `chainWilsonMirror f` (new) for `outerRightG`.
 - Numerics (`scripts/real_nested_cx_pdf.py`, 2 s; criterion in its docstring, fixed before the first run and not changed; all checks pass). It transliterates the rules by hand and does not run Lean. The factors match, with no extra constant:

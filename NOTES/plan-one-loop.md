@@ -42,10 +42,11 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 | P4.h13.anti (#268) | antiquark target from the quark one | 0 | done: `HardKernelAntiValue.lean` (partonic side) |
 | P4.h14.e (#269) | `F₁` kernel from `F₂` | 0.5 | #295; open: sum over labellings and one-cut graphs for `F₁` |
 | P4.h14.f (#269) | `coeff` against a Hölder density | 0 | done: #295 |
-| P4.h14.g (#269) | pairing of `coeff` = kernel | 1 | now |
+| P4.h14.g (#269) | pairing of `coeff` = kernel | 0 | done: #300 (quark), `CoeffKernelAnti.lean` (antiquark) |
 | P4.g0 (#261) | tree gluon PDF is `0` | 0.3 | **done** (`MSbarScheme.pdfBare_zero_gluon`) |
 | D1–D4 (#257–#260) | implement the decisions | 2–4 | decisions |
-| P4.h15, h16 (#270) | finite-`ε` identity, limit, axiom check of [P5.1] | 1.5 | all |
+| P4.h15 (#270) | finite-`ε` identity | 0.2 | reduced to the class sums of #264 and #265: `sum_regionTermValue_two_finiteEps`, ledger `prep-270-h15.md` |
+| P4.h16 (#270) | limit, axiom check of [P5.1] | 1 | h15 |
 
 **Order**
 1. First, in parallel: Lemma E, h13.reg.b, h13.reg.e. They are used most or carry the most risk.
