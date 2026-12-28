@@ -468,6 +468,7 @@ import DISFact.Assembly.OrderTwoLadderIntegral
 import DISFact.Assembly.OrderTwoLadderSum
 import DISFact.Assembly.OrderTwoLadderValue
 import DISFact.Assembly.OrderTwoFiniteEps
+import DISFact.Assembly.OrderTwoFiniteEpsSum
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAnti
 import DISFact.Assembly.PartnerIdentityAntiBare
