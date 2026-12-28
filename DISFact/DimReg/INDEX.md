@@ -603,7 +603,7 @@ P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:79 | Massless bubbl
 P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:97 | Every complex-mass generator is good (#46)
 P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:107 | Every real-mass generator is good (#46)
 P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:119 | [TODO-def] Massless bubble
-P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:132 | [TODO-def] The radial construction obeys Wilson's axioms
+P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:132 | The radial construction obeys Wilson's axioms
 P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:146 | Agreement with Lebesgue integration at integer dimension
 P0.d1 | DISFact.DR.sphereArea | Radial.lean:19 | Area of the unit sphere in complex dimension `s`
 P0.d2 | DISFact.DR.radialIntegral | Radial.lean:23 | Radial integral `∫₀^∞ r^{s−1} f(r) dr` (Lebesgue integral; Mathlib's junk val...

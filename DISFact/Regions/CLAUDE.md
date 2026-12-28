@@ -4,7 +4,7 @@ Look things up in `DISFact/Regions/INDEX.md`.
 
 ## Files
 - `Region.lean` RG.1–RG.10: `Region`, `Region.A`, `CutGraph.IsRegion`, region order (`R ≤ R'` iff `A(R') ⊆ A(R)`, Q12).
-- `Approximator.lean` RG.11–RG.15: `approx` [RG.11, TODO-def], `regionScale` [RG.12, TODO-def, one per region],
+- `Approximator.lean` RG.11–RG.15: `approx` [RG.11], `regionScale` [RG.12, one per region],
   `regionTerm`, `regionBefore`, `regionRemainder`.
 - `Hypotheses.lean`: H4 `LeadingRegions.InclusiveDIS` and H5 `ApproximatorBounds` (one loop, `gPower ≤ 2`;
   H5 `integrable`, `hard`, accuracy weights). H3 itself is `TargetSubgraph.CollinearScaling` in `Graphs/FeynmanRules.lean`.
