@@ -1,18 +1,18 @@
 # One-loop cleanup inventory (#345)
 
-Run `python3 -I scripts/unused_inventory.py` on the Lean tree of 661f6e6. Optionally pass the CI head-sigs.txt path to check for explicit references in printed types. This does not inspect proof bodies.
+Run `python3 -I scripts/unused_inventory.py` on the Lean tree of 0717209. Optionally pass the CI head-sigs.txt path to check for explicit references in printed types. This does not inspect proof bodies.
 The proposed review starts with `ctHandbag_partner_sum_eq_zero` and its `_anti` partner. Keep all entries pending Lean dependency verification and lead approval.
 
 Roots include P5.1, P5.V, witness files, R.15c, P0b and names found in the P4.h15 ledger. Edges match short names in tagged source blocks. Overloads can hide candidates. Implicit arguments, tactics, generated names and missing ledger aliases can add false positives. Ranges run from docstring to the next tagged block and may include comments or scope endings. The review used Lean declaration bodies, so its 64,513 lines are a separate estimate.
 
 The [readability review](review-2026-12-28-readability.md) assigns 3,576 exclusive lines to the two partner results. Preserve shared PartnerIdentity helpers. Check both roots and their exclusive dependencies together before deciding whether to retire the proofs.
 
-3174 of 12044 indexed blocks flagged. 97 blocks in the tentative exclusive partner set.
+3179 of 12049 indexed blocks flagged. 97 blocks in the tentative exclusive partner set.
 
 - check covers 1678 blocks in 143 files
 - work covers 541 blocks in 133 files
 - leftover candidate covers 97 blocks in 14 files
-- review covers 858 blocks in 149 files
+- review covers 863 blocks in 150 files
 
 | File under DISFact | Lines | Class | Reason |
 |---|---|---|---|
@@ -188,6 +188,7 @@ The [readability review](review-2026-12-28-readability.md) assigns 3,576 exclusi
 | Assembly/FactorizeRemainder.lean | 159–165, 381–399, 625–631, 657–704 | review | no explicit caller, check attributes and downstream use |
 | Assembly/FermionOrderWellFormed.lean | 396–403, 405–414 | review | no explicit caller, check attributes and downstream use |
 | Assembly/LinePoles.lean | 116–125, 127–131, 133–147, 149–191 | review | no explicit caller, check attributes and downstream use |
+| Assembly/MatchingSplit.lean | 57–86, 88–109, 111–121 | review | no explicit caller, check attributes and downstream use |
 | Assembly/OddOrder.lean | 8–17, 32–44 | review | no explicit caller, check attributes and downstream use |
 | Assembly/OrderTwoLadderNest.lean | 91–149 | review | no explicit caller, check attributes and downstream use |
 | Assembly/PartnerIdentity.lean | 124–137 | review | no explicit caller, check attributes and downstream use |
@@ -278,7 +279,7 @@ The [readability review](review-2026-12-28-readability.md) assigns 3,576 exclusi
 | Graphs/TargetGluonD.lean | 22–35, 72–77, 79–89 | review | no explicit caller, check attributes and downstream use |
 | Graphs/TreePdfCollins.lean | 901–904 | review | no explicit caller, check attributes and downstream use |
 | Graphs/Uncross.lean | 465–470, 719–727, 750–769, 771–778, 780–805 | review | no explicit caller, check attributes and downstream use |
-| Main.lean | 72–93, 158–193 | review | no explicit caller, check attributes and downstream use |
+| Main.lean | 109–130, 196–231 | review | no explicit caller, check attributes and downstream use |
 | Regions/Approximator.lean | 295–330, 365–375, 377–399, 456–467, 506–510, 512–521, 559–561 | review | no explicit caller, check attributes and downstream use |
 | Regions/Examples.lean | 195–196, 198–202, 214–219, 221–263, 265–312, 314–359, 361–404, 406–441, 483–495, 599–602, 604–651, 653–680, 682–692 | review | no explicit caller, check attributes and downstream use |
 | Regions/Hypotheses.lean | 1022–1045 | review | no explicit caller, check attributes and downstream use |
@@ -298,7 +299,7 @@ The [readability review](review-2026-12-28-readability.md) assigns 3,576 exclusi
 | Subtraction/Remainder.lean | 31–37 | review | no explicit caller, check attributes and downstream use |
 | Subtraction/RemainderAbstract.lean | 114–137 | review | no explicit caller, check attributes and downstream use |
 | Ward/CurrentWard.lean | 82–120, 122–131 | review | no explicit caller, check attributes and downstream use |
-| Ward/WardIdentity.lean | 22–53 | review | no explicit caller, check attributes and downstream use |
+| Ward/WardIdentity.lean | 23–54 | review | no explicit caller, check attributes and downstream use |
 | Assembly/BornSubtraction.lean | 9–14, 31–45, 47–62 | review | no root path found, may be implicit or shared |
 | Assembly/Coefficient.lean | 128–144 | review | no root path found, may be implicit or shared |
 | Assembly/CoefficientInduction.lean | 7–15, 17–29, 48–55, 57–63, 65–74, 76–82, 113–122, 124–138, 156–167 | review | no root path found, may be implicit or shared |
@@ -309,6 +310,7 @@ The [readability review](review-2026-12-28-readability.md) assigns 3,576 exclusi
 | Assembly/FermionOrderRelabel.lean | 15–64 | review | no root path found, may be implicit or shared |
 | Assembly/FermionOrderWellFormed.lean | 9–29, 31–51, 53–56, 58–67, 69–83, 85–225, 227–251, 253–331, 333–344, 346–394 | review | no root path found, may be implicit or shared |
 | Assembly/LinePolesIntegral.lean | 58–73 | review | no root path found, may be implicit or shared |
+| Assembly/MatchingSplit.lean | 28–41, 43–55 | review | no root path found, may be implicit or shared |
 | Assembly/OddOrder.lean | 19–30 | review | no root path found, may be implicit or shared |
 | Assembly/OrderTwoLadderNest.lean | 19–21, 23–26, 28–34, 36–47, 49–58, 60–89 | review | no root path found, may be implicit or shared |
 | Assembly/PartnerIdentity.lean | 107–122 | review | no root path found, may be implicit or shared |

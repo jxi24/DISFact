@@ -130,7 +130,7 @@ def classify(k):
 
 
 print('# One-loop cleanup inventory (#345)\n')
-print('Run `python3 -I scripts/unused_inventory.py` on the Lean tree of 661f6e6. '
+print('Run `python3 -I scripts/unused_inventory.py` on the Lean tree of 0717209. '
       'Optionally pass the CI head-sigs.txt path to check for explicit references in printed types. '
       'This does not inspect proof bodies.')
 print('The proposed review starts with `ctHandbag_partner_sum_eq_zero` and its `_anti` partner. '
