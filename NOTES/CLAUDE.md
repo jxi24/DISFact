@@ -18,6 +18,7 @@ Read through the INDEX files; do not open whole files.
 ## Conventions
 - New blocker: next free `B<n>` (`scripts/lead/claims.sh`; the INDEX on `main` misses open branches), file `blockers/B<n>.md` starting `## B<n> — title — STATUS`,
   plus one INDEX line. Never edit the statement text of an old entry; append a dated "Decision" or "Done" paragraph.
+- Before a new question: look in Collins (`docs/references/collins/README.md`, `scripts/collins.sh`); an entry says what he states and where.
 - New question: `questions/<ID>.md` starting `- **<ID> — title. STATUS (who, date).**`, plus one INDEX line.
 - Keep long explanations here, not in PR descriptions. When an entry is settled and done, move it to `archive/`
   and leave a one-line stub with the same heading.

@@ -69,7 +69,8 @@ project lead. A public task is one declaration whose statement is frozen and who
 Stop. Do not change the statement and do not add hypotheses. Comment
 `/release statement_seems_false` or `/release missing_lemma` with a short explanation (what you
 tried, the counterexample or missing fact, the Mathlib names you searched). You may also open a
-GitHub Discussion (category Q&A) for physics or convention questions. The project lead decides.
+GitHub Discussion (category Q&A) for physics or convention questions. Look in Collins first
+(`docs/references/collins/README.md`) and quote what he says. The project lead decides.
 
 ## Submit
 

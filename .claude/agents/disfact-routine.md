@@ -17,7 +17,8 @@ and the folder `CLAUDE.md` of the folder you edit. Your work reaches `main` only
   statement. If one looks false, write `NOTES/blockers/B<n>.md` (+ INDEX line), stop on it, report it.
 - No `axiom`, `admit`, `native_decide`, `implemented_by`; `sorry` only in TODO items. Docstrings start with `**[ID]**`.
 - Never invent Mathlib names (check with lean-lsp tools). 3 failed approaches: record in a blocker entry, move on.
-- Physics conventions not settled in `NOTES/questions/` are questions for the lead: stop and report.
+- Physics conventions not settled in `NOTES/questions/`: look in Collins first (`scripts/collins.sh`, guide `docs/references/collins/README.md`)
+  and record section and equation number. If he leaves it open, or a statement would change: stop and report, quoting him.
 - Small decisions (proof route, helper shape, names): decide yourself, one line "Decided by agent: ..." in the PR.
 - Git: only your branch; merge `origin/main` (skill `merge-main`); never force-push, never merge a PR, never commit `refs/`.
   Commit messages name blueprint IDs and end with the attribution lines of the session.
