@@ -13,15 +13,18 @@ noncomputable def numerator (g : ℝ) (j e : LC) (t : Term Γ) :
   realThreeKernel t r.i (fun H D => transverseTrace D * r.factor t g j e H D)
 
 /-- **[G.38]** At the base term the cut and uncut line sums give the
-same numerator for every choice of the unused polarization components. -/
+same numerator for every choice of the unused polarization components. Old → new:
+with the factor `−1` of [N.R3] right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem lines_base_eq (ok : Γ.IsGluonPDF) (kin : Kin nf) (R : MomentumRouting Γ)
     (gauge : kin.gaugeParam = 1) (g : ℝ) (j e : LC)
     (other : GEnd → GEnd → ℂ) (cut uncut : HardSplit Γ → ℝ → ℂ → GEnd → GEnd → ℂ) :
-    r.lines (Term.base kin R) g j e other cut uncut = r.numerator g j e (Term.base kin R) := by
+    r.lines (Term.base kin R) g j e other cut uncut = fun H η D =>
+      (if Γ.side (Γ.g.vtx r.i) then 1 else -1 : ℂ) * r.numerator g j e (Term.base kin R) H η D := by
   rw [r.lines_eq _ g j e other cut uncut gauge (fun _ => rfl)]
-  unfold numerator
-  exact congrArg (realThreeKernel (Term.base kin R) r.i)
-    (funext fun H => funext fun D => r.traced_eq ok _ g j e other H D)
+  funext H η D
+  unfold numerator realThreeKernel
+  rw [r.traced_eq ok]
+  ring
 
 /-- **[G.38]** For every real cubic attachment in the one-contact sector,
 a successful evaluation is equivalent to a pinned routing with one
@@ -51,8 +54,11 @@ theorem profile_iff (ok : Γ.IsGluonPDF) (legs : partonicTreeLegs Γ .gluon)
       | some c =>
         have zero : pdfReal radialDimReg (Term.base kin R) L c w h
             (r.numerator g j e (Term.base kin R)) z ε = 0 := by
-          rw [← r.lines_base_eq ok kin R gauge g j e 0 0 0]
-          exact r.base_zero ok kin R hx gauge g j e hj he 0 0 0 L c l k pin z ε
+          have hq := pdfBase_q_collinear kin R hx
+          have hL := pdfExternalPoint_collinear R kin.q hq l k L pin
+          exact realThree_zero (Term.base kin R) r.i _ L c w h z ε rfl hq hL
+            (pdfPropMom_minus_zero _ L h rfl hq hL) (fun lp m ρ D => congrArg _
+              (r.factor_fixed _ g j e hj he L c (fun _ => rfl) (fun _ => rfl) hq hL lp m ρ D))
         simp [realBaseIntegral, hr, wire, physical, pin, dir, zero]
 
 end DISFact.GluonPDF.RealThreePorts

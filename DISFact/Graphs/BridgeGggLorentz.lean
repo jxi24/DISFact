@@ -34,10 +34,13 @@ theorem gggX_linear (t : Term Γ) (L : FullLoop Γ) (μT : Fin Γ.g.nH → Fin 4
     ∃ φ : (Fin 4 → ℂ) →ₗ[ℂ] ℂ, ∀ y, gggX t L μT v gV y = φ y := by
   obtain ⟨hinj, hs, j, rfl⟩ := he
   have hne (i : Fin 3) (hi : i ≠ j) : e i ≠ e j := fun h => hi (hinj h)
+  obtain ⟨c, hc⟩ : ∃ c : ℂ, c = (if Γ.side v then 1 else -1 : ℂ) * Model.SM.GC_10 (4 * Real.pi) 1 :=
+    ⟨_, rfl⟩
   have hx (y : Fin 4 → ℂ) : gggX t L μT v (e j) y =
-      Model.SM.GC_10 (4 * Real.pi) 1 * Model.SM.VVV1 DiracModel4.g
+      c * Model.SM.VVV1 DiracModel4.g
         (fun i => if i = j then y else Chain.basisSlot (μT (Γ.g.pair (e i))))
         (fun i => cvec (t.vertexMom (e i) L)) := by
+    rw [hc]
     unfold gggX gggLorentzD
     dsimp only
     congr 2
@@ -48,7 +51,7 @@ theorem gggX_linear (t : Term Γ) (L : FullLoop Γ) (μT : Fin Γ.g.nH → Fin 4
       · simp [hi, hne i hi]
     · funext i
       rw [hs i]
-  refine ⟨IsLinearMap.mk' (gggX t L μT v (e j)) ⟨fun a b => ?_, fun c a => ?_⟩, fun y => rfl⟩ <;>
+  refine ⟨IsLinearMap.mk' (gggX t L μT v (e j)) ⟨fun a b => ?_, fun r a => ?_⟩, fun y => rfl⟩ <;>
     simp only [hx] <;> fin_cases j <;>
     simp [Model.SM.VVV1, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply] <;> ring
 
