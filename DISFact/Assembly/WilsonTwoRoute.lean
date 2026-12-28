@@ -94,9 +94,8 @@ theorem RowData.targetSpans {Γ : CutGraph nf} {R : MomentumRouting Γ} {rows : 
   have hv := hT (fun i => ∑ k, (R.loopCoeff (rows i) k : ℚ) * c k) fun h ht => (key h).symm.trans (hc h ht)
   funext j
   have h1 := key (R.coord j)
-  rw [show (fun i => ∑ k, (R.loopCoeff (rows i) k : ℚ) * c k) = 0 from hv ▸ rfl] at hv
   have h2 : ∑ i, (tab (R.coord j) i : ℚ) * ∑ k, (R.loopCoeff (rows i) k : ℚ) * c k = 0 :=
-    Finset.sum_eq_zero fun i _ => by rw [congrFun hv i]; simp
+    Finset.sum_eq_zero fun i _ => by rw [show ∑ k, (R.loopCoeff (rows i) k : ℚ) * c k = 0 from congrFun hv i, mul_zero]
   rw [h2] at h1
   simpa [R.coord_loop, Pi.single_apply] using h1
 
@@ -289,6 +288,7 @@ theorem cutReps_two (f : Fin nf) (anti : Bool) (c : Option Bool) :
 
 /-! ### One cut line, any number of loops -/
 
+set_option maxHeartbeats 1000000 in
 /-- **[P4.h12.b.r15] Value at fixed light-front variables of a `hardPlus` term with the single cut line `c`:** the integral over the
 minus components of the other loops, at loop momenta where the cut line has the hard momentum [P4.h8.m.d8]. -/
 theorem termEvalDAt_cut_free {Γ : CutGraph nf} (t : Term Γ) {c : Fin Γ.g.nH} {j : Fin Γ.g.loops} (hc : cutReps (Γ := Γ) = [c])
@@ -385,7 +385,7 @@ theorem termEvalDAt_cut_free {Γ : CutGraph nf} (t : Term Γ) {c : Fin Γ.g.nH} 
     refine congrArg (Function.update _ j) (congrArg (fun a => LC.mk a _ _) ?_)
     simp only [norm_zero]
     ring
-  have hw : ∀ ℓ m, cutJac t ℓ * (hardMap t 0 0 ℓ fun x => m (freeLoopEquivNe t hsl x)).2 = cutWeight t.kin.q qh (zcomb t.route c ℓ) := by
+  have hw : ∀ (ℓ : LoopMomenta Γ) (m : {x : Fin Γ.g.loops // x ≠ j} → ℝ), cutJac t ℓ * (hardMap t 0 0 ℓ fun x => m (freeLoopEquivNe t hsl x)).2 = cutWeight t.kin.q qh (zcomb t.route c ℓ) := by
     intro ℓ m
     rw [cutWeight_orderOneWard t c j k hc hsl hz hp hk ℓ _ qh.minus hqm (congrArg LC.minus (hup ℓ m)), hα]
     have ha : |(t.route.loopCoeff c j : ℝ)| = 1 := by rcases hs1 with h | h <;> rw [← hsd, h] <;> norm_num

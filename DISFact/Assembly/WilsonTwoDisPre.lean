@@ -17,32 +17,32 @@ open _root_.DISFact.GE CtGraphs OrderOne
 variable {nf : ℕ}
 
 /-- **[P4.h12.b.f1]** `wilD` has no closed fermion loop. -/
-theorem closedFermionLoops_wilD (f : Fin nf) (anti sx sy : Bool) : closedFermionLoops (Γ := wilD f anti sx sy) = 0 := by
-  have hacyclic : ∀ h : Fin (wilD f anti sx sy).g.nH, h ∉ walkQuark (wilD f anti sx sy).g.nH h := by
+theorem closedFermionLoops_wilD (f : Fin nf) (anti : Bool) (c : Option Bool) : closedFermionLoops (Γ := wilD f anti (c.getD true) (c.getD false)) = 0 := by
+  have hacyclic : ∀ h : Fin (wilD f anti (c.getD true) (c.getD false)).g.nH, h ∉ walkQuark (wilD f anti (c.getD true) (c.getD false)).g.nH h := by
     cases anti <;> intro h <;> fin_cases h <;> simp (config := {decide := true})
       [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter, FieldKind.dual]
-  exact closedFermionLoops_eq_zero_of_oneWay (a := anti) hacyclic (by cases sx <;> cases sy <;> cases anti <;> rfl)
+  exact closedFermionLoops_eq_zero_of_oneWay (a := anti) hacyclic (by rcases c with _ | _ | _ <;> cases anti <;> rfl)
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h12.b.f2]** Pair-projected pre-integrand [GE.E26d] of `wilD` on its quark flow. -/
-theorem preIntegrandPPT_wilChain (f : Fin nf) (anti sx sy : Bool) (t : Term (wilD f anti sx sy))
-    (hp : t.pairProj = [.quark (0 : Fin 14) (1 : Fin 14)]) (L : FullLoop (wilD f anti sx sy)) (η : ℝ) (d : ℂ) :
+theorem preIntegrandPPT_wilChain (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Term (wilD f anti (c.getD true) (c.getD false)))
+    (hp : t.pairProj = [.quark (0 : Fin 14) (1 : Fin 14)]) (L : FullLoop (wilD f anti (c.getD true) (c.getD false))) (η : ℝ) (d : ℂ) :
     preIntegrandPPT t ⟨0, L, 0, true⟩ η d (wilChain anti) (0 : Fin 5) =
       1 / ((Nat.factorial 5 : ℂ) * (Nat.factorial 14 : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
-        ∑ σ ∈ Finset.univ.filter (fun σ : Assign (wilD f anti sx sy) => tgtSpinOnly σ),
+        ∑ σ ∈ Finset.univ.filter (fun σ : Assign (wilD f anti (c.getD true) (c.getD false)) => tgtSpinOnly σ),
           colorFactorD t.factorTerm σ * targetFactor t σ L (0 : Fin 5) *
             ∑ u : Fin 4, ∑ v : Fin 4,
               ((-(photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q t.factorTerm.kin.i).1) •
                   pairHardMatD t.factorTerm ⟨0, L, 0, true⟩ η d .metric (wilChain anti)
-                    (fun h => spin4 ((wilD f anti sx sy).g.field h) (σ h).1) +
+                    (fun h => spin4 ((wilD f anti (c.getD true) (c.getD false)).g.field h) (σ h).1) +
                 (photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q t.factorTerm.kin.i).2 •
                   pairHardMatD t.factorTerm ⟨0, L, 0, true⟩ η d .momenta (wilChain anti)
-                    (fun h => spin4 ((wilD f anti sx sy).g.field h) (σ h).1)) u v *
+                    (fun h => spin4 ((wilD f anti (c.getD true) (c.getD false)).g.field h) (σ h).1)) u v *
               pairSpinFactor t L η (Function.update (Function.update
-                (fun h => spin4 ((wilD f anti sx sy).g.field h) (σ h).1)
+                (fun h => spin4 ((wilD f anti (c.getD true) (c.getD false)).g.field h) (σ h).1)
                 (if anti then (3 : Fin 14) else 4) u) (if anti then (4 : Fin 14) else 3) v)
                 (pairFlow (.quark (0 : Fin 14) (1 : Fin 14))) := by
-  have hc := closedFermionLoops_wilD f anti sx sy
+  have hc := closedFermionLoops_wilD f anti c
   unfold preIntegrandPPT
   rw [hp]
   cases anti <;>
@@ -131,7 +131,7 @@ theorem preIntegrandD_wilD (f : Fin nf) (anti : Bool) (c : Option Bool) (t : Ter
   have hs := sum_wilD f anti c t t.factorTerm hb L v0 v1 v2 v3
     (fun s0 s1 μ₁ μ₂ => DiracModel4.g (cvec wilsonDir) (Chain.basisSlot μ₂) * wardProj anti s0 s1 μ₁)
   rw [preIntegrandD_of_pairProj t hk (by rw [hp]; exact List.cons_ne_nil _ _) _ η d,
-    preIntegrandPPD_of_pairOnTargets t _ (0 : Fin 5) hch rfl ho, preIntegrandPPT_wilChain f anti _ _ t hp L η d]
+    preIntegrandPPD_of_pairOnTargets t _ (0 : Fin 5) hch rfl ho, preIntegrandPPT_wilChain f anti c t hp L η d]
   have e : ∀ σ : Assign (wilD f anti (c.getD true) (c.getD false)), _ = _ := fun σ =>
     (congrArg (fun M : Matrix (Fin 4) (Fin 4) ℂ => ∑ u : Fin 4, ∑ v : Fin 4, M u v * pairSpinFactor t L η
       (Function.update (Function.update (fun h => spin4 ((wilD f anti (c.getD true) (c.getD false)).g.field h) (σ h).1)

@@ -86,7 +86,8 @@ theorem integral_skew_matMap {X M : Type*} [TopologicalSpace X] [MeasurableSpace
     [(volume : Measure M).IsAddHaarMeasure] (μ : Measure X) [SFinite μ] (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : |A.det| = 1)
     (w : X → Fin 2 → M) (hw : Measurable w) (F : X × (Fin 2 → M) → ℂ) :
     ∫ p, F (p.1, matMap A p.2 + w p.1) ∂(μ.prod volume) = ∫ p, F p ∂(μ.prod volume) := by
-  haveI : SecondCountableTopology M := FiniteDimensional.proper_real M |>.secondCountableTopology
+  haveI : ProperSpace M := FiniteDimensional.proper_real M
+  haveI : SecondCountableTopology M := inferInstance
   have hu : IsUnit A.det := isUnit_iff_ne_zero.2 fun h => by simp [h] at hA
   have hBA : A⁻¹ * A = 1 := Matrix.nonsing_inv_mul A hu
   have hAB : A * A⁻¹ = 1 := Matrix.mul_nonsing_inv A hu
@@ -115,7 +116,7 @@ theorem row_split {M : Type*} [AddCommGroup M] [Module ℝ M] (r : Fin 3 → ℝ
   Fin.sum_univ_succAbove _ j
 
 /-- **[P4.h12.b.q6]** The rows `1`, `2` after elimination of loop `j` with row `0`. -/
-theorem row_elim {M : Type*} [AddCommGroup M] [Module ℝ M] (r : Matrix (Fin 3) (Fin 3) ℝ) (j : Fin 3)
+theorem row_elim {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M] (r : Matrix (Fin 3) (Fin 3) ℝ) (j : Fin 3)
     (hs : r 0 j * r 0 j = 1) (X : Fin 3 → M) (i : Fin 2) :
     ∑ x, r i.succ x • X x =
       matMap (Matrix.of fun i k : Fin 2 => r i.succ (j.succAbove k) - r i.succ j * r 0 j * r 0 (j.succAbove k))
@@ -227,7 +228,7 @@ theorem integral_three_pinned {N : ℕ} (hN : N = 3) (r : Fin 3 → Fin N → �
     [SFinite ν] (h0 : μ j = ν) (h1 : ∀ x, x ≠ j → μ x = volume)
     (P : (Fin N → LF.Momentum) → (Fin N → ℝ) → ℂ) (F : LF.Momentum × (Fin 2 → LF.Momentum) → (Fin 3 → ℝ) → ℂ)
     (hP : ∀ ℓ m, P ℓ m = F (∑ x, r 0 x • ℓ x, fun i => ∑ x, r i.succ x • ℓ x) fun i => ∑ x, r i x • m x) :
-    ∫ ℓ, ∫ m, P ℓ m ∂Measure.pi μ = ∫ p, ∫ y, F p y ∂(ν.prod volume) := by
+    ∫ ℓ, (∫ m, P ℓ m) ∂Measure.pi μ = ∫ p, (∫ y, F p y) ∂(ν.prod volume) := by
   subst hN
   have hr1 : |(Matrix.of r).det| = 1 := hr rfl
   have hjj : r 0 j = 1 := by rw [hj]; simp
@@ -341,6 +342,12 @@ theorem integral_twoPinned_slice (A : ℝ) (H : ℝ → TwoVar × ℝ × ℝ →
         H p.1.1 (((y 0, p.1.2), ((y 1, (p.2 0).2), (y 2, (p.2 1).2))), ((p.2 0).1, (p.2 1).1)))
       ∂(((Measure.dirac A).prod (volume : Measure (EuclideanSpace ℝ (Fin 2)))).prod volume) = ∫ q, H A q := by
   let E := EuclideanSpace ℝ (Fin 2)
+  haveI s1 : SFinite (volume : Measure (Fin 2 → LF.Momentum)) :=
+    (inferInstance : SFinite (Measure.pi fun _ : Fin 2 => (volume : Measure LF.Momentum)))
+  haveI s2 : SFinite (volume : Measure (Fin 2 → ℝ)) := (inferInstance : SFinite (Measure.pi fun _ : Fin 2 => (volume : Measure ℝ)))
+  haveI s3 : SFinite (volume : Measure (Fin 3 → ℝ)) := (inferInstance : SFinite (Measure.pi fun _ : Fin 3 => (volume : Measure ℝ)))
+  haveI s4 : SFinite (volume : Measure (E × (Fin 2 → LF.Momentum))) :=
+    (inferInstance : SFinite ((volume : Measure E).prod (volume : Measure (Fin 2 → LF.Momentum))))
   have hd : ((Measure.dirac A).prod (volume : Measure E)).prod (volume : Measure (Fin 2 → LF.Momentum)) =
       Measure.map (fun q : E × (Fin 2 → LF.Momentum) => (((A, q.1), q.2) : LF.Momentum × (Fin 2 → LF.Momentum))) volume := by
     have h := Measure.map_prod_map (volume : Measure E) (volume : Measure (Fin 2 → LF.Momentum))

@@ -233,6 +233,7 @@ theorem chainElemsD_relabel_on (hkin : tR.kin = t₀.kin)
     simp only [quarkLineD_unrelabel_of t₀ tR hp hins hr₀ hrR, ctVertexLineD_unrelabel_of t₀ tR hkin hp hv, relabel_vtx, hV x hx']
   · simp only [quarkLineD_unrelabel_of t₀ tR hp hins hr₀ hrR]
 
+set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.t.h8]** The hard matrix [GE.E24x] with two target gluon lines transports along a relabelling. -/
 theorem pairHardMatD_relabel_of_two (h2 : TwoTargetGluons Γ a₁ b₁ a₂ b₂) (hkin : tR.kin = t₀.kin)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
@@ -307,6 +308,7 @@ theorem twoTargetGluons_wilD (f : Fin nf) (anti sx sy : Bool) :
   off₁ := by simp
   off₂ := by simp
 
+set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.t.h10]** Species are distinct at the vertices off the target, and quark species at every vertex. -/
 theorem slots_wilD (f : Fin nf) (anti sx sy : Bool) (v : Fin 5) (g : FieldKind nf) (hv : v ≠ 0 ∨ ∃ f', g = .quark f') :
     ((hList (wilD f anti sx sy) v).filter fun h => (wilD f anti sx sy).g.field h = g).length ≤ 1 := by
@@ -324,6 +326,7 @@ theorem slots_wilD (f : Fin nf) (anti sx sy : Bool) (v : Fin 5) (g : FieldKind n
     exact (congrArg List.length (List.filter_congr fun a _ => by
       first | exact (beq_eq_decide _ _).symm | exact beq_eq_decide _ _ | rfl)).le.trans h
 
+set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.t.h11]** The colour factor of `wilD` transports along a relabelling. -/
 theorem colorFactorD_wilD_relabel (f : Fin nf) (anti sx sy : Bool) (σV : Equiv.Perm (Fin (wilD f anti sx sy).g.nV))
     (σH : Equiv.Perm (Fin (wilD f anti sx sy).g.nH)) (t : Term (wilD f anti sx sy)) (t' : Term ((wilD f anti sx sy).relabel σV σH))
