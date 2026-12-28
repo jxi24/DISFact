@@ -51,7 +51,7 @@ B40 | decided-work-open | R.15a.3 virtual current UV subtraction has a nonintegr
 B37 | decided-work-open | (a2) residue sum, no arc term (lead 2026-12-14); (a) symmetric-cutoff l⁻ integral (lead 2026-12-14): arc term −πi·C is l_T-constant, not covariant (2026-12-14 check, options a1/a2/c); #85 refutes generic Hölder pairing for R.5a/R.8. P4 needs kernel estimates and coefficient matching | NOTES/blockers/B37.md. 2026-12-13: k = 2 vertex-correction l⁻ integral (GE.E29) not Lebesgue integrable (deg 2 vs n = 3), ∫ = 0: lead decision needed
 B41 | decided-work-open | G.37/G.38 need massless external kinematics, pinned target legs and a distribution-valued evaluation | NOTES/blockers/B41.md
 B42 | decided-work-open | Partonic values need a module dependency change and external-state numerator/cut paths beyond GE.15d | NOTES/blockers/B42.md
-B44 | decided-work-open | G.38 gluon PDF graph signatures omit nonlinear field-strength endpoints in Q7 | NOTES/blockers/B44.md
+B44 | superseded by B144 (A) 2026-12-27 | G.38 gluon PDF graph signatures omit nonlinear field-strength endpoints in Q7 | NOTES/blockers/B44.md
 B45 | decided-work-open | #97: eikonal walks can select label-dependent colour and propagator slots; same-side target leg order remains unresolved | NOTES/blockers/B45.md
 B46 | decided-work-open | #97: PDF graphs can contain unrooted eikonal cycles; arbitrary H3 reweighting conflicts with target symmetry | NOTES/blockers/B46.md
 B49 | decided-work-open | Antiquark Born sign from the shared open-chain cut numerator disagrees with the positive-energy ledger | NOTES/blockers/B49.md
@@ -120,5 +120,7 @@ B133 | implemented (A), approved 2026-12-26 (branch `lead/kgluon-hard-momentum`)
 B134 | decided (A) 2026-12-26, implemented | H3 does not control two target gluons at zero plus momentum together; (A) extend `holder_gluon` | NOTES/blockers/B134.md
 B135 | open, not urgent | [P5.V]: zero charges, witness at `k⁺ = P⁺`; [R.15c.3] looks false for `P_qg = 0` | NOTES/blockers/B135.md
 B136 | (A) implemented on `lead/b136-convergent-real-cuts`, exact text approved 2026-12-26 | real-emission region terms `T_{T}` at k = 2 were `0` for a density with a jump at `ξ = 1`; [GE.E29n] now uses `lebesgueDR` if the hard cut line contains `l_T`; repair `hardCut` before the gluon channel is switched on | NOTES/blockers/B136.md
-B137 | open, decision needed | H5 excludes quark targets with a `γ_T` or `γ⁻` component: nested ladder term keeps the full target matrix (B65 (n)); (A) project the target pair too when disjoint | NOTES/blockers/B137.md
-B138 | open, decision needed | H1 `pdf_finite` for the gluon at k = 2 excludes the QCD value of `Z_gq`; (A) only `k = 0` for the gluon | NOTES/blockers/B138.md
+B137 | decided (A) 2026-12-27, not implemented | H5 excludes quark targets with a `γ_T` or `γ⁻` component: nested ladder term keeps the full target matrix (B65 (n)); (A) project the target pair too when disjoint | NOTES/blockers/B137.md
+B138 | decided (B) 2026-12-27, not implemented | H1 `pdf_finite` for the gluon at k = 2 excludes the QCD value of `Z_gq`; (A) only `k = 0` for the gluon | NOTES/blockers/B138.md
+B144 | decided (A) 2026-12-27, not implemented | the contact endpoint of B44 (a) can be replaced by a single endpoint with `ξP⁺` (Collins (7.52)): no new graph predicates; rec. (A) | NOTES/blockers/B144.md
+B145 | decided (A) 2026-12-27, not implemented | H1 `pdf_finite` for the gluon at k = 2 fails with the QCD `Z` if the gluon pair has an `A⁺` component; rec. (A) H3 clause | NOTES/blockers/B145.md
