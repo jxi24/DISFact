@@ -26,6 +26,10 @@ indexes are `DISFact/<folder>/INDEX.md`.
   (stated / sorry / proved), and notes.
 - Don't guess at physics: if a definition depends on a convention (normalizations, signs,
   light-cone conventions), ask and record the question in `NOTES/questions/<ID>.md` (and the INDEX).
+- **Physics questions: Collins first** (project lead, 2026-12-28). Order: recorded decisions (`NOTES/questions/`,
+  `NOTES/blockers/`), then Collins (`docs/references/collins/README.md`, `scripts/collins.sh`), then the project lead.
+  Record the answer with section and equation number. Changes of hypotheses, main theorems or approved definitions
+  always go to the project lead, with what Collins says about them.
 
 ## Project conventions
 
