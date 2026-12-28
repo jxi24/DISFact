@@ -205,6 +205,19 @@ theorem photonSplit_all (i : StructFn) {z Q : ℝ} (hz0 : 0 < z) (hQ : 0 < Q) {�
   rw [mul_one] at h
   exact h
 
+/-- **[P4.h14.g8]** The Born weight of a structure function divided by its weight [G.3a]: `½` for `F₁`, `1` for `F₂`. -/
+noncomputable def bornFactor (i : StructFn) : ℂ := if i = .F1 then 1 / 2 else 1
+
+/-- **[P4.h14.g8]** -/
+theorem bornFactor_F2 : bornFactor .F2 = 1 := rfl
+
+/-- **[P4.h14.g8a]** The metric weight at the endpoint `z = 1` is the Born weight times that of `F₂`. -/
+theorem photonA_one (i : StructFn) (ε : ℂ) : photonA i 1 ε = bornFactor i * (2 / (2 - 2 * ε)) := by
+  cases i
+  · simp only [photonA, bornFactor, if_true]
+    ring
+  · simp [photonA, bornFactor]
+
 /-- **[P4.h13.v1]** The photon weights of `F₂` at `p = (1, 0, 0)`, `d = 4 − 2ε`. -/
 theorem photonSplit_F2 {z Q : ℝ} (hz0 : 0 < z) (hQ : 0 < Q) {ε : ℂ} (h1 : ‖ε‖ < 1) :
     photonSplit (4 - 2 * ε) (momentum 1) (photonMom 1 0 z Q) Q .F2 =

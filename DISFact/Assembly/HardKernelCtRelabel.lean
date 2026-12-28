@@ -302,6 +302,26 @@ theorem struckCt_relabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
 
 /-! ### The values -/
 
+/-- **[P4.h13.y31.all]** A labelling of a line graph without insertion: the endpoint value for every routing decides. -/
+theorem disOneLoop_line_relabel_all (sf : StructFn) {th : QCDTheory} (ct : CounterTerms th.nf) {f : Fin th.nf} {Γ : CutGraph th.nf}
+    {a b e : Fin Γ.g.nH} {hs : List (Fin Γ.g.nH)} (W : LineGraph Γ f a b hs) (hcut : cutReps (Γ := Γ) = [e]) {Q : ℝ}
+    (μ : ℝ) (hQ : 0 < Q) (ε : ℂ) {v : ℂ}
+    (E : ∀ R : MomentumRouting Γ, ∃ L : FullLoop Γ, PartonicEval.externalPoint R (photonMom 1 0 1 Q) = some (a, b, L) ∧
+      externalInsertion R = false ∧ (∀ t : Term Γ, t.route = R → onShellInsertion t = false) ∧ hardShape R = .tree ∧
+      disEndpoint radialDimReg (disTerm th ct R sf Q μ 1 hQ one_pos) L ε = partonicTreeDelta Γ v)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
+    disOneLoop th radialDimReg ct (.quark f) (Γ.relabel σV σH) sf Q μ ε = partonicTreeDelta (Γ.relabel σV σH) v := by
+  obtain ⟨R, hR⟩ := exists_routing_relabel W.dis.wf W.pos W.src (Canon.hasCutWilson_eq_false_of_isDIS W.dis.1) σV σH
+  obtain ⟨L, hL, hext, hon, htree, hv⟩ := E R.unrelabel
+  have hon' : ∀ t : Term (Γ.relabel σV σH), t.route = R → onShellInsertion t = false := by
+    rintro t rfl
+    exact (onShellInsertion_unrelabel_term t).trans (hon _ rfl)
+  rw [disOneLoop_one_all sf ct f hR (W.dis.relabel σV σH) ((partonicTreeLegs_relabel (.quark f) σV σH).2 W.legs)
+    ((externalInsertion_unrelabel R).trans hext) hon' (cutReps_relabel_singleton hcut) μ hQ ε
+    (externalPoint_relabel R _ W.tgt W.sa W.sb hL)]
+  exact (disEndpoint_tree_unrelabel W radialDimReg (disTerm th ct R sf Q μ 1 hQ one_pos).kin rfl R (fun _ => none)
+    (fun _ => none) (fun _ => .inr (.inr ⟨rfl, rfl⟩)) htree L ε).trans hv
+
 /-- **[P4.h13.y31]** A labelling of a line graph without insertion: the endpoint value for every routing decides. -/
 theorem disOneLoop_line_relabel {th : QCDTheory} (ct : CounterTerms th.nf) {f : Fin th.nf} {Γ : CutGraph th.nf}
     {a b e : Fin Γ.g.nH} {hs : List (Fin Γ.g.nH)} (W : LineGraph Γ f a b hs) (hcut : cutReps (Γ := Γ) = [e]) {Q : ℝ}
@@ -310,17 +330,39 @@ theorem disOneLoop_line_relabel {th : QCDTheory} (ct : CounterTerms th.nf) {f : 
       externalInsertion R = false ∧ (∀ t : Term Γ, t.route = R → onShellInsertion t = false) ∧ hardShape R = .tree ∧
       disEndpoint radialDimReg (disTerm th ct R .F2 Q μ 1 hQ one_pos) L ε = partonicTreeDelta Γ v)
     (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
-    disOneLoop th radialDimReg ct (.quark f) (Γ.relabel σV σH) .F2 Q μ ε = partonicTreeDelta (Γ.relabel σV σH) v := by
+    disOneLoop th radialDimReg ct (.quark f) (Γ.relabel σV σH) .F2 Q μ ε = partonicTreeDelta (Γ.relabel σV σH) v :=
+  disOneLoop_line_relabel_all .F2 ct W hcut μ hQ ε E σV σH
+
+/-- **[P4.h13.y32.all]** The same for a cut-line counterterm: half the endpoint value of the residue term. -/
+theorem disOneLoop_cutLine_relabel_all (sf : StructFn) {th : QCDTheory} (ct : CounterTerms th.nf) {f : Fin th.nf} {Γ : CutGraph th.nf}
+    (hG : th.gaugeParam = 1) (hg : Γ.g.gPower = 2) {a b e c u : Fin Γ.g.nH} {hs : List (Fin Γ.g.nH)}
+    (W : LineGraph Γ f a b hs) (hcut : cutReps (Γ := Γ) = [e]) (huc : u ≠ c) {Q : ℝ}
+    (μ : ℝ) (hQ : 0 < Q) (ε : ℂ) {v : ℂ}
+    (S : ∀ t : Term Γ, struckCt t = some (t.withRes (resPair Γ c u)))
+    (E : ∀ R : MomentumRouting Γ, ∃ L : FullLoop Γ, PartonicEval.externalPoint R (photonMom 1 0 1 Q) = some (a, b, L) ∧
+      externalInsertion R = false ∧ (∀ t : Term Γ, t.route = R → onShellInsertion t = true) ∧ hardShape R = .tree ∧
+      disEndpoint radialDimReg ((disTerm th ct R sf Q μ 1 hQ one_pos).withRes
+        (resPair Γ c u)) L ε = partonicTreeDelta Γ v)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
+    disOneLoop th radialDimReg ct (.quark f) (Γ.relabel σV σH) sf Q μ ε =
+      partonicTreeDelta (Γ.relabel σV σH) (1 / 2 * v) := by
   obtain ⟨R, hR⟩ := exists_routing_relabel W.dis.wf W.pos W.src (Canon.hasCutWilson_eq_false_of_isDIS W.dis.1) σV σH
   obtain ⟨L, hL, hext, hon, htree, hv⟩ := E R.unrelabel
-  have hon' : ∀ t : Term (Γ.relabel σV σH), t.route = R → onShellInsertion t = false := by
+  have hon' : ∀ t : Term (Γ.relabel σV σH), t.route = R → onShellInsertion t = true := by
     rintro t rfl
     exact (onShellInsertion_unrelabel_term t).trans (hon _ rfl)
-  rw [disOneLoop_one ct f hR (W.dis.relabel σV σH) ((partonicTreeLegs_relabel (.quark f) σV σH).2 W.legs)
-    ((externalInsertion_unrelabel R).trans hext) hon' (cutReps_relabel_singleton hcut) μ hQ ε
-    (externalPoint_relabel R _ W.tgt W.sa W.sb hL)]
-  exact (disEndpoint_tree_unrelabel W radialDimReg (disTerm th ct R .F2 Q μ 1 hQ one_pos).kin rfl R (fun _ => none)
-    (fun _ => none) (fun _ => .inr (.inr ⟨rfl, rfl⟩)) htree L ε).trans hv
+  refine disOneLoop_cutCt_all sf ct f hR (W.dis.relabel σV σH) ((partonicTreeLegs_relabel (.quark f) σV σH).2 W.legs)
+    ((externalInsertion_unrelabel R).trans hext) hon' hG (cutReps_relabel_singleton hcut) μ hQ ε
+    (externalPoint_relabel R _ W.tgt W.sa W.sb hL)
+    (struckCt_relabel (disTerm th ct R sf Q μ 1 hQ one_pos).kin R hg huc (S _)) ?_
+  refine (disEndpoint_tree_unrelabel W radialDimReg (disTerm th ct R sf Q μ 1 hQ one_pos).kin rfl R
+    (resPair Γ c u) (resPair (Γ.relabel σV σH) (σH c) (σH u)) (fun h => ?_) htree L ε).trans hv
+  by_cases h1 : h = c
+  · exact .inl ⟨if_pos (congrArg σH h1), if_pos h1⟩
+  · have h1' : σH h ≠ σH c := fun e => h1 (σH.injective e)
+    by_cases h2 : h = u
+    · exact .inr (.inl ⟨(if_neg h1').trans (if_pos (congrArg σH h2)), (if_neg h1).trans (if_pos h2)⟩)
+    · exact .inr (.inr ⟨(if_neg h1').trans (if_neg fun e => h2 (σH.injective e)), (if_neg h1).trans (if_neg h2)⟩)
 
 /-- **[P4.h13.y32]** The same for a cut-line counterterm: half the endpoint value of the residue term. -/
 theorem disOneLoop_cutLine_relabel {th : QCDTheory} (ct : CounterTerms th.nf) {f : Fin th.nf} {Γ : CutGraph th.nf}
@@ -334,24 +376,8 @@ theorem disOneLoop_cutLine_relabel {th : QCDTheory} (ct : CounterTerms th.nf) {f
         (resPair Γ c u)) L ε = partonicTreeDelta Γ v)
     (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
     disOneLoop th radialDimReg ct (.quark f) (Γ.relabel σV σH) .F2 Q μ ε =
-      partonicTreeDelta (Γ.relabel σV σH) (1 / 2 * v) := by
-  obtain ⟨R, hR⟩ := exists_routing_relabel W.dis.wf W.pos W.src (Canon.hasCutWilson_eq_false_of_isDIS W.dis.1) σV σH
-  obtain ⟨L, hL, hext, hon, htree, hv⟩ := E R.unrelabel
-  have hon' : ∀ t : Term (Γ.relabel σV σH), t.route = R → onShellInsertion t = true := by
-    rintro t rfl
-    exact (onShellInsertion_unrelabel_term t).trans (hon _ rfl)
-  refine disOneLoop_cutCt ct f hR (W.dis.relabel σV σH) ((partonicTreeLegs_relabel (.quark f) σV σH).2 W.legs)
-    ((externalInsertion_unrelabel R).trans hext) hon' hG (cutReps_relabel_singleton hcut) μ hQ ε
-    (externalPoint_relabel R _ W.tgt W.sa W.sb hL)
-    (struckCt_relabel (disTerm th ct R .F2 Q μ 1 hQ one_pos).kin R hg huc (S _)) ?_
-  refine (disEndpoint_tree_unrelabel W radialDimReg (disTerm th ct R .F2 Q μ 1 hQ one_pos).kin rfl R
-    (resPair Γ c u) (resPair (Γ.relabel σV σH) (σH c) (σH u)) (fun h => ?_) htree L ε).trans hv
-  by_cases h1 : h = c
-  · exact .inl ⟨if_pos (congrArg σH h1), if_pos h1⟩
-  · have h1' : σH h ≠ σH c := fun e => h1 (σH.injective e)
-    by_cases h2 : h = u
-    · exact .inr (.inl ⟨(if_neg h1').trans (if_pos (congrArg σH h2)), (if_neg h1).trans (if_pos h2)⟩)
-    · exact .inr (.inr ⟨(if_neg h1').trans (if_neg fun e => h2 (σH.injective e)), (if_neg h1).trans (if_neg h2)⟩)
+      partonicTreeDelta (Γ.relabel σV σH) (1 / 2 * v) :=
+  disOneLoop_cutLine_relabel_all .F2 ct hG hg W hcut huc μ hQ ε S E σV σH
 
 /-! ### The four graphs -/
 
@@ -417,20 +443,49 @@ theorem line_ctCut (f : Fin nf) : LineGraph (ctCutLeft f) f 0 1 [2, 6, 4] ∧ Li
           simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
             findField, List.finRange_succ, List.find?, List.filter, hk] }
 
+/-- **[P4.h13.y35.all]** Every labelling of the two `ctCurrent` graphs has the value `ct(ctCurrent f 1) ×` Born. -/
+theorem disOneLoop_ctCurrent_relabel_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q : ℝ} (μ : ℝ)
+    (hQ : 0 < Q) {ε : ℂ} (h1 : ‖ε‖ < 1) {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ labellings (ctCurrentLeft f) ∨ Γ ∈ labellings (ctCurrentRight f)) :
+    disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε =
+      partonicTreeDelta Γ (bornFactor sf * (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2)) := by
+  rcases hΓ with hΓ | hΓ <;> obtain ⟨σV, σH, rfl⟩ := exists_relabel_of_mem hΓ
+  · refine disOneLoop_line_relabel_all sf ct (line_ctCurrent f).1 (e := 2)
+      (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]) μ hQ ε (fun R => ?_) σV σH
+    obtain ⟨L, hL, -, -, hext, hon, htree, hv⟩ := endpoint_ctCurrentLeft_all th ct f μ hQ h1 sf R
+    exact ⟨L, hL, hext, hon, htree, hv⟩
+  · refine disOneLoop_line_relabel_all sf ct (line_ctCurrent f).2 (e := 2)
+      (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]) μ hQ ε (fun R => ?_) σV σH
+    obtain ⟨L, hL, -, -, hext, hon, htree, hv⟩ := endpoint_ctCurrentRight_all th ct f μ hQ h1 sf R
+    exact ⟨L, hL, hext, hon, htree, hv⟩
+
 /-- **[P4.h13.y35]** Every labelling of the two `ctCurrent` graphs has the value `ct(ctCurrent f 1) ×` Born. -/
 theorem disOneLoop_ctCurrent_relabel (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q : ℝ} (μ : ℝ)
     (hQ : 0 < Q) {ε : ℂ} (h1 : ‖ε‖ < 1) {Γ : CutGraph th.nf}
     (hΓ : Γ ∈ labellings (ctCurrentLeft f) ∨ Γ ∈ labellings (ctCurrentRight f)) :
     disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε =
       partonicTreeDelta Γ (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2) := by
+  simpa only [bornFactor_F2, one_mul] using disOneLoop_ctCurrent_relabel_all .F2 th ct f μ hQ h1 hΓ
+
+/-- **[P4.h13.y36.all]** Every labelling of the two cut-line `ctQuark` graphs has the value `−½ ct(ctQuark f 1) ×` Born. -/
+theorem disOneLoop_ctCut_relabel_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) (hG : th.gaugeParam = 1)
+    {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h1 : ‖ε‖ < 1) {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ labellings (ctCutLeft f) ∨ Γ ∈ labellings (ctCutRightG f)) :
+    disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε =
+      partonicTreeDelta Γ (1 / 2 * (bornFactor sf * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2))) := by
   rcases hΓ with hΓ | hΓ <;> obtain ⟨σV, σH, rfl⟩ := exists_relabel_of_mem hΓ
-  · refine disOneLoop_line_relabel ct (line_ctCurrent f).1 (e := 2)
-      (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]) μ hQ ε (fun R => ?_) σV σH
-    obtain ⟨L, hL, -, -, hext, hon, htree, hv⟩ := endpoint_ctCurrentLeft th ct f μ hQ h1 R
+  · refine disOneLoop_cutLine_relabel_all sf ct hG (by simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower])
+      (line_ctCut f).1 (e := 6) (c := 6) (u := 2)
+      (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]) (by simp) μ hQ ε
+      (fun t => struckCt_ctCutLeft f t) (fun R => ?_) σV σH
+    obtain ⟨L, hL, -, -, hext, hon, htree, hv⟩ := endpoint_ctCutLeft_all th ct f μ hQ h1 sf R
     exact ⟨L, hL, hext, hon, htree, hv⟩
-  · refine disOneLoop_line_relabel ct (line_ctCurrent f).2 (e := 2)
-      (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]) μ hQ ε (fun R => ?_) σV σH
-    obtain ⟨L, hL, -, -, hext, hon, htree, hv⟩ := endpoint_ctCurrentRight th ct f μ hQ h1 R
+  · refine disOneLoop_cutLine_relabel_all sf ct hG (by simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower])
+      (line_ctCut f).2 (e := 2) (c := 2) (u := 6)
+      (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]) (by simp) μ hQ ε
+      (fun t => struckCt_ctCutRightG f t (coeff_two_six_ctCutRightG th f t.route).1 (coeff_two_six_ctCutRightG th f t.route).2)
+      (fun R => ?_) σV σH
+    obtain ⟨L, hL, -, -, hext, hon, htree, hv⟩ := endpoint_ctCutRight_all th ct f μ hQ h1 sf R
     exact ⟨L, hL, hext, hon, htree, hv⟩
 
 /-- **[P4.h13.y36]** Every labelling of the two cut-line `ctQuark` graphs has the value `−½ ct(ctQuark f 1) ×` Born. -/
@@ -439,19 +494,6 @@ theorem disOneLoop_ctCut_relabel (th : QCDTheory) (ct : CounterTerms th.nf) (f :
     (hΓ : Γ ∈ labellings (ctCutLeft f) ∨ Γ ∈ labellings (ctCutRightG f)) :
     disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε =
       partonicTreeDelta Γ (1 / 2 * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2)) := by
-  rcases hΓ with hΓ | hΓ <;> obtain ⟨σV, σH, rfl⟩ := exists_relabel_of_mem hΓ
-  · refine disOneLoop_cutLine_relabel ct hG (by simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower])
-      (line_ctCut f).1 (e := 6) (c := 6) (u := 2)
-      (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]) (by simp) μ hQ ε
-      (fun t => struckCt_ctCutLeft f t) (fun R => ?_) σV σH
-    obtain ⟨L, hL, -, -, hext, hon, htree, hv⟩ := endpoint_ctCutLeft th ct f μ hQ h1 R
-    exact ⟨L, hL, hext, hon, htree, hv⟩
-  · refine disOneLoop_cutLine_relabel ct hG (by simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower])
-      (line_ctCut f).2 (e := 2) (c := 2) (u := 6)
-      (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]) (by simp) μ hQ ε
-      (fun t => struckCt_ctCutRightG f t (coeff_two_six_ctCutRightG th f t.route).1 (coeff_two_six_ctCutRightG th f t.route).2)
-      (fun R => ?_) σV σH
-    obtain ⟨L, hL, -, -, hext, hon, htree, hv⟩ := endpoint_ctCutRight th ct f μ hQ h1 R
-    exact ⟨L, hL, hext, hon, htree, hv⟩
+  simpa only [bornFactor_F2, one_mul] using disOneLoop_ctCut_relabel_all .F2 th ct f hG μ hQ h1 hΓ
 
 end DISFact.HardKernelReal

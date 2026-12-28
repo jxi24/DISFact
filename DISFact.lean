@@ -275,6 +275,10 @@ import DISFact.Assembly.HardKernelF1Value
 import DISFact.Assembly.HardKernelCt
 import DISFact.Assembly.HardKernelCtRelabel
 import DISFact.Assembly.HardKernelDelta
+import DISFact.Assembly.HardKernelTreeWeight
+import DISFact.Assembly.HardKernelConv
+import DISFact.Assembly.HardKernelCoeff
+import DISFact.Assembly.HardKernelCoeffOne
 import DISFact.Assembly.HardKernelRelabel
 import DISFact.Assembly.HardKernelRelabelValue
 import DISFact.Assembly.HardKernelTwoCut
