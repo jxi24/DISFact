@@ -29,6 +29,7 @@ How the argument is wired in Lean (review of 2026-12-06):
     [P3.A] (`Subtraction/RemainderAbstract.lean`) is a separate version, not on this path (#87).
 * [P5.S.1], [P5.S.2] (`Assembly/MatchingSplit.lean`) state the matching part ([P4]) and the
   power-counting part (H4, H5) of [P5.1a] as separate theorems. The main theorems do not use them.
+* [P5.S.5] (`Assembly/GraphRemainder.lean`) is [P5.1] with H4 and H5 replaced by [P5.S.d2].
 * P2 (the subtraction recursion `C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)`, Collins §10.1.4, (10.3) and
   (10.4)) enters only
   through the definitions `subtractionTerm` [P2.d1] and `remainder` [P2.d3]; its theorems

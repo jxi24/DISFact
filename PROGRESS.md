@@ -8,7 +8,7 @@ exactly 27 lines; keep it so.
 Status legend: **def** = definition, no `sorry`; **TODO-def** = definition with a `sorry` body
 (none left; the tag TODO-def on G.34–G.36, GE.14, GE.15 means partial scope); **sorry** = stated, proof TODO;
 **proved** = no `sorry` in the proof. A **proved** row can still depend on `sorryAx` through a
-`sorry` lemma it uses: W.1 `ct_ctCurrent_eq_ctQuark` (through W.1b), P5.S.1, P5.1a and P5.1
+`sorry` lemma it uses: W.1 `ct_ctCurrent_eq_ctQuark` (through W.1b), P5.S.1, P5.S.4–P5.S.6, P5.1a and P5.1
 `dis_factorization_oneLoop` (through P4 at k = 2) are proved only conditionally.
 
 Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (k ≤ 2, Feynman gauge; orders in
@@ -626,6 +626,21 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.g0.c | `DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0.d | `DISFact.pdfGraphValue_gluon_zero_eq_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0 | `DISFact.MSbarScheme.pdfBare_zero_gluon` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved | The tree-level gluon PDF vanishes |
+| P5.S.h1 | `DISFact.CtGraphs.isBigO_bornSub_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The subtracted Born value at `ε = 0` is power suppressed |
+| P5.S.h2 | `DISFact.CtGraphs.isBigO_bornRest_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The rest `r⁻¹ F2 − F1` is power suppressed |
+| P5.S.h3 | `DISFact.CtGraphs.isBigO_bornSubSlope_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The `ε`-slope of the subtracted Born value is power suppressed |
+| P5.S.h4 | `DISFact.CtGraphs.remainderValueDExt_of_isEmpty` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved |  |
+| P5.S.h5 | `DISFact.CtGraphs.evalD_catEarsFGCut1_F1` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The dim-reg `F1` value of tree cut 1 of the cat's ears |
+| P5.S.h6 | `DISFact.CtGraphs.evalD_catEarsFG_cut_swap` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved |  |
+| P5.S.h7 | `DISFact.CtGraphs.tendsto_two_div_dim_sub_two_mul` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved |  |
+| P5.S.h8 | `DISFact.CtGraphs.isBigO_catEarsTreeValueFG_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The `F1` cat's-ears tree value is power suppressed |
+| P5.S.h9 | `DISFact.CtGraphs.isBigO_sum_catEarsTreeValueFG_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved |  |
+| P5.S.h10 | `DISFact.CtGraphs.tendsto_class_of_pole` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | Pole plus counterterm of a class of graphs |
+| P5.S.h11 | `DISFact.tendsto_sum_disGraphs_remainderUVValueD_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The UV values summed over all graphs tend to a power-suppressed limit |
+| P5.S.h12 | `DISFact.summedRemainderSuppressed_of_graphRemainderSuppressed` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The bound per forward graph gives the bound for the sum over graphs |
+| P5.S.4 | `DISFact.summedRemainderSuppressed_of_factorization` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | Converse of [P5.S.1] |
+| P5.S.5 | `DISFact.dis_factorization_oneLoop_of_graphRemainder` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | One-loop factorization from power counting per forward graph |
+| P5.S.6 | `DISFact.dis_factorization_oneLoop_of_H4_H5` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The statement of [P5.1] from [P5.S.5] and [P5.S.3] |
 | P4.h13.d1 | `DISFact.GE.findField_eq_of_count` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
 | P4.h13.d2 | `DISFact.GE.count_quark_le_one` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
 | P4.h13.d3 | `DISFact.GE.nextQuark_rev` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved | One step of the reversed flow |
