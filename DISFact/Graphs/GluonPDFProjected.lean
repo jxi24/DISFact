@@ -17,11 +17,13 @@ noncomputable def readVertex (t : Term Γ) (g : ℝ) (H : HardSplit Γ)
     (cubicRead (Γ := Γ) u (fun h => cvec (t.vertexMom h H.loops)))).getD 0
 
 /-- **[G.38]** Lookup supplies the correct simultaneous ordering of
-polarizations, colors and routed outgoing momenta. -/
+polarizations, colors and routed outgoing momenta. Old → new: with the factor `−1` of
+[N.R3] right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem readVertex_eq (ok : Γ.IsGluonPDF) (t : Term Γ) (g : ℝ) (H : HardSplit Γ)
     (σ : Fin Γ.g.nH → Adj) (x y z : Fin 4 → ℂ) :
     r.readVertex t g H σ x y z =
-      ggg DiracModel4.g g 1 (fun i => σ (r.slot i)) ![x,y,z] (r.momenta t H) := by
+      (if Γ.side (Γ.g.vtx r.i) then 1 else -1 : ℂ) *
+        ggg DiracModel4.g g 1 (fun i => σ (r.slot i)) ![x,y,z] (r.momenta t H) := by
   have sym (a b) : DiracModel4.g a b = DiracModel4.g b a := by
     simp [DiracModel4.g]
     ring
@@ -82,10 +84,12 @@ theorem projected_cut (t : Term Γ) (g : ℝ) (j e : LC) (H : HardSplit Γ)
   simp [metricLine, ordinary_terms t H η r.s.c cut left right, projected]
 
 /-- **[G.38]** The target projection selects precisely the routed real
-vertex for either position of the contact, before summing colors. -/
+vertex for either position of the contact, before summing colors. Old → new: with the factor `−1` of
+[N.R3] right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem projected_eq (ok : Γ.IsGluonPDF) (t : Term Γ) (g : ℝ) (j e : LC)
     (H : HardSplit Γ) (σ : Fin Γ.g.nH → Adj) :
-    r.projected t g j e H σ 0 1 0 1 = r.vertex g σ j e (r.momenta t H) := by
+    r.projected t g j e H σ 0 1 0 1 =
+      (if Γ.side (Γ.g.vtx r.i) then 1 else -1 : ℂ) * r.vertex g σ j e (r.momenta t H) := by
   have cut : r.s.openCut g σ 0 1 1 0 =
       -((g : ℂ) * SU3.su3.structConst (σ r.s.a) (σ r.s.b) (σ r.s.c)) := by
     unfold ContactSlots.openCut
@@ -100,6 +104,35 @@ theorem projected_eq (ok : Γ.IsGluonPDF) (t : Term Γ) (g : ℝ) (j e : LC)
     simp [ContactSlots.openCut, GluonPDF.contact]
   simp only [projected, zero_smul, one_smul, zero_add, cut, zero, zero_mul, sub_zero,
     neg_mul, neg_neg, derivative, r.readVertex_eq ok, vertex]
+  ring
+
+/-- **[G.38]** The projected density contraction is the routed real numerator with the sign of the
+cubic vertex right of the cut (B148 (A)). -/
+theorem projected_density (ok : Γ.IsGluonPDF) (t : Term Γ) (g : ℝ) (j e : LC)
+    (H : HardSplit Γ) (d : ℂ) (fallback : GEnd → ℂ) :
+    graphWeight Γ * (∑ σ ∈ adjointAssignments Γ,
+      contractTerms (densityVectors fallback (r.projected t g j e H σ))
+        (r.projected t g j e H σ) (gluonDensity d (σ r.s.b) (σ r.ext))) =
+      (if Γ.side (Γ.g.vtx r.i) then 1 else -1 : ℂ) * r.factor t g j e H d := by
+  unfold factor
+  rw [mul_left_comm (if Γ.side (Γ.g.vtx r.i) then (1 : ℂ) else -1)]
+  apply congrArg (fun z : ℂ => graphWeight Γ * z)
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [density_component, r.projected_eq ok, mul_ite, mul_zero]
+  exact if_congr Iff.rfl (mul_left_comm _ _ _) rfl
+
+/-- **[G.38]** The uncut line at `ξ = 1` turns any cut-side numerator into the real kernel. -/
+theorem line_kernel (t : Term Γ) (F : HardSplit Γ → ℂ → ℂ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (other : GEnd → GEnd → ℂ) (gauge : t.kin.gaugeParam = 1)
+    (left : t.gnum r.i = .feynman) (right : t.gnum (Γ.g.pair r.i) = .feynman) :
+    metricLine t H η r.i other (Chain.sideConj (Γ.side (Γ.g.vtx r.i)) (-Complex.I) * F H d) =
+      realThreeKernel t r.i F H η d := by
+  have uncut : Canon.isCut Γ r.i = false := by
+    cases h : Canon.isCut Γ r.i
+    · rfl
+    · exact (r.internal (by simpa [Canon.isCut, CutGraph.IsCut, and_assoc] using h)).elim
+  simp [metricLine, gluonTermsD, uncut, left, right, gauge, realThreeKernel, cubic_phase]
 
 /-- **[G.38]** Real integral with the target tensor built from the
 contact, derivative and cubic rule, with no transverse matching premise. -/
@@ -119,8 +152,18 @@ theorem projected_zero (ok : Γ.IsGluonPDF) (t : Term Γ)
       metricLine t H η r.i (other H η d) (Chain.sideConj (Γ.side (Γ.g.vtx r.i)) (-Complex.I) *
         (graphWeight Γ * ∑ σ ∈ adjointAssignments Γ,
           contractTerms (densityVectors fallback (r.projected t g j e H σ))
-            (r.projected t g j e H σ) (gluonDensity d (σ r.s.b) (σ r.ext))))) z ε = 0 :=
-  r.weighted_zero t g j e hj he L c hv hl hq l k pin z ε gauge left right
-    (r.projected t g j e) fallback other (fun H σ _ => r.projected_eq ok t g j e H σ)
+            (r.projected t g j e H σ) (gluonDensity d (σ r.s.b) (σ r.ext))))) z ε = 0 := by
+  have hL := pdfExternalPoint_collinear t.route t.kin.q hq l k L pin
+  intro h w
+  have eq := realThree_zero t r.i
+    (fun H D => (if Γ.side (Γ.g.vtx r.i) then 1 else -1 : ℂ) * r.factor t g j e H D)
+    L c w h z ε (hl _) hq hL (pdfPropMom_minus_zero t L h (hl h) hq hL)
+    (fun lp m ρ D => congrArg _ (r.factor_fixed t g j e hj he L c hv hl hq hL lp m ρ D))
+  refine Eq.trans (congrArg (fun f => pdfReal radialDimReg t L c w h f z ε) ?_) eq
+  funext H η d
+  rw [r.projected_density ok]
+  exact r.line_kernel t
+    (fun H D => (if Γ.side (Γ.g.vtx r.i) then 1 else -1 : ℂ) * r.factor t g j e H D)
+    H η d (other H η d) gauge left right
 
 end DISFact.GluonPDF.RealThreePorts

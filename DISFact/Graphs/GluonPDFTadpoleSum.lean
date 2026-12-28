@@ -34,7 +34,8 @@ theorem cubicFactor.of_bosonRule (B : LinearMap.BilinForm ℂ V) (g : ℝ)
     cubicFactor B g Γ u (graphWeight Γ * ∑ τ ∈ adjointAssignments Γ, weight τ *
       (bosonRule B g 1 (Γ.side u) (Γ.g.kind u) (cubicRead (Γ := Γ) u τ)
         (cubicRead (Γ := Γ) u (pol τ)) (cubicRead (Γ := Γ) u (mom τ))).getD 0) := by
-  refine ⟨weight, fun τ i => cubicRead (Γ := Γ) u (pol τ) i,
+  refine ⟨fun τ => weight τ * (if Γ.side u then 1 else -1 : ℂ),
+    fun τ i => cubicRead (Γ := Γ) u (pol τ) i,
     fun τ i => cubicRead (Γ := Γ) u (mom τ) i, ?_⟩
   intro slot lookup
   apply congrArg (graphWeight Γ * ·)
@@ -44,6 +45,7 @@ theorem cubicFactor.of_bosonRule (B : LinearMap.BilinForm ℂ V) (g : ℝ)
     simp [cubicRead, lookup i]
   rw [hu]
   simp only [bosonRule, Option.getD, read]
+  exact (mul_assoc _ _ _).symm
 
 /-- **[G.38]** Successful slot lookup makes the factorization condition
 nonvacuous at a cubic self-loop. -/

@@ -25,13 +25,15 @@ theorem bosonColor_ggg_ne_zero {nf : ℕ} :
     exact one_ne_zero⟩
 
 /-- **[GE.15.g3]** The four-dimensional `ggg` rule [N.R3] is the colour part [N.R3c] times the
-Lorentz part `GC_10 · VVV1` of [GE.E24g2], on both sides of the cut. -/
+Lorentz part `± GC_10 · VVV1` of [GE.E24g2], on both sides of the cut; old → new: `−` right of the
+cut (B148 (A), project lead 2026-12-27). -/
 theorem bosonRule_ggg_eq_color_mul {V : Type*} [AddCommGroup V] [Module ℂ V]
     (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (left : Bool) {nf : ℕ}
     (a : ℕ → Adj) (x p : ℕ → V) :
     bosonRule g G ee left (VertexKind.ggg (nf := nf)) a x p =
       (bosonColor (VertexKind.ggg (nf := nf))).map fun c =>
-        c a * (GC_10 G ee * VVV1 g (fun i => x i) (fun i => p i)) := by
+        c a * ((if left then 1 else -1 : ℂ) * GC_10 G ee *
+          VVV1 g (fun i => x i) (fun i => p i)) := by
   rw [bosonRule_ggg]
   simp only [bosonColor, Option.map_some, Option.some.injEq]
   ring
