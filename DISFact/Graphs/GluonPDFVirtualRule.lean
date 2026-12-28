@@ -16,11 +16,13 @@ noncomputable def readVertex (t : Term Γ) (g : ℝ) (H : HardSplit Γ)
     (cubicRead (Γ := Γ) r.u (fun h => cvec (t.vertexMom h H.loops)))).getD 0
 
 /-- **[G.38]** The paired colors and outgoing momenta of the sorted
-rule agree with the order in the virtual contact numerator. -/
+rule agree with the order in the virtual contact numerator. Old → new: with the factor `−1` of
+[N.R3] right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem readVertex_eq (ok : Γ.IsGluonPDF) (t : Term Γ) (g : ℝ) (H : HardSplit Γ)
     (σ : Fin Γ.g.nH → Adj) (hs : σ ∈ adjointAssignments Γ) (x y z : Fin 4 → ℂ) :
     r.readVertex t g H σ x y z =
-      ggg DiracModel4.g g 1 ![σ r.s.b, σ r.s.c, σ r.ext] ![x,y,z] (r.routed t H) := by
+      (if Γ.side r.u then 1 else -1 : ℂ) *
+        ggg DiracModel4.g g 1 ![σ r.s.b, σ r.s.c, σ r.ext] ![x,y,z] (r.routed t H) := by
   have sym (a b) : DiracModel4.g a b = DiracModel4.g b a := by
     simp [DiracModel4.g]
     ring
@@ -58,16 +60,34 @@ noncomputable def contracted (t : Term Γ) (g : ℝ) (j e : LC)
        GluonPDF.contact g (σ r.s.a) (σ r.s.b) (σ r.s.c) 0 1 1 0 *
           r.readVertex t g H σ (cvec j) (cvec wilsonDir) (cvec e))
 
+/-- **[G.38]** The sign of [N.R3] right of the cut is real, so it passes the conjugation. -/
+theorem sideConj_sign (l s : Bool) (z : ℂ) :
+    Chain.sideConj l ((if s then 1 else -1 : ℂ) * z) =
+      (if s then 1 else -1 : ℂ) * Chain.sideConj l z := by
+  cases l <;> cases s <;> simp [Chain.sideConj]
+
+/-- **[G.38]** The same for a weighted sum of two terms with the sign on one factor of each. -/
+theorem sideConj_sign_sum (l s : Bool) (w a b x y z : ℂ) (h : a * x + b * y = z) :
+    w * Chain.sideConj l (a * ((if s then 1 else -1 : ℂ) * x) +
+      b * ((if s then 1 else -1 : ℂ) * y)) =
+      (if s then 1 else -1 : ℂ) * w * Chain.sideConj l z := by
+  rw [mul_left_comm a, mul_left_comm b, ← mul_add, h, sideConj_sign]
+  ring
+
 /-- **[G.38]** Match the ordered contraction before taking any limit
-or moving a finite sum through the regulator. -/
+or moving a finite sum through the regulator. Old → new: the external weight carries the factor `−1`
+of [N.R3] when the cubic vertex is right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem contracted_eq (ok : Γ.IsGluonPDF) (t : Term Γ) (g : ℝ) (j e : LC)
     (weight : (Fin Γ.g.nH → Adj) → ℂ → ℂ) :
-    r.contracted t g j e weight = r.labelled t g j e weight := by
+    r.contracted t g j e weight =
+      r.labelled t g j e (fun σ D => (if Γ.side r.u then 1 else -1 : ℂ) * weight σ D) := by
   funext H D
   unfold contracted labelled
   apply congrArg (fun z : ℂ => graphWeight Γ * z)
   refine Finset.sum_congr rfl fun σ hs => ?_
   rw [r.readVertex_eq ok t g H σ hs, r.readVertex_eq ok t g H σ hs]
+  beta_reduce
+  refine sideConj_sign_sum _ _ _ _ _ _ _ _ ?_
   simp [GluonPDF.contact, threeContact, mul_add, sub_eq_add_neg]
 
 /-- **[G.38]** The virtual integral vanishes with the generated
@@ -86,6 +106,6 @@ theorem contracted_zero (ok : Γ.IsGluonPDF) (t : Term Γ) (g : ℝ) (j e : LC)
       metricLine t H η r.s.b (outer H η D) (metricLine t H η r.s.c (inner H η D)
         (r.contracted t g j e weight H D))) ε = 0 := by
   rw [r.contracted_eq ok]
-  exact r.labelled_zero t g j e weight hj he L c ε hv hl hq l k pin outer inner gauge ordinary
+  exact r.labelled_zero t g j e _ hj he L c ε hv hl hq l k pin outer inner gauge ordinary
 
 end DISFact.GluonPDF.VirtualThree

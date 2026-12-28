@@ -39,20 +39,23 @@ noncomputable def RealThreePorts.traced (r : RealThreePorts Γ) (t : Term Γ)
       r.projected t g j e H σ 0 1 0 1
 
 /-- **[G.38]** The trace multiplies the one-component numerator once.
-This identity is valid at all dimensions, including D = 2. -/
+This identity is valid at all dimensions, including D = 2. Old → new: with the factor `−1` of
+[N.R3] right of the cut (B148 (A), project lead 2026-12-27). -/
 theorem RealThreePorts.traced_eq (r : RealThreePorts Γ) (ok : Γ.IsGluonPDF)
     (t : Term Γ) (g : ℝ) (j e : LC) (other : GEnd → GEnd → ℂ)
     (H : HardSplit Γ) (D : ℂ) :
-    r.traced t g j e other H D = transverseTrace D * r.factor t g j e H D := by
+    r.traced t g j e other H D = transverseTrace D *
+      ((if Γ.side (Γ.g.vtx r.i) then 1 else -1 : ℂ) * r.factor t g j e H D) := by
   classical
   unfold traced factor
-  rw [mul_left_comm (transverseTrace D)]
+  rw [mul_left_comm (if Γ.side (Γ.g.vtx r.i) then (1 : ℂ) else -1),
+    mul_left_comm (transverseTrace D)]
   apply congrArg (fun z : ℂ => graphWeight Γ * z)
-  rw [Finset.mul_sum]
+  rw [Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun σ hs => ?_
   obtain ⟨pair, _⟩ := (Finset.mem_filter.mp hs).2
   rw [pair, pair, densityTrace_eq, r.projected_eq ok]
-  split <;> ring
+  split_ifs <;> ring
 
 /-- **[G.38]** The target trace and the measurement Jacobian are
 included in the real integral. The trace depends on D alone. -/
