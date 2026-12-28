@@ -267,6 +267,9 @@ import DISFact.Assembly.HardKernelRealNum
 import DISFact.Assembly.HardKernelRealRoute
 import DISFact.Assembly.HardKernelRealValue
 import DISFact.Assembly.HardKernelRealPair
+import DISFact.Assembly.HolderPairing
+import DISFact.Assembly.HardKernelF1
+import DISFact.Assembly.HardKernelF1Value
 import DISFact.Assembly.HardKernelCt
 import DISFact.Assembly.HardKernelCtRelabel
 import DISFact.Assembly.HardKernelDelta
