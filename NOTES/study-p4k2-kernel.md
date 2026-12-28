@@ -112,12 +112,17 @@ Majorant: `‖L_ε‖ ≤ M (z(1−z))^{−s}` for `‖ε‖ ≤ s ≤ ½`, inte
 **But** all of [P4.h13.v–z] is proved for `.F2` only. Prove [P4.h14.e0] first: `disOneLoop … .F1 = ½ disOneLoop … .F2 − ⟨0-part⟩`, from `photonSplit` and linearity of `disTwoBody` in `(a, b)`; then the `.momenta` trace vanishes for every graph except the ladder.
 **Gluon.** `coeff ren 1 i .gluon` is a nonzero function (fusion), but [P4] pairs it with `pdf ren T 0 .gluon`. That is `0` in the present evaluator: gluon-operator terms have value 0 ([GE.15] docstring). Needed: `pdfBare T 0 .gluon = 0` (as `pdfPreIntegrandD_eq_zero_of_gluonic`, `OrderOnePdf.lean:21`) and `conv C 0 x = 0`. `C⁰_g = 0` [L] removes the gluon PDF at k = 2, and the region side is 0 by scope (`evalD_gluonTarget` [L]). No gluon kernel is needed. This makes the gluon channel vacuous (B94 item 7); the paper should say so.
 **Antiquarks.** `disOneLoop (.antiquark f)` on the reversed graphs is the reversed trace [P]. No Lean lemma. A reversal lemma `disOneLoop (.antiquark f) Γᵃ = disOneLoop (.quark f) Γ` would save repeating h13; otherwise the classification is done twice. The scripts cover quarks only.
+**Antiquarks, status 2026-12-28 (#268).** Proved in Lean for every order-two DIS graph, `F₁` and `F₂`, Feynman gauge (`HardKernelAnti*.lean`): `GE.disOneLoop_rev`, `partonicDISOrderTwo_antiquark`, `eventually_pair_antiquarkKernel`. `Γ.rev` has dual fields and the same pairing; no extra sign.
+Numerics: `scripts/antiquark_reversal.py` (7 s; integrands and their data, not the integrals). The region side for antiquarks is not covered.
 **[P4.h14.f] `coeff` against Hölder `f` (missing so far).** [A.1f] tests smooth `φ` only; `f⁰` is Hölder. For regular `C, C'` with the same smooth pairings: `C.plus + C.reg = C'.plus + C'.reg` a.e. on `(0,1)`, `conv C 1 x = conv C' 1 x`, and
 `conv C f x = f(x) conv C 1 x + ∫_x^1 (plus + reg)(z)(f(x/z) − f(x))/z dz`.
 So `conv C f = conv C' f` whenever the last integral converges absolutely for one of them; it does for the textbook kernel. [S2] part 4: both sides −1.7530026 (Hölder ½); without the first term −6.75. This avoids the generic pairing refuted by #85.
 
 **Status 2026-12-27.** In Lean: `K₁` and its limit (`HardKernelF1.lean`, `hardKernel i`, `hardLimit i`), the four real-emission graphs for `F₁` (`HardKernelF1Value.lean`,
-[P4.h14.e0]), [P4.h14.f] (`HolderPairing.lean`, `conv_chooseCoeff_eq`; tree PDF: `conv_chooseCoeff_hardLimit_treePdf`). Open for `F₁`: the sum over labellings, the one-cut graphs (ratio ½), the region side.
+[P4.h14.e0]), [P4.h14.f] (`HolderPairing.lean`, `conv_chooseCoeff_eq`; tree PDF: `conv_chooseCoeff_hardLimit_treePdf`).
+**Status 2026-12-28.** Quark target complete for `F₁` and `F₂`: the order-two partonic sum for all `0 < ‖ε‖ < 1` (`partonicDISOrderTwo_parts`, `HardKernelCoeffOne.lean`)
+and [P4.h14.g] (`isCoeffLimit_coeff_one`, `conv_coeff_one_treePdf_scales`). The one-cut lemmas `*_all` take `i : StructFn`; the factor ½ is `bornFactor`.
+The subtraction (`eventually_coeffEpsPairing_one`) also covers an antiquark target. Open: the graph values for an antiquark target (#268), the region side of `F₁`.
 
 ## 6. [P4.h15], [P4.h16]
 **[P4.h15]** (with fix (A)): for `Q > 0`, `∀ᶠ ε in 𝓝[≠] 0`,
