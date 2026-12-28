@@ -119,7 +119,10 @@ Numerics: `scripts/antiquark_reversal.py` (7 s; integrands and their data, not t
 So `conv C f = conv C' f` whenever the last integral converges absolutely for one of them; it does for the textbook kernel. [S2] part 4: both sides −1.7530026 (Hölder ½); without the first term −6.75. This avoids the generic pairing refuted by #85.
 
 **Status 2026-12-27.** In Lean: `K₁` and its limit (`HardKernelF1.lean`, `hardKernel i`, `hardLimit i`), the four real-emission graphs for `F₁` (`HardKernelF1Value.lean`,
-[P4.h14.e0]), [P4.h14.f] (`HolderPairing.lean`, `conv_chooseCoeff_eq`; tree PDF: `conv_chooseCoeff_hardLimit_treePdf`). Open for `F₁`: the sum over labellings, the one-cut graphs (ratio ½), the region side.
+[P4.h14.e0]), [P4.h14.f] (`HolderPairing.lean`, `conv_chooseCoeff_eq`; tree PDF: `conv_chooseCoeff_hardLimit_treePdf`).
+**Status 2026-12-28.** Quark target complete for `F₁` and `F₂`: the order-two partonic sum for all `0 < ‖ε‖ < 1` (`partonicDISOrderTwo_parts`, `HardKernelCoeffOne.lean`)
+and [P4.h14.g] (`isCoeffLimit_coeff_one`, `conv_coeff_one_treePdf_scales`). The one-cut lemmas `*_all` take `i : StructFn`; the factor ½ is `bornFactor`.
+The subtraction (`eventually_coeffEpsPairing_one`) also covers an antiquark target. Open: the graph values for an antiquark target (#268), the region side of `F₁`.
 
 ## 6. [P4.h15], [P4.h16]
 **[P4.h15]** (with fix (A)): for `Q > 0`, `∀ᶠ ε in 𝓝[≠] 0`,

@@ -117,6 +117,14 @@ On the PDF side `p⁻` is inside `minusValue` with `l⁻`: Fubini in `(p⁻, l�
 
 Sizes: a2 1–2 runs, a3 2 runs, relabelling invariance of the three terms and of the four PDF graphs 1–2 runs (models [P4.h11.c1], [P4.h11.c2]). a2 and a3 are parallel after Lemma E.
 
+**Status (2026-12-28), quark flow unless noted.**
+
+- a1: `limCont_eq_of_tendsto_sub` (`WilsonOneLimit.lean`). Where both limits exist, `limCont_eq_of_tendsto` [P4.h13.reg.c.u.f] is enough; it is used for a2 and for the DIS side of a3.
+- a2: class sums, both sides of the cut: `sum_region_interference_left`, `_right` (`WilsonOneReal.lean`), from [P4.h13.reg.c.z]. Antiquark flow is open.
+- a3, DIS side: value of `{T,x}` on every labelling, both sides, both flows (`evalD_virLeft_relabel`, `evalD_virRight_relabel`), as the continued limit of one integral `virU` over `(y, k⁻, k_T)`.
+- a3, PDF side is open. Done: the pre-integrand of the two representatives (`WilsonOnePdfPre.lean`), the `l_T` integral with `k⁻` inside (`splitDR_integral_virKer`) and the endpoint integral (`integral_endpoint_virPhi`). `[GE.E29d]` needs no extra hypothesis: at `η > 0`, `Re ε < 0` the `l⁺` integrand is `O(y^{−1−Re ε})`.
+- The limit `η → 0⁺` of the vertex exists for `Re ε < 0`: `|μ|^{−Re ε}/|y ± iκη| ≤ C L (y + η)^{−Re ε − 1}`, `L` the size of `(k⁻, k_T)`. The split into an `η^a` part and a rest is not needed.
+
 ## 5. P4.h12.b: two target K gluons
 
 Tree shape, `limUnder` [GE.15d]. Target gluons use the projected slash [GE.E24m], so no `l⁻`, `l_T` appear. With `g₁` nearer to the current (operator), on the left:

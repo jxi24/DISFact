@@ -255,11 +255,11 @@ theorem disEndpoint_eq_zero {t : Term Γ} (hn : ∀ (H : HardSplit Γ) (η : ℝ
   · change oneParticleCut _ (_ * 0) = 0
     rw [mul_zero, hz]
 
-/-- **[P4.h13.y12]** A one-cut graph without an open chain and without `ctQuark` has the value `0`. -/
-theorem disOneLoop_oneCut_eq_zero {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
+/-- **[P4.h13.y12.all]** A one-cut graph without an open chain and without `ctQuark` has the value `0`. -/
+theorem disOneLoop_oneCut_eq_zero_all (sf : StructFn) {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
     (hc1 : (cutReps (Γ := Γ)).length = 1) (hk : ∀ v g n, Γ.g.kind v ≠ .ctQuark g n)
     (hchain : ∀ (k : Kin th.nf) (R : MomentumRouting Γ), openChain (Term.base k R) = none)
-    (Q μ : ℝ) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) : disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 := by
+    (Q μ : ℝ) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) : disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε = 0 := by
   classical
   obtain ⟨a, ha⟩ := List.length_eq_one_iff.1 hc1
   unfold disOneLoop
@@ -274,12 +274,19 @@ theorem disOneLoop_oneCut_eq_zero {th : QCDTheory} (ct : CounterTerms th.nf) (f 
         split
         · refine disEndpoint_eq_zero (fun H η d => ?_) _ h0 h1
           unfold quarkDISNumerator
-          have h := hchain (disTerm th ct R .F2 Q μ 1 hQ one_pos).kin R
-          change openChain (disTerm th ct R .F2 Q μ 1 hQ one_pos) = none at h
+          have h := hchain (disTerm th ct R sf Q μ 1 hQ one_pos).kin R
+          change openChain (disTerm th ct R sf Q μ 1 hQ one_pos) = none at h
           rw [h]
         · rfl
   · rfl
   · rfl
+
+/-- **[P4.h13.y12]** A one-cut graph without an open chain and without `ctQuark` has the value `0`. -/
+theorem disOneLoop_oneCut_eq_zero {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
+    (hc1 : (cutReps (Γ := Γ)).length = 1) (hk : ∀ v g n, Γ.g.kind v ≠ .ctQuark g n)
+    (hchain : ∀ (k : Kin th.nf) (R : MomentumRouting Γ), openChain (Term.base k R) = none)
+    (Q μ : ℝ) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) : disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 :=
+  disOneLoop_oneCut_eq_zero_all .F2 ct f hc1 hk hchain Q μ h0 h1
 
 /-- **[P4.h13.y13]** In the self-energy graphs the lines before and after the insertion have the same routing. -/
 theorem se_same {f : Fin nf} {s : Bool} (R : MomentumRouting (seG f s)) :
@@ -314,10 +321,10 @@ theorem onShellInsertion_se {f : Fin nf} (s : Bool) (k : Kin nf) (R : MomentumRo
     · simp [Canon.isCut]
     · simp [Term.base, e1, e2]
 
-/-- **[P4.h13.y15]** Every labelling of the self-energy graphs of the struck line has the value `0`. -/
-theorem disOneLoop_se {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) (s : Bool) {Γ : CutGraph th.nf}
+/-- **[P4.h13.y15.all]** Every labelling of the self-energy graphs of the struck line has the value `0`. -/
+theorem disOneLoop_se_all (sf : StructFn) {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) (s : Bool) {Γ : CutGraph th.nf}
     (hΓ : Γ ∈ labellings (seG f s)) (Q μ : ℝ) (ε : ℂ) :
-    disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 := by
+    disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε = 0 := by
   classical
   obtain ⟨σV, σH, rfl⟩ := exists_relabel_of_mem hΓ
   have hk : ∀ v g n, ((seG f s).relabel σV σH).g.kind v ≠ .ctQuark g n := by
@@ -332,13 +339,19 @@ theorem disOneLoop_se {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf)
   · rcases hR : routing ((seG f s).relabel σV σH) with _ | R
     · rfl
     · dsimp only
-      have h : onShellInsertion (disTerm th ct R .F2 Q μ 1 hQ one_pos) = true :=
-        (onShellInsertion_unrelabel (disTerm th ct R .F2 Q μ 1 hQ one_pos).kin R).trans
+      have h : onShellInsertion (disTerm th ct R sf Q μ 1 hQ one_pos) = true :=
+        (onShellInsertion_unrelabel (disTerm th ct R sf Q μ 1 hQ one_pos).kin R).trans
           (onShellInsertion_se s _ R.unrelabel)
       rw [if_pos (by rw [h, Bool.or_true])]
       exact disCutCt_eq_zero hk _ _ _ _
   · rfl
   · rfl
+
+/-- **[P4.h13.y15]** Every labelling of the self-energy graphs of the struck line has the value `0`. -/
+theorem disOneLoop_se {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) (s : Bool) {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ labellings (seG f s)) (Q μ : ℝ) (ε : ℂ) :
+    disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 :=
+  disOneLoop_se_all .F2 ct f s hΓ Q μ ε
 
 /-! ### The sum -/
 
@@ -370,16 +383,16 @@ theorem labellings_vertex (f : Fin nf) :
     · exact ⟨(3 : Fin 12), ⟨f, rfl⟩, rfl, ⟨f, rfl⟩, rfl⟩
 
 set_option maxRecDepth 16384 in
-/-- **[P4.h13.y17] The virtual part of the partonic side:** the one-cut order-two DIS graphs of a quark target without
+/-- **[P4.h13.y17.all] The virtual part of the partonic side:** the one-cut order-two DIS graphs of a quark target without
 counterterm vertex sum to `2 e_f² F_V` at the endpoint. -/
-theorem sum_oneCut_noCt (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) (hG : th.gaugeParam = 1)
+theorem sum_oneCut_noCt_all (sf : StructFn) (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) (hG : th.gaugeParam = 1)
     {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ ¬ hasCt (Γ := Γ) = true),
-      (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta) =
-      2 * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
+      (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta) =
+      2 * (bornFactor sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
   classical
   obtain ⟨c1, c2, hd⟩ := labellings_vertex f
-  let g : CutGraph th.nf → ℂ := fun Γ => (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta
+  let g : CutGraph th.nf → ℂ := fun Γ => (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta
   let s := (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ ¬ hasCt (Γ := Γ) = true)
   have hnct : ∀ {Γ : CutGraph th.nf}, ¬ hasCt (Γ := Γ) = true → ∀ v g n, Γ.g.kind v ≠ .ctQuark g n := by
     intro Γ h v g n hv
@@ -406,18 +419,18 @@ theorem sum_oneCut_noCt (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
     symm
     refine Finset.sum_subset (Finset.union_subset s1 s2) fun Γ hΓ hn => ?_
     obtain ⟨hΓ, hc, hct⟩ := Finset.mem_filter.1 hΓ
-    have hz : disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 := by
+    have hz : disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε = 0 := by
       by_cases hl : partonicTreeLegs Γ (.quark f)
       · by_cases ho : ∀ (k : Kin th.nf) (R : MomentumRouting Γ), openChain (Term.base k R) = none
-        · exact disOneLoop_oneCut_eq_zero ct f hc (hnct hct) ho Q μ h0 h1
+        · exact disOneLoop_oneCut_eq_zero_all sf ct f hc (hnct hct) ho Q μ h0 h1
         · push Not at ho
           obtain ⟨k, R, ho⟩ := ho
           obtain ⟨hs, ho⟩ := Option.ne_none_iff_exists'.1 ho
           rcases mem_labellings_oneCut hΓ hc hl ho hct with h | h | h | h
           · exact absurd (Finset.mem_union_left _ h) hn
           · exact absurd (Finset.mem_union_right _ h) hn
-          · exact disOneLoop_se ct f true h Q μ ε
-          · exact disOneLoop_se ct f false h Q μ ε
+          · exact disOneLoop_se_all sf ct f true h Q μ ε
+          · exact disOneLoop_se_all sf ct f false h Q μ ε
       · unfold disOneLoop
         rw [dite_eq_left hQ, ite_eq_right fun h => hl h.2]
     change CoeffFn.delta _ = 0
@@ -425,7 +438,7 @@ theorem sum_oneCut_noCt (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
     rfl
   have hval : ∀ Γ₀ : CutGraph th.nf, (Γ₀ = vertexG f ∨ Γ₀ = vertexRG f) →
       (labellings Γ₀).card = Nat.factorial 5 * Nat.factorial 12 →
-      (∑ Γ ∈ labellings Γ₀, g Γ) = (th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε := by
+      (∑ Γ ∈ labellings Γ₀, g Γ) = (bornFactor sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε)) := by
     intro Γ₀ h hc
     have hF : ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)) ≠ 0 :=
       mul_ne_zero (by exact_mod_cast Nat.factorial_ne_zero 5) (by exact_mod_cast Nat.factorial_ne_zero 12)
@@ -436,13 +449,22 @@ theorem sum_oneCut_noCt (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
       have hn : Γ.g.nV = 5 ∧ Γ.g.nH = 12 := by
         obtain ⟨σV, σH, rfl⟩ := exists_relabel_of_mem hΓ
         rcases h with rfl | rfl <;> exact ⟨rfl, rfl⟩
-      change (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta = _
-      rw [disOneLoop_vertex_relabel th ct f hG μ hQ h0 h1 hm, partonicTreeDelta, hn.1, hn.2] :
-        g Γ = ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) /
+      change (disOneLoop th radialDimReg ct (.quark f) Γ sf Q μ ε).delta = _
+      rw [disOneLoop_vertex_relabel_all sf th ct f hG μ hQ h0 h1 hm, partonicTreeDelta, hn.1, hn.2] :
+        g Γ = ((bornFactor sf * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε))) /
           ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ))), Finset.sum_const, hc, nsmul_eq_mul, Nat.cast_mul]
     exact mul_div_cancel₀ _ hF
   change (∑ Γ ∈ s, g Γ) = _
   rw [hU, Finset.sum_union hd, hval _ (.inl rfl) c1, hval _ (.inr rfl) c2]
   ring
+
+/-- **[P4.h13.y17] The virtual part of the partonic side:** the one-cut order-two DIS graphs of a quark target without
+counterterm vertex sum to `2 e_f² F_V` at the endpoint. -/
+theorem sum_oneCut_noCt (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) (hG : th.gaugeParam = 1)
+    {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
+    (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 1 ∧ ¬ hasCt (Γ := Γ) = true),
+      (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta) =
+      2 * ((th.charge f : ℂ) ^ 2 * PartonicV.vertexFormFactor radialDimReg μ (Q ^ 2) ε) := by
+  simpa only [bornFactor_F2, one_mul] using sum_oneCut_noCt_all .F2 th ct f hG μ hQ h0 h1
 
 end DISFact.HardKernelReal
