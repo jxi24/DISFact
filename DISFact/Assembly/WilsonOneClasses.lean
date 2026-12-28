@@ -15,41 +15,84 @@ namespace DISFact.WilsonOne
 open _root_.DISFact.GE _root_.DISFact.OrderTwo _root_.DISFact.CtGraphs _root_.DISFact.HardKernelReal CutGraph _root_.DISFact.DR
   _root_.DISFact.RegionReal
 
+/-- **[P4.h12.a.c.h1b]** Graphs that are relabellings of each other have the same class. -/
+theorem labellings_eq_of_both {nf : ℕ} {Γ Γ₀ : CutGraph nf} (h1 : ∃ σV σH, Γ = Γ₀.relabel σV σH) (h2 : ∃ σV σH, Γ₀ = Γ.relabel σV σH) :
+    labellings Γ = labellings Γ₀ := by
+  have mem : ∀ {A B : CutGraph nf}, (∃ σV σH, A = B.relabel σV σH) → A ∈ labellings B := by
+    classical
+    rintro A B ⟨σV, σH, rfl⟩
+    exact Finset.mem_image.2 ⟨(σV, σH), Finset.mem_univ _, rfl⟩
+  exact Finset.Subset.antisymm (labellings_subset_of_mem (mem h1)) (labellings_subset_of_mem (mem h2))
+
 attribute [local irreducible] CtGraphs.labellings
 
 /-- **[P4.h12.a.c.h1]** The half-edge maps between `outer s s` and `vertexLeft`, `vertexRight` are bijective. -/
-theorem bij_outer_vertex : Function.Bijective (![0, 1, 5, 6, 10, 11, 2, 3, 4, 7, 8, 9] : Fin 12 → Fin 12) ∧
-    Function.Bijective (![0, 1, 6, 7, 8, 2, 3, 9, 10, 11, 4, 5] : Fin 12 → Fin 12) :=
-  ⟨Finite.injective_iff_bijective.1 (by decide +kernel), Finite.injective_iff_bijective.1 (by decide +kernel)⟩
+theorem bij_outer_vertex : Function.Bijective (![0, 1, 6, 7, 8, 2, 3, 9, 10, 11, 4, 5] : Fin 12 → Fin 12) :=
+  Finite.injective_iff_bijective.1 (by decide +kernel)
+
+/-- **[P4.h12.a.c.d0]** The antiquark graphs `realG` with dual fields. -/
+abbrev realA {nf : ℕ} (f : Fin nf) (p : Fin 12 → Fin 12) (hp : ∀ h, p (p h) = h) (sx sy : Bool) : CutGraph nf :=
+  ⟨{ (realG f p hp sx sy).g with field := fun h => ((realG f p hp sx sy).g.field h).dual }, (realG f p hp sx sy).side⟩
+
+set_option maxRecDepth 16384 in
+/-- **[P4.h12.a.c.h1a]** The antiquark representatives `outer s s` have the explicit form. -/
+theorem graph_anti {nf : ℕ} (f : Fin nf) :
+    (OrderTwoShape.outer true true).graph f f true = realA f (vertexG f).g.pair (vertexG f).g.pair_invol true true ∧
+      (OrderTwoShape.outer false false).graph f f true = realA f (vertexRG f).g.pair (vertexRG f).g.pair_invol false false := by
+  have hF : repField ![.quark f, .antiquark f] (fun _ => f) true = fun h : Fin 12 =>
+      ((![.quark f, .antiquark f, .quark f, .antiquark f, .quark f, .antiquark f, .quark f,
+        .antiquark f, .gluon, .quark f, .antiquark f, .gluon] : Fin 12 → FieldKind nf) h).dual := by
+    funext h; fin_cases h <;> rfl
+  have key : ∀ (p : Fin 12 → Fin 12) (hp : ∀ h, p (p h) = h) (sx sy : Bool),
+      repGraph p hp ![.quark f, .antiquark f] (fun _ => f) true sx sy = realA f p hp sx sy := fun p hp sx sy =>
+    congrArg (fun F : Fin 12 → FieldKind nf => ({
+      g :=
+        { nV := 5
+          nH := 12
+          vtx := ![0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4]
+          kind := ![.target, .current f, .current f, .qqg f, .qqg f]
+          pair := p
+          pair_invol := hp
+          field := F }
+      side := ![true, true, false, sx, sy] } : CutGraph nf)) hF
+  exact ⟨key _ _ _ _, key _ _ _ _⟩
+
+/-- **[P4.h12.a.c.h1c]** The antiquark vertex graphs in the two numberings, left of the cut. -/
+theorem anti_vertex_left {nf : ℕ} (f : Fin nf) : (∃ σV σH, vertexLeftQ true f = (realA f (vertexG f).g.pair (vertexG f).g.pair_invol true true).relabel σV σH) ∧
+    ∃ σV σH, realA f (vertexG f).g.pair (vertexG f).g.pair_invol true true = (vertexLeftQ true f).relabel σV σH := by
+  constructor
+  · exact exists_relabel_of_bijective (Γ₀ := realA f (vertexG f).g.pair (vertexG f).g.pair_invol true true) (Γ := vertexLeftQ true f) (id : Fin 5 → Fin 5)
+      (![0, 1, 5, 6, 10, 11, 2, 3, 4, 7, 8, 9] : Fin 12 → Fin 12) Function.bijective_id bij_vertexSkeleton
+      (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 5 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual])
+      (fun h : Fin 5 => by fin_cases h <;> simp [FieldKind.dual])
+  · exact exists_relabel_of_bijective (Γ₀ := vertexLeftQ true f) (Γ := realA f (vertexG f).g.pair (vertexG f).g.pair_invol true true) (id : Fin 5 → Fin 5)
+      (![0, 1, 6, 7, 8, 2, 3, 9, 10, 11, 4, 5] : Fin 12 → Fin 12) Function.bijective_id bij_outer_vertex
+      (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 5 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual])
+      (fun h : Fin 5 => by fin_cases h <;> simp [FieldKind.dual])
+
+/-- **[P4.h12.a.c.h1c]** The antiquark vertex graphs in the two numberings, right of the cut. -/
+theorem anti_vertex_right {nf : ℕ} (f : Fin nf) : (∃ σV σH, vertexRightQ true f = (realA f (vertexRG f).g.pair (vertexRG f).g.pair_invol false false).relabel σV σH) ∧
+    ∃ σV σH, realA f (vertexRG f).g.pair (vertexRG f).g.pair_invol false false = (vertexRightQ true f).relabel σV σH := by
+  constructor
+  · exact exists_relabel_of_bijective (Γ₀ := realA f (vertexRG f).g.pair (vertexRG f).g.pair_invol false false) (Γ := vertexRightQ true f) (id : Fin 5 → Fin 5)
+      (![0, 1, 5, 6, 10, 11, 2, 3, 4, 7, 8, 9] : Fin 12 → Fin 12) Function.bijective_id bij_vertexSkeleton
+      (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 5 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual])
+      (fun h : Fin 5 => by fin_cases h <;> simp [FieldKind.dual])
+  · exact exists_relabel_of_bijective (Γ₀ := vertexRightQ true f) (Γ := realA f (vertexRG f).g.pair (vertexRG f).g.pair_invol false false) (id : Fin 5 → Fin 5)
+      (![0, 1, 6, 7, 8, 2, 3, 9, 10, 11, 4, 5] : Fin 12 → Fin 12) Function.bijective_id bij_outer_vertex
+      (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 5 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual]) (fun h : Fin 12 => by fin_cases h <;> simp [FieldKind.dual])
+      (fun h : Fin 5 => by fin_cases h <;> simp [FieldKind.dual])
 
 /-- **[P4.h12.a.c.h2]** The class `outer s s` is that of the vertex graph, both flows. -/
 theorem labellings_outer_vertex {nf : ℕ} (a : Bool) (f : Fin nf) :
     labellings ((OrderTwoShape.outer true true).graph f f a) = labellings (vertexLeftQ a f) ∧
       labellings ((OrderTwoShape.outer false false).graph f f a) = labellings (vertexRightQ a f) := by
-  obtain ⟨b1, b2⟩ := bij_outer_vertex
-  constructor
-  · refine Finset.Subset.antisymm (labellings_subset_of_mem ?_) (labellings_subset_of_mem ?_)
-    · exact mem_labellings_of_bijective (Γ₀ := vertexLeftQ a f) (Γ := (OrderTwoShape.outer true true).graph f f a) (id : Fin 5 → Fin 5)
-        (![0, 1, 6, 7, 8, 2, 3, 9, 10, 11, 4, 5] : Fin 12 → Fin 12) Function.bijective_id b2
-        (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl) (fun h : Fin 5 => by cases a <;> fin_cases h <;> rfl)
-        (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl) (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl)
-        (fun h : Fin 5 => by cases a <;> fin_cases h <;> rfl)
-    · exact mem_labellings_of_bijective (Γ := vertexLeftQ a f) (Γ₀ := (OrderTwoShape.outer true true).graph f f a) (id : Fin 5 → Fin 5)
-        (![0, 1, 5, 6, 10, 11, 2, 3, 4, 7, 8, 9] : Fin 12 → Fin 12) Function.bijective_id b1
-        (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl) (fun h : Fin 5 => by cases a <;> fin_cases h <;> rfl)
-        (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl) (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl)
-        (fun h : Fin 5 => by cases a <;> fin_cases h <;> rfl)
-  · refine Finset.Subset.antisymm (labellings_subset_of_mem ?_) (labellings_subset_of_mem ?_)
-    · exact mem_labellings_of_bijective (Γ₀ := vertexRightQ a f) (Γ := (OrderTwoShape.outer false false).graph f f a) (id : Fin 5 → Fin 5)
-        (![0, 1, 6, 7, 8, 2, 3, 9, 10, 11, 4, 5] : Fin 12 → Fin 12) Function.bijective_id b2
-        (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl) (fun h : Fin 5 => by cases a <;> fin_cases h <;> rfl)
-        (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl) (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl)
-        (fun h : Fin 5 => by cases a <;> fin_cases h <;> rfl)
-    · exact mem_labellings_of_bijective (Γ := vertexRightQ a f) (Γ₀ := (OrderTwoShape.outer false false).graph f f a) (id : Fin 5 → Fin 5)
-        (![0, 1, 5, 6, 10, 11, 2, 3, 4, 7, 8, 9] : Fin 12 → Fin 12) Function.bijective_id b1
-        (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl) (fun h : Fin 5 => by cases a <;> fin_cases h <;> rfl)
-        (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl) (fun h : Fin 12 => by cases a <;> fin_cases h <;> rfl)
-        (fun h : Fin 5 => by cases a <;> fin_cases h <;> rfl)
+  cases a
+  · rw [(graph_virt f f).1, (graph_virt f f).2.1]
+    exact labellings_vertexG_eq f
+  · rw [(graph_anti f).1, (graph_anti f).2]
+    exact ⟨labellings_eq_of_both (anti_vertex_left f).2 (anti_vertex_left f).1,
+      labellings_eq_of_both (anti_vertex_right f).2 (anti_vertex_right f).1⟩
 
 variable {th : QCDTheory}
 

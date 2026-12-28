@@ -7069,13 +7069,18 @@ R.15a.3.p2.v30 | DISFact.CtGraphs.card_labellings_of_rigid_nbr | VertexClassRegr
 R.15a.3.p2.v32 | DISFact.CtGraphs.card_labellings_repVtx | VertexClassRegroup.lean:283 | (V7) Each vertex skeleton has `nV! · nH!` labellings (no nontrivial automorphism
 R.15a.3.p2.v33 | DISFact.CtGraphs.card_labellings_repVtx_mul_label | VertexClassRegroup.lean:315 | (V7) With the label factor `1/(nV! nH!)` of the evaluator, each vertex labell...
 P4.h12.a.c.h1 | DISFact.WilsonOne.bij_outer_vertex | WilsonOneClasses.lean:21 | The half-edge maps between `outer s s` and `vertexLeft`, `vertexRight` are bi...
-P4.h12.a.c.h2 | DISFact.WilsonOne.labellings_outer_vertex | WilsonOneClasses.lean:26 | The class `outer s s` is that of the vertex graph, both flows
-P4.h12.a.c.d1 | DISFact.WilsonOne.regionTwoSum | WilsonOneClasses.lean:57 | The region terms with two collinear vertices, summed over the labellings of `Γ₀`
-P4.h12.a.c.d2 | DISFact.WilsonOne.bornW | WilsonOneClasses.lean:63 | The Born factor of the region terms
-P4.h12.a.c.v | DISFact.WilsonOne.regionTwoSum_vertex | WilsonOneClasses.lean:67 | Vertex cuts, both flows
-P4.h12.a.c.q | DISFact.WilsonOne.regionTwoSum_quark | WilsonOneClasses.lean:93 | All cuts, quark flow
-P4.h12.a | DISFact.WilsonOne.sum_regionTwoSum_quark | WilsonOneClasses.lean:106 | One target gluon, quark flow
-P4.h12.a.c.r | DISFact.WilsonOne.classSum_real | WilsonOneClasses.lean:116 | The PDF classes `mixed b (!b)` of both flows in closed form
+P4.h12.a.c.d0 | DISFact.WilsonOne.realA | WilsonOneClasses.lean:25 | The antiquark graphs `realG` with dual fields
+P4.h12.a.c.h1a | DISFact.WilsonOne.graph_anti | WilsonOneClasses.lean:30 | The antiquark representatives `outer s s` have the explicit form
+P4.h12.a.c.h1b | DISFact.WilsonOne.labellings_eq_of_both | WilsonOneClasses.lean:52 | Graphs that are relabellings of each other have the same class
+P4.h12.a.c.h1c | DISFact.WilsonOne.anti_vertex_left | WilsonOneClasses.lean:61 | The antiquark vertex graphs in the two numberings, left of the cut
+P4.h12.a.c.h1c | DISFact.WilsonOne.anti_vertex_right | WilsonOneClasses.lean:74 | The antiquark vertex graphs in the two numberings, right of the cut
+P4.h12.a.c.h2 | DISFact.WilsonOne.labellings_outer_vertex | WilsonOneClasses.lean:87 | The class `outer s s` is that of the vertex graph, both flows
+P4.h12.a.c.d1 | DISFact.WilsonOne.regionTwoSum | WilsonOneClasses.lean:100 | The region terms with two collinear vertices, summed over the labellings of `Γ₀`
+P4.h12.a.c.d2 | DISFact.WilsonOne.bornW | WilsonOneClasses.lean:106 | The Born factor of the region terms
+P4.h12.a.c.v | DISFact.WilsonOne.regionTwoSum_vertex | WilsonOneClasses.lean:110 | Vertex cuts, both flows
+P4.h12.a.c.q | DISFact.WilsonOne.regionTwoSum_quark | WilsonOneClasses.lean:136 | All cuts, quark flow
+P4.h12.a | DISFact.WilsonOne.sum_regionTwoSum_quark | WilsonOneClasses.lean:149 | One target gluon, quark flow
+P4.h12.a.c.r | DISFact.WilsonOne.classSum_real | WilsonOneClasses.lean:159 | The PDF classes `mixed b (!b)` of both flows in closed form
 P4.h12.a1.a | DISFact.WilsonOne.isLimCont_of_tendsto_sub | WilsonOneLimit.lean:15 | One direction of [P4.h12.a1]
 P4.h12.a1 | DISFact.WilsonOne.limCont_eq_of_tendsto_sub | WilsonOneLimit.lean:27 | Comparison of continued limits
 P4.h12.a1.c | DISFact.WilsonOne.limCont_eq_mul_of_tendsto_sub | WilsonOneLimit.lean:41 | The same with a constant factor, which may be `0`
