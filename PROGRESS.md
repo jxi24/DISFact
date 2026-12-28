@@ -623,6 +623,211 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.g0.c | `DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0.d | `DISFact.pdfGraphValue_gluon_zero_eq_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0 | `DISFact.MSbarScheme.pdfBare_zero_gluon` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved | The tree-level gluon PDF vanishes |
+| P4.h13.d1 | `DISFact.GE.findField_eq_of_count` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
+| P4.h13.d2 | `DISFact.GE.count_quark_le_one` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
+| P4.h13.d3 | `DISFact.GE.nextQuark_rev` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved | One step of the reversed flow |
+| P4.h13.d4 | `DISFact.GE.isChain_walkQuark` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
+| P4.h13.d4 | `DISFact.GE.walkQuark_eq_of_isChain` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
+| P4.h13.d5 | `DISFact.GE.walkQuark_rev` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved | The reversed walk |
+| P4.h13.i1 | `DISFact.GE.spinPerm` | `DISFact/Assembly/HardKernelAntiColour.lean` | def | def |  |
+| P4.h13.i1 | `DISFact.GE.spin4_spinPerm` | `DISFact/Assembly/HardKernelAntiColour.lean` | theorem | proved |  |
+| P4.h13.i2 | `DISFact.GE.spinShift` | `DISFact/Assembly/HardKernelAntiColour.lean` | def | def |  |
+| P4.h13.i3 | `DISFact.GE.colSum` | `DISFact/Assembly/HardKernelAntiColour.lean` | def | def |  |
+| P4.h13.i4 | `DISFact.GE.colSum_eq` | `DISFact/Assembly/HardKernelAntiColour.lean` | theorem | proved |  |
+| P4.h13.i5 | `DISFact.GE.quarkContraction_eq_trace` | `DISFact/Assembly/HardKernelAntiColour.lean` | theorem | proved | The contraction [G.37.E27] is a colour sum times a trace |
+| P4.h13.i6 | `DISFact.GE.findField_rev` | `DISFact/Assembly/HardKernelAntiColour.lean` | theorem | proved |  |
+| P4.h13.i7 | `DISFact.GE.revAssign` | `DISFact/Assembly/HardKernelAntiColour.lean` | def | def |  |
+| P4.h13.i8 | `DISFact.GE.su3_transpose_sign` | `DISFact/Assembly/HardKernelAntiColour.lean` | theorem | proved |  |
+| P4.h13.i9 | `DISFact.GE.QuarkLineKinds` | `DISFact/Assembly/HardKernelAntiColour.lean` | structure | def |  |
+| P4.h13.i10 | `DISFact.GE.colorFactorD_rev` | `DISFact/Assembly/HardKernelAntiColour.lean` | theorem | proved |  |
+| P4.h13.i11 | `DISFact.GE.colSum_rev` | `DISFact/Assembly/HardKernelAntiColour.lean` | theorem | proved |  |
+| P4.h13.e1 | `DISFact.GE.beq_dual` | `DISFact/Assembly/HardKernelAntiData.lean` | theorem | proved |  |
+| P4.h13.e1 | `DISFact.GE.beq_dual_eikonal` | `DISFact/Assembly/HardKernelAntiData.lean` | theorem | proved |  |
+| P4.h13.e1 | `DISFact.GE.bne_dual_eikonal` | `DISFact/Assembly/HardKernelAntiData.lean` | theorem | proved |  |
+| P4.h13.e2 | `DISFact.GE.cutReps_rev` | `DISFact/Assembly/HardKernelAntiData.lean` | theorem | proved |  |
+| P4.h13.e3 | `DISFact.GE.externalInsertion_rev` | `DISFact/Assembly/HardKernelAntiData.lean` | theorem | proved |  |
+| P4.h13.e4 | `DISFact.GE.onShellInsertion_rev` | `DISFact/Assembly/HardKernelAntiData.lean` | theorem | proved |  |
+| P4.h13.e5 | `DISFact.GE.eikCoord_rev` | `DISFact/Assembly/HardKernelAntiData.lean` | theorem | proved |  |
+| P4.h13.e6 | `DISFact.GE.hardShape_rev` | `DISFact/Assembly/HardKernelAntiData.lean` | theorem | proved |  |
+| P4.h13.f1 | `DISFact.HardKernelAnti.eventually_pair_antiquarkKernel_of_rev` | `DISFact/Assembly/HardKernelAntiKernel.lean` | theorem | proved |  |
+| P4.h13.l1a | `DISFact.GE.revSplit` | `DISFact/Assembly/HardKernelAntiLines.lean` | def | def |  |
+| P4.h13.l1a | `DISFact.GE.propMom_rev` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l1a | `DISFact.GE.propMom_pair` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l1a | `DISFact.GE.cvec_lcNeg` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l1a | `DISFact.GE.dot_lcNeg` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l1b | `DISFact.GE.lead_cut_right` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l1c | `DISFact.GE.lineSign` | `DISFact/Assembly/HardKernelAntiLines.lean` | def | def |  |
+| P4.h13.l1c | `DISFact.GE.isCut_pair_eq` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l2 | `DISFact.GE.line_rev` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved | An inner quark line |
+| P4.h13.l3 | `DISFact.GE.slotAtom` | `DISFact/Assembly/HardKernelAntiLines.lean` | def | def |  |
+| P4.h13.l4 | `DISFact.GE.slot_rev` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved | A current or quark–gluon vertex |
+| P4.h13.l5 | `DISFact.GE.photon_rev` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved | A current or its counterterm |
+| P4.h13.l6 | `DISFact.GE.propMom_through` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l7 | `DISFact.GE.ctQuark_rev` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved | A `ctQuark` vertex |
+| P4.h13.l8 | `DISFact.GE.gluonTerms_rev` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l9 | `DISFact.GE.numTerms` | `DISFact/Assembly/HardKernelAntiLines.lean` | def | def |  |
+| P4.h13.l9 | `DISFact.GE.numTerms_nil` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l9 | `DISFact.GE.lead_numTerms` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l9 | `DISFact.GE.numerator_of_lead` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l10 | `DISFact.GE.numerator_rev_of_words` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved | The numerators [G.37.E28] agree |
+| P4.h13.l11 | `DISFact.GE.lead_chain4` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l12 | `DISFact.GE.lead_chain3` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l13 | `DISFact.GE.lead_resCut` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.l13 | `DISFact.GE.lead_resProp` | `DISFact/Assembly/HardKernelAntiLines.lean` | theorem | proved |  |
+| P4.h13.m1 | `DISFact.GE.kind_of_code` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved |  |
+| P4.h13.m1 | `DISFact.GE.QChain.kinds4` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved |  |
+| P4.h13.m1 | `DISFact.GE.gluon_data` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved |  |
+| P4.h13.m2 | `DISFact.GE.lineSign_eq` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved |  |
+| P4.h13.m2 | `DISFact.GE.RevData` | `DISFact/Assembly/HardKernelAntiNum.lean` | structure | def |  |
+| P4.h13.m2 | `DISFact.GE.revData_of` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved |  |
+| P4.h13.m3 | `DISFact.GE.RevData.loops` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved |  |
+| P4.h13.m4 | `DISFact.GE.no_return4` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved |  |
+| P4.h13.m5 | `DISFact.GE.vtx_step` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved |  |
+| P4.h13.m6 | `DISFact.GE.numerator_rev4` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved | The numerator of a chain with two quark–gluon vertices |
+| P4.h13.m7 | `DISFact.GE.numerator_rev3` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved | The numerator of a chain with three vertices |
+| P4.h13.m8 | `DISFact.GE.numerator_rev2` | `DISFact/Assembly/HardKernelAntiNum.lean` | theorem | proved | The numerator of a chain with a current and a current counterterm |
+| P4.h13.g1 | `DISFact.GE.eq_of_length_two` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g1a | `DISFact.GE.vtx_of_nextQuark` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g1b | `DISFact.GE.exists_step` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g1b | `DISFact.GE.length_walkQuark_le` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g1b | `DISFact.GE.find?_eq_some_unique` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g1c | `DISFact.GE.isQ` | `DISFact/Assembly/HardKernelAntiOpen.lean` | def | def |  |
+| P4.h13.g1c | `DISFact.GE.isQQ` | `DISFact/Assembly/HardKernelAntiOpen.lean` | def | def |  |
+| P4.h13.g1c | `DISFact.GE.legOK` | `DISFact/Assembly/HardKernelAntiOpen.lean` | def | def |  |
+| P4.h13.g1c | `DISFact.GE.chainKind` | `DISFact/Assembly/HardKernelAntiOpen.lean` | def | def |  |
+| P4.h13.g1c | `DISFact.GE.isQQ_dual` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g1c | `DISFact.GE.legOK_dual` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g1d | `DISFact.GE.chainTest` | `DISFact/Assembly/HardKernelAntiOpen.lean` | def | def |  |
+| P4.h13.g1d | `DISFact.GE.openChain_eq` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g1e | `DISFact.GE.openChain_some` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g2 | `DISFact.GE.openChain_rev` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved | The open chain [GE.E24] of the reversed graph |
+| P4.h13.g3 | `DISFact.GE.openChain_congr_kin` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.g4 | `DISFact.GE.openChain_rev_none` | `DISFact/Assembly/HardKernelAntiOpen.lean` | theorem | proved |  |
+| P4.h13.h1 | `DISFact.HardKernelAnti.sw_eq_swLin` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h2 | `DISFact.HardKernelAnti.av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | def | def |  |
+| P4.h13.h2 | `DISFact.HardKernelAnti.wordEnv_av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h2 | `DISFact.HardKernelAnti.labelFree_av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h2 | `DISFact.HardKernelAnti.label_av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h2 | `DISFact.HardKernelAnti.ltCount_av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h2 | `DISFact.HardKernelAnti.splitAux_av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h2 | `DISFact.HardKernelAnti.elimN_av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h2 | `DISFact.HardKernelAnti.cpair_av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h3 | `DISFact.HardKernelAnti.elimN_pair` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h4 | `DISFact.HardKernelAnti.fsum_pair` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h5 | `DISFact.HardKernelAnti.flatMatD_eq_fsum` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h6 | `DISFact.HardKernelAnti.flatMatD_zero` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h6 | `DISFact.HardKernelAnti.flatMatD_av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h7 | `DISFact.HardKernelAnti.elimN_one` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h7 | `DISFact.HardKernelAnti.flatMatD_one` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h8 | `DISFact.HardKernelAnti.flatMatD_two` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h9 | `DISFact.HardKernelAnti.RevTr` | `DISFact/Assembly/HardKernelAntiPipe.lean` | def | def |  |
+| P4.h13.h9 | `DISFact.HardKernelAnti.revTr_of` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h10 | `DISFact.HardKernelAnti.revTr4_metric` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h11 | `DISFact.HardKernelAnti.revTr_one` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h12 | `DISFact.HardKernelAnti.revTr_av` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.h13 | `DISFact.HardKernelAnti.revTr4_momenta` | `DISFact/Assembly/HardKernelAntiPipe.lean` | theorem | proved |  |
+| P4.h13.a1 | `DISFact.CutGraph.rev` | `DISFact/Assembly/HardKernelAntiRev.lean` | abbrev | def | The reversed graph |
+| P4.h13.a1 | `DISFact.CutGraph.rev_rev` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a2 | `DISFact.CutGraph.signature_map_dual` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a2 | `DISFact.CutGraph.wellFormed_rev` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a2 | `DISFact.CutGraph.IsDIS.rev` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a2 | `DISFact.CutGraph.isDIS_rev_iff` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a3 | `DISFact.CutGraph.rev_mem_disGraphs` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a3 | `DISFact.CutGraph.sum_disGraphs_rev` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a4 | `DISFact.partonicTreeLegs_rev` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a5 | `DISFact.HardKernelAnti.disTree_rev` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a6 | `DISFact.HardKernelAnti.sum_eq_of_rev` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.a7 | `DISFact.HardKernelAnti.partonicDISOrderTwo_of_rev` | `DISFact/Assembly/HardKernelAntiRev.lean` | theorem | proved |  |
+| P4.h13.b1 | `DISFact.CutGraph.IsRegion.rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b1 | `DISFact.CutGraph.isRegion_rev_iff` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b1 | `DISFact.CutGraph.regionUnion_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b2 | `DISFact.GE.revRouting` | `DISFact/Assembly/HardKernelAntiRoute.lean` | def | def |  |
+| P4.h13.b2 | `DISFact.GE.MomentumRouting.ext_data` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.isQuarkLine_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.cutWilson_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.bfsStep_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.rootInit_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.bfsFrom_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.bfs_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.up_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.chords_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.path_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.qUp_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.qTreePath_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.qCoeff_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.coord_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.chordCoeff_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.subLoop_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b3 | `DISFact.GE.Canon.loopCoeff_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b4 | `DISFact.GE.canonicalRoutingAvoiding_rev` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved |  |
+| P4.h13.b5 | `DISFact.GE.routing_rev_of_canonical` | `DISFact/Assembly/HardKernelAntiRoute.lean` | theorem | proved | The routing [GE.7] of the reversed graph, |
+| P4.h13.k1 | `DISFact.GE.leg_cases` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k2 | `DISFact.GE.nodup_of_isChain` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k3 | `DISFact.GE.QChain` | `DISFact/Assembly/HardKernelAntiShape.lean` | structure | def |  |
+| P4.h13.k3 | `DISFact.GE.target_unique` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k4 | `DISFact.GE.nextQuark_inj` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k4 | `DISFact.GE.quark_unique` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k5a | `DISFact.GE.qChain_of_openChain` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k5 | `DISFact.GE.QChain.sum_eq` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k6 | `DISFact.GE.code` | `DISFact/Assembly/HardKernelAntiShape.lean` | def | def |  |
+| P4.h13.k6 | `DISFact.GE.orderTwoCodes` | `DISFact/Assembly/HardKernelAntiShape.lean` | def | def |  |
+| P4.h13.k6 | `DISFact.GE.mem_orderTwoCodes` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k7 | `DISFact.GE.QChain.codes` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k7 | `DISFact.GE.fields_eq_signature` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k7 | `DISFact.GE.field_mem_signature` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k8 | `DISFact.GE.QChain.mem` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k9 | `DISFact.GE.QChain.acyclic` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k10 | `DISFact.GE.QChain.closedFermionLoops` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k10 | `DISFact.GE.kind_of_gluon` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k11 | `DISFact.GE.gluon_line` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.k12 | `DISFact.GE.gluonReps_nil` | `DISFact/Assembly/HardKernelAntiShape.lean` | theorem | proved |  |
+| P4.h13.n1a | `DISFact.GE.WordRev` | `DISFact/Assembly/HardKernelAntiStruck.lean` | def | def |  |
+| P4.h13.n1a | `DISFact.GE.wordRev_one` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n1a | `DISFact.GE.wordRev_av` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n1 | `DISFact.GE.chain3_facts` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n2 | `DISFact.GE.numerator_rev_ct` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved | The numerator of a chain with two currents and a `ctQuark` vertex |
+| P4.h13.n3 | `DISFact.GE.numerator_rev` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved | The numerator [G.37.E28] of the reversed graph |
+| P4.h13.n4 | `DISFact.GE.struckRes` | `DISFact/Assembly/HardKernelAntiStruck.lean` | def | def |  |
+| P4.h13.n4 | `DISFact.GE.resCut_rev` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n4 | `DISFact.GE.resProp_rev` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n5 | `DISFact.GE.numerator_rev_res` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved | The numerator of the residue term [GE.E27r] |
+| P4.h13.n6 | `strOuts` | `DISFact/Assembly/HardKernelAntiStruck.lean` | def | def |  |
+| P4.h13.n6 | `strSame` | `DISFact/Assembly/HardKernelAntiStruck.lean` | def | def |  |
+| P4.h13.n6 | `struckLines_eq` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n6 | `pair_injective` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n6 | `mem_strOuts` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n6 | `strOuts_rev` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n6 | `strSame_rev` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n7 | `struckLines_rev` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved | The struck pairs [GE.E27q] |
+| P4.h13.n8 | `strCond` | `DISFact/Assembly/HardKernelAntiStruck.lean` | def | def |  |
+| P4.h13.n8 | `strCond_rev` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n8 | `struckCt_single` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n8 | `struckCt_none` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.n9 | `struckCt_rev` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved | The residue term [GE.E27r] of the reversed graph |
+| P4.h13.n9 | `mem_struckLines` | `DISFact/Assembly/HardKernelAntiStruck.lean` | theorem | proved |  |
+| P4.h13.j1 | `DISFact.GE.Canon.bfsFrom_reach` | `DISFact/Assembly/HardKernelAntiTree.lean` | theorem | proved |  |
+| P4.h13.j2 | `DISFact.GE.Canon.checks_of_reach` | `DISFact/Assembly/HardKernelAntiTree.lean` | theorem | proved |  |
+| P4.h13.j3 | `exists_canonicalRoutingAvoiding` | `DISFact/Assembly/HardKernelAntiTree.lean` | theorem | proved |  |
+| P4.h13.j4 | `exists_routing_rev` | `DISFact/Assembly/HardKernelAntiTree.lean` | theorem | proved | The routing [GE.7] of the reversed graph |
+| P4.h13.p1 | `DISFact.GE.externalPoint_rev` | `DISFact/Assembly/HardKernelAntiValue.lean` | theorem | proved |  |
+| P4.h13.p2 | `DISFact.GE.virtualLoop_rev` | `DISFact/Assembly/HardKernelAntiValue.lean` | theorem | proved |  |
+| P4.h13.p3 | `DISFact.GE.disEndpoint_rev` | `DISFact/Assembly/HardKernelAntiValue.lean` | theorem | proved |  |
+| P4.h13.p4 | `DISFact.GE.disTwoBody_rev` | `DISFact/Assembly/HardKernelAntiValue.lean` | theorem | proved |  |
+| P4.h13.p5 | `DISFact.GE.disCutCt_rev` | `DISFact/Assembly/HardKernelAntiValue.lean` | theorem | proved |  |
+| P4.h13.p6 | `DISFact.GE.disOneLoop_rev` | `DISFact/Assembly/HardKernelAntiValue.lean` | theorem | proved | The order-two value [G.37.E33] of the reversed graph |
+| P4.h13.p7 | `DISFact.HardKernelAnti.partonicDISOrderTwo_antiquark` | `DISFact/Assembly/HardKernelAntiValue.lean` | theorem | proved |  |
+| P4.h13.p8 | `DISFact.HardKernelAnti.eventually_pair_antiquarkKernel` | `DISFact/Assembly/HardKernelAntiValue.lean` | theorem | proved | The partonic side of P4 at `k = 2` |
+| P4.h13.c1 | `DISFact.HardKernelAnti.sl` | `DISFact/Assembly/HardKernelAntiWord.lean` | def | def |  |
+| P4.h13.c2 | `DISFact.HardKernelAnti.cjM_sl` | `DISFact/Assembly/HardKernelAntiWord.lean` | theorem | proved |  |
+| P4.h13.c3 | `DISFact.HardKernelAnti.swRev` | `DISFact/Assembly/HardKernelAntiWord.lean` | def | def |  |
+| P4.h13.c3 | `DISFact.HardKernelAnti.sw` | `DISFact/Assembly/HardKernelAntiWord.lean` | def | def |  |
+| P4.h13.c3 | `DISFact.HardKernelAnti.sw_snoc` | `DISFact/Assembly/HardKernelAntiWord.lean` | theorem | proved |  |
+| P4.h13.c4 | `DISFact.HardKernelAnti.sw_cons` | `DISFact/Assembly/HardKernelAntiWord.lean` | theorem | proved |  |
+| P4.h13.c5 | `DISFact.HardKernelAnti.cjM_sw` | `DISFact/Assembly/HardKernelAntiWord.lean` | theorem | proved | Charge conjugation commutes with the contraction |
+| P4.h13.c6 | `DISFact.HardKernelAnti.cjM_pair` | `DISFact/Assembly/HardKernelAntiWord.lean` | theorem | proved |  |
+| P4.h13.c7 | `DISFact.HardKernelAnti.cjM_nestMat` | `DISFact/Assembly/HardKernelAntiWord.lean` | theorem | proved |  |
+| P4.h13.c7 | `DISFact.HardKernelAnti.cjM_crossMat_zero` | `DISFact/Assembly/HardKernelAntiWord.lean` | theorem | proved |  |
+| P4.h13.c8 | `DISFact.HardKernelAnti.trace_eq_of_cjM` | `DISFact/Assembly/HardKernelAntiWord.lean` | theorem | proved |  |
 | P4.h13.z1 | `DISFact.HardKernelReal.quarkContraction_line` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | Colour and spin contraction of a single quark line |
 | P4.h13.z2 | `DISFact.HardKernelReal.quarkDISNumerator_line` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z3 | `DISFact.HardKernelReal.lead_ctCurrent` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
@@ -9294,6 +9499,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38 | `DISFact.GluonPDF.RealThreePorts.projected` | `DISFact/Graphs/GluonPDFProjected.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.RealThreePorts.projected_cut` | `DISFact/Graphs/GluonPDFProjected.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.RealThreePorts.projected_eq` | `DISFact/Graphs/GluonPDFProjected.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.projected_density` | `DISFact/Graphs/GluonPDFProjected.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.line_kernel` | `DISFact/Graphs/GluonPDFProjected.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.RealThreePorts.projected_zero` | `DISFact/Graphs/GluonPDFProjected.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.threeContact_congr` | `DISFact/Graphs/GluonPDFRay.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.routed` | `DISFact/Graphs/GluonPDFRay.lean` | def | def |  |
@@ -9456,6 +9663,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38 | `DISFact.GluonPDF.VirtualThree.readVertex` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | def | def |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.readVertex_eq` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.contracted` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.sideConj_sign` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.sideConj_sign_sum` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.contracted_eq` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.VirtualThree.contracted_zero` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.virtualCubicSector` | `DISFact/Graphs/GluonPDFVirtualSum.lean` | def | def |  |
@@ -10162,9 +10371,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | N.R3a | `DISFact.Model.SM.star_GC_12` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
 | N.R3 | `DISFact.Model.SM.bosonRule` | `DISFact/Graphs/Model/Rules.lean` | def | def | Bosonic vertex rules |
 | N.R3 | `DISFact.Model.SM.bosonRule_gggg_right` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R3d | `DISFact.Model.SM.bosonRule_right_eq_neg` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved | Every bosonic rule right of the cut is minus the left rule |
 | N.R4 | `DISFact.Model.SM.lineRule_current` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved | The current vertex agrees with the UFO photon vertex |
 | N.R3c | `DISFact.Model.SM.bosonColor` | `DISFact/Graphs/Model/Rules.lean` | def | def | Colour part of the bosonic vertex rules |
 | N.R3c | `DISFact.Model.SM.bosonRule_ggg` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R3e | `DISFact.Model.SM.bosonRule_ggg_right_eq_star` | `DISFact/Graphs/Model/RulesConj.lean` | theorem | proved |  |
+| N.R3e | `DISFact.Model.SM.bosonRule_ghost_right_eq_star` | `DISFact/Graphs/Model/RulesConj.lean` | theorem | proved |  |
+| N.R3e | `DISFact.Model.SM.bosonRule_ggg_right_eq_star_cvec` | `DISFact/Graphs/Model/RulesConj.lean` | theorem | proved |  |
 | N.M0 | `DISFact.Model.SM.Adj` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
 | N.M1 | `DISFact.Model.SM.G_of_aS` | `DISFact/Graphs/Model/SM.lean` | def | def | Strong coupling from `α_s` |
 | N.GC.GC_1 | `DISFact.Model.SM.GC_1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |

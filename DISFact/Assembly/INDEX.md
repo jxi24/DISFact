@@ -599,6 +599,211 @@ P4.g0.b | DISFact.exists_op_leg_target | GluonTreePdf.lean:52 | If a graph has o
 P4.g0.c | DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero | GluonTreePdf.lean:103 | In an order-zero PDF graph, for every parton, each line carries the loop mome...
 P4.g0.d | DISFact.pdfGraphValue_gluon_zero_eq_zero | GluonTreePdf.lean:154 | Every order-zero gluon PDF graph has value `0`, for every target, momentum fr...
 P4.g0 | DISFact.MSbarScheme.pdfBare_zero_gluon | GluonTreePdf.lean:169 | The tree-level gluon PDF vanishes
+P4.h13.d1 | DISFact.GE.findField_eq_of_count | HardKernelAntiChain.lean:16 | A species that occurs at most once at a vertex is found at its half-edge
+P4.h13.d2 | DISFact.GE.count_quark_le_one | HardKernelAntiChain.lean:34 | A quark species occurs at most once at a vertex other than the target and the...
+P4.h13.d3 | DISFact.GE.nextQuark_rev | HardKernelAntiChain.lean:48 | One step of the reversed flow
+P4.h13.d4 | DISFact.GE.isChain_walkQuark | HardKernelAntiChain.lean:76 | A walk [GE.E12a] is a chain of steps
+P4.h13.d4 | DISFact.GE.walkQuark_eq_of_isChain | HardKernelAntiChain.lean:88 | A chain of steps whose last half-edge has no next one is the walk from its start
+P4.h13.d5 | DISFact.GE.walkQuark_rev | HardKernelAntiChain.lean:103 | The reversed walk
+P4.h13.i1 | DISFact.GE.spinPerm | HardKernelAntiColour.lean:21 | A permutation of the four spin labels of a quark-like species
+P4.h13.i1 | DISFact.GE.spin4_spinPerm | HardKernelAntiColour.lean:30 | The spinor index after a permutation of the spins
+P4.h13.i2 | DISFact.GE.spinShift | HardKernelAntiColour.lean:35 | Permute the spin labels of two half-edges
+P4.h13.i3 | DISFact.GE.colSum | HardKernelAntiColour.lean:40 | The colour sum of the contraction [G.37.E27], at spin labels `s`, `r` of the...
+P4.h13.i4 | DISFact.GE.colSum_eq | HardKernelAntiColour.lean:45 | The colour sum does not depend on the spin labels
+P4.h13.i5 | DISFact.GE.quarkContraction_eq_trace | HardKernelAntiColour.lean:64 | The contraction [G.37.E27] is a colour sum times a trace
+P4.h13.i6 | DISFact.GE.findField_rev | HardKernelAntiColour.lean:89 | The half-edges of a species on the reversed graph
+P4.h13.i7 | DISFact.GE.revAssign | HardKernelAntiColour.lean:97 | The assignments of the reversed graph
+P4.h13.i8 | DISFact.GE.su3_transpose_sign | HardKernelAntiColour.lean:100 | Every generator is symmetric or antisymmetric
+P4.h13.i9 | DISFact.GE.QuarkLineKinds | HardKernelAntiColour.lean:125 | The vertices are the target, quark–gluon vertices, currents and their counter...
+P4.h13.i10 | DISFact.GE.colorFactorD_rev | HardKernelAntiColour.lean:134 | The colour factor [GE.E25] agrees assignment by assignment
+P4.h13.i11 | DISFact.GE.colSum_rev | HardKernelAntiColour.lean:237 | The colour sums agree, with the legs exchanged
+P4.h13.e1 | DISFact.GE.beq_dual | HardKernelAntiData.lean:15 | Equality of species is kept by the dual
+P4.h13.e1 | DISFact.GE.beq_dual_eikonal | HardKernelAntiData.lean:22 | The Wilson line is its own dual
+P4.h13.e1 | DISFact.GE.bne_dual_eikonal | HardKernelAntiData.lean:25 | The Wilson line is its own dual
+P4.h13.e2 | DISFact.GE.cutReps_rev | HardKernelAntiData.lean:29 | The cut lines [GE.E14g] agree
+P4.h13.e3 | DISFact.GE.externalInsertion_rev | HardKernelAntiData.lean:34 | Insertions on an external leg [G.37.E21] agree
+P4.h13.e4 | DISFact.GE.onShellInsertion_rev | HardKernelAntiData.lean:43 | Insertions on a cut line [GE.E27b] agree
+P4.h13.e5 | DISFact.GE.eikCoord_rev | HardKernelAntiData.lean:53 | The eikonal-cut coordinates [GE.E8c] agree
+P4.h13.e6 | DISFact.GE.hardShape_rev | HardKernelAntiData.lean:57 | The hard direction [GE.E27g] is the same
+P4.h13.f1 | DISFact.HardKernelAnti.eventually_pair_antiquarkKernel_of_rev | HardKernelAntiKernel.lean:17 | If the order-two DIS values [G.37.E33] agree graph by graph through `rev`, th...
+P4.h13.l1a | DISFact.GE.revSplit | HardKernelAntiLines.lean:20 | A split of the loop momenta, read on the reversed graph
+P4.h13.l1a | DISFact.GE.propMom_rev | HardKernelAntiLines.lean:27 | The line momenta of the reversed routing
+P4.h13.l1a | DISFact.GE.propMom_pair | HardKernelAntiLines.lean:31 | The two half-edges of a line have opposite momenta
+P4.h13.l1a | DISFact.GE.cvec_lcNeg | HardKernelAntiLines.lean:36 | The complex vector of the opposite momentum
+P4.h13.l1a | DISFact.GE.dot_lcNeg | HardKernelAntiLines.lean:41 | The square of the opposite momentum
+P4.h13.l1b | DISFact.GE.lead_cut_right | HardKernelAntiLines.lean:45 | A cut quark line whose outgoing half-edge is right of the cut
+P4.h13.l1c | DISFact.GE.lineSign | HardKernelAntiLines.lean:56 | The sign of the momentum of a line on the reversed graph
+P4.h13.l1c | DISFact.GE.isCut_pair_eq | HardKernelAntiLines.lean:59 | A line is cut in both of its orientations
+P4.h13.l2 | DISFact.GE.line_rev | HardKernelAntiLines.lean:66 | An inner quark line of the graph and of the reversed graph
+P4.h13.l3 | DISFact.GE.slotAtom | HardKernelAntiLines.lean:110 | The atom of a current or quark–gluon vertex
+P4.h13.l4 | DISFact.GE.slot_rev | HardKernelAntiLines.lean:114 | A current or quark–gluon vertex of the graph and of the reversed graph
+P4.h13.l5 | DISFact.GE.photon_rev | HardKernelAntiLines.lean:142 | A current or its counterterm , in a chain without gluons
+P4.h13.l6 | DISFact.GE.propMom_through | HardKernelAntiLines.lean:171 | Conservation at a vertex with two half-edges and no photon
+P4.h13.l7 | DISFact.GE.ctQuark_rev | HardKernelAntiLines.lean:193 | A `ctQuark` vertex of the graph and of the reversed graph
+P4.h13.l8 | DISFact.GE.gluonTerms_rev | HardKernelAntiLines.lean:223 | The gluon line has the same leading term on the two graphs
+P4.h13.l9 | DISFact.GE.numTerms | HardKernelAntiLines.lean:238 | All terms of the numerator [G.37.E28]
+P4.h13.l9 | DISFact.GE.numTerms_nil | HardKernelAntiLines.lean:242 | The terms without gluon lines
+P4.h13.l9 | DISFact.GE.lead_numTerms | HardKernelAntiLines.lean:247 | The leading word of the terms with one gluon line
+P4.h13.l9 | DISFact.GE.numerator_of_lead | HardKernelAntiLines.lean:262 | The numerator [G.37.E28] from its leading word
+P4.h13.l10 | DISFact.GE.numerator_rev_of_words | HardKernelAntiLines.lean:276 | The numerators [G.37.E28] agree if the words have equal traces
+P4.h13.l11 | DISFact.GE.lead_chain4 | HardKernelAntiLines.lean:302 | The word of a chain with three vertices and no gluon
+P4.h13.l12 | DISFact.GE.lead_chain3 | HardKernelAntiLines.lean:319 | The word of a chain with two vertices
+P4.h13.l13 | DISFact.GE.lead_resCut | HardKernelAntiLines.lean:333 | The residue rule of the cut line [GE.11g]
+P4.h13.l13 | DISFact.GE.lead_resProp | HardKernelAntiLines.lean:343 | The residue rule of the on-shell line [GE.11g]
+P4.h13.m1 | DISFact.GE.kind_of_code | HardKernelAntiNum.lean:20 | The vertex kind from its code [P4.h13.k6]
+P4.h13.m1 | DISFact.GE.QChain.kinds4 | HardKernelAntiNum.lean:28 | The kinds of the vertices of a graph with a chain
+P4.h13.m1 | DISFact.GE.gluon_data | HardKernelAntiNum.lean:40 | The gluon line of a chain whose quark–gluon vertices are `v` and `w`
+P4.h13.m2 | DISFact.GE.lineSign_eq | HardKernelAntiNum.lean:63 | The sign of a line from the sides of its ends
+P4.h13.m2 | DISFact.GE.RevData | HardKernelAntiNum.lean:70 | What the comparison of the numerators uses of a graph
+P4.h13.m2 | DISFact.GE.revData_of | HardKernelAntiNum.lean:79 | The data of a chain with a quark target
+P4.h13.m3 | DISFact.GE.RevData.loops | HardKernelAntiNum.lean:93 | Both sign exponents [GE.E12b] are `0` if the chain never goes from the right...
+P4.h13.m4 | DISFact.GE.no_return4 | HardKernelAntiNum.lean:116 | The chain does not return across the cut if at most two lines are cut
+P4.h13.m5 | DISFact.GE.vtx_step | HardKernelAntiNum.lean:147 | Steps of a chain, as vertices
+P4.h13.m6 | DISFact.GE.numerator_rev4 | HardKernelAntiNum.lean:156 | The numerator of a chain with two quark–gluon vertices
+P4.h13.m7 | DISFact.GE.numerator_rev3 | HardKernelAntiNum.lean:262 | The numerator of a chain with three vertices , from its lines and vertices
+P4.h13.m8 | DISFact.GE.numerator_rev2 | HardKernelAntiNum.lean:335 | The numerator of a chain with a current and a current counterterm
+P4.h13.g1 | DISFact.GE.eq_of_length_two | HardKernelAntiOpen.lean:14 | Of two quark-like half-edges at the target, one a quark, the other one is the...
+P4.h13.g1a | DISFact.GE.vtx_of_nextQuark | HardKernelAntiOpen.lean:21 | A quark step leads to a half-edge at the far vertex, which is not the target
+P4.h13.g1b | DISFact.GE.exists_step | HardKernelAntiOpen.lean:35 | Every element of a chain after the first is reached by a step
+P4.h13.g1b | DISFact.GE.length_walkQuark_le | HardKernelAntiOpen.lean:45 | The length of a walk along the quark flow
+P4.h13.g1b | DISFact.GE.find?_eq_some_unique | HardKernelAntiOpen.lean:54 | A search with a unique solution finds it
+P4.h13.g1c | DISFact.GE.isQ | HardKernelAntiOpen.lean:61 | A quark
+P4.h13.g1c | DISFact.GE.isQQ | HardKernelAntiOpen.lean:66 | A quark or antiquark
+P4.h13.g1c | DISFact.GE.legOK | HardKernelAntiOpen.lean:71 | A species allowed at the target, `b` the test for gluons
+P4.h13.g1c | DISFact.GE.chainKind | HardKernelAntiOpen.lean:77 | The kinds of the vertices on the chain
+P4.h13.g1c | DISFact.GE.isQQ_dual | HardKernelAntiOpen.lean:82 | The test for quarks and antiquarks is self-dual
+P4.h13.g1c | DISFact.GE.legOK_dual | HardKernelAntiOpen.lean:85 | The test for target species is self-dual
+P4.h13.g1d | DISFact.GE.chainTest | HardKernelAntiOpen.lean:88 | The test of [GE.E24] for the chain `h₀, l`
+P4.h13.g1d | DISFact.GE.openChain_eq | HardKernelAntiOpen.lean:96 | [GE.E24] in terms of the tests above
+P4.h13.g1e | DISFact.GE.openChain_some | HardKernelAntiOpen.lean:106 | The parts of [GE.E24]
+P4.h13.g2 | DISFact.GE.openChain_rev | HardKernelAntiOpen.lean:121 | The open chain [GE.E24] of the reversed graph
+P4.h13.g3 | DISFact.GE.openChain_congr_kin | HardKernelAntiOpen.lean:209 | The open chain of a term without pair projections and operators depends on th...
+P4.h13.g4 | DISFact.GE.openChain_rev_none | HardKernelAntiOpen.lean:215 | If a graph has no open chain, neither has the reversed graph
+P4.h13.h1 | DISFact.HardKernelAnti.sw_eq_swLin | HardKernelAntiPipe.lean:18 | The contraction [P4.h13.c3] is the model's sandwich
+P4.h13.h2 | DISFact.HardKernelAnti.av | HardKernelAntiPipe.lean:24 | Slashed vectors as atoms
+P4.h13.h2 | DISFact.HardKernelAnti.wordEnv_av | HardKernelAntiPipe.lean:27 | The value of a word of slashes
+P4.h13.h2 | DISFact.HardKernelAnti.labelFree_av | HardKernelAntiPipe.lean:32 | A word of slashes has no labels
+P4.h13.h2 | DISFact.HardKernelAnti.label_av | HardKernelAntiPipe.lean:35 | The list of labels of a word of slashes is empty
+P4.h13.h2 | DISFact.HardKernelAnti.ltCount_av | HardKernelAntiPipe.lean:39 | A word of slashes has no `LT` atoms
+P4.h13.h2 | DISFact.HardKernelAnti.splitAux_av | HardKernelAntiPipe.lean:43 | The search for a label passes over slashes
+P4.h13.h2 | DISFact.HardKernelAnti.elimN_av | HardKernelAntiPipe.lean:52 | Label elimination does not change a word of slashes
+P4.h13.h2 | DISFact.HardKernelAnti.cpair_av | HardKernelAntiPipe.lean:58 | The terms of a reduced pair are words of slashes
+P4.h13.h3 | DISFact.HardKernelAnti.elimN_pair | HardKernelAntiPipe.lean:73 | One step of the elimination at the first pair, when its interior has no label
+P4.h13.h4 | DISFact.HardKernelAnti.fsum_pair | HardKernelAntiPipe.lean:81 | The value of a list of terms, one summand per term of a pair
+P4.h13.h5 | DISFact.HardKernelAnti.flatMatD_eq_fsum | HardKernelAntiPipe.lean:97 | The value [GE.E24g] of a word without `l̸_T` whose reduction has no label left
+P4.h13.h6 | DISFact.HardKernelAnti.flatMatD_zero | HardKernelAntiPipe.lean:118 | A word with coefficient `0`
+P4.h13.h6 | DISFact.HardKernelAnti.flatMatD_av | HardKernelAntiPipe.lean:123 | A word of slashes
+P4.h13.h7 | DISFact.HardKernelAnti.elimN_one | HardKernelAntiPipe.lean:130 | Label elimination for one contracted pair
+P4.h13.h7 | DISFact.HardKernelAnti.flatMatD_one | HardKernelAntiPipe.lean:153 | A word with one pair
+P4.h13.h8 | DISFact.HardKernelAnti.flatMatD_two | HardKernelAntiPipe.lean:164 | A word with two disjoint pairs
+P4.h13.h9 | DISFact.HardKernelAnti.RevTr | HardKernelAntiPipe.lean:195 | The word `w'` in reversed order has `s` times the trace of `w` against `v̸`
+P4.h13.h9 | DISFact.HardKernelAnti.revTr_of | HardKernelAntiPipe.lean:199 | [P4.h13.h9] from the matrices of the two words
+P4.h13.h10 | DISFact.HardKernelAnti.revTr4_metric | HardKernelAntiPipe.lean:208 | Three slashes between four slots
+P4.h13.h11 | DISFact.HardKernelAnti.revTr_one | HardKernelAntiPipe.lean:240 | A word with one pair and an odd number of slashes
+P4.h13.h12 | DISFact.HardKernelAnti.revTr_av | HardKernelAntiPipe.lean:250 | An odd number of slashes
+P4.h13.h13 | DISFact.HardKernelAnti.revTr4_momenta | HardKernelAntiPipe.lean:256 | Three slashes between four slots, two of them the gluon label `n`, two of the...
+P4.h13.a1 | DISFact.CutGraph.rev | HardKernelAntiRev.lean:22 | The reversed graph
+P4.h13.a1 | DISFact.CutGraph.rev_rev | HardKernelAntiRev.lean:26 | Reversing twice gives the graph back
+P4.h13.a2 | DISFact.CutGraph.signature_map_dual | HardKernelAntiRev.lean:35 | The signature of a vertex other than an operator is the same for the dual fields
+P4.h13.a2 | DISFact.CutGraph.wellFormed_rev | HardKernelAntiRev.lean:45 | Without operator vertices the reversed graph is well formed
+P4.h13.a2 | DISFact.CutGraph.IsDIS.rev | HardKernelAntiRev.lean:64 | The reversed graph of a DIS graph is a DIS graph
+P4.h13.a2 | DISFact.CutGraph.isDIS_rev_iff | HardKernelAntiRev.lean:81 | A graph is DIS exactly when its reversed graph is
+P4.h13.a3 | DISFact.CutGraph.rev_mem_disGraphs | HardKernelAntiRev.lean:85 | Reversal maps the DIS graphs of power `k` to themselves
+P4.h13.a3 | DISFact.CutGraph.sum_disGraphs_rev | HardKernelAntiRev.lean:90 | A sum over the DIS graphs of power `k`, read on the reversed graphs
+P4.h13.a4 | DISFact.partonicTreeLegs_rev | HardKernelAntiRev.lean:98 | Reversal exchanges the target legs [G.37] of a quark and an antiquark of the...
+P4.h13.a5 | DISFact.HardKernelAnti.disTree_rev | HardKernelAntiRev.lean:118 | The Born value [G.37.E7] is the same for the two targets
+P4.h13.a6 | DISFact.HardKernelAnti.sum_eq_of_rev | HardKernelAntiRev.lean:128 | Two families that agree graph by graph through `rev` have the same sums over...
+P4.h13.a7 | DISFact.HardKernelAnti.partonicDISOrderTwo_of_rev | HardKernelAntiRev.lean:135 | If the order-two values [G.37.E33] agree graph by graph through `rev`, the or...
+P4.h13.b1 | DISFact.CutGraph.IsRegion.rev | HardKernelAntiRoute.lean:18 | The reversed graph has the same regions [RG.5]
+P4.h13.b1 | DISFact.CutGraph.isRegion_rev_iff | HardKernelAntiRoute.lean:37 | Regions of the two graphs
+P4.h13.b1 | DISFact.CutGraph.regionUnion_rev | HardKernelAntiRoute.lean:57 | The unions of the collinear subgraphs [RG.D8] agree
+P4.h13.b2 | DISFact.GE.revRouting | HardKernelAntiRoute.lean:67 | A routing of `Γ`, read on the reversed graph
+P4.h13.b2 | DISFact.GE.MomentumRouting.ext_data | HardKernelAntiRoute.lean:78 | Two routings with the same coefficients and coordinates are equal
+P4.h13.b3 | DISFact.GE.Canon.isQuarkLine_rev | HardKernelAntiRoute.lean:87 | Quark lines of the reversed graph
+P4.h13.b3 | DISFact.GE.Canon.cutWilson_rev | HardKernelAntiRoute.lean:94 | Cut Wilson lines of the reversed graph
+P4.h13.b3 | DISFact.GE.Canon.bfsStep_rev | HardKernelAntiRoute.lean:104 | One sweep of the search [GE.7a] does not read the fields
+P4.h13.b3 | DISFact.GE.Canon.rootInit_rev | HardKernelAntiRoute.lean:114 | The root [GE.7a'] does not depend on the fields
+P4.h13.b3 | DISFact.GE.Canon.bfsFrom_rev | HardKernelAntiRoute.lean:135 | The search [GE.7a] does not read the fields
+P4.h13.b3 | DISFact.GE.Canon.bfs_rev | HardKernelAntiRoute.lean:141 | The search tree [GE.7b] of the reversed graph
+P4.h13.b3 | DISFact.GE.Canon.up_rev | HardKernelAntiRoute.lean:147 | The up half-edges agree
+P4.h13.b3 | DISFact.GE.Canon.chords_rev | HardKernelAntiRoute.lean:152 | The chords agree
+P4.h13.b3 | DISFact.GE.Canon.path_rev | HardKernelAntiRoute.lean:157 | The tree paths agree
+P4.h13.b3 | DISFact.GE.Canon.qUp_rev | HardKernelAntiRoute.lean:170 | The search tree of `q` [GE.7c'] agrees
+P4.h13.b3 | DISFact.GE.Canon.qTreePath_rev | HardKernelAntiRoute.lean:176 | The paths of `q` agree
+P4.h13.b3 | DISFact.GE.Canon.qCoeff_rev | HardKernelAntiRoute.lean:189 | The coefficients of `q` agree
+P4.h13.b3 | DISFact.GE.Canon.coord_rev | HardKernelAntiRoute.lean:204 | The coordinates agree
+P4.h13.b3 | DISFact.GE.Canon.chordCoeff_rev | HardKernelAntiRoute.lean:210 | The chord coefficients agree
+P4.h13.b3 | DISFact.GE.Canon.subLoop_rev | HardKernelAntiRoute.lean:219 | The subtree sums agree
+P4.h13.b3 | DISFact.GE.Canon.loopCoeff_rev | HardKernelAntiRoute.lean:230 | The loop coefficients agree
+P4.h13.b4 | DISFact.GE.canonicalRoutingAvoiding_rev | HardKernelAntiRoute.lean:240 | The canonical routing [GE.7p'] of the reversed graph
+P4.h13.b5 | DISFact.GE.routing_rev_of_canonical | HardKernelAntiRoute.lean:262 | The routing [GE.7] of the reversed graph, if the canonical routing off the re...
+P4.h13.k1 | DISFact.GE.leg_cases | HardKernelAntiShape.lean:16 | A target leg of a quark target [G.37]
+P4.h13.k2 | DISFact.GE.nodup_of_isChain | HardKernelAntiShape.lean:27 | A chain of an injective step whose first element is not reached has no repeti...
+P4.h13.k3 | DISFact.GE.QChain | HardKernelAntiShape.lean:53 | The open chain of a graph with a quark target
+P4.h13.k3 | DISFact.GE.target_unique | HardKernelAntiShape.lean:65 | A DIS graph has one target vertex
+P4.h13.k4 | DISFact.GE.nextQuark_inj | HardKernelAntiShape.lean:72 | The step [GE.E12] is injective
+P4.h13.k4 | DISFact.GE.quark_unique | HardKernelAntiShape.lean:80 | A vertex off the target has at most one outgoing quark of a flavour
+P4.h13.k5a | DISFact.GE.qChain_of_openChain | HardKernelAntiShape.lean:88 | The open chain [GE.E24] as in [P4.h13.k3]
+P4.h13.k5 | DISFact.GE.QChain.sum_eq | HardKernelAntiShape.lean:144 | A sum over the vertices is a sum over the chain
+P4.h13.k6 | DISFact.GE.code | HardKernelAntiShape.lean:156 | Code of a kind on the chain
+P4.h13.k6 | DISFact.GE.orderTwoCodes | HardKernelAntiShape.lean:163 | The codes of the chains of order two
+P4.h13.k6 | DISFact.GE.mem_orderTwoCodes | HardKernelAntiShape.lean:167 | Codes of total order two with two photons are in the list
+P4.h13.k7 | DISFact.GE.QChain.codes | HardKernelAntiShape.lean:180 | The codes of the chain of an order-two DIS graph
+P4.h13.k7 | DISFact.GE.fields_eq_signature | HardKernelAntiShape.lean:220 | The species at a vertex of a DIS graph
+P4.h13.k7 | DISFact.GE.field_mem_signature | HardKernelAntiShape.lean:226 | The species of a half-edge is in the signature of its vertex
+P4.h13.k8 | DISFact.GE.QChain.mem | HardKernelAntiShape.lean:232 | Every quark half-edge off the target is on the chain
+P4.h13.k9 | DISFact.GE.QChain.acyclic | HardKernelAntiShape.lean:255 | No quark walk returns to its start
+P4.h13.k10 | DISFact.GE.QChain.closedFermionLoops | HardKernelAntiShape.lean:283 | No sign [GE.E12b] if the chain never steps from the right to the left of the cut
+P4.h13.k10 | DISFact.GE.kind_of_gluon | HardKernelAntiShape.lean:304 | A gluon half-edge is at a quark–gluon vertex
+P4.h13.k11 | DISFact.GE.gluon_line | HardKernelAntiShape.lean:319 | The gluon line of a chain with two quark–gluon vertices
+P4.h13.k12 | DISFact.GE.gluonReps_nil | HardKernelAntiShape.lean:386 | No gluon line without a quark–gluon vertex
+P4.h13.n1a | DISFact.GE.WordRev | HardKernelAntiStruck.lean:17 | A word linear in its coefficient whose reversed word has `s` times the trace
+P4.h13.n1a | DISFact.GE.wordRev_one | HardKernelAntiStruck.lean:21 | A word with one contracted pair
+P4.h13.n1a | DISFact.GE.wordRev_av | HardKernelAntiStruck.lean:28 | A word of slashes
+P4.h13.n1 | DISFact.GE.chain3_facts | HardKernelAntiStruck.lean:39 | The facts on a chain with three vertices used below
+P4.h13.n2 | DISFact.GE.numerator_rev_ct | HardKernelAntiStruck.lean:69 | The numerator of a chain with two currents and a `ctQuark` vertex
+P4.h13.n3 | DISFact.GE.numerator_rev | HardKernelAntiStruck.lean:124 | The numerator [G.37.E28] of the reversed graph at order two in Feynman gauge,...
+P4.h13.n4 | DISFact.GE.struckRes | HardKernelAntiStruck.lean:148 | The residue rules of the struck pair `(c, u)` [GE.E27r]
+P4.h13.n4 | DISFact.GE.resCut_rev | HardKernelAntiStruck.lean:152 | The residue rule of the cut line changes sign
+P4.h13.n4 | DISFact.GE.resProp_rev | HardKernelAntiStruck.lean:173 | The residue rule of the on-shell line does not change
+P4.h13.n5 | DISFact.GE.numerator_rev_res | HardKernelAntiStruck.lean:194 | The numerator of the residue term [GE.E27r]
+P4.h13.n6 | DISFact.GE.strOuts | HardKernelAntiStruck.lean:303 | The outgoing quark half-edges off the target [GE.E27q]
+P4.h13.n6 | DISFact.GE.strSame | HardKernelAntiStruck.lean:307 | The uncut lines with the momentum of `c` [GE.E27q]
+P4.h13.n6 | DISFact.GE.struckLines_eq | HardKernelAntiStruck.lean:311 | The struck pairs [GE.E27q] in terms of the two lists
+P4.h13.n6 | DISFact.GE.pair_injective | HardKernelAntiStruck.lean:315 | The pairing of half-edges is injective
+P4.h13.n6 | DISFact.GE.mem_strOuts | HardKernelAntiStruck.lean:318 | The half-edges in the list
+P4.h13.n6 | DISFact.GE.strOuts_rev | HardKernelAntiStruck.lean:325 | The list for the reversed graph
+P4.h13.n6 | DISFact.GE.strSame_rev | HardKernelAntiStruck.lean:338 | The comparison of momenta on the reversed graph
+P4.h13.n7 | DISFact.GE.struckLines_rev | HardKernelAntiStruck.lean:354 | The struck pairs [GE.E27q] of the reversed graph
+P4.h13.n8 | DISFact.GE.strCond | HardKernelAntiStruck.lean:376 | The condition of [GE.E27r]
+P4.h13.n8 | DISFact.GE.strCond_rev | HardKernelAntiStruck.lean:381 | The condition on the reversed graph
+P4.h13.n8 | DISFact.GE.struckCt_single | HardKernelAntiStruck.lean:390 | The residue term [GE.E27r] for one struck pair
+P4.h13.n8 | DISFact.GE.struckCt_none | HardKernelAntiStruck.lean:402 | There is no residue term without a single struck pair
+P4.h13.n9 | DISFact.GE.struckCt_rev | HardKernelAntiStruck.lean:409 | The residue term [GE.E27r] of the reversed graph
+P4.h13.n9 | DISFact.GE.mem_struckLines | HardKernelAntiStruck.lean:428 | The two lines of a struck pair
+P4.h13.j1 | DISFact.GE.Canon.bfsFrom_reach | HardKernelAntiTree.lean:17 | `nV` sweeps reach every vertex joined to the root by allowed lines
+P4.h13.j2 | DISFact.GE.Canon.checks_of_reach | HardKernelAntiTree.lean:71 | If the search off `S` reaches every source of `q`, the candidate passes the c...
+P4.h13.j3 | exists_canonicalRoutingAvoiding | HardKernelAntiTree.lean:159 | The canonical routing off the regions exists for the DIS graphs of order at m...
+P4.h13.j4 | exists_routing_rev | HardKernelAntiTree.lean:210 | The routing [GE.7] of the reversed graph
+P4.h13.p1 | DISFact.GE.externalPoint_rev | HardKernelAntiValue.lean:19 | The external point [G.37.E25] does not change
+P4.h13.p2 | DISFact.GE.virtualLoop_rev | HardKernelAntiValue.lean:25 | The virtual loop [G.37.E31] of the reversed graph
+P4.h13.p3 | DISFact.GE.disEndpoint_rev | HardKernelAntiValue.lean:38 | The endpoint contribution [G.37.E32] of the reversed graph
+P4.h13.p4 | DISFact.GE.disTwoBody_rev | HardKernelAntiValue.lean:61 | The two-particle contribution [G.37.E30] of the reversed graph
+P4.h13.p5 | DISFact.GE.disCutCt_rev | HardKernelAntiValue.lean:71 | The cut-line counterterm [G.37.E32r] of the reversed graph
+P4.h13.p6 | DISFact.GE.disOneLoop_rev | HardKernelAntiValue.lean:104 | The order-two value [G.37.E33] of the reversed graph with an antiquark target...
+P4.h13.p7 | DISFact.HardKernelAnti.partonicDISOrderTwo_antiquark | HardKernelAntiValue.lean:171 | The antiquark structure functions at order two equal the quark ones, in Feynm...
+P4.h13.p8 | DISFact.HardKernelAnti.eventually_pair_antiquarkKernel | HardKernelAntiValue.lean:178 | The partonic side of P4 at `k = 2` [P4.h13.y57] for an antiquark target, with...
+P4.h13.c1 | DISFact.HardKernelAnti.sl | HardKernelAntiWord.lean:18 | The product of the slashes of a list of vectors
+P4.h13.c2 | DISFact.HardKernelAnti.cjM_sl | HardKernelAntiWord.lean:29 | Charge conjugation reverses a word of `n` slashes, with the sign `(−1)^{n+1}`
+P4.h13.c3 | DISFact.HardKernelAnti.swRev | HardKernelAntiWord.lean:40 | The contraction `γ^a M γ_a` in `d` dimensions on the reversed interior, the r...
+P4.h13.c3 | DISFact.HardKernelAnti.sw | HardKernelAntiWord.lean:45 | The contraction `γ^a M γ_a` of a word `M` in `d` dimensions
+P4.h13.c3 | DISFact.HardKernelAnti.sw_snoc | HardKernelAntiWord.lean:50 | The recursion at the last slash
+P4.h13.c4 | DISFact.HardKernelAnti.sw_cons | HardKernelAntiWord.lean:55 | The recursion at the first slash
+P4.h13.c5 | DISFact.HardKernelAnti.cjM_sw | HardKernelAntiWord.lean:75 | Charge conjugation commutes with the contraction
+P4.h13.c6 | DISFact.HardKernelAnti.cjM_pair | HardKernelAntiWord.lean:88 | One contracted pair between label-free words, `n` slashes in all
+P4.h13.c7 | DISFact.HardKernelAnti.cjM_nestMat | HardKernelAntiWord.lean:97 | Two nested pairs [P4.h13.reg.c1.d2]
+P4.h13.c7 | DISFact.HardKernelAnti.cjM_crossMat_zero | HardKernelAntiWord.lean:111 | Two crossed pairs [R.15a.3.p2.v94c], without the regulated part
+P4.h13.c8 | DISFact.HardKernelAnti.trace_eq_of_cjM | HardKernelAntiWord.lean:115 | The trace against the external momentum
 P4.h13.z1 | DISFact.HardKernelReal.quarkContraction_line | HardKernelCt.lean:25 | Colour and spin contraction of a single quark line
 P4.h13.z2 | DISFact.HardKernelReal.quarkDISNumerator_line | HardKernelCt.lean:94 | [G.37.E28] for a chain without gluons whose word is `γ^ρ k̸ γ_ρ` with coeffic...
 P4.h13.z3 | DISFact.HardKernelReal.lead_ctCurrent | HardKernelCt.lean:154 | A `ctCurrent` vertex in the metric mode
