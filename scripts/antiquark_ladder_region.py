@@ -23,6 +23,10 @@ RESULT: the script prints FAIL, because the criterion as written is not met.  (S
 T^t" finds no mismatch.  It has no power here: the outer Dirac matrix of the ladder is the same on G and R(G) (the reversed word is the same
 word), so exchanging the legs and conjugating with C give the same number.  The criterion and the verdict are left as they are.
 
+Lead check (2026-12-28, by hand): on this graph the target meets one vector M = c gamma^+ or a slash, and C gamma C^-1 = -gamma^T gives
+tr(M T^c) = tr(M^T T) = tr(M T^t).  So that control can never fail here, for any amplitude.  Added for information, not part of the criterion: the control
+"same" (target T with neither C nor transposition), printed on the last line; it must find a mismatch.
+
 Hand transliteration of [RG.11.d5]-[RG.11.d8], [GE.E24v], [GE.E24z2], [GE.E24z4], [GE.E26d], [GE.E26e]; the rest from antiquark_reversal.py.
 [GE.E26d] is evaluated as [GE.E26e] with the cut (0, 4).  Not covered: hardPlus, the cut solution and the integrals (they do not read fields).
 """
@@ -128,8 +132,8 @@ def main():
                             m = max(abs(a[i]), abs(b[i])); sm = m < 1e-12 * max(sa, sb); e = 0 if sm else abs(a[i] - b[i]) / m
                             worst = max(worst, e); big[l] = max(big.get(l, 0), 0 if sm else m)
                             if e > 1e-9: fails.append('value %s F%d' % (l, i + 1))
-                            for w in ('transpose', 'oneC', 'lT', 'flow'):
-                                aa = {'transpose': amp.T, 'oneC': C.T @ amp}.get(w, tc)
+                            for w in ('transpose', 'oneC', 'lT', 'flow', 'same'):
+                                aa = {'transpose': amp.T, 'oneC': C.T @ amp, 'same': amp}.get(w, tc)
                                 v1 = value(t, d, aa)[0][i]; v2 = value(u, d, amp, w, True)[0][i]; mm = max(abs(v1), abs(v2))
                                 if mm > 1e-12 * max(sa, sb) and abs(v1 - v2) / mm > 1e-3: ctl.setdefault(w, set()).add(l)
     print('labelled ladders', found, ' worst relative difference %.1e' % worst)
@@ -138,6 +142,7 @@ def main():
     for l in LISTS:
         if ('X' in l or 'Y' in l) != (big.get(l, 0) == 0): fails.append('zero pattern ' + l)
     fails += ['control ' + w for w in ('transpose', 'oneC', 'lT', 'flow') if w not in ctl]
+    print('for information: control "same" finds a mismatch:', 'same' in ctl)
     print('FAIL %d: %s' % (len(fails), sorted(set(fails))) if fails else 'PASS'); return bool(fails)
 
 if __name__ == '__main__':
