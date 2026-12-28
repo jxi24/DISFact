@@ -2632,13 +2632,13 @@ P4.h13.anti.t.h5 | DISFact.sum_side_eq | OrderTwoAntiRegion.lean:49 | A sum over
 P4.h13.anti.t.h6 | DISFact.norm_cj_sum_le | OrderTwoAntiRegion.lean:55 | A bound for the conjugate amplitude from bounds for each spin component
 P4.h13.anti.t.h7 | DISFact.cjAmp_sub | OrderTwoAntiRegion.lean:72 | The difference of two conjugate amplitudes
 P4.h13.anti.t1 | DISFact.collinearScaling_cjTarget | OrderTwoAntiRegion.lean:86 | The conjugate target obeys [H3] if the target does
-P4.h13.anti.t2 | DISFact.pdfBare_cjTarget | OrderTwoAntiRegion.lean:178 | The bare tree PDF of an antiquark is the one of the quark in the conjugate ta...
-P4.h13.anti.t.a1 | DISFact.GE.dual_eq_gluon | OrderTwoAntiRegion.lean:191 | A species is the gluon exactly when its dual is
-P4.h13.anti.t.a2 | DISFact.GE.quarkAttach_rev | OrderTwoAntiRegion.lean:195 | The quark attachments [RG.11.d9] agree
-P4.h13.anti.t.a3a | DISFact.GE.ite_map | OrderTwoAntiRegion.lean:202 | Three tests with values, under a map
-P4.h13.anti.t.a3 | DISFact.GE.uvSubsOf_rev | OrderTwoAntiRegion.lean:208 | The UV entries [GE.19a] of the reversed graph
-P4.h13.anti.t.a4 | DISFact.GE.revTerm_region | OrderTwoAntiRegion.lean:242 | The region term [RG.11.d8] of a reversed term
-P4.h13.anti.t.a5 | DISFact.GE.approxChain_rev | OrderTwoAntiRegion.lean:272 | A list of approximators on a labelling and on its reversal
+P4.h13.anti.t2 | DISFact.pdfBare_cjTarget | OrderTwoAntiRegion.lean:183 | The bare tree PDF of an antiquark is the one of the quark in the conjugate ta...
+P4.h13.anti.t.a1 | DISFact.GE.dual_eq_gluon | OrderTwoAntiRegion.lean:196 | A species is the gluon exactly when its dual is
+P4.h13.anti.t.a2 | DISFact.GE.quarkAttach_rev | OrderTwoAntiRegion.lean:200 | The quark attachments [RG.11.d9] agree
+P4.h13.anti.t.a3a | DISFact.GE.ite_map | OrderTwoAntiRegion.lean:207 | Three tests with values, under a map
+P4.h13.anti.t.a3 | DISFact.GE.uvSubsOf_rev | OrderTwoAntiRegion.lean:213 | The UV entries [GE.19a] of the reversed graph
+P4.h13.anti.t.a4 | DISFact.GE.revTerm_region | OrderTwoAntiRegion.lean:247 | The region term [RG.11.d8] of a reversed term
+P4.h13.anti.t.a5 | DISFact.GE.approxChain_rev | OrderTwoAntiRegion.lean:277 | A list of approximators on a labelling and on its reversal
 P4.h10.a.c0 | DISFact.OrderTwo.legVertexOK_of_inner | OrderTwoClassify.lean:27 | An inner vertex of a DIS graph may belong to a target-leg correction
 P4.h10.a.c1 | DISFact.OrderTwo.isTargetLegCorrection_one | OrderTwoClassify.lean:32 | One vertex with a line to the target, self-loops, and at most one other line...
 P4.h10.a.c2 | DISFact.OrderTwo.isTargetLegCorrection_pair | OrderTwoClassify.lean:52 | Two joined vertices with a line to the target and at most one line to other v...

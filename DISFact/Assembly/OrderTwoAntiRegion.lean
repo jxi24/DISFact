@@ -150,17 +150,22 @@ theorem collinearScaling_cjTarget {T : TargetSubgraph nf} (hT : T.CollinearScali
         exact hl (cjAmp_ne_zero h)
       change ‖cjAmp T.amp legs ks spins colors - cjAmp T.amp legs ks' spins colors‖ ≤ _
       rw [h3, h3, sub_self, norm_zero, zero_mul, zero_mul]
-  holder_gluon := by
-    refine ⟨1, one_pos, le_rfl, fun legs spins colors δ hδ N => ⟨0, fun S ks ks' hk _ => ?_⟩⟩
-    have h3 : ∀ ks, cjAmp T.amp legs ks spins colors = 0 := fun ks => by
+  gluon_zero := by
+    refine ⟨1, one_pos, le_rfl, fun legs spins colors δ₀ hδ₀ N =>
+      ⟨1, 2, 0, 0, one_pos, le_rfl, one_lt_two, le_rfl, fun S δ hδ => ?_⟩⟩
+    have h3 : ∀ k, (cjTarget T).GluonSetConserving δ₀ δ legs S k →
+        ∀ ks, cjAmp T.amp legs ks spins colors = 0 := fun k hk ks => by
       by_contra h
       obtain ⟨g, g', rfl⟩ := cjAmp_ne_zero h
       obtain ⟨⟨i, hi⟩, hS, -⟩ := hk
       have := hS i hi
       change Fin 2 at i
       fin_cases i <;> cases this
-    change ‖cjAmp T.amp legs ks spins colors - cjAmp T.amp legs ks' spins colors‖ ≤ _
-    rw [h3, h3, sub_self, norm_zero, zero_mul, zero_mul]
+    refine ⟨fun ks hk => ?_, fun ks ks' hk _ => ?_⟩
+    · change _ * ‖cjAmp T.amp legs ks spins colors‖ ≤ _
+      rw [h3 ks hk ks, norm_zero, mul_zero, zero_mul]
+    · change ‖cjAmp T.amp legs ks spins colors - cjAmp T.amp legs ks' spins colors‖ ≤ _
+      rw [h3 ks hk ks, h3 ks hk ks', sub_self, norm_zero, zero_mul, zero_mul, zero_mul]
   spacelike legs ks spins colors h := by
     obtain ⟨g, g', rfl⟩ := cjAmp_ne_zero h
     obtain ⟨s, c, h'⟩ := exists_of_cjAmp_ne_zero h
