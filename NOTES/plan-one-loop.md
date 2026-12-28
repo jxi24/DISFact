@@ -42,7 +42,7 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 | P4.h13.anti (#268) | antiquark target from the quark one | 0 | done: `HardKernelAntiValue.lean` (partonic side) |
 | P4.h14.e (#269) | `F₁` kernel from `F₂` | 0.5 | #295; open: sum over labellings and one-cut graphs for `F₁` |
 | P4.h14.f (#269) | `coeff` against a Hölder density | 0 | done: #295 |
-| P4.h14.g (#269) | pairing of `coeff` = kernel | 1 | now |
+| P4.h14.g (#269) | pairing of `coeff` = kernel | 0 | done: #300 (quark), `CoeffKernelAnti.lean` (antiquark) |
 | P4.g0 (#261) | tree gluon PDF is `0` | 0.3 | **done** (`MSbarScheme.pdfBare_zero_gluon`) |
 | D1–D4 (#257–#260) | implement the decisions | 2–4 | decisions |
 | P4.h15, h16 (#270) | finite-`ε` identity, limit, axiom check of [P5.1] | 1.5 | all |
@@ -78,3 +78,4 @@ Not multiplied out in the scripts: colour, labelling factors, common measure fac
 ## 4. After [P5.1]
 - [P5.V]: witness route of study C, section 6. Start with V0, V2, V4.
 - [R.15c]: only if dropping `dimReg` from H5 is a goal. [R.15c.1] and [R.15c.4] need the power-growth condition of B77; [R.15c.3] is not usable now (B135).
+- Beyond one loop (project lead, 2026-12-28): roadmap #307, shared infrastructure for Drell–Yan #308. Now only audits and paper studies: A02, B01, SF01, G01 (B170), SF08 (#316), target identities (#321). A01 on hold; issues with the label `parked` wait.
