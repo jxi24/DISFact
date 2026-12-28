@@ -2647,6 +2647,49 @@ P4.h10.a.c9 | DISFact.OrderTwo.skelOK_of_region | OrderTwoClassify.lean:574 | Th
 P4.h10.a.c10 | DISFact.OrderTwo.fin4_ext | OrderTwoClassify.lean:758 | A function on four values is fixed by its values
 P4.h10.a.c11 | DISFact.OrderTwo.flav_eq | OrderTwoClassify.lean:764 | Flavour conservation along the quark flow of a shape leaves the flavours of t...
 P4.h10.a.1 | DISFact.OrderTwo.mem_labellings_of_region_qqg | OrderTwoClassify.lean:794 | Classification without counterterms
+P4.h15.a.d1 | DISFact.FiniteEps.ConvInt | OrderTwoFiniteEps.lean:24 | The three integrals of `conv C f x` converge
+P4.h15.a.h1 | DISFact.FiniteEps.conv_lin_of_conv | OrderTwoFiniteEps.lean:30 | `conv` is linear in the coefficient function
+P4.h15.a.h2 | DISFact.FiniteEps.ConvInt.add | OrderTwoFiniteEps.lean:55 | The sum of two coefficient functions keeps `ConvInt`
+P4.h15.a.h3 | DISFact.FiniteEps.conv_add_of_conv | OrderTwoFiniteEps.lean:62 | `conv` of a sum
+P4.h15.a.h4 | DISFact.FiniteEps.plus_integrable | OrderTwoFiniteEps.lean:74 | The subtracted plus part of a kernel of polynomial type is integrable against...
+P4.h15.a.h5 | DISFact.FiniteEps.plus_low | OrderTwoFiniteEps.lean:86 | A kernel of polynomial type is integrable away from `z = 1`
+P4.h15.a.h6 | DISFact.FiniteEps.convInt_of_poly | OrderTwoFiniteEps.lean:98 | `ConvInt` for a kernel of polynomial type with a regular part that is integra...
+P4.h15.a.h7 | DISFact.FiniteEps.isPoly_expectedZ1qq | OrderTwoFiniteEps.lean:110 | `Z¹_qq` [H.P2] has polynomial type at `ε = 0`
+P4.h15.a1 | DISFact.FiniteEps.sum_conv_real | OrderTwoFiniteEps.lean:128 | The four real kernels on a Hölder density
+P4.h15.a | DISFact.FiniteEps.sum_conv_real_add_vertex | OrderTwoFiniteEps.lean:179 | The order-two kernels on a Hölder density
+P4.h15.z.h1 | DISFact.FiniteEps.exists_pdfBare_holderAt | OrderTwoFiniteEps.lean:258 | The bare tree PDFs of all flavours and both flows are Hölder at every `x ∈ (0...
+P4.h15.z | DISFact.FiniteEps.eventually_pdfRenEps_two_fermion | OrderTwoFiniteEps.lean:273 | The order-two regulated PDF of a quark or antiquark
+P4.h15.b | DISFact.FiniteEps.sum_disTree_mul | OrderTwoFiniteEps.lean:297 | Born-weighted sums over partons are sums over flavours and flows
+P4.h15.r1 | DISFact.FiniteEps.targetSet_skel | OrderTwoFiniteEpsSum.lean:36 | The target set of a graph with a skeleton is the region with empty content
+P4.h15.r2 | DISFact.FiniteEps.card_skelSet | OrderTwoFiniteEpsSum.lean:48 | The number of collinear vertices of a content
+P4.h15.r3 | DISFact.FiniteEps.exists_content | OrderTwoFiniteEpsSum.lean:60 | The content of a region
+P4.h15.r4 | DISFact.FiniteEps.sum_region_split | OrderTwoFiniteEpsSum.lean:68 | The regions of a class graph by the number of collinear vertices
+P4.h15.c.d1 | DISFact.FiniteEps.regionSum | OrderTwoFiniteEpsSum.lean:94 | The region terms of all labellings of `Γ₀`
+P4.h15.c.d2 | DISFact.FiniteEps.regionCardSum | OrderTwoFiniteEpsSum.lean:98 | The region terms with `n` collinear vertices, of all labellings of `Γ₀`
+P4.h15.c.h1 | DISFact.FiniteEps.isDIS_of_mem | OrderTwoFiniteEpsSum.lean:103 | A labelling of a representative is a DIS graph
+P4.h15.c.h2 | DISFact.FiniteEps.regionSum_eq | OrderTwoFiniteEpsSum.lean:108 | A class sum by the number of collinear vertices
+P4.h15.c.h3 | DISFact.FiniteEps.regionCardSum_outer | OrderTwoFiniteEpsSum.lean:121 | Interference and vertex graphs have no region with three collinear vertices
+P4.h15.c.h4 | DISFact.FiniteEps.regionSum_eq_targetTermD | OrderTwoFiniteEpsSum.lean:133 | A class whose graphs have the region `{T}` only
+P4.h15.c.h5 | DISFact.FiniteEps.regionCardSum_ladder | OrderTwoFiniteEpsSum.lean:147 | The region terms `{T, x}`, `{T, y}` of the rung sum to `0`, both flows
+P4.h15.c.h6 | DISFact.FiniteEps.graph_true_eq_rev | OrderTwoFiniteEpsSum.lean:175 | The antiquark representatives are the reversed quark ones ([P4.h13.anti.l.b1]...
+P4.h15.c.d3 | DISFact.FiniteEps.RegionXClass | OrderTwoFiniteEpsSum.lean:213 | The class value of the region terms `{T, x}` of an interference (`m ≠ s`) or...
+P4.h15.c.d4 | DISFact.FiniteEps.RegionWClass | OrderTwoFiniteEpsSum.lean:223 | The class value of the region term `T_{T} Γ` of the graphs with two target gl...
+P4.h15.c.h7 | DISFact.FiniteEps.RegionXClass.named | OrderTwoFiniteEpsSum.lean:231 | [P4.h15.c.d3] with the names of the sums
+P4.h15.c.h8 | DISFact.FiniteEps.RegionWClass.named | OrderTwoFiniteEpsSum.lean:238 | [P4.h15.c.d4] with the names of the sums
+P4.h15.c.h9 | DISFact.FiniteEps.ladder_top_named | OrderTwoFiniteEpsSum.lean:244 | [P4.h11.c] with the names of the sums
+P4.h15.c.d5 | DISFact.FiniteEps.AntiTargetClasses | OrderTwoFiniteEpsSum.lean:253 | The class values of the region terms `C_{T} Γ` for the antiquark flow of the...
+P4.h15.f.h1 | DISFact.FiniteEps.sum_liveShapes | OrderTwoFiniteEpsSum.lean:281 | The live shapes, written out
+P4.h15.f.d1 | DISFact.FiniteEps.realConv | OrderTwoFiniteEpsSum.lean:293 | The four real kernels on a density
+P4.h15.f.d2 | DISFact.FiniteEps.FlowValue | OrderTwoFiniteEpsSum.lean:301 | The region terms of the classes without counterterm, one flavour and flow
+P4.h15.f.h0 | DISFact.FiniteEps.flow_algebra | OrderTwoFiniteEpsSum.lean:309 | The algebra of [P4.h15.f.h2], with one variable for each class sum
+P4.h15.f.h2 | DISFact.FiniteEps.flow_point | OrderTwoFiniteEpsSum.lean:320 | One flavour and flow at one `ε`, from the values of the class sums; `C` names...
+P4.h15.f.h3 | DISFact.FiniteEps.flowValue_of_classes | OrderTwoFiniteEpsSum.lean:359 | [P4.h15.f.d2] from the class sums, for either flow
+P4.h15.f.q | DISFact.FiniteEps.flowValue_quark | OrderTwoFiniteEpsSum.lean:405 | The quark flow
+P4.h15.f.a | DISFact.FiniteEps.flowValue_antiquark | OrderTwoFiniteEpsSum.lean:431 | The antiquark flow, from the open classes [P4.h15.c.d3]–[P4.h15.c.d5]; the ru...
+P4.h15.t | DISFact.FiniteEps.sum_ct_classes | OrderTwoFiniteEpsSum.lean:469 | The counterterm classes at an `ε` with `δ₁ = δ₂`
+P4.h15.g | DISFact.FiniteEps.point_algebra | OrderTwoFiniteEpsSum.lean:487 | One flavour and flow of the identity, at one `ε`, as algebra
+P4.h15.c.h10 | DISFact.FiniteEps.antiTargetClasses | OrderTwoFiniteEpsSum.lean:494 | The four `{T}` class sums of the antiquark flow ([P4.h13.anti.s])
+P4.h15 | DISFact.FiniteEps.sum_regionTermValue_two_finiteEps | OrderTwoFiniteEpsSum.lean:504 | The finite-`ε` identity at order two , for `0 < Q`, `0 < μ_r`, `x ∈ (0, 1)` i...
 P4.h11.d1 | DISFact.OrderTwo.ladderParton | OrderTwoLadder.lean:27 | The parton of the ladder
 P4.h11.d2 | DISFact.OrderTwo.pdfLadder | OrderTwoLadder.lean:33 | The PDF ladder
 P4.h11.a1 | DISFact.OrderTwo.pdfLadder_incidence | OrderTwoLadder.lean:49 | The DIS ladder and the PDF ladder have the same incidence data

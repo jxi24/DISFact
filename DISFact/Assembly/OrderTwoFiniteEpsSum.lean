@@ -1,5 +1,6 @@
 import DISFact.Assembly.OrderTwoFiniteEps
 import DISFact.Assembly.OrderTwoAntiLadderSum
+import DISFact.Assembly.OrderTwoAntiRealSum
 import DISFact.Assembly.OrderTwoLadderSum
 import DISFact.Assembly.HardKernelRegionCt
 import DISFact.Assembly.HardKernelVertexNestedSum
@@ -10,11 +11,10 @@ import DISFact.Assembly.WilsonOneReal
 # [P4.h15] The finite-`ε` identity at order two, from the class sums
 
 `sum_regionTermValue_two_finiteEps`: the sum of all region values at order two is the weighted Born sum with the regulated PDF plus
-the hard kernel on the tree PDF, near `ε = 0`. The class sums that are proved are used directly. Those still open are hypotheses, in
-the form of their owners (`NOTES/prep-270-h15.md`):
+the hard kernel on the tree PDF, near `ε = 0`. The class sums that are proved are used directly. Those still open are hypotheses
+(`NOTES/prep-270-h15.md`):
 * `RegionXClass` for the vertices (both flows) and the antiquark interference (#264);
-* `RegionWClass`, two target gluons (#265);
-* `AntiTargetClasses`, the terms `C_{T} Γ` of the antiquark interference, struck line and vertices (#266, `OrderTwoAntiRealSum.lean`).
+* `RegionWClass`, two target gluons (#265).
 -/
 
 namespace DISFact.FiniteEps
@@ -490,14 +490,21 @@ theorem point_algebra {w e b P δ φ B2 R2 z K r v L : ℂ} (hL : L = w * (e * b
   rw [hL, hR, hB, hK]
   ring
 
+/-- **[P4.h15.c.h10]** The four `{T}` class sums of the antiquark flow ([P4.h13.anti.s]). -/
+theorem antiTargetClasses (hG : th.gaugeParam = 1) (hT : T.CollinearScaling) {x Q μ : ℝ} (hx : 0 < x) (hx1 : x < 1) (hQ : 0 < Q)
+    (hμ : 0 < μ) (f : Fin th.nf) : AntiTargetClasses ren.ct T i x Q μ (fun ε => ren.pdfBare T 0 (.antiquark f) μ ε) f where
+  outerLeft := sum_targetRegionD_outerLeft_anti hG i ren ren.ct T hT hx hx1 hQ hμ μ f
+  outerRight := sum_targetRegionD_outerRight_anti hG i ren ren.ct T hT hx hx1 hQ hμ μ f
+  struck := sum_targetTermD_struck_anti hG i ren ren.ct T hT hx hx1 hQ hμ μ f
+  vertex := sum_targetRegionD_vertex_pdfBare_anti ren hG ren.ct T hT i hx hx1 hQ hμ μ f
+
 /-- **[P4.h15] The finite-`ε` identity at order two**, for `0 < Q`, `0 < μ_r`, `x ∈ (0, 1)` in Feynman gauge: near `ε = 0` the region
 values of the order-two DIS graphs sum to `weight(x)` times the Born sum with the regulated order-two PDF, plus `e_f²` times the hard
-kernel [P4.h14.e7] on the bare tree PDF. Hypotheses beyond [H2], [H3]: the class sums still open, `hX` (#264), `hW` (#265), `hA` (#266). -/
+kernel [P4.h14.e7] on the bare tree PDF. Hypotheses beyond [H2], [H3]: the class sums still open, `hX` (#264) and `hW` (#265). -/
 theorem sum_regionTermValue_two_finiteEps (hren : ren.Valid) (hG : th.gaugeParam = 1) (hT : T.CollinearScaling)
     (x : Set.Ioo (0 : ℝ) 1) {Q μr : ℝ} (hQ : 0 < Q) (hμr : 0 < μr) (μf : ℝ)
     (hX : ∀ (f : Fin th.nf) (anti m s : Bool), anti = true ∨ m = s → RegionXClass ren.ct T i x Q μr f anti m s)
-    (hW : ∀ (f : Fin th.nf) (anti : Bool) (c : Option Bool), RegionWClass ren.ct T i x Q μr f anti c)
-    (hA : ∀ f : Fin th.nf, AntiTargetClasses ren.ct T i x Q μr (fun ε => ren.pdfBare T 0 (.antiquark f) μr ε) f) :
+    (hW : ∀ (f : Fin th.nf) (anti : Bool) (c : Option Bool), RegionWClass ren.ct T i x Q μr f anti c) :
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ∑ Γ ∈ disGraphs th.nf 2, ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε =
         (i.weight x : ℂ) *
@@ -516,7 +523,8 @@ theorem sum_regionTermValue_two_finiteEps (hren : ren.Valid) (hG : th.gaugeParam
     refine Filter.eventually_all.2 fun ⟨f, a⟩ => ?_
     cases a
     · exact flowValue_quark ren T i hG hT x.2.1 x.2.2 hQ hμr f (fun s => hX f false s s (.inr rfl)) (hW f false)
-    · exact flowValue_antiquark ren T i hG hT x.2.1 x.2.2 hQ hμr f (fun m s => hX f true m s (.inl rfl)) (hW f true) (hA f)
+    · exact flowValue_antiquark ren T i hG hT x.2.1 x.2.2 hQ hμr f (fun m s => hX f true m s (.inl rfl)) (hW f true)
+        (antiTargetClasses ren T i hG hT x.2.1 x.2.2 hQ hμr f)
   obtain ⟨α, hα, hH⟩ := exists_pdfBare_holderAt ren T hT
   have hα' : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ‖ε‖ < α :=
     nhdsWithin_le_nhds ((isOpen_lt continuous_norm continuous_const).mem_nhds (by simpa using hα))

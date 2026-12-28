@@ -2671,6 +2671,49 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h10.a.c10 | `DISFact.OrderTwo.fin4_ext` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
 | P4.h10.a.c11 | `DISFact.OrderTwo.flav_eq` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
 | P4.h10.a.1 | `DISFact.OrderTwo.mem_labellings_of_region_qqg` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved | Classification without counterterms |
+| P4.h15.a.d1 | `DISFact.FiniteEps.ConvInt` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | def | def |  |
+| P4.h15.a.h1 | `DISFact.FiniteEps.conv_lin_of_conv` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved |  |
+| P4.h15.a.h2 | `DISFact.FiniteEps.ConvInt.add` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved |  |
+| P4.h15.a.h3 | `DISFact.FiniteEps.conv_add_of_conv` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved |  |
+| P4.h15.a.h4 | `DISFact.FiniteEps.plus_integrable` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved |  |
+| P4.h15.a.h5 | `DISFact.FiniteEps.plus_low` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved |  |
+| P4.h15.a.h6 | `DISFact.FiniteEps.convInt_of_poly` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved |  |
+| P4.h15.a.h7 | `DISFact.FiniteEps.isPoly_expectedZ1qq` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved |  |
+| P4.h15.a1 | `DISFact.FiniteEps.sum_conv_real` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved | The four real kernels on a Hölder density |
+| P4.h15.a | `DISFact.FiniteEps.sum_conv_real_add_vertex` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved | The order-two kernels on a Hölder density |
+| P4.h15.z.h1 | `DISFact.FiniteEps.exists_pdfBare_holderAt` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved |  |
+| P4.h15.z | `DISFact.FiniteEps.eventually_pdfRenEps_two_fermion` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved | The order-two regulated PDF of a quark or antiquark |
+| P4.h15.b | `DISFact.FiniteEps.sum_disTree_mul` | `DISFact/Assembly/OrderTwoFiniteEps.lean` | theorem | proved | Born-weighted sums over partons |
+| P4.h15.r1 | `DISFact.FiniteEps.targetSet_skel` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.r2 | `DISFact.FiniteEps.card_skelSet` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.r3 | `DISFact.FiniteEps.exists_content` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.r4 | `DISFact.FiniteEps.sum_region_split` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.d1 | `DISFact.FiniteEps.regionSum` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | def | def |  |
+| P4.h15.c.d2 | `DISFact.FiniteEps.regionCardSum` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | def | def |  |
+| P4.h15.c.h1 | `DISFact.FiniteEps.isDIS_of_mem` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.h2 | `DISFact.FiniteEps.regionSum_eq` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.h3 | `DISFact.FiniteEps.regionCardSum_outer` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.h4 | `DISFact.FiniteEps.regionSum_eq_targetTermD` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.h5 | `DISFact.FiniteEps.regionCardSum_ladder` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.h6 | `DISFact.FiniteEps.graph_true_eq_rev` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.d3 | `DISFact.FiniteEps.RegionXClass` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | def | def |  |
+| P4.h15.c.d4 | `DISFact.FiniteEps.RegionWClass` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | def | def |  |
+| P4.h15.c.h7 | `DISFact.FiniteEps.RegionXClass.named` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.h8 | `DISFact.FiniteEps.RegionWClass.named` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.h9 | `DISFact.FiniteEps.ladder_top_named` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.d5 | `DISFact.FiniteEps.AntiTargetClasses` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | structure | def |  |
+| P4.h15.f.h1 | `DISFact.FiniteEps.sum_liveShapes` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.f.d1 | `DISFact.FiniteEps.realConv` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | def | def |  |
+| P4.h15.f.d2 | `DISFact.FiniteEps.FlowValue` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | def | def |  |
+| P4.h15.f.h0 | `DISFact.FiniteEps.flow_algebra` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.f.h2 | `DISFact.FiniteEps.flow_point` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.f.h3 | `DISFact.FiniteEps.flowValue_of_classes` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.f.q | `DISFact.FiniteEps.flowValue_quark` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.f.a | `DISFact.FiniteEps.flowValue_antiquark` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.t | `DISFact.FiniteEps.sum_ct_classes` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.g | `DISFact.FiniteEps.point_algebra` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15.c.h10 | `DISFact.FiniteEps.antiTargetClasses` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved |  |
+| P4.h15 | `DISFact.FiniteEps.sum_regionTermValue_two_finiteEps` | `DISFact/Assembly/OrderTwoFiniteEpsSum.lean` | theorem | proved | The finite-`ε` identity at order two |
 | P4.h11.d1 | `DISFact.OrderTwo.ladderParton` | `DISFact/Assembly/OrderTwoLadder.lean` | abbrev | def |  |
 | P4.h11.d2 | `DISFact.OrderTwo.pdfLadder` | `DISFact/Assembly/OrderTwoLadder.lean` | abbrev | def | The PDF ladder |
 | P4.h11.a1 | `DISFact.OrderTwo.pdfLadder_incidence` | `DISFact/Assembly/OrderTwoLadder.lean` | theorem | proved |  |
