@@ -655,6 +655,47 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.z16a | `DISFact.HardKernelReal.coeff_two_six_ctCutRightG` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z19a | `DISFact.HardKernelReal.endpoint_ctCutRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved |  |
 | P4.h13.z19 | `DISFact.HardKernelReal.disOneLoop_ctCutRight` | `DISFact/Assembly/HardKernelCt.lean` | theorem | proved | The cut-line `ctQuark` right of the cut |
+| P4.h13.y20 | `DISFact.HardKernelReal.ResRel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | def | def |  |
+| P4.h13.y21 | `DISFact.HardKernelReal.quarkLineD_res_unrelabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y22 | `DISFact.HardKernelReal.chainElemsD_res_unrelabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y23 | `DISFact.HardKernelReal.LineGraph` | `DISFact/Assembly/HardKernelCtRelabel.lean` | structure | def |  |
+| P4.h13.y23a | `DISFact.HardKernelReal.quarkDISNumerator_nil` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y24 | `DISFact.HardKernelReal.numerator_line_unrelabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y25 | `DISFact.HardKernelReal.externalPoint_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y26 | `DISFact.HardKernelReal.disEndpoint_tree_unrelabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y27 | `DISFact.HardKernelReal.outQ` | `DISFact/Assembly/HardKernelCtRelabel.lean` | def | def |  |
+| P4.h13.y27 | `DISFact.HardKernelReal.sameQ` | `DISFact/Assembly/HardKernelCtRelabel.lean` | def | def |  |
+| P4.h13.y27a | `DISFact.HardKernelReal.pairs_perm` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y28 | `DISFact.HardKernelReal.struckLines_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y28a | `DISFact.HardKernelReal.resPair` | `DISFact/Assembly/HardKernelCtRelabel.lean` | abbrev | def |  |
+| P4.h13.y29 | `DISFact.HardKernelReal.struckLines_of_struckCt` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y30 | `DISFact.HardKernelReal.struckCt_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y31 | `DISFact.HardKernelReal.disOneLoop_line_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y32 | `DISFact.HardKernelReal.disOneLoop_cutLine_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y33 | `DISFact.HardKernelReal.line_ctCurrent` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y34 | `DISFact.HardKernelReal.line_ctCut` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y35 | `DISFact.HardKernelReal.disOneLoop_ctCurrent_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y36 | `DISFact.HardKernelReal.disOneLoop_ctCut_relabel` | `DISFact/Assembly/HardKernelCtRelabel.lean` | theorem | proved |  |
+| P4.h13.y40 | `DISFact.HardKernelReal.legs_cases` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y41 | `DISFact.HardKernelReal.field_of_legs` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y42 | `DISFact.HardKernelReal.keep_of_legs` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y43 | `DISFact.HardKernelReal.mem_labellings_ct` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved | Classification |
+| P4.h13.y44 | `DISFact.HardKernelReal.hasSideVtx_of_mem` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y44 | `DISFact.HardKernelReal.disjoint_of_side` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y45 | `DISFact.HardKernelReal.disjoint_ct` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y46 | `DISFact.HardKernelReal.sum_delta_class` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y47 | `DISFact.HardKernelReal.disOneLoop_gluonCt` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y48 | `DISFact.HardKernelReal.sum_oneCut_ct` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved | The counterterm part of the partonic side |
+| P4.h13.y49 | `DISFact.HardKernelReal.disCutCt_flat` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y49 | `DISFact.HardKernelReal.disOneLoop_flat` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y50 | `DISFact.HardKernelReal.disOneLoop_eq_zero_of_cuts` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y51 | `DISFact.HardKernelReal.parts_disOneLoop` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y52 | `DISFact.HardKernelReal.pair_sum` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y53 | `DISFact.HardKernelReal.sum_treeResidue` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y54 | `DISFact.HardKernelReal.sum_not_twoCut` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y55 | `DISFact.HardKernelReal.pair_partonicDISOrderTwo` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved | The order-two partonic coefficient [G.37.E35] of `F₂/x` for a quark target |
+| P4.h13.y56 | `DISFact.HardKernelReal.pair_quarkKernel` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved |  |
+| P4.h13.y57 | `DISFact.HardKernelReal.eventually_pair_quarkKernel` | `DISFact/Assembly/HardKernelDelta.lean` | theorem | proved | The partonic side of P4 at `k = 2`, quark channel of `F₂/x` |
 | P4.h14.a1 | `DISFact.norm_plusTest_le` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved |  |
 | P4.h14.a2 | `DISFact.tendsto_conv_of_dominated` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved | Limit of a kernel against a Hölder function |
 | P4.h14.c1 | `DISFact.isCoeffLimit_of_dominated` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved | `IsCoeffLimit` witness from a dominated kernel |
@@ -1344,15 +1385,19 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.n5 | `DISFact.HardKernelReal.disOneLoop_plus_relabel` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | The value of any labelling |
 | P4.h13.n6 | `DISFact.HardKernelReal.data_ladder` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n7 | `DISFact.HardKernelReal.chain_ladder` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
+| P4.h13.n8a | `DISFact.HardKernelReal.parts_relabel_ladder` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8 | `DISFact.HardKernelReal.pair_relabel_ladder` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | Every labelling of `ladderG` has the value of `ladderG` |
 | P4.h13.n6 | `DISFact.HardKernelReal.data_outerLeft` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n7 | `DISFact.HardKernelReal.chain_outerLeft` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
+| P4.h13.n8a | `DISFact.HardKernelReal.parts_relabel_outerLeft` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8 | `DISFact.HardKernelReal.pair_relabel_outerLeft` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | Every labelling of `outerLeftG` has the value of `outerLeftG` |
 | P4.h13.n6 | `DISFact.HardKernelReal.data_outerRight` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n7 | `DISFact.HardKernelReal.chain_outerRight` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
+| P4.h13.n8a | `DISFact.HardKernelReal.parts_relabel_outerRight` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8 | `DISFact.HardKernelReal.pair_relabel_outerRight` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | Every labelling of `outerRightG` has the value of `outerRightG` |
 | P4.h13.n6 | `DISFact.HardKernelReal.data_struck` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n7 | `DISFact.HardKernelReal.chain_struck` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
+| P4.h13.n8a | `DISFact.HardKernelReal.parts_relabel_struck` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved |  |
 | P4.h13.n8 | `DISFact.HardKernelReal.pair_relabel_struck` | `DISFact/Assembly/HardKernelRelabelValue.lean` | theorem | proved | Every labelling of `struckG` has the value of `struckG` |
 | P4.h13.x3 | `DISFact.HardKernelReal.endpointRegAny_zero` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
 | P4.h13.x3 | `DISFact.HardKernelReal.disTwoBody_zero` | `DISFact/Assembly/HardKernelTwoCut.lean` | theorem | proved |  |
