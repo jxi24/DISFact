@@ -536,7 +536,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2 | `DISFact.sum_born_pdfBare_one_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | proved | PDF-side classification at order one |
 | P4.h8.s3 | `DISFact.sum_regionTermValue_adjacent_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Family matching at order one |
 | P4.h8 | `DISFact.sum_regionTermValue_one_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Labelled order-one Ward matching |
-| P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
+| P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
 | P4.d1.d3 | `DISFact.partonOfField` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Parton of a field label |
 | P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Parton entering `H` from `A` |
@@ -641,6 +641,85 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.S.4 | `DISFact.summedRemainderSuppressed_of_factorization` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | Converse of [P5.S.1] |
 | P5.S.5 | `DISFact.dis_factorization_oneLoop_of_graphRemainder` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | One-loop factorization from power counting per forward graph |
 | P5.S.6 | `DISFact.dis_factorization_oneLoop_of_H4_H5` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The statement of [P5.1] from [P5.S.5] and [P5.S.3] |
+| H3.z1 | `DISFact.OrderTwo.poleDist_abs` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z2 | `DISFact.OrderTwo.poleDist_cases` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z3 | `DISFact.OrderTwo.same_near` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z4 | `DISFact.OrderTwo.each_near` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z5 | `DISFact.OrderTwo.ae_boundary` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z5a | `DISFact.OrderTwo.far_leg` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z5b | `DISFact.OrderTwo.quark_le` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z6 | `DISFact.OrderTwo.collinearDist_plus` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z6a | `DISFact.OrderTwo.totalWeight_eq` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z6b | `DISFact.OrderTwo.omega_le_gluonOmega` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z7a | `DISFact.OrderTwo.ksLeft` | `DISFact/Assembly/H3TwoGluon.lean` | def | def |  |
+| H3.z7b | `DISFact.OrderTwo.ksRight` | `DISFact/Assembly/H3TwoGluon.lean` | def | def |  |
+| H3.z7c | `DISFact.OrderTwo.ksEach` | `DISFact/Assembly/H3TwoGluon.lean` | def | def |  |
+| H3.z7d | `DISFact.OrderTwo.weights_same` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z7e | `DISFact.OrderTwo.weights_each` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z8a | `DISFact.OrderTwo.sliceLegs_left` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved | Two gluons on the left are a slice |
+| H3.z8b | `DISFact.OrderTwo.sliceLegs_right` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved | Two gluons on the right are a slice |
+| H3.z8c | `DISFact.OrderTwo.sliceLegs_each` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved | One gluon on each side is a slice |
+| H3.z9a | `DISFact.OrderTwo.twoPoleRegular_twoAmp` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved |  |
+| H3.z9 | `DISFact.OrderTwo.twoGluonPoleRegular_of_collinearScaling` | `DISFact/Assembly/H3TwoGluon.lean` | theorem | proved | H3 gives the pole limit of two target gluons |
+| H3.w1 | `DISFact.OrderTwo.poleMaj` | `DISFact/Assembly/H3TwoGluonPole.lean` | def | def |  |
+| H3.w1a | `DISFact.OrderTwo.integrable_poleMaj` | `DISFact/Assembly/H3TwoGluonPole.lean` | theorem | proved |  |
+| H3.w1b | `DISFact.OrderTwo.le_poleMaj` | `DISFact/Assembly/H3TwoGluonPole.lean` | theorem | proved |  |
+| H3.w1c | `DISFact.OrderTwo.rpow_div_le_poleMaj` | `DISFact/Assembly/H3TwoGluonPole.lean` | theorem | proved |  |
+| H3.w1d | `DISFact.OrderTwo.rpow_le_rpow_half` | `DISFact/Assembly/H3TwoGluonPole.lean` | theorem | proved |  |
+| H3.w2 | `DISFact.OrderTwo.norm_linePole_le` | `DISFact/Assembly/H3TwoGluonPole.lean` | theorem | proved | One subtracted pole, pointwise |
+| H3.w3 | `DISFact.OrderTwo.norm_stripPole_le` | `DISFact/Assembly/H3TwoGluonPole.lean` | theorem | proved | The plane where only `t` is near its pole, pointwise |
+| H3.w4 | `DISFact.OrderTwo.TwoPoleBound` | `DISFact/Assembly/H3TwoGluonPole.lean` | structure | def | Bounds of a numerator at two poles |
+| H3.w5 | `DISFact.OrderTwo.TwoPoleBound.regular` | `DISFact/Assembly/H3TwoGluonPole.lean` | theorem | proved | The bounds [H3.w4] make the numerator regular at the two poles |
+| H3.w6a | `DISFact.OrderTwo.TwoPoleRegular.const_mul` | `DISFact/Assembly/H3TwoGluonPole.lean` | theorem | proved |  |
+| H3.w6b | `DISFact.OrderTwo.TwoPoleRegular.sum` | `DISFact/Assembly/H3TwoGluonPole.lean` | theorem | proved |  |
+| H3.y1 | `DISFact.OrderTwo.poleDist` | `DISFact/Assembly/H3TwoGluonSlice.lean` | def | def |  |
+| H3.y1c | `DISFact.OrderTwo.poleDist_facts` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y1d | `DISFact.OrderTwo.poleDist_nonneg` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y1e | `DISFact.OrderTwo.continuous_poleDist` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y1a | `DISFact.OrderTwo.half_le_poleDist` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y1b | `DISFact.OrderTwo.ae_poleDist_pos` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y2 | `DISFact.OrderTwo.edgeMaj` | `DISFact/Assembly/H3TwoGluonSlice.lean` | def | def |  |
+| H3.y2b | `DISFact.OrderTwo.edgeMaj_nonneg` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y2c | `DISFact.OrderTwo.min_rpow_le` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y2a | `DISFact.OrderTwo.integrable_edgeMaj` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y3 | `DISFact.OrderTwo.holder_pair_le` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved | The difference bound inside the margin |
+| H3.y4 | `DISFact.OrderTwo.size_pair_le` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved | The difference bound outside the margin |
+| H3.y5 | `DISFact.OrderTwo.LegsIn` | `DISFact/Assembly/H3TwoGluonSlice.lean` | def | def |  |
+| H3.y5a | `DISFact.OrderTwo.LegsOut` | `DISFact/Assembly/H3TwoGluonSlice.lean` | def | def |  |
+| H3.y6 | `DISFact.OrderTwo.gluonOmega` | `DISFact/Assembly/H3TwoGluonSlice.lean` | def | def |  |
+| H3.y7 | `DISFact.OrderTwo.SliceLegs` | `DISFact/Assembly/H3TwoGluonSlice.lean` | structure | def | Slices with two target gluons |
+| H3.y8 | `DISFact.OrderTwo.SliceLegs.amp_eq_zero` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y9 | `DISFact.OrderTwo.SliceLegs.conserving` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y10 | `DISFact.OrderTwo.SliceLegs.inside_or_out` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y11 | `DISFact.OrderTwo.SliceLegs.continuousOn` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved | Continuity of the slice inside the support |
+| H3.y12 | `DISFact.OrderTwo.SliceLegs.aestronglyMeasurable` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved | Measurability of the slice |
+| H3.y6a | `DISFact.OrderTwo.one_le_gluonOmega` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y13 | `DISFact.OrderTwo.weight_rpow_le` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved |  |
+| H3.y14 | `DISFact.OrderTwo.SliceLegs.twoPoleRegular` | `DISFact/Assembly/H3TwoGluonSlice.lean` | theorem | proved | Two target gluons at two poles |
+| H3.x1 | `DISFact.OrderTwo.LegVar` | `DISFact/Assembly/H3TwoGluonWeight.lean` | abbrev | def |  |
+| H3.x2 | `DISFact.OrderTwo.legPhi` | `DISFact/Assembly/H3TwoGluonWeight.lean` | def | def |  |
+| H3.x2b | `DISFact.OrderTwo.legPhi_nonneg` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x2a | `DISFact.OrderTwo.integrable_legPhi` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x3 | `DISFact.OrderTwo.twoMaj` | `DISFact/Assembly/H3TwoGluonWeight.lean` | def | def |  |
+| H3.x3b | `DISFact.OrderTwo.twoMaj_nonneg` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x3a | `DISFact.OrderTwo.integrable_twoMaj` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x4 | `DISFact.OrderTwo.legZ` | `DISFact/Assembly/H3TwoGluonWeight.lean` | def | def |  |
+| H3.x4c | `DISFact.OrderTwo.one_le_legZ` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x4a | `DISFact.OrderTwo.tau_le_legZ` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x4b | `DISFact.OrderTwo.omega_le_legZ` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x5 | `DISFact.OrderTwo.weak_le_legPhi` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x6 | `DISFact.OrderTwo.strong_le_legPhi` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x7 | `DISFact.OrderTwo.pair_le_legPhi` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x8 | `DISFact.OrderTwo.legPow` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved |  |
+| H3.x9a | `DISFact.OrderTwo.weights_le_twoMaj_same` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved | Two gluons on one side |
+| H3.x9b | `DISFact.OrderTwo.weights_le_twoMaj_each` | `DISFact/Assembly/H3TwoGluonWeight.lean` | theorem | proved | One gluon on each side |
+| H3.t1 | `DISFact.TargetSubgraph.min_le_rpow_mul_rpow` | `DISFact/Assembly/H3TwoPole.lean` | theorem | proved |  |
+| H3.t2 | `DISFact.TargetSubgraph.CollinearScaling.gluon_zero_min` | `DISFact/Assembly/H3TwoPole.lean` | theorem | proved | Size and difference at once |
+| H3.t3 | `DISFact.TargetSubgraph.min_size_holder_le` | `DISFact/Assembly/H3TwoPole.lean` | theorem | proved | The interpolated difference bound |
+| H3.t4 | `DISFact.TargetSubgraph.exists_interp_exponent` | `DISFact/Assembly/H3TwoPole.lean` | theorem | proved | The exponents are integrable |
+| H3.t5 | `DISFact.TargetSubgraph.gluonSetConserving_twoLeft` | `DISFact/Assembly/H3TwoPole.lean` | theorem | proved | Both gluons on the left |
+| H3.t6 | `DISFact.TargetSubgraph.gluonSetConserving_oneEach` | `DISFact/Assembly/H3TwoPole.lean` | theorem | proved | One gluon on each side |
+| H3.t7 | `DISFact.TargetSubgraph.gluonSetConserving_twoRight` | `DISFact/Assembly/H3TwoPole.lean` | theorem | proved | Both gluons on the right |
 | P4.h13.d1 | `DISFact.GE.findField_eq_of_count` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
 | P4.h13.d2 | `DISFact.GE.count_quark_le_one` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
 | P4.h13.d3 | `DISFact.GE.nextQuark_rev` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved | One step of the reversed flow |
@@ -7294,9 +7373,60 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v30 | `DISFact.CtGraphs.card_labellings_of_rigid_nbr` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2.v32 | `DISFact.CtGraphs.card_labellings_repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V7) |
 | R.15a.3.p2.v33 | `DISFact.CtGraphs.card_labellings_repVtx_mul_label` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V7) |
+| P4.h12.a.x.l | `DISFact.WilsonOne.preIntegrandD_topLeft_rev` | `DISFact/Assembly/WilsonOneAnti.lean` | theorem | proved | The pre-integrand of `T_{T,x} Γ` |
+| P4.h12.a.x.r | `DISFact.WilsonOne.preIntegrandD_topRight_rev` | `DISFact/Assembly/WilsonOneAnti.lean` | theorem | proved | The pre-integrand of `T_{T,x} Γ` |
+| P4.h12.a.x.e1 | `DISFact.WilsonOne.evalD_topLeft_relabel_anti` | `DISFact/Assembly/WilsonOneAnti.lean` | theorem | proved | The region value of `T_{T,x} Γ` |
+| P4.h12.a.x.e2 | `DISFact.WilsonOne.evalD_topRight_relabel_anti` | `DISFact/Assembly/WilsonOneAnti.lean` | theorem | proved | The region value of `T_{T,x} Γ` |
+| P4.h12.a.x.h1 | `DISFact.WilsonOne.sum_region_card_two_rev` | `DISFact/Assembly/WilsonOneAnti.lean` | theorem | proved |  |
+| P4.h12.a.x.i | `DISFact.WilsonOne.regionTwoSum_interference_anti` | `DISFact/Assembly/WilsonOneAnti.lean` | theorem | proved | The interference cuts, antiquark flow |
+| P4.h12.a.x | `DISFact.WilsonOne.regionTwoSum_eq` | `DISFact/Assembly/WilsonOneAnti.lean` | theorem | proved | One target gluon, all classes |
+| P4.h12.a.y | `DISFact.WilsonOne.regionXClass` | `DISFact/Assembly/WilsonOneAnti.lean` | theorem | proved | The hypotheses `RegionXClass` |
+| P4.h12.a.c.h1b | `DISFact.WilsonOne.labellings_eq_of_both` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved |  |
+| P4.h12.a.c.h1 | `DISFact.WilsonOne.bij_outer_vertex` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved |  |
+| P4.h12.a.c.d0 | `DISFact.WilsonOne.realA` | `DISFact/Assembly/WilsonOneClasses.lean` | abbrev | def |  |
+| P4.h12.a.c.h1a | `DISFact.WilsonOne.graph_anti` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved |  |
+| P4.h12.a.c.h1c | `DISFact.WilsonOne.anti_vertex_left` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved |  |
+| P4.h12.a.c.h1c | `DISFact.WilsonOne.anti_vertex_right` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved |  |
+| P4.h12.a.c.h2 | `DISFact.WilsonOne.labellings_outer_vertex` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved |  |
+| P4.h12.a.c.d1 | `DISFact.WilsonOne.regionTwoSum` | `DISFact/Assembly/WilsonOneClasses.lean` | def | def |  |
+| P4.h12.a.c.d2 | `DISFact.WilsonOne.bornW` | `DISFact/Assembly/WilsonOneClasses.lean` | def | def |  |
+| P4.h12.a.c.v | `DISFact.WilsonOne.regionTwoSum_vertex` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved | Vertex cuts, both flows |
+| P4.h12.a.c.q | `DISFact.WilsonOne.regionTwoSum_quark` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved | All cuts, quark flow |
+| P4.h12.a | `DISFact.WilsonOne.sum_regionTwoSum_quark` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved | One target gluon, quark flow |
+| P4.h12.a.c.r | `DISFact.WilsonOne.classSum_real` | `DISFact/Assembly/WilsonOneClasses.lean` | theorem | proved |  |
 | P4.h12.a1.a | `DISFact.WilsonOne.isLimCont_of_tendsto_sub` | `DISFact/Assembly/WilsonOneLimit.lean` | theorem | proved |  |
 | P4.h12.a1 | `DISFact.WilsonOne.limCont_eq_of_tendsto_sub` | `DISFact/Assembly/WilsonOneLimit.lean` | theorem | proved | Comparison of continued limits |
 | P4.h12.a1.c | `DISFact.WilsonOne.limCont_eq_mul_of_tendsto_sub` | `DISFact/Assembly/WilsonOneLimit.lean` | theorem | proved |  |
+| P4.h12.a.v.d1 | `DISFact.WilsonOne.wilsonA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | abbrev | def |  |
+| P4.h12.a.v6 | `DISFact.WilsonOne.field_wilsonA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a.v7 | `DISFact.WilsonOne.vertexColor_wilsonA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a.v.d5 | `DISFact.WilsonOne.antiAssign` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | def | def |  |
+| P4.h12.a.v8 | `DISFact.WilsonOne.colourSum_wilsonA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved | Colour and spin sum of a PDF graph `wilsonA` |
+| P4.h12.a.v9 | `DISFact.WilsonOne.sum_target_wilsonA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a.v.d2 | `DISFact.WilsonOne.ae` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | def | def |  |
+| P4.h12.a.v.h1a | `DISFact.WilsonOne.vertex_wilsonA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a.v.h2a | `DISFact.WilsonOne.eikVertex_wilsonA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a.v.h1 | `DISFact.WilsonOne.vertex_xA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a.v.h2 | `DISFact.WilsonOne.eikVertex_xA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a.v.m | `DISFact.WilsonOne.pdfMatD_xA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a.v.s | `DISFact.WilsonOne.sum_xA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a.v.p | `DISFact.WilsonOne.preIntegrandD_xA` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved | Pre-integrand of the antiquark graphs |
+| P4.h12.a.v.q | `DISFact.WilsonOne.preForm_antiquark` | `DISFact/Assembly/WilsonOnePdfAnti.lean` | theorem | proved |  |
+| P4.h12.a3.i.h1 | `DISFact.WilsonOne.exists_two_coords` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.h2 | `DISFact.WilsonOne.integral_two_coords` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.h3 | `DISFact.WilsonOne.integrable_shear` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.h4 | `DISFact.WilsonOne.integrable_inv_denom_sq` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.h5 | `DISFact.WilsonOne.LegAmp.integrable_minus` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.a | `DISFact.WilsonOne.integrable_virKer_two` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved | The kernel is integrable over both minus components |
+| P4.h12.a3.i.h6 | `DISFact.WilsonOne.integral_minus_shift` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.b | `DISFact.WilsonOne.splitDR_integral_virKer_shift` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.h7 | `DISFact.WilsonOne.endpointRegAny_eq_integral_of_bound_two` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.c | `DISFact.WilsonOne.endpoint_virPhi_scale` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.h8 | `DISFact.WilsonOne.LegAmp.const_mul` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.h9a | `DISFact.WilsonOne.integral_pi_unique` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.i.h9 | `DISFact.WilsonOne.integral_pin_one` | `DISFact/Assembly/WilsonOnePdfInt.lean` | theorem | proved |  |
+| P4.h12.a3.m.v | `DISFact.WilsonOne.pdfGraphValue_vG` | `DISFact/Assembly/WilsonOnePdfMatch.lean` | theorem | proved | The value of the virtual PDF graphs |
+| P4.h12.a3.m | `DISFact.WilsonOne.sum_region_vertex_eq_pdf` | `DISFact/Assembly/WilsonOnePdfMatch.lean` | theorem | proved | The vertex cut on the side `s` |
 | P4.h12.a3.g.d1 | `DISFact.WilsonOne.virLeftG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | abbrev | def |  |
 | P4.h12.a3.g.d2 | `DISFact.WilsonOne.virRightG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | abbrev | def |  |
 | P4.h12.a3.g.h1 | `DISFact.WilsonOne.virG_eq` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
@@ -7313,6 +7443,102 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h12.a3.g.h8 | `DISFact.WilsonOne.eikLinesD_virRightG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved |  |
 | P4.h12.a3.g.l | `DISFact.WilsonOne.preIntegrandD_virLeftG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved | Pre-integrand of the virtual PDF graph left of the cut |
 | P4.h12.a3.g.r | `DISFact.WilsonOne.preIntegrandD_virRightG` | `DISFact/Assembly/WilsonOnePdfPre.lean` | theorem | proved | Pre-integrand of the virtual PDF graph right of the cut |
+| P4.h12.a.w.d1 | `DISFact.WilsonOne.rG` | `DISFact/Assembly/WilsonOnePdfReal.lean` | abbrev | def |  |
+| P4.h12.a.w.d2 | `DISFact.WilsonOne.densA` | `DISFact/Assembly/WilsonOnePdfReal.lean` | def | def |  |
+| P4.h12.a.w.h0 | `DISFact.WilsonOne.ladderAmp_densA` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.p | `DISFact.WilsonOne.realForm` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.h3 | `DISFact.WilsonOne.real_flow` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.h4 | `DISFact.WilsonOne.rG_loops` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.d5 | `DISFact.WilsonOne.WRoute` | `DISFact/Assembly/WilsonOnePdfReal.lean` | structure | def |  |
+| P4.h12.a.w.h5 | `DISFact.WilsonOne.exists_wRoute` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.h6 | `DISFact.WilsonOne.WRoute.coeff` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.h7 | `DISFact.WilsonOne.WRoute.hardShape` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.h8 | `DISFact.WilsonOne.WRoute.onShell` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.h9 | `DISFact.WilsonOne.WRoute.ltCoeff` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.h10 | `DISFact.WilsonOne.WRoute.pin` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.d6 | `DISFact.WilsonOne.wMom` | `DISFact/Assembly/WilsonOnePdfReal.lean` | def | def |  |
+| P4.h12.a.w.h11 | `DISFact.WilsonOne.WRoute.lineMom` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.v1 | `DISFact.WilsonOne.WRoute.lines` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.v2 | `DISFact.WilsonOne.WRoute.propFac_ql` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.v3 | `DISFact.WilsonOne.WRoute.pre` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved | The pre-integrand |
+| P4.h12.a.w.d8 | `DISFact.WilsonOne.wInt` | `DISFact/Assembly/WilsonOnePdfReal.lean` | def | def |  |
+| P4.h12.a.w.v5 | `DISFact.WilsonOne.wInt_eq` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.v6 | `DISFact.WilsonOne.ladderAmp_mul_const` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.v7 | `DISFact.WilsonOne.integral_wInt` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved | The outer integral |
+| P4.h12.a.w.h12 | `DISFact.WilsonOne.real_cutReps` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.v4 | `DISFact.WilsonOne.real_hardValueOne` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.h13 | `DISFact.WilsonOne.rG_isPDF` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved |  |
+| P4.h12.a.w.v8 | `DISFact.WilsonOne.pdfGraphValue_rG_of_transport` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved | The value of the PDF graph on a labelling |
+| P4.h12.a.w | `DISFact.WilsonOne.pdfGraphValue_rG` | `DISFact/Assembly/WilsonOnePdfReal.lean` | theorem | proved | The value of the real PDF graphs |
+| P4.h12.a.t.d1 | `DISFact.WilsonOne.xG` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | abbrev | def |  |
+| P4.h12.a.t.d1a | `DISFact.WilsonOne.es` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | def | def |  |
+| P4.h12.a.t.g2 | `DISFact.WilsonOne.xG_slots` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h17 | `DISFact.WilsonOne.eikonal_slots_xG` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h18 | `DISFact.WilsonOne.eikNext_xG_relabel` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h19 | `DISFact.WilsonOne.eikChain_xG_relabel` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h20 | `DISFact.WilsonOne.findField_op_xG` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h21 | `DISFact.WilsonOne.eikNear_xG_relabel` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h22 | `DISFact.WilsonOne.eikNear_xG` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h23 | `DISFact.WilsonOne.eikonalVertexColor_xG_relabel` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h41 | `DISFact.WilsonOne.emission_slots_relabel` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h23a | `DISFact.WilsonOne.xG_colour` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.h24 | `DISFact.WilsonOne.colorFactorD_xG_relabel` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.d2 | `DISFact.WilsonOne.une` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | def | def |  |
+| P4.h12.a.t.e1 | `DISFact.WilsonOne.eikPropagatorPlus_xG_relabel` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.e2 | `DISFact.WilsonOne.eikLinesD_xG_relabel` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.d3 | `DISFact.WilsonOne.ha` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | def | def |  |
+| P4.h12.a.t.d3 | `DISFact.WilsonOne.hb` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | def | def |  |
+| P4.h12.a.t.d3 | `DISFact.WilsonOne.md` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | def | def |  |
+| P4.h12.a.t.d3 | `DISFact.WilsonOne.xa` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | def | def |  |
+| P4.h12.a.t.d3 | `DISFact.WilsonOne.xb` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | def | def |  |
+| P4.h12.a.t.d3 | `DISFact.WilsonOne.la` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | def | def |  |
+| P4.h12.a.t.d3 | `DISFact.WilsonOne.lb` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | def | def |  |
+| P4.h12.a.t.g3 | `DISFact.WilsonOne.xG_walks` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.g4 | `DISFact.WilsonOne.xG_acyclic` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.g5 | `DISFact.WilsonOne.xG_kinds` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a.t.g6 | `DISFact.WilsonOne.pdfChain_xG_relabel` | `DISFact/Assembly/WilsonOnePdfRelabel.lean` | theorem | proved |  |
+| P4.h12.a3.p.d1 | `DISFact.WilsonOne.vG` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | abbrev | def |  |
+| P4.h12.a3.p.d2 | `DISFact.WilsonOne.vl` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | def | def |  |
+| P4.h12.a3.p.h1 | `DISFact.WilsonOne.v_flow` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h2 | `DISFact.WilsonOne.vG_loops` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h3 | `DISFact.WilsonOne.vG_cut` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h4 | `DISFact.WilsonOne.vG_cutReps` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.d4 | `DISFact.WilsonOne.VRoute` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | structure | def |  |
+| P4.h12.a3.p.h5 | `DISFact.WilsonOne.exists_vRoute` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h6 | `DISFact.WilsonOne.eikonalProp_neg` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.d5 | `DISFact.WilsonOne.PreForm` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | def | def |  |
+| P4.h12.a3.p.h7 | `DISFact.WilsonOne.preForm_quark` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h8 | `DISFact.WilsonOne.VRoute.coeff` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h9 | `DISFact.WilsonOne.VRoute.hardShape` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h10 | `DISFact.WilsonOne.VRoute.onShell` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h11 | `DISFact.WilsonOne.VRoute.pin` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h12 | `DISFact.WilsonOne.VRoute.lineMom` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.h13 | `DISFact.WilsonOne.VRoute.ltCoeff` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved |  |
+| P4.h12.a3.p.k | `DISFact.WilsonOne.VRoute.pre` | `DISFact/Assembly/WilsonOnePdfRoute.lean` | theorem | proved | The pre-integrand is the kernel |
+| P4.h12.a.u.h1 | `DISFact.WilsonOne.vertexLineD_wilson_congr_coeff` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved |  |
+| P4.h12.a.u.h2 | `DISFact.WilsonOne.eikVertexD_congr_coeff` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved |  |
+| P4.h12.a.u.d1 | `DISFact.WilsonOne.glCoeff` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | def | def |  |
+| P4.h12.a.u.h3 | `DISFact.WilsonOne.gluonTermsD_base` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved |  |
+| P4.h12.a.u.h4 | `DISFact.WilsonOne.pdfMatD_base_one` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved |  |
+| P4.h12.a.u.h5 | `DISFact.WilsonOne.glCoeff_relabel` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved |  |
+| P4.h12.a.u.h6 | `DISFact.WilsonOne.xG_oneGluonLine` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved |  |
+| P4.h12.a.u.h7 | `DISFact.WilsonOne.xG_gluon` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved |  |
+| P4.h12.a.u.m | `DISFact.WilsonOne.pdfMatD_xG_relabel` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved | The PDF matrix [GE.E32f] transports |
+| P4.h12.a.u.p1 | `DISFact.WilsonOne.xG_pre_eq` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved |  |
+| P4.h12.a.u | `DISFact.WilsonOne.xG_pre_unrelabel` | `DISFact/Assembly/WilsonOnePdfTransport.lean` | theorem | proved | The pre-integrand of the graphs `mixG` transports |
+| P4.h12.a3.v.g1 | `DISFact.WilsonOne.termEvalDAt_two_free` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved |  |
+| P4.h12.a3.v.g2 | `DISFact.WilsonOne.hardValueOne_two_bps` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved |  |
+| P4.h12.a3.v.g3 | `DISFact.WilsonOne.integral_outer_pinned` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved |  |
+| P4.h12.a3.v.d3 | `DISFact.WilsonOne.bpLoops` | `DISFact/Assembly/WilsonOnePdfValue.lean` | def | def |  |
+| P4.h12.a3.v.g4 | `DISFact.WilsonOne.breakpoints_eq_two` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved |  |
+| P4.h12.a3.v.h1 | `DISFact.WilsonOne.vG_cutReps_relabel` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved |  |
+| P4.h12.a3.v.d1 | `DISFact.WilsonOne.loBp` | `DISFact/Assembly/WilsonOnePdfValue.lean` | def | def |  |
+| P4.h12.a3.v.h2a | `DISFact.WilsonOne.loBp_cases` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved |  |
+| P4.h12.a3.v.h2 | `DISFact.WilsonOne.breakpoints_vG` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved |  |
+| P4.h12.a3.v.d2 | `DISFact.WilsonOne.Transports` | `DISFact/Assembly/WilsonOnePdfValue.lean` | def | def |  |
+| P4.h12.a3.v.h3 | `DISFact.WilsonOne.hardIntegrand_vG` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved |  |
+| P4.h12.a3.v.h4 | `DISFact.WilsonOne.hardValueOne_vG` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved | The hard loop's value |
+| P4.h12.a3.v | `DISFact.WilsonOne.pdfGraphValue_vG_of_transport` | `DISFact/Assembly/WilsonOnePdfValue.lean` | theorem | proved | The value of the virtual PDF graph on a labelling |
 | P4.h12.a2.h1 | `DISFact.WilsonOne.sum_region_card_two_relabel` | `DISFact/Assembly/WilsonOneReal.lean` | theorem | proved |  |
 | P4.h12.a2.l | `DISFact.WilsonOne.sum_region_interference_left` | `DISFact/Assembly/WilsonOneReal.lean` | theorem | proved | The interference `T x c | y c' T` |
 | P4.h12.a2.r | `DISFact.WilsonOne.sum_region_interference_right` | `DISFact/Assembly/WilsonOneReal.lean` | theorem | proved | The mirror interference `T c y | c' x T` |
@@ -7409,6 +7635,233 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.w10 | `DISFact.TargetSubgraph.collinearDist_nonneg` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
 | P4.h8.w11 | `DISFact.TargetSubgraph.decayWeight_zero` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
 | P4.h8.w12 | `DISFact.TargetSubgraph.holder_gluon_slice` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Wilson pole Hölder bound from H3 |
+| P4.h12.b.k.d1 | `DISFact.OrderTwo.TransportsD` | `DISFact/Assembly/WilsonTwoClass.lean` | def | def |  |
+| P4.h12.b.k.d2 | `DISFact.OrderTwo.TransportsG` | `DISFact/Assembly/WilsonTwoClass.lean` | def | def |  |
+| P4.h12.b.k1 | `DISFact.OrderTwo.isRegion_wilD` | `DISFact/Assembly/WilsonTwoClass.lean` | theorem | proved |  |
+| P4.h12.b.k2 | `DISFact.OrderTwo.quarkAttach_wilD` | `DISFact/Assembly/WilsonTwoClass.lean` | theorem | proved |  |
+| P4.h12.b.k3 | `DISFact.OrderTwo.onShellInsertion_wilD` | `DISFact/Assembly/WilsonTwoClass.lean` | theorem | proved |  |
+| P4.h12.b.k4 | `DISFact.OrderTwo.targetTermD_wilD` | `DISFact/Assembly/WilsonTwoClass.lean` | theorem | proved | Region term with two target K gluons, every labelling |
+| P4.h12.b.k5 | `DISFact.OrderTwo.pdfGraphValue_wilG` | `DISFact/Assembly/WilsonTwoClass.lean` | theorem | proved | PDF graph with two gluons on the Wilson line, every labelling |
+| P4.h12.b.k6 | `DISFact.OrderTwo.card_labellings_wilD` | `DISFact/Assembly/WilsonTwoClass.lean` | theorem | proved |  |
+| P4.h12.b.k7 | `DISFact.OrderTwo.regionWClass_of_transports` | `DISFact/Assembly/WilsonTwoClass.lean` | theorem | proved | The class sums with two target K gluons agree |
+| P4.h12.b.a1 | `DISFact.OrderTwo.slash_null` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved |  |
+| P4.h12.b.a2 | `DISFact.OrderTwo.slash_sandwich` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved |  |
+| P4.h12.b.a3 | `DISFact.OrderTwo.ward_step` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved | One K gluon on the hard line |
+| P4.h12.b.a4 | `DISFact.OrderTwo.ward_step_two` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved | Two K gluons on the hard line |
+| P4.h12.b.a5 | `DISFact.OrderTwo.ward_exchange_outer` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved |  |
+| P4.h12.b.a6 | `DISFact.OrderTwo.ward_exchange_inner` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved |  |
+| P4.h12.b.a7 | `DISFact.OrderTwo.ward_exchange_inner'` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved |  |
+| P4.h12.b.d2 | `DISFact.OrderTwo.hardLineFive` | `DISFact/Assembly/WilsonTwoDirac.lean` | def | def |  |
+| P4.h12.b.a8 | `DISFact.OrderTwo.flatMatD_metric_vec5_lT` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved |  |
+| P4.h12.b.a9 | `DISFact.OrderTwo.flatMatD_momenta_vec5_lT` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved |  |
+| P4.h12.b.3 | `DISFact.OrderTwo.flatMatD_ward_two` | `DISFact/Assembly/WilsonTwoDirac.lean` | theorem | proved | The hard line with two K gluons is the Born line |
+| P4.h12.b.f1 | `DISFact.OrderTwo.closedFermionLoops_wilD` | `DISFact/Assembly/WilsonTwoDisPre.lean` | theorem | proved |  |
+| P4.h12.b.f2 | `DISFact.OrderTwo.preIntegrandPPT_wilChain` | `DISFact/Assembly/WilsonTwoDisPre.lean` | theorem | proved |  |
+| P4.h12.b.f3 | `DISFact.OrderTwo.pairSpin_wilD` | `DISFact/Assembly/WilsonTwoDisPre.lean` | theorem | proved |  |
+| P4.h12.b.14 | `DISFact.OrderTwo.preIntegrandD_wilD` | `DISFact/Assembly/WilsonTwoDisPre.lean` | theorem | proved | Pre-integrand of the region term with two target K gluons |
+| P4.h12.b.t.d1 | `DISFact.OrderTwo.TwoTargetGluons` | `DISFact/Assembly/WilsonTwoGluons.lean` | structure | def |  |
+| P4.h12.b.t.h1 | `DISFact.OrderTwo.TwoTargetGluons.relabel` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.h2 | `DISFact.OrderTwo.TwoTargetGluons.facts` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.d2 | `DISFact.OrderTwo.lineRep` | `DISFact/Assembly/WilsonTwoGluons.lean` | def | def |  |
+| P4.h12.b.t.h3 | `DISFact.OrderTwo.tgtGluonReps_of_two` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.d3 | `DISFact.OrderTwo.lineEntry` | `DISFact/Assembly/WilsonTwoGluons.lean` | def | def |  |
+| P4.h12.b.t.h4 | `DISFact.OrderTwo.tgtGluonKEntry_lineRep` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.d4 | `DISFact.OrderTwo.twoVertexLine` | `DISFact/Assembly/WilsonTwoGluons.lean` | def | def |  |
+| P4.h12.b.t.h5 | `DISFact.OrderTwo.vertexLineD_of_two` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.h6 | `DISFact.OrderTwo.twoVertexLine_relabel` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.h7 | `DISFact.OrderTwo.chainElemsD_relabel_on` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.h8 | `DISFact.OrderTwo.pairHardMatD_relabel_of_two` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.h9 | `DISFact.OrderTwo.twoTargetGluons_wilD` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.h10 | `DISFact.OrderTwo.slots_wilD` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.t.h11 | `DISFact.OrderTwo.colorFactorD_wilD_relabel` | `DISFact/Assembly/WilsonTwoGluons.lean` | theorem | proved |  |
+| P4.h12.b.a10 | `DISFact.OrderTwo.flatMatD_ward_two_smul` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.d3 | `DISFact.OrderTwo.wilChain` | `DISFact/Assembly/WilsonTwoHard.lean` | def | def |  |
+| P4.h12.b.d4 | `DISFact.OrderTwo.struckDen` | `DISFact/Assembly/WilsonTwoHard.lean` | def | def |  |
+| P4.h12.b.4a | `DISFact.OrderTwo.cvec_struck` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4b | `DISFact.OrderTwo.cvec_struck_neg` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4e | `DISFact.OrderTwo.I_pow_even_values` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.d3a | `DISFact.OrderTwo.wilD` | `DISFact/Assembly/WilsonTwoHard.lean` | abbrev | def |  |
+| P4.h12.b.4d | `DISFact.OrderTwo.wilD_eq` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4g | `DISFact.OrderTwo.pairHardMatD_two` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved | The hard line of a chain with two target gluons |
+| P4.h12.b.4h | `DISFact.OrderTwo.vertexLineD_slash` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4i | `DISFact.OrderTwo.quarkLineD_uncut_tree` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4j | `DISFact.OrderTwo.tgtGluonKEntry_K` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4k | `DISFact.OrderTwo.er` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4l | `DISFact.OrderTwo.hardLineFive_value` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4c1 | `DISFact.OrderTwo.pairHardMatD_wilLR_quark` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4c2 | `DISFact.OrderTwo.pairHardMatD_wilLR_anti` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4c3 | `DISFact.OrderTwo.pairHardMatD_wilRR_quark` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4c4 | `DISFact.OrderTwo.pairHardMatD_wilRR_anti` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4c5 | `DISFact.OrderTwo.pairHardMatD_wilLL_quark` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4c6 | `DISFact.OrderTwo.pairHardMatD_wilLL_anti` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved |  |
+| P4.h12.b.4 | `DISFact.OrderTwo.pairHardMatD_wilChain` | `DISFact/Assembly/WilsonTwoHard.lean` | theorem | proved | Hard matrix with two target K gluons |
+| P4.h12.b.i.d1 | `DISFact.OrderTwo.poleInt` | `DISFact/Assembly/WilsonTwoIntegral.lean` | def | def |  |
+| P4.h12.b.i.d2 | `DISFact.OrderTwo.poleFun` | `DISFact/Assembly/WilsonTwoIntegral.lean` | def | def |  |
+| P4.h12.b.i0 | `DISFact.OrderTwo.poleFun_integral` | `DISFact/Assembly/WilsonTwoIntegral.lean` | theorem | proved |  |
+| P4.h12.b.i0a | `DISFact.OrderTwo.cons_rows` | `DISFact/Assembly/WilsonTwoIntegral.lean` | theorem | proved |  |
+| P4.h12.b.i1 | `DISFact.OrderTwo.integral_wilTerm` | `DISFact/Assembly/WilsonTwoIntegral.lean` | theorem | proved | Loop integral of the region term with two target K gluons |
+| P4.h12.b.i.h1 | `DISFact.OrderTwo.base_momenta` | `DISFact/Assembly/WilsonTwoIntegral.lean` | theorem | proved |  |
+| P4.h12.b.i.h2 | `DISFact.OrderTwo.preIntegrandD_wilG_rows` | `DISFact/Assembly/WilsonTwoIntegral.lean` | theorem | proved |  |
+| P4.h12.b.i2 | `DISFact.OrderTwo.integral_wilG` | `DISFact/Assembly/WilsonTwoIntegral.lean` | theorem | proved | Loop integral of the PDF graph with two gluons on the Wilson line |
+| P4.h12.b.u.d1 | `DISFact.OrderTwo.WilsonData` | `DISFact/Assembly/WilsonTwoLines.lean` | structure | def |  |
+| P4.h12.b.u.h1 | `DISFact.OrderTwo.WilsonData.eikNext` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h2 | `DISFact.OrderTwo.WilsonData.eikChain` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h2a | `DISFact.OrderTwo.WilsonData.chain_mem` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h3 | `DISFact.OrderTwo.WilsonData.findField_op` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h4 | `DISFact.OrderTwo.WilsonData.eikNear` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h5 | `DISFact.OrderTwo.WilsonData.eikonalVertexColor` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h6 | `DISFact.OrderTwo.WilsonData.color_emission` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h7 | `DISFact.OrderTwo.WilsonData.color_op` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h8 | `DISFact.OrderTwo.WilsonData.eikPropagatorPlus` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h9 | `DISFact.OrderTwo.WilsonData.eikLinesD` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h10 | `DISFact.OrderTwo.pdfTargetMatD_two` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h11 | `DISFact.OrderTwo.wilsonData_wilG` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h12 | `DISFact.OrderTwo.twoTargetGluons_wilG` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h13 | `DISFact.OrderTwo.colorFactorD_wilG_relabel` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h14 | `DISFact.OrderTwo.quark_slots_wilG` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h15 | `DISFact.OrderTwo.pdfChain_wilG_relabel` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h16 | `DISFact.OrderTwo.closedFermionLoops_wilG_relabel` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.u.h17 | `DISFact.OrderTwo.pdfTargetMatD_wilG_relabel` | `DISFact/Assembly/WilsonTwoLines.lean` | theorem | proved |  |
+| P4.h12.b.q1 | `DISFact.OrderTwo.integrable_twoPole` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.q2 | `DISFact.OrderTwo.abs_det_elim` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.q3 | `DISFact.OrderTwo.integral_skew_matMap` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.q4 | `DISFact.OrderTwo.momentum_haar` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.q5 | `DISFact.OrderTwo.row_split` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.q6 | `DISFact.OrderTwo.row_elim` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.q6a | `DISFact.OrderTwo.exists_row_value` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.q7 | `DISFact.OrderTwo.integral_three_cut` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved | Loop integral with one cut line, three loops |
+| P4.h12.b.q8 | `DISFact.OrderTwo.integral_three_pinned` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved | Loop integral with a pinned loop, three loops |
+| P4.h12.b.q9 | `DISFact.OrderTwo.measurePreserving_twoVar` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.q10 | `DISFact.OrderTwo.integral_twoCut_slice` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved | DIS side |
+| P4.h12.b.q11 | `DISFact.OrderTwo.integral_twoPinned_slice` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved | PDF side |
+| P4.h12.b.q12 | `DISFact.OrderTwo.poleVars` | `DISFact/Assembly/WilsonTwoLoops.lean` | def | def |  |
+| P4.h12.b.q13 | `DISFact.OrderTwo.polePlus_poleVars` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.q14 | `DISFact.OrderTwo.measurePreserving_poleVars` | `DISFact/Assembly/WilsonTwoLoops.lean` | theorem | proved |  |
+| P4.h12.b.d5 | `DISFact.OrderTwo.twoPoles` | `DISFact/Assembly/WilsonTwoMatch.lean` | def | def |  |
+| P4.h12.b.5 | `DISFact.OrderTwo.struck_eq_twoPoles` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved | Struck side |
+| P4.h12.b.d6 | `DISFact.OrderTwo.wilCoupling` | `DISFact/Assembly/WilsonTwoMatch.lean` | def | def |  |
+| P4.h12.b.6a | `DISFact.OrderTwo.wilG_emissions_left` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved |  |
+| P4.h12.b.6b | `DISFact.OrderTwo.wilG_emissions_right` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved |  |
+| P4.h12.b.6c | `DISFact.OrderTwo.wilG_emissions_both` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved |  |
+| P4.h12.b.6d | `DISFact.OrderTwo.wilG_emissions_right_far` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved |  |
+| P4.h12.b.6e | `DISFact.OrderTwo.eikonalProp_two` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved |  |
+| P4.h12.b.6f | `DISFact.OrderTwo.wilG_eikonal_reps` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved |  |
+| P4.h12.b.7a | `DISFact.OrderTwo.eikLinesD_wilG_left` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved | PDF side, both gluons left |
+| P4.h12.b.7b | `DISFact.OrderTwo.eikLinesD_wilG_right` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved | PDF side, both gluons right |
+| P4.h12.b.7c | `DISFact.OrderTwo.eikLinesD_wilG_both` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved | PDF side, one gluon on each side of the cut |
+| P4.h12.b.8 | `DISFact.OrderTwo.pairHardMatD_eq_twoPoles` | `DISFact/Assembly/WilsonTwoMatch.lean` | theorem | proved | The hard part of the region term is the Wilson line |
+| P4.h12.b.d19 | `DISFact.OrderTwo.wilEnds` | `DISFact/Assembly/WilsonTwoPdfPre.lean` | def | def |  |
+| P4.h12.b.e1 | `DISFact.OrderTwo.pdfChain_wilG` | `DISFact/Assembly/WilsonTwoPdfPre.lean` | theorem | proved |  |
+| P4.h12.b.e2 | `DISFact.OrderTwo.pdfTargetMatD_wilG` | `DISFact/Assembly/WilsonTwoPdfPre.lean` | theorem | proved |  |
+| P4.h12.b.d20 | `DISFact.OrderTwo.twoConst` | `DISFact/Assembly/WilsonTwoPdfPre.lean` | def | def |  |
+| P4.h12.b.e3 | `DISFact.OrderTwo.closedFermionLoops_wilG` | `DISFact/Assembly/WilsonTwoPdfPre.lean` | theorem | proved |  |
+| P4.h12.b.13 | `DISFact.OrderTwo.preIntegrandD_wilG` | `DISFact/Assembly/WilsonTwoPdfPre.lean` | theorem | proved | Pre-integrand of the PDF graph with two gluons on the Wilson line |
+| P4.h12.b.p1 | `DISFact.OrderTwo.norm_wardKernel_mul_le` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.p2 | `DISFact.OrderTwo.measurable_wardKernel` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.p3 | `DISFact.OrderTwo.tendsto_wardKernel_mul` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.p4 | `DISFact.OrderTwo.tendsto_integral_unit_mul` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.p5 | `DISFact.OrderTwo.integrable_wardKernel_cutoff` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.p6 | `DISFact.OrderTwo.tendsto_wardKernel_cutoff` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.d0 | `DISFact.OrderTwo.twoPoleRem` | `DISFact/Assembly/WilsonTwoPole.lean` | def | def |  |
+| P4.h12.b.d1 | `DISFact.OrderTwo.TwoPoleRegular` | `DISFact/Assembly/WilsonTwoPole.lean` | structure | def | Regular numerator for two poles |
+| P4.h12.b.p7 | `DISFact.OrderTwo.tendsto_linePole` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.p8 | `DISFact.OrderTwo.tendsto_planePole` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.p9 | `DISFact.OrderTwo.measurePreserving_poleSwap` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.1 | `DISFact.OrderTwo.tendsto_integral_twoPole` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved | The two-variable Wilson pole limit |
+| P4.h12.b.2 | `DISFact.OrderTwo.limUnder_twoPole` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.p10 | `DISFact.OrderTwo.measurePreserving_poleShear` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.p11 | `DISFact.OrderTwo.integral_twoPole_shear` | `DISFact/Assembly/WilsonTwoPole.lean` | theorem | proved |  |
+| P4.h12.b.r.d1 | `DISFact.OrderTwo.zlc` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r.d2 | `DISFact.OrderTwo.RowData` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r.d3 | `DISFact.OrderTwo.lc3` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r1 | `DISFact.OrderTwo.RowData.zcomb` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r2 | `DISFact.OrderTwo.RowData.lineMomentum` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r3 | `DISFact.OrderTwo.zlc_projLoops` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r4 | `DISFact.OrderTwo.RowData.abs_det` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r5 | `DISFact.OrderTwo.RowData.targetSpans` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r.d4 | `DISFact.OrderTwo.legTab` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r.d5 | `DISFact.OrderTwo.tabD` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r.d6 | `DISFact.OrderTwo.tabG` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r.d7 | `DISFact.OrderTwo.cutD` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r.d8 | `DISFact.OrderTwo.cutG` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r.d9 | `DISFact.OrderTwo.rowsD` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r.d10 | `DISFact.OrderTwo.rowsG` | `DISFact/Assembly/WilsonTwoRoute.lean` | def | def |  |
+| P4.h12.b.r6 | `DISFact.OrderTwo.flow_wilD` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r7 | `DISFact.OrderTwo.flow_wilG` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r8 | `DISFact.OrderTwo.rowData_wilD` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r9 | `DISFact.OrderTwo.rowData_wilG` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r10 | `DISFact.OrderTwo.loops_two` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r11 | `DISFact.OrderTwo.targetSpans_wilD` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r12 | `DISFact.OrderTwo.targetSpans_wilG` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r13 | `DISFact.OrderTwo.qCoeff_wilD` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r14 | `DISFact.OrderTwo.cutReps_two` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved |  |
+| P4.h12.b.r15 | `DISFact.OrderTwo.termEvalDAt_cut_free` | `DISFact/Assembly/WilsonTwoRoute.lean` | theorem | proved | Value at fixed light-front variables of a `hardPlus` term with the single cut line `c` |
+| P4.h12.b.d7 | `DISFact.OrderTwo.TwoIdx` | `DISFact/Assembly/WilsonTwoSlice.lean` | abbrev | def |  |
+| P4.h12.b.d8 | `DISFact.OrderTwo.twoAmp` | `DISFact/Assembly/WilsonTwoSlice.lean` | def | def |  |
+| P4.h12.b.d8a | `DISFact.OrderTwo.twoAmpF` | `DISFact/Assembly/WilsonTwoSlice.lean` | def | def |  |
+| P4.h12.b.d9 | `DISFact.OrderTwo.twoColor` | `DISFact/Assembly/WilsonTwoSlice.lean` | def | def |  |
+| P4.h12.b.d10 | `DISFact.OrderTwo.twoSum` | `DISFact/Assembly/WilsonTwoSlice.lean` | def | def |  |
+| P4.h12.b.d11 | `DISFact.OrderTwo.TwoVar` | `DISFact/Assembly/WilsonTwoSlice.lean` | abbrev | def |  |
+| P4.h12.b.d12 | `DISFact.OrderTwo.polePlus` | `DISFact/Assembly/WilsonTwoSlice.lean` | def | def |  |
+| P4.h12.b.d13 | `DISFact.OrderTwo.twoSlice` | `DISFact/Assembly/WilsonTwoSlice.lean` | def | def |  |
+| P4.h12.b.d14 | `DISFact.OrderTwo.TwoGluonPoleRegular` | `DISFact/Assembly/WilsonTwoSlice.lean` | def | def | What the pole limit needs from the target |
+| P4.h12.b.9 | `DISFact.OrderTwo.twoPoles_eq` | `DISFact/Assembly/WilsonTwoSlice.lean` | theorem | proved |  |
+| P4.h12.b.10 | `DISFact.OrderTwo.limUnder_twoSlice` | `DISFact/Assembly/WilsonTwoSlice.lean` | theorem | proved | The pole limit of the region term is the constant times the pole limit of the PDF graph |
+| P4.h12.b.s1 | `DISFact.OrderTwo.not_pair_both` | `DISFact/Assembly/WilsonTwoSort.lean` | theorem | proved |  |
+| P4.h12.b.s2 | `DISFact.OrderTwo.mergeSort_eq_of_key` | `DISFact/Assembly/WilsonTwoSort.lean` | theorem | proved | Stable sort by a key |
+| P4.h12.b.s3 | `DISFact.OrderTwo.targetFactorEdges_four` | `DISFact/Assembly/WilsonTwoSort.lean` | theorem | proved |  |
+| P4.h12.b.d15 | `DISFact.OrderTwo.twoLegs` | `DISFact/Assembly/WilsonTwoSumDis.lean` | def | def |  |
+| P4.h12.b.d16 | `DISFact.OrderTwo.of_ite_ne_zero` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.d17 | `DISFact.OrderTwo.sum_reindex` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.dd1 | `DISFact.OrderTwo.slotsD` | `DISFact/Assembly/WilsonTwoSumDis.lean` | def | def |  |
+| P4.h12.b.dd2 | `DISFact.OrderTwo.asgD` | `DISFact/Assembly/WilsonTwoSumDis.lean` | def | def |  |
+| P4.h12.b.d1 | `DISFact.OrderTwo.targetFactorEdges_wilD` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.d2 | `DISFact.OrderTwo.targetFactor_wilD` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.d3 | `DISFact.OrderTwo.asgD_injective` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.d4 | `DISFact.OrderTwo.asgD_spin` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.d5a | `DISFact.OrderTwo.vertexColor_wilD` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.d5b | `DISFact.OrderTwo.colorFactorD_wilD` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.d6a | `DISFact.OrderTwo.exists_asgD` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.d7a | `DISFact.OrderTwo.colorFactorD_asgD` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved |  |
+| P4.h12.b.11 | `DISFact.OrderTwo.sum_wilD` | `DISFact/Assembly/WilsonTwoSumDis.lean` | theorem | proved | Index sum of the DIS graph with two target K gluons |
+| P4.h12.b.gd1 | `DISFact.OrderTwo.slotsG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | def | def |  |
+| P4.h12.b.gd2 | `DISFact.OrderTwo.asgG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | def | def |  |
+| P4.h12.b.g1 | `DISFact.OrderTwo.targetFactorEdges_wilG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g2 | `DISFact.OrderTwo.targetFactor_wilG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g3 | `DISFact.OrderTwo.asgG_injective` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g4 | `DISFact.OrderTwo.asgG_spin` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.d18 | `DISFact.OrderTwo.wilEnd` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | def | def |  |
+| P4.h12.b.g5a | `DISFact.OrderTwo.eikColor_wilGN3` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g5b | `DISFact.OrderTwo.eikColor_wilGN4` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g5c | `DISFact.OrderTwo.eikColor_wilGR3` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g5d | `DISFact.OrderTwo.eikColor_wilGR4` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g5e | `DISFact.OrderTwo.eikColor_wilGL3` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g5f | `DISFact.OrderTwo.eikColor_wilGL4` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g5 | `DISFact.OrderTwo.eikonalVertexColor_wilG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g6 | `DISFact.OrderTwo.vertexColor_wilG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g7 | `DISFact.OrderTwo.colorFactorD_wilG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g8 | `DISFact.OrderTwo.exists_asgG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.g9 | `DISFact.OrderTwo.colorFactorD_asgG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved |  |
+| P4.h12.b.12 | `DISFact.OrderTwo.sum_wilG` | `DISFact/Assembly/WilsonTwoSumPdf.lean` | theorem | proved | Index sum of the PDF graph with two gluons on the Wilson line |
+| P4.h12.b.t1 | `DISFact.OrderTwo.transportsD` | `DISFact/Assembly/WilsonTwoTransD.lean` | theorem | proved | The pre-integrand of the projected DIS graph transports along every relabelling |
+| P4.h12.b.u.h18 | `DISFact.OrderTwo.preIntegrandD_of_singles` | `DISFact/Assembly/WilsonTwoTransG.lean` | theorem | proved |  |
+| P4.h12.b.u1 | `DISFact.OrderTwo.transportsG` | `DISFact/Assembly/WilsonTwoTransG.lean` | theorem | proved | The pre-integrand of the PDF graph transports along every relabelling |
+| P4.h12.b | `DISFact.OrderTwo.regionWClass_of_poleRegular` | `DISFact/Assembly/WilsonTwoTransG.lean` | theorem | proved | Region terms with two target K gluons, summed over all labellings |
+| P4.h12.b.v.d1 | `DISFact.OrderTwo.loopsOf` | `DISFact/Assembly/WilsonTwoValue.lean` | def | def |  |
+| P4.h12.b.v1 | `DISFact.OrderTwo.zcomb_coord` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v2 | `DISFact.OrderTwo.RowData.eq_loopsOf` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v3 | `DISFact.OrderTwo.RowData.inv` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v4 | `DISFact.OrderTwo.RowData.zlc_loopsOf` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v5 | `DISFact.OrderTwo.RowData.first_unit` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v5a | `DISFact.OrderTwo.openChain_wilD` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v.d2 | `DISFact.OrderTwo.wilTerm` | `DISFact/Assembly/WilsonTwoValue.lean` | abbrev | def |  |
+| P4.h12.b.v6 | `DISFact.OrderTwo.inflow_wilD` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v7 | `DISFact.OrderTwo.wilTerm_momenta` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v8 | `DISFact.OrderTwo.tabD_minors` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v9 | `DISFact.OrderTwo.wilTerm_cut` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v.d3 | `DISFact.OrderTwo.polesAt` | `DISFact/Assembly/WilsonTwoValue.lean` | def | def |  |
+| P4.h12.b.v10 | `DISFact.OrderTwo.polesAt_eq` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
+| P4.h12.b.v11 | `DISFact.OrderTwo.preIntegrandD_wilTerm` | `DISFact/Assembly/WilsonTwoValue.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.spacelikeQuarkTarget_legs_of_amp_ne_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.norm_spacelikeCutoff_div_le` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.mem_targetFactorEdges_of_vtx` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
@@ -9768,8 +10221,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.d3 | `DISFact.TargetSubgraph.InteriorConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Interior, momentum-conserving leg configurations |
 | H3.d3g | `DISFact.TargetSubgraph.GluonEndpointConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Gluon-endpoint, momentum-conserving leg configurations |
 | H3.d3s | `DISFact.TargetSubgraph.GluonSetEndpointConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Gluon-set-endpoint, momentum-conserving leg configurations |
+| H3.d3m | `DISFact.TargetSubgraph.GluonSetConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Gluon-set neighbourhoods with two margins |
+| H3.d3m1 | `DISFact.TargetSubgraph.gluonSetConserving_self` | `DISFact/Graphs/FeynmanRules.lean` | theorem | proved |  |
+| H3.d3m2 | `DISFact.TargetSubgraph.GluonSetConserving.toEndpoint` | `DISFact/Graphs/FeynmanRules.lean` | theorem | proved |  |
+| H3.d3m3 | `DISFact.TargetSubgraph.GluonSetConserving.margin_le_one` | `DISFact/Graphs/FeynmanRules.lean` | theorem | proved |  |
+| H3.d8 | `DISFact.TargetSubgraph.leftMomentum` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Total momentum `K` leaving the target on the left of the cut |
+| H3.d9 | `DISFact.TargetSubgraph.totalWeight` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Decay weight of the total momentum |
+| H3.d10 | `DISFact.TargetSubgraph.gluonMinusWeight` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Decay weight in the minus momenta of a set `S` of gluon legs |
 | H3.d3s1 | `DISFact.TargetSubgraph.GluonEndpointConserving.toSet` | `DISFact/Graphs/FeynmanRules.lean` | theorem | proved |  |
 | H3 | `DISFact.TargetSubgraph.CollinearScaling` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Collinear scaling of the target subgraph |
+| H3.g0 | `DISFact.TargetSubgraph.CollinearScaling.holder_gluon` | `DISFact/Graphs/FeynmanRules.lean` | theorem | proved | Hölder continuity across zero gluon plus momentum |
 | H3.g1 | `DISFact.TargetSubgraph.CollinearScaling.holder_gluon_single` | `DISFact/Graphs/FeynmanRules.lean` | theorem | proved | One gluon leg at zero plus momentum |
 | G.31 | `DISFact.LoopMomenta` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Loop momenta |
 | G.32 | `DISFact.Integrand` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Integrands |
@@ -11793,9 +12254,25 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.a1 | `DISFact.gaussTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.c18 | `DISFact.gaussTarget_holder_on` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Hölder core of `gaussTarget` |
 | H3.b1 | `DISFact.TargetSubgraph.CollinearScalingBase` | `DISFact/Regions/Hypotheses.lean` | structure | def | The clauses of [H3] without `spacelike` |
+| H3.b4 | `DISFact.TargetSubgraph.CollinearScalingBase.holder_gluon` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Hölder continuity across zero gluon plus momentum |
 | H3.b2 | `DISFact.TargetSubgraph.CollinearScaling.toBase` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.b3 | `DISFact.TargetSubgraph.CollinearScalingBase.toCollinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c19 | `DISFact.gaussTarget_amp_le_decayWeight` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Decay of `gaussTarget` without a small-`k⁺` factor |
+| H3.w1 | `DISFact.TargetSubgraph.decayWeight_nonneg'` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.w2 | `DISFact.TargetSubgraph.totalWeight_nonneg` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.w3 | `DISFact.TargetSubgraph.gluonMinusWeight_nonneg` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.w4 | `DISFact.TargetSubgraph.totalWeight_le_one` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.w5 | `DISFact.TargetSubgraph.gluonMinusWeight_le_one` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.w6 | `DISFact.TargetSubgraph.decayWeight_anti` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.w7 | `DISFact.TargetSubgraph.totalWeight_anti` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.b5 | `DISFact.TargetSubgraph.GluonZeroBound` | `DISFact/Regions/Hypotheses.lean` | def | def | The two estimates of `gluon_zero` |
+| H3.b6 | `DISFact.TargetSubgraph.GluonZeroBound.mono` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c21 | `DISFact.one_add_rpow_neg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c22 | `DISFact.lc_dot_add_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c20 | `DISFact.gaussTarget_amp_le_weights` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Size of `gaussTarget` with all weights of `gluon_zero` |
 | H3.1.b | `DISFact.gaussTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.d1e | `DISFact.gaussLegs_twoGluon` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.k0 | `DISFact.gaussTarget_twoGluon_ne_zero` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.d5 | `DISFact.gammaPlus` | `DISFact/Regions/Hypotheses.lean` | def | def | Light-cone Dirac matrices |
 | H3.d5a | `DISFact.gammaMinus` | `DISFact/Regions/Hypotheses.lean` | def | def |  |
 | H3.d4 | `DISFact.TargetSubgraph.treeQuarkDensity` | `DISFact/Regions/Hypotheses.lean` | def | def | Integrand of the tree-level quark density |
@@ -11851,6 +12328,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.3.b | `DISFact.TargetSubgraph.interior_prod_plus_ge` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Interior lower bound of the small-`k⁺` factor |
 | H3.3.f | `DISFact.TargetSubgraph.CollinearScalingBase.interior_amp_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Interior bound from the clauses [H3.b1] |
 | H3.3.c | `DISFact.TargetSubgraph.CollinearScaling.interior_amp_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Interior bound of an H3 amplitude |
+| H3.3.g | `DISFact.norm_mul_sub_mul_le_rpow` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Hölder estimate of a product |
+| H3.3.h | `DISFact.TargetSubgraph.gluonSet_amp_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Size on the neighbourhoods [H3.d3m] |
 | H3.3.e | `DISFact.TargetSubgraph.CollinearScalingBase.mulMomWeight` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The clauses [H3.b1] are preserved by a bounded Hölder momentum-dependent weight |
 | H3.3 | `DISFact.TargetSubgraph.CollinearScaling.mulMomWeight` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | H3 is preserved by a bounded Hölder momentum-dependent weight |
 | H3.3.d | `DISFact.abs_prod_sub_prod_le_sum` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
@@ -11870,6 +12349,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.k | `DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Spacelike witness, summary |
 | H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | H3 is not vacuous |
 | H3.1.g | `DISFact.exists_collinearScaling_quarkDensity_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Quark-only witness, summary |
+| H3.1.d8 | `DISFact.spacelikeGaussTarget` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike target with gluon legs |
+| H3.1.k1 | `DISFact.spacelikeGaussTarget_collinearScalingBase` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
+| H3.1.k2 | `DISFact.spacelikeGaussTarget_collinearScaling` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | A target with gluon legs obeys all of H3 |
+| H3.1.k3 | `DISFact.exists_collinearScaling_twoGluon` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The gluon clause of H3 is tested |
 | RG.T1 | `DISFact.CutGraph.IsDISBase.field_mem_sig` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
 | RG.T2 | `DISFact.CutGraph.IsDISBase.card_le_count` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
 | RG.T3 | `DISFact.CutGraph.gPower_add_le` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
