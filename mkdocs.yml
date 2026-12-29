@@ -1,0 +1,51 @@
+# Documentation site, https://jxi24.github.io/DISFact/ . Pages: site/. Built and deployed by .github/workflows/dashboard.yml.
+# Local preview: pip install mkdocs-material==9.6.14 && mkdocs serve
+site_name: DISFact
+site_description: A machine-checked proof of one-loop collinear factorization in deep-inelastic scattering
+site_url: https://jxi24.github.io/DISFact/
+repo_url: https://github.com/jxi24/DISFact
+repo_name: jxi24/DISFact
+edit_uri: edit/main/site/
+docs_dir: site
+site_dir: _site
+strict: true
+validation: {links: {not_found: warn, anchors: warn, unrecognized_links: warn}}
+theme:
+  name: material
+  font: {text: IBM Plex Sans, code: IBM Plex Mono}
+  features: [navigation.tabs, navigation.sections, navigation.top, navigation.footer, search.highlight, content.action.edit, toc.follow]
+  palette:
+    - {media: "(prefers-color-scheme: light)", scheme: default, primary: custom, accent: custom, toggle: {icon: material/weather-night, name: Dark mode}}
+    - {media: "(prefers-color-scheme: dark)", scheme: slate, primary: custom, accent: custom, toggle: {icon: material/weather-sunny, name: Light mode}}
+extra_css: [assets/katex/katex.min.css, assets/site.css]
+extra_javascript: [assets/katex/katex.min.js, assets/katex/auto-render.min.js, assets/math.js]
+hooks: [scripts/site_hooks.py]
+plugins: [search]
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.arithmatex: {generic: true}
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+nav:
+  - Overview: index.md
+  - Physicist's guide:
+      - Reading guide: guide.md
+      - The result: result.md
+      - What is assumed: assumptions.md
+      - The argument: argument.md
+      - One-loop coefficients: coefficients.md
+      - Comparison with Collins: collins.md
+  - Evidence:
+      - Checks against known physics: checks.md
+      - Verify it yourself: verify.md
+  - Scope and next steps:
+      - Limits and open problems: scope.md
+      - Beyond one loop: beyond.md
+  - Reference:
+      - Glossary: glossary.md
+      - Project status: status.md

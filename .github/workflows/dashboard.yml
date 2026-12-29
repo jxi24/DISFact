@@ -1,5 +1,5 @@
-# GitHub Pages dashboard (https://jxi24.github.io/DISFact/): regenerates dashboard/status.json from
-# main (PROGRESS.md, NOTES/blockers/INDEX.md, open and merged PRs) and deploys dashboard/. No model involved.
+# GitHub Pages site (https://jxi24.github.io/DISFact/): builds the pages in site/ with MkDocs (mkdocs.yml), adds
+# status.json from main (PROGRESS.md, NOTES/blockers/INDEX.md, open and merged PRs) and deploys. No model involved.
 # (No pull_request_target trigger: the github-pages environment refuses deployments from it.)
 name: dashboard
 
@@ -32,13 +32,20 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the site
+        run: |
+          pip install --quiet mkdocs-material==9.6.14 mkdocs==1.6.1
+          mkdocs build --strict
       - name: Generate status.json
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/lead/status_json.py dashboard/status.json
+        run: python3 scripts/lead/status_json.py _site/status.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dashboard
+          path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
