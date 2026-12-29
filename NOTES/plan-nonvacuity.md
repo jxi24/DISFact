@@ -5,7 +5,8 @@ Items marked **[L, scratch]** were compiled with no `sorry` (axioms `propext`, `
 Earlier notes: `study-witness-dimreg.md` (study C), `witness-graph-remainder.md` (#343), `blockers/B135.md`, `B138.md`.
 
 **Decided (project lead, 2026-12-29):** all recommendations of section 8. [P5.V] is corrected in `Main.lean`, (I) is [P5.V.1] in
-`Assembly/NonVacuity.lean`, [R.15c.3] is withdrawn.
+`Assembly/NonVacuity.lean`, [R.15c.3] is withdrawn. [P5.V.1] is a named proposition `OneLoopGraphRemainderNonvacuous` until it is proved,
+because the CI scan rejects new unproved theorems.
 
 ## Summary
 1. [P5.V] needs two repairs: a charge hypothesis, and a witness that vanishes at `k⁺ = P⁺`. The witness is not part of the statement.

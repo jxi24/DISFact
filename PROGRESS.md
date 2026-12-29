@@ -15,7 +15,7 @@ Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (k ≤ 2, Feynman 
 powers of g_s/(4π)) → **P5.F** `dis_factorization_feynmanGauge` (all orders; needs B1/Q10 and
 B5/Q18) → **P5** `dis_factorization` (general ξ). Joint non-vacuity of P5.1's hypotheses is
 **P5.V** `oneLoop_hypotheses_nonvacuous` (sorry); first target **P5.V.1**, the same for P5.S.5
-(sorry; `NOTES/plan-nonvacuity.md`, #271).
+(stated as a proposition, not proved; `NOTES/plan-nonvacuity.md`, #271).
 
 Axiom-clean (only `propext`, `Classical.choice`, `Quot.sound`; `#print axioms` on ICER): the
 P3 `remainder_bound`, abstract P3 **[P3.A]**; the split **[R.15]**; Wilson's axioms **[P0b]**; the B9 certificate **[H2.v3]**, **[H2.v9]**; H2 non-vacuity **[H2.v10]**,
@@ -2244,7 +2244,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.S.1 | `DISFact.factorization_of_summedRemainderSuppressed` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Matching |
 | P5.S.2 | `DISFact.summedRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Power counting |
 | P5.S.3 | `DISFact.graphRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | H4 and H5 give the bound for each forward graph |
-| P5.V.1 | `DISFact.oneLoop_graphRemainder_hypotheses_nonvacuous` | `DISFact/Assembly/NonVacuity.lean` | theorem | sorry | (TODO) The assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target |
+| P5.V.1 | `DISFact.OneLoopGraphRemainderNonvacuous` | `DISFact/Assembly/NonVacuity.lean` | def | def | Statement, not proved: the assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target |
 | P5.F | `DISFact.sum_conv_coeff_odd` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_coeff_eq_of_agree` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_oneLoopCoeff_three` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
