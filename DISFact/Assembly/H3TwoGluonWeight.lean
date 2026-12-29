@@ -21,6 +21,7 @@ abbrev LegVar : Type := ℝ × EuclideanSpace ℝ (Fin 2)
 noncomputable def legPhi (c m σ : ℝ) (v : LegVar) : ℝ :=
   (1 + c * |v.1|) ^ (-σ) * (1 + ‖v.2‖ / m) ^ (-3 : ℝ)
 
+/-- **[H3.x2b]** [H3.x2] is nonnegative. -/
 theorem legPhi_nonneg {c m : ℝ} (hc : 0 ≤ c) (hm : 0 < m) (σ : ℝ) (v : LegVar) : 0 ≤ legPhi c m σ v := by
   unfold legPhi; positivity
 
@@ -44,6 +45,7 @@ noncomputable def twoMaj (c m σ : ℝ) (y : LegVar × LegVar × LegVar) : ℝ :
   legPhi c m σ y.1 * (legPhi c m σ y.2.1 * legPhi c m σ y.2.2) +
     legPhi c m σ y.1 * (legPhi c m σ y.2.1 * legPhi c m σ (y.2.1 + y.2.2))
 
+/-- **[H3.x3b]** [H3.x3] is nonnegative. -/
 theorem twoMaj_nonneg {c m : ℝ} (hc : 0 ≤ c) (hm : 0 < m) (σ : ℝ) (y : LegVar × LegVar × LegVar) : 0 ≤ twoMaj c m σ y := by
   have h := legPhi_nonneg hc hm σ
   exact add_nonneg (mul_nonneg (h _) (mul_nonneg (h _) (h _))) (mul_nonneg (h _) (mul_nonneg (h _) (h _)))
@@ -52,6 +54,8 @@ theorem twoMaj_nonneg {c m : ℝ} (hc : 0 ≤ c) (hm : 0 < m) (σ : ℝ) (y : Le
 theorem integrable_twoMaj {c m σ : ℝ} (hc : 0 < c) (hm : 0 < m) (hσ : 1 < σ) :
     Integrable (twoMaj c m σ) (volume : Measure (LegVar × LegVar × LegVar)) := by
   have h := integrable_legPhi hc hm hσ
+  haveI : (volume : Measure LegVar).IsAddLeftInvariant :=
+    inferInstanceAs (((volume : Measure ℝ).prod (volume : Measure (EuclideanSpace ℝ (Fin 2)))).IsAddLeftInvariant)
   have h2 : Integrable (fun z : LegVar × LegVar => legPhi c m σ z.1 * legPhi c m σ (z.1 + z.2))
       ((volume : Measure LegVar).prod volume) :=
     (measurePreserving_prod_add (volume : Measure LegVar) (volume : Measure LegVar)).integrable_comp_of_integrable
@@ -61,6 +65,7 @@ theorem integrable_twoMaj {c m σ : ℝ} (hc : 0 < c) (hm : 0 < m) (hσ : 1 < σ
 /-- **[H3.x4]** The leg variable `1 + (|k²| + k_T²)/m²` of [H3.d1]. -/
 noncomputable def legZ (m : ℝ) (k : LC) : ℝ := 1 + (|LC.dot k k| + ‖k.perp‖ ^ 2) / m ^ 2
 
+/-- **[H3.x4c]** The leg variable is at least one. -/
 theorem one_le_legZ (m : ℝ) (k : LC) : 1 ≤ legZ m k := le_add_of_nonneg_right (by positivity)
 
 /-- **[H3.x4a]** The leg variable bounds the transverse momentum. -/
@@ -80,7 +85,7 @@ theorem omega_le_legZ {m B : ℝ} (hm : 0 < m) {k : LC} (hk : B ≤ |k.plus|) :
     rw [← abs_mul]
     have h3 : 2 * (k.plus * k.minus) = LC.dot k k + ‖k.perp‖ ^ 2 := by rw [h1]; ring
     have h4 : 2 * |k.plus * k.minus| = |LC.dot k k + ‖k.perp‖ ^ 2| := by
-      rw [← h3, abs_mul, abs_of_pos (two_pos : (0 : ℝ) < 2)]
+      rw [← h3, abs_mul (2 : ℝ), abs_of_pos (two_pos : (0 : ℝ) < 2)]
     rw [h4]
     exact (abs_add_le _ _).trans_eq (by rw [abs_of_nonneg (sq_nonneg ‖k.perp‖)])
   have h5 : 2 * B / m ^ 2 * |k.minus| ≤ (|LC.dot k k| + ‖k.perp‖ ^ 2) / m ^ 2 := by

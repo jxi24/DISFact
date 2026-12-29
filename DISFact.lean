@@ -288,6 +288,10 @@ import DISFact.Assembly.HardKernelRealPair
 import DISFact.Assembly.HolderPairing
 import DISFact.Assembly.HardKernelF1
 import DISFact.Assembly.HardKernelF1Value
+import DISFact.Assembly.H3TwoGluon
+import DISFact.Assembly.H3TwoGluonPole
+import DISFact.Assembly.H3TwoGluonSlice
+import DISFact.Assembly.H3TwoGluonWeight
 import DISFact.Assembly.H3TwoPole
 import DISFact.Assembly.HardKernelCt
 import DISFact.Assembly.HardKernelCtRelabel

@@ -22,6 +22,7 @@ open Filter MeasureTheory Set Topology OrderOne
 noncomputable def poleDist (P A s : ℝ) : ℝ :=
   min (min A (P - A)) (min |s - A| (min |s - P| (min |s + P| (min |s - (A - P)| |s - (A + P)|))))
 
+/-- **[H3.y1c]** The distance [H3.y1] is at most each of its entries. -/
 theorem poleDist_facts (P A s : ℝ) : poleDist P A s ≤ A ∧ poleDist P A s ≤ P - A ∧ poleDist P A s ≤ |s - A| ∧
     poleDist P A s ≤ |s - P| ∧ poleDist P A s ≤ |s + P| ∧ poleDist P A s ≤ |s - (A - P)| ∧
     poleDist P A s ≤ |s - (A + P)| := by
@@ -30,11 +31,13 @@ theorem poleDist_facts (P A s : ℝ) : poleDist P A s ≤ A ∧ poleDist P A s �
   simp only [le_min_iff] at h
   tauto
 
+/-- **[H3.y1d]** The distance [H3.y1] is nonnegative. -/
 theorem poleDist_nonneg {P A : ℝ} (hA : 0 ≤ A) (hAP : A ≤ P) (s : ℝ) : 0 ≤ poleDist P A s := by
   unfold poleDist
   have : 0 ≤ P - A := by linarith
   positivity
 
+/-- **[H3.y1e]** The distance [H3.y1] is continuous. -/
 theorem continuous_poleDist (P A : ℝ) : Continuous (poleDist P A) := by
   unfold poleDist; fun_prop
 
@@ -67,9 +70,11 @@ theorem ae_poleDist_pos {P A : ℝ} (hA : 0 < A) (hAP : A < P) : ∀ᵐ s : ℝ,
 noncomputable def edgeMaj (P A γ : ℝ) (s : ℝ) : ℝ :=
   (Icc (-(2 * P)) (2 * P)).indicator (fun s => (poleDist P A s / P) ^ (-γ)) s
 
+/-- **[H3.y2b]** [H3.y2] is nonnegative. -/
 theorem edgeMaj_nonneg {P A : ℝ} (hA : 0 < A) (hAP : A < P) (γ s : ℝ) : 0 ≤ edgeMaj P A γ s :=
   indicator_nonneg (fun s _ => Real.rpow_nonneg (div_nonneg (poleDist_nonneg hA.le hAP.le s) (by linarith)) _) s
 
+/-- **[H3.y2c]** A power of a minimum is at most the sum of the powers. -/
 theorem min_rpow_le {x y r : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : min x y ^ r ≤ x ^ r + y ^ r := by
   rcases min_choice x y with h | h <;> rw [h]
   · exact le_add_of_nonneg_right (Real.rpow_nonneg hy _)
@@ -212,7 +217,7 @@ structure SliceLegs (T : TargetSubgraph nf) (A : ℝ) (legs : List (FieldKind nf
     (∀ s, |s| < poleDist T.Pplus A t / 2 → LegsIn T.Pplus S pl (poleDist T.Pplus A t / 2) s t) ∨
       ∀ s, |s| < poleDist T.Pplus A t / 2 → LegsOut T.Pplus pl s t
   far : ∀ s t, 2 * T.Pplus < |s| ∨ 2 * T.Pplus < |t| → LegsOut T.Pplus pl s t
-  quark : ∀ s t b, 0 ≤ b → (poleDist T.Pplus A s / T.Pplus) ^ b * (poleDist T.Pplus A t / T.Pplus) ^ b ≤
+  quark : ∀ s t b : ℝ, 0 ≤ b → (poleDist T.Pplus A s / T.Pplus) ^ b * (poleDist T.Pplus A t / T.Pplus) ^ b ≤
     ∏ j ∈ Sᶜ, |pl j s t / T.Pplus| ^ b
   dist₁ : ∀ y s t, T.collinearDist (ks y s t) (ks y s 0) ≤ 2 * |t| / T.Pplus
   dist₂ : ∀ y s t, T.collinearDist (ks y s t) (ks y 0 t) ≤ 2 * |s| / T.Pplus
@@ -349,6 +354,7 @@ theorem SliceLegs.aestronglyMeasurable (L : SliceLegs T A legs S pl ks) (hT : T.
   · rw [indicator_of_notMem hxU]
     exact (L.amp_eq_zero hT (hx.resolve_left hxU) _ spins colors).symm
 
+/-- **[H3.y6a]** The variable [H3.y6] is at least one. -/
 theorem one_le_gluonOmega (T : TargetSubgraph nf) (y : TwoVar) : 1 ≤ gluonOmega T y := by
   have := T.Pplus_pos
   exact le_add_of_nonneg_right (by positivity)

@@ -12,7 +12,7 @@ namespace DISFact
 
 namespace OrderTwo
 
-open Filter MeasureTheory Set Topology OrderOne
+open _root_.DISFact.GE CtGraphs OrderOne Filter MeasureTheory Set Topology
 
 /-- **[H3.z1]** The distance to the end points bounds the distance of `|s|` and `|A − s|` to `P`. -/
 theorem poleDist_abs (P A s : ℝ) : poleDist P A s ≤ |A - s| ∧ poleDist P A s ≤ |(|s| - P)| ∧
@@ -249,9 +249,9 @@ theorem sliceLegs_left (hA : 0 < A) (hAP : A < T.Pplus) (q q' : FieldKind nf) :
     change Fin 4 at i
     fin_cases i <;> first | rfl | exact absurd hi n0 | exact absurd hi n3
   · intro y s t
-    simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub]
+    (simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub] <;> abel)
   · intro y s t
-    refine ⟨?_, ?_, ?_⟩ <;> simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub]
+    refine ⟨?_, ?_, ?_⟩ <;> (simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub] <;> abel)
   · intro j
     change Fin 4 at j
     fin_cases j
@@ -320,9 +320,9 @@ theorem sliceLegs_left (hA : 0 < A) (hAP : A < T.Pplus) (q q' : FieldKind nf) :
     simp only [sub_self, abs_zero, zero_div]
     exact le_of_eq (by ring)
   · intro ρ y s t
-    rw [totalWeight_eq T (K := ⟨A, y.1.1, y.1.2⟩) 30 (by simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub])
-      (by simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub])
-      (by simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub])]
+    rw [totalWeight_eq T (K := ⟨A, y.1.1, y.1.2⟩) 30 (by (simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub] <;> abel))
+      (by (simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub] <;> abel))
+      (by (simp [Finset.sum_filter, Fin.sum_univ_four, ksLeft, lcSub] <;> abel))]
     congr 1
     unfold TargetSubgraph.gluonMinusWeight gluonOmega
     congr 4
@@ -373,9 +373,9 @@ theorem sliceLegs_right (hA : 0 < A) (hAP : A < T.Pplus) (q q' : FieldKind nf) :
     change Fin 4 at i
     fin_cases i <;> first | rfl | exact absurd hi n0 | exact absurd hi n1
   · intro y s t
-    simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub]
+    (simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub] <;> abel)
   · intro y s t
-    refine ⟨?_, ?_, ?_⟩ <;> simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub]
+    refine ⟨?_, ?_, ?_⟩ <;> (simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub] <;> abel)
   · intro j
     change Fin 4 at j
     fin_cases j
@@ -444,9 +444,9 @@ theorem sliceLegs_right (hA : 0 < A) (hAP : A < T.Pplus) (q q' : FieldKind nf) :
     simp only [sub_self, abs_zero, zero_div]
     exact le_of_eq (by ring)
   · intro ρ y s t
-    rw [totalWeight_eq T (K := ⟨A, y.1.1, y.1.2⟩) 30 (by simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub])
-      (by simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub])
-      (by simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub])]
+    rw [totalWeight_eq T (K := ⟨A, y.1.1, y.1.2⟩) 30 (by (simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub] <;> abel))
+      (by (simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub] <;> abel))
+      (by (simp [Finset.sum_filter, Fin.sum_univ_four, ksRight, lcSub] <;> abel))]
     congr 1
     unfold TargetSubgraph.gluonMinusWeight gluonOmega
     congr 4
@@ -495,9 +495,9 @@ theorem sliceLegs_each (hA : 0 < A) (hAP : A < T.Pplus) (q q' : FieldKind nf) :
     change Fin 4 at i
     fin_cases i <;> first | rfl | exact absurd hi n0 | exact absurd hi n2
   · intro y s t
-    simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub]
+    (simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub] <;> abel)
   · intro y s t
-    refine ⟨?_, ?_, ?_⟩ <;> simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub]
+    refine ⟨?_, ?_, ?_⟩ <;> (simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub] <;> abel)
   · intro j
     change Fin 4 at j
     fin_cases j
@@ -567,9 +567,9 @@ theorem sliceLegs_each (hA : 0 < A) (hAP : A < T.Pplus) (q q' : FieldKind nf) :
     simp only [sub_self, abs_zero, zero_div, sub_zero]
     exact le_of_eq (by ring)
   · intro ρ y s t
-    rw [totalWeight_eq T (K := ⟨A, y.1.1, y.1.2⟩) 30 (by simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub])
-      (by simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub])
-      (by simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub])]
+    rw [totalWeight_eq T (K := ⟨A, y.1.1, y.1.2⟩) 30 (by (simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub] <;> abel))
+      (by (simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub] <;> abel))
+      (by (simp [Finset.sum_filter, Fin.sum_univ_four, ksEach, lcSub] <;> abel))]
     congr 1
     unfold TargetSubgraph.gluonMinusWeight gluonOmega
     congr 4
