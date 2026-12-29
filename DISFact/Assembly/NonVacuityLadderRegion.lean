@@ -19,7 +19,7 @@ open Complex Filter Set Topology MeasureTheory _root_.DISFact.GE _root_.DISFact.
 /-! ### Two meromorphic functions -/
 
 /-- **[P5.V.1.L3.h1]** Two meromorphic functions that agree for `Re ε < 0` near `0` agree near `0`. -/
-theorem eventuallyEq_of_re_neg {W G : ℂ → ℂ} (hW : MeromorphicAt W 0) (hG : MeromorphicAt G 0)
+theorem ladder_eq_of_re_neg {W G : ℂ → ℂ} (hW : MeromorphicAt W 0) (hG : MeromorphicAt G 0)
     (h : ∀ᶠ ε in 𝓝[{z : ℂ | z.re < 0}] (0 : ℂ), W ε = G ε) : W =ᶠ[𝓝[≠] 0] G := by
   rcases (hW.sub hG).eventually_eq_zero_or_eventually_ne_zero with h0 | h0
   · exact h0.mono fun ε h => sub_eq_zero.1 h
@@ -279,7 +279,7 @@ theorem ladder_region_value (th : QCDTheory) (ren : MSbarScheme th radialDimReg)
     unfold FR.couplingFactor
     exact analyticAt_const.cpow (analyticAt_const.mul analyticAt_id) (ofReal_mem_slitPlane.2 hμ)
   have hG : MeromorphicAt (ladT (th.charge f) i x Q) 0 := meromorphicAt_ladT _ i hx hx1 hQ
-  refine EventuallyEq.trans ?_ (eventuallyEq_of_re_neg (W := fun ε => (i.weight x : ℂ) * conv (Ker ε) f0 x)
+  refine EventuallyEq.trans ?_ (ladder_eq_of_re_neg (W := fun ε => (i.weight x : ℂ) * conv (Ker ε) f0 x)
     ((MeromorphicAt.const _ 0).fun_mul hmer) (hcA.meromorphicAt.fun_mul hG) ?_)
   · filter_upwards [evalD_ladder_relabel_all i ren ren.ct T hT hx hx1 hQ hμ μ f σV σH] with ε hε
     have hpdf0 : ren.pdfBare T 0 (.quark f) μ ε = f0 := funext fun ξ => (pdfBare_zero_eq_collins ren T f μ ξ ε).1
@@ -382,7 +382,7 @@ theorem ladder_region_value (th : QCDTheory) (ren : MSbarScheme th radialDimReg)
 /-! ### The region term `T_{T,x,y}` -/
 
 /-- **[P5.V.1.L3.h8]** A graph is one of its labellings. -/
-theorem mem_labellings_refl {nf : ℕ} (Γ : CutGraph nf) : Γ ∈ labellings Γ := by
+theorem ladder_self_mem {nf : ℕ} (Γ : CutGraph nf) : Γ ∈ labellings Γ := by
   classical
   exact Finset.mem_image.2 ⟨(Equiv.refl _, Equiv.refl _), Finset.mem_univ _, rfl⟩
 
@@ -422,7 +422,7 @@ theorem ladder_top_value (th : QCDTheory) (ct : CounterTerms th.nf) (hξ : th.ga
       ∑ R ∈ (Finset.univ : Finset (Region Γ)).filter (fun R => R.A.card = 3),
         evalD radialDimReg (regionTermExpr th ct (edgeQuarkTarget th.nf f) Γ i x Q μ R) ε =
       FR.couplingFactor μ ε 2 * ladU (th.charge f) i x ε := by
-  obtain ⟨V₀, H₀⟩ := hasSkel_of_mem_labellings (mem_labellings_refl (OrderTwoShape.ladder.graph f f false))
+  obtain ⟨V₀, H₀⟩ := hasSkel_of_mem_labellings (ladder_self_mem (OrderTwoShape.ladder.graph f f false))
   have hT := edgeQuarkTarget_collinearScaling th.nf f
   have a1 := ladder_top_class ct hξ (edgeQuarkTarget th.nf f) hT f false H₀ i ⟨x, hx, hx1⟩ μ hQ.ne'
   have a2 := evalD_ladder_top_eq_pdfLadder ct hξ (edgeQuarkTarget th.nf f) hT f false H₀ i ⟨x, hx, hx1⟩ μ hQ.ne'
