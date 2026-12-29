@@ -162,29 +162,33 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
     oneLoop_bound_of_R15_P4_P3 hξ ren hren T hT hfin hLR hPC hk i x hμr hμf
 
 /-- **[P5.V] (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a
-nontrivial target** (decision of the project lead, 2026-12-03). For every theory in Feynman gauge
-and every flavor `f` there is one valid MS-bar scheme (H2) and one target that obeys H3, H1
-finiteness through `K = 2`, H4 and H5 at once, whose tree-level flavor-`f` quark density is
-nonzero, and whose `g_s⁰` structure function is nonzero at some admissible point. Without the
-last two clauses the zero target would satisfy every hypothesis and [P5.1] would say nothing.
+nontrivial target** (decisions of the project lead, 2026-12-03 and 2026-12-29). For every theory in
+Feynman gauge there is one valid MS-bar scheme (H2) such that, for every flavor `f` with nonzero
+charge, one target obeys H3, H1 finiteness through `K = 2`, H4 and H5 at once; its tree-level
+flavor-`f` quark density is nonzero, and its `g_s⁰` structure function is nonzero at some admissible
+point. Without the last two clauses the zero target would satisfy every hypothesis and [P5.1] would
+say nothing. Without `th.charge f ≠ 0` the statement is false: with all charges `0` the structure
+function vanishes at order `g_s⁰` (B135). The scheme is chosen before the flavor, as in [P5.1].
 
-Intended witnesses: the scheme `MSbarScheme.oneLoop c P` ([H2.d6], valid by [H2.v14],
-with `c` obeying the Ward relation and `P` with the quark block [H2.z1]) with the one-loop QCD pole coefficients, and the spacelike
-quark-only target
-`spacelikeQuarkTarget th.nf f` ([H3.1.d4]: `gaussQuarkTarget` [H3.1.d3] times the Lipschitz cutoff
-`∏ⱼ ψ(kⱼ⁻)`, `ψ(u) = min(1, max(0, −u))`; H3 by [H3.1.h], nonzero density by [H3.1.j]). Its
-amplitude vanishes unless every leg has `k⁺ > 0` and `k⁻ < 0`, so `k² < 0` ([H3.1.i]): every
-one-loop external invariant is spacelike or lightlike, so the witness avoids the ring zeros of B15
-and the mixed-sign `i0` limits of B17 (decision of the project lead, 2026-12-04, Q-H3-witness
-amendment). It is also the H3.1 witness (H3 clause `spacelike`, Q-TIMELIKE, project lead 2026-12-24). The finiteness, H4 and H5 clauses need the
-graph values ([G.34]–[G.36]) and the approximator ([RG.11]). Both have bodies now, the graph values
-with a limited scope ([GE.14], [GE.15]). The H5 clause
-`dimReg` (B21 (c2.0), 2026-12-07) for the witness follows from [R.15c] once its family tasks
-[R.15c.1], [R.15c.3], [R.15c.4] are proved ([R.15c.2] is). Open problems with this statement and
-with [R.15c.3]: `NOTES/blockers/B135.md`. -/
-theorem oneLoop_hypotheses_nonvacuous (th : QCDTheory) (hξ : th.gaugeParam = 1)
-    (f : Fin th.nf) :
+**Status.** Open: it is not known in Lean whether H4 and H5 can hold together with H1–H3 for a
+nontrivial target. First target is the weaker [P5.V.1] (`Assembly/NonVacuity.lean`), with
+`GraphRemainderSuppressed` in place of H4 and H5. Plan: `NOTES/plan-nonvacuity.md`.
+
+Intended witnesses:
+* the scheme `MSbarScheme.oneLoop c P` ([H2.d6], valid by [H2.v14]) with the one-loop quark
+  self-energy poles in `c`, and for `P` the quark block [H2.d7] with gluon entries `0`. The QCD gluon
+  row cannot be used while the gluon PDF is evaluated as `0` (B138, #288);
+* a spacelike quark-only target: `spacelikeQuarkTarget th.nf f` ([H3.1.d4]) times `1 − k⁺/P⁺` per
+  leg, so that the quark density is `∝ (1 − ξ)²`. The factor is needed because the density of
+  `spacelikeQuarkTarget` does not vanish at `ξ = 1`, where `pdf_finite` then fails (B135). All legs
+  have `k⁺ > 0` and `k⁻ < 0`, so `k² < 0`: the witness avoids the ring zeros of B15 and the
+  mixed-sign `i0` limits of B17 (Q-H3-witness amendment, 2026-12-04; Q-TIMELIKE, 2026-12-24).
+
+The witness is special (spin structure `γ⁻` only, colour singlet, no gluon legs): the result would show
+that the hypotheses are consistent, not that they hold for realistic targets. -/
+theorem oneLoop_hypotheses_nonvacuous (th : QCDTheory) (hξ : th.gaugeParam = 1) :
     ∃ ren : MSbarScheme th radialDimReg, ren.Valid ∧ -- H2
+    ∀ f : Fin th.nf, th.charge f ≠ 0 →
     ∃ T : TargetSubgraph th.nf, T.CollinearScaling ∧ -- H3
       ren.FiniteFor T 2 ∧ -- H1 finiteness through one loop
       (∃ hLR : LeadingRegions.InclusiveDIS ren T, -- H4

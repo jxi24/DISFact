@@ -27,7 +27,7 @@ Look things up in the `INDEX.md` of each folder. `Assembly/INDEX.md` is about 1 
 ## Conventions
 - MS-bar: `S_ε = (4π)^ε/Γ(1−ε)`, counterterms `S_ε^j` × pure pole (Q8, amended by B20 (a): `g₀ = μ^ε Z_g g(μ)`).
 - Main theorems carry `0 < μr`, `0 < μf` (Q16) and the factor `x` for `F2` (B26). Never weaken them.
-- Open in this area: [P4] at `k = 2`, [R.15c.1], [R.15c.3], [R.15c.4]; check `PROGRESS.md`.
+- Open in this area: [P5.V.1], [R.15c.1], [R.15c.4] ([R.15c.3] is withdrawn, B135); check `PROGRESS.md`.
 
 ## NOTES that usually matter
 Blockers B4, B5, B6, B9, B12, B16, B20, B26; questions Q3, Q8, Q15, Q16, Q-H1, Q-H3 (`NOTES/*/INDEX.md`).
