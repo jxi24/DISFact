@@ -209,6 +209,7 @@ theorem targetTermD_wilD {th : QCDTheory} (ct : CounterTerms th.nf) (T : TargetS
   refine (integral_congr_ae (ae_of_all _ fun ℓ => ht ℓ η)).trans
     ((integral_wilTerm f anti c k hk hT (by simp [k, disKin, Kin.q, photonMom]) hqm (by rw [hfq]) hA0 hAP R.unrelabel hq0 hη ε).trans ?_)
   rw [hborn, hplus]
+  change _ * (_ * (twoConst * poleInt T f anti c (x * T.Pplus) _)) = _
   unfold poleInt
   ring
 
@@ -273,6 +274,7 @@ theorem pdfGraphValue_wilG {th : QCDTheory} (ct : CounterTerms th.nf) (T : Targe
   refine (integral_congr_ae (ae_of_all _ fun ℓ => ht ℓ η)).trans
     ((integral_wilG f anti c k hk hT hx hx1 R.unrelabel (fun h => hq (σH h))
       ⟨j, (congrArg σH.symm hj).trans (σH.symm_apply_apply _)⟩ hη ε).trans ?_)
+  change _ * (twoConst * poleInt T f anti c (x * T.Pplus) _) = _
   unfold poleInt
   ring
 

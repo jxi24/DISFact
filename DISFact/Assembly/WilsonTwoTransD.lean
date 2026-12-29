@@ -71,8 +71,12 @@ theorem transportsD (f : Fin nf) (anti : Bool) (c : Option Bool) : TransportsD f
   -- the target factor
   have hDis : Γ.IsDIS := ((Set.Finite.mem_toFinset _).mp ((OrderTwoShape.wilson c).graph_mem_disGraphs f f anti)).1
   have hmT : (0 : Fin 5) ∈ A := Finset.mem_singleton_self _
-  have hvs₀ : t₀.vsub (0 : Fin 5) = MomSub.id _ := ite_eq_left hmT
-  have hvsR : tR.vsub (σV (0 : Fin 5)) = MomSub.id _ := ite_eq_left (Finset.mem_map_of_mem _ hmT)
+  have hvs₀ : t₀.vsub (0 : Fin 5) = MomSub.id _ := by
+    simp only [t₀, wilTerm, projTerm, addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+    exact ite_eq_left hmT
+  have hvsR : tR.vsub (σV (0 : Fin 5)) = MomSub.id _ := by
+    simp only [tR, projTerm, addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+    exact ite_eq_left (Finset.mem_map_of_mem _ hmT)
   have htf : ∀ (σ : Assign Γ) (L : FullLoop Γ), targetFactor tR (fun e => σ (σH.symm e) : Assign (Γ.relabel σV σH)) L (σV (0 : Fin 5)) =
       targetFactor t₀ σ L (0 : Fin 5) := fun σ L =>
     (targetFactor_eq_base tR _ L _ rfl hvsR).trans
