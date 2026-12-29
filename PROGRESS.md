@@ -6,18 +6,18 @@ merge: `(head -27 PROGRESS.md; python3 scripts/progress_table.py) > PROGRESS.md`
 exactly 27 lines; keep it so.
 
 Status legend: **def** = definition, no `sorry`; **TODO-def** = definition with a `sorry` body
-(waits on a convention decision or another agent's work); **sorry** = stated, proof TODO;
+(none left; the tag TODO-def on G.34–G.36, GE.14, GE.15 means partial scope); **sorry** = stated, proof TODO;
 **proved** = no `sorry` in the proof. A **proved** row can still depend on `sorryAx` through a
-TODO-def in its statement or a `sorry` lemma it uses: P3 `remainder_bound`, W.1
-`ct_ctCurrent_eq_ctQuark`, P5.1a and P5.1 `dis_factorization_oneLoop` are proved only conditionally.
+`sorry` lemma it uses: W.1 `ct_ctCurrent_eq_ctQuark` (through W.1b), P5.S.1, P5.S.4–P5.S.6, P5.1a and P5.1
+`dis_factorization_oneLoop` (through P4 at k = 2) are proved only conditionally.
 
 Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (k ≤ 2, Feynman gauge; orders in
 powers of g_s/(4π)) → **P5.F** `dis_factorization_feynmanGauge` (all orders; needs B1/Q10 and
 B5/Q18) → **P5** `dis_factorization` (general ξ). Joint non-vacuity of P5.1's hypotheses is
-**P5.V** `oneLoop_hypotheses_nonvacuous` (sorry; waits on G.34–G.36 and A.1).
+**P5.V** `oneLoop_hypotheses_nonvacuous` (sorry; waits on R.15c and H4/H5 of the witness; B135).
 
 Axiom-clean (only `propext`, `Classical.choice`, `Quot.sound`; `#print axioms` on ICER): the
-abstract P3 **[P3.A]**; the B9 certificate **[H2.v3]**, **[H2.v9]**; H2 non-vacuity **[H2.v10]**,
+P3 `remainder_bound`, abstract P3 **[P3.A]**; the split **[R.15]**; Wilson's axioms **[P0b]**; the B9 certificate **[H2.v3]**, **[H2.v9]**; H2 non-vacuity **[H2.v10]**,
 **[H2.v11]**, **[H2.v14]** `MSbarScheme.oneLoop_valid`; the Laurent expansion of `Γ` at `0`
 **[R.18]**; H3 non-vacuity **[H3.1]** and the quark-only witness **[H3.1.e]**, **[H3.1.f]**.
 Open questions: `NOTES/questions/INDEX.md`. Blockers: `NOTES/blockers/INDEX.md`.
@@ -626,6 +626,21 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.g0.c | `DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0.d | `DISFact.pdfGraphValue_gluon_zero_eq_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0 | `DISFact.MSbarScheme.pdfBare_zero_gluon` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved | The tree-level gluon PDF vanishes |
+| P5.S.h1 | `DISFact.CtGraphs.isBigO_bornSub_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The subtracted Born value at `ε = 0` is power suppressed |
+| P5.S.h2 | `DISFact.CtGraphs.isBigO_bornRest_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The rest `r⁻¹ F2 − F1` is power suppressed |
+| P5.S.h3 | `DISFact.CtGraphs.isBigO_bornSubSlope_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The `ε`-slope of the subtracted Born value is power suppressed |
+| P5.S.h4 | `DISFact.CtGraphs.remainderValueDExt_of_isEmpty` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved |  |
+| P5.S.h5 | `DISFact.CtGraphs.evalD_catEarsFGCut1_F1` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The dim-reg `F1` value of tree cut 1 of the cat's ears |
+| P5.S.h6 | `DISFact.CtGraphs.evalD_catEarsFG_cut_swap` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved |  |
+| P5.S.h7 | `DISFact.CtGraphs.tendsto_two_div_dim_sub_two_mul` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved |  |
+| P5.S.h8 | `DISFact.CtGraphs.isBigO_catEarsTreeValueFG_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The `F1` cat's-ears tree value is power suppressed |
+| P5.S.h9 | `DISFact.CtGraphs.isBigO_sum_catEarsTreeValueFG_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved |  |
+| P5.S.h10 | `DISFact.CtGraphs.tendsto_class_of_pole` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | Pole plus counterterm of a class of graphs |
+| P5.S.h11 | `DISFact.tendsto_sum_disGraphs_remainderUVValueD_of_graph` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The UV values summed over all graphs tend to a power-suppressed limit |
+| P5.S.h12 | `DISFact.summedRemainderSuppressed_of_graphRemainderSuppressed` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The bound per forward graph gives the bound for the sum over graphs |
+| P5.S.4 | `DISFact.summedRemainderSuppressed_of_factorization` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | Converse of [P5.S.1] |
+| P5.S.5 | `DISFact.dis_factorization_oneLoop_of_graphRemainder` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | One-loop factorization from power counting per forward graph |
+| P5.S.6 | `DISFact.dis_factorization_oneLoop_of_H4_H5` | `DISFact/Assembly/GraphRemainder.lean` | theorem | proved | The statement of [P5.1] from [P5.S.5] and [P5.S.3] |
 | P4.h13.d1 | `DISFact.GE.findField_eq_of_count` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
 | P4.h13.d2 | `DISFact.GE.count_quark_le_one` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved |  |
 | P4.h13.d3 | `DISFact.GE.nextQuark_rev` | `DISFact/Assembly/HardKernelAntiChain.lean` | theorem | proved | One step of the reversed flow |
@@ -2141,6 +2156,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h256 | `DISFact.GE.prod_vertexDirac_walk` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
 | R.15c.1.h257 | `DISFact.GE.diracBody_liftSpin_eq_paths` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
 | R.15c.1.h258 | `DISFact.GE.fibreSum_diracBody_openChains` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| P5.S.d1 | `DISFact.SummedRemainderSuppressed` | `DISFact/Assembly/MatchingSplit.lean` | def | def | The summed dim-reg remainder is power suppressed |
+| P5.S.d2 | `DISFact.GraphRemainderSuppressed` | `DISFact/Assembly/MatchingSplit.lean` | def | def | The dim-reg remainder of each forward graph is power suppressed |
+| P5.S.1 | `DISFact.factorization_of_summedRemainderSuppressed` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Matching |
+| P5.S.2 | `DISFact.summedRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Power counting |
+| P5.S.3 | `DISFact.graphRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | H4 and H5 give the bound for each forward graph |
 | P5.F | `DISFact.sum_conv_coeff_odd` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_coeff_eq_of_agree` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_oneLoopCoeff_three` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
@@ -8405,7 +8425,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.G4 | `DISFact.DR.splitGood_propagatorProductC` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every complex-mass generator is good |
 | P0.G4a | `DISFact.DR.splitGood_propagatorProduct` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every real-mass generator is good |
 | P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) Massless bubble |
-| P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) The radial construction obeys Wilson's axioms |
+| P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | The radial construction obeys Wilson's axioms |
 | P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Agreement with Lebesgue integration at integer dimension |
 | P0.d1 | `DISFact.DR.sphereArea` | `DISFact/DimReg/Radial.lean` | def | def | Area of the unit sphere in complex dimension `s` |
 | P0.d2 | `DISFact.DR.radialIntegral` | `DISFact/DimReg/Radial.lean` | def | def | Radial integral |

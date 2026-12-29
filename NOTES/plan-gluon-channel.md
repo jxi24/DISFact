@@ -26,10 +26,10 @@ Marks: [N] numerics rerun or checked by the lead, [n] numerics by an agent only,
 Wrong region terms give no Lean error: H5 is a hypothesis and only becomes false. So each definition below is compared with the scripts before proofs start.
 
 ## Decisions
-- **D0a**: B137 (A), decided 2026-12-27. **D0b**: B138, decided 2026-12-27: option (B), evaluate the order-two gluon PDF (the plan proposed (A)). D1 (A), D3 (A: all four entries, with the switch) and E1, E3 of `design-gluon-pdf.md` decided 2026-12-27, see its section 7. D2, D4, D5: as proposed here, not yet confirmed.
+- **D0a**: B137 (A), decided 2026-12-27. **D0b**: B138, decided 2026-12-27: option (B), evaluate the order-two gluon PDF (the plan proposed (A)). D1 (A), D3 (A: all four entries, with the switch) and E1, E3 of `design-gluon-pdf.md` decided 2026-12-27, see its section 7. D2 approved 2026-12-28 ([derivation](proposal-gluon-projection.md)). D4, D5: as proposed here, not yet confirmed.
 - **D1. H3:** a target with gluon legs only has no `A⁺` component. General targets later as a corollary: `Σ_graphs H·M = Σ_graphs H·M̃` exactly (Ward identity of the quark loop, checked to 1.5e−14).
   The rejected option is H5 for the sum of the four graphs, with two more regions.
-- **D2. Approximator** (changes Q-I5; nested rule as B137 (A)): `T_T: H_{μν}(k)M^{μν}(k) → + Σ_{i,j∈{1,2}} H_{ij}(k̂) M^{ij}(k̂⁺, k⁻, k_T)`. No `1/(d−2)`: it comes out of the phase-space integral.
+- **D2. Approximator** (changes Q-I5, nested rule per B137 (A)). For a gluon pair with common momentum k and K = k⁺ = ξP⁺ > 0 use `T_T[H_{μν}(k) M^{μν}(k)] = + Σ_{i,j∈{1,2}} H_{ij}(k̂) M̃^{ij}(K,k⁻,k_T)`, where `M̃^{ij} = M^{ij} − (k^i M^{+j} + k^j M^{i+})/K + k^i k^j M^{++}/K²`. Use the physical transverse momentum on the target side even when the hard momentum k̂ is collinear. The phase-space integral supplies the polarization average. Insert no additional `1/(d−2)`.
 - **D3. H2:** `Z_1(q,g) = −(S_ε/ε)·2T_F(z² + (1−z)²)` for each quark and antiquark, together with the approved `Z_one` (#257).
 - **D4. Pair convention:** `M^{μν}_{ab}(k) = ∫d⁴z e^{ik·z}⟨P|A^ν_b(0)A^μ_a(z)|P⟩`, full propagators, contravariant. The end-to-end check uses it with factor 1.
 - **D5. `k² → 0`:** leave H3; one sentence in the paper. Revisit with the witness.
@@ -37,7 +37,7 @@ Wrong region terms give no Lean error: H5 is a hypothesis and only becomes false
 ## Definitions to write (exact formulas: code study sections 1–4, pointwise study section 4)
 1. `fusionChain`: closed quark line through both photons, left operator, `A` attachments; used where all open chains are `none`. New branch in [GE.15], old branches unchanged.
 2. `pairFactor` gluon clause and `approxTerm` gluon clause (D2).
-3. `pdfFusPre` (quark operator, gluon pair) and `gluonOpPre` (gluon operator, order 0): `f⁰_g(ξ) = ∫d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) k⁺ Σ_j M^{jj}`.
+3. `pdfFusPre` (quark operator, gluon pair) and `gluonOpPre` (gluon operator, order 0): `f⁰_g(ξ) = ∫d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) k⁺ Σ_j M̃^{jj} (equal to k⁺ Σ_j M^{jj} under D1)`.
 4. Clauses D1 in `CollinearScaling` (not in the base), D3 in `Valid`.
 
 ## Work packages

@@ -1,7 +1,7 @@
 # DISFact/Graphs (blueprint chapter 3, plus ch. 8 splitting check)
 
 Look things up in `DISFact/Graphs/INDEX.md` (`grep -n "name" INDEX.md`); never read `GraphExpr.lean`
-(186 KB) whole: take the line from INDEX and `sed -n 'a,bp'`, or ask the `lean-explorer` agent.
+(351 KB, 6.2k lines) whole: take the line from INDEX and `sed -n 'a,bp'`, or ask the `lean-explorer` agent.
 
 ## Files
 - `Graph.lean` G.1–G.16: `QCDTheory`, `Parton`, `StructFn`, `FieldKind`, `VertexKind`, half-edge graphs.
@@ -21,8 +21,8 @@ Look things up in `DISFact/Graphs/INDEX.md` (`grep -n "name" INDEX.md`); never r
 
 ## Conventions
 - Metric (+,−,−,−), `v^± = (v⁰ ± v³)/√2`, `d : ℂ` (Q0–Q2). Orders count powers of `g_s` (`gPower`).
-- `disGraphValue` = `evalD` of `disExpr` (B18 option S1); the evaluator is the TODO-def [GE.15] `termEvalD`
-  (partial). The G.34–G.38 bodies depend on it; check `PROGRESS.md` before relying on one.
+- `disGraphValue` = `evalD` of `disExpr` (B18 option S1); the evaluator [GE.15] `termEvalD` has a body with
+  partial scope (its docstring lists what evaluates to `0`; the tag TODO-def there means this). The G.34–G.38 bodies depend on it; check `PROGRESS.md` before relying on one.
 - Routing of `q` is canonical (Q-I6). `T.amp` is the full unamputated blob, orientation Q-G29/Q-G8.
 - Never edit a frozen statement; helper lemmas go next to their use. GraphExpr is large: add new
   material in a new file, not in `GraphExpr.lean`.
