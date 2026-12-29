@@ -157,36 +157,60 @@ theorem five_words {L M R : List (Atom (Fin 4 → ℂ))} (hp : PairedW (L ++ .lT
     omega
   · simp [ltCount, List.countP_append, List.countP_cons, Atom.isLT, hL, hM, hR]
 
-/-- **[P4.h13.anti.v.f5]** Words with two `l̸_T`. -/
-theorem tot_two (z d c : ℂ) {L M R : List (Atom (Fin 4 → ℂ))} (hp : PairedW (L ++ .lT :: (M ++ .lT :: R))) (hL : ltCount L = 0)
-    (hM : ltCount M = 0) (hR : ltCount R = 0) : tot z d [(c, L ++ .lT :: (M ++ .lT :: R))] =
-      ((z • five d (c / (d - 4)) (L ++ Atom.lT :: (M ++ Atom.lT :: R)).length (freshLabel (L ++ .lT :: (M ++ .lT :: R)))
-        fun a b => L ++ a :: (M ++ b :: R) : Matrix (Fin 4) (Fin 4) ℂ) : WithBot _) := by
-  obtain ⟨⟨p1, z1⟩, pv⟩ := five_words hp hL hM hR (fresh_count _)
-  set w := L ++ Atom.lT :: (M ++ Atom.lT :: R) with hw
-  have h2 : ltCount w = 2 := by
-    simp only [ltCount] at hL hM hR
-    simp [hw, ltCount, List.countP_append, List.countP_cons, Atom.isLT, hL, hM, hR]
-  have hs : splitLT2 w = some (L, M, R) := by simp only [splitLT2, hw, splitLT_eq hL, splitLT_eq hM, Option.map_some]
-  have hlen : ∀ a b : Atom (Fin 4 → ℂ), (L ++ a :: (M ++ b :: R)).length = w.length := by intro a b; simp [hw]
-  have hfr : ∀ (k : ℂ) {v : List (Atom (Fin 4 → ℂ))}, PairedW v → ltCount v = 0 →
-      (elimN d v.length (k, v)).all (fun t => labelFree t.2) = true := by
-    intro k v hv h0
-    obtain ⟨ls, l1, l2, l3⟩ := hv.labels
-    exact List.all_eq_true.2 (elimN_labelFree_of_paired d v.length (k, v) ls l1 l3 h0 l2)
-  have hc : cdrTermEps FourD.nP FourD.nM FourD.e1 FourD.e2 d (c, w) = some ([], [(c / (d - 4), L ++ .idx (freshLabel w) :: (M ++ .idx (freshLabel w) :: R)),
-      (-(c / (d - 4)), L ++ .vec FourD.nP :: (M ++ .vec FourD.nM :: R)), (-(c / (d - 4)), L ++ .vec FourD.nM :: (M ++ .vec FourD.nP :: R)),
-      (c / (d - 4), L ++ .vec FourD.e1 :: (M ++ .vec FourD.e1 :: R)), (c / (d - 4), L ++ .vec FourD.e2 :: (M ++ .vec FourD.e2 :: R))]) := by
-    simp [cdrTermEps, h2, hs]
-  have q0 := fun k => hfr k p1 z1
-  have q1 := fun k u v => hfr k (pv u v).1 (pv u v).2
-  simp only [hlen] at q0 q1
+/-- **[P4.h13.anti.v.f5]** The value of a term from its list of words after [N.E1]. -/
+theorem tot_list (z d : ℂ) {t : FTerm (Fin 4 → ℂ)} {l : List (FTerm (Fin 4 → ℂ))}
+    (hc : cdrTermEps FourD.nP FourD.nM FourD.e1 FourD.e2 d t = some ([], l)) (hf : ∀ u ∈ l, ∀ v ∈ elimN d u.2.length u, labelFree v.2 = true) :
+    tot z d [t] = ((z • (l.map fun u => fv (elimN d u.2.length u)).sum : Matrix (Fin 4) (Fin 4) ℂ) : WithBot _) := by
+  have ha : (l.flatMap fun u => elimN d u.2.length u).all (fun t => labelFree t.2) = true := by
+    refine List.all_eq_true.2 fun v hv => ?_
+    obtain ⟨u, hu, hv⟩ := List.mem_flatMap.1 hv
+    exact hf u hu v hv
+  have hs : ∀ l : List (FTerm (Fin 4 → ℂ)), fv (l.flatMap fun u => elimN d u.2.length u) = (l.map fun u => fv (elimN d u.2.length u)).sum := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons u l ih => rw [List.flatMap_cons, fv_append, ih, List.map_cons, List.sum_cons]
+  have h0 : fv [] = 0 := rfl
   unfold tot uncrossSplitEps
   simp only [List.mapM_cons, List.mapM_nil, hc, Option.pure_def, Option.bind_eq_bind, Option.bind_some, List.map_cons, List.map_nil,
-    List.flatten_cons, List.flatten_nil, List.append_nil, List.nil_append, List.flatMap_cons, List.flatMap_nil, hlen, List.all_append, q0, q1,
-    Bool.and_self, ite_true, fv_append]
-  congr 1
-  simp [five, fv, add_assoc]
+    List.flatten_cons, List.flatten_nil, List.append_nil, List.nil_append, List.flatMap_nil, ha, ite_true, hs, h0, zero_add]
+
+/-- **[P4.h13.anti.v.f5]** [N.E1] on a word with two `l̸_T`. -/
+theorem cdr_two (n nb e₁ e₂ : Fin 4 → ℂ) (d c : ℂ) {L M R : List (Atom (Fin 4 → ℂ))} (hL : ltCount L = 0) (hM : ltCount M = 0) (hR : ltCount R = 0)
+    {f : ℕ} (hf : freshLabel (L ++ .lT :: (M ++ .lT :: R)) = f) :
+    cdrTermEps n nb e₁ e₂ d (c, L ++ .lT :: (M ++ .lT :: R)) = some ([], [(c / (d - 4), L ++ .idx f :: (M ++ .idx f :: R)),
+      (-(c / (d - 4)), L ++ .vec n :: (M ++ .vec nb :: R)), (-(c / (d - 4)), L ++ .vec nb :: (M ++ .vec n :: R)),
+      (c / (d - 4), L ++ .vec e₁ :: (M ++ .vec e₁ :: R)), (c / (d - 4), L ++ .vec e₂ :: (M ++ .vec e₂ :: R))]) := by
+  have hs : splitLT2 (L ++ Atom.lT :: (M ++ Atom.lT :: R)) = some (L, M, R) := by
+    simp only [splitLT2, splitLT_eq hL, splitLT_eq hM, Option.map_some]
+  have h2 : ltCount (L ++ Atom.lT :: (M ++ Atom.lT :: R)) = 2 := by
+    simp only [ltCount] at hL hM hR
+    simp only [ltCount, List.countP_append, List.countP_cons, Atom.isLT, hL, hM, hR, ite_true]
+  unfold cdrTermEps
+  dsimp only
+  rw [h2, hs, hf]
+  simp only [OfNat.ofNat_ne_zero, ite_false, Nat.mod_self, zero_ne_one, ite_true]
+
+/-- **[P4.h13.anti.v.f5]** Words with two `l̸_T`. -/
+theorem tot_two (z d c : ℂ) {L M R : List (Atom (Fin 4 → ℂ))} (hp : PairedW (L ++ .lT :: (M ++ .lT :: R))) (hL : ltCount L = 0)
+    (hM : ltCount M = 0) (hR : ltCount R = 0) {f m : ℕ} (hf : freshLabel (L ++ .lT :: (M ++ .lT :: R)) = f)
+    (hm : (L ++ .lT :: (M ++ .lT :: R)).length = m) : tot z d [(c, L ++ .lT :: (M ++ .lT :: R))] =
+      ((z • five d (c / (d - 4)) m f fun a b => L ++ a :: (M ++ b :: R) : Matrix (Fin 4) (Fin 4) ℂ) : WithBot _) := by
+  obtain ⟨⟨p1, z1⟩, pv⟩ := five_words hp hL hM hR (hf ▸ fresh_count _)
+  have hfr : ∀ (u : FTerm (Fin 4 → ℂ)), PairedW u.2 ∧ ltCount u.2 = 0 → ∀ v ∈ elimN d u.2.length u, labelFree v.2 = true := by
+    rintro u ⟨hv, h0⟩
+    obtain ⟨ls, l1, l2, l3⟩ := hv.labels
+    exact elimN_labelFree_of_paired d u.2.length u ls l1 l3 h0 l2
+  have hlen : ∀ a b : Atom (Fin 4 → ℂ), (L ++ a :: (M ++ b :: R)).length = m := by
+    intro a b; rw [← hm]; simp only [List.length_append, List.length_cons]
+  rw [tot_list z d (cdr_two _ _ _ _ d c hL hM hR hf) ?_]
+  · simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, hlen, add_zero, five, add_assoc]
+  · intro u hu
+    refine hfr u ?_
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
+    rcases hu with rfl | rfl | rfl | rfl | rfl
+    · exact ⟨p1, z1⟩
+    all_goals exact pv _ _
 
 /-- **[P4.h13.anti.v.f6]** The term `t'` is `t` read backwards, with the sign `(-1)^{length}` of `tau`, some vectors replaced by their opposites,
 and the extra factor `ε`. -/
@@ -229,7 +253,7 @@ theorem tot_rev (z d : ℂ) {ε : ℂ} {t t' : FTerm (Fin 4 → ℂ)} (h : RevT 
       congr 1
       exact List.Perm.foldr_eq (((List.reverse_perm _).filterMap _)) 0
     rw [e] at hp' hl ⊢
-    rw [tot_two z d _ hp' (z0 k4 hR) (z0 k3 hM) (z0 k1 hL), tot_two z d _ hp hL hM hR, hfl, hl]
+    rw [tot_two z d _ hp' (z0 k4 hR) (z0 k3 hM) (z0 k1 hL) hfl hl, tot_two z d _ hp hL hM hR rfl rfl]
     obtain ⟨⟨p1, z1⟩, pv⟩ := five_words hp hL hM hR (fresh_count _)
     set f := freshLabel (L ++ Atom.lT :: (M ++ Atom.lT :: R))
     set m := (L ++ Atom.lT :: (M ++ Atom.lT :: R)).length with hm
@@ -242,8 +266,8 @@ theorem tot_rev (z d : ℂ) {ε : ℂ} {t t' : FTerm (Fin 4 → ℂ)} (h : RevT 
       rw [hl] at h
       rw [fv_scale, ← h]
       simp
-    change _ = ((_ : Matrix (Fin 4) (Fin 4) ℂ) : WithBot _)
-    congr 1
+    rw [WithBot.map_coe]
+    refine congrArg WithBot.some ?_
     have g1 := key (.idx f) (.idx f) (c / (d - 4)) p1 z1
     have g2 := key (.vec FourD.nP) (.vec FourD.nM) (-(c / (d - 4))) (pv _ _).1 (pv _ _).2
     have g3 := key (.vec FourD.nM) (.vec FourD.nP) (-(c / (d - 4))) (pv _ _).1 (pv _ _).2
@@ -269,7 +293,7 @@ section Flat
 variable {ε δ : ℂ}
 
 /-- **[P4.h13.anti.v.g1]** The flat line `ts'` is `ts` read backwards, up to the order of its terms, with the factor `ε` [P4.h13.anti.v.f6]. -/
-def RevL (ε : ℂ) (ts ts' : List (FTerm (Fin 4 → ℂ))) : Prop := Multiset.Rel (RevT ε) (ts : Multiset _) (ts' : Multiset _)
+def RevL (ε : ℂ) (ts ts' : List (FTerm (Fin 4 → ℂ))) : Prop := Multiset.Rel (RevT ε) (ts : Multiset (FTerm (Fin 4 → ℂ))) (ts' : Multiset (FTerm (Fin 4 → ℂ)))
 
 /-- **[P4.h13.anti.v.g1]** One atom that is kept. -/
 theorem revT_atom (c : ℂ) (a : Atom (Fin 4 → ℂ)) : RevT (-1) (c, [a]) (c, [a]) := ⟨1, [a], .keep a .nil, by simp⟩
@@ -280,7 +304,8 @@ theorem revT_neg (c : ℂ) (v : Fin 4 → ℂ) : RevT 1 (c, [.vec v]) (c, [.vec 
 
 /-- **[P4.h13.anti.v.g1]** The unit line. -/
 theorem revL_fone : RevL 1 GE.fone GE.fone := by
-  refine Multiset.rel_coe_singleton.2 ?_ <;> exact ⟨1, [], .nil, by simp⟩
+  unfold RevL GE.fone
+  exact .cons ⟨1, [], .nil, by simp⟩ .zero
 
 /-- **[P4.h13.anti.v.g1]** Lines whose terms are single atoms that are kept. -/
 theorem revL_atoms {ts : List (FTerm (Fin 4 → ℂ))} (h : ∀ t ∈ ts, ∃ a, t.2 = [a]) : RevL (-1) ts ts := by
@@ -306,11 +331,11 @@ theorem RevL.fsmul {ts ts' : List (FTerm (Fin 4 → ℂ))} (h : RevL ε ts ts') 
 theorem RevL.fmul {a a' b b' : List (FTerm (Fin 4 → ℂ))} (h : RevL ε a a') (h' : RevL δ b b') :
     RevL (ε * δ) (GE.fmul a b) (GE.fmul b' a') := by
   have e : ∀ x y : List (FTerm (Fin 4 → ℂ)), ((GE.fmul x y : List _) : Multiset (FTerm (Fin 4 → ℂ))) =
-      (x : Multiset _).bind fun t => (y : Multiset _).map fun u => (t.1 * u.1, t.2 ++ u.2) := by
+      (x : Multiset (FTerm (Fin 4 → ℂ))).bind fun t => (y : Multiset (FTerm (Fin 4 → ℂ))).map fun u => (t.1 * u.1, t.2 ++ u.2) := by
     intro x y
     simp only [Multiset.map_coe, Multiset.coe_bind, GE.fmul]
   unfold RevL at *
-  rw [e, e, Multiset.bind_map_comm]
+  rw [e, e, Multiset.bind_map_comm (b' : Multiset (FTerm (Fin 4 → ℂ))) (a' : Multiset (FTerm (Fin 4 → ℂ)))]
   refine Multiset.rel_bind (r := RevT ε) ?_ h
   rintro t t' ⟨s, w', hN, rfl⟩
   rw [Multiset.rel_map]
@@ -337,7 +362,7 @@ theorem revL_foldr {K : Type*} (e : K → ℂ) (F F' : K → List (FTerm (Fin 4 
   induction l with
   | nil => exact revL_fone
   | cons x l ih =>
-    rw [List.reverse_cons, List.map_append, List.map_cons, List.map_nil, foldr_snoc, List.map_cons, List.prod_cons, List.map_cons, List.foldr_cons]
+    simp only [List.map_cons, List.map_nil, List.reverse_cons, List.map_append, List.prod_cons, List.foldr_cons, foldr_snoc]
     exact (h x List.mem_cons_self).fmul (ih fun y hy => h y (List.mem_cons_of_mem _ hy))
 
 /-- **[P4.h13.anti.v.g4]** Joined lines. -/
@@ -348,10 +373,10 @@ theorem RevL.append {a a' b b' : List (FTerm (Fin 4 → ℂ))} (h : RevL ε a a'
 
 /-- **[P4.h13.anti.v.g4]** The value [GE.E24g] as a sum over the terms. -/
 theorem flatMatD_eq_tot {nf : ℕ} {Γ : CutGraph nf} (H : GE.HardSplit Γ) (hx : H.extra = true) (d : ℂ) (ts : List (FTerm (Fin 4 → ℂ))) :
-    GE.flatMatD H d ts = (((ts : Multiset _).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum).unbotD 0 := by
+    GE.flatMatD H d ts = (((ts : Multiset (FTerm (Fin 4 → ℂ))).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum).unbotD 0 := by
   classical
   have h1 : ∀ ts : List (FTerm (Fin 4 → ℂ)), tot H.lsq d (ts.filter fun t => decide (t.1 ≠ 0)) =
-      ((ts : Multiset _).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum := by
+      ((ts : Multiset (FTerm (Fin 4 → ℂ))).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum := by
     intro ts
     induction ts with
     | nil => simp [tot, uncrossSplitEps, fv]
@@ -375,10 +400,10 @@ theorem flatMatD_rev {nf : ℕ} {Γ Δ : CutGraph nf} (H : GE.HardSplit Γ) (H' 
     GE.flatMatD H' d ts' = ε • tau (GE.flatMatD H d ts) := by
   classical
   rw [flatMatD_eq_tot H' hx', flatMatD_eq_tot H hx, hl]
-  have hp' : ∀ t ∈ (ts : Multiset _), t.1 ≠ 0 → PairedW t.2 := hp
+  have hp' : ∀ t ∈ (ts : Multiset (FTerm (Fin 4 → ℂ))), t.1 ≠ 0 → PairedW t.2 := hp
   unfold RevL at h
-  have key : ((ts' : Multiset _).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum =
-      (((ts : Multiset _).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum).map (ε • tau) := by
+  have key : ((ts' : Multiset (FTerm (Fin 4 → ℂ))).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum =
+      (((ts : Multiset (FTerm (Fin 4 → ℂ))).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum).map (ε • tau) := by
     generalize (ts : Multiset (FTerm (Fin 4 → ℂ))) = m at h hp'
     generalize (ts' : Multiset (FTerm (Fin 4 → ℂ))) = m' at h
     have hz : (0 : WithBot (Matrix (Fin 4) (Fin 4) ℂ)) = WithBot.map (ε • tau) 0 := (congrArg WithBot.some (map_zero (ε • tau))).symm
@@ -405,7 +430,7 @@ theorem flatMatD_rev {nf : ℕ} {Γ Δ : CutGraph nf} (H : GE.HardSplit Γ) (H' 
       · rw [ite_eq_right hc, ite_eq_right fun x => hc (h0.1 x)]
         exact tot_rev _ d ht (hp' t (Multiset.mem_cons_self _ _) hc)
   rw [key]
-  cases ((ts : Multiset _).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum with
+  cases ((ts : Multiset (FTerm (Fin 4 → ℂ))).map fun t => if t.1 = 0 then 0 else tot H.lsq d [t]).sum with
   | bot => simp
   | coe x => rfl
 
