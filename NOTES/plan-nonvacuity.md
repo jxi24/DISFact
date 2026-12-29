@@ -136,7 +136,7 @@ Remainder of the only contributing cut (quark and gluon), near `ε = 0`: `E − 
 
 Common constant dropped, `P⁺ = 1`, `ρ` = density, `X_N` Nachtmann, `s = K²`, `K = k + q`, `l⁻ = y K⁻`, `l_T = y k_T + κ`, `κ² = y(1−y)s`, `S = k − l`, `z = x/k⁺`, `ŝ = 2q̂⁻(k⁺−x)`,
 `M = z(1−z)|k²|`. The chain gives `S̸P̸S̸ = 2(S·P)S̸ − S²P̸`, so the two photon structures are (a) metric, (b) `P^μP^ν`:
-- `E_a = ¼ ∫ρ · 2π^{1−ε}/Γ(1−ε) ∫dy (y(1−y)s)^{−ε} ⟨(Q²S⁻ − q⁻S²)/(S²)²⟩`, `E_b`: numerator `(4X_N²/Q²)(S⁻)²(1−y)K⁻`. `⟨·⟩`: mean over the azimuth `φ` of `κ` with weight `sin^{−2ε}φ`.
+- `E_a = ¼ ∫ρ · 2π^{1−ε}/Γ(1−ε) ∫dy (y(1−y)s)^{−ε} ⟨(Q²S⁻ − q⁻S²)/(S²)²⟩`, `E_b`: numerator `N₂/(4(P² + (P·q)²/Q²))`, with `N₂ = 2(2(P·K)(P·S) − P² S·K)S⁻ − S²(2(P·K)P⁻ − P²K⁻)` (`ladN2`, [P5.V.1.L2.d3]); for `P² = 0` this is `(4X_N²/Q²)(S⁻)²(1−y)K⁻`. `⟨·⟩`: mean over the azimuth `φ` of `κ` with weight `sin^{−2ε}φ`.
 - `T_a = ¼π^{1−ε} ∫ρ (k⁺−x)/k⁺² · ŝ^{−ε} Γ(−ε)/Γ(1−2ε)`; `T_b` has no pole.
 - `U_a = ¼π^{1−ε} ∫ρ (k⁺−x)/k⁺² · ((1−ε)Γ(ε)M^{−ε} + Γ(1+ε) z²k_T² M^{−1−ε})`; `U_b = 0`.
 
@@ -150,10 +150,12 @@ Quadrature, `x = 0.3`, `m = 1`, `ε = 0`:
 
 | `Q` | `E_a` | `E_a − T_a − U_a` | `E_b` | `E_b − T_b` |
 |---:|---:|---:|---:|---:|
-| 1 | 0.05255 | 6.6e-3 | 0.02225 | −8.1e-2 |
-| 10 | 0.40800 | 8.6e-4 | 0.10184 | −1.3e-3 |
-| 100 | 0.76838 | 1.7e-5 | 0.10310 | −1.3e-5 |
-| 1000 | 1.12957 | 2.5e-7 | 0.10312 | −1.4e-7 |
+| 1 | 0.05255 | 6.6e-3 | 0.01798 | −8.5e-2 |
+| 10 | 0.40800 | 8.6e-4 | 0.10159 | −1.5e-3 |
+| 100 | 0.76838 | 1.7e-5 | 0.10310 | −1.6e-5 |
+| 1000 | 1.12957 | 2.5e-7 | 0.10312 | −1.6e-7 |
+
+Correction (2026-12-29): the first version of the last two columns dropped the `P²` terms of `N₂` although `m = 1`; `E_b − T_b` was off by up to about 20 %. The two formulas agree for `m → 0`.
 
 So the remainder falls about like `Q^{−2}` with logs (`p = 1` is enough). At `Q = 10`, `E_a − T_a − U_a` is 1.71e-3, 9.2e-4, 8.6e-4, 8.5e-4 for `ε = −0.1, −0.01, −0.001, +0.001`:
 finite, no pole. This is a script with my own normalization of the paper formulas; it is not the evaluator.
@@ -161,6 +163,9 @@ finite, no pole. This is a script with my own normalization of the paper formula
 **Route for `E` in Lean.** `S²` depends on `κ·k_T`, so the isotropic lemma `splitDR_exact` of the struck line does not apply. Do not integrate by parts in `ρ`: in polar coordinates the
 fixed component of `κ` orthogonal to `k_T` and the extra radius `ρ` combine to one radius, with weight `sin^{−2ε}φ`. This weight is integrable for `Re ε < 1/2`, so `E` is one
 dominated holomorphic integral on both sides of `ε = 0`, and its limit is the integral at `ε = 0`.
+Done: traces and pre-integrand ([P5.V.1.L2.a], [P5.V.1.L2.b]: `trace_ladder_exact`, `ladder_pre`). Open: two-cut kinematics, polar lemma, `η → 0⁺`.
+Caution for the polar lemma: `splitDR_of_full` asks for a continuation that is meromorphic on all of `ℂ`, not only on `Re s > 1`. The dominated integral alone does not give it;
+one needs the expansion of the angular and radial integrals at their end points, or a variant of the lemma with a weaker hypothesis (not checked whether `splitDR` permits one).
 
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
