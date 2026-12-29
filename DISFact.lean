@@ -319,6 +319,8 @@ import DISFact.Assembly.NonVacuityVertexVirtGraph
 import DISFact.Assembly.NonVacuityVertexVirtHard
 import DISFact.Assembly.NonVacuityVertexVirtMinus
 import DISFact.Assembly.NonVacuityVertexVirtParam
+import DISFact.Assembly.NonVacuityVertexVirtPerp
+import DISFact.Assembly.NonVacuityVertexVirtPoly
 import DISFact.Assembly.NonVacuityVertexVirtPre
 import DISFact.Assembly.NonVacuityVertexVirtRes
 import DISFact.Assembly.NonVacuityVertexVirtTrace

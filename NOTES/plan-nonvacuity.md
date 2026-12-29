@@ -221,9 +221,37 @@ cancellation but is not needed.
 
 - Real cut: at fixed `k`, the mean over `(y, κ)` of a polynomial over the *first* power of the affine function `S² = k² − 2k·l`, analytic in `ε` near 0 with a dominated family, and
   continuous at `s = K² → 0`. This is what is needed from `NonVacuityBall.lean`; not checked whether its present lemmas cover the limit `s → 0`.
-- Virtual cut: the vertex with off-shell `k` (`k_T ≠ 0`): `l⁻` contour at finite `η`, transverse integral with a component along `k_T`, `η → 0`. Only the on-shell case exists
-  (`HardKernelVertexMinus/Eta/EtaPerp`). This is the largest piece.
+- Virtual cut: see "Virtual cut, run X-2" below. The transverse integral at finite `η` is done; the `l⁺` and `k` integrals and the limit are open.
 - Mirror: region terms and UV value are the same for both orders ([X3.e], [X3.f]). Only the exact values need a mirror (complex conjugation). I found mirror lemmas only for pre-integrands.
+
+**Virtual cut, run X-2** (`NonVacuityVertexVirt*.lean`, IDs [P5.V.1.X5.*]).
+
+*Route:* `l⁻` contour at finite `η` first, then one Feynman parameter `τ` for the two transverse denominators that are left, then `η → 0`. Reasons:
+
+- The evaluator does the `l⁻` integral inside the regulated one and takes `η → 0` outside all integrals. Feynman parameters for all three denominators first would need an exchange of these integrals.
+- Partial fractions, used on shell, do not work: for `k_T ≠ 0` the two denominators have different centres.
+- The regulated integral and `∫dτ` need not be exchanged by hand: the hard loop [P0.Ha] (`splitDR_hardLoop`) already gives the value with Feynman parameters, any centres and any polynomial numerator.
+
+*Formulas:* `X = −q⁺`, `K⁺ = k⁺ − X`, `Q² = 2Xq⁻`. The support is `0 < l⁺ < k⁺`, in two regions (on shell only one).
+
+| region | pole | second centre, mass | `x₁`, `x₂` |
+|---|---|---|---|
+| `0 < l⁺ < K⁺` | gluon | `(l⁺/K⁺) k_T`, 0 | `τ l⁺/k⁺`, `(1−τ) l⁺/K⁺` |
+| `K⁺ < l⁺ < k⁺` | quark `k − l` | `k_T`, `t(1−t)Q²`, `t = (k⁺−l⁺)/X` | `1 − x₀ − x₂`, `(1−τ)t`, with `x₀ = τ(1 − l⁺/k⁺)` |
+
+The first denominator is the same in both: centre `(l⁺/k⁺) k_T`, mass `u(1−u)κ`, `u = l⁺/k⁺`. In both regions the joined bracket is `Δ = x₁(x₀κ + x₂Q²)`, so the formula for `E_V` above has the right `Δ` ([X5.e5], [X5.e6]).
+
+*Proved:* pre-integrand for every routing of the class ([X5.b]) and the exact form on every labelling ([X5.f1]); `l⁻` value and support ([X5.c1]–[X5.c4]); hard integrand in both regions ([X5.f2], [X5.f3]);
+transverse integral for every polynomial numerator at every `0 < |ε| < 1/2`, as `Γ(1+ε−m−|S|/2)` times a `τ` integral ([X5.j1], [X5.j4]), and that the numerator is polynomial ([X5.j5]);
+`η → 0` of the `τ` integral with a bound uniform in `η` for `−1 < Re w ≤ 0` ([X5.j2], [X5.j3]); the factorized parameter integral with its jet pole and an entire rest ([X5.g4], [X5.g5]).
+
+*Open, in this order:*
+
+1. Put [X5.f2]/[X5.f3] and [X5.j4] together. The arc term (`virtA2`) does not depend on `(v, ρ)` and has regulated integral 0 (`splitGood_const` in `SplitUVTerms.lean`).
+2. The `l⁺` integral at finite `η` over the two regions (`endpointDR`), and `η → 0` under it. [X5.j3] covers exponents with `Re w ≤ 0`; the UV terms `m + |S|/2 ≥ 1` have `Re w > 0` for `Re ε < 0` and need the easy bounded case.
+3. The change of variables `(l⁺, τ) → (x₁, x₂)` from the two regions to one simplex. On paper only.
+4. The integral over `(k⁺, k_T)` with a dominated bound. `κ → 0` at the edge of the support has not been studied.
+5. The connection to `evalD` (pattern: `struck_real_value`).
 
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
