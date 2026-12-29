@@ -617,6 +617,13 @@ P5.S.h12 | DISFact.summedRemainderSuppressed_of_graphRemainderSuppressed | Graph
 P5.S.4 | DISFact.summedRemainderSuppressed_of_factorization | GraphRemainder.lean:341 | Converse of [P5.S.1]
 P5.S.5 | DISFact.dis_factorization_oneLoop_of_graphRemainder | GraphRemainder.lean:376 | One-loop factorization from power counting per forward graph (approved by the...
 P5.S.6 | DISFact.dis_factorization_oneLoop_of_H4_H5 | GraphRemainder.lean:396 | The statement of [P5.1] from [P5.S.5] and [P5.S.3]
+H3.t1 | DISFact.TargetSubgraph.min_le_rpow_mul_rpow | H3TwoPole.lean:20 | A minimum is at most each geometric mean
+H3.t2 | DISFact.TargetSubgraph.CollinearScaling.gluon_zero_min | H3TwoPole.lean:33 | Size and difference at once
+H3.t3 | DISFact.TargetSubgraph.min_size_holder_le | H3TwoPole.lean:81 | The interpolated difference bound
+H3.t4 | DISFact.TargetSubgraph.exists_interp_exponent | H3TwoPole.lean:95 | The exponents are integrable
+H3.t5 | DISFact.TargetSubgraph.gluonSetConserving_twoLeft | H3TwoPole.lean:115 | Both gluons on the left
+H3.t6 | DISFact.TargetSubgraph.gluonSetConserving_oneEach | H3TwoPole.lean:146 | One gluon on each side
+H3.t7 | DISFact.TargetSubgraph.gluonSetConserving_twoRight | H3TwoPole.lean:178 | Both gluons on the right
 P4.h13.d1 | DISFact.GE.findField_eq_of_count | HardKernelAntiChain.lean:16 | A species that occurs at most once at a vertex is found at its half-edge
 P4.h13.d2 | DISFact.GE.count_quark_le_one | HardKernelAntiChain.lean:34 | A quark species occurs at most once at a vertex other than the target and the...
 P4.h13.d3 | DISFact.GE.nextQuark_rev | HardKernelAntiChain.lean:48 | One step of the reversed flow
@@ -2645,13 +2652,13 @@ P4.h13.anti.t.h5 | DISFact.sum_side_eq | OrderTwoAntiRegion.lean:49 | A sum over
 P4.h13.anti.t.h6 | DISFact.norm_cj_sum_le | OrderTwoAntiRegion.lean:55 | A bound for the conjugate amplitude from bounds for each spin component
 P4.h13.anti.t.h7 | DISFact.cjAmp_sub | OrderTwoAntiRegion.lean:72 | The difference of two conjugate amplitudes
 P4.h13.anti.t1 | DISFact.collinearScaling_cjTarget | OrderTwoAntiRegion.lean:86 | The conjugate target obeys [H3] if the target does
-P4.h13.anti.t2 | DISFact.pdfBare_cjTarget | OrderTwoAntiRegion.lean:178 | The bare tree PDF of an antiquark is the one of the quark in the conjugate ta...
-P4.h13.anti.t.a1 | DISFact.GE.dual_eq_gluon | OrderTwoAntiRegion.lean:191 | A species is the gluon exactly when its dual is
-P4.h13.anti.t.a2 | DISFact.GE.quarkAttach_rev | OrderTwoAntiRegion.lean:195 | The quark attachments [RG.11.d9] agree
-P4.h13.anti.t.a3a | DISFact.GE.ite_map | OrderTwoAntiRegion.lean:202 | Three tests with values, under a map
-P4.h13.anti.t.a3 | DISFact.GE.uvSubsOf_rev | OrderTwoAntiRegion.lean:208 | The UV entries [GE.19a] of the reversed graph
-P4.h13.anti.t.a4 | DISFact.GE.revTerm_region | OrderTwoAntiRegion.lean:242 | The region term [RG.11.d8] of a reversed term
-P4.h13.anti.t.a5 | DISFact.GE.approxChain_rev | OrderTwoAntiRegion.lean:272 | A list of approximators on a labelling and on its reversal
+P4.h13.anti.t2 | DISFact.pdfBare_cjTarget | OrderTwoAntiRegion.lean:183 | The bare tree PDF of an antiquark is the one of the quark in the conjugate ta...
+P4.h13.anti.t.a1 | DISFact.GE.dual_eq_gluon | OrderTwoAntiRegion.lean:196 | A species is the gluon exactly when its dual is
+P4.h13.anti.t.a2 | DISFact.GE.quarkAttach_rev | OrderTwoAntiRegion.lean:200 | The quark attachments [RG.11.d9] agree
+P4.h13.anti.t.a3a | DISFact.GE.ite_map | OrderTwoAntiRegion.lean:207 | Three tests with values, under a map
+P4.h13.anti.t.a3 | DISFact.GE.uvSubsOf_rev | OrderTwoAntiRegion.lean:213 | The UV entries [GE.19a] of the reversed graph
+P4.h13.anti.t.a4 | DISFact.GE.revTerm_region | OrderTwoAntiRegion.lean:247 | The region term [RG.11.d8] of a reversed term
+P4.h13.anti.t.a5 | DISFact.GE.approxChain_rev | OrderTwoAntiRegion.lean:277 | A list of approximators on a labelling and on its reversal
 P4.h10.a.c0 | DISFact.OrderTwo.legVertexOK_of_inner | OrderTwoClassify.lean:27 | An inner vertex of a DIS graph may belong to a target-leg correction
 P4.h10.a.c1 | DISFact.OrderTwo.isTargetLegCorrection_one | OrderTwoClassify.lean:32 | One vertex with a line to the target, self-loops, and at most one other line...
 P4.h10.a.c2 | DISFact.OrderTwo.isTargetLegCorrection_pair | OrderTwoClassify.lean:52 | Two joined vertices with a line to the target and at most one line to other v...
