@@ -168,7 +168,7 @@ theorem struckSide_of_virtual (ren : MSbarScheme th radialDimReg) (T : TargetSub
 /-- **[R.15a.3.p3.s168] [R.15a.3.p3] at `k = 2` for every `ξ`**, from the struck side [R.15a.3.p3.s123] at `ξ = 1`. -/
 theorem tendsto_sum_struckClass_two (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
-    (hLR : LeadingRegions.InclusiveDIS ren T) (hPC : ApproximatorBounds ren T hLR) (i : StructFn)
+    (hW : GraphRemainderSuppressed ren T 0) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) (hV : th.gaugeParam = 1 → StruckSide ren T i x μr) :
     ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
       ∀ᶠ Q in atTop,
@@ -176,7 +176,7 @@ theorem tendsto_sum_struckClass_two (ren : MSbarScheme th radialDimReg)
           (fun Γ => StruckClass Γ),
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
   by_cases hξ : th.gaugeParam = 1
-  · exact tendsto_sum_struckClass_of_struckSide hξ ren hren T hT hfin hLR hPC i x hμr (hV hξ)
+  · exact tendsto_sum_struckClass_of_struckSide hξ ren hren T hT hfin hW i x hμr (hV hξ)
   · exact tendsto_sum_struckClass_of_gauge hξ ren.ct T i x μr
 
 end DISFact.CtStruck

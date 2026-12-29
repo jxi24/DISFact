@@ -43,8 +43,7 @@ treatment of the power-suppressed terms themselves is a later extension (project
 theorem tendsto_sum_vertexClass_remainderUVValueD (hξ : th.gaugeParam = 1)
     (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
-    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
+    (hfin : ren.FiniteFor T 2) (hW : GraphRemainderSuppressed ren T 0) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
       ∀ᶠ Q in atTop,
@@ -60,7 +59,7 @@ theorem tendsto_sum_vertexClass_remainderUVValueD (hξ : th.gaugeParam = 1)
     rfl
   obtain rfl : k = 2 := le_antisymm hk hk2
   -- `k = 2`: vertex `uvSub` against `ctCurrent` ([R.15a.3.p2.v138]) from the four vertex inputs ([R.15a.3.p2.v269b])
-  refine CtGraphs.tendsto_sum_vertexClass_of_vertexSide hξ ren hren T hT hfin hLR hPC i x hμr
+  refine CtGraphs.tendsto_sum_vertexClass_of_vertexSide hξ ren hren T hT hfin hW i x hμr
     (CtGraphs.vertexSide_of_input ren T i x hμr ?_)
   filter_upwards [eventually_ne_atTop 0] with Q hQ f
   exact CtGraphs.vertexInput_all hξ ren.ct T f i x.2.1 x.2.2 hQ μr
@@ -81,8 +80,7 @@ cancel, but the `ε`-slope of the photon projector [GE.E23b] in the `ctQuark` gr
 rest, `−½` times that of [R.15a.3.p2] (numerics and paper argument). -/
 theorem tendsto_sum_struckClass_remainderUVValueD (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
-    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
+    (hfin : ren.FiniteFor T 2) (hW : GraphRemainderSuppressed ren T 0) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
       ∀ᶠ Q in atTop,
@@ -98,7 +96,7 @@ theorem tendsto_sum_struckClass_remainderUVValueD (ren : MSbarScheme th radialDi
     rfl
   obtain rfl : k = 2 := le_antisymm hk hk2
   -- `k = 2`: struck-line `uvSub` against cut-line `ctQuark`; `ξ ≠ 1`: [R.15a.3.p3.s157], `ξ = 1`: [R.15a.3.p3.s140]
-  exact CtStruck.tendsto_sum_struckClass_two ren hren T hT hfin hLR hPC i x hμr fun hξ => struckSide hξ ren T i x hμr
+  exact CtStruck.tendsto_sum_struckClass_two ren hren T hT hfin hW i x hμr fun hξ => struckSide hξ ren T i x hμr
 
 /-- **[R.15a.3] B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in
 the sum over graphs.** For the hypotheses of [R.15a] and all large `Q`, the dim-reg values
@@ -114,17 +112,16 @@ the sum of the limits of [R.15a.3.p2] and [R.15a.3.p3] (2026-12-24). -/
 theorem tendsto_sum_remainderUVValueD (hξ : th.gaugeParam = 1)
     (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
-    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
+    (hfin : ren.FiniteFor T 2) (hW : GraphRemainderSuppressed ren T 0) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
       ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => Keep Γ),
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
   obtain ⟨L₃, ⟨p₃, hp₃, N₃, hL₃⟩, h₃⟩ :=
-    tendsto_sum_struckClass_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr
+    tendsto_sum_struckClass_remainderUVValueD ren hren T hT hfin hW hk i x hμr
   obtain ⟨L₂, ⟨p₂, hp₂, N₂, hL₂⟩, h₂⟩ :=
-    tendsto_sum_vertexClass_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
+    tendsto_sum_vertexClass_remainderUVValueD hξ ren hren T hT hfin hW hk i x hμr
   refine ⟨fun Q => L₃ Q + L₂ Q, isBigO_add_powerScale T.m_pos hp₃ hp₂ hL₃ hL₂, ?_⟩
   filter_upwards [h₃, h₂] with Q h h'
   refine (h.add h').congr fun ε => ?_
@@ -165,8 +162,7 @@ Old → new (B103 (D), project lead 2026-12-23): new hypothesis `ξ = 1` (`th.ga
 theorem tendsto_sum_notKeep_remainderUVValueD_two_catEars (hξ : th.gaugeParam = 1)
     (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
-    (hPC : ApproximatorBounds ren T hLR)
+    (hfin : ren.FiniteFor T 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ c : Fin th.nf → Fin th.nf → ℝ → ℂ, (∀ f g, c f g =O[atTop] (fun _ => (1 : ℝ))) ∧
       ∀ᶠ Q in atTop,
@@ -174,6 +170,122 @@ theorem tendsto_sum_notKeep_remainderUVValueD_two_catEars (hξ : th.gaugeParam =
             remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0)
           (𝓝 (∑ f, ∑ g, c f g Q * catEarsTreeValueFG th ren.ct T f g .F1 x Q μr)) := by
   exact CtGraphs.exists_coeff_tendsto_sum_notKeep hξ ren hren T hT hfin i x.2.1 x.2.2 hμr
+
+namespace CtGraphs
+
+open DISFact.GE
+
+/-- **[P5.S.h4]** On an order-zero DIS graph with no region the `d`-extended remainder [R.15a.d2] is the
+dim-reg value of the graph. The case without a region of [R.15a.3.p2.v130a]. -/
+theorem remainderValueDExt_of_isEmpty (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ disGraphs th.nf 0) (hE : IsEmpty (Region Γ)) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    remainderValueDExt radialDimReg th ct T Γ i x Q μr ε = evalD radialDimReg (disExpr th ct T Γ i x Q μr) ε := by
+  rw [remainderValueDExt, remainderUVValueD_eq_zero_of_lowOrder radialDimReg ct T (by norm_num) hΓ, Pi.zero_apply,
+    sub_zero]
+  have h3 := Subtraction.map_remainder_eq (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
+    (disExpr th ct T Γ i x Q μr) (AddMonoidHom.id _)
+  rw [Finset.univ_eq_empty, Finset.sum_empty, sub_zero] at h3
+  exact congrArg (fun e => evalD radialDimReg e ε) h3
+
+/-- **[P5.S.h5] The dim-reg `F1` value of tree cut 1 of the cat's ears** is `2/(d − 2)` times the integral of
+its 4-d integrand, `d = 4 − 2ε`. Parallels [R.15a.3.E.h2z1c], without the counterterm coefficient. -/
+theorem evalD_catEarsFGCut1_F1 (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (f g : Fin th.nf) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (Q μr : ℝ) (ε : ℂ) :
+    evalD radialDimReg (disExpr th ct T (catEarsFGCut1 f g) .F1 x Q μr) ε = 2 / ((4 - 2 * ε) - 2) *
+      ∫ ℓ, disIntegrand th ct T (catEarsFGCut1 f g) .F1 x Q μr ℓ ∂fwdMeasure (catEarsFG f g).g := by
+  obtain ⟨⟨R, hR⟩, -⟩ := exists_routing_catEarsFG_cuts f g
+  have hadj := tgtAdj_catEarsFGCut1 f g
+  have hu := uvSubsOf_eq_nil_of_tgtAdj R hadj.1
+  rw [evalD_disExpr_of_tree radialDimReg ct T .F1 x Q μr hR (GE.hardShape_eq_tree_of_target_lines R hadj.1)
+    (fun t _ => onShellInsertion_eq_false_of_target t fun h _ => (hadj.1 h).imp_right Or.inl) ε, hu,
+    base_with_uvSub_nil]
+  have hc : ctCoeff (Term.base (disKin th ct T .F1 x Q μr) R) ε = 1 := by
+    simp [ctCoeff, catEarsFGCut1, catEarsFG, Fin.prod_univ_succ, VertexKind.ctOrder]
+  have hn : (catEarsFGCut1 f g).g.gPower - 2 * ctOrderSum (Γ := catEarsFGCut1 f g) = 0 := by
+    simp [catEarsFGCut1, catEarsFG, FGraph.gPower, ctOrderSum, Fin.sum_univ_three, VertexKind.gPower, VertexKind.ctOrder]
+  have hcf : FR.couplingFactor μr ε 0 = 1 := by simp [FR.couplingFactor]
+  rw [hc, hn, hcf, one_mul, one_mul]
+  let R' := routingTreeToCL f g R
+  have h8 := treeValue_catEarsCtCurrentLeftFG_F1' f g (Equiv.refl _) (Equiv.refl _)
+      (disKin th ct T .F1 x Q μr) rfl rfl R'
+      (pinMeasure (pinPlus (Term.base (disKin th ct T .F1 x Q μr) R'))) ε
+  have z1 := treeValue_zero_catEarsCtCurrentLeftFG th ct T hT f g .F1 hx0 hx1 Q μr R'
+  have h9 := h8.trans (congrArg _ z1)
+  refine Eq.trans ?_ h9
+  rw [pinMeasure_of_none _ (pinPlus_dis _ rfl), pinMeasure_of_none _ (pinPlus_dis _ rfl)]
+  refine congrArg _ (funext fun η => integral_congr_ae (ae_of_all _ fun ℓ => ?_))
+  exact (termEvalDAt_catEarsCtCurrentLeftFG_eq_tree f g (disKin th ct T .F1 x Q μr) rfl R' ℓ η ε).symm
+
+/-- **[P5.S.h6]** The swapped cut of the cat's ears has the dim-reg value of tree cut 1 with the flavours
+exchanged ([R.15a.3.E.h2x1]). Parallels [R.15a.3.E.h2s10]. -/
+theorem evalD_catEarsFG_cut_swap (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    evalD radialDimReg (disExpr th ct T ((catEarsFG g f).relabel catEarsSwapV catEarsSwapH) i x Q μr) ε =
+      evalD radialDimReg (disExpr th ct T (catEarsFGCut1 g f) i x Q μr) ε := by
+  have hD := catEarsFG_mem_disGraphs g f
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_noCut_two radialDimReg ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 8) 0 1 (by decide) (cutReps_catEarsFG g f)
+    (fun i => by fin_cases i <;> rfl) (fun i => by fin_cases i <;> simp)
+    catEarsCombA8 catEarsCombB8 (comb_catEarsFG g f)
+    (fun h : Fin 8 => signedUnit_of_two _ (by revert h; decide))
+    (fun k R R' η ε => integral_termEvalDAt_eq_noCut_of_comb_two k R R' (cutReps_catEarsFG g f)
+      (by simp [FGraph.loops]) (![0, 2] : Fin 2 → Fin 8) (fun i => by fin_cases i <;> rfl) catEarsCombA8 catEarsCombB8
+      (comb_catEarsFG g f) η ε
+      fun L L' hL => preIntegrandD_base_route k R R' L L' 0 true η _ hL (fun v => by fin_cases v <;> simp))
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ]) catEarsSwapV catEarsSwapH
+    (fun k hk R η ε L => preIntegrandD_catEarsFG_unrelabel g f _ _ k hk R L η _) i x Q μr ε
+
+/-- **[P5.S.h7]** `2/(d − 2) · V → V` as `ε → 0`, `d = 4 − 2ε`. -/
+theorem tendsto_two_div_dim_sub_two_mul (V : ℂ) :
+    Tendsto (fun ε : ℂ => 2 / ((4 - 2 * ε) - 2) * V) (𝓝[≠] 0) (𝓝 V) := by
+  have hd : ContinuousAt (fun ε : ℂ => (4 - 2 * ε) - 2) 0 :=
+    (continuousAt_const.sub (continuousAt_const.mul continuousAt_id)).sub continuousAt_const
+  have h0 : (4 - 2 * (0 : ℂ)) - 2 ≠ 0 := by norm_num
+  have hc : ContinuousAt (fun ε : ℂ => 2 / ((4 - 2 * ε) - 2) * V) 0 :=
+    (continuousAt_const.div hd h0).mul continuousAt_const
+  have h := hc.tendsto
+  have h2 : (2 : ℂ) / ((4 - 2 * 0) - 2) * V = V := by norm_num
+  rw [h2] at h
+  exact h.mono_left nhdsWithin_le_nhds
+
+/-- **[P5.S.h8] The `F1` cat's-ears tree value is power suppressed**, from [P5.S.d2] at `k = 0`: for every
+`ε` the dim-reg remainder summed over the two cuts is `2/(d − 2)` times the tree value. Parallels
+[R.15a.3.E.h2v10] `isBigO_catEarsTreeValueFG`. -/
+theorem isBigO_catEarsTreeValueFG_of_graph {ren : MSbarScheme th radialDimReg} {T : TargetSubgraph th.nf}
+    (hT : T.CollinearScaling)
+    (hW : GraphRemainderSuppressed ren T 0) (f g : Fin th.nf)
+    (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∃ p > (0 : ℝ), ∃ N : ℕ,
+      (fun Q => catEarsTreeValueFG th ren.ct T f g .F1 x Q μr) =O[atTop] powerScale T.m p N := by
+  obtain ⟨L, ⟨p, hp, N, hO⟩, hlim⟩ := hW 0 (by norm_num) .F1 x μr hμr _ (catEarsFG_g_mem_forwardGraphs f g)
+  refine ⟨p, hp, N, hO.congr' ?_ EventuallyEq.rfl⟩
+  filter_upwards [hlim] with Q h1
+  refine tendsto_nhds_unique h1 ?_
+  have hne : (![true, true, false] : Fin 3 → Bool) ≠ ![true, false, true] := fun h => by
+    simpa using congrFun h 1
+  have key : ∀ ε : ℂ, ∑ s ∈ cutsOf th.nf 0 (catEarsFG f g).g,
+      remainderValueDExt radialDimReg th ren.ct T ⟨(catEarsFG f g).g, s⟩ .F1 x Q μr ε =
+      2 / ((4 - 2 * ε) - 2) * catEarsTreeValueFG th ren.ct T f g .F1 x Q μr := by
+    intro ε
+    have e1 : remainderValueDExt radialDimReg th ren.ct T ⟨(catEarsFG f g).g, ![true, true, false]⟩ .F1 x Q μr ε = _ :=
+      (remainderValueDExt_of_isEmpty ren.ct T (catEarsFG_mem_disGraphs f g) (catEarsFG_isEmpty_region_cut f g _)
+        .F1 x Q μr ε).trans (evalD_catEarsFGCut1_F1 ren.ct T hT f g x.2.1 x.2.2 Q μr ε)
+    have e2 : remainderValueDExt radialDimReg th ren.ct T ⟨(catEarsFG f g).g, ![true, false, true]⟩ .F1 x Q μr ε = _ :=
+      (remainderValueDExt_of_isEmpty ren.ct T (catEarsFG_cut_swap_mem_disGraphs f g)
+        (catEarsFG_isEmpty_region_cut f g _) .F1 x Q μr ε).trans
+        ((congrArg (fun Γ => evalD radialDimReg (disExpr th ren.ct T Γ .F1 x Q μr) ε) (catEarsFG_cut_swap f g)).trans
+          ((evalD_catEarsFG_cut_swap ren.ct T f g .F1 x Q μr ε).trans
+            (evalD_catEarsFGCut1_F1 ren.ct T hT g f x.2.1 x.2.2 Q μr ε)))
+    rw [cutsOf_catEarsFG, Finset.sum_pair hne, e1, e2]
+    rw [catEarsTreeValueFG_eq_cut_add_cut th ren.ct T hT f g .F1 x.2.1 x.2.2 Q μr]
+    ring
+  simp only [key]
+  exact tendsto_two_div_dim_sub_two_mul _
+
+end CtGraphs
 
 /-- **[R.15a.3.E.h2] The order-two case of [R.15a.3.E]** ((A-pw), project lead 2026-12-21, B67;
 restated from the limit `0`): for the hypotheses of [R.15a] and all large `Q`, the values
@@ -189,16 +301,16 @@ Old → new (B103 (D), project lead 2026-12-23): new hypothesis `ξ = 1` (`th.ga
 theorem tendsto_sum_notKeep_remainderUVValueD_two (hξ : th.gaugeParam = 1)
     (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
-    (hPC : ApproximatorBounds ren T hLR)
+    (hfin : ren.FiniteFor T 2) (hW : GraphRemainderSuppressed ren T 0)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
       ∀ᶠ Q in atTop,
         Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) :=
   let ⟨c, hc, ht⟩ :=
-    tendsto_sum_notKeep_remainderUVValueD_two_catEars hξ ren hren T hT hfin hLR hPC i x hμr
-  ⟨_, isBigO_sum_catEarsTreeValueFG hPC x hμr c hc, ht⟩
+    tendsto_sum_notKeep_remainderUVValueD_two_catEars hξ ren hren T hT hfin i x hμr
+  ⟨_, isBigO_sum_catEarsTreeValueFG (th := th) (ct := ren.ct) (T := T) x (μr := μr)
+    (fun f g => CtGraphs.isBigO_catEarsTreeValueFG_of_graph hT hW f g x hμr) c hc, ht⟩
 
 /-- **[R.15a.3.E] The UV values of the graphs failing `Keep` tend to a power-suppressed limit**
 ((A-pw), project lead 2026-12-21, B67; restated from the limit `0` of the Codex proposal approved
@@ -212,8 +324,7 @@ Old → new (B103 (D), project lead 2026-12-23): new hypothesis `ξ = 1` (`th.ga
 theorem tendsto_sum_notKeep_remainderUVValueD (hξ : th.gaugeParam = 1)
     (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
-    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
+    (hfin : ren.FiniteFor T 2) (hW : GraphRemainderSuppressed ren T 0) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
       ∀ᶠ Q in atTop,
@@ -225,7 +336,7 @@ theorem tendsto_sum_notKeep_remainderUVValueD (hξ : th.gaugeParam = 1)
     exact (sum_notKeep_remainderUVValueD_lowOrder radialDimReg ren.ct T (by omega) i x Q μr
       ε).symm
   · obtain rfl : k = 2 := le_antisymm hk hk2
-    exact tendsto_sum_notKeep_remainderUVValueD_two hξ ren hren T hT hfin hLR hPC i x hμr
+    exact tendsto_sum_notKeep_remainderUVValueD_two hξ ren hren T hT hfin hW i x hμr
 
 /-- **[R.15a] B21 condition 2: the dim-reg remainders tend to the 4-d remainders.** For a
 target obeying H3, H1 finiteness, H4 and H5, `k ≤ 2` and all large `Q`: the dim-reg values
@@ -267,7 +378,8 @@ theorem tendsto_sum_regionRemainderValue (hξ : th.gaugeParam = 1)
         (𝓝 ((∑ G ∈ forwardGraphs th.nf k,
           ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
             ∂fwdMeasure G) + L Q)) := by
-  obtain ⟨L, hL, hE⟩ := tendsto_sum_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
+  obtain ⟨L, hL, hE⟩ := tendsto_sum_remainderUVValueD hξ ren hren T hT hfin
+      (fun j hj => graphRemainderSuppressed_of_H4_H5 ren T hLR hPC j (hj.trans (by norm_num))) hk i x hμr
   refine ⟨L, hL, ?_⟩
   filter_upwards [tendsto_sum_remainderValueDExt hPC hk i x hμr, hE] with Q h1 h2
   have := h1.add h2
@@ -686,6 +798,84 @@ theorem tendsto_sum_regionTermValue (hξ : th.gaugeParam = 1) (ren : MSbarScheme
         (OrderTwo.twoGluonPoleRegular_of_collinearScaling hT) i x.2.1 x.2.2 hQ.ne' μr f anti c)
 
 
+/-- **[P5.S.1] Matching.** If the summed dim-reg remainder is power suppressed ([P5.S.d1]), then for
+`k ≤ 2` the structure function minus `i.weight x · ∑_j ∑_a coeff ⊗ pdf` is
+`O((m/Q)^p log^N(Q/m))`. This is the bound of [P5.1a], with H4 and H5 replaced by [P5.S.d1].
+
+This is not the factorization theorem. Given [P4] and H1 finiteness, [P5.S.d1] is equivalent to the
+conclusion, so all power counting is in the hypothesis. The theorem isolates what [P4] proves: the
+region terms sum to `C ⊗ f`, with `C := coeff ren` independent of the target. The power counting is
+[P5.S.2].
+
+**Proof:** before the limit the DIS sum is the sum of the region terms and the remainders
+([P4.d1.3]). The first part tends to `C ⊗ f` by [P4], the second to `L Q`.
+The order-two case uses [P4.h16]. -/
+theorem factorization_of_summedRemainderSuppressed (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) (T : TargetSubgraph th.nf)
+    (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2) (hS : SummedRemainderSuppressed ren T 2)
+    {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr)
+    (hμf : 0 < μf) :
+    ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
+      (fun Q => F ren T k i x Q μr
+          - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+              conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
+        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
+  obtain ⟨L, ⟨p, hp, N, hL⟩, hlim⟩ := hS k hk i x μr hμr
+  refine ⟨p, hp, N, hL.congr' ?_ (Eventually.of_forall fun Q => rfl)⟩
+  filter_upwards [hlim, tendsto_sum_regionTermValue hξ ren hren T hT hfin hk hk i x hμr hμf]
+    with Q h1 h2
+  have h3 := h2.add h1
+  simp only [sum_regionTermValue_add_remainderValue ren T hk i x Q μr μf] at h3
+  have hF : F ren T k i x Q μr = _ := h3.limUnder_eq
+  rw [hF]; ring
+
+/-- **[P5.S.h11]** Combine the disjoint Keep and non-Keep UV classes using only
+the order-zero forward-graph bound. -/
+theorem tendsto_sum_disGraphs_remainderUVValueD_of_graph (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) (T : TargetSubgraph th.nf)
+    (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2) (hW : GraphRemainderSuppressed ren T 0)
+    {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop, Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k,
+        remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
+  obtain ⟨L, ⟨p, hp, N, hO⟩, h⟩ :=
+    tendsto_sum_remainderUVValueD hξ ren hren T hT hfin hW hk i x hμr
+  obtain ⟨L', ⟨p', hp', N', hO'⟩, h'⟩ :=
+    tendsto_sum_notKeep_remainderUVValueD hξ ren hren T hT hfin hW hk i x hμr
+  refine ⟨_, isBigO_add_powerScale T.m_pos hp hp' hO hO', ?_⟩
+  filter_upwards [h, h'] with Q h₁ h₂
+  exact (h₁.add h₂).congr fun ε => Finset.sum_filter_add_sum_filter_not _ _ _
+
+/-- **[P5.S.h12] The bound per forward graph gives the bound for the sum over graphs**: [P5.S.d2] gives
+[P5.S.d1] through `k = 2`, for a target obeying H3 and H1 finiteness, at `ξ = 1`. The two differ by the UV
+values, which [P5.S.h11] bounds. -/
+theorem summedRemainderSuppressed_of_graphRemainderSuppressed (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) (T : TargetSubgraph th.nf)
+    (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2) (hW : GraphRemainderSuppressed ren T 2) :
+    SummedRemainderSuppressed ren T 2 := by
+  intro k hk i x μr hμr
+  choose! L hL hlim using hW k hk i x μr hμr
+  obtain ⟨p, hp, N, hO⟩ := isBigO_sum_powerScale T.m_pos (forwardGraphs th.nf k) L hL
+  obtain ⟨L₁, ⟨p₁, hp₁, N₁, hO₁⟩, h₁⟩ := tendsto_sum_disGraphs_remainderUVValueD_of_graph hξ ren hren T hT hfin
+    (fun j hj => hW j (hj.trans (by norm_num))) hk i x hμr
+  refine ⟨_, isBigO_add_powerScale T.m_pos hp hp₁ hO hO₁, ?_⟩
+  filter_upwards [(Filter.eventually_all_finset _).2 hlim, h₁] with Q a b
+  refine ((tendsto_finsetSum _ a).add b).congr fun ε => ?_
+  rw [← sum_disGraphs_eq_sum_forwardGraphs th.nf k
+    (fun Γ => remainderValueDExt radialDimReg th ren.ct T Γ i x Q μr ε), ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun Γ _ => by simp [remainderValueDExt, regionRemainderValue]
+
+/-- **[P5.S.2] Power counting.** For a target obeying H3, H1 finiteness, H4 and H5, at `ξ = 1`, the
+summed dim-reg remainder is power suppressed through `k = 2` ([P5.S.d1]).
+
+Apply [P5.S.3] per graph, then use [P5.S.h12] for the UV comparison. -/
+theorem summedRemainderSuppressed_of_H4_H5 (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) (T : TargetSubgraph th.nf)
+    (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR) : SummedRemainderSuppressed ren T 2 := by
+  exact summedRemainderSuppressed_of_graphRemainderSuppressed hξ ren hren T hT hfin
+    (graphRemainderSuppressed_of_H4_H5 ren T hLR hPC)
+
 /-- **[P5.1a] P5.1 for one instance, from [R.15], [P4] and [P3].** For one target obeying H3, H1
 finiteness, H4 and H5, one `k ≤ 2`, `i`, `x` and positive scales, the structure function minus
 `i.weight x · ∑_j ∑_a coeff ⊗ pdf` ([G.3a], B26) is `O((m/Q)^p log^N(Q/m))`. The two
@@ -709,18 +899,7 @@ theorem oneLoop_bound_of_R15_P4_P3 (hξ : th.gaugeParam = 1)
           - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
               conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
-  obtain ⟨p, hp, N, hO⟩ := remainder_bound ren T hLR hPC hk i x hμr
-  obtain ⟨L, ⟨p', hp', N', hL⟩, hE⟩ :=
-    tendsto_sum_notKeep_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
-  obtain ⟨L₂, ⟨p₂, hp₂, N₂, hL₂⟩, hF⟩ :=
-    F_eq_remainder_add_regionTerms hξ ren hren T hT hfin hLR hPC hk i x hμr hμf
-  obtain ⟨q₁, hq₁, M₁, hO₁⟩ := isBigO_add_powerScale T.m_pos hp hp' hO hL
-  obtain ⟨q, hq, M, hO'⟩ := isBigO_add_powerScale T.m_pos hq₁ hp₂ hO₁ hL₂
-  refine ⟨q, hq, M, hO'.congr' ?_ (Eventually.of_forall fun Q => rfl)⟩
-  filter_upwards [hF,
-    tendsto_sum_regionTermValue hξ ren hren T hT hfin hk hk i x hμr hμf, hE] with Q h1 h2 h3
-  have h1' := h1.sub h3
-  simp only [add_sub_cancel_right] at h1'
-  linear_combination -(tendsto_nhds_unique h1' h2)
+  exact factorization_of_summedRemainderSuppressed hξ ren hren T hT hfin
+    (summedRemainderSuppressed_of_H4_H5 hξ ren hren T hT hfin hLR hPC) hk i x hμr hμf
 
 end DISFact
