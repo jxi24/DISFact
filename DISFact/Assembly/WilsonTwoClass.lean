@@ -15,6 +15,7 @@ namespace DISFact
 namespace OrderTwo
 
 open _root_.DISFact.PdfTwo (wilG)
+open _root_.DISFact.HardKernelReal (targetTermD targetSet_relabel)
 open _root_.DISFact.GE CtGraphs OrderOne MeasureTheory Filter Topology CutGraph
 
 variable {nf : ℕ}
@@ -89,8 +90,8 @@ theorem onShellInsertion_wilD (f : Fin nf) (anti : Bool) (c : Option Bool) (k : 
       simp (config := {decide := true}) [Canon.isCut]
   refine hne h h' hcase.1 hcase.2 ?_
   rcases hs with hs | hs
-  · exact Or.inl fun x => by simpa using hs x
-  · exact Or.inr fun x => by simpa using hs x
+  · exact Or.inl fun x => beq_iff_eq.1 (hs.1 x)
+  · exact Or.inr fun x => (beq_iff_eq.1 (hs.1 x)).trans (congrFun (R.pair_loop h') x)
 
 set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.k4] Region term with two target K gluons, every labelling:** `weight(x)` times Born times the pole limit. -/

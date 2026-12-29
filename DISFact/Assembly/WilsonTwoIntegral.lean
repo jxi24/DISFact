@@ -69,7 +69,8 @@ theorem integral_wilTerm (f : Fin nf) (anti : Bool) (c : Option Bool) (k : Kin n
   have hL := (loops_two f anti c).1
   obtain ⟨j, hs, Λ, hΛ, hV⟩ := wilTerm_cut f anti c k R hq hqm
   refine (integral_congr_ae (ae_of_all _ fun ℓ => hV ℓ η ε)).trans ?_
-  rw [integral_const_mul, hL]
+  have hpow : 4 * (wilD f anti (c.getD true) (c.getD false)).g.loops = 12 := by rw [hL]
+  rw [integral_const_mul, hpow]
   refine congrArg (((2 * Real.pi : ℂ) ^ 12)⁻¹ * ·) ?_
   -- the three momenta at the variables `(κ, g₁, g₂)`, `(y₁, y₂)`
   let X : LF.Momentum × (Fin 2 → LF.Momentum) → (Fin 2 → ℝ) → Fin 3 → LC := fun p y =>
@@ -221,7 +222,8 @@ theorem preIntegrandD_wilG_rows (f : Fin nf) (anti : Bool) (c : Option Bool) (k 
   clear hV hP hX hK hg₁ hg₂ H
   rcases c with _ | _ | _
   · refine preIntegrandD_wilG f anti none k hk R L η d (g₁ := ⟨ap, am, aT⟩) (g₂ := ⟨bp, bm, bT⟩) (K := ⟨Kp, Km, KT⟩)
-      (v0.trans ?_) ((congrArg lcNeg v1).trans ?_) (by rw [v2]; ?_) (by rw [v3]; ?_)
+      (v0.trans ?_) ((congrArg lcNeg v1).trans ?_) ((congrArg (fun z : LC => if (none : Option Bool).getD true then z else lcNeg z) v2).trans ?_)
+      ((congrArg (fun z : LC => if (none : Option Bool).getD false then z else lcNeg z) v3).trans ?_)
       (eikLinesD_wilG_both f anti _ _ η (g₁ := ap) (g₃ := bp) ap ((congrArg LC.plus p10).trans ?_) ((congrArg LC.plus p3).trans ?_))
     all_goals first
       | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; done)
@@ -229,7 +231,8 @@ theorem preIntegrandD_wilG_rows (f : Fin nf) (anti : Bool) (c : Option Bool) (k 
       | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; refine ⟨by ring1, by ring1, by module⟩)
       | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; module)
   · refine preIntegrandD_wilG f anti (some false) k hk R L η d (g₁ := ⟨ap, am, aT⟩) (g₂ := ⟨bp, bm, bT⟩) (K := ⟨Kp, Km, KT⟩)
-      (v0.trans ?_) ((congrArg lcNeg v1).trans ?_) (by rw [v2]; ?_) (by rw [v3]; ?_)
+      (v0.trans ?_) ((congrArg lcNeg v1).trans ?_) ((congrArg (fun z : LC => if (some false).getD true then z else lcNeg z) v2).trans ?_)
+      ((congrArg (fun z : LC => if (some false).getD false then z else lcNeg z) v3).trans ?_)
       (eikLinesD_wilG_right f anti _ _ η (ap + bp) (g₂ := ap) (g₃ := ap + bp)
         ((congrArg₂ (fun a b : LC => a.plus + b.plus) p3 p2).trans ?_) ((congrArg LC.plus p2).trans ?_))
     all_goals first
@@ -238,7 +241,8 @@ theorem preIntegrandD_wilG_rows (f : Fin nf) (anti : Bool) (c : Option Bool) (k 
       | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; refine ⟨by ring1, by ring1, by module⟩)
       | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; module)
   · refine preIntegrandD_wilG f anti (some true) k hk R L η d (g₁ := ⟨ap, am, aT⟩) (g₂ := ⟨bp, bm, bT⟩) (K := ⟨Kp, Km, KT⟩)
-      (v0.trans ?_) ((congrArg lcNeg v1).trans ?_) (by rw [v2]; ?_) (by rw [v3]; ?_)
+      (v0.trans ?_) ((congrArg lcNeg v1).trans ?_) ((congrArg (fun z : LC => if (some true).getD true then z else lcNeg z) v2).trans ?_)
+      ((congrArg (fun z : LC => if (some true).getD false then z else lcNeg z) v3).trans ?_)
       (eikLinesD_wilG_left f anti _ _ η (g₁ := ap + bp) (g₂ := bp) (ap + bp)
         ((congrArg₂ (fun a b : LC => a.plus + b.plus) p10 p13).trans ?_) ((congrArg LC.plus p13).trans ?_))
     all_goals first
@@ -287,7 +291,8 @@ theorem integral_wilG (f : Fin nf) (anti : Bool) (c : Option Bool) (k : Kin nf) 
   have hval : ∀ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε = _ := fun ℓ =>
     termEvalDAt_of_noCut (Term.base k R) hcr rfl (fun x => tgtLoop_of_spans _ (targetSpans_wilG f anti c _) x) ℓ η ε
   simp only [hval, integral_const_mul]
-  rw [hL]
+  have hpow : 4 * (wilG f anti c).g.loops = 12 := by rw [hL]
+  rw [hpow]
   refine congrArg (((2 * Real.pi : ℂ) ^ 12)⁻¹ * ·) ?_
   let G : ℝ → TwoVar × ℝ × ℝ → ℂ := fun A q => twoConst * poleFun k.T f anti c A η q
   obtain ⟨hi, hI⟩ := poleFun_integral hT f anti c (mul_pos hξ hP) (by nlinarith : ξ * k.T.Pplus < k.T.Pplus) hη
