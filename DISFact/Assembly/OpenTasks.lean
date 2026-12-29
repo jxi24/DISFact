@@ -9,9 +9,14 @@ import DISFact.Assembly.LowOrderChainBridge
 The H5 clause `ApproximatorBounds.dimReg` (B21 (c2.0); added by decision of the project lead,
 2026-12-07, option (a)) asks for dim-reg continuity [R.15a.d4] of the `d`-extended remainder of every
 forward graph with `gPower ≤ 2`. At one loop it is expected to be a theorem. The statements below
-split it by forward-graph family; [R.15c] assembles them, so once [R.15c.1]–[R.15c.4] are proved the
-clause can be dropped from H5 (it then follows from H1 finiteness, H3, H4 and the 4-d integrability
-of the remainder).
+split it by forward-graph family; [R.15c] assembles them. Once [R.15c.1], [R.15c.2] and [R.15c.4] are
+proved, the clause follows from H1 finiteness, H3, H4 and the 4-d integrability of the remainder for
+every graph except the gluon-initiated ones at `k = 2`.
+
+[R.15c.3], the same statement for the gluon-initiated graphs `γ* g → q q̄`, was withdrawn (project lead,
+2026-12-29). While gluon-pair targets are outside the scope of the dim-reg evaluator ([GE.15]), the
+dim-reg value is `0` and the 4-d remainder is not, so the statement looks false (B135). It returns when
+the gluon channel is evaluated (#288).
 
 Families are of forward graphs, not of cuts: the virtual vertex correction, the real emission
 `q → q g` and the self-energy insertions on the quark line are cuts of the same quark-initiated
@@ -146,18 +151,6 @@ theorem dimRegContinuity_counterterm (ren : MSbarScheme th radialDimReg) (hren :
     rw [h0]
     simp
 
-/-- **[R.15c.3] (TODO)** The H5 clause `dimReg` for the gluon-initiated one-loop forward graphs
-(`γ* g → q q̄`), without counterterm vertices. -/
-theorem dimRegContinuity_gluon (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
-    (hLR : LeadingRegions.InclusiveDIS ren T) (i : StructFn)
-    (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) {G : FGraph th.nf} (hG : G ∈ forwardGraphs th.nf 2)
-    (hct : ¬ G.HasCtVertex) (hg : G.GluonInitiated)
-    (hrem : ∀ᶠ Q in atTop, Integrable
-      (sumCuts 2 G fun Γ => regionRemainder th ren.ct T Γ i x Q μr) (fwdMeasure G)) :
-    DimRegContinuityAt ren T 2 i x μr G := by
-  sorry
-
 /-- **[R.15c.4] (TODO)** The H5 clause `dimReg` for the quark-initiated one-loop forward graphs
 without counterterm vertices: their cuts are the virtual vertex correction, the real emission
 `q → q g` and the self-energy insertions on the quark line. -/
@@ -171,14 +164,17 @@ theorem dimRegContinuity_quark (ren : MSbarScheme th radialDimReg) (hren : ren.V
     DimRegContinuityAt ren T 2 i x μr G := by
   sorry
 
-/-- **[R.15c] The H5 clause `dimReg` at one loop** from the family statements [R.15c.1]–[R.15c.4]:
+/-- **[R.15c] The H5 clause `dimReg` at one loop** from the family statements [R.15c.1], [R.15c.2]
+and [R.15c.4]:
 for a valid scheme with `radialDimReg`, a target obeying H3, H1 finiteness and H4, every forward
 graph with `gPower = k ≤ 2` whose summed 4-d remainder is integrable for large `Q` (H5
-`integrable`) has dim-reg continuity [R.15a.d4]. -/
+`integrable`) has dim-reg continuity [R.15a.d4]. Gluon-initiated graphs at `k = 2` are excluded, since
+[R.15c.3] is withdrawn (project lead, 2026-12-29, B135). -/
 theorem dimRegContinuity_oneLoop (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
     (hLR : LeadingRegions.InclusiveDIS ren T) {k : ℕ} (hk : k ≤ 2) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) {G : FGraph th.nf} (hG : G ∈ forwardGraphs th.nf k)
+    (hg : k = 2 → ¬ G.GluonInitiated)
     (hrem : ∀ᶠ Q in atTop, Integrable
       (sumCuts k G fun Γ => regionRemainder th ren.ct T Γ i x Q μr) (fwdMeasure G)) :
     DimRegContinuityAt ren T k i x μr G := by
@@ -187,8 +183,6 @@ theorem dimRegContinuity_oneLoop (ren : MSbarScheme th radialDimReg) (hren : ren
   obtain rfl : k = 2 := by omega
   by_cases hct : G.HasCtVertex
   · exact dimRegContinuity_counterterm ren hren T hT hfin hLR i x hμr hG hct hrem
-  by_cases hg : G.GluonInitiated
-  · exact dimRegContinuity_gluon ren hren T hT hfin hLR i x hμr hG hct hg hrem
-  · exact dimRegContinuity_quark ren hren T hT hfin hLR i x hμr hG hct hg hrem
+  exact dimRegContinuity_quark ren hren T hT hfin hLR i x hμr hG hct (hg rfl) hrem
 
 end DISFact

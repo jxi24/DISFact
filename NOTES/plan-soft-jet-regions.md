@@ -4,6 +4,9 @@ Design study, 2026-12-29. No Lean file is changed and no Lean text here was comp
 Labels: **[C]** Collins 2011 (equation, printed page); **[L]** read in Lean or in a NOTES entry; **[P]** paper argument made here;
 **[N]** numerical, `scripts/soft_jet_regions_check.py` (own Dirac traces, does not run the Lean evaluator).
 
+**Decided (project lead, 2026-12-29):** D1 (a) as a first step, D2 (a), D3 (a) provisional, D4 (b), D5 (a). The long-term goal is the full
+result for semi-inclusive DIS and Drell-Yan, so the hybrid must later be extended to explicit regions (section 10).
+
 ## Summary
 1. Recommended: design III. Add soft and jet regions as a second, proof-side region type. `Region`, `F`, `pdf`, H1–H5 and the main theorems stay.
 2. Reason: at one loop the soft and jet terms, summed over the cuts at fixed loop variables, are exactly 0 [P][N]. So adding them does not change the
@@ -217,3 +220,31 @@ D1 is needed before S6. S1 and S3 do not depend on any of these; S2 depends on D
 - Integrals over `l⁻`, `l_T`; only pointwise exponents and ratios. Transverse dimension `2 − 2ε`.
 - `ξ ≠ 1`, target-gluon attachments on the struck line, two loops.
 - The equations of Collins ch. 14.4 and the induction of 10.7.5 were not read.
+
+## 10. Extension to semi-inclusive DIS and Drell-Yan
+
+Project lead, 2026-12-29: both are goals, so design III is a stage, not the end point. In those processes soft and jet regions do not
+all cancel inside a proof: a jet that contains a detected hadron stays, as a fragmentation function, and Drell-Yan has a second
+target-collinear subgraph. Then regions, approximators and subtractions must be part of the statement (design I).
+
+**Requirements on S1–S3 now, so that they need not be redone:**
+1. The role type has an *index type* of collinear directions, `coll : ι → Role`, not two fixed constructors `A`, `J`. DIS takes `ι` = {target, struck jet};
+   semi-inclusive DIS adds the detected hadron's direction; Drell-Yan has two targets. Order: `S < coll i < H`, distinct `coll i` incomparable.
+2. Being *anchored* (the subgraph contains a target or a detected hadron) is data of a direction, separate from the role. Cut-sum
+   cancellation is stated only for directions that are not anchored [C 12.7, p. 447].
+3. The finite cut-sum lemmas are stated for any finite list of states and any weight, with the condition on the weight (does not see which cut) as an
+   explicit hypothesis, and with the counterexample. Nothing in them mentions DIS.
+4. Approximators take the direction of the Wilson line as an argument, so that a non-light-like line can be put in (D2 (b)). Light-like is the DIS value.
+5. No lemma uses that there is one target or one photon vertex on each side unless its name says DIS.
+
+**What is new later, and not claimed to follow from this plan:**
+
+| | Semi-inclusive DIS | Drell-Yan |
+|---|---|---|
+| Regions that stay | detected-hadron direction (fragmentation) | second target direction |
+| Soft gluons | sum over graphs with Ward identities, no cut sum over the detected jet [C 12.5.2, pp. 441-442] | Glauber region is trapped; needs the cut sum over spectators and an inclusive cross section [C 14.3.2-14.3.3, pp. 548-550] |
+| Integrals of single cuts | may need non-light-like lines | the same |
+| Change of definitions | `Region`, the measured final state, `F` | the same, and two targets in `CutGraph` |
+
+Order of work: design III at one loop; then the bridge S6, which lets design I be switched on without losing the one-loop theorem; then semi-inclusive DIS; then
+Drell-Yan (roadmap #308). Each change of an approved definition needs its own decision.

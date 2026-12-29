@@ -4,6 +4,9 @@
 Items marked **[L, scratch]** were compiled with no `sorry` (axioms `propext`, `Classical.choice`, `Quot.sound`) in untracked files; they are not in the library.
 Earlier notes: `study-witness-dimreg.md` (study C), `witness-graph-remainder.md` (#343), `blockers/B135.md`, `B138.md`.
 
+**Decided (project lead, 2026-12-29):** all recommendations of section 8. [P5.V] is corrected in `Main.lean`, (I) is [P5.V.1] in
+`Assembly/NonVacuity.lean`, [R.15c.3] is withdrawn.
+
 ## Summary
 1. [P5.V] needs two repairs: a charge hypothesis, and a witness that vanishes at `k⁺ = P⁺`. The witness is not part of the statement.
 2. Recommended witness: the present one times `(1 − k⁺/P⁺)` per leg, so `f⁰ ∝ (1 − ξ)²`. H3 and a nonzero density are already checked [L, scratch].
