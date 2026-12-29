@@ -1,12 +1,12 @@
 import DISFact.Assembly.UVCtCurrentSlope
-import DISFact.Assembly.FactorizeRemainder
+import DISFact.Assembly.MatchingSplit
 
 /-!
 # [R.15a.3.p2.v130]–[R.15a.3.p2.v134] The `ctCurrent` side of [R.15a.3.p2] at `k = 2` (rung V10)
 
 The four `ctCurrent` handbags of a flavour have the value `δ₁(ε)` times the subtracted Born value; its slope at
-`ε = 0` is `½ c_i (r⁻¹ F2 − F1)` ([R.15a.3.p2.v129]). The power bound comes from H4 and H5 at `k = 0`
-([P3.e] on the forward graph of the handbag, whose two cuts are the quark and the antiquark handbag) for the
+`ε = 0` is `½ c_i (r⁻¹ F2 − F1)` ([R.15a.3.p2.v129]). The power bound comes from [P5.S.d2] at `k = 0`
+(on the forward graph of the handbag, whose two cuts are the quark and the antiquark handbag) for the
 subtracted `F1`, `F2` values, and from `4x²m²/Q²` times the `Q`-independent projected value.
 -/
 
@@ -84,20 +84,19 @@ theorem bornSub_eq (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (hT : T.
     bornSumT_eq radialDimReg ct T f i μr hT hx hx1 hQ zero_ne_one]
   ring
 
-/-- **[R.15a.3.p2.v131] The subtracted Born value at `ε = 0` is power suppressed** (H4, H5 at `k = 0`:
-[P3.e] for the 4-d remainder, H5 `dimReg` for its dim-reg value). -/
+/-- **[R.15a.3.p2.v131]** The subtracted Born value at ε = 0 is power suppressed by
+[P5.S.d2] for the order-zero handbag. -/
 theorem isBigO_bornSub {ren : MSbarScheme th radialDimReg} {T : TargetSubgraph th.nf} (hT : T.CollinearScaling)
-    {hLR : LeadingRegions.InclusiveDIS ren T} (hPC : ApproximatorBounds ren T hLR) (f : Fin th.nf) (i : StructFn)
+    (hW : GraphRemainderSuppressed ren T 0) (f : Fin th.nf) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ p > (0 : ℝ), ∃ N : ℕ, (fun Q => bornSum radialDimReg ren.ct T f i x Q μr 0 -
       bornSumT radialDimReg ren.ct T f i x Q μr 0) =O[atTop] powerScale T.m p N := by
   have hG : (handbag f).g ∈ forwardGraphs th.nf 0 := by
     simp only [forwardGraphs, Finset.mem_image]
     exact ⟨_, handbag_mem_disGraphs f, rfl⟩
-  obtain ⟨p, hp, N, hO⟩ := remainder_isBigO_of_graph ren T hLR hPC (by norm_num : 0 ≤ 2) i x hμr _ hG
+  obtain ⟨L, ⟨p, hp, N, hO⟩, hlim⟩ := hW 0 (by norm_num) i x μr hμr _ hG
   refine ⟨p, hp, N, hO.congr' ?_ EventuallyEq.rfl⟩
-  filter_upwards [tendsto_sum_remainderValueDExt_of_dimReg (hPC.dimReg 0 (by norm_num) i x μr hμr _ hG),
-    eventually_gt_atTop 0] with Q h1 hQ
+  filter_upwards [hlim, eventually_gt_atTop 0] with Q h1 hQ
   refine tendsto_nhds_unique h1 ?_
   refine Tendsto.congr (fun ε => (sum_remainderValueDExt_handbag ren.ct T f i x Q μr ε).symm) ?_
   have hs : Tendsto epsSlope (𝓝[≠] 0) (𝓝 0) := by
@@ -112,6 +111,7 @@ theorem isBigO_bornSub {ren : MSbarScheme th radialDimReg} {T : TargetSubgraph t
   have h01 : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ε ≠ 1 := nhdsWithin_le_nhds (isOpen_ne.mem_nhds zero_ne_one)
   filter_upwards [h01] with ε hε
   exact (bornSub_eq ren.ct T hT f i x.2.1 x.2.2 hQ.ne' μr hε).symm
+
 
 /-- **[R.15a.3.p2.v132a]** A bounded coefficient keeps a power bound. -/
 theorem isBigO_mul_powerScale {m p : ℝ} {N : ℕ} {c g : ℝ → ℂ} (hc : c =O[atTop] (fun _ => (1 : ℝ)))
@@ -130,11 +130,11 @@ theorem isBigO_sq_powerScale (m c : ℝ) (a : ℂ) :
 
 /-- **[R.15a.3.p2.v132] The rest `r⁻¹ F2 − F1` is power suppressed** ([R.15a.3.p2.v129f], [R.15a.3.p2.v131]). -/
 theorem isBigO_bornRest {ren : MSbarScheme th radialDimReg} {T : TargetSubgraph th.nf} (hT : T.CollinearScaling)
-    {hLR : LeadingRegions.InclusiveDIS ren T} (hPC : ApproximatorBounds ren T hLR) (f : Fin th.nf)
+    (hW : GraphRemainderSuppressed ren T 0) (f : Fin th.nf)
     (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ p > (0 : ℝ), ∃ N : ℕ, (fun Q => bornRest radialDimReg ren.ct T f x Q μr) =O[atTop] powerScale T.m p N := by
-  obtain ⟨p1, hp1, N1, h1⟩ := isBigO_bornSub hT hPC f .F1 x hμr
-  obtain ⟨p2, hp2, N2, h2⟩ := isBigO_bornSub hT hPC f .F2 x hμr
+  obtain ⟨p1, hp1, N1, h1⟩ := isBigO_bornSub hT hW f .F1 x hμr
+  obtain ⟨p2, hp2, N2, h2⟩ := isBigO_bornSub hT hW f .F2 x hμr
   have hx := x.2.1
   have hc : (fun Q : ℝ => (((1 + 4 * (x : ℝ) ^ 2 * T.m ^ 2 / Q ^ 2) / (2 * x) : ℝ) : ℂ)) =O[atTop]
       (fun _ => (1 : ℝ)) := by
@@ -176,10 +176,10 @@ theorem hasDerivAt_bornSub (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) 
 
 /-- **[R.15a.3.p2.v134] The slope is power suppressed.** -/
 theorem isBigO_bornSubSlope {ren : MSbarScheme th radialDimReg} {T : TargetSubgraph th.nf} (hT : T.CollinearScaling)
-    {hLR : LeadingRegions.InclusiveDIS ren T} (hPC : ApproximatorBounds ren T hLR) (f : Fin th.nf) (i : StructFn)
+    (hW : GraphRemainderSuppressed ren T 0) (f : Fin th.nf) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ p > (0 : ℝ), ∃ N : ℕ, (fun Q => bornSubSlope ren.ct T f i x Q μr) =O[atTop] powerScale T.m p N := by
-  obtain ⟨p, hp, N, h⟩ := isBigO_bornRest hT hPC f x hμr
+  obtain ⟨p, hp, N, h⟩ := isBigO_bornRest hT hW f x hμr
   have hw : (fun Q : ℝ => (1 / 2 : ℂ) * slopeWeight i (f2Ratio (disKin th ren.ct T .F1 x Q μr))) =O[atTop]
       (fun _ => (1 : ℝ)) := by
     refine IsBigO.of_bound (1 + 2 * x) ?_

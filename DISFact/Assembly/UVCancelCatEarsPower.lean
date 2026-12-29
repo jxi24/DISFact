@@ -306,18 +306,19 @@ theorem isBigO_catEarsTreeValueFG {th : QCDTheory} {D : DimReg} {ren : MSbarSche
 suppressed** (lead decision 2026-12-22, B67 "E.h2 S9" fix (a)): for coefficients `c f g = O(1)`,
 `Σ_{f,g} c f g Q · V_{fg}(Q)` of the two-flavour tree values [R.15a.3.E.h2v7] at `i = F1` is
 `O((m/Q)^p log^N(Q/m))` ([R.15a.3.E.h2v10], [P3.f1]). -/
-theorem isBigO_sum_catEarsTreeValueFG {th : QCDTheory} {D : DimReg} {ren : MSbarScheme th D}
-    {T : TargetSubgraph th.nf} {hLR : LeadingRegions.InclusiveDIS ren T}
-    (hPC : ApproximatorBounds ren T hLR) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr)
+theorem isBigO_sum_catEarsTreeValueFG {th : QCDTheory} {ct : CounterTerms th.nf}
+    {T : TargetSubgraph th.nf} (x : Ioo (0 : ℝ) 1) {μr : ℝ}
+    (hTree : ∀ f g, ∃ p > (0 : ℝ), ∃ N : ℕ,
+      (fun Q => catEarsTreeValueFG th ct T f g .F1 x Q μr) =O[atTop] powerScale T.m p N)
     (c : Fin th.nf → Fin th.nf → ℝ → ℂ) (hc : ∀ f g, c f g =O[atTop] (fun _ => (1 : ℝ))) :
     ∃ p > (0 : ℝ), ∃ N : ℕ,
-      (fun Q => ∑ f, ∑ g, c f g Q * catEarsTreeValueFG th ren.ct T f g .F1 x Q μr)
+      (fun Q => ∑ f, ∑ g, c f g Q * catEarsTreeValueFG th ct T f g .F1 x Q μr)
         =O[atTop] powerScale T.m p N := by
   refine isBigO_sum_powerScale T.m_pos _
-    (fun f Q => ∑ g, c f g Q * catEarsTreeValueFG th ren.ct T f g .F1 x Q μr) fun f _ => ?_
+    (fun f Q => ∑ g, c f g Q * catEarsTreeValueFG th ct T f g .F1 x Q μr) fun f _ => ?_
   refine isBigO_sum_powerScale T.m_pos _
-    (fun g Q => c f g Q * catEarsTreeValueFG th ren.ct T f g .F1 x Q μr) fun g _ => ?_
-  obtain ⟨p, hp, N, hV⟩ := isBigO_catEarsTreeValueFG hPC f g .F1 x hμr
+    (fun g Q => c f g Q * catEarsTreeValueFG th ct T f g .F1 x Q μr) fun g _ => ?_
+  obtain ⟨p, hp, N, hV⟩ := hTree f g
   exact ⟨p, hp, N, by simpa only [one_mul] using (hc f g).mul hV⟩
 
 end DISFact

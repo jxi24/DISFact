@@ -180,11 +180,39 @@ def VertexSide (ren : MSbarScheme th radialDimReg) (T : TargetSubgraph th.nf) (i
           ∑ p ∈ (Finset.univ : Finset (Fin th.nf)) ×ˢ curIdx, ∑ Γ ∈ labellings (repAll p.1 p.2),
             remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε
 
+/-- **[P5.S.h10] Pole plus counterterm of a class of graphs.** Let the UV values `S Q ε` of a class be the
+pole `P̃(ε)/ε · a` plus `δ₂(ε) Σ_f M ·` the subtracted Born value, with `π a = C_F Σ_f M ·` that value at
+`ε = 0`. Then the poles cancel, and `S Q` tends to `−C_F Σ_f M ·` the slope, which is power suppressed by
+[R.15a.3.p2.v134]. The common part of [R.15a.3.p2.v138] and [R.15a.3.p3.s124]. -/
+theorem tendsto_class_of_pole {ren : MSbarScheme th radialDimReg} {T : TargetSubgraph th.nf}
+    (hT : T.CollinearScaling) (hW : GraphRemainderSuppressed ren T 0) (i : StructFn) (x : Ioo (0 : ℝ) 1)
+    {μr : ℝ} (hμr : 0 < μr) (M : ℂ) {S : ℝ → ℂ → ℂ}
+    (hS : ∀ᶠ Q in atTop, ∃ a : ℂ,
+      (Real.pi : ℂ) * a = FR.CF * ∑ f, M * bornSub ren.ct T f i x Q μr 0 ∧
+      ∀ᶠ ε in 𝓝[≠] (0 : ℂ), S Q ε = CatEarsResidue.poleFactor ε / ε * a +
+        SE.msbarDelta2 1 ε * ∑ f, M * bornSub ren.ct T f i x Q μr ε) :
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop, Tendsto (S Q) (𝓝[≠] 0) (𝓝 (L Q)) := by
+  refine ⟨fun Q => ∑ f, -FR.CF * M * bornSubSlope ren.ct T f i x Q μr,
+    isBigO_sum_powerScale T.m_pos _ (fun f Q => -FR.CF * M * bornSubSlope ren.ct T f i x Q μr) fun f _ => ?_, ?_⟩
+  · obtain ⟨p, hp, N, h⟩ := isBigO_bornSubSlope hT hW f i x hμr
+    exact ⟨p, hp, N, h.const_mul_left _⟩
+  filter_upwards [hS, eventually_gt_atTop 0] with Q ⟨a, ha, hs⟩ hQ
+  have hd : HasDerivAt (fun ε => ∑ f, M * bornSub ren.ct T f i x Q μr ε)
+      (∑ f, M * bornSubSlope ren.ct T f i x Q μr) 0 :=
+    HasDerivAt.fun_sum fun f _ => (hasDerivAt_bornSub ren.ct T hT f i x.2.1 x.2.2 hQ.ne' μr).const_mul M
+  have hlim := CatEarsResidue.tendsto_pair 1 a hd.differentiableAt (by rw [ha, Complex.ofReal_one, one_mul])
+  rw [hd.deriv, Complex.ofReal_one, Finset.mul_sum] at hlim
+  have hL : ∑ f, -(1 : ℂ) * FR.CF * (M * bornSubSlope ren.ct T f i x Q μr) =
+      ∑ f, -FR.CF * M * bornSubSlope ren.ct T f i x Q μr := Finset.sum_congr rfl fun f _ => by ring
+  rw [hL] at hlim
+  exact hlim.congr' (hs.mono fun ε h => h.symm)
+
 /-- **[R.15a.3.p2.v138] [R.15a.3.p2] at `k = 2` from the vertex side** [R.15a.3.p2.v138a]: the limit is
 `−C_F Σ_f 2 · 3! 6! ·` the slope [R.15a.3.p2.v133b], and it is power suppressed ([R.15a.3.p2.v134]). -/
 theorem tendsto_sum_vertexClass_of_vertexSide (hξ : th.gaugeParam = 1) (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
-    (hLR : LeadingRegions.InclusiveDIS ren T) (hPC : ApproximatorBounds ren T hLR) (i : StructFn)
+    (hW : GraphRemainderSuppressed ren T 0) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) (hV : VertexSide ren T i x μr) :
     ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
       ∀ᶠ Q in atTop,
@@ -192,20 +220,9 @@ theorem tendsto_sum_vertexClass_of_vertexSide (hξ : th.gaugeParam = 1) (ren : M
           (fun Γ => ¬ StruckClass Γ),
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
   let M : ℂ := 2 * ((Nat.factorial 3 * Nat.factorial 6 : ℕ) : ℂ)
-  refine ⟨fun Q => ∑ f, -FR.CF * M * bornSubSlope ren.ct T f i x Q μr,
-    isBigO_sum_powerScale T.m_pos _ (fun f Q => -FR.CF * M * bornSubSlope ren.ct T f i x Q μr) fun f _ => ?_, ?_⟩
-  · obtain ⟨p, hp, N, h⟩ := isBigO_bornSubSlope hT hPC f i x hμr
-    exact ⟨p, hp, N, h.const_mul_left _⟩
-  filter_upwards [hV, eventually_gt_atTop 0] with Q ⟨a, ha, hs⟩ hQ
-  have hW : HasDerivAt (fun ε => ∑ f, M * bornSub ren.ct T f i x Q μr ε)
-      (∑ f, M * bornSubSlope ren.ct T f i x Q μr) 0 :=
-    HasDerivAt.fun_sum fun f _ => (hasDerivAt_bornSub ren.ct T hT f i x.2.1 x.2.2 hQ.ne' μr).const_mul M
-  have hlim := CatEarsResidue.tendsto_pair 1 a hW.differentiableAt (by rw [ha, Complex.ofReal_one, one_mul])
-  rw [hW.deriv, Complex.ofReal_one, Finset.mul_sum] at hlim
-  have hL : ∑ f, -(1 : ℂ) * FR.CF * (M * bornSubSlope ren.ct T f i x Q μr) =
-      ∑ f, -FR.CF * M * bornSubSlope ren.ct T f i x Q μr := Finset.sum_congr rfl fun f _ => by ring
-  rw [hL] at hlim
-  refine hlim.congr' ?_
+  refine tendsto_class_of_pole hT hW i x hμr M ?_
+  filter_upwards [hV] with Q ⟨a, ha, hs⟩
+  refine ⟨a, ha, ?_⟩
   filter_upwards [hs, eventually_sum_ctCurrent_eq ren hren T hfin i x Q μr] with ε h1 h2
   rw [h1, h2, hξ]
 
