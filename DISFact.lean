@@ -314,6 +314,8 @@ import DISFact.Assembly.NonVacuityVertexGraph
 import DISFact.Assembly.NonVacuityVertexRegion
 import DISFact.Assembly.NonVacuityVertexRem
 import DISFact.Assembly.NonVacuityVertexSum
+import DISFact.Assembly.NonVacuityVertexVirtPre
+import DISFact.Assembly.NonVacuityVertexVirtTrace
 import DISFact.Assembly.NonVacuityVertexPole
 import DISFact.Assembly.GluonTreePdf
 import DISFact.Assembly.HardKernelAntiChain
