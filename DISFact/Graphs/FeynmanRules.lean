@@ -248,6 +248,68 @@ def GluonSetEndpointConserving (δ : ℝ) (legs : List (FieldKind nf × Bool))
       (∑ j with (legs.get j).2 = true, (ks j).perp) =
         ∑ j with (legs.get j).2 = false, (ks j).perp
 
+/-- **[H3.d3m] Gluon-set neighbourhoods with two margins** (decision B161, option (A), project lead
+2026-12-28): the configurations [H3.d3s], with the margin `δ₀` of the total left plus fraction separated from
+the margin `δ` of the individual legs. The total left plus fraction lies in `[δ₀, 1 − δ₀]`; every leg has
+`|kⱼ⁺| ≤ (1 − δ) P⁺`; every leg outside the nonempty set `S` of gluon legs has `δ P⁺ ≤ |kⱼ⁺|`; momentum is
+conserved across the cut. For `δ₀ = δ` this is [H3.d3s] ([H3.d3m1]). -/
+def GluonSetConserving (δ₀ δ : ℝ) (legs : List (FieldKind nf × Bool))
+    (S : Finset (Fin legs.length)) (ks : Fin legs.length → LC) : Prop :=
+  S.Nonempty ∧ (∀ i ∈ S, (legs.get i).1 = FieldKind.gluon) ∧
+    δ₀ ≤ (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ∧
+    (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1 - δ₀ ∧
+    (∀ j, |(ks j).plus| ≤ (1 - δ) * T.Pplus) ∧
+    (∀ j, j ∉ S → δ * T.Pplus ≤ |(ks j).plus|) ∧
+    (∑ j with (legs.get j).2 = true, (ks j).plus) =
+        ∑ j with (legs.get j).2 = false, (ks j).plus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).minus) =
+        ∑ j with (legs.get j).2 = false, (ks j).minus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).perp) =
+        ∑ j with (legs.get j).2 = false, (ks j).perp
+
+/-- **[H3.d3m1]** With equal margins [H3.d3m] is [H3.d3s]. -/
+theorem gluonSetConserving_self {δ : ℝ} {legs : List (FieldKind nf × Bool)}
+    {S : Finset (Fin legs.length)} {ks : Fin legs.length → LC} :
+    T.GluonSetConserving δ δ legs S ks ↔ T.GluonSetEndpointConserving δ legs S ks := Iff.rfl
+
+/-- **[H3.d3m2]** A configuration with margins `δ₀`, `δ` has the common margin `min δ₀ δ`. -/
+theorem GluonSetConserving.toEndpoint {δ₀ δ : ℝ} {legs : List (FieldKind nf × Bool)}
+    {S : Finset (Fin legs.length)} {ks : Fin legs.length → LC}
+    (h : T.GluonSetConserving δ₀ δ legs S ks) :
+    T.GluonSetEndpointConserving (min δ₀ δ) legs S ks := by
+  obtain ⟨hS, hg, h1, h2, h3, h4, h5⟩ := h
+  have hP := T.Pplus_pos.le
+  exact ⟨hS, hg, (min_le_left _ _).trans h1, h2.trans (by linarith [min_le_left δ₀ δ]),
+    fun j => (h3 j).trans (mul_le_mul_of_nonneg_right (by linarith [min_le_right δ₀ δ]) hP),
+    fun j hj => (mul_le_mul_of_nonneg_right (min_le_right _ _) hP).trans (h4 j hj), h5⟩
+
+/-- **[H3.d3m3]** The margin of the individual legs is at most one. -/
+theorem GluonSetConserving.margin_le_one {δ₀ δ : ℝ} {legs : List (FieldKind nf × Bool)}
+    {S : Finset (Fin legs.length)} {ks : Fin legs.length → LC}
+    (h : T.GluonSetConserving δ₀ δ legs S ks) : δ ≤ 1 := by
+  obtain ⟨i, -⟩ := h.1
+  by_contra hδ
+  have h1 := (abs_nonneg _).trans (h.2.2.2.2.1 i)
+  nlinarith [T.Pplus_pos]
+
+/-- **[H3.d8] Total momentum `K` leaving the target on the left of the cut**, the momentum in the clause
+`spacelike` of [H3]. For one leg on each side it is the leg momentum. -/
+noncomputable def leftMomentum {legs : List (FieldKind nf × Bool)} (ks : Fin legs.length → LC) : LC :=
+  ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
+    ∑ j with (legs.get j).2 = true, (ks j).perp⟩
+
+/-- **[H3.d9] Decay weight of the total momentum** [H3.d8] at power `N`: `(1 + (|K²| + K_T²)/m²)^{−N}`, the factor
+of one leg in [H3.d1] (decision B165, option (A) modified, project lead 2026-12-28). At fixed `K⁺ ≠ 0` it
+bounds `K⁻`. -/
+noncomputable def totalWeight (N : ℝ) {legs : List (FieldKind nf × Bool)} (ks : Fin legs.length → LC) : ℝ :=
+  (1 + (|LC.dot (leftMomentum ks) (leftMomentum ks)| + ‖(leftMomentum ks).perp‖ ^ 2) / T.m ^ 2) ^ (-N)
+
+/-- **[H3.d10] Decay weight in the minus momenta of a set `S` of gluon legs** at power `ρ`:
+`(1 + Σ_{j ∈ S} |kⱼ⁻| P⁺/m²)^{−ρ}` (decision B165, option (A) modified, project lead 2026-12-28). -/
+noncomputable def gluonMinusWeight (ρ : ℝ) {legs : List (FieldKind nf × Bool)}
+    (S : Finset (Fin legs.length)) (ks : Fin legs.length → LC) : ℝ :=
+  (1 + (∑ j ∈ S, |(ks j).minus|) * T.Pplus / T.m ^ 2) ^ (-ρ)
+
 /-- **[H3.d3s1]** A configuration in the neighbourhood [H3.d3g] of one gluon leg `i` is in the
 neighbourhood [H3.d3s] of the set `{i}`. -/
 theorem GluonEndpointConserving.toSet {δ : ℝ} {legs : List (FieldKind nf × Bool)}
@@ -311,7 +373,24 @@ Several gluons at zero plus momentum (decision of the project lead, 2026-12-26, 
 `holder_gluon` for one gluon leg at `k⁺ = 0`, every other leg interior → for a nonempty set of gluon legs, all
 of which may reach `k⁺ = 0`, the quark legs interior. Reason: at `k = 2` two target gluons end on the Wilson
 line, and `∫dl₁⁺dl₂⁺ T/((l₁⁺ + l₂⁺ − iη)(l₂⁺ − iη))` need not converge as `η → 0` if `T` depends on `l₁⁺/l₂⁺`
-near `l₁⁺ = l₂⁺ = 0`. The other clauses are unchanged. -/
+near `l₁⁺ = l₂⁺ = 0`. The other clauses are unchanged.
+
+Small quark plus momentum next to a gluon at zero plus momentum (decision of the project lead, 2026-12-28,
+B161, option (A)), old → new: `holder_gluon` (Hölder estimate with a constant `C(δ)` of unknown growth, `δ` one
+margin for the total and for each leg) → `gluon_zero`: (1) a size bound with no growth in the gluon legs of `S`,
+(2) the same Hölder estimate with constant `C δ^(−M)`, both uniform in the margin `δ` of the legs; `C`, `M`, `β`
+may depend on the margin `δ₀` of the total fraction, so a density that rises for `ξ → 0` stays allowed. Reason:
+on the pole line `l₂⁺ = 0` of two target gluons the quark leg `k⁺ = xP⁺ − l₁⁺` runs through zero. The old clause
+follows ([H3.g0] `holder_gluon`). The other clauses are unchanged.
+
+Minus momenta next to gluons at zero plus momentum (decision of the project lead, 2026-12-28, B165, option (A)
+modified), old → new: right side `C w_N` of the size bound (1) in `gluon_zero` → `C w_N`, times the decay
+`(1 + (|K²| + K_T²)/m²)^(−N)` in the total momentum `K` [H3.d9], times `(1 + Σ_{j∈S} |kⱼ⁻| P⁺/m²)^(−ρ)` for some
+`ρ > 1` [H3.d10]. Reason: `w_N` bounds `kⱼ⁺kⱼ⁻`, so two legs near `k⁺ = 0` leave one minus integral free. The `ρ`
+factor is needed for two gluons on the same side, the `K` factor for one gluon on each side. Both factors are
+inside (1), at a fixed margin `δ₀` of the total fraction, and not in a separate clause with the growth factor
+of `decay`: that factor vanishes at zero gluon plus momentum, where the bound is needed. So the growth for
+`ξ → 0` is not restricted. For one leg on each side the `K` factor is automatic (`K` is the leg momentum). -/
 structure CollinearScaling : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
   `(0, 1]` of `P⁺` -/
@@ -349,18 +428,25 @@ structure CollinearScaling : Prop where
     ∀ ks ks', T.InteriorConserving δ legs ks → T.InteriorConserving δ legs ks' →
       ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
         C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
-  /-- Hölder continuity across zero gluon plus momentum (decision of the project lead, 2026-12-18,
-  B82, option (A′)): the same estimate, two-sided and with no jump at zero plus momentum, for pairs
-  of configurations in the neighbourhood [H3.d3s] of a nonempty set `S` of gluon legs, all of which
-  may reach `k⁺ = 0`, also at the same time, while the quark legs stay interior (decision of the
-  project lead, 2026-12-26, B134, option (A)). Old → new: one gluon leg `i` with
-  `GluonEndpointConserving δ legs i` [H3.d3g] → a set `S` with `GluonSetEndpointConserving δ legs S`;
-  the old clause is the case `S = {i}` ([H3.g1]) -/
-  holder_gluon : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ,
-    ∃ C : ℝ, ∀ (S : Finset (Fin legs.length)) ks ks', T.GluonSetEndpointConserving δ legs S ks →
-      T.GluonSetEndpointConserving δ legs S ks' →
-      ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
-        C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+  /-- the amplitude where a nonempty set `S` of gluon legs may reach zero plus momentum, all at the same
+  time and with both signs (decisions of the project lead: 2026-12-18, B82, option (A′); 2026-12-26, B134,
+  option (A); 2026-12-28, B161, option (A)): one exponent `α ∈ (0, 1]`, and for every margin `δ₀ > 0` of the
+  total left plus fraction and every power `N` numbers `β ∈ (0, 1]`, `ρ > 1`, `M ≥ 0`, `C`, such that for
+  **every** margin `δ > 0` of the individual legs, on the configurations [H3.d3m],
+  (1) `∏_{j ∉ S} |kⱼ⁺/P⁺|^{1−β} · |amp| ≤ C w_N (1 + (|K²| + K_T²)/m²)^{−N} (1 + Σ_{j∈S} |kⱼ⁻|P⁺/m²)^{−ρ}`, `K` the
+  total momentum on the left [H3.d8]: no growth in the gluon legs of `S`, and decay in `K` and in the gluon
+  minus momenta (the last two factors: decision of the project lead, 2026-12-28, B165, option (A) modified);
+  (2) `|amp ks − amp ks'| ≤ C δ^{−M} · dist(ks, ks')^α · (w_N(ks) + w_N(ks'))`: no jump at zero plus momentum,
+  and at most a power growth of the constant when a leg outside `S` reaches `k⁺ = 0` or a leg reaches `±P⁺`.
+  Old → new: `holder_gluon`, (2) with a constant `C(δ)` for `δ₀ = δ`, which follows ([H3.g0]) -/
+  gluon_zero : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ₀ : ℝ, 0 < δ₀ → ∀ N : ℝ,
+    ∃ β ρ M C : ℝ, 0 < β ∧ β ≤ 1 ∧ 1 < ρ ∧ 0 ≤ M ∧ ∀ (S : Finset (Fin legs.length)) (δ : ℝ), 0 < δ →
+      (∀ ks, T.GluonSetConserving δ₀ δ legs S ks →
+        (∏ j ∈ Sᶜ, |(ks j).plus / T.Pplus| ^ (1 - β)) * ‖T.amp legs ks spins colors‖ ≤
+          C * (T.decayWeight N ks * T.totalWeight N ks * T.gluonMinusWeight ρ S ks)) ∧
+      ∀ ks ks', T.GluonSetConserving δ₀ δ legs S ks → T.GluonSetConserving δ₀ δ legs S ks' →
+        ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
+          C * δ ^ (-M) * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
   /-- spacelike total momentum: the total momentum leaving `T` on the left of the cut has square
   `≤ 0` (stable target; decision of the project lead, 2026-12-24, Q-TIMELIKE, option (A)) -/
   spacelike : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
@@ -369,6 +455,21 @@ structure CollinearScaling : Prop where
         ∑ j with (legs.get j).2 = true, (ks j).perp⟩
       ⟨∑ j with (legs.get j).2 = true, (ks j).plus, ∑ j with (legs.get j).2 = true, (ks j).minus,
         ∑ j with (legs.get j).2 = true, (ks j).perp⟩ ≤ 0
+
+variable {T} in
+/-- **[H3.g0] Hölder continuity across zero gluon plus momentum:** the clause `holder_gluon` in its form
+before B161 (decisions B82, option (A′), 2026-12-18, and B134, option (A), 2026-12-26): the second part of
+`gluon_zero` for `δ₀ = δ`. -/
+theorem CollinearScaling.holder_gluon (hT : T.CollinearScaling) :
+    ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ,
+      ∃ C : ℝ, ∀ (S : Finset (Fin legs.length)) ks ks', T.GluonSetEndpointConserving δ legs S ks →
+        T.GluonSetEndpointConserving δ legs S ks' →
+        ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
+          C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks') := by
+  obtain ⟨α, h0, h1, H⟩ := hT.gluon_zero
+  refine ⟨α, h0, h1, fun legs spins colors δ hδ N => ?_⟩
+  obtain ⟨β, ρ, M, C, -, -, -, -, hC⟩ := H legs spins colors δ hδ N
+  exact ⟨C * δ ^ (-M), fun S ks ks' h h' => (hC S δ hδ).2 ks ks' h h'⟩
 
 variable {T} in
 /-- **[H3.g1] One gluon leg at zero plus momentum:** the clause `holder_gluon` for the sets `S = {i}`,
