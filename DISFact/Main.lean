@@ -19,18 +19,56 @@ How the argument is wired in Lean (review of 2026-12-06):
   `CoeffFn.Regular` from [P5.1.h3] (using [P5.1.h2] `coeff_regular_oneLoop` at `j ≤ 1` and
   `CoeffFn.regular_zero` above), and applies
 * [P5.1a] `oneLoop_bound_of_R15_P4_P3` (`Assembly/Factorize.lean`), which combines
-  * [R.15] `F_eq_remainder_add_regionTerms` (sorry): `F` = ∑_Γ ∫ remainder + lim_ε ∑ region terms;
-  * [P4] `tendsto_sum_regionTermValue` (sorry): the region terms tend to `∑ C ⊗ f`;
+  * [R.15] `F_eq_remainder_add_regionTerms` (proved): `F` = ∑ ∫ remainder + lim_ε ∑ region terms
+    + two power-suppressed UV terms (next section);
+  * [R.15a.3.E] `tendsto_sum_notKeep_remainderUVValueD` (proved): the bound on the second UV term;
+  * [P4] `tendsto_sum_regionTermValue` (proved at `k = 0, 1`; `sorry` at `k = 2`): the region terms
+    tend to `∑ C ⊗ f`. This is the only `sorry` that [P5.1] depends on;
   * [P3] `remainder_bound` (proved from H4, H5): the remainder is power suppressed, through
-    [P3.e] → the abstract [P3.A] (`Subtraction/RemainderAbstract.lean`, no physics input).
-* P2 (the subtraction recursion `C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)`, Collins §10.8) enters only
+    [P3.e] and [I.4] `integral_isBigO_of_sub_bounds` (`Subtraction/Remainder.lean`). The abstract
+    [P3.A] (`Subtraction/RemainderAbstract.lean`) is a separate version, not on this path (#87).
+* [P5.S.1], [P5.S.2] (`Assembly/MatchingSplit.lean`) state the matching part ([P4]) and the
+  power-counting part (H4, H5) of [P5.1a] as separate theorems. The main theorems do not use them.
+* [P5.S.5] (`Assembly/GraphRemainder.lean`) is [P5.1] with H4 and H5 replaced by [P5.S.d2].
+* P2 (the subtraction recursion `C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)`, Collins §10.1.4, (10.3) and
+  (10.4)) enters only
   through the definitions `subtractionTerm` [P2.d1] and `remainder` [P2.d3]; its theorems
   ([P2.1]–[P2.7]) are checks, not inputs to P3–P5.
-* P1 (Ward identities, `Ward/`) and [W.1] are not yet used by [P4] or anything above it. The
-  all-order K-gluon route is #56.
+* P1 (Ward identities, `Ward/`) and [W.1] are not used by [P4] or anything above it. At `k = 1` [P4]
+  proves the Ward step it needs itself: a target gluon on the hard line becomes a gluon on the
+  Wilson line ([P4.h8.s3], `Assembly/OrderOneWardMatch.lean`). The all-order K-gluon route is #56.
 
 The all-order theorems [P5.F] and [P5] are still `sorry`: they need the `all-orders` issues
 #47–#60 (in particular H4/H5 beyond `k ≤ 2`, #47).
+
+## UV comparison: a step that Collins does not have
+
+`F` is defined in dimensional regularization, with MS-bar counterterm graphs. The remainder bounded
+by H4 and H5 is a 4-dimensional integrand, in which each UV-divergent one-loop subgraph is
+subtracted under the integral ([G.35]). The proof must show that the two treatments agree. At
+`ξ = 1` the poles cancel in the sum over graphs, but a finite rest is left, because the photon
+projector depends on `ε`. This rest is power suppressed. It enters [R.15] as two terms:
+* `L Q`, from the graphs that satisfy `Keep` [R.15a.3.keep]: at most one quark-like target leg on
+  each side of the cut ([R.15a.3]);
+* the sum over the graphs that fail `Keep` (four-quark graphs, higher twist), [R.15a.3.E].
+
+Both are proved to be `O((m/Q)^p log^N(Q/m))`. A remainder defined as a renormalized dim-reg object
+(#48) might not need this comparison.
+
+## Scope at one loop
+
+* **Quark and antiquark channels only, until #288.** `∑_a` runs over the gluon too, but every gluon
+  term of [P5.1] is `0`: `coeff ren 0 i .gluon = 0` ([A.2], `coeff_zero_gluon`), and the order-zero
+  gluon PDF is `0` because the evaluator gives gluon operators the value `0` ([P4.g0]). This says
+  nothing about the gluon content of the target. The dim-reg value of the photon-gluon fusion graphs
+  is also `0` by the scope of the evaluator (`NOTES/blockers/B135.md`, item 3).
+* **Targets that H5 excludes at `k = 2`.** The arguments are on paper and by numerics, not in Lean.
+  (1) Targets whose `γ⁻` component does not vanish at `k⁻ = 0`: the summed remainder is not
+  integrable, so the clause `integrable` fails (B103, B105). (2) Targets with a gluon-pair amplitude
+  for which the 4-d remainder of the fusion graphs is not `0`: the dim-reg value is `0`, so the
+  clause `dimReg` fails (B135, item 3).
+
+## Differences from the blueprint
 
 Differences from the blueprint's Lean sketch (approved by the project lead, `NOTES/questions.md`
 Q16):
@@ -117,8 +155,7 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
   -- same ε → 0 limit, and [P3] bounds the remainder. This proof fixes `C := oneLoopCoeff ren`
   -- ([P5.1.h1]) before the target, proves `CoeffFn.Regular` via [P5.1.h3] (`coeff_regular_oneLoop`
   -- [P5.1.h2] for `j ≤ 1` and `CoeffFn.regular_zero` above), and rewrites the `j ≤ k/2 ≤ 1` sum
-  -- with [P5.1.h4]. It is proved conditionally on the unproved [R.15], [P4], [P5.1.h2] and the
-  -- TODO-defs they use (independent of all-order [A.3]).
+  -- with [P5.1.h4]. The only unproved input is [P4] at `k = 2`.
   refine ⟨oneLoopCoeff ren, fun j i a rr rf => oneLoopCoeff_regular ren hren j i a rr rf,
     fun T hT hfin hLR hPC k hk i x μr μf hμr hμf => ?_⟩
   simpa only [sum_conv_oneLoopCoeff_eq ren T hk] using
@@ -140,9 +177,11 @@ amplitude vanishes unless every leg has `k⁺ > 0` and `k⁻ < 0`, so `k² < 0` 
 one-loop external invariant is spacelike or lightlike, so the witness avoids the ring zeros of B15
 and the mixed-sign `i0` limits of B17 (decision of the project lead, 2026-12-04, Q-H3-witness
 amendment). It is also the H3.1 witness (H3 clause `spacelike`, Q-TIMELIKE, project lead 2026-12-24). The finiteness, H4 and H5 clauses need the
-graph values ([G.34]–[G.36]) and the approximator ([A.1]), which are TODO-defs. The H5 clause
+graph values ([G.34]–[G.36]) and the approximator ([RG.11]). Both have bodies now, the graph values
+with a limited scope ([GE.14], [GE.15]). The H5 clause
 `dimReg` (B21 (c2.0), 2026-12-07) for the witness follows from [R.15c] once its family tasks
-[R.15c.1]–[R.15c.4] are proved. -/
+[R.15c.1], [R.15c.3], [R.15c.4] are proved ([R.15c.2] is). Open problems with this statement and
+with [R.15c.3]: `NOTES/blockers/B135.md`. -/
 theorem oneLoop_hypotheses_nonvacuous (th : QCDTheory) (hξ : th.gaugeParam = 1)
     (f : Fin th.nf) :
     ∃ ren : MSbarScheme th radialDimReg, ren.Valid ∧ -- H2

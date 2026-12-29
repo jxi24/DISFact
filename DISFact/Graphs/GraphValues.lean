@@ -49,13 +49,13 @@ project lead, 2026-12-03, B12 option (iii); compensator form, option (iii′), d
 * instantaneous terms are dropped, as in [G.34] (decision Q-G2);
 * counterterm graphs (`ctQuark`, `ctCurrent`, …) have integrand `0`: their role is played by the
   subtractions inside the parent graph.
-* **contour deformation** (decision of the project lead, 2026-12-03, `NOTES/blockers.md` B15,
-  option (b′), marked REVISIT): near non-pinch zeros of the light-front energy denominators
-  (ring zeros, present for target legs with `k² > 0`), the internal loop's transverse variable is
-  deformed into the complex plane on the side fixed by the Feynman `i0`. The deformation
-  vanishes on pinch surfaces, target-leg momenta stay real, and the value is the deformed
-  integrand times its Jacobian, as a function of the real loop variables. By Cauchy's theorem
-  this equals the `i0 → 0` limit of the real-contour integral;
+* **contour deformation: NOT done.** The decision B15 (b′) (project lead, 2026-12-03, marked
+  REVISIT) plans it for the non-pinch zeros of the light-front energy denominators (ring zeros,
+  present for target legs with `k² > 0`): deform the internal loop's transverse variable on the side
+  fixed by the Feynman `i0`. The evaluator [GE.14] does not include this. It takes the limit
+  `η → 0⁺` of the integrand on the real contour. The lemmas for the detour ([LF.25], [LF.26],
+  `Foundations/Contour.lean`) are not used by any graph value. So ring zeros get no special
+  treatment here, and a target for which they spoil integrability does not satisfy H5;
 Then `∑_Γ (disGraphValue − DR[disIntegrand])` tends to `0` as `ε → 0` at `k ≤ 2`, which is what
 [R.15] needs. Beyond one loop the 4-dimensional
 renormalized integrand is not available in this form (`NOTES/blockers.md` B1). Normalization as

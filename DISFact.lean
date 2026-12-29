@@ -262,6 +262,8 @@ import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.CoeffKernelAnti
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.FactorizeRemainder
+import DISFact.Assembly.MatchingSplit
+import DISFact.Assembly.GraphRemainder
 import DISFact.Assembly.GluonTreePdf
 import DISFact.Assembly.HardKernelAntiChain
 import DISFact.Assembly.HardKernelAntiColour
