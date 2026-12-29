@@ -2652,6 +2652,128 @@ P4.h13.anti.t.a3a | DISFact.GE.ite_map | OrderTwoAntiRegion.lean:202 | Three tes
 P4.h13.anti.t.a3 | DISFact.GE.uvSubsOf_rev | OrderTwoAntiRegion.lean:208 | The UV entries [GE.19a] of the reversed graph
 P4.h13.anti.t.a4 | DISFact.GE.revTerm_region | OrderTwoAntiRegion.lean:242 | The region term [RG.11.d8] of a reversed term
 P4.h13.anti.t.a5 | DISFact.GE.approxChain_rev | OrderTwoAntiRegion.lean:272 | A list of approximators on a labelling and on its reversal
+P4.h13.anti.v.a1 | DISFact.GE.gluonReps_rev | OrderTwoAntiRev.lean:23 | The gluon lines of the reversed graph
+P4.h13.anti.v.a2 | DISFact.GE.lineEps | OrderTwoAntiRev.lean:33 | The factor of a quark line
+P4.h13.anti.v.a3 | DISFact.GE.revL_line | OrderTwoAntiRev.lean:38 | A quark line read backwards
+P4.h13.anti.v.b1 | DISFact.GE.EndOK | OrderTwoAntiRev.lean:104 | The end of a gluon term is a label or a sum of single atoms
+P4.h13.anti.v.b1 | DISFact.GE.gluonTermsD_endOK | OrderTwoAntiRev.lean:109 | The ends of all gluon terms [GE.E23a], in every gauge and with every mark
+P4.h13.anti.v.b2 | DISFact.GE.revL_vertex | OrderTwoAntiRev.lean:119 | A vertex other than `ctQuark` is a sum of single atoms, the same on the rever...
+P4.h13.anti.v.c1 | DISFact.GE.places | OrderTwoAntiRev.lean:187 | The places of a chain
+P4.h13.anti.v.c1 | DISFact.GE.placeEps | OrderTwoAntiRev.lean:193 | The factor of a place
+P4.h13.anti.v.c2 | DISFact.GE.chainElemsD_places | OrderTwoAntiRev.lean:198 | The factors [GE.E24f] as a map over the places
+P4.h13.anti.v.c3 | DISFact.GE.chainElemsD_rev | OrderTwoAntiRev.lean:209 | The factors [GE.E24f] of the reversed chain
+P4.h13.anti.v.d1 | DISFact.GE.OpenQuarkChain | OrderTwoAntiRev.lean:236 | A graph with one open quark chain `hs` from the quark leg `a` of the target t...
+P4.h13.anti.v.d2 | DISFact.GE.OpenQuarkChain.ends | OrderTwoAntiRev.lean:257 | The ends of the chain
+P4.h13.anti.v.d3 | DISFact.GE.OpenQuarkChain.steps | OrderTwoAntiRev.lean:266 | Consecutive lines meet at a vertex
+P4.h13.anti.v.d4 | DISFact.GE.places_ends | OrderTwoAntiRev.lean:272 | The first and the last place are the target lines
+P4.h13.anti.v.d5 | DISFact.GE.prod_placeEps | OrderTwoAntiRev.lean:293 | The factor of the whole chain
+P4.h13.anti.v.d6 | DISFact.GE.gluonChoices | OrderTwoAntiRev.lean:310 | The choices of one gluon term per inner gluon line [GE.E24l]
+P4.h13.anti.v.d6 | DISFact.GE.mem_of_forall₂ | OrderTwoAntiRev.lean:314 | The entries of a choice
+P4.h13.anti.v.d6 | DISFact.GE.gluonChoices_rev | OrderTwoAntiRev.lean:325 | The choices agree, and their ends are labels or single atoms
+P4.h13.anti.v.d7 | DISFact.GE.revL_chain | OrderTwoAntiRev.lean:341 | The chain [GE.E24d] and its hard part [GE.E24w] read backwards
+P4.h13.anti.v.d8 | DISFact.GE.pairedW_of_labelsPaired | OrderTwoAntiRev.lean:395 | Closed labels [GE.E24z3], word by word
+P4.h13.anti.v.d9 | DISFact.GE.hardMat_cj | OrderTwoAntiRev.lean:408 | The Dirac matrix of the hard part on the reversed graph is `C Mᵀ C`
+P4.h13.anti.v.t1 | DISFact.GE.legMom | OrderTwoAntiRev.lean:455 | The momentum of a target leg as [GE.E11] reads it
+P4.h13.anti.v.t2 | DISFact.GE.targetFactorOn_two | OrderTwoAntiRev.lean:460 | The target factor of two legs of known species
+P4.h13.anti.v.t3 | DISFact.GE.idx_cast | OrderTwoAntiRev.lean:477 | A change of species keeps the spinor and colour index
+P4.h13.anti.v.t4 | DISFact.GE.sum_tgt_congr | OrderTwoAntiRev.lean:484 | A sum over the assignments depends on the target's spinor indices only throug...
+P4.h13.anti.v.t5 | DISFact.GE.sum_target_cj | OrderTwoAntiRev.lean:535 | The target sum
+P4.h13.anti.v.m1 | DISFact.GE.chainMat_const | OrderTwoAntiRev.lean:632 | Without target gluons the chain matrices do not depend on the target's Lorent...
+P4.h13.anti.v.m2 | DISFact.GE.lineMat_target_eq_one | OrderTwoAntiRev.lean:640 | The line matrix of a target line without insertions
+P4.h13.anti.v.m3 | DISFact.GE.preIntegrandD_rev_of_labels | OrderTwoAntiRev.lean:651 | The pre-integrand of the reversed graph with the target `T` is the one of the...
+P4.h13.anti.v.l1 | DISFact.GE.isPh | OrderTwoAntiRev.lean:768 | The vertex where the line of `b` starts is a current or its counterterm
+P4.h13.anti.v.l1 | DISFact.GE.atG | OrderTwoAntiRev.lean:774 | The gluon line of `r` ends at the vertex where the line of `b` starts, which...
+P4.h13.anti.v.l2 | DISFact.GE.ClosedLabels | OrderTwoAntiRev.lean:780 | Every index is contracted within the chain `hs`
+P4.h13.anti.v.l3 | DISFact.GE.phCnt | OrderTwoAntiRev.lean:786 | How often the label `k` occurs in a photon vertex with label `n`
+P4.h13.anti.v.l3 | DISFact.GE.vCnt | OrderTwoAntiRev.lean:791 | How often the label `k` occurs at the vertex where the line of `b` starts
+P4.h13.anti.v.l3 | DISFact.GE.EndNL | OrderTwoAntiRev.lean:801 | An end without labels, or a label
+P4.h13.anti.v.l4 | DISFact.GE.vertex_count | OrderTwoAntiRev.lean:806 | The labels at a vertex
+P4.h13.anti.v.l5 | DISFact.GE.foldr_count | OrderTwoAntiRev.lean:882 | The labels of an ordered product
+P4.h13.anti.v.l5 | DISFact.GE.places_sum | OrderTwoAntiRev.lean:896 | A sum over the vertices of the chain
+P4.h13.anti.v.l6 | DISFact.GE.sum_vCnt | OrderTwoAntiRev.lean:912 | The number of times a label occurs on the chain
+P4.h13.anti.v.l7 | DISFact.GE.labels_closed | OrderTwoAntiRev.lean:1027 | The labels of the hard part are closed
+P4.h13.anti.v | DISFact.GE.preIntegrandD_rev | OrderTwoAntiRev.lean:1069 | Charge conjugation of the pre-integrand
+P4.h13.anti.v.r1 | DISFact.GE.ladder_openQuarkChain | OrderTwoAntiRev.lean:1083 | The rung has one open quark chain
+P4.h13.anti.v.r2 | DISFact.GE.ladder_closedLabels | OrderTwoAntiRev.lean:1108 | Every index of the rung is contracted within its chain
+P4.h13.anti.v.r3 | DISFact.GE.preIntegrandD_ladder_rev_general | OrderTwoAntiRev.lean:1124 | Test of [P4.h13.anti.v]
+P4.h13.anti.v.f1 | DISFact.RevWord.elimN_scale | OrderTwoAntiRevFlat.lean:20 | A common factor passes through the reduction
+P4.h13.anti.v.f1 | DISFact.RevWord.fv_scale | OrderTwoAntiRevFlat.lean:38 | The value of a scaled reduction
+P4.h13.anti.v.f1 | DISFact.RevWord.fv_append | OrderTwoAntiRevFlat.lean:44 | The value of joined lists
+P4.h13.anti.v.f2 | DISFact.RevWord.tot | OrderTwoAntiRevFlat.lean:47 | The value of the pipeline [N.E2], `⊥` if it fails
+P4.h13.anti.v.f2 | DISFact.RevWord.tot_cons | OrderTwoAntiRevFlat.lean:53 | The pipeline is additive, also when it fails
+P4.h13.anti.v.f3 | DISFact.RevWord.tot_zero | OrderTwoAntiRevFlat.lean:75 | Words without `l̸_T`
+P4.h13.anti.v.f3 | DISFact.RevWord.tot_other | OrderTwoAntiRevFlat.lean:83 | Words with an odd number of `l̸_T`, and with too many of them
+P4.h13.anti.v.f4 | DISFact.RevWord.splitLT_eq | OrderTwoAntiRevFlat.lean:90 | The first `l̸_T` of a word
+P4.h13.anti.v.f4 | DISFact.RevWord.exists_split | OrderTwoAntiRevFlat.lean:102 | A word with an `l̸_T` splits at the first one
+P4.h13.anti.v.f4 | DISFact.RevWord.fresh_count | OrderTwoAntiRevFlat.lean:116 | The fresh label is not used
+P4.h13.anti.v.f5 | DISFact.RevWord.five | OrderTwoAntiRevFlat.lean:134 | The five terms of [N.E1], with `l̸_T` at the two marked places
+P4.h13.anti.v.f5 | DISFact.RevWord.five_words | OrderTwoAntiRevFlat.lean:140 | The words of the five terms are paired and have no `l̸_T`
+P4.h13.anti.v.f5 | DISFact.RevWord.tot_list | OrderTwoAntiRevFlat.lean:161 | The value of a term from its list of words after [N.E1]
+P4.h13.anti.v.f5 | DISFact.RevWord.cdr_two | OrderTwoAntiRevFlat.lean:179 | [N.E1] on a word with two `l̸_T`
+P4.h13.anti.v.f5 | DISFact.RevWord.tot_two | OrderTwoAntiRevFlat.lean:195 | Words with two `l̸_T`
+P4.h13.anti.v.f6 | DISFact.RevWord.RevT | OrderTwoAntiRevFlat.lean:217 | The term `t'` is `t` read backwards, with the sign `(-1)^{length}` of `tau`,...
+P4.h13.anti.v.f6 | DISFact.RevWord.tot_rev | OrderTwoAntiRevFlat.lean:221 | The pipeline on a term read backwards
+P4.h13.anti.v.g1 | DISFact.RevWord.RevL | OrderTwoAntiRevFlat.lean:296 | The flat line `ts'` is `ts` read backwards, up to the order of its terms, wit...
+P4.h13.anti.v.g1 | DISFact.RevWord.revT_atom | OrderTwoAntiRevFlat.lean:299 | One atom that is kept
+P4.h13.anti.v.g1 | DISFact.RevWord.revT_neg | OrderTwoAntiRevFlat.lean:302 | One slashed vector and its opposite, and `l̸_T` with the opposite coefficient
+P4.h13.anti.v.g1 | DISFact.RevWord.revL_fone | OrderTwoAntiRevFlat.lean:306 | The unit line
+P4.h13.anti.v.g1 | DISFact.RevWord.revL_atoms | OrderTwoAntiRevFlat.lean:311 | Lines whose terms are single atoms that are kept
+P4.h13.anti.v.g1 | DISFact.RevWord.RevL.fsmul | OrderTwoAntiRevFlat.lean:323 | A scalar factor
+P4.h13.anti.v.g2 | DISFact.RevWord.RevL.fmul | OrderTwoAntiRevFlat.lean:331 | Products of lines are reversed
+P4.h13.anti.v.g2 | DISFact.RevWord.foldr_snoc | OrderTwoAntiRevFlat.lean:349 | An ordered product with one more factor
+P4.h13.anti.v.g3 | DISFact.RevWord.revL_foldr | OrderTwoAntiRevFlat.lean:360 | An ordered product of lines read backwards , `e` the factor of each line
+P4.h13.anti.v.g4 | DISFact.RevWord.RevL.append | OrderTwoAntiRevFlat.lean:369 | Joined lines
+P4.h13.anti.v.g4 | DISFact.RevWord.flatMatD_eq_tot | OrderTwoAntiRevFlat.lean:375 | The value [GE.E24g] as a sum over the terms
+P4.h13.anti.v.g5 | DISFact.RevWord.flatMatD_rev | OrderTwoAntiRevFlat.lean:398 | The value [GE.E24g] of a flat line read backwards
+P4.h13.anti.v.w1 | DISFact.RevWord.semG | OrderTwoAntiRevWord.lean:25 | The index sum over the labels `ls`, with signs `s` and basis `b`
+P4.h13.anti.v.w1 | DISFact.RevWord.semG_swap | OrderTwoAntiRevWord.lean:33 | Two labels can be summed in either order
+P4.h13.anti.v.w1 | DISFact.RevWord.semG_perm | OrderTwoAntiRevWord.lean:42 | The index sum does not depend on the order of the labels
+P4.h13.anti.v.w1 | DISFact.RevWord.semG_cons | OrderTwoAntiRevWord.lean:55 | Summing a label first
+P4.h13.anti.v.w1 | DISFact.RevWord.semG_map | OrderTwoAntiRevWord.lean:70 | A linear map passes through the index sum
+P4.h13.anti.v.w1 | DISFact.RevWord.semG_sum | OrderTwoAntiRevWord.lean:78 | The index sum of a list sum
+P4.h13.anti.v.w2 | DISFact.RevWord.vo | OrderTwoAntiRevWord.lean:92 | The vector of an atom; `l̸_T` is not used and gets `0`
+P4.h13.anti.v.w2 | DISFact.RevWord.wv | OrderTwoAntiRevWord.lean:98 | The value of a word
+P4.h13.anti.v.w2 | DISFact.RevWord.fs | OrderTwoAntiRevWord.lean:101 | The value of a list of terms
+P4.h13.anti.v.w2 | DISFact.RevWord.wv_append | OrderTwoAntiRevWord.lean:104 | The value of a product of words
+P4.h13.anti.v.w2 | DISFact.RevWord.wv_cons | OrderTwoAntiRevWord.lean:108 | The value of a word with a first atom
+P4.h13.anti.v.w2 | DISFact.RevWord.wv_update | OrderTwoAntiRevWord.lean:113 | A label that does not occur
+P4.h13.anti.v.w2 | DISFact.RevWord.fs_frame | OrderTwoAntiRevWord.lean:133 | A frame around a list of terms
+P4.h13.anti.v.w3 | DISFact.RevWord.ctr | OrderTwoAntiRevWord.lean:143 | The contraction of one pair of indices
+P4.h13.anti.v.w3 | DISFact.RevWord.fs_cpair | OrderTwoAntiRevWord.lean:147 | One reduced pair [N.U3] is the contraction
+P4.h13.anti.v.w4 | DISFact.RevWord.elimN_sem | OrderTwoAntiRevWord.lean:175 | The reduction is the index sum in every algebra with the contraction rules of...
+P4.h13.anti.v.w5 | DISFact.RevWord.sg | OrderTwoAntiRevWord.lean:255 | The metric of `4 + n` dimensions; the sign of the extra ones is a convention
+P4.h13.anti.v.w5 | DISFact.RevWord.qf | OrderTwoAntiRevWord.lean:258 | The quadratic form
+P4.h13.anti.v.w5 | DISFact.RevWord.emb | OrderTwoAntiRevWord.lean:261 | A four-vector in `4 + n` dimensions
+P4.h13.anti.v.w5 | DISFact.RevWord.bs | OrderTwoAntiRevWord.lean:264 | The basis
+P4.h13.anti.v.w5 | DISFact.RevWord.sg_sq | OrderTwoAntiRevWord.lean:267 | The signs are `±1`
+P4.h13.anti.v.w5 | DISFact.RevWord.swap_bs | OrderTwoAntiRevWord.lean:273 | The Clifford relation with a basis vector
+P4.h13.anti.v.w5 | DISFact.RevWord.ctr_cliff | OrderTwoAntiRevWord.lean:285 | The contraction rules
+P4.h13.anti.v.w6 | DISFact.RevWord.Ex | OrderTwoAntiRevWord.lean:318 | The Clifford algebra of the `n` extra dimensions
+P4.h13.anti.v.w6 | DISFact.RevWord.up | OrderTwoAntiRevWord.lean:321 | Four-dimensional matrices with entries in the extra algebra
+P4.h13.anti.v.w6 | DISFact.RevWord.xt | OrderTwoAntiRevWord.lean:324 | The scalar matrix of an extra vector
+P4.h13.anti.v.w6 | DISFact.RevWord.xt_comm | OrderTwoAntiRevWord.lean:330 | Extra scalars commute with the four-dimensional matrices
+P4.h13.anti.v.w6 | DISFact.RevWord.gm | OrderTwoAntiRevWord.lean:337 | The Dirac matrices of `4 + n` dimensions
+P4.h13.anti.v.w6 | DISFact.RevWord.gm_sq | OrderTwoAntiRevWord.lean:342 | They satisfy the Clifford relation
+P4.h13.anti.v.w6 | DISFact.RevWord.rep | OrderTwoAntiRevWord.lean:374 | The representation of the Clifford algebra
+P4.h13.anti.v.w6 | DISFact.RevWord.rep_emb | OrderTwoAntiRevWord.lean:377 | A four-vector
+P4.h13.anti.v.w6 | DISFact.RevWord.up_injective | OrderTwoAntiRevWord.lean:383 | No information is lost
+P4.h13.anti.v.w7 | DISFact.RevWord.NegW | OrderTwoAntiRevWord.lean:395 | `NegW s w w'`
+P4.h13.anti.v.w7 | DISFact.RevWord.NegW.sq | OrderTwoAntiRevWord.lean:405 | The sign squares to one
+P4.h13.anti.v.w7 | DISFact.RevWord.NegW.append | OrderTwoAntiRevWord.lean:412 | Joined words
+P4.h13.anti.v.w7 | DISFact.RevWord.NegW.data | OrderTwoAntiRevWord.lean:419 | Counts of atoms other than slashed vectors, and the list of labels, agree
+P4.h13.anti.v.w7 | DISFact.RevWord.NegW.split | OrderTwoAntiRevWord.lean:437 | The two `l̸_T` split both words in the same way
+P4.h13.anti.v.w7 | DISFact.RevWord.NegW.wv_eq | OrderTwoAntiRevWord.lean:464 | The value changes by the sign
+P4.h13.anti.v.w8 | DISFact.RevWord.tau | OrderTwoAntiRevWord.lean:480 | `M ↦ -C Mᵀ C`
+P4.h13.anti.v.w8 | DISFact.RevWord.tau_rules | OrderTwoAntiRevWord.lean:483 | `tau` is an anti-automorphism with `v̸ ↦ -v̸`
+P4.h13.anti.v.w8 | DISFact.RevWord.wd | OrderTwoAntiRevWord.lean:493 | The value of a word of slashes
+P4.h13.anti.v.w8 | DISFact.RevWord.wd_reverse | OrderTwoAntiRevWord.lean:496 | A word of slashes read backwards
+P4.h13.anti.v.w8 | DISFact.RevWord.PairedW | OrderTwoAntiRevWord.lean:507 | Every label occurs twice or not at all
+P4.h13.anti.v.w8 | DISFact.RevWord.PairedW.labels | OrderTwoAntiRevWord.lean:510 | The labels of a paired word
+P4.h13.anti.v.w8 | DISFact.RevWord.elimN_parity | OrderTwoAntiRevWord.lean:527 | The reduction keeps the parity of the number of atoms
+P4.h13.anti.v.w9 | DISFact.RevWord.fv | OrderTwoAntiRevWord.lean:564 | The value of a list of words of slashes
+P4.h13.anti.v.w9 | DISFact.RevWord.rep_fs | OrderTwoAntiRevWord.lean:567 | In `4 + n` dimensions the reduced words represent the index sum
+P4.h13.anti.v.w9 | DISFact.RevWord.eq_of_nat | OrderTwoAntiRevWord.lean:601 | Two reductions that agree in all dimensions `4 + n` agree for every `d`
+P4.h13.anti.v.w10 | DISFact.RevWord.elim_rev | OrderTwoAntiRevWord.lean:636 | The reduction of a word read backwards , in every dimension and for crossed p...
 P4.h10.a.c0 | DISFact.OrderTwo.legVertexOK_of_inner | OrderTwoClassify.lean:27 | An inner vertex of a DIS graph may belong to a target-leg correction
 P4.h10.a.c1 | DISFact.OrderTwo.isTargetLegCorrection_one | OrderTwoClassify.lean:32 | One vertex with a line to the target, self-loops, and at most one other line...
 P4.h10.a.c2 | DISFact.OrderTwo.isTargetLegCorrection_pair | OrderTwoClassify.lean:52 | Two joined vertices with a line to the target and at most one line to other v...

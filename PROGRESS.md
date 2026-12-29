@@ -2676,6 +2676,128 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h13.anti.t.a3 | `DISFact.GE.uvSubsOf_rev` | `DISFact/Assembly/OrderTwoAntiRegion.lean` | theorem | proved |  |
 | P4.h13.anti.t.a4 | `DISFact.GE.revTerm_region` | `DISFact/Assembly/OrderTwoAntiRegion.lean` | theorem | proved | The region term |
 | P4.h13.anti.t.a5 | `DISFact.GE.approxChain_rev` | `DISFact/Assembly/OrderTwoAntiRegion.lean` | theorem | proved | A list of approximators |
+| P4.h13.anti.v.a1 | `DISFact.GE.gluonReps_rev` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.a2 | `DISFact.GE.lineEps` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.a3 | `DISFact.GE.revL_line` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved | A quark line read backwards |
+| P4.h13.anti.v.b1 | `DISFact.GE.EndOK` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.b1 | `DISFact.GE.gluonTermsD_endOK` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.b2 | `DISFact.GE.revL_vertex` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved | A vertex other than `ctQuark` |
+| P4.h13.anti.v.c1 | `DISFact.GE.places` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.c1 | `DISFact.GE.placeEps` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.c2 | `DISFact.GE.chainElemsD_places` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.c3 | `DISFact.GE.chainElemsD_rev` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.d1 | `DISFact.GE.OpenQuarkChain` | `DISFact/Assembly/OrderTwoAntiRev.lean` | structure | def | A graph with one open quark chain |
+| P4.h13.anti.v.d2 | `DISFact.GE.OpenQuarkChain.ends` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.d3 | `DISFact.GE.OpenQuarkChain.steps` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.d4 | `DISFact.GE.places_ends` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.d5 | `DISFact.GE.prod_placeEps` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.d6 | `DISFact.GE.gluonChoices` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.d6 | `DISFact.GE.mem_of_forall₂` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.d6 | `DISFact.GE.gluonChoices_rev` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.d7 | `DISFact.GE.revL_chain` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved | The chain [GE.E24d] and its hard part [GE.E24w] read backwards |
+| P4.h13.anti.v.d8 | `DISFact.GE.pairedW_of_labelsPaired` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.d9 | `DISFact.GE.hardMat_cj` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved | The Dirac matrix of the hard part |
+| P4.h13.anti.v.t1 | `DISFact.GE.legMom` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.t2 | `DISFact.GE.targetFactorOn_two` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.t3 | `DISFact.GE.idx_cast` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.t4 | `DISFact.GE.sum_tgt_congr` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.t5 | `DISFact.GE.sum_target_cj` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved | The target sum |
+| P4.h13.anti.v.m1 | `DISFact.GE.chainMat_const` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.m2 | `DISFact.GE.lineMat_target_eq_one` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.m3 | `DISFact.GE.preIntegrandD_rev_of_labels` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved | The pre-integrand of the reversed graph |
+| P4.h13.anti.v.l1 | `DISFact.GE.isPh` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.l1 | `DISFact.GE.atG` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.l2 | `DISFact.GE.ClosedLabels` | `DISFact/Assembly/OrderTwoAntiRev.lean` | structure | def | Every index is contracted within the chain |
+| P4.h13.anti.v.l3 | `DISFact.GE.phCnt` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.l3 | `DISFact.GE.vCnt` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.l3 | `DISFact.GE.EndNL` | `DISFact/Assembly/OrderTwoAntiRev.lean` | def | def |  |
+| P4.h13.anti.v.l4 | `DISFact.GE.vertex_count` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.l5 | `DISFact.GE.foldr_count` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.l5 | `DISFact.GE.places_sum` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.l6 | `DISFact.GE.sum_vCnt` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.l7 | `DISFact.GE.labels_closed` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v | `DISFact.GE.preIntegrandD_rev` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved | Charge conjugation of the pre-integrand |
+| P4.h13.anti.v.r1 | `DISFact.GE.ladder_openQuarkChain` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.r2 | `DISFact.GE.ladder_closedLabels` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved |  |
+| P4.h13.anti.v.r3 | `DISFact.GE.preIntegrandD_ladder_rev_general` | `DISFact/Assembly/OrderTwoAntiRev.lean` | theorem | proved | Test of [P4.h13.anti.v] |
+| P4.h13.anti.v.f1 | `DISFact.RevWord.elimN_scale` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f1 | `DISFact.RevWord.fv_scale` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f1 | `DISFact.RevWord.fv_append` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f2 | `DISFact.RevWord.tot` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | def | def |  |
+| P4.h13.anti.v.f2 | `DISFact.RevWord.tot_cons` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f3 | `DISFact.RevWord.tot_zero` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f3 | `DISFact.RevWord.tot_other` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f4 | `DISFact.RevWord.splitLT_eq` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f4 | `DISFact.RevWord.exists_split` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f4 | `DISFact.RevWord.fresh_count` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f5 | `DISFact.RevWord.five` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | def | def |  |
+| P4.h13.anti.v.f5 | `DISFact.RevWord.five_words` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f5 | `DISFact.RevWord.tot_list` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f5 | `DISFact.RevWord.cdr_two` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f5 | `DISFact.RevWord.tot_two` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.f6 | `DISFact.RevWord.RevT` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | def | def |  |
+| P4.h13.anti.v.f6 | `DISFact.RevWord.tot_rev` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved | The pipeline on a term read backwards |
+| P4.h13.anti.v.g1 | `DISFact.RevWord.RevL` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | def | def |  |
+| P4.h13.anti.v.g1 | `DISFact.RevWord.revT_atom` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.g1 | `DISFact.RevWord.revT_neg` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.g1 | `DISFact.RevWord.revL_fone` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.g1 | `DISFact.RevWord.revL_atoms` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.g1 | `DISFact.RevWord.RevL.fsmul` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.g2 | `DISFact.RevWord.RevL.fmul` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.g2 | `DISFact.RevWord.foldr_snoc` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.g3 | `DISFact.RevWord.revL_foldr` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved | An ordered product of lines read backwards |
+| P4.h13.anti.v.g4 | `DISFact.RevWord.RevL.append` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.g4 | `DISFact.RevWord.flatMatD_eq_tot` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved |  |
+| P4.h13.anti.v.g5 | `DISFact.RevWord.flatMatD_rev` | `DISFact/Assembly/OrderTwoAntiRevFlat.lean` | theorem | proved | The value [GE.E24g] of a flat line read backwards |
+| P4.h13.anti.v.w1 | `DISFact.RevWord.semG` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w1 | `DISFact.RevWord.semG_swap` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w1 | `DISFact.RevWord.semG_perm` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w1 | `DISFact.RevWord.semG_cons` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w1 | `DISFact.RevWord.semG_map` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w1 | `DISFact.RevWord.semG_sum` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w2 | `DISFact.RevWord.vo` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w2 | `DISFact.RevWord.wv` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w2 | `DISFact.RevWord.fs` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w2 | `DISFact.RevWord.wv_append` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w2 | `DISFact.RevWord.wv_cons` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w2 | `DISFact.RevWord.wv_update` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w2 | `DISFact.RevWord.fs_frame` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w3 | `DISFact.RevWord.ctr` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w3 | `DISFact.RevWord.fs_cpair` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved | One reduced pair [N.U3] |
+| P4.h13.anti.v.w4 | `DISFact.RevWord.elimN_sem` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved | The reduction is the index sum |
+| P4.h13.anti.v.w5 | `DISFact.RevWord.sg` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w5 | `DISFact.RevWord.qf` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w5 | `DISFact.RevWord.emb` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w5 | `DISFact.RevWord.bs` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w5 | `DISFact.RevWord.sg_sq` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w5 | `DISFact.RevWord.swap_bs` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w5 | `DISFact.RevWord.ctr_cliff` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w6 | `DISFact.RevWord.Ex` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | abbrev | def |  |
+| P4.h13.anti.v.w6 | `DISFact.RevWord.up` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w6 | `DISFact.RevWord.xt` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w6 | `DISFact.RevWord.xt_comm` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w6 | `DISFact.RevWord.gm` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w6 | `DISFact.RevWord.gm_sq` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w6 | `DISFact.RevWord.rep` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w6 | `DISFact.RevWord.rep_emb` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w6 | `DISFact.RevWord.up_injective` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w7 | `DISFact.RevWord.NegW` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | inductive | def |  |
+| P4.h13.anti.v.w7 | `DISFact.RevWord.NegW.sq` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w7 | `DISFact.RevWord.NegW.append` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w7 | `DISFact.RevWord.NegW.data` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w7 | `DISFact.RevWord.NegW.split` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w7 | `DISFact.RevWord.NegW.wv_eq` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w8 | `DISFact.RevWord.tau` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w8 | `DISFact.RevWord.tau_rules` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w8 | `DISFact.RevWord.wd` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w8 | `DISFact.RevWord.wd_reverse` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w8 | `DISFact.RevWord.PairedW` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w8 | `DISFact.RevWord.PairedW.labels` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w8 | `DISFact.RevWord.elimN_parity` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w9 | `DISFact.RevWord.fv` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | def | def |  |
+| P4.h13.anti.v.w9 | `DISFact.RevWord.rep_fs` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w9 | `DISFact.RevWord.eq_of_nat` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved |  |
+| P4.h13.anti.v.w10 | `DISFact.RevWord.elim_rev` | `DISFact/Assembly/OrderTwoAntiRevWord.lean` | theorem | proved | The reduction of a word read backwards |
 | P4.h10.a.c0 | `DISFact.OrderTwo.legVertexOK_of_inner` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
 | P4.h10.a.c1 | `DISFact.OrderTwo.isTargetLegCorrection_one` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
 | P4.h10.a.c2 | `DISFact.OrderTwo.isTargetLegCorrection_pair` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
