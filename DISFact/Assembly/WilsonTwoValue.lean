@@ -65,7 +65,7 @@ theorem RowData.inv (H : RowData R rows tab) (hL : Γ.g.loops = 3) (i k : Fin 3)
 theorem RowData.zlc_loopsOf (H : RowData R rows tab) (hL : Γ.g.loops = 3) (X : Fin 3 → LC) (i : Fin 3) :
     zlc R (rows i) (loopsOf R tab X) = X i := by
   have key : ∀ {M : Type} [AddCommGroup M] [Module ℝ M] (Y : Fin 3 → M),
-      zcomb R (rows i) (fun x => (tab (R.coord x) 0 : ℝ) • Y 0 + (tab (R.coord x) 1 : ℝ) • Y 1 + (tab (R.coord x) 2 : ℝ) • Y 2) =
+      OrderOne.zcomb R (rows i) (fun x => (tab (R.coord x) 0 : ℝ) • Y 0 + (tab (R.coord x) 1 : ℝ) • Y 1 + (tab (R.coord x) 2 : ℝ) • Y 2) =
         Y i := by
     intro M _ _ Y
     have e : ∀ k, ∑ x, ((R.loopCoeff (rows i) x : ℝ) * (tab (R.coord x) k : ℝ)) = if i = k then 1 else 0 := by
@@ -74,21 +74,21 @@ theorem RowData.zlc_loopsOf (H : RowData R rows tab) (hL : Γ.g.loops = 3) (X : 
       have h' := congrArg (fun z : ℤ => (z : ℝ)) this
       push_cast at h'
       exact h'
-    have h1 : zcomb R (rows i) (fun x => (tab (R.coord x) 0 : ℝ) • Y 0 + (tab (R.coord x) 1 : ℝ) • Y 1 +
+    have h1 : OrderOne.zcomb R (rows i) (fun x => (tab (R.coord x) 0 : ℝ) • Y 0 + (tab (R.coord x) 1 : ℝ) • Y 1 +
         (tab (R.coord x) 2 : ℝ) • Y 2) = (∑ x, ((R.loopCoeff (rows i) x : ℝ) * (tab (R.coord x) 0 : ℝ))) • Y 0 +
           (∑ x, ((R.loopCoeff (rows i) x : ℝ) * (tab (R.coord x) 1 : ℝ))) • Y 1 +
           (∑ x, ((R.loopCoeff (rows i) x : ℝ) * (tab (R.coord x) 2 : ℝ))) • Y 2 := by
-      unfold zcomb
+      unfold OrderOne.zcomb
       simp only [smul_add, smul_smul, Finset.sum_add_distrib, Finset.sum_smul]
     rw [h1, e, e, e]
     fin_cases i <;> simp
-  have e1 := key fun k => (X k).plus
-  have e2 := key fun k => (X k).minus
-  have e3 := key fun k => (X k).perp
-  simp only [smul_eq_mul] at e1 e2
-  unfold zlc loopsOf lc3
-  simp only [Int.cast_zero, zero_mul, add_zero, zero_smul]
-  rw [e1, e2, e3]
+  refine lc_ext' ?_ ?_ ?_
+  · refine Eq.trans (congrArg (OrderOne.zcomb R (rows i)) (funext fun x => ?_)) (key fun k => (X k).plus)
+    simp [loopsOf, lc3]
+  · refine Eq.trans (congrArg (OrderOne.zcomb R (rows i)) (funext fun x => ?_)) (key fun k => (X k).minus)
+    simp [loopsOf, lc3]
+  · refine Eq.trans (congrArg (OrderOne.zcomb R (rows i)) (funext fun x => ?_)) (key fun k => (X k).perp)
+    simp [loopsOf, lc3]
 
 /-- **[P4.h12.b.v5]** The coefficients of the first row are `0`, `±1` when the minors of the other two columns are. -/
 theorem RowData.first_unit (H : RowData R rows tab) (hL : Γ.g.loops = 3)
@@ -363,21 +363,24 @@ theorem preIntegrandD_wilTerm (f : Fin nf) (anti : Bool) (c : Option Bool) (k : 
     all_goals first
       | exact rfl
       | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; done)
-      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; try refine ⟨by ring, by ring, by module⟩)
-      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; ring)
+      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; ring1)
+      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; refine ⟨by ring1, by ring1, by module⟩)
+      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; module)
   · refine main (r₁ := ap) (r₂ := bp) (p₁ := 0) (p₂ := ap) (p₃ := ap + bp) h1 h2 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals first
       | exact rfl
       | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; done)
-      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; try refine ⟨by ring, by ring, by module⟩)
-      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; ring)
+      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; ring1)
+      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; refine ⟨by ring1, by ring1, by module⟩)
+      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; module)
   · refine main (r₁ := -ap) (r₂ := -bp) (p₁ := ap + bp) (p₂ := bp) (p₃ := 0) (neg_ne_zero.2 h1) (neg_ne_zero.2 h2)
       ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     all_goals first
       | exact rfl
       | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; done)
-      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; try refine ⟨by ring, by ring, by module⟩)
-      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; ring)
+      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; ring1)
+      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; refine ⟨by ring1, by ring1, by module⟩)
+      | (simp [lc3, tabD, legTab, twoLegs, lcSub, lcNeg, hKp, hqT]; module)
 
 end OrderTwo
 

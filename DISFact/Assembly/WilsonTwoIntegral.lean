@@ -225,24 +225,27 @@ theorem preIntegrandD_wilG_rows (f : Fin nf) (anti : Bool) (c : Option Bool) (k 
       (eikLinesD_wilG_both f anti _ _ η (g₁ := ap) (g₃ := bp) ap ((congrArg LC.plus p10).trans ?_) ((congrArg LC.plus p3).trans ?_))
     all_goals first
       | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; done)
-      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; try refine ⟨by ring, by ring, by module⟩)
-      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; ring)
+      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; ring1)
+      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; refine ⟨by ring1, by ring1, by module⟩)
+      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; module)
   · refine preIntegrandD_wilG f anti (some false) k hk R L η d (g₁ := ⟨ap, am, aT⟩) (g₂ := ⟨bp, bm, bT⟩) (K := ⟨Kp, Km, KT⟩)
       (v0.trans ?_) ((congrArg lcNeg v1).trans ?_) (by rw [v2]; ?_) (by rw [v3]; ?_)
       (eikLinesD_wilG_right f anti _ _ η (ap + bp) (g₂ := ap) (g₃ := ap + bp)
         ((congrArg₂ (fun a b : LC => a.plus + b.plus) p3 p2).trans ?_) ((congrArg LC.plus p2).trans ?_))
     all_goals first
       | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; done)
-      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; try refine ⟨by ring, by ring, by module⟩)
-      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; ring)
+      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; ring1)
+      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; refine ⟨by ring1, by ring1, by module⟩)
+      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; module)
   · refine preIntegrandD_wilG f anti (some true) k hk R L η d (g₁ := ⟨ap, am, aT⟩) (g₂ := ⟨bp, bm, bT⟩) (K := ⟨Kp, Km, KT⟩)
       (v0.trans ?_) ((congrArg lcNeg v1).trans ?_) (by rw [v2]; ?_) (by rw [v3]; ?_)
       (eikLinesD_wilG_left f anti _ _ η (g₁ := ap + bp) (g₂ := bp) (ap + bp)
         ((congrArg₂ (fun a b : LC => a.plus + b.plus) p10 p13).trans ?_) ((congrArg LC.plus p13).trans ?_))
     all_goals first
       | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; done)
-      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; try refine ⟨by ring, by ring, by module⟩)
-      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; ring)
+      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; ring1)
+      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; refine ⟨by ring1, by ring1, by module⟩)
+      | (simp [lc3, tabG, legTab, twoLegs, lcSub, lcNeg]; module)
 
 set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.i2] Loop integral of the PDF graph with two gluons on the Wilson line** at `η > 0`. -/

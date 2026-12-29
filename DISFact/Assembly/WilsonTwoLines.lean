@@ -78,10 +78,14 @@ theorem WilsonData.eikNext (e : Fin Γ.g.nH) (he : Γ.g.field e = .eikonal) :
       rcases hF with ⟨g0, g1⟩ | ⟨g0, g1⟩
       · refine (eikNext_of_slots (Γ := Γ.relabel σV σH) hw hk' g0 g1).trans ?_
         rw [h1, hp]
-        rcases hpe with h | h <;> rw [h] <;> simp [hxy, hne]
+        rcases hpe with h | h <;> rw [h]
+        · exact (ite_eq_left rfl).trans (show some (σH y) = Option.map σH (if x = x then some y else some x) by simp)
+        · exact (ite_eq_right hne).trans (show some (σH x) = Option.map σH (if x = y then some y else some x) by simp [hxy])
       · refine (eikNext_of_slots (Γ := Γ.relabel σV σH) hw hk' g0 g1).trans ?_
         rw [h1, hp]
-        rcases hpe with h | h <;> rw [h] <;> simp [hxy, hne.symm]
+        rcases hpe with h | h <;> rw [h]
+        · exact (ite_eq_right hne.symm).trans (show some (σH y) = Option.map σH (if x = x then some y else some x) by simp)
+        · exact (ite_eq_left rfl).trans (show some (σH x) = Option.map σH (if x = y then some y else some x) by simp [hxy])
     · rw [h1] at h
       split_ifs at h <;> cases h
       · exact hmem _ (by simp)
@@ -162,7 +166,7 @@ theorem WilsonData.eikonalVertexColor (σ : Assign Γ) (e₁ e₂ g : Fin Γ.g.n
     refine ((hList_relabel_perm Γ σV σH v).any_eq).trans ?_
     erw [List.any_map]
     refine List.any_congr rfl fun h => ?_
-    exact congrArg (fun g : FieldKind nf => match g with | .quark _ => true | _ => false) (relabel_field (σV := σV) (σH := σH) h)
+    exact congrArg (fun g : FieldKind nf => match g with | .quark _ => true | _ => false) (relF h)
   have hto : ∀ x, wTowards (Γ.relabel σV σH) (σH x) = wTowards Γ x := by
     intro x
     refine any_vertices_relabel _ _ fun v => ?_
@@ -255,8 +259,15 @@ theorem WilsonData.eikPropagatorPlus (t : Term Γ) (t' : Term (Γ.relabel σV σ
     unfold eikOuterGluons
     erw [hN, W.eikChain _ hNe, List.filterMap_map, List.map_filterMap]
     refine List.filterMap_congr fun x _ => ?_
-    simp only [Function.comp_apply]
-    erw [isCut_relabel, relVP, relK]
+    have hc : Canon.isCut (Γ.relabel σV σH) (σH x) = Canon.isCut Γ x := isCut_relabel ..
+    have hvp : (Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair (σH x)) = σV (Γ.g.vtx (Γ.g.pair x)) := relVP x
+    have hkp : (Γ.relabel σV σH).g.kind (σV (Γ.g.vtx (Γ.g.pair x))) = Γ.g.kind (Γ.g.vtx (Γ.g.pair x)) := relK _
+    change (if Canon.isCut (Γ.relabel σV σH) (σH x) = true then none else
+      if ((Γ.relabel σV σH).g.kind ((Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair (σH x))) == .eikonalG) = true then
+        findField (Γ.relabel σV σH) ((Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair (σH x))) .gluon 0 else none) =
+      Option.map σH (if Canon.isCut Γ x = true then none else
+        if (Γ.g.kind (Γ.g.vtx (Γ.g.pair x)) == .eikonalG) = true then findField Γ (Γ.g.vtx (Γ.g.pair x)) .gluon 0 else none)
+    rw [hc, hvp, hkp]
     split_ifs with h1 h2
     · rfl
     · obtain ⟨_, _, g, -, -, hg, -⟩ := W.emission _ (by simpa using h2)
@@ -265,21 +276,24 @@ theorem WilsonData.eikPropagatorPlus (t : Term Γ) (t' : Term (Γ.relabel σV σ
         unfold findField; exact congrArg (fun l => l[0]?) hG
       have a2 : findField Γ (Γ.g.vtx (Γ.g.pair x)) .gluon 0 = some g := by
         unfold findField; exact congrArg (fun l => l[0]?) hg
-      erw [a1, a2]
-      rfl
+      exact a1.trans (congrArg (Option.map σH) a2).symm
     · rfl
   have hE : eikEmissions (Γ := Γ.relabel σV σH) (σH e) = (eikEmissions (Γ := Γ) e).map σH := by
     unfold eikEmissions
     erw [hO, List.map_map, List.map_map]
     refine List.map_congr_left fun g _ => ?_
-    simp only [Function.comp_apply]
-    erw [side_vtx_relabel, relP]
+    have hsd : (Γ.relabel σV σH).side ((Γ.relabel σV σH).g.vtx (σH g)) = Γ.side (Γ.g.vtx g) := side_vtx_relabel ..
+    have hpg : (Γ.relabel σV σH).g.pair (σH g) = σH (Γ.g.pair g) := relP g
+    change (if (Γ.relabel σV σH).side ((Γ.relabel σV σH).g.vtx (σH g)) = true then σH g else (Γ.relabel σV σH).g.pair (σH g)) = _
+    rw [hsd, hpg]
     exact (apply_ite σH _ _ _).symm
   unfold GE.eikPropagatorPlus eikPlusAt
-  rw [hE, hN, hp]
-  simp only [List.isEmpty_map, List.map_map]
-  refine ite_congr rfl (fun _ => rfl) fun _ => congrArg List.sum (List.map_congr_left fun g _ => ?_)
-  exact congrArg LC.plus (hp g _)
+  rw [hE, hN]
+  generalize eikEmissions (Γ := Γ) e = E
+  cases E with
+  | nil => exact congrArg LC.plus (hp _ _)
+  | cons a l =>
+    exact congrArg List.sum ((List.map_map (l := a :: l)).trans (List.map_congr_left fun g _ => congrArg LC.plus (hp g _)))
 
 /-- **[P4.h12.b.u.h9]** The eikonal lines [GE.E32d] transport along a relabelling. -/
 theorem WilsonData.eikLinesD (t : Term Γ) (t' : Term (Γ.relabel σV σH))
@@ -315,18 +329,33 @@ theorem WilsonData.eikLinesD (t : Term Γ) (t' : Term (Γ.relabel σV σH))
   change ∏ h ∈ Finset.univ.filter (fun h => h < (Γ.relabel σV σH).g.pair h ∧ ((Γ.relabel σV σH).g.field h == .eikonal) = true), F' h =
     ∏ h ∈ Finset.univ.filter (fun h => h < Γ.g.pair h ∧ (Γ.g.field h == .eikonal) = true), F h
   symm
-  refine Finset.prod_bij (fun h _ => if σH h < σH (Γ.g.pair h) then σH h else σH (Γ.g.pair h)) ?_ ?_ ?_ ?_
+  let m : Fin Γ.g.nH → Fin (Γ.relabel σV σH).g.nH := fun h => if σH h < σH (Γ.g.pair h) then σH h else σH (Γ.g.pair h)
+  have m1 : ∀ h, (m h = σH h ∧ σH h < σH (Γ.g.pair h)) ∨ (m h = σH (Γ.g.pair h) ∧ ¬ σH h < σH (Γ.g.pair h)) := fun h => by
+    by_cases hl : σH h < σH (Γ.g.pair h)
+    · exact Or.inl ⟨ite_eq_left hl, hl⟩
+    · exact Or.inr ⟨ite_eq_right hl, hl⟩
+  have mem : ∀ {h}, h ∈ Finset.univ.filter (fun h => h < Γ.g.pair h ∧ (Γ.g.field h == .eikonal) = true) →
+      h < Γ.g.pair h ∧ Γ.g.field h = .eikonal := fun hh =>
+    ⟨(Finset.mem_filter.1 hh).2.1, beq_iff_eq.1 (Finset.mem_filter.1 hh).2.2⟩
+  have memR : ∀ h, σH h < σH (Γ.g.pair h) → Γ.g.field h = .eikonal →
+      σH h ∈ Finset.univ.filter (fun h => h < (Γ.relabel σV σH).g.pair h ∧ ((Γ.relabel σV σH).g.field h == .eikonal) = true) :=
+    fun h h1 h2 => Finset.mem_filter.2 ⟨Finset.mem_univ _, h1.trans_eq (hpr h).symm, beq_iff_eq.2 ((hfld h).trans h2)⟩
+  refine Finset.prod_bij (fun h _ => m h) ?_ ?_ ?_ ?_
   · intro h hh
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, beq_iff_eq] at hh ⊢
-    split_ifs with hlt
-    · exact ⟨by rw [hpr]; exact hlt, (hfld h).trans hh.2⟩
-    · refine ⟨?_, (hfld _).trans (W.pairE h hh.2)⟩
-      rw [hpr, Γ.g.pair_invol]
+    have hh' := mem hh
+    change m h ∈ _
+    rcases m1 h with ⟨e, hlt⟩ | ⟨e, hlt⟩
+    · rw [e]; exact memR h hlt hh'.2
+    · rw [e]
+      refine memR _ ?_ (W.pairE h hh'.2)
+      rw [Γ.g.pair_invol]
       exact lt_of_le_of_ne (not_lt.1 hlt) (σH.injective.ne (W.fix h))
   · intro a ha b hb hab
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, beq_iff_eq] at ha hb
+    have ha' := mem ha
+    have hb' := mem hb
+    change m a = m b at hab
     have hcase : a = b ∨ a = Γ.g.pair b := by
-      split_ifs at hab
+      rcases m1 a with ⟨ea, -⟩ | ⟨ea, -⟩ <;> rcases m1 b with ⟨eb, -⟩ | ⟨eb, -⟩ <;> rw [ea, eb] at hab
       · exact Or.inl (σH.injective hab)
       · exact Or.inr (σH.injective hab)
       · right
@@ -338,27 +367,29 @@ theorem WilsonData.eikLinesD (t : Term Γ) (t' : Term (Γ.relabel σV σH))
     rcases hcase with h | h
     · exact h
     · exfalso
-      have h1 := ha.1
+      have h1 := ha'.1
       rw [h, Γ.g.pair_invol] at h1
-      exact lt_asymm h1 hb.1
+      exact lt_asymm h1 hb'.1
   · intro y hy
     obtain ⟨a, rfl⟩ := σH.surjective y
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, beq_iff_eq] at hy
-    obtain ⟨h1, h2⟩ := hy
-    rw [hpr] at h1
-    rw [hfld] at h2
+    have h1 : σH a < σH (Γ.g.pair a) := (Finset.mem_filter.1 hy).2.1.trans_eq (hpr a)
+    have h2 : Γ.g.field a = .eikonal := (hfld a).symm.trans (beq_iff_eq.1 (Finset.mem_filter.1 hy).2.2)
     by_cases hlt : a < Γ.g.pair a
-    · exact ⟨a, by simp [hlt, h2], by simp [h1]⟩
-    · refine ⟨Γ.g.pair a, ?_, ?_⟩
-      · simp only [Finset.mem_filter, Finset.mem_univ, true_and, beq_iff_eq, Γ.g.pair_invol]
-        exact ⟨lt_of_le_of_ne (not_lt.1 hlt) (W.fix a), W.pairE a h2⟩
-      · simp only [Γ.g.pair_invol]
-        exact ite_eq_right (not_lt.2 h1.le)
+    · exact ⟨a, Finset.mem_filter.2 ⟨Finset.mem_univ _, hlt, beq_iff_eq.2 h2⟩, ite_eq_left h1⟩
+    · refine ⟨Γ.g.pair a, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_, beq_iff_eq.2 (W.pairE a h2)⟩, ?_⟩
+      · rw [Γ.g.pair_invol]
+        exact lt_of_le_of_ne (not_lt.1 hlt) (W.fix a)
+      · rcases m1 (Γ.g.pair a) with ⟨-, hl⟩ | ⟨e, -⟩
+        · rw [Γ.g.pair_invol] at hl
+          exact absurd hl (not_lt.2 h1.le)
+        · rw [Γ.g.pair_invol] at e
+          exact e
   · intro h hh
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, beq_iff_eq] at hh
-    split_ifs
-    · exact (hF' h hh.2).symm
-    · exact ((hF' _ (W.pairE h hh.2)).trans (hF h hh.2)).symm
+    have hh' := mem hh
+    change F h = F' (m h)
+    rcases m1 h with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e]
+    · exact (hF' h hh'.2).symm
+    · exact ((hF' _ (W.pairE h hh'.2)).trans (hF h hh'.2)).symm
 
 end Wilson
 
@@ -395,7 +426,8 @@ theorem pdfTargetMatD_two (h : TwoTargetGluons Γ a₁ b₁ a₂ b₂) (t : Term
     rcases (tgtGluonReps_of_two h).1 with e | e <;> rw [e]
     · left; simp only [List.map_cons, List.map_nil, x1, x2]
     · right; simp only [List.map_cons, List.map_nil, x1, x2]
-  generalize (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT) = ch at hch ⊢
+  obtain ⟨ch, hcd⟩ : ∃ ch, ch = (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT) := ⟨_, rfl⟩
+  rw [← hcd] at hch
   have nd : ∀ μ : Fin 4, ndotLine [((1 : ℂ), [Chain.Atom.vec (Chain.basisSlot μ)])] =
       DiracModel4.g (cvec wilsonDir) (Chain.basisSlot μ) := by
     intro μ
@@ -439,7 +471,7 @@ theorem pdfTargetMatD_two (h : TwoTargetGluons Γ a₁ b₁ a₂ b₂) (t : Term
   unfold pdfTargetMatD
   rw [(tgtGluonReps_of_two h).2]
   simp only [List.map_nil, List.sections, List.flatMap_cons, List.flatMap_nil, List.append_nil, List.nil_append]
-  rw [hl, flatMatD_vec, mul_smul, w1, w2]
+  rw [← hcd, hl, flatMatD_vec, mul_smul, w1, w2]
   rfl
 
 end Mat
@@ -450,6 +482,7 @@ section Graph
 
 variable (f : Fin nf) (anti : Bool) (c : Option Bool)
 
+set_option maxHeartbeats 8000000 in
 /-- **[P4.h12.b.u.h11]** The Wilson lines of `wilG`. -/
 theorem wilsonData_wilG : WilsonData (wilG f anti c) where
   pairE e he := by
@@ -620,6 +653,7 @@ theorem closedFermionLoops_wilG_relabel : closedFermionLoops (Γ := (wilG f anti
   obtain ⟨b, hb, he⟩ := List.mem_map.mp hm
   exact hacyclic a (σH.injective he ▸ hb)
 
+set_option maxHeartbeats 1600000 in
 /-- **[P4.h12.b.u.h17]** The Dirac matrix of a labelling of `wilG` at corresponding target labels. -/
 theorem pdfTargetMatD_wilG_relabel (k : Kin nf) (R : MomentumRouting ((wilG f anti c).relabel σV σH))
     (H : HardSplit ((wilG f anti c).relabel σV σH)) (H₀ : HardSplit (wilG f anti c)) (η : ℝ) (d : ℂ) (μT' μT : Fin 14 → Fin 4)
@@ -653,7 +687,7 @@ theorem pdfTargetMatD_wilG_relabel (k : Kin nf) (R : MomentumRouting ((wilG f an
       exact (hE v).trans (or_congr σV.injective.eq_iff.symm σV.injective.eq_iff.symm))
     (by unfold findField; exact congrArg (fun l => l[0]?) g3') (by unfold findField; exact congrArg (fun l => l[0]?) g4')
     (qR _ (Or.inl rfl)) (qR _ (Or.inr rfl)) μT'
-  have r0 := pdfTargetMatD_two h2 (Term.base k R.unrelabel) H₀ η d (v₁ := (3 : Fin 5)) (v₂ := (4 : Fin 5)) (by decide) hE
+  have r0 := pdfTargetMatD_two h2 (Term.base k R.unrelabel) H₀ η d (v₁ := (3 : Fin 5)) (v₂ := (4 : Fin 5)) (show (3 : Fin 5) ≠ 4 by decide) hE
     (by unfold findField; exact congrArg (fun l => l[0]?) g3) (by unfold findField; exact congrArg (fun l => l[0]?) g4)
     (q₀ _ (Or.inl rfl)) (q₀ _ (Or.inr rfl)) μT
   refine r1.trans (Eq.trans ?_ r0.symm)

@@ -387,7 +387,8 @@ theorem termEvalDAt_cut_free {Γ : CutGraph nf} (t : Term Γ) {c : Fin Γ.g.nH} 
     ring
   have hw : ∀ (ℓ : LoopMomenta Γ) (m : {x : Fin Γ.g.loops // x ≠ j} → ℝ), cutJac t ℓ * (hardMap t 0 0 ℓ fun x => m (freeLoopEquivNe t hsl x)).2 = cutWeight t.kin.q qh (zcomb t.route c ℓ) := by
     intro ℓ m
-    rw [cutWeight_orderOneWard t c j k hc hsl hz hp hk ℓ _ qh.minus hqm (congrArg LC.minus (hup ℓ m)), hα]
+    have hb := congrArg LC.minus (hup ℓ m)
+    rw [cutWeight_orderOneWard t c j k hc hsl hz hp hk ℓ _ qh.minus hqm hb, hα]
     have ha : |(t.route.loopCoeff c j : ℝ)| = 1 := by rcases hs1 with h | h <;> rw [← hsd, h] <;> norm_num
     have hl := hlm t.kin.q (L0 ℓ m)
     have g1 : (zlc t.route c (L0 ℓ m)).plus = (zcomb t.route c ℓ).1 := by
