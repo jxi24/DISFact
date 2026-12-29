@@ -7279,9 +7279,60 @@ R.15a.3.p2.v29 | DISFact.CtGraphs.sum_keep_eq_sum_card_vertexClass | VertexClass
 R.15a.3.p2.v30 | DISFact.CtGraphs.card_labellings_of_rigid_nbr | VertexClassRegroup.lean:216 | A graph whose vertices are told apart by (kind, side) and the (species, far-e...
 R.15a.3.p2.v32 | DISFact.CtGraphs.card_labellings_repVtx | VertexClassRegroup.lean:283 | (V7) Each vertex skeleton has `nV! · nH!` labellings (no nontrivial automorphism
 R.15a.3.p2.v33 | DISFact.CtGraphs.card_labellings_repVtx_mul_label | VertexClassRegroup.lean:315 | (V7) With the label factor `1/(nV! nH!)` of the evaluator, each vertex labell...
+P4.h12.a.x.l | DISFact.WilsonOne.preIntegrandD_topLeft_rev | WilsonOneAnti.lean:25 | The pre-integrand of `T_{T,x} Γ` on the reversed graph is the one of the grap...
+P4.h12.a.x.r | DISFact.WilsonOne.preIntegrandD_topRight_rev | WilsonOneAnti.lean:160 | The pre-integrand of `T_{T,x} Γ` on the reversed graph is the one of the grap...
+P4.h12.a.x.e1 | DISFact.WilsonOne.evalD_topLeft_relabel_anti | WilsonOneAnti.lean:305 | The region value of `T_{T,x} Γ` of the antiquark interference on every labell...
+P4.h12.a.x.e2 | DISFact.WilsonOne.evalD_topRight_relabel_anti | WilsonOneAnti.lean:356 | The region value of `T_{T,x} Γ` of the antiquark interference on every labell...
+P4.h12.a.x.h1 | DISFact.WilsonOne.sum_region_card_two_rev | WilsonOneAnti.lean:401 | [P4.h12.a2.h1] for a reversed graph
+P4.h12.a.x.i | DISFact.WilsonOne.regionTwoSum_interference_anti | WilsonOneAnti.lean:422 | The interference cuts, antiquark flow
+P4.h12.a.x | DISFact.WilsonOne.regionTwoSum_eq | WilsonOneAnti.lean:454 | One target gluon, all classes
+P4.h12.a.y | DISFact.WilsonOne.regionXClass | WilsonOneAnti.lean:468 | The hypotheses `RegionXClass` [P4.h15.c.d3] of the order-two assembly, all fl...
+P4.h12.a.c.h1b | DISFact.WilsonOne.labellings_eq_of_both | WilsonOneClasses.lean:19 | Graphs that are relabellings of each other have the same class
+P4.h12.a.c.h1 | DISFact.WilsonOne.bij_outer_vertex | WilsonOneClasses.lean:30 | The half-edge maps between `outer s s` and `vertexLeft`, `vertexRight` are bi...
+P4.h12.a.c.d0 | DISFact.WilsonOne.realA | WilsonOneClasses.lean:34 | The antiquark graphs `realG` with dual fields
+P4.h12.a.c.h1a | DISFact.WilsonOne.graph_anti | WilsonOneClasses.lean:39 | The antiquark representatives `outer s s` have the explicit form
+P4.h12.a.c.h1c | DISFact.WilsonOne.anti_vertex_left | WilsonOneClasses.lean:61 | The antiquark vertex graphs in the two numberings, left of the cut
+P4.h12.a.c.h1c | DISFact.WilsonOne.anti_vertex_right | WilsonOneClasses.lean:74 | The antiquark vertex graphs in the two numberings, right of the cut
+P4.h12.a.c.h2 | DISFact.WilsonOne.labellings_outer_vertex | WilsonOneClasses.lean:87 | The class `outer s s` is that of the vertex graph, both flows
+P4.h12.a.c.d1 | DISFact.WilsonOne.regionTwoSum | WilsonOneClasses.lean:100 | The region terms with two collinear vertices, summed over the labellings of `Γ₀`
+P4.h12.a.c.d2 | DISFact.WilsonOne.bornW | WilsonOneClasses.lean:106 | The Born factor of the region terms
+P4.h12.a.c.v | DISFact.WilsonOne.regionTwoSum_vertex | WilsonOneClasses.lean:110 | Vertex cuts, both flows
+P4.h12.a.c.q | DISFact.WilsonOne.regionTwoSum_quark | WilsonOneClasses.lean:136 | All cuts, quark flow
+P4.h12.a | DISFact.WilsonOne.sum_regionTwoSum_quark | WilsonOneClasses.lean:149 | One target gluon, quark flow
+P4.h12.a.c.r | DISFact.WilsonOne.classSum_real | WilsonOneClasses.lean:159 | The PDF classes `mixed b (!b)` of both flows in closed form
 P4.h12.a1.a | DISFact.WilsonOne.isLimCont_of_tendsto_sub | WilsonOneLimit.lean:15 | One direction of [P4.h12.a1]
 P4.h12.a1 | DISFact.WilsonOne.limCont_eq_of_tendsto_sub | WilsonOneLimit.lean:27 | Comparison of continued limits
 P4.h12.a1.c | DISFact.WilsonOne.limCont_eq_mul_of_tendsto_sub | WilsonOneLimit.lean:41 | The same with a constant factor, which may be `0`
+P4.h12.a.v.d1 | DISFact.WilsonOne.wilsonA | WilsonOnePdfAnti.lean:19 | The antiquark graphs `mixG f true` with a free pairing
+P4.h12.a.v6 | DISFact.WilsonOne.field_wilsonA | WilsonOnePdfAnti.lean:38 | The fields of `wilsonA`
+P4.h12.a.v7 | DISFact.WilsonOne.vertexColor_wilsonA | WilsonOnePdfAnti.lean:46 | The colour factors of the vertices of `wilsonA`, with the Wilson generator in...
+P4.h12.a.v.d5 | DISFact.WilsonOne.antiAssign | WilsonOnePdfAnti.lean:80 | Labels of the assignment with target spins `s`, `r`, line colours by the clas...
+P4.h12.a.v8 | DISFact.WilsonOne.colourSum_wilsonA | WilsonOnePdfAnti.lean:89 | Colour and spin sum of a PDF graph `wilsonA`
+P4.h12.a.v9 | DISFact.WilsonOne.sum_target_wilsonA | WilsonOnePdfAnti.lean:282 | The target sum of a PDF graph `wilsonA`, as [P4.h13.reg.c3.e]
+P4.h12.a.v.d2 | DISFact.WilsonOne.ae | WilsonOnePdfAnti.lean:370 | The half-edge of the uncut quark line along the quark flow
+P4.h12.a.v.h1a | DISFact.WilsonOne.vertex_wilsonA | WilsonOnePdfAnti.lean:374 | The quark-gluon vertex of the antiquark graphs, free pairing
+P4.h12.a.v.h2a | DISFact.WilsonOne.eikVertex_wilsonA | WilsonOnePdfAnti.lean:386 | The Wilson vertex of the antiquark graphs, free pairing
+P4.h12.a.v.h1 | DISFact.WilsonOne.vertex_xA | WilsonOnePdfAnti.lean:397 | The quark-gluon vertex of the antiquark graphs
+P4.h12.a.v.h2 | DISFact.WilsonOne.eikVertex_xA | WilsonOnePdfAnti.lean:405 | The Wilson vertex of the antiquark graphs
+P4.h12.a.v.m | DISFact.WilsonOne.pdfMatD_xA | WilsonOnePdfAnti.lean:414 | The Dirac matrix [GE.E32f] of the antiquark graphs, Feynman gauge
+P4.h12.a.v.s | DISFact.WilsonOne.sum_xA | WilsonOnePdfAnti.lean:463 | The colour and target sum of the antiquark graphs
+P4.h12.a.v.p | DISFact.WilsonOne.preIntegrandD_xA | WilsonOnePdfAnti.lean:497 | Pre-integrand of the antiquark graphs , all four, Feynman gauge
+P4.h12.a.v.q | DISFact.WilsonOne.preForm_antiquark | WilsonOnePdfAnti.lean:520 | The virtual antiquark graphs have the form [P4.h12.a3.p.d5]
+P4.h12.a3.i.h1 | DISFact.WilsonOne.exists_two_coords | WilsonOnePdfInt.lean:21 | Two real coordinates of a two-element family, as a measurable equivalence
+P4.h12.a3.i.h2 | DISFact.WilsonOne.integral_two_coords | WilsonOnePdfInt.lean:36 | Integrability and integral of a function of the two coordinates
+P4.h12.a3.i.h3 | DISFact.WilsonOne.integrable_shear | WilsonOnePdfInt.lean:45 | A product of integrable functions, sheared
+P4.h12.a3.i.h4 | DISFact.WilsonOne.integrable_inv_denom_sq | WilsonOnePdfInt.lean:53 | The square of a Feynman denominator that is linear in the variable
+P4.h12.a3.i.h5 | DISFact.WilsonOne.LegAmp.integrable_minus | WilsonOnePdfInt.lean:73 | A weight decays in `k⁻`, so it is integrable in `k⁻`
+P4.h12.a3.i.a | DISFact.WilsonOne.integrable_virKer_two | WilsonOnePdfInt.lean:85 | The kernel is integrable over both minus components , `t = X (e m + b l)`, fo...
+P4.h12.a3.i.h6 | DISFact.WilsonOne.integral_minus_shift | WilsonOnePdfInt.lean:123 | The gluon's minus component as `t/X`
+P4.h12.a3.i.b | DISFact.WilsonOne.splitDR_integral_virKer_shift | WilsonOnePdfInt.lean:132 | [P4.h12.a3.k.b] at the shifted gluon momentum `l_T = e k_T + b v`
+P4.h12.a3.i.h7 | DISFact.WilsonOne.endpointRegAny_eq_integral_of_bound_two | WilsonOnePdfInt.lean:154 | [P4.h12.a3.e.h1] with a bound that is singular at both ends
+P4.h12.a3.i.c | DISFact.WilsonOne.endpoint_virPhi_scale | WilsonOnePdfInt.lean:187 | The endpoint integral over `x ∈ (0, X)` with `y = x/X` or `y = 1 − x/X` is `X...
+P4.h12.a3.i.h8 | DISFact.WilsonOne.LegAmp.const_mul | WilsonOnePdfInt.lean:229 | A weight times a constant
+P4.h12.a3.i.h9a | DISFact.WilsonOne.integral_pi_unique | WilsonOnePdfInt.lean:235 | An integral over a one-element family
+P4.h12.a3.i.h9 | DISFact.WilsonOne.integral_pin_one | WilsonOnePdfInt.lean:242 | The outer integral with one pinned loop
+P4.h12.a3.m.v | DISFact.WilsonOne.pdfGraphValue_vG | WilsonOnePdfMatch.lean:21 | The value of the virtual PDF graphs on every labelling, if the representative...
+P4.h12.a3.m | DISFact.WilsonOne.sum_region_vertex_eq_pdf | WilsonOnePdfMatch.lean:29 | The vertex cut on the side `s`
 P4.h12.a3.g.d1 | DISFact.WilsonOne.virLeftG | WilsonOnePdfPre.lean:23 | The virtual PDF graph left of the cut
 P4.h12.a3.g.d2 | DISFact.WilsonOne.virRightG | WilsonOnePdfPre.lean:26 | The virtual PDF graph right of the cut
 P4.h12.a3.g.h1 | DISFact.WilsonOne.virG_eq | WilsonOnePdfPre.lean:29 | They are the graphs of the PDF sum [P4.h10.c.4]
@@ -7298,6 +7349,102 @@ P4.h12.a3.g.h7 | DISFact.WilsonOne.virRightG_pdfChain | WilsonOnePdfPre.lean:176
 P4.h12.a3.g.h8 | DISFact.WilsonOne.eikLinesD_virRightG | WilsonOnePdfPre.lean:183 | Eikonal factor of the graph right of the cut
 P4.h12.a3.g.l | DISFact.WilsonOne.preIntegrandD_virLeftG | WilsonOnePdfPre.lean:201 | Pre-integrand of the virtual PDF graph left of the cut , uncut quark line `10`
 P4.h12.a3.g.r | DISFact.WilsonOne.preIntegrandD_virRightG | WilsonOnePdfPre.lean:226 | Pre-integrand of the virtual PDF graph right of the cut , uncut quark line `4`
+P4.h12.a.w.d1 | DISFact.WilsonOne.rG | WilsonOnePdfReal.lean:20 | The real PDF graphs with one gluon between quark line and Wilson line
+P4.h12.a.w.d2 | DISFact.WilsonOne.densA | WilsonOnePdfReal.lean:23 | The tree density of the flow `A` (`true` for the antiquark) in the leg variables
+P4.h12.a.w.h0 | DISFact.WilsonOne.ladderAmp_densA | WilsonOnePdfReal.lean:27 | It has support, continuity and decay from [H3], and vanishes at timelike mome...
+P4.h12.a.w.p | DISFact.WilsonOne.realForm | WilsonOnePdfReal.lean:60 | The pre-integrand of the representative, both flows
+P4.h12.a.w.h3 | DISFact.WilsonOne.real_flow | WilsonOnePdfReal.lean:93 | The loop coefficients of a routing
+P4.h12.a.w.h4 | DISFact.WilsonOne.rG_loops | WilsonOnePdfReal.lean:100 | Two loops
+P4.h12.a.w.d5 | DISFact.WilsonOne.WRoute | WilsonOnePdfReal.lean:104 | The routings
+P4.h12.a.w.h5 | DISFact.WilsonOne.exists_wRoute | WilsonOnePdfReal.lean:119 | Every routing with the cut Wilson line as a loop and without `q` is of this form
+P4.h12.a.w.h6 | DISFact.WilsonOne.WRoute.coeff | WilsonOnePdfReal.lean:171 | The coefficients of a line on the two loops
+P4.h12.a.w.h7 | DISFact.WilsonOne.WRoute.hardShape | WilsonOnePdfReal.lean:176 | The hard loop [GE.E27g] is the Wilson loop, along a direction without target...
+P4.h12.a.w.h8 | DISFact.WilsonOne.WRoute.onShell | WilsonOnePdfReal.lean:235 | These graphs have no on-shell self-energy insertion [GE.E27b]
+P4.h12.a.w.h9 | DISFact.WilsonOne.WRoute.ltCoeff | WilsonOnePdfReal.lean:270 | The regulated coefficients [GE.E21a] along the hard direction
+P4.h12.a.w.h10 | DISFact.WilsonOne.WRoute.pin | WilsonOnePdfReal.lean:281 | The pinned plus component [GE.E31] of the two loops
+P4.h12.a.w.d6 | DISFact.WilsonOne.wMom | WilsonOnePdfReal.lean:305 | Loop momenta at the target leg `p = (P⁺, k⁻ + l⁻, P_T)` and the Wilson moment...
+P4.h12.a.w.h11 | DISFact.WilsonOne.WRoute.lineMom | WilsonOnePdfReal.lean:311 | The line momenta at [P4.h12.a.w.d6] do not depend on the routing
+P4.h12.a.w.v1 | DISFact.WilsonOne.WRoute.lines | WilsonOnePdfReal.lean:337 | The target legs, the gluon and the uncut quark line
+P4.h12.a.w.v2 | DISFact.WilsonOne.WRoute.propFac_ql | WilsonOnePdfReal.lean:354 | The propagator of the uncut quark line
+P4.h12.a.w.v3 | DISFact.WilsonOne.WRoute.pre | WilsonOnePdfReal.lean:376 | The pre-integrand at the momenta of the routing
+P4.h12.a.w.d8 | DISFact.WilsonOne.wInt | WilsonOnePdfReal.lean:400 | The integrand of the graph at the target leg `P = (p⁺, p_T)` and the Wilson t...
+P4.h12.a.w.v5 | DISFact.WilsonOne.wInt_eq | WilsonOnePdfReal.lean:407 | The integrand is the common integrand [P4.h13.reg.c.u.d2]
+P4.h12.a.w.v6 | DISFact.WilsonOne.ladderAmp_mul_const | WilsonOnePdfReal.lean:424 | A weight times a constant is a weight
+P4.h12.a.w.v7 | DISFact.WilsonOne.integral_wInt | WilsonOnePdfReal.lean:430 | The outer integral , for `Re ε < 0`
+P4.h12.a.w.h12 | DISFact.WilsonOne.real_cutReps | WilsonOnePdfReal.lean:456 | The cut line that is no Wilson line
+P4.h12.a.w.v4 | DISFact.WilsonOne.real_hardValueOne | WilsonOnePdfReal.lean:466 | The hard loop's value [GE.E29n] on a labelling
+P4.h12.a.w.h13 | DISFact.WilsonOne.rG_isPDF | WilsonOnePdfReal.lean:553 | The two graphs are PDF graphs of the quark
+P4.h12.a.w.v8 | DISFact.WilsonOne.pdfGraphValue_rG_of_transport | WilsonOnePdfReal.lean:558 | The value of the PDF graph on a labelling , if the pre-integrand transports
+P4.h12.a.w | DISFact.WilsonOne.pdfGraphValue_rG | WilsonOnePdfReal.lean:603 | The value of the real PDF graphs on every labelling, both flows, Feynman gauge
+P4.h12.a.t.d1 | DISFact.WilsonOne.xG | WilsonOnePdfRelabel.lean:19 | The graphs with one gluon between quark line and Wilson line
+P4.h12.a.t.d1a | DISFact.WilsonOne.es | WilsonOnePdfRelabel.lean:22 | The end of the gluon that enters the Wilson-line propagator
+P4.h12.a.t.g2 | DISFact.WilsonOne.xG_slots | WilsonOnePdfRelabel.lean:27 | Each vertex carries each species at most once, apart from the Wilson vertex
+P4.h12.a.t.h17 | DISFact.WilsonOne.eikonal_slots_xG | WilsonOnePdfRelabel.lean:38 | The eikonal slots of [P4.h12.a.t.d1]
+P4.h12.a.t.h18 | DISFact.WilsonOne.eikNext_xG_relabel | WilsonOnePdfRelabel.lean:50 | The Wilson steps of [P4.h12.a.t.d1] transport along a relabelling
+P4.h12.a.t.h19 | DISFact.WilsonOne.eikChain_xG_relabel | WilsonOnePdfRelabel.lean:140 | Walks from the operators of [P4.h12.a.t.d1] transport along a relabelling
+P4.h12.a.t.h20 | DISFact.WilsonOne.findField_op_xG | WilsonOnePdfRelabel.lean:148 | First eikonal slot at an operator of [P4.h12.a.t.d1]
+P4.h12.a.t.h21 | DISFact.WilsonOne.eikNear_xG_relabel | WilsonOnePdfRelabel.lean:175 | The near-end test [GE.E9a] transports along a relabelling
+P4.h12.a.t.h22 | DISFact.WilsonOne.eikNear_xG | WilsonOnePdfRelabel.lean:193 | The near slot at the emission
+P4.h12.a.t.h23 | DISFact.WilsonOne.eikonalVertexColor_xG_relabel | WilsonOnePdfRelabel.lean:201 | The Wilson generator of [P4.h12.a.t.d1] transports along a relabelling
+P4.h12.a.t.h41 | DISFact.WilsonOne.emission_slots_relabel | WilsonOnePdfRelabel.lean:299 | Slots of the Wilson emission and of the gluon in a labelling
+P4.h12.a.t.h23a | DISFact.WilsonOne.xG_colour | WilsonOnePdfRelabel.lean:324 | The line colour factors are symmetric
+P4.h12.a.t.h24 | DISFact.WilsonOne.colorFactorD_xG_relabel | WilsonOnePdfRelabel.lean:355 | The colour factor of [P4.h12.a.t.d1] transports along a relabelling
+P4.h12.a.t.d2 | DISFact.WilsonOne.une | WilsonOnePdfRelabel.lean:425 | The end of the uncut Wilson line at an operator
+P4.h12.a.t.e1 | DISFact.WilsonOne.eikPropagatorPlus_xG_relabel | WilsonOnePdfRelabel.lean:429 | The plus momentum of the uncut Wilson line in a labelling
+P4.h12.a.t.e2 | DISFact.WilsonOne.eikLinesD_xG_relabel | WilsonOnePdfRelabel.lean:474 | The eikonal lines [GE.E32d] of a labelling
+P4.h12.a.t.d3 | DISFact.WilsonOne.ha | WilsonOnePdfRelabel.lean:504 | The quark half-edge at the target
+P4.h12.a.t.d3 | DISFact.WilsonOne.hb | WilsonOnePdfRelabel.lean:507 | The quark half-edge at the second operator of the chain
+P4.h12.a.t.d3 | DISFact.WilsonOne.md | WilsonOnePdfRelabel.lean:510 | The quark half-edge at the emission
+P4.h12.a.t.d3 | DISFact.WilsonOne.xa | WilsonOnePdfRelabel.lean:513 | The quark half-edges after the first one on the two pieces of the chain
+P4.h12.a.t.d3 | DISFact.WilsonOne.xb | WilsonOnePdfRelabel.lean:516 | The second piece
+P4.h12.a.t.d3 | DISFact.WilsonOne.la | WilsonOnePdfRelabel.lean:519 | Last half-edge of the first piece
+P4.h12.a.t.d3 | DISFact.WilsonOne.lb | WilsonOnePdfRelabel.lean:522 | Last half-edge of the second piece
+P4.h12.a.t.g3 | DISFact.WilsonOne.xG_walks | WilsonOnePdfRelabel.lean:525 | The walks [GE.E12a]
+P4.h12.a.t.g4 | DISFact.WilsonOne.xG_acyclic | WilsonOnePdfRelabel.lean:530 | No quark walk is closed
+P4.h12.a.t.g5 | DISFact.WilsonOne.xG_kinds | WilsonOnePdfRelabel.lean:535 | The kinds of the vertices
+P4.h12.a.t.g6 | DISFact.WilsonOne.pdfChain_xG_relabel | WilsonOnePdfRelabel.lean:543 | The chain [GE.E32] of a labelling
+P4.h12.a3.p.d1 | DISFact.WilsonOne.vG | WilsonOnePdfRoute.lean:22 | The virtual PDF graphs
+P4.h12.a3.p.d2 | DISFact.WilsonOne.vl | WilsonOnePdfRoute.lean:25 | Left end of the cut Wilson line
+P4.h12.a3.p.h1 | DISFact.WilsonOne.v_flow | WilsonOnePdfRoute.lean:28 | The loop coefficients of a routing
+P4.h12.a3.p.h2 | DISFact.WilsonOne.vG_loops | WilsonOnePdfRoute.lean:35 | Two loops
+P4.h12.a3.p.h3 | DISFact.WilsonOne.vG_cut | WilsonOnePdfRoute.lean:38 | Off the target only the Wilson line is cut
+P4.h12.a3.p.h4 | DISFact.WilsonOne.vG_cutReps | WilsonOnePdfRoute.lean:42 | No cut line besides the Wilson line [GE.E14f]
+P4.h12.a3.p.d4 | DISFact.WilsonOne.VRoute | WilsonOnePdfRoute.lean:54 | The routings
+P4.h12.a3.p.h5 | DISFact.WilsonOne.exists_vRoute | WilsonOnePdfRoute.lean:69 | Every routing with the cut Wilson line as a loop and without `q` is of this form
+P4.h12.a3.p.h6 | DISFact.WilsonOne.eikonalProp_neg | WilsonOnePdfRoute.lean:120 | The Wilson-line propagator with the gluon momentum reversed
+P4.h12.a3.p.d5 | DISFact.WilsonOne.PreForm | WilsonOnePdfRoute.lean:131 | The pre-integrand of the representative on every routing, in the form of [P4....
+P4.h12.a3.p.h7 | DISFact.WilsonOne.preForm_quark | WilsonOnePdfRoute.lean:140 | The quark flow has this form
+P4.h12.a3.p.h8 | DISFact.WilsonOne.VRoute.coeff | WilsonOnePdfRoute.lean:155 | The coefficients of a line on the two loops
+P4.h12.a3.p.h9 | DISFact.WilsonOne.VRoute.hardShape | WilsonOnePdfRoute.lean:160 | The hard loop [GE.E27g] is the gluon loop
+P4.h12.a3.p.h10 | DISFact.WilsonOne.VRoute.onShell | WilsonOnePdfRoute.lean:194 | These graphs have no on-shell self-energy insertion [GE.E27b]
+P4.h12.a3.p.h11 | DISFact.WilsonOne.VRoute.pin | WilsonOnePdfRoute.lean:207 | The pinned plus component [GE.E31] of the two loops
+P4.h12.a3.p.h12 | DISFact.WilsonOne.VRoute.lineMom | WilsonOnePdfRoute.lean:227 | The momentum of a line from the target leg `p = L w` and the gluon momentum `l`
+P4.h12.a3.p.h13 | DISFact.WilsonOne.VRoute.ltCoeff | WilsonOnePdfRoute.lean:240 | The regulated coefficients [GE.E21a] along the gluon loop
+P4.h12.a3.p.k | DISFact.WilsonOne.VRoute.pre | WilsonOnePdfRoute.lean:251 | The pre-integrand is the kernel [P4.h12.a3.k.d1] at the target leg `(X, m, k_...
+P4.h12.a.u.h1 | DISFact.WilsonOne.vertexLineD_wilson_congr_coeff | WilsonOnePdfTransport.lean:24 | [P4.h13.reg.c.z.h1] with any coefficients of the gluon terms
+P4.h12.a.u.h2 | DISFact.WilsonOne.eikVertexD_congr_coeff | WilsonOnePdfTransport.lean:37 | The same for the Wilson vertex
+P4.h12.a.u.d1 | DISFact.WilsonOne.glCoeff | WilsonOnePdfTransport.lean:48 | The coefficient of the gluon line
+P4.h12.a.u.h3 | DISFact.WilsonOne.gluonTermsD_base | WilsonOnePdfTransport.lean:53 | The gluon terms of a base term in Feynman gauge, up to terms with coefficient...
+P4.h12.a.u.h4 | DISFact.WilsonOne.pdfMatD_base_one | WilsonOnePdfTransport.lean:66 | The PDF matrix [GE.E32f] of a base term with one gluon line
+P4.h12.a.u.h5 | DISFact.WilsonOne.glCoeff_relabel | WilsonOnePdfTransport.lean:81 | The coefficient of the gluon line transports, whichever end is the representa...
+P4.h12.a.u.h6 | DISFact.WilsonOne.xG_oneGluonLine | WilsonOnePdfTransport.lean:111 | One gluon line
+P4.h12.a.u.h7 | DISFact.WilsonOne.xG_gluon | WilsonOnePdfTransport.lean:125 | The gluon slots at the two emission vertices
+P4.h12.a.u.m | DISFact.WilsonOne.pdfMatD_xG_relabel | WilsonOnePdfTransport.lean:131 | The PDF matrix [GE.E32f] transports along every labelling
+P4.h12.a.u.p1 | DISFact.WilsonOne.xG_pre_eq | WilsonOnePdfTransport.lean:216 | The pre-integrand [GE.E26a] of a labelling, term by term
+P4.h12.a.u | DISFact.WilsonOne.xG_pre_unrelabel | WilsonOnePdfTransport.lean:260 | The pre-integrand of the graphs `mixG` transports along every labelling, in F...
+P4.h12.a3.v.g1 | DISFact.WilsonOne.termEvalDAt_two_free | WilsonOnePdfValue.lean:26 | The value [GE.E29] of a term without cut lines and with two loops
+P4.h12.a3.v.g2 | DISFact.WilsonOne.hardValueOne_two_bps | WilsonOnePdfValue.lean:49 | The value [GE.E29d] with two breakpoints
+P4.h12.a3.v.g3 | DISFact.WilsonOne.integral_outer_pinned | WilsonOnePdfValue.lean:61 | The outer integral over the pinned loop
+P4.h12.a3.v.d3 | DISFact.WilsonOne.bpLoops | WilsonOnePdfValue.lean:71 | The loop momenta at which [GE.E29b] reads the plus components
+P4.h12.a3.v.g4 | DISFact.WilsonOne.breakpoints_eq_two | WilsonOnePdfValue.lean:74 | Two breakpoints from the lines
+P4.h12.a3.v.h1 | DISFact.WilsonOne.vG_cutReps_relabel | WilsonOnePdfValue.lean:89 | No cut line besides the Wilson line, on a labelling
+P4.h12.a3.v.d1 | DISFact.WilsonOne.loBp | WilsonOnePdfValue.lean:95 | The lower breakpoint of the gluon loop
+P4.h12.a3.v.h2a | DISFact.WilsonOne.loBp_cases | WilsonOnePdfValue.lean:98 | The two cases of the lower breakpoint
+P4.h12.a3.v.h2 | DISFact.WilsonOne.breakpoints_vG | WilsonOnePdfValue.lean:103 | The breakpoints [GE.E29b] of the gluon loop are `X` apart
+P4.h12.a3.v.d2 | DISFact.WilsonOne.Transports | WilsonOnePdfValue.lean:161 | The transport of the pre-integrand along a labelling, for one kinematics
+P4.h12.a3.v.h3 | DISFact.WilsonOne.hardIntegrand_vG | WilsonOnePdfValue.lean:167 | The reduced integrand [GE.E29e] at `l⁺ = y X`
+P4.h12.a3.v.h4 | DISFact.WilsonOne.hardValueOne_vG | WilsonOnePdfValue.lean:209 | The hard loop's value [GE.E29n] at the target leg `(X, k_T)`
+P4.h12.a3.v | DISFact.WilsonOne.pdfGraphValue_vG_of_transport | WilsonOnePdfValue.lean:247 | The value of the virtual PDF graph on a labelling , both sides of the cut and...
 P4.h12.a2.h1 | DISFact.WilsonOne.sum_region_card_two_relabel | WilsonOneReal.lean:23 | A graph with two regions `R₁ < R₀`, of which only `R₁` has two vertices
 P4.h12.a2.l | DISFact.WilsonOne.sum_region_interference_left | WilsonOneReal.lean:56 | The interference `T x c | y c' T`
 P4.h12.a2.r | DISFact.WilsonOne.sum_region_interference_right | WilsonOneReal.lean:74 | The mirror interference `T c y | c' x T` , with the mirror PDF graph

@@ -117,12 +117,16 @@ On the PDF side `p⁻` is inside `minusValue` with `l⁻`: Fubini in `(p⁻, l�
 
 Sizes: a2 1–2 runs, a3 2 runs, relabelling invariance of the three terms and of the four PDF graphs 1–2 runs (models [P4.h11.c1], [P4.h11.c2]). a2 and a3 are parallel after Lemma E.
 
-**Status (2026-12-28), quark flow unless noted.**
+**Status (2026-12-28).** The final lemmas are in `WilsonOneClasses.lean`, by the shapes `outer m s` (DIS) and `mixed m s` (PDF).
 
 - a1: `limCont_eq_of_tendsto_sub` (`WilsonOneLimit.lean`). Where both limits exist, `limCont_eq_of_tendsto` [P4.h13.reg.c.u.f] is enough; it is used for a2 and for the DIS side of a3.
-- a2: class sums, both sides of the cut: `sum_region_interference_left`, `_right` (`WilsonOneReal.lean`), from [P4.h13.reg.c.z]. Antiquark flow is open.
+- a2, quark: class sums, both sides of the cut: `sum_region_interference_left`, `_right` (`WilsonOneReal.lean`), from [P4.h13.reg.c.z].
+- a2, antiquark: `regionTwoSum_interference_anti` (`WilsonOneAnti.lean`). DIS side from the quark graphs with the target `C T C` ([P4.h13.anti.r]), PDF side computed on the graph (`pdfGraphValue_rG`).
+- All flows and cuts in one lemma: `regionTwoSum_eq`; in the form the assembly [P4.h15] asks for: `regionXClass`.
 - a3, DIS side: value of `{T,x}` on every labelling, both sides, both flows (`evalD_virLeft_relabel`, `evalD_virRight_relabel`), as the continued limit of one integral `virU` over `(y, k⁻, k_T)`.
-- a3, PDF side is open. Done: the pre-integrand of the two representatives (`WilsonOnePdfPre.lean`), the `l_T` integral with `k⁻` inside (`splitDR_integral_virKer`) and the endpoint integral (`integral_endpoint_virPhi`). `[GE.E29d]` needs no extra hypothesis: at `η > 0`, `Re ε < 0` the `l⁺` integrand is `O(y^{−1−Re ε})`.
+- a3, PDF side, both flows: the value on every labelling (`pdfGraphValue_vG`). Hence the class sums `regionTwoSum_vertex`, both flows and both sides. Both `l⁻` integrals are absolutely convergent at `η > 0`;
+  the breakpoints of the gluon loop are `ξP⁺` apart. `[GE.E29d]` needs no extra hypothesis: at `η > 0`, `Re ε < 0` the `l⁺` integrand is `O(y^{−1−Re ε})`.
+- The pre-integrand of all eight graphs `mixG f a m s` transports along every labelling in Feynman gauge (`xG_pre_unrelabel`).
 - The limit `η → 0⁺` of the vertex exists for `Re ε < 0`: `|μ|^{−Re ε}/|y ± iκη| ≤ C L (y + η)^{−Re ε − 1}`, `L` the size of `(k⁻, k_T)`. The split into an `η^a` part and a rest is not needed.
 
 ## 5. P4.h12.b: two target K gluons
