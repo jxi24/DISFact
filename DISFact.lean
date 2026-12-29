@@ -187,6 +187,7 @@ import DISFact.Regions.RegionDec
 import DISFact.Regions.Examples
 import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
+import DISFact.Regions.DecayMargin
 import DISFact.Regions.SpacelikeWitness
 import DISFact.Graphs.RelabelValue
 import DISFact.Graphs.FermionOrder

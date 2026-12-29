@@ -39,6 +39,7 @@ structure WardLegs (T : TargetSubgraph nf) (legs : List (FieldKind nf × Bool))
     legWeight T N K * legWeight T N g * legWeight T N (lcSub K g)
   prod : ∀ (e : ℝ) K g, ∏ j, |(ks K g j).plus / T.Pplus| ^ e =
     |K.plus / T.Pplus| ^ e * |g.plus / T.Pplus| ^ e * |(K.plus - g.plus) / T.Pplus| ^ e
+  total : ∀ K g, (∑ j with (legs.get j).2 = true, (ks K g j).plus) = K.plus
   mem : ∀ K g, (∃ j, ks K g j = g) ∧ ∃ j, ks K g j = lcSub K g
   dist : ∀ K g K' g', T.collinearDist (ks K g) (ks K' g') =
     legDist T K K' + legDist T g g' + legDist T (lcSub K g) (lcSub K' g')
@@ -58,6 +59,7 @@ theorem wardLegs_left (T : TargetSubgraph nf) (a b : FieldKind nf) :
     change |(K.plus - g.plus) / T.Pplus| ^ e * |g.plus / T.Pplus| ^ e *
       |K.plus / T.Pplus| ^ e = _
     ring
+  total K g := by simp [Finset.sum_filter, Fin.sum_univ_succ, lcSub]
   mem K g := ⟨⟨(1 : Fin 3), rfl⟩, ⟨(0 : Fin 3), rfl⟩⟩
   dist K g K' g' := by
     refine (Fin.sum_univ_three _).trans ?_
@@ -96,6 +98,7 @@ theorem wardLegs_right (T : TargetSubgraph nf) (a b : FieldKind nf) :
     change |K.plus / T.Pplus| ^ e * |(K.plus - g.plus) / T.Pplus| ^ e *
       |g.plus / T.Pplus| ^ e = _
     ring
+  total K g := by simp [Finset.sum_filter, Fin.sum_univ_succ, lcSub]
   mem K g := ⟨⟨(2 : Fin 3), rfl⟩, ⟨(1 : Fin 3), rfl⟩⟩
   dist K g K' g' := by
     refine (Fin.sum_univ_three _).trans ?_
@@ -406,15 +409,15 @@ theorem integrable_sliceMajorant (T : TargetSubgraph nf) {A : ℝ} (hA : 0 < A) 
 /-- **[P4.h8.w.h18]** Decay bound of the slice amplitude ([H3] `decay` at power `4`): for `|g⁺| ≤ A/2`
 the legs `K`, `K − g` give the decay, otherwise `K` and `g`. -/
 theorem exists_sliceAmp_bound (hT : T.CollinearScaling) (h : WardLegs T legs ks) {A : ℝ}
-    (hA : 0 < A) :
+    (hA : 0 < A) (hAP : A < T.Pplus) :
     ∃ e : ℝ, e < 1 ∧ ∀ (spins : (j : Fin legs.length) → (legs.get j).1.spinIdx)
       (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx), ∃ C : ℝ, 0 ≤ C ∧
       ∀ y s, s ≠ 0 → s ≠ A → ‖sliceAmp T legs ks A spins colors y s‖ ≤
         sliceMajorant T A y * (C * (plusGrowth T.Pplus e s + plusGrowth T.Pplus e (A - s))) := by
   have hP := T.Pplus_pos
-  obtain ⟨η, hη0, hη1, H⟩ := hT.decay
+  obtain ⟨η, hη0, hη1, H⟩ := hT.decayMargin.margin
   refine ⟨1 - η, by linarith, fun spins colors => ?_⟩
-  obtain ⟨C, hC⟩ := H legs spins colors 4
+  obtain ⟨C, -, hC⟩ := H legs spins colors _ (T.margin_pos hAP) 4
   set e := 1 - η with he
   have he0 : 0 ≤ e := by linarith
   set a := |A / T.Pplus| ^ e with ha
@@ -436,7 +439,7 @@ theorem exists_sliceAmp_bound (hT : T.CollinearScaling) (h : WardLegs T legs ks)
   have hsA' : A - s ≠ 0 := sub_ne_zero.2 (Ne.symm hsA)
   set K : LC := ⟨A, y.1.1, y.1.2⟩
   set g : LC := ⟨s, y.2.1, y.2.2⟩
-  have hb := hC (ks K g)
+  have hb := hC (ks K g) (by rw [h.total, sub_sub_cancel])
   rw [h.prod, h.weight] at hb
   set X := ‖sliceAmp T legs ks A spins colors y s‖ with hX
   have hX0 : 0 ≤ X := norm_nonneg _
@@ -522,7 +525,7 @@ theorem integrable_sliceAmp (hT : T.CollinearScaling) (h : WardLegs T legs ks) {
     (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx) :
     Integrable (Function.uncurry (sliceAmp T legs ks A spins colors)) := by
   have hP := T.Pplus_pos
-  obtain ⟨e, he, H⟩ := exists_sliceAmp_bound hT h hA
+  obtain ⟨e, he, H⟩ := exists_sliceAmp_bound hT h hA hAP
   obtain ⟨C, hC0, hC⟩ := H spins colors
   have hφ := (integrable_plusGrowth (e := e) hP he).2
   have hg : Integrable (fun s : ℝ => C * (plusGrowth T.Pplus e s + plusGrowth T.Pplus e (A - s))) :=
@@ -620,7 +623,7 @@ theorem exists_poleRegular_sliceAmp (hT : T.CollinearScaling) (h : WardLegs T le
           mul_le_mul_of_nonneg_left (add_le_add w1 w2) (mul_nonneg (le_max_right _ _) hp)
       _ = _ := by simp only [Cy]; ring
   refine ⟨integrable_sliceAmp hT h hA hAP spins colors, ?_, Cy, hCy, hhol⟩
-  obtain ⟨e, he, Hb⟩ := exists_sliceAmp_bound hT h hA
+  obtain ⟨e, he, Hb⟩ := exists_sliceAmp_bound hT h hA hAP
   obtain ⟨C', hC0', hC'⟩ := Hb spins colors
   have hc : Continuous fun y : WardVar => sliceAmp T legs ks A spins colors y 0 := by
     have hco := continuousOn_sliceAmp hT h hA hAP spins colors

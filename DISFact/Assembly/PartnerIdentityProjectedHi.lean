@@ -384,7 +384,7 @@ theorem integrable_termEvalDAt_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
       continuous_finsetSum _ fun x _ =>
         (continuous_handbagAmp_proj k hT f hA hAP x).mul continuous_const
     exact this.measurable
-  choose C hC0 hCb using fun x => exists_handbagAmp_proj_bound k hT f hA x
+  choose C hC0 hCb using fun x => exists_handbagAmp_proj_bound k hT f hA hAP x
   have hGb : ∀ m v, ‖G m v‖ ≤ (∑ x, C x * ‖c x‖) *
       ((1 + (|2 * -(factorKin k).q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
     intro m v
@@ -454,7 +454,7 @@ theorem integrable_termEvalDAt_target_ctCurrentLeft (f : Fin nf) (k : Kin nf)
       continuous_finsetSum _ fun x _ =>
         (continuous_handbagAmp_proj k hT f hA hAP x).mul continuous_const
     exact this.measurable
-  choose C hC0 hCb using fun x => exists_handbagAmp_proj_bound k hT f hA x
+  choose C hC0 hCb using fun x => exists_handbagAmp_proj_bound k hT f hA hAP x
   have hGb : ∀ m v, ‖G m v‖ ≤ (∑ x, C x * ‖c x‖) *
       ((1 + (|2 * -(factorKin k).q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
     intro m v
