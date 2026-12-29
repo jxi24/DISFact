@@ -7,7 +7,7 @@ Earlier notes: `study-witness-dimreg.md` (study C), `witness-graph-remainder.md`
 ## Summary
 1. [P5.V] needs two repairs: a charge hypothesis, and a witness that vanishes at `k⁺ = P⁺`. The witness is not part of the statement.
 2. Recommended witness: the present one times `(1 − k⁺/P⁺)` per leg, so `f⁰ ∝ (1 − ξ)²`. H3 and a nonzero density are already checked [L, scratch].
-3. First target: non-vacuity of [P5.S.5] (H3, H1, `GraphRemainderSuppressed`). About **34–51 runs**, against 60–81 for H4 and H5.
+3. First target: non-vacuity of [P5.S.5] (H3, H1, `GraphRemainderSuppressed`). About **34–50 runs**, against 60–81 for H4 and H5.
 4. Since [P4] is proved, `dis_finite` at `k = 2` follows from `pdf_finite` and a limit of the summed remainder, at every `Q > 0` [L, scratch]. It is no longer a separate calculation.
 5. The scheme cannot have the QCD `Z_gq` today (B138). The docstring of [P5.V] ("one-loop QCD pole coefficients") is wrong on this point.
 
@@ -115,20 +115,20 @@ One run is about 60 tool calls. Sizes are judgements from the struck-line files 
 | D | `dis_finite`, all `k ≤ 2` | R | 1 | R, Z, P, S, L, X |
 | A | assembly of (I) | classification | 1 | all |
 
-**Total (I): 34–51 runs.** The largest uncertainty is X: virtual and real cuts have different singularities at `K² → 0`, `l⁺ → 0`, and `limCont` is 0 for a single term without a continuation.
+**Total (I): 34–50 runs.** The largest uncertainty is X: virtual and real cuts have different singularities at `K² → 0`, `l⁺ → 0`, and `limCont` is 0 for a single term without a continuation.
 
 | Option | Runs | Compared with before |
 |---|---:|---|
-| (I) `GraphRemainderSuppressed` | 34–51 | #343: 43–64. Saved: DIS finiteness and part of the PDF task |
-| (II) directly, H4 and H5 | 60–81 | study C: 66–91. Saved: F1 2–3, F2 and assembly 1–2, region values in `dimReg` 3–5 |
+| (I) `GraphRemainderSuppressed` | 34–50 | #343: 43–64. Saved: DIS finiteness and part of the PDF task |
+| (II) directly, H4 and H5 | 60–81 | study C: 66–91. Saved: its tasks F1 (PDF) 2–3, F2 (DIS) and assembly 1–2, region values in `dimReg` 3–5 |
 | (II) after (I) | about 30–45 more | V2, the 4-d kernels and bounds S1, L1, X1 with less new algebra; overlap estimated, not worked out |
-| summed remainder only | about 32–49 | same graphs; saves little and shows less |
+| summed remainder only | about 32–48 | same graphs; saves little and shows less |
 
 **Start now, in parallel:** V (independent of every decision), C with R, and W once decision 2 is taken. Then P and S. S is the test of the method: stop and re-estimate X if S needs more than 8 runs.
 
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for ladder and vertex with the witness (b). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
-- F with zero charges is argued, not proved in Lean. That `F ≠ 0` at `k = 2` is argued only.
+- `F = 0` with zero charges is argued, not proved in Lean. That `F ≠ 0` at `k = 2` is argued only.
 - The numbers of runs rest on judgement. The saving for `dimReg` in (II) assumes that the region values fit its admissibility data.
 
 ## 8. Decisions for the project lead
