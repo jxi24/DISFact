@@ -148,8 +148,8 @@ def twoLoopLeg (y y' : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) (i : Fin 4)
 theorem loopMaj_nonneg (mu P e : ℝ) (y x : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) : 0 ≤ loopMaj mu P e y x := by
   have hp0 : ∀ a b, 0 ≤ loopPlus P a e b := fun a b =>
     Set.indicator_nonneg (fun _ _ => by positivity) _
-  have hw0 : ∀ z, 0 ≤ loopW mu z := fun z => by unfold loopW; positivity
-  exact add_nonneg (mul_nonneg (hp0 _ _) (hw0 _)) (mul_nonneg (hp0 _ _) (hw0 _))
+  have hw0 : ∀ w z, 0 ≤ loopW mu w z := fun w z => by unfold loopW; positivity
+  exact add_nonneg (mul_nonneg (hp0 _ _) (hw0 _ _)) (mul_nonneg (hp0 _ _) (hw0 _ _))
 
 /-- **[R.15a.3.E.h2w74]** The plus component of one loop's momentum avoids any value a.e. -/
 theorem ae_fst_fst_ne (b : ℝ) : ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), z.1.1 ≠ b := by
@@ -190,7 +190,7 @@ theorem div_abs_div_rpow {a P η w : ℝ} (ha : a ≠ 0) (hP : 0 < P) :
   field_simp
 
 /-- **[R.15a.3.E.h2w74] Integrability of a two-loop four-leg target amplitude** ([H3] `decay` at
-`N = 4`, `leg_support`, [R.15a.3.E.h2w72], [R.15a.3.E.h2w73]): if the legs are, up to a
+`N = 3/2`, uniformly up to total left plus momentum `P⁺`, `leg_support`, [R.15a.3.E.h2w72], [R.15a.3.E.h2w73]): if the legs are, up to a
 relabelling `π` and signs, `z₁, z₁ + y, z₂, z₂ + y'` with `y⁺, y'⁺ ≠ 0`, and the total left plus
 momentum is a.e. not `P⁺`, then `z ↦ T.amp legs (g z)` is integrable on `(ℝ×(ℝ×ℝ²))²`. -/
 theorem integrable_amp_twoLoop {T : TargetSubgraph nf} (hT : T.CollinearScaling)
@@ -208,8 +208,8 @@ theorem integrable_amp_twoLoop {T : TargetSubgraph nf} (hT : T.CollinearScaling)
     Integrable (fun z => T.amp legs (g z) spins colors) := by
   have hP : 0 < T.Pplus := T.Pplus_pos
   have hmu : 0 < T.m := T.m_pos
-  obtain ⟨η, hη0, hη1, hdec⟩ := hT.decay
-  obtain ⟨C, hC⟩ := hdec legs spins colors 4
+  obtain ⟨η, N₀, hη0, hη1, hN₀, hdec⟩ := hT.decayMargin.uniform
+  obtain ⟨C, -, hC⟩ := hdec legs spins colors (3 / 2) hN₀.le
   have hleg : ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), ∀ j, (g z j).plus ≠ 0 ∧ |(g z j).plus| ≠ T.Pplus := by
     have h4 : ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), ∀ i : Fin 4, (twoLoopLeg y y' i z).1 ≠ 0 ∧
         (twoLoopLeg y y' i z).1 ≠ T.Pplus ∧ (twoLoopLeg y y' i z).1 ≠ -T.Pplus :=
@@ -236,7 +236,7 @@ theorem integrable_amp_twoLoop {T : TargetSubgraph nf} (hT : T.CollinearScaling)
   have hls := hT.leg_support _ _ _ _ h0
   have hA : 0 < ∏ j, |(g z j).plus / T.Pplus| ^ (1 - η) :=
     Finset.prod_pos fun j _ => Real.rpow_pos_of_pos (abs_pos.2 (div_ne_zero (hz j).1 hP.ne')) _
-  have hD : T.decayWeight 4 (g z) = ∏ j, legW T.m ((g z j).plus, ((g z j).minus, (g z j).perp)) := by
+  have hD : T.decayWeight (3 / 2) (g z) = ∏ j, legW T.m ((g z j).plus, ((g z j).minus, (g z j).perp)) := by
     unfold TargetSubgraph.decayWeight
     exact Finset.prod_congr rfl fun j _ => legW_lc T.m (g z j)
   set G : Fin 4 → ℝ := fun i =>

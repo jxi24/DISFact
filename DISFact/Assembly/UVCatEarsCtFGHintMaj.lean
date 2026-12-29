@@ -4,33 +4,33 @@ import DISFact.Foundations.LightCone
 # [R.15a.3.E.h2w66]–[R.15a.3.E.h2w72] One-loop majorant for the ctQuark FG `hint` (step (ii), analytic core)
 
 For the four `ctQuark` FG skeletons the `η = 0` integrand is, a.e., `Σ_σ K σ · targetFactor`
-([R.15a.3.E.h2w63]) with four target legs `k, k + q, k′, k′ + q`. [H3] `decay` at `N = 4` bounds
-the amplitude by `∏ⱼ |kⱼ⁺|^{η−1} w(kⱼ)` with the leg weight `w(k) = (1 + (|k²| + |k_T|²)/m²)^{−4}`
+([R.15a.3.E.h2w63]) with four target legs `k, k + q, k′, k′ + q`. [H3] `decay` at `N = 3/2` bounds
+the amplitude by `∏ⱼ |kⱼ⁺|^{η−1} w(kⱼ)` with the leg weight `w(k) = (1 + (|k²| + |k_T|²)/m²)^{−3/2}`
 (`legW`). This file proves that the per-loop factor `|k⁺|^e |k⁺+a|^e w(k) w(k + y)` (`e = η − 1`,
 `a = y⁺ ≠ 0`, `|k⁺|, |k⁺ + a| ≤ P⁺`) has an integrable majorant `loopMaj` on `(k⁺, k⁻, k_T)`:
 on `|k⁺| ≥ |a|/2` the weight of `k` gives `∫ dk⁻ ≲ 1/|k⁺| ≤ 2/|a|`, otherwise `|k⁺ + a| ≥ |a|/2`
-and the weight of `k + y` does the same after a translation.
+and the weight of `k + y` does the same after a translation. The other weight of the pair gives the decay in `k_T`.
 -/
 
 open MeasureTheory
 
 namespace DISFact.CtGraphs
 
-/-- **[R.15a.3.E.h2w66] Fubini majorant**: `φ(s) (1 + |c s m|)^{−2} g(v)` is integrable on `(s, m,
-v)` if `φ ≥ 0` is integrable and vanishes on `|s| < r` (`∫ dm = 2/|c s| ≤ 2/(|c| r)`) and `g ≥ 0` is
+/-- **[R.15a.3.E.h2w66] Fubini majorant**: `φ(s) (1 + |c s m|)^{−3/2} g(v)` is integrable on `(s, m,
+v)` if `φ ≥ 0` is integrable and vanishes on `|s| < r` (`∫ dm = 4/|c s| ≤ 4/(|c| r)`) and `g ≥ 0` is
 integrable. -/
 theorem integrable_loopMaj {φ : ℝ → ℝ} (hφm : Measurable φ) (hφ : Integrable φ) (h0 : ∀ s, 0 ≤ φ s)
     {r : ℝ} (hr : 0 < r) (hφr : ∀ s, |s| < r → φ s = 0) {c : ℝ} (hc : c ≠ 0)
     {g : EuclideanSpace ℝ (Fin 2) → ℝ} (hgm : Measurable g) (hg : Integrable g) (hg0 : ∀ v, 0 ≤ g v) :
     Integrable (fun p : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)) =>
-      φ p.1 * ((1 + ‖c * p.1 * p.2.1‖) ^ (-(2 : ℝ)) * g p.2.2)) := by
-  set f : ℝ → ℝ := fun u => (1 + ‖u‖) ^ (-(2 : ℝ)) with hfdef
-  have hf : Integrable f := integrable_one_add_norm (by simp)
+      φ p.1 * ((1 + ‖c * p.1 * p.2.1‖) ^ (-(3 / 2 : ℝ)) * g p.2.2)) := by
+  set f : ℝ → ℝ := fun u => (1 + ‖u‖) ^ (-(3 / 2 : ℝ)) with hfdef
+  have hf : Integrable f := integrable_one_add_norm (by rw [Module.finrank_self]; norm_num)
   have hf0 : ∀ u, 0 ≤ f u := fun u => Real.rpow_nonneg (by positivity) _
   have hmeas : Measurable (fun p : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)) =>
-      φ p.1 * ((1 + ‖c * p.1 * p.2.1‖) ^ (-(2 : ℝ)) * g p.2.2)) :=
+      φ p.1 * ((1 + ‖c * p.1 * p.2.1‖) ^ (-(3 / 2 : ℝ)) * g p.2.2)) :=
     (hφm.comp measurable_fst).mul ((by fun_prop : Measurable fun p : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)) =>
-      (1 + ‖c * p.1 * p.2.1‖) ^ (-(2 : ℝ))).mul (hgm.comp (measurable_snd.comp measurable_snd)))
+      (1 + ‖c * p.1 * p.2.1‖) ^ (-(3 / 2 : ℝ))).mul (hgm.comp (measurable_snd.comp measurable_snd)))
   have hne : ∀ s, φ s ≠ 0 → c * s ≠ 0 := fun s hs h =>
     hs (hφr s (by rcases mul_eq_zero.1 h with h | h; exacts [(hc h).elim, by simp [h, hr]]))
   rw [Measure.volume_eq_prod, integrable_prod_iff hmeas.aestronglyMeasurable]
@@ -41,13 +41,13 @@ theorem integrable_loopMaj {φ : ℝ → ℝ} (hφm : Measurable φ) (hφ : Inte
     · rw [Measure.volume_eq_prod]
       exact ((hf.comp_mul_left' (hne s hs)).mul_prod hg).const_mul (φ s)
   · have hK : ∀ s, ∫ y : ℝ × EuclideanSpace ℝ (Fin 2),
-        ‖φ s * ((1 + ‖c * s * y.1‖) ^ (-(2 : ℝ)) * g y.2)‖ =
+        ‖φ s * ((1 + ‖c * s * y.1‖) ^ (-(3 / 2 : ℝ)) * g y.2)‖ =
         φ s * |c * s|⁻¹ * ((∫ u, f u) * ∫ v, g v) := by
       intro s
       by_cases hs : φ s = 0
       · simp [hs]
       have hn : ∀ y : ℝ × EuclideanSpace ℝ (Fin 2),
-          ‖φ s * ((1 + ‖c * s * y.1‖) ^ (-(2 : ℝ)) * g y.2)‖ =
+          ‖φ s * ((1 + ‖c * s * y.1‖) ^ (-(3 / 2 : ℝ)) * g y.2)‖ =
             φ s * (f (c * s * y.1) * g y.2) := by
         intro y
         exact Real.norm_of_nonneg (mul_nonneg (h0 s) (mul_nonneg (hf0 _) (hg0 _)))
@@ -116,11 +116,12 @@ theorem integrable_loopPlus {P a e : ℝ} (ha : a ≠ 0) (he1 : -1 < e) (he0 : e
     · rw [Set.indicator_of_notMem hs, norm_zero]
       exact mul_nonneg (by positivity) (Set.indicator_nonneg (fun _ _ => by positivity) _)
 
-/-- **[R.15a.3.E.h2w68] Leg weight bound**: `(1 + (|2sm − |v|²| + |v|²)/μ²)^{−4} ≤ (1 +
-|sm|/μ²)^{−2} (1 + |v|²/(2μ²))^{−2}`. -/
+/-- **[R.15a.3.E.h2w68] Leg weight bounds**: `(1 + (|2sm − |v|²| + |v|²)/μ²)^{−3/2}` is at most
+`(1 + |sm|/μ²)^{−3/2}` and at most `(1 + |v|²/(2μ²))^{−3/2}`. -/
 theorem weight_le {mu : ℝ} (hmu : 0 < mu) (s m : ℝ) (v : EuclideanSpace ℝ (Fin 2)) :
-    (1 + (|2 * s * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / mu ^ 2) ^ (-(4 : ℝ)) ≤
-      (1 + ‖(mu ^ 2)⁻¹ * s * m‖) ^ (-(2 : ℝ)) * (1 + (2 * mu ^ 2)⁻¹ * ‖v‖ ^ 2) ^ (-(2 : ℝ)) := by
+    (1 + (|2 * s * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / mu ^ 2) ^ (-(3 / 2 : ℝ)) ≤ (1 + ‖(mu ^ 2)⁻¹ * s * m‖) ^ (-(3 / 2 : ℝ)) ∧
+      (1 + (|2 * s * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / mu ^ 2) ^ (-(3 / 2 : ℝ)) ≤
+        (1 + (2 * mu ^ 2)⁻¹ * ‖v‖ ^ 2) ^ (-(3 / 2 : ℝ)) := by
   set X := |2 * s * m - ‖v‖ ^ 2|
   set A := ‖(mu ^ 2)⁻¹ * s * m‖
   set B := (2 * mu ^ 2)⁻¹ * ‖v‖ ^ 2
@@ -143,26 +144,18 @@ theorem weight_le {mu : ℝ} (hmu : 0 < mu) (s m : ℝ) (v : EuclideanSpace ℝ 
       have key : 2 * |s * m| + ‖v‖ ^ 2 ≤ 2 * (X + ‖v‖ ^ 2) := by linarith [sq_nonneg ‖v‖]
       nlinarith [mul_le_mul_of_nonneg_right key (sq_nonneg (mu ^ 2))]
     linarith
-  have hY2 : (1 + A) * (1 + B) ≤ (1 + (X + ‖v‖ ^ 2) / mu ^ 2) ^ 2 := by
-    nlinarith [mul_nonneg hA0 hB0]
-  rw [← Real.mul_rpow (by positivity) (by positivity)]
-  set Y := 1 + (X + ‖v‖ ^ 2) / mu ^ 2
-  have hY0 : 0 ≤ Y := by positivity
-  calc Y ^ (-(4 : ℝ))
-      = (Y ^ 2) ^ (-(2 : ℝ)) := by
-        rw [← Real.rpow_two Y, ← Real.rpow_mul hY0]; norm_num
-    _ ≤ ((1 + A) * (1 + B)) ^ (-(2 : ℝ)) :=
-        Real.rpow_le_rpow_of_nonpos (by positivity) hY2 (by norm_num)
+  exact ⟨Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by norm_num),
+    Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by norm_num)⟩
 
-/-- **[R.15a.3.E.h2w69] Separated loop weight** `(1 + |sm|/μ²)^{−2} (1 + |v|²/(2μ²))^{−2}` at `x =
-(s, m, v)`. -/
-noncomputable def loopW (mu : ℝ) (x : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) : ℝ :=
-  (1 + ‖(mu ^ 2)⁻¹ * x.1 * x.2.1‖) ^ (-(2 : ℝ)) * (1 + (2 * mu ^ 2)⁻¹ * ‖x.2.2‖ ^ 2) ^ (-(2 : ℝ))
+/-- **[R.15a.3.E.h2w69] Separated loop weight** `(1 + |sm|/μ²)^{−3/2} (1 + |v + w|²/(2μ²))^{−3/2}` at `x =
+(s, m, v)`: the decay in `m` is that of the leg `x`, the decay in `v` that of the other leg of the pair, shifted by `w`. -/
+noncomputable def loopW (mu : ℝ) (w : EuclideanSpace ℝ (Fin 2)) (x : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) : ℝ :=
+  (1 + ‖(mu ^ 2)⁻¹ * x.1 * x.2.1‖) ^ (-(3 / 2 : ℝ)) * (1 + (2 * mu ^ 2)⁻¹ * ‖x.2.2 + w‖ ^ 2) ^ (-(3 / 2 : ℝ))
 
-/-- **[R.15a.3.E.h2w69] Leg weight** `(1 + (|k²| + |k_T|²)/μ²)^{−4}` at `k = (s, m, v)` (`k² = 2sm −
-|v|²`), cf. [H3.d1] at `N = 4`. -/
+/-- **[R.15a.3.E.h2w69] Leg weight** `(1 + (|k²| + |k_T|²)/μ²)^{−3/2}` at `k = (s, m, v)` (`k² = 2sm −
+|v|²`), cf. [H3.d1] at `N = 3/2`. -/
 noncomputable def legW (mu : ℝ) (x : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) : ℝ :=
-  (1 + (|2 * x.1 * x.2.1 - ‖x.2.2‖ ^ 2| + ‖x.2.2‖ ^ 2) / mu ^ 2) ^ (-(4 : ℝ))
+  (1 + (|2 * x.1 * x.2.1 - ‖x.2.2‖ ^ 2| + ‖x.2.2‖ ^ 2) / mu ^ 2) ^ (-(3 / 2 : ℝ))
 
 /-- **[R.15a.3.E.h2w69] Small-`k⁺` factor** of [R.15a.3.E.h2w67]. -/
 noncomputable def loopPlus (P a e : ℝ) : ℝ → ℝ :=
@@ -170,22 +163,23 @@ noncomputable def loopPlus (P a e : ℝ) : ℝ → ℝ :=
 
 /-- **[R.15a.3.E.h2w69] One-loop majorant** for the leg pair `x`, `x + y`. -/
 noncomputable def loopMaj (mu P e : ℝ) (y x : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) : ℝ :=
-  loopPlus P y.1 e x.1 * loopW mu x + loopPlus P (-y.1) e (x + y).1 * loopW mu (x + y)
+  loopPlus P y.1 e x.1 * loopW mu y.2.2 x + loopPlus P (-y.1) e (x + y).1 * loopW mu (-y.2.2) (x + y)
 
-/-- **[R.15a.3.E.h2w70]** The transverse weight `(1 + |v|²/(2μ²))^{−2}` is integrable on `ℝ²`. -/
+/-- **[R.15a.3.E.h2w70]** The transverse weight `(1 + |v|²/(2μ²))^{−3/2}` is integrable on `ℝ²`. -/
 theorem integrable_transW {mu : ℝ} (hmu : 0 < mu) :
-    Integrable (fun v : EuclideanSpace ℝ (Fin 2) => (1 + (2 * mu ^ 2)⁻¹ * ‖v‖ ^ 2) ^ (-(2 : ℝ))) := by
+    Integrable (fun v : EuclideanSpace ℝ (Fin 2) => (1 + (2 * mu ^ 2)⁻¹ * ‖v‖ ^ 2) ^ (-(3 / 2 : ℝ))) := by
   have hκ : 0 < (2 * mu ^ 2)⁻¹ := by positivity
   have hG := integrable_rpow_neg_one_add_norm_sq (E := EuclideanSpace ℝ (Fin 2)) (μ := volume)
-    (r := 4) (by simp; norm_num)
+    (r := 3) (by simp; norm_num)
   refine (hG.comp_smul (Real.sqrt_pos.2 hκ).ne').congr (ae_of_all _ fun v => ?_)
   simp only [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, Real.sq_sqrt hκ.le]
   norm_num
 
 /-- **[R.15a.3.E.h2w70]** `loopPlus · loopW` is integrable ([R.15a.3.E.h2w66], [R.15a.3.E.h2w67]).
 -/
-theorem integrable_loopPlusW {mu P a e : ℝ} (hmu : 0 < mu) (ha : a ≠ 0) (he1 : -1 < e) (he0 : e ≤ 0) :
-    Integrable (fun x : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)) => loopPlus P a e x.1 * loopW mu x) := by
+theorem integrable_loopPlusW {mu P a e : ℝ} (hmu : 0 < mu) (ha : a ≠ 0) (he1 : -1 < e) (he0 : e ≤ 0)
+    (w : EuclideanSpace ℝ (Fin 2)) :
+    Integrable (fun x : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)) => loopPlus P a e x.1 * loopW mu w x) := by
   have hS : MeasurableSet {s : ℝ | |s| ≤ P ∧ |s + a| ≤ P ∧ |a| / 2 ≤ |s|} :=
     (measurableSet_le measurable_id.abs measurable_const).inter
       ((measurableSet_le (measurable_id.add_const a).abs measurable_const).inter
@@ -196,7 +190,7 @@ theorem integrable_loopPlusW {mu P a e : ℝ} (hmu : 0 < mu) (ha : a ≠ 0) (he1
     (fun s => Set.indicator_nonneg (fun _ _ => by positivity) _) (r := |a| / 2) (by positivity)
     (fun s hs => Set.indicator_of_notMem
       (fun h : s ∈ {s : ℝ | |s| ≤ P ∧ |s + a| ≤ P ∧ |a| / 2 ≤ |s|} => absurd h.2.2 (not_le.2 hs)) _)
-    (c := (mu ^ 2)⁻¹) (by positivity) (by fun_prop) (integrable_transW hmu)
+    (c := (mu ^ 2)⁻¹) (by positivity) (by fun_prop) ((integrable_transW hmu).comp_add_right w)
     (fun _ => Real.rpow_nonneg (by positivity) _)
   refine h.congr (ae_of_all _ fun x => ?_)
   simp only [loopW, mul_assoc]
@@ -209,8 +203,8 @@ theorem integrable_loopMaj' {mu P e : ℝ} (hmu : 0 < mu) (y : ℝ × (ℝ × Eu
     Measure.prod.instIsAddHaarMeasure _ _
   have : (volume : Measure (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))).IsAddHaarMeasure :=
     Measure.prod.instIsAddHaarMeasure _ _
-  exact (integrable_loopPlusW hmu ha he1 he0).add
-    ((integrable_loopPlusW hmu (neg_ne_zero.2 ha) he1 he0).comp_add_right y)
+  exact (integrable_loopPlusW hmu ha he1 he0 _).add
+    ((integrable_loopPlusW hmu (neg_ne_zero.2 ha) he1 he0 _).comp_add_right y)
 
 /-- **[R.15a.3.E.h2w71]** The leg weight is nonnegative. -/
 theorem legW_nonneg (mu : ℝ) (x : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) : 0 ≤ legW mu x :=
@@ -226,10 +220,19 @@ w(x) w(x + y) ≤ loopMaj y x`. -/
 theorem le_loopMaj {mu P e : ℝ} (hmu : 0 < mu) (y x : ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))
     (hx : |x.1| ≤ P) (hxy : |x.1 + y.1| ≤ P) :
     |x.1| ^ e * |x.1 + y.1| ^ e * (legW mu x * legW mu (x + y)) ≤ loopMaj mu P e y x := by
-  have hW : ∀ z, legW mu z ≤ loopW mu z := fun z => weight_le hmu z.1 z.2.1 z.2.2
+  have hA : ∀ z, legW mu z ≤ (1 + ‖(mu ^ 2)⁻¹ * z.1 * z.2.1‖) ^ (-(3 / 2 : ℝ)) := fun z => (weight_le hmu z.1 z.2.1 z.2.2).1
+  have hB : ∀ z, legW mu z ≤ (1 + (2 * mu ^ 2)⁻¹ * ‖z.2.2‖ ^ 2) ^ (-(3 / 2 : ℝ)) := fun z =>
+    (weight_le hmu z.1 z.2.1 z.2.2).2
+  have hW1 : legW mu x * legW mu (x + y) ≤ loopW mu y.2.2 x :=
+    mul_le_mul (hA x) (hB (x + y)) (legW_nonneg _ _) (by positivity)
+  have hW2 : legW mu x * legW mu (x + y) ≤ loopW mu (-y.2.2) (x + y) := by
+    have h := mul_le_mul (hA (x + y)) (hB x) (legW_nonneg _ _) (by positivity)
+    rw [mul_comm] at h
+    unfold loopW
+    rwa [show (x + y).2.2 + -y.2.2 = x.2.2 by simp]
   have hp0 : ∀ a b, 0 ≤ loopPlus P a e b := fun a b =>
     Set.indicator_nonneg (fun _ _ => by positivity) _
-  have hw0 : ∀ z, 0 ≤ loopW mu z := fun z => by unfold loopW; positivity
+  have hw0 : ∀ w z, 0 ≤ loopW mu w z := fun w z => by unfold loopW; positivity
   have hE : 0 ≤ |x.1| ^ e * |x.1 + y.1| ^ e := by positivity
   unfold loopMaj
   by_cases h1 : |y.1| / 2 ≤ |x.1|
@@ -237,9 +240,8 @@ theorem le_loopMaj {mu P e : ℝ} (hmu : 0 < mu) (y x : ℝ × (ℝ × Euclidean
       Set.indicator_of_mem (show x.1 ∈ {s : ℝ | |s| ≤ P ∧ |s + y.1| ≤ P ∧ |y.1| / 2 ≤ |s|} from
         ⟨hx, hxy, h1⟩) _
     rw [hm]
-    have := mul_le_mul_of_nonneg_left
-      ((mul_le_of_le_one_right (legW_nonneg mu x) (legW_le_one mu (x + y))).trans (hW x)) hE
-    nlinarith [mul_nonneg (hp0 (-y.1) (x + y).1) (hw0 (x + y))]
+    exact (mul_le_mul_of_nonneg_left hW1 hE).trans
+      (le_add_of_nonneg_right (mul_nonneg (hp0 (-y.1) (x + y).1) (hw0 _ (x + y))))
   · have h2 : |y.1| / 2 ≤ |x.1 + y.1| := by
       have := abs_sub (x.1 + y.1) x.1
       simp only [add_sub_cancel_left] at this
@@ -250,14 +252,13 @@ theorem le_loopMaj {mu P e : ℝ} (hmu : 0 < mu) (y x : ℝ × (ℝ × Euclidean
           refine ⟨hxy, ?_, ?_⟩ <;> simpa [abs_neg])]
       simp only [add_neg_cancel_right]; ring
     rw [hm]
-    have := mul_le_mul_of_nonneg_left
-      ((mul_le_of_le_one_left (legW_nonneg mu (x + y)) (legW_le_one mu x)).trans (hW (x + y))) hE
-    nlinarith [mul_nonneg (hp0 y.1 x.1) (hw0 x)]
+    exact (mul_le_mul_of_nonneg_left hW2 hE).trans
+      (le_add_of_nonneg_left (mul_nonneg (hp0 y.1 x.1) (hw0 _ x)))
 
 /-- **[R.15a.3.E.h2w72] Light-cone form of the leg weight**: for `k : LC`,
-`(1 + (|k·k| + |k_T|²)/μ²)^{−4} = legW μ (k⁺, k⁻, k_T)`. -/
+`(1 + (|k·k| + |k_T|²)/μ²)^{−3/2} = legW μ (k⁺, k⁻, k_T)`. -/
 theorem legW_lc (mu : ℝ) (k : LC) :
-    (1 + (|LC.dot k k| + ‖k.perp‖ ^ 2) / mu ^ 2) ^ (-(4 : ℝ)) = legW mu (k.plus, (k.minus, k.perp)) := by
+    (1 + (|LC.dot k k| + ‖k.perp‖ ^ 2) / mu ^ 2) ^ (-(3 / 2 : ℝ)) = legW mu (k.plus, (k.minus, k.perp)) := by
   simp only [legW, LC.dot, real_inner_self_eq_norm_sq]
   ring_nf
 
