@@ -157,73 +157,39 @@ Quadrature, `x = 0.3`, `m = 1`, `ε = 0`:
 
 Correction (2026-12-29): the first version of the last two columns dropped the `P²` terms of `N₂` although `m = 1`; `E_b − T_b` was off by up to about 20 %. The two formulas agree for `m → 0`.
 
-So the remainder falls about like `Q^{−2}` with logs (`p = 1` is enough). At `Q = 10`, `E_a − T_a − U_a` is 1.71e-3, 9.2e-4, 8.6e-4, 8.5e-4 for `ε = −0.1, −0.01, −0.001, +0.001`:
+So the remainder falls about like `Q^{−2}` with logs. At `Q = 10`, `E_a − T_a − U_a` is 1.71e-3, 9.2e-4, 8.6e-4, 8.5e-4 for `ε = −0.1, −0.01, −0.001, +0.001`:
 finite, no pole. This is a script with my own normalization of the paper formulas; it is not the evaluator.
 
-**Route for `E` in Lean.** `S²` depends on `κ·k_T`, so the isotropic lemma `splitDR_exact` of the struck line does not apply. Do not integrate by parts in `ρ`: in polar coordinates the
-fixed component of `κ` orthogonal to `k_T` and the extra radius `ρ` combine to one radius, with weight `sin^{−2ε}φ`. This weight is integrable for `Re ε < 1/2`, so `E` is one
-dominated holomorphic integral on both sides of `ε = 0`, and its limit is the integral at `ε = 0`.
-Done: traces and pre-integrand ([P5.V.1.L2.a], [P5.V.1.L2.b]: `trace_ladder_exact`, `ladder_pre`). Open: two-cut kinematics, polar lemma, `η → 0⁺`.
-Caution for the polar lemma: `splitDR_of_full` asks for a continuation that is meromorphic on all of `ℂ`, not only on `Re s > 1`. The dominated integral alone does not give it;
-one needs the expansion of the angular and radial integrals at their end points, or a variant of the lemma with a weaker hypothesis (not checked whether `splitDR` permits one).
+**Second script (run L-3): the Lean definitions.** `ladE` (from `ladF`, `lker`, `lcm'`, `ladNorm`, `ladMu`) and the region part (`ladL`, `ladB`, `regCoef`, `regCoefB`, `wF`) transcribed literally, `m = 1`, in units of `ladN e 0`:
 
-### 6.X Vertex orders: poles, split and numbers (run X-1)
+| `x` | `Q` | `F1`: `ladE` | `F1`: `ladLim` | `F2`: `ladE` | `F2`: `ladLim` |
+|---:|---:|---:|---:|---:|---:|
+| 0.1 | 1 | 0.80175 | −1.0e-1 | 0.24761 | −8.1e-2 |
+| 0.1 | 10 | 2.41242 | 1.6e-3 | 0.63050 | 1.3e-4 |
+| 0.1 | 100 | 3.91888 | −4.3e-4 (*) | 0.93199 | −8.1e-5 (*) |
+| 0.1 | 1000 | 5.42747 | −3.5e-4 (*) | 1.23370 | −7.0e-5 (*) |
+| 0.3 | 1 | 0.05621 | −1.0e-1 | 0.04499 | −2.1e-1 |
+| 0.3 | 10 | 0.38915 | −1.3e-3 | 0.38731 | −4.5e-3 |
+| 0.3 | 100 | 0.62047 | 2.9e-5 (*) | 0.52979 | −2.6e-5 (*) |
+| 0.3 | 1000 | 0.85038 | −1.8e-5 (*) | 0.66778 | −1.1e-5 (*) |
+| 0.5 | 1 | 0.00674 | −3.6e-2 | 0.00632 | −1.2e-1 |
+| 0.5 | 10 | 0.07828 | −1.2e-3 | 0.15361 | −5.5e-3 |
+| 0.5 | 100 | 0.11592 | 6.0e-6 (*) | 0.19543 | −5.4e-5 (*) |
+| 0.5 | 1000 | 0.15233 | 1.3e-5 (*) | 0.23190 | 1.2e-5 (*) |
 
-**Cuts.** `vertexFirst`: real cut `outerLeftG` (quark + gluon) and virtual cut `vertexG`. `vertexSecond`: `outerRightG` and `vertexRG`. All other cuts give 0 ([X2.c], [X2.d]).
-Regions of each cut: `{T}` and `{T,x}`; the nested term is inside `T_{T,x}`. The UV value is 0 on the real cuts ([X3.g2]). On the virtual cuts it is `(poleFactor ε/ε)·vtxResidue`, and `vtxResidue` is
-the residue of the exact Born graph minus that of its region term ([X4.b]).
+(*) At the level of the quadrature error of this script (relative 1e-5 to 1e-4 of the two terms; not estimated separately). These entries show the cancellation of the logarithm, not the power.
 
-**Exact cuts** at `ε ≠ 0` (script normalization: common factor `g²C_F·2π/(2π)^d` dropped, `P = (1,½,0)`, `m = 1`, `X` = Nachtmann variable, `q⁺ = −X`, `q⁻ = Q²/(2X)`, `K = k+q`, `S = k−l`,
-`κ = −k² > 0`, density `ρ = (1−k⁺)² wG(k⁻,k_T)`). `N₀`, `N₂`: parts of the trace of degree 0 and 2 in the loop momentum.
+**What is proved (Lean, Feynman gauge, `ξ = 1`).**
+- Exact cut at `ε → 0`: `ladder_exact_tendsto` [P5.V.1.L2]. `S²` depends on `κ·k_T`, so `splitDR_exact` of the struck line does not apply. Route used: the component of `κ` orthogonal to `k_T` and the
+  extra radius `ρ` are combined to one radius `r`; the parallel component is `w`. The cut is one dominated integral over `(k⁺, k_T, y, r, w)` on both sides of `ε = 0`; its limit is the integral at `ε = 0` (`ladE`).
+- Limit of the cut sum: `ladder_sum_tendsto` [P5.V.1.L9], `0` or `ladLim`.
+- Power bound: `ladLim_isBigO` [P5.V.1.L10.8], `ladLim = O((m/Q)^{1/2})` for `0 < x < 1`; and `orderBound_ladder` [P5.V.1.L10.9], `OrderBound th f .ladder`. Steps (`NonVacuityLadderBound*.lean`):
+  1. `r = R sin θ`, `w = R cos θ`, `R² = 2X(k⁻ + q⁻) − k_T²`: the exact cut becomes an integral over `(k⁻, k_T, X, y, θ)`, `X = k⁺ − x_N`, the variables of the region terms [L10.1].
+  2. `S² = −2T`, and the metric numerator `ladN1` is exactly `2(q⁻)²c⁺`. `∫dy dθ (1−y)/T²` is elementary [L10.2]; it depends only on Lorentz invariants (discriminant `2 x_N q⁻ |k²|`).
+  3. Metric mode minus region integrand is `O((q⁻)^{−1/2})` times an integrable function, everywhere in `(X, k⁻, k_T)` [L10.5]; `x_N → x` by a Lipschitz bound.
+  4. Momentum mode: kernel `= q⁻y/(k⁺)² + O(q⁻ (q⁻X(1−y))^{−1/4})` [L10.3]; coefficient `O(1/Q²)`. This step gives the exponent `1/2`.
 
-- Virtual: `E_V = ∫ ρ(k⁺_V)/(2K⁻) · π^{2−ε} ∫dx₁dx₂ [−Γ(1+ε) Δ^{−1−ε} N₀ + ½Γ(ε) Δ^{−ε} N₂]`, `Δ = x₁(x₂Q² + x₀κ)`. Poles: UV from `Γ(ε)N₂`; jet pole from `x₁ → 0`, `B(−ε,1−ε)`.
-- Real: `E_R = ∫ ρ/(2K⁻) ∫ds (−2π)·½π^{1−ε}/Γ(1−ε) ∫dy (y(1−y)s)^{−ε} ⟨N/(S² s)⟩`, `s = K²`. Jet pole at `s = 0`. There `S² = −(yQ² + (1−y)κ)`, which is the bracket of `Δ` with `y` as Feynman
-  parameter. So the jet poles of `E_R` and `E_V` cancel at each fixed `(k⁻, k_T, y)`.
-
-**Region terms** (proved for the evaluator, common factor `couplingFactor·ladN·regCoef`):
-
-- `T_V`: `−½ wF (1−x)² (Q²)^{−ε} Γ(1−ε)²Γ(1+ε)/Γ(1−2ε) · (2−ε+2ε²)/(ε²(1−2ε))` (`vtxV`).
-- `T_R`: `−wF Γ(1−ε)/Γ(1−2ε)/(ε(1−2ε)) · {(1−ε)[(1−x)²(Q²(1−x)/x)^{−ε}/(−ε) − W₁(ε)] − ε²W₂(ε)}` (`vtxT`). `W₁`, `W₂` are analytic at 0.
-- `U_R`: `Γ(ε)[∫subF + (1−x)^{−ε}/(−ε)·(1−x)² wI(ε)]` (`vtxUR`). `U_V`: `Γ(ε) wB(ε)/ε · (1−x)² wI(ε)` (`vtxUV`).
-
-**Poles per forward graph** (coefficients of `wF(1−x)²` for the double poles):
-
-| pole | terms | cancels in |
-|---|---|---|
-| UV `1/ε`, exact Born | `E_V`; UV value | `E` |
-| jet `1/ε`, `K² → 0` | `E_V`, `E_R` | `E`, before the integral over `(k, y)` |
-| soft-collinear `1/ε²`, hard terms | `T_V`: −1; `T_R`: +1 | `T`, [X4.h5] |
-| soft-collinear `1/ε²`, PDF terms | `U_V`: +1; `U_R`: −1 | `T`, `endQ` |
-| all other `1/ε` of `T_V, T_R, U_V, U_R` | sum `wF(1−x)²/2` ([X4.h8]) | the region part of the UV value, `T` |
-
-**Split.** `E = E_V + E_R − UV(Born exact)` and `T = T_V + T_R + U_V + U_R − UV(Born region)` are finite separately at every `Q`. The remainder is `E − T`. For `T` this is proved ([X4.a]), with limit
-`vtxLim = C − c·R·ln Q²`, `C` independent of `Q`. For `E` it rests on the script.
-
-**Numbers** (`x = 0.3`, `m = 1`; each entry is the mean of `ε = ∓0.003`). (a): contraction with `−g_{μν}`. (b): with `P_μP_ν/(1+(Q²/2x)²/Q²)`, where `T = 0`.
-
-| `Q` | (a) `E` | (a) `T` | (a) `E − T` | (b) `E` |
-|---:|---:|---:|---:|---:|
-| 1 | −7.54 | −81.64 | 74.10 | −2.606 |
-| 10 | −249.25 | −251.54 | 2.283 | 2.38e-2 |
-| 100 | −421.45 | −421.49 | 3.9e-2 | 2.57e-4 |
-| 1000 | −591.54 | −591.54 | 6.6e-4 | 2.58e-6 |
-
-At `Q = 10`, (a) is 3.288, 2.364, 2.291, 2.275 for `ε = −0.1, −0.01, −0.001, +0.001`: finite, although single terms are up to 5.4e7 at `ε = −0.001`. The remainder falls about like `Q^{−2}` with logs
-(`p = 1` is enough). At `Q = 1000` the two single `ε` values are off by ±0.3 with opposite signs, which I read as quadrature noise, so 6.6e-4 is only a rough value.
-Limits of the check: it is a script with my own normalization, not the evaluator, and it is not committed. The relative factor 2 of the PDF terms was guessed; the cancellation of the double and
-single poles confirms it. Independent check of [X4.d4]: the slope of the script's `T` in `ln Q²` agrees with `R` to about 0.1 %.
-
-**Route: each cut as "poles + analytic", not V7** (`tendsto_cutSum_remainderValueDExt`). V7 needs one dominated family for both cuts in a strip. The virtual cut has a UV pole (converges for `Re ε > 0`)
-and a jet pole (converges for `Re ε < 0`), so there is no such strip. The poles sit in explicit Gamma and Beta factors. The difference quotient in `k⁺` ([VSJ.10], [VSJ.14]) explains the
-cancellation but is not needed.
-
-**What is open:** `ExactVertexLimit` ([X4.d10]), i.e. `E` has a limit at every `Q > 0` and `E − vtxLim` is a power of `1/Q`. Then `orderBound_vertex_of_exact` gives `OrderBound` for both orders.
-
-- Real cut: at fixed `k`, the mean over `(y, κ)` of a polynomial over the *first* power of the affine function `S² = k² − 2k·l`, analytic in `ε` near 0 with a dominated family, and
-  continuous at `s = K² → 0`. This is what is needed from `NonVacuityBall.lean`; not checked whether its present lemmas cover the limit `s → 0`.
-- Virtual cut: the vertex with off-shell `k` (`k_T ≠ 0`): `l⁻` contour at finite `η`, transverse integral with a component along `k_T`, `η → 0`. Only the on-shell case exists
-  (`HardKernelVertexMinus/Eta/EtaPerp`). This is the largest piece.
-- Mirror: region terms and UV value are the same for both orders ([X3.e], [X3.f]). Only the exact values need a mirror (complex conjugation). I found mirror lemmas only for pre-integrands.
+**Open.** The exponent `1/2` is not sharp (numbers: about 2). Gauge parameter `ξ ≠ 1` is not treated. The two vertex orders are section 6.X.
 
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
