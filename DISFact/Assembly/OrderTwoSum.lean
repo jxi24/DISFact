@@ -2,7 +2,10 @@ import DISFact.Assembly.OrderTwoScope
 import DISFact.Assembly.OrderTwoMembers
 import DISFact.Assembly.CtHandbagRelabelRegion
 import DISFact.Assembly.CtGraphsRegroup
-import DISFact.Assembly.Factorize
+import DISFact.Assembly.FactorizeRemainder
+import DISFact.Assembly.UVStruckLabelSide
+import DISFact.Assembly.UVVertexRightInput
+import DISFact.Assembly.UVVertexTreeValue
 
 /-!
 # [P4.h10.s] The order-two region sum as a sum over labelling classes

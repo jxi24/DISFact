@@ -3094,6 +3094,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c1d | `DISFact.OrderTwo.quarkOff_pair` | `DISFact/Assembly/OrderTwoLadderValue.lean` | theorem | proved |  |
 | P4.h11.c1e | `DISFact.OrderTwo.ladder_isTree` | `DISFact/Assembly/OrderTwoLadderValue.lean` | theorem | proved | The quark lines of the ladder off the target lie on the spanning tree |
 | P4.h11.c1f | `DISFact.OrderTwo.ladder_coord` | `DISFact/Assembly/OrderTwoLadderValue.lean` | theorem | proved | Loop coordinates of the ladder |
+| P4.h16.a | `DISFact.pdfBare_tree_eq_pdf` | `DISFact/Assembly/OrderTwoMatchingLimit.lean` | theorem | proved |  |
+| P4.h16.b | `DISFact.sum_conv_tree_fermions` | `DISFact/Assembly/OrderTwoMatchingLimit.lean` | theorem | proved |  |
+| P4.h16.c | `DISFact.tendsto_orderTwo_of_matching` | `DISFact/Assembly/OrderTwoMatchingLimit.lean` | theorem | proved |  |
+| P4.h16 | `DISFact.tendsto_sum_regionTermValue_two_of_classes` | `DISFact/Assembly/OrderTwoMatchingLimit.lean` | theorem | proved |  |
 | P4.h10.a.s1a | `DISFact.OrderTwo.SkelDIS` | `DISFact/Assembly/OrderTwoMembers.lean` | abbrev | def |  |
 | P4.h10.a.s1b | `DISFact.OrderTwo.skelDIS_shape` | `DISFact/Assembly/OrderTwoMembers.lean` | theorem | proved |  |
 | P4.h10.a.s1 | `DISFact.OrderTwo.isDIS_of_hasSkel` | `DISFact/Assembly/OrderTwoMembers.lean` | theorem | proved |  |
