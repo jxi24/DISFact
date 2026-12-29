@@ -1,0 +1,141 @@
+# [P5.V] non-vacuity of the one-loop theorem: corrected statement and route (#271)
+
+2026-12-29, on `main` 4a7196c. Marks: **[L]** read off or proved in Lean, **[P]** paper, **[N]** numerical. No Lean source was changed.
+Items marked **[L, scratch]** were compiled with no `sorry` (axioms `propext`, `Classical.choice`, `Quot.sound`) in untracked files; they are not in the library.
+Earlier notes: `study-witness-dimreg.md` (study C), `witness-graph-remainder.md` (#343), `blockers/B135.md`, `B138.md`.
+
+## Summary
+1. [P5.V] needs two repairs: a charge hypothesis, and a witness that vanishes at `k⁺ = P⁺`. The witness is not part of the statement.
+2. Recommended witness: the present one times `(1 − k⁺/P⁺)` per leg, so `f⁰ ∝ (1 − ξ)²`. H3 and a nonzero density are already checked [L, scratch].
+3. First target: non-vacuity of [P5.S.5] (H3, H1, `GraphRemainderSuppressed`). About **34–51 runs**, against 60–81 for H4 and H5.
+4. Since [P4] is proved, `dis_finite` at `k = 2` follows from `pdf_finite` and a limit of the summed remainder, at every `Q > 0` [L, scratch]. It is no longer a separate calculation.
+5. The scheme cannot have the QCD `Z_gq` today (B138). The docstring of [P5.V] ("one-loop QCD pole coefficients") is wrong on this point.
+
+## 1. The problems of the statement
+**Problem 1, charges: confirmed.** `QCDTheory.charge` has no condition [L]. A graph with `g_s` power 0 has two current vertices, each with the factor `i e Q_f` (`lineRule`) [L], and no
+counterterm. So `F ren T 0 = 0` for every `T` if all charges are 0, against the last clause [P]. If only `Q_f = 0`, another flavour in `T` could still give `F ≠ 0`, but not with a one-flavour witness.
+Hence the hypothesis `th.charge f ≠ 0`: sufficient, and natural for a statement about flavour `f`.
+
+**Problem 2, `ξ = 1`: confirmed.** `pdf_finite` includes `ξ = 1` [L]. There the real graphs need `k⁺ = P⁺ + l⁺ > P⁺` and give 0. The virtual Wilson graphs give
+`−2B(2−ε, −ε) Γ(ε) ⟨V^{−ε}⟩ f⁰(1) = 2f⁰(1)/ε² + …`, with `V = −k²`. `conv Z¹ f⁰` at 1 is the `δ` part times `f⁰(1)`, a single pole [P]. So the clause fails if `f⁰(1) ≠ 0`.
+
+| `f⁰` [N], `scripts/edge_witness_pdf.py` | `ε² ×` bare at `ξ = 1`, `ε = ∓1e-3` | `ε ×` bare at 0.3, 0.9, 0.999, 1 |
+|---|---|---|
+| constant, nonzero at 1 (present) | 2.0013, 1.9987 | 1.291, −3.100, −12.32, diverges |
+| constant, 0 at 1 (B135) | 0, 0 | 1.291, −3.100, −12.32, 0 |
+| `(1 − ξ)²` (proposed) | 0, 0 | −0.351, −0.060, −0.00002, 0 |
+
+**Problem 3 ([R.15c.3], gluon pairs)** does not touch [P5.V]: the witness has no gluon legs [L]. As a statement about general targets it is unchanged: dim-reg value 0 by scope, 4-d remainder not 0 [P].
+
+**Further points checked**
+
+| Point | Result |
+|---|---|
+| order of quantifiers | [P5.V] lets `ren` depend on `f`. The theorem fixes `ren`, then `C`, then all `T`. One scheme serves every `f`, so the stronger order `∃ ren, ∀ f` costs nothing. Adopted below |
+| gluon row of `Z¹` | The bare gluon PDF at `k = 2` is 0 for every target [L, scratch]. H1 then says that `(S_ε/ε) Σ_b (P_gb ⊗ f⁰_b)(ξ)` has a limit [L, scratch]. So `P_gq = C_F(1+(1−z)²)/z` is excluded for a quark target with `f⁰ ≥ 0`, `f⁰ ≠ 0` [P]. Known: B138. The witness scheme must use `quarkBlockKernel` [H2.d7], which is `Valid` [L] |
+| the same after #288 | When the gluon PDF is evaluated and H2 fixes `Z_gq` (step N7 of `design-gluon-pdf.md`), the scheme changes and [P5.V] also needs the `P_gq` pole of the quark target (step N8, about 2.5 runs) |
+| `nf = 0` | true without content: there is no `f` |
+| density clause | `treeQuarkDensity f k ≠ 0` at one point `k` is weak (it could hold on a null set only). The clause `F ≠ 0` excludes that. Keep both |
+| `gluon_zero` | The amplitude is 0 on every leg list with a gluon, and for the quark pair `S = ∅` remains; proved for the present and the proposed witness [L; L, scratch] |
+| H2 with the pole coefficients | `c = −C_F` on `ctQuark f 1` and `ctCurrent f 1` for all `f`: `oneLoop_valid` and `quarkSelfEnergy_finite` apply [L] |
+| nontrivial at `k = 2` | The statement asks `F ≠ 0` at `k = 0` only. `F ≠ 0` at `k = 2` should follow from [P5.S.5] through `P_qq ⊗ f⁰ · ln Q²` [P]. A separate corollary (1–2 runs), not part of [P5.V] |
+
+## 2. The witness
+Present: `γ⁻ δ_cc' ψ(k⁻)² e^{−2(|k⁻|+k_T²)}` on `0 < k⁺ ≤ 1`, `ψ(u) = min(1, max(0, −u))`, `P⁺ = m = 1`.
+
+| | (a) value 0 at `k⁺ = P⁺` only | **(b) factor `ψ(k⁺ − 1) = 1 − k⁺` per leg** | (c) smooth, support in `0 < A ≤ ξ ≤ B < 1` |
+|---|---|---|---|
+| H1 at `ξ = 1` | yes [P, N] | yes [P, N] | yes [P] |
+| H3 | weight is not Lipschitz, needs the interior margin | same proof as for `ψ(k⁻)`: H3 compiled [L, scratch] | new bump function |
+| jump at the edge | stays: three `WitnessStruckEdge*` files, separate edge terms in every family | none: one Lipschitz bound on all of `k⁺ > 0` | none |
+| real cuts at fixed `(k⁻, k_T)` | `∫ K^{2(−1−ε)}` | the same times a polynomial of degree 2, since `k⁺` is linear in `K²`: still elementary [P] | not elementary |
+| proved struck-line lemmas | apply with `M = 0` | `hL` takes any `M` [L]; use the Lipschitz constant | same as (b) |
+| a referee | PDF constant up to `ξ = 1` | valence-like PDF `(1 − ξ)²` | looks chosen for the proof |
+
+**Recommended: (b).** Its density is `(1 − k⁺)²` times the present one, and is not 0 at `(1/2, −1, 0_T)` [L, scratch]. (a) also works: the objection to (a) in B136 concerns the evaluator before B136 (A).
+The ramp in `k⁻` is needed: exact real cuts contain `T` as a function of `l_T²` through `k⁻`, and the radial functional gives 0 on a discontinuous slice [L]. Kinks at finite `l_T` are allowed.
+
+**Other choices that cut work, already in use:** only `γ⁻` (small and `k_T` components absent), colour singlet, only the list (quark left, antiquark right), so no cat's ears, no target gluons,
+no antiquark flow. These are special. Say so in the docstring: the result shows that the hypotheses are consistent, not that they hold for realistic targets. A fully `k_T`-integrated or `k⁻`-independent target is not possible (H3 `decay`).
+
+## 3. Statements (compiled with `sorry`) [L, scratch]
+**(I) First target.** New, next to [P5.S.5]; no approved statement changes.
+```lean
+theorem oneLoop_graphRemainder_hypotheses_nonvacuous (th : QCDTheory) (hξ : th.gaugeParam = 1) :
+    ∃ ren : MSbarScheme th radialDimReg, ren.Valid ∧ -- H2
+    ∀ f : Fin th.nf, th.charge f ≠ 0 →
+    ∃ T : TargetSubgraph th.nf, T.CollinearScaling ∧ -- H3
+      ren.FiniteFor T 2 ∧ -- H1 finiteness through one loop
+      GraphRemainderSuppressed ren T 2 ∧ -- power counting per forward graph
+      (∃ k, T.treeQuarkDensity f k ≠ 0) ∧ -- nontrivial target
+      ∃ (i : StructFn) (x Q μr : ℝ), 0 < x ∧ x < 1 ∧ 0 < Q ∧ 0 < μr ∧
+        F ren T 0 i x Q μr ≠ 0 -- nontrivial conclusion
+```
+**(II) Corrected [P5.V].** The same text with the line `GraphRemainderSuppressed …` replaced by
+```lean
+      (∃ hLR : LeadingRegions.InclusiveDIS ren T, -- H4
+        Nonempty (ApproximatorBounds ren T hLR)) ∧ -- H5
+```
+Old → new for [P5.V]: `(f) : ∃ ren, Valid ∧ ∃ T, …` → `∃ ren, Valid ∧ ∀ f, th.charge f ≠ 0 → ∃ T, …`. (II) implies (I) [L, scratch, by P5.S.3].
+
+## 4. What each version shows, and circularity
+For a target with H3 and H1, at `ξ = 1`:
+- **Summed remainder** ([P5.S.d1], used in [P5.S.1]) is equivalent to the conclusion [L, P5.S.1 and P5.S.4]. Non-vacuity of it says that the conclusion holds for one target, no more. Not worth a separate statement.
+- **Per forward graph** (I) implies the summed form [L, P5.S.h12]. No converse is known, since it excludes a cancellation between graphs. It shows that the hypotheses of [P5.S.5] are consistent. But the calculation that proves it
+  also proves the conclusion for the witness, so the theorem adds nothing new *for this target*. That is no logical circle, provided the proof never uses [P5.S.4] or [P5.S.5], and proves H1 without assuming it.
+- **H4 and H5** (II) are bounds on 4-d integrands in momentum space, not on the limit that appears in the conclusion. (II) is the only version that supports [P5.1] as stated. (I) says nothing about H4 and H5 together with H1.
+
+So (I) first, and until (II) is proved the text on [P5.1] must say that joint satisfiability of H4 and H5 is open.
+
+## 5. What [P4] gives
+- **`dis_finite` at `k = 2`** [L, scratch]: for every `Q > 0`, `x`, `i`, `μr > 0`, if the renormalized PDFs `pdfRenEps T 2 a μr μr` at `ξ = x` and `Σ_Γ regionRemainderValue` have limits, then `disSum T 2` has one.
+  It uses [P4.h15] at finite `ε`, [P4.h12.a], [P4.h12.b] and the kernel limit [P4.h14.e]. None of these assumes H1 or large `Q`.
+- **UV values:** the lemmas behind [P5.S.h11] use H1 only through `se_finite` (`ct_oneLoop_eq_msbarDelta2`, the only use) [L]. The kernel statements hold at each `Q ≠ 0`; the final ones are stated for large `Q`. A refactor makes both explicit.
+- **Region terms:** the values of `C_R Γ` are known: `T_{T}` as kernels on `f⁰`, `T_{T,x}` as the PDF integrals, nested terms 0 [L]. What is missing is the **exact graph** `Γ` and the comparison.
+- **`pdf_finite`** is *not* given by [P4], which matches DIS to the PDF without computing the PDF. But the graph values are already explicit integrals (`pdfGraphValue_wil_of_transport`, `integral_endpoint_virPhi`,
+  `pdfGraphValue_ladder_closed`), and the other classes vanish by legs. The UV poles and their sum `P_qq ⊗ f⁰` remain.
+
+So one lemma per graph family serves H1 and the power counting: *for every `Q > 0` the cut sum of `remainderValueDExt` has a limit `L(Q)`, and `L = O((m/Q)^p log^N)`.*
+
+## 6. Tasks
+One run is about 60 tool calls. Sizes are judgements from the struck-line files (about 8,500 lines), not measurements.
+
+| ID | Statement | Reuse | Runs | Needs |
+|---|---|---|---:|---|
+| W | witness (b): H3, support, density | scratch proofs | 1 | decision 2 |
+| C | scheme `c = −C_F`, `quarkBlockKernel`; `Valid`, `se_finite` | [H2.v14], [G.34a.4] | 1 | — |
+| R | UV sums from `se_finite` only and at every `Q > 0`; `dis_finite` lemma of section 5 | `GraphRemainder.lean`, scratch proof | 1–2 | — |
+| V | limit lemma: continuations of each term, equality for `Re ε < 0`, dominated holomorphic sum ⟹ limit | `IsLimCont.eq` | 1–2 | — |
+| B | `F ≠ 0` at `k = 0` for one large `Q` | `born_check`, `ε`-independence | 1 | W, C |
+| Z | `k ≤ 1`: `dis_finite`, `pdf_finite`, remainder; zero classes at `k = 2` | `kept_of_isDIS`, tadpole and loop files | 2–3 | W |
+| P | `pdf_finite` at `k = 2`, all partons, `0 < ξ ≤ 1` | section 5 | 4–6 | W, C |
+| S | struck line: family lemma | study C section 5 (closed form [P, N]), routing and cut files | 4–6 | W, V |
+| L | ladder: family lemma (one cut, no `uvSub`) | [P4.h11], `T_{T}` and PDF values | 5–8 | W, V |
+| X | two vertex orderings with interference: family lemma, mirror | [P4.h13], UV vertex input | 12–18 | W, V |
+| D | `dis_finite`, all `k ≤ 2` | R | 1 | R, Z, P, S, L, X |
+| A | assembly of (I) | classification | 1 | all |
+
+**Total (I): 34–51 runs.** The largest uncertainty is X: virtual and real cuts have different singularities at `K² → 0`, `l⁺ → 0`, and `limCont` is 0 for a single term without a continuation.
+
+| Option | Runs | Compared with before |
+|---|---:|---|
+| (I) `GraphRemainderSuppressed` | 34–51 | #343: 43–64. Saved: DIS finiteness and part of the PDF task |
+| (II) directly, H4 and H5 | 60–81 | study C: 66–91. Saved: F1 2–3, F2 and assembly 1–2, region values in `dimReg` 3–5 |
+| (II) after (I) | about 30–45 more | V2, the 4-d kernels and bounds S1, L1, X1 with less new algebra; overlap estimated, not worked out |
+| summed remainder only | about 32–49 | same graphs; saves little and shows less |
+
+**Start now, in parallel:** V (independent of every decision), C with R, and W once decision 2 is taken. Then P and S. S is the test of the method: stop and re-estimate X if S needs more than 8 runs.
+
+## 7. Not checked
+- No exact graph was evaluated at `ε ≠ 0` for ladder and vertex with the witness (b). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
+- F with zero charges is argued, not proved in Lean. That `F ≠ 0` at `k = 2` is argued only.
+- The numbers of runs rest on judgement. The saving for `dimReg` in (II) assumes that the region values fit its admissibility data.
+
+## 8. Decisions for the project lead
+1. **Charge hypothesis `th.charge f ≠ 0` in [P5.V].** Recommended: yes; the statement is false without it.
+2. **Witness.** Recommended: (b), factor `1 − k⁺/P⁺` per leg, as a new definition; keep `spacelikeQuarkTarget`, whose lemmas are used in the proof.
+3. **Order `∃ ren, ∀ f`.** Recommended: yes; stronger, free, and it matches the theorem, which fixes the scheme first.
+4. **First target.** Recommended: add (I) as a new theorem and prove it; keep (II) as [P5.V] with `sorry`. Decide on (II) after the struck line is done.
+5. **Docstrings.** Recommended: in [P5.V] replace "one-loop QCD pole coefficients" by "quark block, gluon entries 0 (B138)", and say that the witness is special (section 2) and that H4 with H5 is open.
+6. **Timing with #288.** Recommended: start now. Only C and P depend on the gluon switch; add the `P_gq` pole when it is merged.
+7. **[R.15c.3].** Recommended: withdraw until the gluon channel is evaluated. No task above uses it.
