@@ -539,17 +539,17 @@ H3.d8 | DISFact.TargetSubgraph.leftMomentum | FeynmanRules.lean:297 | Total mome
 H3.d9 | DISFact.TargetSubgraph.totalWeight | FeynmanRules.lean:304 | Decay weight of the total momentum [H3.d8] at power `N`
 H3.d10 | DISFact.TargetSubgraph.gluonMinusWeight | FeynmanRules.lean:309 | Decay weight in the minus momenta of a set `S` of gluon legs at power `ρ`
 H3.d3s1 | DISFact.TargetSubgraph.GluonEndpointConserving.toSet | FeynmanRules.lean:315 | A configuration in the neighbourhood [H3.d3g] of one gluon leg `i` is in the...
-H3 | DISFact.TargetSubgraph.CollinearScaling | FeynmanRules.lean:394 | Collinear scaling of the target subgraph (DRAFT, for review)
-H3.g0 | DISFact.TargetSubgraph.CollinearScaling.holder_gluon | FeynmanRules.lean:463 | Hölder continuity across zero gluon plus momentum
-H3.g1 | DISFact.TargetSubgraph.CollinearScaling.holder_gluon_single | FeynmanRules.lean:477 | One gluon leg at zero plus momentum
-G.31 | DISFact.LoopMomenta | FeynmanRules.lean:498 | Loop momenta of a cut graph, in light-front variables
-G.32 | DISFact.Integrand | FeynmanRules.lean:501 | Integrands on the loop-momentum space of a cut graph
-G.31a | DISFact.cutMeasure | FeynmanRules.lean:512 | Cut measure of a cut graph
-G.33 | DISFact.CounterTerms | FeynmanRules.lean:517 | Counterterm values
-G.34a.d1 | DISFact.seIntegrand | FeynmanRules.lean:527 | Light-front integrand of the one-loop quark self-energy at fixed plus fractio...
-G.34a | DISFact.quarkSelfEnergy | FeynmanRules.lean:567 | One-loop renormalized off-shell quark self-energy of flavor `f` (decision of...
-G.37/G.38 | DISFact.partonicTreeLegs | FeynmanRules.lean:576 | External pair of a partonic tree
-G.37/G.38 | DISFact.partonicTreeDelta | FeynmanRules.lean:582 | Endpoint term of one labelled graph (Q-D2)
+H3 | DISFact.TargetSubgraph.CollinearScaling | FeynmanRules.lean:402 | Collinear scaling of the target subgraph (DRAFT, for review)
+H3.g0 | DISFact.TargetSubgraph.CollinearScaling.holder_gluon | FeynmanRules.lean:475 | Hölder continuity across zero gluon plus momentum
+H3.g1 | DISFact.TargetSubgraph.CollinearScaling.holder_gluon_single | FeynmanRules.lean:489 | One gluon leg at zero plus momentum
+G.31 | DISFact.LoopMomenta | FeynmanRules.lean:510 | Loop momenta of a cut graph, in light-front variables
+G.32 | DISFact.Integrand | FeynmanRules.lean:513 | Integrands on the loop-momentum space of a cut graph
+G.31a | DISFact.cutMeasure | FeynmanRules.lean:524 | Cut measure of a cut graph
+G.33 | DISFact.CounterTerms | FeynmanRules.lean:529 | Counterterm values
+G.34a.d1 | DISFact.seIntegrand | FeynmanRules.lean:539 | Light-front integrand of the one-loop quark self-energy at fixed plus fractio...
+G.34a | DISFact.quarkSelfEnergy | FeynmanRules.lean:579 | One-loop renormalized off-shell quark self-energy of flavor `f` (decision of...
+G.37/G.38 | DISFact.partonicTreeLegs | FeynmanRules.lean:588 | External pair of a partonic tree
+G.37/G.38 | DISFact.partonicTreeDelta | FeynmanRules.lean:594 | Endpoint term of one labelled graph (Q-D2)
 R.15c.1.h94 | DISFact.Chain.elimNP_shape | FlatMatPoly.lean:23 | The atoms of `elimNP` do not depend on the coefficient
 R.15c.1.h95 | DISFact.Chain.elimN_shape | FlatMatPoly.lean:40 | The atoms of `elimN d n t` depend only on the atoms of `t` , not on `d` or on...
 R.15c.1.h96 | DISFact.Chain.flatMap_elimN_shape | FlatMatPoly.lean:53 | Shape of a list after elimination

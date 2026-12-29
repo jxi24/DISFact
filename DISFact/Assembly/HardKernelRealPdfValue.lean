@@ -129,9 +129,9 @@ theorem wInt_eq (K : Kin nf) {ξ : ℝ} (hK : K.pdf = some (.quark f, ξ)) (X : 
   ring
 
 /-- **[P4.h13.reg.c.v.v6]** A weight times a constant is a weight. -/
-theorem ladderAmp_mul_const {X P : ℝ} {B : ℝ → LF.Momentum → ℂ} (hB : LadderAmp X P B) (c : ℂ) :
-    LadderAmp X P fun p y => B p y * c := by
-  have h := LadderAmp.sum (Finset.univ : Finset Unit) (X := X) (P := P) (fun _ => c) (B := fun _ => B) fun _ _ => hB
+theorem ladderAmp_mul_const {σ₀ X P : ℝ} {B : ℝ → LF.Momentum → ℂ} (hB : LadderAmp σ₀ X P B) (c : ℂ) :
+    LadderAmp σ₀ X P fun p y => B p y * c := by
+  have h := LadderAmp.sum (Finset.univ : Finset Unit) (X := X) (P := P) hB.three_lt (fun _ => c) (B := fun _ => B) fun _ _ => hB
   simpa using h
 
 /-- **[P4.h13.reg.c.v.v7] The outer integral**, for `Re ε < 0`: Lemma E and Fubini. -/

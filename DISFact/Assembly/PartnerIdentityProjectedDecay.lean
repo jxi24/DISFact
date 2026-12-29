@@ -192,22 +192,23 @@ theorem continuous_handbagAmp_proj {nf : ℕ} (k : Kin nf) (hT : k.T.CollinearSc
   rwa [h0] at this
 
 /-- **[R.15a.3.p2j.h249] [H3] decay at the projected handbag** `![⟨A, m, v⟩, ⟨A, m, v⟩]` at
-`N = 2`: for `A > 0` a constant `C ≥ 0` with
+`N = 2`: for `0 < A < P⁺` a constant `C ≥ 0` with
 `‖amp‖ ≤ C ((1 + (|2Am − ‖v‖²| + ‖v‖²)/m_T²)^{−2})²` (the factor `(|A/P⁺|^{1−η})²` is a
 positive constant). -/
 theorem exists_handbagAmp_proj_bound {nf : ℕ} (k : Kin nf) (hT : k.T.CollinearScaling)
-    (f : Fin nf) {A : ℝ} (hA : 0 < A) (x : Fin 3 × Fin 4 × Fin 4) :
+    (f : Fin nf) {A : ℝ} (hA : 0 < A) (hAP : A < k.T.Pplus) (x : Fin 3 × Fin 4 × Fin 4) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℝ) (v : EuclideanSpace ℝ (Fin 2)),
       ‖handbagAmp k f ⟨A, m, v⟩ ⟨A, m, v⟩ x‖ ≤
         C * ((1 + (|2 * A * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
-  obtain ⟨η, -, -, hdec⟩ := hT.decay
-  obtain ⟨C, hC⟩ := hdec [(.quark f, true), (.antiquark f, false)]
-    (Fin.cons x.2.1 (Fin.cons x.2.2 finZeroElim)) (Fin.cons x.1 (Fin.cons x.1 finZeroElim)) 2
+  obtain ⟨η, -, -, hdec⟩ := hT.decayMargin.margin
+  obtain ⟨C, -, hC⟩ := hdec [(.quark f, true), (.antiquark f, false)]
+    (Fin.cons x.2.1 (Fin.cons x.2.2 finZeroElim)) (Fin.cons x.1 (Fin.cons x.1 finZeroElim))
+    _ (k.T.margin_pos hAP) 2
   have hP := k.T.Pplus_pos
   have hc0p : 0 < (|A / k.T.Pplus| ^ (1 - η)) ^ 2 :=
     pow_pos (Real.rpow_pos_of_pos (abs_pos.2 (div_pos hA hP).ne') _) 2
   refine ⟨max C 0 / (|A / k.T.Pplus| ^ (1 - η)) ^ 2, by positivity, fun m v => ?_⟩
-  have h := hC ![⟨A, m, v⟩, ⟨A, m, v⟩]
+  have h := hC ![⟨A, m, v⟩, ⟨A, m, v⟩] (k.T.two_leg_margin _ _ _ le_rfl)
   simp only [TargetSubgraph.decayWeight, handbag_ks_apply, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin, List.length_cons, List.length_nil] at h
   have hdot : LC.dot ⟨A, m, v⟩ ⟨A, m, v⟩ = 2 * A * m - ‖v‖ ^ 2 := by

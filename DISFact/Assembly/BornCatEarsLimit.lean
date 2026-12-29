@@ -6,7 +6,7 @@ import DISFact.Assembly.UVCatEarsCutRelabel
 # [H.B1.h40]–[H.B1.h56] The order-zero cat's ears vanish as `Q → ∞` (B130, step 2)
 
 Each photon joins two target legs `k`, `k + y` of one quark line, `y = ±q`, with `|y⁺| = x_N P⁺` bounded
-below and `|y⁻| → ∞`. One of the two legs has `|k⁺| ≥ |y⁺|/2`; H3 `decay` confines its `k⁻` and `k_T`
+below and `|y⁻| → ∞`. One of the two legs has `|k⁺| ≥ |y⁺|/2`; H3 `decay` confines its `k⁻`, and that of the other leg `k_T`
 ([H.B1.h43]). The other leg then has large `k⁻`, so its weight tends to `0` off `k⁺ = 0`, and its small-`k⁺`
 growth is integrable after a shift of `k⁺` that keeps the singular point fixed: dominated convergence
 ([H.B1.h45]). The projector weights stay bounded ([H.B1.h52]). Only [H3] is used.
@@ -31,17 +31,24 @@ def lcX (k : LC) : LX := (k.plus, (k.minus, k.perp))
 /-- **[H.B1.h42]** Small-`k⁺` growth `|s|^e` on the support `|s| ≤ P`. -/
 noncomputable def smallPlus (P e : ℝ) : ℝ → ℝ := Set.indicator (Set.Icc (-P) P) fun s => |s| ^ e
 
-/-- **[H.B1.h42]** Bound of one target leg by H3 `decay` at `N = 4` and `leg_support`. -/
+/-- **[H.B1.h42]** Bound of one target leg by H3 `decay` at `N = 3/2` and `leg_support`. -/
 noncomputable def legB (mu P e : ℝ) (x : LX) : ℝ := smallPlus P e x.1 * legW mu x
 
-/-- **[H.B1.h42]** Weight of `(k⁻, k_T)` for a leg with `|k⁺| ≥ δ`. -/
-noncomputable def chainU (mu δ : ℝ) (w : ℝ × EuclideanSpace ℝ (Fin 2)) : ℝ :=
-  (1 + ‖((mu ^ 2)⁻¹ * δ) * w.1‖) ^ (-(2 : ℝ)) * (1 + (2 * mu ^ 2)⁻¹ * ‖w.2‖ ^ 2) ^ (-(2 : ℝ))
+/-- **[H.B1.h42a]** Weight of `k⁻` for a leg with `|k⁺| ≥ δ`. -/
+noncomputable def chainM (mu δ m : ℝ) : ℝ := (1 + ‖((mu ^ 2)⁻¹ * δ) * m‖) ^ (-(3 / 2 : ℝ))
 
-/-- **[H.B1.h42]** One-chain majorant in the shifted variable `z = (k⁺ + y⁺, k⁻, k_T)`: the leg with small
+/-- **[H.B1.h42a]** `chainM` is nonnegative. -/
+theorem chainM_nonneg (mu δ m : ℝ) : 0 ≤ chainM mu δ m := by
+  unfold chainM; positivity
+
+/-- **[H.B1.h42]** Weight of `(k⁻, k_T)` for a pair of legs: `k⁻` from the leg with `|k⁺| ≥ δ`, `k_T` from the other leg. -/
+noncomputable def chainU (mu δ : ℝ) (w : ℝ × EuclideanSpace ℝ (Fin 2)) : ℝ :=
+  chainM mu δ w.1 * (1 + (2 * mu ^ 2)⁻¹ * ‖w.2‖ ^ 2) ^ (-(3 / 2 : ℝ))
+
+/-- **[H.B1.h42]** One-chain majorant in the shifted variable `z = (k⁺ + y⁺, k⁻, k_T + y_T)`: the leg with small
 `k⁺` keeps its decay factor. -/
 noncomputable def chainF (mu P e δ : ℝ) (y z : LX) : ℝ :=
-  smallPlus P e z.1 * chainU mu δ z.2 * legW mu (z + (0, y.2))
+  smallPlus P e z.1 * chainM mu δ z.2.1 * legW mu (z + (0, (y.2.1, 0)))
 
 /-- **[H.B1.h42]** `smallPlus` is nonnegative. -/
 theorem smallPlus_nonneg (P e s : ℝ) : 0 ≤ smallPlus P e s :=
@@ -49,7 +56,7 @@ theorem smallPlus_nonneg (P e s : ℝ) : 0 ≤ smallPlus P e s :=
 
 /-- **[H.B1.h42]** `chainU` is nonnegative. -/
 theorem chainU_nonneg (mu δ : ℝ) (w : ℝ × EuclideanSpace ℝ (Fin 2)) : 0 ≤ chainU mu δ w := by
-  unfold chainU; positivity
+  unfold chainU chainM; positivity
 
 /-- **[H.B1.h42]** `legB` is nonnegative. -/
 theorem legB_nonneg (mu P e : ℝ) (x : LX) : 0 ≤ legB mu P e x :=
@@ -72,20 +79,20 @@ theorem integrable_smallPlus_chainU {mu P e δ : ℝ} (hmu : 0 < mu) (hP : 0 < P
       ← intervalIntegrable_iff_integrableOn_Ioc_of_le (by linarith)]
     exact intervalIntegrable_abs_rpow he _ _
   have hc : (mu ^ 2)⁻¹ * δ ≠ 0 := by positivity
-  have h2 : Integrable fun m : ℝ => (1 + ‖((mu ^ 2)⁻¹ * δ) * m‖) ^ (-(2 : ℝ)) :=
-    (integrable_one_add_norm (E := ℝ) (μ := volume) (r := 2) (by simp)).comp_mul_left' hc
+  have h2 : Integrable fun m : ℝ => (1 + ‖((mu ^ 2)⁻¹ * δ) * m‖) ^ (-(3 / 2 : ℝ)) :=
+    (integrable_one_add_norm (E := ℝ) (μ := volume) (r := 3 / 2) (by simp; norm_num)).comp_mul_left' hc
   exact h1.mul_prod (h2.mul_prod (integrable_transW hmu))
 
-/-- **[H.B1.h43]** A leg with `|k⁺| ≥ δ` is bounded by `δ^e` times the fixed weight in `(k⁻, k_T)`. -/
+/-- **[H.B1.h43]** A leg with `|k⁺| ≥ δ` is bounded by `δ^e` times the fixed weight in `k⁻`. -/
 theorem legB_le {mu P e δ : ℝ} (hmu : 0 < mu) (he : e ≤ 0) (hδ : 0 < δ) {x : LX} (hx : δ ≤ |x.1|) :
-    legB mu P e x ≤ δ ^ e * chainU mu δ x.2 := by
+    legB mu P e x ≤ δ ^ e * chainM mu δ x.2.1 := by
   have h1 : smallPlus P e x.1 ≤ δ ^ e := by
     unfold smallPlus
     by_cases h : x.1 ∈ Set.Icc (-P) P
     · rw [Set.indicator_of_mem h]; exact Real.rpow_le_rpow_of_nonpos hδ hx he
     · rw [Set.indicator_of_notMem h]; positivity
-  have h2 : legW mu x ≤ chainU mu δ x.2 := by
-    refine (weight_le hmu x.1 x.2.1 x.2.2).trans (mul_le_mul_of_nonneg_right ?_ (by positivity))
+  have h2 : legW mu x ≤ chainM mu δ x.2.1 := by
+    refine (weight_le hmu x.1 x.2.1 x.2.2).1.trans ?_
     refine Real.rpow_le_rpow_of_nonpos (by positivity) ?_ (by norm_num)
     have : ‖(mu ^ 2)⁻¹ * δ * x.2.1‖ ≤ ‖(mu ^ 2)⁻¹ * x.1 * x.2.1‖ := by
       simp only [norm_mul, Real.norm_eq_abs, abs_of_pos hδ]
@@ -98,27 +105,37 @@ theorem legB_le {mu P e δ : ℝ} (hmu : 0 < mu) (he : e ≤ 0) (hδ : 0 < δ) {
 theorem legB_mul_le {mu P e δ : ℝ} (hmu : 0 < mu) (he : e ≤ 0) (hδ : 0 < δ) {y : LX}
     (hy : 2 * δ ≤ |y.1|) (x : LX) :
     legB mu P e x * legB mu P e (x + y) ≤
-      δ ^ e * (chainF mu P e δ y (x + (y.1, 0)) + chainF mu P e δ (-y) (x + (0, y.2))) := by
+      δ ^ e * (chainF mu P e δ y (x + (y.1, (0, y.2.2))) + chainF mu P e δ (-y) (x + (0, (y.2.1, 0)))) := by
   have hF : ∀ y z, 0 ≤ chainF mu P e δ y z := fun y z =>
-    mul_nonneg (mul_nonneg (smallPlus_nonneg _ _ _) (chainU_nonneg _ _ _)) (legW_nonneg _ _)
+    mul_nonneg (mul_nonneg (smallPlus_nonneg _ _ _) (chainM_nonneg _ _ _)) (legW_nonneg _ _)
   have hd : 0 < δ ^ e := Real.rpow_pos_of_pos hδ _
-  have e1 : chainF mu P e δ y (x + (y.1, 0)) = chainU mu δ x.2 * legB mu P e (x + y) := by
-    have h : x + (y.1, 0) + (0, y.2) = x + y := by ext <;> simp
+  have e1 : chainF mu P e δ y (x + (y.1, (0, y.2.2))) = chainM mu δ x.2.1 * legB mu P e (x + y) := by
+    have h : x + (y.1, (0, y.2.2)) + (0, (y.2.1, 0)) = x + y := by ext <;> simp
     rw [chainF, h, legB]; simp only [Prod.fst_add, Prod.snd_add, add_zero]; ring
-  have e2 : chainF mu P e δ (-y) (x + (0, y.2)) = chainU mu δ (x + y).2 * legB mu P e x := by
-    have h : x + (0, y.2) + (0, (-y).2) = x := by ext <;> simp
+  have e2 : chainF mu P e δ (-y) (x + (0, (y.2.1, 0))) = chainM mu δ (x + y).2.1 * legB mu P e x := by
+    have h : x + (0, (y.2.1, 0)) + (0, ((-y).2.1, 0)) = x := by ext <;> simp
     rw [chainF, h, legB]; simp only [Prod.fst_add, Prod.snd_add, add_zero]; ring
   rcases le_or_gt δ |x.1| with h | h
   · have := mul_le_mul_of_nonneg_right (legB_le (P := P) hmu he hδ h) (legB_nonneg mu P e (x + y))
-    have h0 := mul_nonneg hd.le (hF (-y) (x + (0, y.2)))
+    have h0 := mul_nonneg hd.le (hF (-y) (x + (0, (y.2.1, 0))))
     rw [mul_add, e1]; rw [← mul_assoc]; linarith
   · have h' : δ ≤ |(x + y).1| := by
       have := abs_sub_abs_le_abs_sub y.1 (-x.1)
       rw [abs_neg, sub_neg_eq_add, add_comm y.1] at this
       simp only [Prod.fst_add]; linarith
     have := mul_le_mul_of_nonneg_left (legB_le (P := P) hmu he hδ h') (legB_nonneg mu P e x)
-    have h0 := mul_nonneg hd.le (hF y (x + (y.1, 0)))
+    have h0 := mul_nonneg hd.le (hF y (x + (y.1, (0, y.2.2))))
     rw [mul_add, e2]; nlinarith
+
+/-- **[H.B1.h45a]** The one-chain majorant is below the fixed majorant. -/
+theorem norm_chainF_le {mu P e δ : ℝ} (hmu : 0 < mu) (y z : LX) :
+    ‖chainF mu P e δ y z‖ ≤ smallPlus P e z.1 * chainU mu δ z.2 := by
+  have h0 := mul_nonneg (smallPlus_nonneg P e z.1) (chainM_nonneg mu δ z.2.1)
+  set w : LX := z + (0, (y.2.1, 0)) with hw
+  have h1 := (weight_le hmu w.1 w.2.1 w.2.2).2
+  have h2 : w.2.2 = z.2.2 := by simp [hw]
+  rw [chainF, Real.norm_of_nonneg (mul_nonneg h0 (legW_nonneg _ _)), chainU, ← mul_assoc, ← h2]
+  exact mul_le_mul_of_nonneg_left h1 h0
 
 /-- **[H.B1.h45]** The one-chain majorant is integrable. -/
 theorem integrable_chainF {mu P e δ : ℝ} (hmu : 0 < mu) (hP : 0 < P) (he : -1 < e) (hδ : 0 < δ) (y : LX) :
@@ -126,12 +143,10 @@ theorem integrable_chainF {mu P e δ : ℝ} (hmu : 0 < mu) (hP : 0 < P) (he : -1
   refine (integrable_smallPlus_chainU hmu hP he hδ).mono' ?_ (ae_of_all _ fun z => ?_)
   · refine Measurable.aestronglyMeasurable ?_
     have := (measurable_smallPlus P e).comp (measurable_fst : Measurable (Prod.fst : LX → ℝ))
-    have h2 := (measurable_legW mu).comp (measurable_id.add_const ((0, y.2) : LX))
-    have h3 : Measurable fun z : LX => chainU mu δ z.2 := by unfold chainU; fun_prop
+    have h2 := (measurable_legW mu).comp (measurable_id.add_const ((0, (y.2.1, 0)) : LX))
+    have h3 : Measurable fun z : LX => chainM mu δ z.2.1 := by unfold chainM; fun_prop
     exact (this.mul h3).mul h2
-  · have h0 := mul_nonneg (smallPlus_nonneg P e z.1) (chainU_nonneg mu δ z.2)
-    rw [chainF, Real.norm_of_nonneg (mul_nonneg h0 (legW_nonneg _ _))]
-    exact mul_le_of_le_one_right h0 (legW_le_one _ _)
+  · exact norm_chainF_le hmu _ z
 
 /-- **[H.B1.h45] The one-chain majorant vanishes** as `|y⁻| → ∞` (dominated convergence off `k⁺ = 0`). -/
 theorem tendsto_integral_chainF {mu P e δ : ℝ} (hmu : 0 < mu) (hP : 0 < P) (he : -1 < e) (hδ : 0 < δ)
@@ -141,9 +156,7 @@ theorem tendsto_integral_chainF {mu P e δ : ℝ} (hmu : 0 < mu) (hP : 0 < P) (h
   refine tendsto_integral_filter_of_dominated_convergence _
     (Eventually.of_forall fun Q => (integrable_chainF hmu hP he hδ (y Q)).aestronglyMeasurable)
     (Eventually.of_forall fun Q => ae_of_all _ fun z => ?_) (integrable_smallPlus_chainU hmu hP he hδ) ?_
-  · have h0 := mul_nonneg (smallPlus_nonneg P e z.1) (chainU_nonneg mu δ z.2)
-    rw [chainF, Real.norm_of_nonneg (mul_nonneg h0 (legW_nonneg _ _))]
-    exact mul_le_of_le_one_right h0 (legW_le_one _ _)
+  · exact norm_chainF_le hmu _ z
   · have hne : ∀ᵐ z : LX, z.1 ≠ 0 := by
       have := isAddHaar_LX
       exact ae_linearMap_ne volume (LinearMap.fst ℝ ℝ (ℝ × EuclideanSpace ℝ (Fin 2)))
@@ -160,24 +173,20 @@ theorem tendsto_integral_chainF {mu P e δ : ℝ} (hmu : 0 < mu) (hP : 0 < P) (h
         linarith
       have := mul_le_mul_of_nonneg_left this hc.le
       linarith
-    have h2 := (tendsto_rpow_neg_atTop (y := 2) (by norm_num)).comp h1
-    have h3 : Tendsto (fun Q => legW mu (z + (0, (y Q).2))) atTop (𝓝 0) := by
+    have h2 := (tendsto_rpow_neg_atTop (y := 3 / 2) (by norm_num)).comp h1
+    have h3 : Tendsto (fun Q => legW mu (z + (0, ((y Q).2.1, 0)))) atTop (𝓝 0) := by
       refine squeeze_zero (fun Q => legW_nonneg _ _) (fun Q => ?_) h2
-      refine (weight_le hmu _ _ _).trans ?_
-      have h0 : 0 ≤ (2 * mu ^ 2)⁻¹ * ‖(z + (0, (y Q).2)).2.2‖ ^ 2 := by positivity
-      have : (1 + (2 * mu ^ 2)⁻¹ * ‖(z + (0, (y Q).2)).2.2‖ ^ 2) ^ (-(2 : ℝ)) ≤ 1 :=
-        Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (by norm_num)
-      refine (mul_le_of_le_one_right (by positivity) this).trans (le_of_eq ?_)
+      refine (weight_le hmu _ _ _).1.trans (le_of_eq ?_)
       simp
-    simpa [chainF] using h3.const_mul (smallPlus P e z.1 * chainU mu δ z.2)
+    simpa [chainF] using h3.const_mul (smallPlus P e z.1 * chainM mu δ z.2.1)
 
 /-- **[H.B1.h46]** The product of the two leg bounds of one chain is integrable. -/
 theorem integrable_chainPair {mu P e δ : ℝ} (hmu : 0 < mu) (hP : 0 < P) (he : -1 < e) (he0 : e ≤ 0)
     (hδ : 0 < δ) {y : LX} (hy : 2 * δ ≤ |y.1|) :
     Integrable fun x : LX => legB mu P e x * legB mu P e (x + y) := by
   have := isAddHaar_LX
-  refine ((((integrable_chainF hmu hP he hδ y).comp_add_right (y.1, 0)).add
-    ((integrable_chainF hmu hP he hδ (-y)).comp_add_right (0, y.2))).const_mul (δ ^ e)).mono' ?_
+  refine ((((integrable_chainF hmu hP he hδ y).comp_add_right (y.1, (0, y.2.2))).add
+    ((integrable_chainF hmu hP he hδ (-y)).comp_add_right (0, (y.2.1, 0)))).const_mul (δ ^ e)).mono' ?_
     (ae_of_all _ fun x => ?_)
   · have hm : Measurable (legB mu P e) :=
       ((measurable_smallPlus P e).comp measurable_fst).mul (measurable_legW mu)
@@ -198,8 +207,8 @@ theorem tendsto_integral_chainPair {mu P e δ : ℝ} (hmu : 0 < mu) (hP : 0 < P)
   refine squeeze_zero' (Eventually.of_forall fun Q => integral_nonneg fun x =>
     mul_nonneg (legB_nonneg _ _ _ _) (legB_nonneg _ _ _ _)) ?_ h
   filter_upwards [hy] with Q hQ
-  have i1 := (integrable_chainF (e := e) hmu hP he hδ (y Q)).comp_add_right ((y Q).1, 0)
-  have i2 := (integrable_chainF (e := e) hmu hP he hδ (-y Q)).comp_add_right (0, (y Q).2)
+  have i1 := (integrable_chainF (e := e) hmu hP he hδ (y Q)).comp_add_right ((y Q).1, (0, (y Q).2.2))
+  have i2 := (integrable_chainF (e := e) hmu hP he hδ (-y Q)).comp_add_right (0, ((y Q).2.1, 0))
   refine (integral_mono (integrable_chainPair hmu hP he he0 hδ hQ) ((i1.add i2).const_mul _)
     fun x => legB_mul_le hmu he0 hδ hQ x).trans (le_of_eq ?_)
   rw [integral_const_mul]
@@ -209,10 +218,10 @@ theorem tendsto_integral_chainPair {mu P e δ : ℝ} (hmu : 0 < mu) (hP : 0 < P)
 
 variable {nf : ℕ}
 
-/-- **[H.B1.h47]** The bound in the clause `decay` of [H3] at a fixed exponent `η`. -/
+/-- **[H.B1.h47]** The uniform bound of [H3.d11] at the power `3/2` and a fixed exponent `η`. -/
 def DecayAt (T : TargetSubgraph nf) (η : ℝ) : Prop :=
-  ∀ legs spins colors, ∀ N : ℝ, ∃ C : ℝ, ∀ ks, (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
-    ‖T.amp legs ks spins colors‖ ≤ C * T.decayWeight N ks
+  ∀ legs spins colors, ∃ C : ℝ, ∀ ks, (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
+    ‖T.amp legs ks spins colors‖ ≤ C * T.decayWeight (3 / 2) ks
 
 /-- **[H.B1.h47] H3 bound of the target amplitude by leg bounds**, off `kⱼ⁺ = 0`. -/
 theorem norm_amp_le_prod {T : TargetSubgraph nf} (hT : T.CollinearScaling) {η : ℝ} (hdec : DecayAt T η)
@@ -221,7 +230,7 @@ theorem norm_amp_le_prod {T : TargetSubgraph nf} (hT : T.CollinearScaling) {η :
     ∃ C, 0 ≤ C ∧ ∀ ks, (∀ j, (ks j).plus ≠ 0) →
       ‖T.amp legs ks spins colors‖ ≤ C * ∏ j, legB T.m T.Pplus (η - 1) (lcX (ks j)) := by
   have hP := T.Pplus_pos
-  obtain ⟨C, hC⟩ := hdec legs spins colors 4
+  obtain ⟨C, hC⟩ := hdec legs spins colors
   refine ⟨|C| * (T.Pplus ^ (1 - η)) ^ legs.length, by positivity, fun ks hk => ?_⟩
   by_cases h0 : T.amp legs ks spins colors = 0
   · rw [h0, norm_zero]
@@ -229,7 +238,7 @@ theorem norm_amp_le_prod {T : TargetSubgraph nf} (hT : T.CollinearScaling) {η :
   have hls := hT.leg_support _ _ _ _ h0
   have hA : 0 < ∏ j, |(ks j).plus / T.Pplus| ^ (1 - η) :=
     Finset.prod_pos fun j _ => Real.rpow_pos_of_pos (abs_pos.2 (div_ne_zero (hk j) hP.ne')) _
-  have hD : T.decayWeight 4 ks = ∏ j, legW T.m (lcX (ks j)) :=
+  have hD : T.decayWeight (3 / 2) ks = ∏ j, legW T.m (lcX (ks j)) :=
     Finset.prod_congr rfl fun j _ => legW_lc T.m (ks j)
   have hQ : (∏ j, legW T.m (lcX (ks j))) / ∏ j, |(ks j).plus / T.Pplus| ^ (1 - η) =
       (T.Pplus ^ (1 - η)) ^ legs.length * ∏ j, legB T.m T.Pplus (η - 1) (lcX (ks j)) := by
@@ -525,7 +534,10 @@ theorem tendsto_integral_preIntegrandD_tree {th : QCDTheory} (ct : CounterTerms 
     (R : MomentumRouting (catEarsFGCut1 f g)) (i : StructFn) {x : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1) (μr : ℝ) :
     Tendsto (fun Q => ∫ ℓ : LoopMomenta (catEarsFGCut1 f g), ∫ m : Fin (catEarsFGCut1 f g).g.loops → ℝ,
       preIntegrandD (Term.base (disKin th ct T i x Q μr) R) ⟨0, freeAll ℓ m, 0, true⟩ 0 4) atTop (𝓝 0) := by
-  obtain ⟨η, hη0, hη1, hdec⟩ := hT.decay
+  obtain ⟨η, N₀, hη0, hη1, hN₀, hdec'⟩ := hT.decayMargin.uniform
+  have hdec : DecayAt T η := fun legs spins colors =>
+    let ⟨C, _, hC⟩ := hdec' legs spins colors (3 / 2) hN₀.le
+    ⟨C, hC⟩
   have hP := T.Pplus_pos
   have hmu := T.m_pos
   have he : -1 < η - 1 := by linarith

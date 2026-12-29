@@ -1,4 +1,5 @@
 import DISFact.Assembly.PartnerIdentityLimit
+import DISFact.Regions.DecayMargin
 
 /-!
 # Integrability of the `ctCurrent` handbag values ([R.15a.3.p2j], B61 step 3 (i))
@@ -223,10 +224,10 @@ theorem exists_handbagAmp_bound (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fi
     ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧ ∀ x : Fin 3 × Fin 4 × Fin 4, ∃ C : ℝ, ∀ m : LC,
       (|m.plus / k.T.Pplus| ^ (1 - η)) ^ 2 * ‖handbagAmp k f m m x‖ ≤
         C * ((1 + (|LC.dot m m| + ‖m.perp‖ ^ 2) / k.T.m ^ 2) ^ (-(3 / 2 : ℝ))) ^ 2 := by
-  obtain ⟨η, h0, h1, hdec⟩ := hT.decay
+  obtain ⟨η, N₀, h0, h1, h2, hdec⟩ := hT.decayMargin.uniform
   refine ⟨η, h0, h1, fun x => ?_⟩
-  obtain ⟨C, hC⟩ := hdec (hbLegs f)
-    (Fin.cons x.2.1 (Fin.cons x.2.2 finZeroElim)) (Fin.cons x.1 (Fin.cons x.1 finZeroElim)) (3 / 2)
+  obtain ⟨C, -, hC⟩ := hdec (hbLegs f)
+    (Fin.cons x.2.1 (Fin.cons x.2.2 finZeroElim)) (Fin.cons x.1 (Fin.cons x.1 finZeroElim)) (3 / 2) h2.le
   refine ⟨C, fun m => ?_⟩
   have h := hC ![m, m]
   simp only [TargetSubgraph.decayWeight, handbag_ks_apply, Finset.prod_const, Finset.card_univ,
@@ -527,9 +528,9 @@ theorem integrable_target_handbag_cut (k : Kin nf) (hT : k.T.CollinearScaling)
         continuousAt_const.eventually_lt continuousAt_fst hpos
       filter_upwards [h1, h2, h3] with p hp1 hp2 hp3
       exact interiorConserving_two_leg_handbag k.T l r _ hp2.le hp1.le (by rw [hmp]; linarith)
-  · obtain ⟨η, h0, h1, hdec⟩ := hT.decay
+  · obtain ⟨η, N₀, h0, h1, h2, hdec⟩ := hT.decayMargin.uniform
     refine ⟨η, h0, h1, fun x => ?_⟩
-    obtain ⟨C, hC⟩ := hdec legs (spins x) (colors x) (3 / 2)
+    obtain ⟨C, -, hC⟩ := hdec legs (spins x) (colors x) (3 / 2) h2.le
     refine ⟨C, fun m => ?_⟩
     have h := hC ![m, m]
     simpa only [TargetSubgraph.decayWeight, hks, Finset.prod_const, Finset.card_univ,

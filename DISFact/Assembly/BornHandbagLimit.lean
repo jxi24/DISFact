@@ -23,9 +23,9 @@ noncomputable def legAmp (T : TargetSubgraph nf) (l r : FieldKind nf)
   T.amp [(l, true), (r, false)] ![⟨y.1, y.2.1, y.2.2⟩, ⟨y.1, y.2.1, y.2.2⟩] (spins x) (colors x)
 
 /-- **[H.B1.h19]** Decay in `k⁻` and `k_T` from decay in `k²` and `k_T`, for `k⁺ ≥ A₀ > 0`. -/
-theorem weights_le_of_decay {A₀ M t m w : ℝ} (hA₀ : 0 < A₀) (hM : 0 < M) (ht : A₀ ≤ t) (hw : 0 ≤ w) :
+theorem weights_le_of_decay {A₀ M t m w : ℝ} (hA₀ : 0 < A₀) (hM : 0 < M) (ht : A₀ ≤ t) :
     1 + |m| ≤ (1 + M ^ 2 / (2 * A₀)) * (1 + (|2 * t * m - w ^ 2| + w ^ 2) / M ^ 2) ∧
-      1 + w ≤ (1 + M) * (1 + (|2 * t * m - w ^ 2| + w ^ 2) / M ^ 2) := by
+      (1 + w) ^ 2 ≤ 2 * (1 + M ^ 2) * (1 + (|2 * t * m - w ^ 2| + w ^ 2) / M ^ 2) := by
   set X := |2 * t * m - w ^ 2| + w ^ 2 with hX
   have h1 : 2 * A₀ * |m| ≤ X := by
     have h2 : |2 * t * m| ≤ X := by
@@ -43,20 +43,15 @@ theorem weights_le_of_decay {A₀ M t m w : ℝ} (hA₀ : 0 < A₀) (hM : 0 < M)
     rw [e]
     have : 0 ≤ X / M ^ 2 + M ^ 2 / (2 * A₀) := by positivity
     linarith
-  · have h4 : w ≤ M + X / M := by
-      have h5 : w * M ≤ M ^ 2 + X := by nlinarith [sq_nonneg (w - M)]
-      have h6 : w ≤ (M ^ 2 + X) / M := (le_div_iff₀ hM).2 h5
-      refine h6.trans (le_of_eq ?_)
-      field_simp
-    have e : (1 + M) * (1 + X / M ^ 2) = 1 + (M + X / M) + X / M ^ 2 := by
+  · have e : 2 * (1 + M ^ 2) * (1 + X / M ^ 2) = 2 + 2 * X + 2 * (M ^ 2 + X / M ^ 2) := by
       field_simp
       ring
     rw [e]
-    have : 0 ≤ X / M ^ 2 := by positivity
-    linarith
+    have : 0 ≤ M ^ 2 + X / M ^ 2 := by positivity
+    nlinarith [sq_nonneg (w - 1)]
 
 /-- **[H.B1.h20]** [H3] gives [H.B1.h5] for a two-leg amplitude: `leg_support`, `holder` at an interior margin, and
-`decay` at power `3`. -/
+`decay` at power `3/2` per leg, up to `k⁺ = P⁺`. -/
 theorem bornAmp_of_H3 {T : TargetSubgraph nf} (hT : T.CollinearScaling) (l r : FieldKind nf)
     (spins : ι → ∀ j : Fin 2, (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).1.spinIdx)
     (colors : ι → ∀ j : Fin 2, (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).1.colorIdx) :
@@ -92,20 +87,20 @@ theorem bornAmp_of_H3 {T : TargetSubgraph nf} (hT : T.CollinearScaling) (l r : F
     · filter_upwards [hct.eventually_lt continuousAt_const hδ2, continuousAt_const.eventually_lt hct hδ1,
         continuousAt_const.eventually_lt continuousAt_fst hpos] with y h1 h2 h3
       exact interiorConserving_two_leg_handbag T l r _ h2.le h1.le h3
-  · obtain ⟨η, -, h1, hdec⟩ := hT.decay
-    choose C hC using fun x : ι => hdec legs (spins x) (colors x) 3
+  · obtain ⟨η, N₀, -, h1, hN₀, hdec⟩ := hT.decayMargin.uniform
+    choose C hC0 hC using fun x : ι => hdec legs (spins x) (colors x) (3 / 2) hN₀.le
     have hM := T.m_pos
     set κ := (A₀ / T.Pplus) ^ (1 - η) with hκ
     have hκ0 : 0 < κ := Real.rpow_pos_of_pos (div_pos hA₀ hP) _
     set c1 := 1 + T.m ^ 2 / (2 * A₀) with hc1
-    set c2 := 1 + T.m with hc2
+    set c2 := 2 * (1 + T.m ^ 2) with hc2
     have hc10 : 0 < c1 := by positivity
     have hc20 : 0 < c2 := by positivity
-    refine ⟨(∑ x, |C x|) * ((κ ^ 2)⁻¹ * (c1 ^ 2 * c2 ^ 4)), by positivity, fun x y hy => ?_⟩
+    refine ⟨(∑ x, |C x|) * ((κ ^ 2)⁻¹ * (c1 ^ (5 / 4 : ℝ) * c2 ^ (7 / 4 : ℝ))), by positivity, fun x y hy => ?_⟩
     have h := hC x ![⟨y.1, y.2.1, y.2.2⟩, ⟨y.1, y.2.1, y.2.2⟩]
     simp only [TargetSubgraph.decayWeight, hks, Finset.prod_const, Finset.card_univ,
       Fintype.card_fin, List.length_cons, List.length_nil, legs] at h
-    obtain ⟨w1, w2⟩ := weights_le_of_decay (m := y.2.1) hA₀ hM hy (norm_nonneg y.2.2)
+    obtain ⟨w1, w2⟩ := weights_le_of_decay (m := y.2.1) (w := ‖y.2.2‖) hA₀ hM hy
     have ed : LC.dot ⟨y.1, y.2.1, y.2.2⟩ ⟨y.1, y.2.1, y.2.2⟩ = 2 * y.1 * y.2.1 - ‖y.2.2‖ ^ 2 := by
       rw [LC.dot, real_inner_self_eq_norm_sq]; ring
     simp only [ed] at h
@@ -114,24 +109,30 @@ theorem bornAmp_of_H3 {T : TargetSubgraph nf} (hT : T.CollinearScaling) (l r : F
     have hκ1 : κ ≤ |y.1 / T.Pplus| ^ (1 - η) := by
       refine Real.rpow_le_rpow (div_pos hA₀ hP).le ?_ (by linarith)
       exact (div_le_div_of_nonneg_right hy hP.le).trans (le_abs_self _)
-    have eb : (b ^ (-(3 : ℝ))) ^ (0 + 1 + 1) = (b ^ 6)⁻¹ := by
-      rw [Real.rpow_neg hb0.le, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, inv_pow, ← pow_mul]
+    have eb : (b ^ (-(3 / 2 : ℝ))) ^ (0 + 1 + 1) = b ^ (-(5 / 4) : ℝ) * b ^ (-(7 / 4) : ℝ) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hb0.le, ← Real.rpow_add hb0]
+      norm_num
     rw [eb] at h
     have hCx : C x ≤ ∑ x, |C x| :=
       (le_abs_self _).trans (Finset.single_le_sum (f := fun x => |C x|) (fun _ _ => abs_nonneg _) (Finset.mem_univ x))
     have hS0 : 0 ≤ ∑ x, |C x| := Finset.sum_nonneg fun _ _ => abs_nonneg _
-    have h2 : κ ^ 2 * ‖legAmp T l r spins colors x y‖ ≤ (∑ x, |C x|) * (b ^ 6)⁻¹ :=
+    have h2 : κ ^ 2 * ‖legAmp T l r spins colors x y‖ ≤ (∑ x, |C x|) * (b ^ (-(5 / 4) : ℝ) * b ^ (-(7 / 4) : ℝ)) :=
       ((mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hκ0.le hκ1 2) (norm_nonneg _)).trans h).trans
         (mul_le_mul_of_nonneg_right hCx (by positivity))
-    have h3 : (1 + |y.2.1|) ^ 2 * (1 + ‖y.2.2‖) ^ 4 ≤ (c1 ^ 2 * c2 ^ 4) * b ^ 6 := by
-      refine (mul_le_mul (pow_le_pow_left₀ (by positivity) w1 2) (pow_le_pow_left₀ (by positivity) w2 4)
-        (by positivity) (by positivity)).trans (le_of_eq (by ring))
-    have h4 : (b ^ 6)⁻¹ ≤ (c1 ^ 2 * c2 ^ 4) * (((1 + |y.2.1|) ^ 2)⁻¹ * ((1 + ‖y.2.2‖) ^ 4)⁻¹) := by
-      rw [← mul_inv, ← div_eq_mul_inv, le_div_iff₀ (by positivity), inv_mul_le_iff₀ (by positivity)]
-      linarith
+    have h3 : b ^ (-(5 / 4) : ℝ) ≤ c1 ^ (5 / 4 : ℝ) * (1 + |y.2.1|) ^ (-(5 / 4) : ℝ) := by
+      have a := Real.rpow_le_rpow_of_nonpos (by positivity) w1 (by norm_num : (-(5 / 4) : ℝ) ≤ 0)
+      rw [Real.mul_rpow hc10.le hb0.le, Real.rpow_neg hc10.le, inv_mul_le_iff₀ (by positivity)] at a
+      exact a
+    have h5 : b ^ (-(7 / 4) : ℝ) ≤ c2 ^ (7 / 4 : ℝ) * (1 + ‖y.2.2‖) ^ (-(7 / 2) : ℝ) := by
+      have a := Real.rpow_le_rpow_of_nonpos (by positivity) w2 (by norm_num : (-(7 / 4) : ℝ) ≤ 0)
+      rw [Real.mul_rpow hc20.le hb0.le, Real.rpow_neg hc20.le, inv_mul_le_iff₀ (by positivity),
+        ← Real.rpow_natCast, ← Real.rpow_mul (by positivity)] at a
+      exact a.trans_eq (by norm_num)
+    have h4 : b ^ (-(5 / 4) : ℝ) * b ^ (-(7 / 4) : ℝ) ≤ (c1 ^ (5 / 4 : ℝ) * c2 ^ (7 / 4 : ℝ)) * ((1 + |y.2.1|) ^ (-(5 / 4) : ℝ) * (1 + ‖y.2.2‖) ^ (-(7 / 2) : ℝ)) :=
+      (mul_le_mul h3 h5 (by positivity) (by positivity)).trans_eq (by ring)
     calc ‖legAmp T l r spins colors x y‖ = (κ ^ 2)⁻¹ * (κ ^ 2 * ‖legAmp T l r spins colors x y‖) := by
           field_simp
-      _ ≤ (κ ^ 2)⁻¹ * ((∑ x, |C x|) * ((c1 ^ 2 * c2 ^ 4) * (((1 + |y.2.1|) ^ 2)⁻¹ * ((1 + ‖y.2.2‖) ^ 4)⁻¹))) :=
+      _ ≤ (κ ^ 2)⁻¹ * ((∑ x, |C x|) * ((c1 ^ (5 / 4 : ℝ) * c2 ^ (7 / 4 : ℝ)) * ((1 + |y.2.1|) ^ (-(5 / 4) : ℝ) * (1 + ‖y.2.2‖) ^ (-(7 / 2) : ℝ)))) :=
           mul_le_mul_of_nonneg_left (h2.trans (mul_le_mul_of_nonneg_left h4 hS0)) (by positivity)
       _ = _ := by ring
 

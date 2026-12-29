@@ -47,10 +47,11 @@ theorem evalD_ladder_top_eq_pdfLadder {th : QCDTheory} (ct : CounterTerms th.nf)
         pdfGraphValue th radialDimReg ct T (ladderParton f anti) (pdfLadder f anti) x μ ε) := by
   have h := evalD_ladder_top_of_integral ct T f anti H₀ i x μ Q
     (C := (i.weight x : ℂ) * ((th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1)))
-    fun R k j R₂ w s a b c h₁ h₂ hc hcs => ⟨1, one_pos, fun z hz hre => by
+    fun R k j R₂ w s a b c h₁ h₂ hc hcs => ⟨min 1 (hT.topPower - 3), lt_min one_pos (sub_pos.2 hT.three_lt_topPower),
+        fun z hz hre => by
       filter_upwards [self_mem_nhdsWithin] with η hη
       exact topValue_eq_pdfValue (GE.disKin th ct T i x Q μ) (pdfKin th ct T (ladderParton f anti) x μ) rfl rfl rfl
-        hT x.2.1 hQ h₁ h₂ hc hcs hη hre (by simpa using hz)⟩
+        hT x.2.1 hQ h₁ h₂ hc hcs hη hre ((mem_ball_zero_iff.1 hz).trans_le (min_le_left _ _)) ((mem_ball_zero_iff.1 hz).trans_le (min_le_right _ _))⟩
   filter_upwards [h] with ε hε
   exact hε.trans (mul_assoc _ _ _)
 

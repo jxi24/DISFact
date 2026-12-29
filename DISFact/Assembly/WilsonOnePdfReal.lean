@@ -25,11 +25,11 @@ noncomputable def densA (A : Bool) (T : TargetSubgraph nf) (f : Fin nf) (p : ℝ
 
 /-- **[P4.h12.a.w.h0]** It has support, continuity and decay from [H3], and vanishes at timelike momentum. -/
 theorem ladderAmp_densA {T : TargetSubgraph nf} (hT : T.CollinearScaling) (A : Bool) (f : Fin nf) {X : ℝ} (hX : 0 < X) :
-    LadderAmp X T.Pplus (densA A T f) ∧ ∀ p, X < p → ∀ y, densA A T f p y ≠ 0 → 2 * p * y.1 ≤ ‖y.2‖ ^ 2 := by
+    LadderAmp hT.topPower X T.Pplus (densA A T f) ∧ ∀ p, X < p → ∀ y, densA A T f p y ≠ 0 → 2 * p * y.1 ≤ ‖y.2‖ ^ 2 := by
   cases A
   · exact ladderAmp_densW hT f hX
   constructor
-  · have h := LadderAmp.sum (Finset.univ : Finset (Fin 3 × Fin 4 × Fin 4)) (X := X) (P := T.Pplus)
+  · have h := LadderAmp.sum (Finset.univ : Finset (Fin 3 × Fin 4 × Fin 4)) (X := X) (P := T.Pplus) hT.three_lt_topPower
       (fun c => ((1 / 2 : ℂ) • gammaPlus) c.2.1 c.2.2) fun c _ =>
         ladderAmp_of_H3 hT hX (.antiquark f) (.quark f) (Fin.cons c.2.1 (Fin.cons c.2.2 finZeroElim))
           (Fin.cons c.1 (Fin.cons c.1 finZeroElim))
@@ -421,9 +421,9 @@ theorem wInt_eq (K : Kin nf) {ξ : ℝ} (hK : K.pdf = some (ladderParton f A, ξ
   ring
 
 /-- **[P4.h12.a.w.v6]** A weight times a constant is a weight. -/
-theorem ladderAmp_mul_const {X P : ℝ} {B : ℝ → LF.Momentum → ℂ} (hB : LadderAmp X P B) (c : ℂ) :
-    LadderAmp X P fun p y => B p y * c := by
-  have h := LadderAmp.sum (Finset.univ : Finset Unit) (X := X) (P := P) (fun _ => c) (B := fun _ => B) fun _ _ => hB
+theorem ladderAmp_mul_const {σ₀ X P : ℝ} {B : ℝ → LF.Momentum → ℂ} (hB : LadderAmp σ₀ X P B) (c : ℂ) :
+    LadderAmp σ₀ X P fun p y => B p y * c := by
+  have h := LadderAmp.sum (Finset.univ : Finset Unit) (X := X) (P := P) hB.three_lt (fun _ => c) (B := fun _ => B) fun _ _ => hB
   simpa using h
 
 /-- **[P4.h12.a.w.v7] The outer integral**, for `Re ε < 0`: Lemma E and Fubini. -/

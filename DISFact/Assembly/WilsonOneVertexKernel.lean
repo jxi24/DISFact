@@ -481,7 +481,7 @@ theorem legAmp_densW {nf : ℕ} {T : TargetSubgraph nf} (hT : T.CollinearScaling
   refine ⟨⟨?_, fun N => ?_⟩, h2 X hh⟩
   · exact h1.cont.comp_continuous (f := fun k : LF.Momentum => ((k, X) : LF.Momentum × ℝ)) (by fun_prop)
       fun k => ⟨mem_univ _, hh, hP⟩
-  · obtain ⟨C, hC0, hC⟩ := h1.decay N
-    exact ⟨C, hC0, hC X hh⟩
+  · obtain ⟨C, hC0, hC⟩ := h1.decay X hP N
+    exact ⟨C, hC0, hC X hh le_rfl⟩
 
 end DISFact.WilsonOne

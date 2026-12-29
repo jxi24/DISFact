@@ -31,7 +31,7 @@ noncomputable def bornPull (a : ι → ℝ × ℝ × TPlane → ℂ) (φ : ι �
     φ x (cvec ⟨‖z.2‖ ^ 2 / (2 * (z.1 + s)), z.1 + s, z.2⟩) else 0
 
 /-- **[H.B1.h5]** What is used of the target amplitude: support, continuity for `0 < k⁺ < P`, and decay in `k⁻` and
-`k_T` uniformly for `k⁺` bounded below. -/
+`k_T` uniformly for `k⁺` bounded below, up to `k⁺ = P` (total power `5/4 + 7/4 = 3`). -/
 structure BornAmp (P : ℝ) (a : ι → ℝ × ℝ × TPlane → ℂ) : Prop where
   /-- support -/
   supp : ∀ x y, a x y ≠ 0 → |y.1| ≤ P
@@ -39,7 +39,7 @@ structure BornAmp (P : ℝ) (a : ι → ℝ × ℝ × TPlane → ℂ) : Prop whe
   cont : ∀ x y, 0 < y.1 → y.1 < P → ContinuousAt (a x) y
   /-- decay away from `k⁺ = 0` -/
   bound : ∀ A₀ : ℝ, 0 < A₀ → ∃ C : ℝ, 0 ≤ C ∧ ∀ x y, A₀ ≤ y.1 →
-    ‖a x y‖ ≤ C * (((1 + |y.2.1|) ^ 2)⁻¹ * ((1 + ‖y.2.2‖) ^ 4)⁻¹)
+    ‖a x y‖ ≤ C * ((1 + |y.2.1|) ^ (-(5 / 4) : ℝ) * (1 + ‖y.2.2‖) ^ (-(7 / 2) : ℝ))
 
 /-- **[H.B1.h6]** Change of variables `p⁺ = k_T²/(2(k⁻ + s))` at fixed `k_T ≠ 0`. -/
 theorem integral_bornCutFun_slice (a : ι → ℝ × ℝ × TPlane → ℂ) (φ : ι → (Fin 4 → ℂ) →L[ℂ] ℂ) (A s : ℝ)
@@ -126,12 +126,12 @@ the decay weights times `1 + (P + ‖k_T‖)/u`. -/
 theorem exists_bornPull_bound (ha : BornAmp P a) (hP0 : 0 < P) {A₀ : ℝ} (hA₀ : 0 < A₀) (B : ℝ) (hB : 0 ≤ B) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (φ : ι → (Fin 4 → ℂ) →L[ℂ] ℂ), (∀ x, ‖φ x‖ ≤ B) → ∀ A s z, A₀ ≤ A → 0 < z.1 + s →
       (bornPull a φ A s z ≠ 0 → ‖z.2‖ ^ 2 ≤ 2 * P * (z.1 + s)) ∧
-      ‖bornPull a φ A s z‖ ≤ K * (((1 + |z.1|) ^ 2)⁻¹ * ((1 + ‖z.2‖) ^ 4)⁻¹) * (1 + (P + ‖z.2‖) / (z.1 + s)) := by
+      ‖bornPull a φ A s z‖ ≤ K * ((1 + |z.1|) ^ (-(5 / 4) : ℝ) * (1 + ‖z.2‖) ^ (-(7 / 2) : ℝ)) * (1 + (P + ‖z.2‖) / (z.1 + s)) := by
   obtain ⟨C, hC0, hC⟩ := ha.bound A₀ hA₀
   refine ⟨Real.pi * (Fintype.card ι * (C * B)), by positivity, fun φ hφ A s z hA hu => ?_⟩
   set u := z.1 + s with hudef
   set p := ‖z.2‖ ^ 2 / (2 * u) with hpdef
-  set W := ((1 + |z.1|) ^ 2)⁻¹ * ((1 + ‖z.2‖) ^ 4)⁻¹ with hW
+  set W := (1 + |z.1|) ^ (-(5 / 4) : ℝ) * (1 + ‖z.2‖) ^ (-(7 / 2) : ℝ) with hW
   have hW0 : 0 ≤ W := by positivity
   have hp0 : 0 ≤ p := by positivity
   have hsupp : ∀ x, a x (p + A, z.1, z.2) ≠ 0 → p ≤ P := fun x hx => by
@@ -174,14 +174,14 @@ theorem exists_bornPull_bound (ha : BornAmp P a) (hP0 : 0 < P) {A₀ : ℝ} (hA�
       positivity
 
 /-- **[H.B1.h11]** Dominating function for `u ≥ 1`. -/
-noncomputable def bornDom (z : ℝ × TPlane) : ℝ := (1 + ‖z.1‖) ^ (-2 : ℝ) * (1 + ‖z.2‖) ^ (-3 : ℝ)
+noncomputable def bornDom (z : ℝ × TPlane) : ℝ := (1 + ‖z.1‖) ^ (-(5 / 4) : ℝ) * (1 + ‖z.2‖) ^ (-(5 / 2) : ℝ)
 
 /-- **[H.B1.h11a]** [H.B1.h11] is integrable. -/
 theorem integrable_bornDom : Integrable bornDom := by
   rw [Measure.volume_eq_prod]
   refine Integrable.mul_prod (integrable_one_add_norm ?_) (integrable_one_add_norm ?_)
-  · norm_num
-  · norm_num
+  · rw [Module.finrank_self]; norm_num
+  · rw [finrank_euclideanSpace_fin]; norm_num
 
 /-- **[H.B1.h12]** Dominating function for `u < 1`: `1/u` on `k_T² ≤ 2Pu`. -/
 noncomputable def bornEdge (P : ℝ) (z : ℝ × TPlane) : ℝ :=
@@ -246,11 +246,11 @@ theorem integrable_bornEdge (hP : 0 < P) : Integrable (bornEdge P) := by
     rw [e, integrable_indicator_iff measurableSet_Ioo]
     exact integrableOn_const (by simp)
 
-/-- **[H.B1.h13]** The two bounds: [H.B1.h11] for `u ≥ 1`, and `s⁻²` times the shifted [H.B1.h12] for `u < 1`. -/
+/-- **[H.B1.h13]** The two bounds: [H.B1.h11] for `u ≥ 1`, and `s^{−5/4}` times the shifted [H.B1.h12] for `u < 1`. -/
 theorem exists_bornPull_dom (ha : BornAmp P a) (hP : 0 < P) {A₀ : ℝ} (hA₀ : 0 < A₀) (B : ℝ) (hB : 0 ≤ B) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (φ : ι → (Fin 4 → ℂ) →L[ℂ] ℂ), (∀ x, ‖φ x‖ ≤ B) → ∀ A s z, A₀ ≤ A → 1 ≤ s →
       (1 ≤ z.1 + s → ‖bornPull a φ A s z‖ ≤ K * bornDom z) ∧
-      (z.1 + s < 1 → ‖bornPull a φ A s z‖ ≤ K * (s ^ 2)⁻¹ * bornEdge P (z.1 + s, z.2)) := by
+      (z.1 + s < 1 → ‖bornPull a φ A s z‖ ≤ K * s ^ (-(5 / 4) : ℝ) * bornEdge P (z.1 + s, z.2)) := by
   obtain ⟨K, hK0, hK⟩ := exists_bornPull_bound ha hP hA₀ B hB
   refine ⟨K * (P + 2), by positivity, fun φ hφ A s z hA hs => ⟨fun hu => ?_, fun hu => ?_⟩⟩
   · obtain ⟨-, h⟩ := hK φ hφ A s z hA (by linarith)
@@ -259,15 +259,14 @@ theorem exists_bornPull_dom (ha : BornAmp P a) (hP : 0 < P) {A₀ : ℝ} (hA₀ 
     have h1 : 1 + (P + ‖z.2‖) / (z.1 + s) ≤ (P + 2) * (1 + ‖z.2‖) := by
       have : (P + ‖z.2‖) / (z.1 + s) ≤ P + ‖z.2‖ := div_le_self (by positivity) hu
       nlinarith
-    have e : bornDom z = ((1 + |z.1|) ^ 2)⁻¹ * ((1 + ‖z.2‖) ^ 3)⁻¹ := by
-      rw [bornDom, Real.rpow_neg (by positivity), Real.rpow_neg (by positivity), Real.norm_eq_abs]
-      norm_cast
-    calc _ ≤ K * (((1 + |z.1|) ^ 2)⁻¹ * ((1 + ‖z.2‖) ^ 4)⁻¹) * ((P + 2) * (1 + ‖z.2‖)) :=
+    have e : (1 + ‖z.2‖) ^ (-(5 / 2) : ℝ) = (1 + ‖z.2‖) ^ (-(7 / 2) : ℝ) * (1 + ‖z.2‖) := by
+      rw [← Real.rpow_add_one (by positivity)]
+      norm_num
+    calc _ ≤ K * ((1 + |z.1|) ^ (-(5 / 4) : ℝ) * (1 + ‖z.2‖) ^ (-(7 / 2) : ℝ)) * ((P + 2) * (1 + ‖z.2‖)) :=
           mul_le_mul_of_nonneg_left h1 (by positivity)
       _ = _ := by
-          rw [e]
-          have : 1 + ‖z.2‖ ≠ 0 := by positivity
-          field_simp
+          rw [bornDom, e, Real.norm_eq_abs]
+          ring
   · by_cases hne : bornPull a φ A s z = 0
     · rw [hne, norm_zero]
       exact mul_nonneg (by positivity) (bornEdge_nonneg P _)
@@ -280,24 +279,24 @@ theorem exists_bornPull_dom (ha : BornAmp P a) (hP : 0 < P) {A₀ : ℝ} (hA₀ 
     rw [bornEdge, Set.indicator_of_mem hmem]
     refine h.trans ?_
     have hv := norm_nonneg z.2
-    have h2 : ((1 + |z.1|) ^ 2)⁻¹ ≤ (s ^ 2)⁻¹ := by
-      refine inv_anti₀ (by positivity) (pow_le_pow_left₀ (by linarith) ?_ 2)
-      linarith [neg_le_abs z.1]
-    have h3 : ((1 + ‖z.2‖) ^ 4)⁻¹ * (1 + (P + ‖z.2‖) / (z.1 + s)) ≤ (P + 2) * (z.1 + s)⁻¹ := by
+    have hs0 : 0 < s := by linarith
+    have h2 : (1 + |z.1|) ^ (-(5 / 4) : ℝ) ≤ s ^ (-(5 / 4) : ℝ) :=
+      Real.rpow_le_rpow_of_nonpos hs0 (by linarith [neg_le_abs z.1]) (by norm_num)
+    have h3 : (1 + ‖z.2‖) ^ (-(7 / 2) : ℝ) * (1 + (P + ‖z.2‖) / (z.1 + s)) ≤ (P + 2) * (z.1 + s)⁻¹ := by
       have h4 : 1 + (P + ‖z.2‖) / (z.1 + s) ≤ (P + 2) * (1 + ‖z.2‖) * (z.1 + s)⁻¹ := by
         have h5 : 1 ≤ (z.1 + s)⁻¹ := (one_le_inv₀ hu0).2 hu.le
         rw [div_eq_mul_inv]
         nlinarith [mul_nonneg hP.le hv]
-      have h6 : ((1 + ‖z.2‖) ^ 4)⁻¹ * (1 + ‖z.2‖) ≤ 1 := by
-        rw [inv_mul_le_iff₀ (by positivity), mul_one]
-        exact le_self_pow₀ (by linarith) (by norm_num)
-      calc _ ≤ ((1 + ‖z.2‖) ^ 4)⁻¹ * ((P + 2) * (1 + ‖z.2‖) * (z.1 + s)⁻¹) :=
+      have h6 : (1 + ‖z.2‖) ^ (-(7 / 2) : ℝ) * (1 + ‖z.2‖) ≤ 1 := by
+        rw [← Real.rpow_add_one (by positivity)]
+        exact Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (by norm_num)
+      calc _ ≤ (1 + ‖z.2‖) ^ (-(7 / 2) : ℝ) * ((P + 2) * (1 + ‖z.2‖) * (z.1 + s)⁻¹) :=
             mul_le_mul_of_nonneg_left h4 (by positivity)
-        _ = (((1 + ‖z.2‖) ^ 4)⁻¹ * (1 + ‖z.2‖)) * ((P + 2) * (z.1 + s)⁻¹) := by ring
+        _ = ((1 + ‖z.2‖) ^ (-(7 / 2) : ℝ) * (1 + ‖z.2‖)) * ((P + 2) * (z.1 + s)⁻¹) := by ring
         _ ≤ 1 * ((P + 2) * (z.1 + s)⁻¹) := mul_le_mul_of_nonneg_right h6 (by positivity)
         _ = _ := one_mul _
-    calc _ = K * ((1 + |z.1|) ^ 2)⁻¹ * (((1 + ‖z.2‖) ^ 4)⁻¹ * (1 + (P + ‖z.2‖) / (z.1 + s))) := by ring
-      _ ≤ K * (s ^ 2)⁻¹ * ((P + 2) * (z.1 + s)⁻¹) :=
+    calc _ = K * (1 + |z.1|) ^ (-(5 / 4) : ℝ) * ((1 + ‖z.2‖) ^ (-(7 / 2) : ℝ) * (1 + (P + ‖z.2‖) / (z.1 + s))) := by ring
+      _ ≤ K * s ^ (-(5 / 4) : ℝ) * ((P + 2) * (z.1 + s)⁻¹) :=
           mul_le_mul (mul_le_mul_of_nonneg_left h2 hK0) h3 (by positivity) (by positivity)
       _ = _ := by ring
 
@@ -447,11 +446,11 @@ theorem tendsto_integral_bornCutFun (ha : BornAmp P a) (hP : 0 < P) {φ : ℝ �
     · rw [Set.indicator_of_notMem (show z ∉ {z : ℝ × TPlane | 1 ≤ z.1 + s Q} from hz), norm_zero]
       exact mul_nonneg hK0 (by unfold bornDom; positivity)
   have hedge : ∀ᶠ Q in atTop, ∀ z, ‖{z : ℝ × TPlane | 1 ≤ z.1 + s Q}ᶜ.indicator (bornPull a (φ Q) (A Q) (s Q)) z‖ ≤
-      K * (s Q ^ 2)⁻¹ * bornEdge P (z.1 + s Q, z.2) := by
+      K * s Q ^ (-(5 / 4) : ℝ) * bornEdge P (z.1 + s Q, z.2) := by
     filter_upwards [hgood] with Q hQ z
     by_cases hz : 1 ≤ z.1 + s Q
     · rw [Set.indicator_of_notMem (show z ∉ {z : ℝ × TPlane | 1 ≤ z.1 + s Q}ᶜ from fun h => h hz), norm_zero]
-      exact mul_nonneg (by positivity) (bornEdge_nonneg P _)
+      exact mul_nonneg (mul_nonneg hK0 (Real.rpow_nonneg (by linarith [hQ.2.2.2]) _)) (bornEdge_nonneg P _)
     · rw [Set.indicator_of_mem (show z ∈ {z : ℝ × TPlane | 1 ≤ z.1 + s Q}ᶜ from hz)]
       exact (hK _ hQ.1 _ _ z hQ.2.1 hQ.2.2.2).2 (not_le.1 hz)
   have hptw : ∀ z, Tendsto (fun Q => {z : ℝ × TPlane | 1 ≤ z.1 + s Q}.indicator (bornPull a (φ Q) (A Q) (s Q)) z) atTop
@@ -463,9 +462,9 @@ theorem tendsto_integral_bornCutFun (ha : BornAmp P a) (hP : 0 < P) {φ : ℝ �
     (hmeas.mono fun Q h => h.indicator (hS (s Q))) (hdom.mono fun Q h => ae_of_all _ h) hDi (ae_of_all _ hptw)
   have hrest : Tendsto (fun Q => ∫ z, {z : ℝ × TPlane | 1 ≤ z.1 + s Q}ᶜ.indicator (bornPull a (φ Q) (A Q) (s Q)) z)
       atTop (𝓝 0) := by
-    have hl : Tendsto (fun Q => K * (s Q ^ 2)⁻¹ * ∫ z, bornEdge P z) atTop (𝓝 0) := by
-      have h2 : Tendsto (fun Q => (s Q ^ 2)⁻¹) atTop (𝓝 0) :=
-        tendsto_inv_atTop_zero.comp ((tendsto_pow_atTop two_ne_zero).comp hs)
+    have hl : Tendsto (fun Q => K * s Q ^ (-(5 / 4) : ℝ) * ∫ z, bornEdge P z) atTop (𝓝 0) := by
+      have h2 : Tendsto (fun Q => s Q ^ (-(5 / 4) : ℝ)) atTop (𝓝 0) :=
+        (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 5 / 4)).comp hs
       simpa using (h2.const_mul K).mul_const (∫ z, bornEdge P z)
     refine squeeze_zero_norm' ?_ hl
     filter_upwards [hedge] with Q hQ

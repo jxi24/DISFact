@@ -46,7 +46,8 @@ theorem topValue_eq_pdfValue (K K' : Kin nf) (hK : K.pdf = none) {ξ : ℝ}
     (hQ : K.Q ≠ 0) {R : MomentumRouting (ladderRep f anti)} {k j : Fin (ladderRep f anti).g.loops}
     (h : LadderRoute R k j) {R₂ : MomentumRouting (pdfLit f anti)} {w s : Fin (pdfLit f anti).g.loops} {a b : ℤ}
     (h₂ : PdfRoute R₂ w s a b) {c : Fin (pdfLit f anti).g.loops → ℤ} (hc : c w = 1 ∨ c w = -1)
-    (hcs : c s = -(a * b) * c w) {η : ℝ} (hη : 0 < η) {ε : ℂ} (hre : ε.re < 0) (hε1 : ‖ε‖ < 1) :
+    (hcs : c s = -(a * b) * c w) {η : ℝ} (hη : 0 < η) {ε : ℂ} (hre : ε.re < 0) (hε1 : ‖ε‖ < 1)
+    (hεσ : ‖ε‖ < hT.topPower - 3) :
     topValue K R k j η ε = ((K.i.weight K.x : ℂ) * ((K.charge f : ℂ) ^ 2 * (if K.i = .F1 then 1 / 2 else 1))) *
       pdfValue radialDimReg K' (K.x * K.T.Pplus) R₂ w a b c η ε := by
   have hP := K.T.Pplus_pos
@@ -102,7 +103,7 @@ theorem topValue_eq_pdfValue (K K' : Kin nf) (hK : K.pdf = none) {ξ : ℝ}
   rw [e1]
   refine congrArg (C * ·) ?_
   refine (integral_ladKer_exchange hX hη (ladderAmp_ladWt hT hX u _ _) (ladderAmp_ladWt hT hX u _ _)
-    (fun _ => ladderAmp_ladWt hT hX u _ _) hre hε1).trans ?_
+    (fun _ => ladderAmp_ladWt hT hX u _ _) hre hε1 hεσ).trans ?_
   unfold pdfValue
   refine integral_congr_ae (Filter.Eventually.of_forall fun P => ?_)
   refine congrArg (fun F : DRIntegrand 2 => splitDR 2 F (2 - 2 * ε)) (funext fun v => funext fun ρ => ?_)

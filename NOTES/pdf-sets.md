@@ -1,5 +1,7 @@
 # Do CT18, NNPDF and MMHT/MSHT satisfy what the one-loop DIS theorem needs?
 
+**Update 2026-12-29:** H3 `decay` was changed after this check (#374, `NOTES/questions/Q-H3-LARGEX.md`): it now allows a stable proton with a tree PDF `(1−ξ)^b`, `b > 2` [P]. The text below describes the clause before the change.
+
 Tags: **[L]** proved in Lean, **[P]** paper argument, **[N]** numerical (`scripts/pdf_sets_check.py`), **[Pub]** published formula.
 Paths are under `DISFact/`. FR = `Graphs/FeynmanRules.lean`. All members of each set were used, at Q0, 2, 10 and 100 GeV.
 

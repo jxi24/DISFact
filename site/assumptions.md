@@ -35,7 +35,7 @@ and the counterterms of the current and of the quark field agree (\(\delta_1=\de
 
 - **Support.** The plus momentum that leaves the target on the left of the cut is a fraction \(0<\xi\le1\) of \(P^+\), and no single leg carries more than \(P^+\).
 - **Momentum conservation** across the cut.
-- **Decay.** The amplitude falls faster than any power of \(|k^2|\) and \(k_T^2\) in units of \(m^2\). It may grow like \(|k^+/P^+|^{\eta-1}\) at small \(k^+\), so parton densities may rise at small \(x\).
+- **Decay.** At a fixed distance from \(\xi=1\) the amplitude falls faster than any power of \(|k^2|\) and \(k_T^2\) in units of \(m^2\). Up to \(\xi=1\) only one power, larger than \(3/2\) for each leg, is required. At small \(k^+\) it may grow like \(|k^+/P^+|^{\eta-1}\) with \(\eta>\tfrac12\), so parton densities may rise at small \(x\).
 - **Smoothness.** It is Hölder continuous inside the support, and also where gluon legs reach zero plus momentum. There it has additional bounds, needed because the Wilson line has poles at that point.
 - **Stable target.** The total momentum that leaves the target is not timelike.
 
@@ -59,5 +59,5 @@ H5 also asks that the regulated remainder converges to the four-dimensional one.
 This is not proved. What is known, on paper and by numerics:
 
 - **H5 is too strong for a general target.** One of its integrals diverges if the small spin component of \(T\) does not vanish at \(k^-=0\). The weaker assumption of `dis_factorization_oneLoop_of_graphRemainder` avoids this. In a model calculation it holds for the vertex graph with such targets ([note](gh:NOTES/generic-targets.md)).
-- **H3 is too strong at large \(x\).** For a stable proton \(k^2\to-\infty\) as \(\xi\to1\), so decay faster than any power forces the lowest-order density to vanish faster than any power of \(1-\xi\). Fitted valence densities fall roughly like \((1-x)^3\). A weaker clause has been proposed ([note](gh:NOTES/h3-decay-study.md)).
+- **H3 allows realistic behaviour at large \(x\).** For a stable proton \(k^2\to-\infty\) as \(\xi\to1\). The decay clause was weakened there, so that a lowest-order density may fall like \((1-\xi)^b\) for each \(b>2\). Fitted valence densities have \(b\approx3\) ([note](gh:NOTES/h3-decay-study.md)).
 - That a nontrivial target satisfies all hypotheses at once is stated in Lean (`oneLoop_hypotheses_nonvacuous`) and still open.

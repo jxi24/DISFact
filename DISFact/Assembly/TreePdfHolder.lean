@@ -16,9 +16,9 @@ open Filter Topology MeasureTheory Set
 variable {nf : ℕ}
 
 /-- **[P4.h14.b1]** Majorant in `(k⁻, k_T)` of the two-leg amplitude for plus fractions `≥ δ`:
-`(1 + (2δP⁺ k⁻/m²)²)⁻¹ (1 + ‖k_T/m‖²)^{−2}`. -/
+`(1 + (2δP⁺ k⁻/m²)²)^{−3/4} (1 + ‖k_T/m‖²)^{−3/2}`, of total power `3 > 2`. -/
 noncomputable def treeDom (T : TargetSubgraph nf) (δ : ℝ) (km : ℝ) (kT : EuclideanSpace ℝ (Fin 2)) : ℝ :=
-  (1 + (2 * (δ * T.Pplus) / T.m ^ 2 * km) ^ 2)⁻¹ * (1 + ‖T.m⁻¹ • kT‖ ^ 2) ^ (-(4 : ℝ) / 2)
+  (1 + (2 * (δ * T.Pplus) / T.m ^ 2 * km) ^ 2) ^ (-(3 / 2 : ℝ) / 2) * (1 + ‖T.m⁻¹ • kT‖ ^ 2) ^ (-(3 : ℝ) / 2)
 
 /-- **[P4.h14.b2]** The majorant [P4.h14.b1] is nonnegative. -/
 theorem treeDom_nonneg (T : TargetSubgraph nf) (δ km : ℝ) (kT : EuclideanSpace ℝ (Fin 2)) :
@@ -30,20 +30,24 @@ theorem integrable_treeDom (T : TargetSubgraph nf) {δ : ℝ} (hδ : 0 < δ) :
     Integrable (fun p : EuclideanSpace ℝ (Fin 2) × ℝ => treeDom T δ p.2 p.1) := by
   have hP := T.Pplus_pos
   have hm := T.m_pos
-  have h1 : Integrable fun km : ℝ => (1 + (2 * (δ * T.Pplus) / T.m ^ 2 * km) ^ 2)⁻¹ :=
-    integrable_inv_one_add_sq.comp_mul_left' (by positivity)
-  have h2 : Integrable fun kT : EuclideanSpace ℝ (Fin 2) => (1 + ‖T.m⁻¹ • kT‖ ^ 2) ^ (-(4 : ℝ) / 2) :=
+  have h0 : Integrable fun t : ℝ => (1 + t ^ 2) ^ (-(3 / 2 : ℝ) / 2) := by
+    have h := integrable_rpow_neg_one_add_norm_sq (E := ℝ) (μ := volume) (r := 3 / 2) (by simp; norm_num)
+    simpa only [Real.norm_eq_abs, sq_abs] using h
+  have h1 : Integrable fun km : ℝ => (1 + (2 * (δ * T.Pplus) / T.m ^ 2 * km) ^ 2) ^ (-(3 / 2 : ℝ) / 2) :=
+    h0.comp_mul_left' (by positivity)
+  have h2 : Integrable fun kT : EuclideanSpace ℝ (Fin 2) => (1 + ‖T.m⁻¹ • kT‖ ^ 2) ^ (-(3 : ℝ) / 2) :=
     (integrable_rpow_neg_one_add_norm_sq (by simp; norm_num)).comp_smul (inv_ne_zero hm.ne')
   refine (h2.mul_prod h1).congr (Eventually.of_forall fun p => ?_)
   simp only [treeDom]
   ring
 
-/-- **[P4.h14.b4] The [H3] weight at `N = 2`** of `![k, k]`, `k = (ξP⁺, k⁻, k_T)`, is at most the majorant
+/-- **[P4.h14.b4] The [H3] weight at `N ≥ 3/2`** of `![k, k]`, `k = (ξP⁺, k⁻, k_T)`, is at most the majorant
 [P4.h14.b1] for `ξ ≥ δ > 0`. -/
-theorem decayWeight_two_le_treeDom (T : TargetSubgraph nf) (l r : FieldKind nf) {δ ξ : ℝ} (hδ : 0 < δ)
+theorem decayWeight_le_treeDom (T : TargetSubgraph nf) (l r : FieldKind nf) {N δ ξ : ℝ} (hN : 3 / 2 ≤ N) (hδ : 0 < δ)
     (hξ : δ ≤ ξ) (km : ℝ) (kT : EuclideanSpace ℝ (Fin 2)) :
-    T.decayWeight (legs := [(l, true), (r, false)]) 2
+    T.decayWeight (legs := [(l, true), (r, false)]) N
       ![(⟨ξ * T.Pplus, km, kT⟩ : LC), ⟨ξ * T.Pplus, km, kT⟩] ≤ treeDom T δ km kT := by
+  refine (T.decayWeight_anti hN _).trans ?_
   have hP := T.Pplus_pos
   have hm := T.m_pos
   have hks : ∀ j : Fin ([(l, true), (r, false)] : List (FieldKind nf × Bool)).length,
@@ -54,14 +58,40 @@ theorem decayWeight_two_le_treeDom (T : TargetSubgraph nf) (l r : FieldKind nf) 
     simp only [LC.dot, real_inner_self_eq_norm_sq]; ring
   simp only [TargetSubgraph.decayWeight, hks, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin, List.length_cons, List.length_nil, hdot]
-  refine (CtGraphs.decay_two_le_prod (mul_pos (hδ.trans_le hξ) hP) hm.ne' km kT).trans ?_
+  set S := |2 * (ξ * T.Pplus) * km - ‖kT‖ ^ 2| + ‖kT‖ ^ 2 with hS
+  have hS1 : 2 * (δ * T.Pplus) * |km| ≤ S := by
+    have a1 : 2 * (δ * T.Pplus) * |km| ≤ 2 * (ξ * T.Pplus) * |km| := by gcongr
+    have a2 : 2 * (ξ * T.Pplus) * |km| = |2 * (ξ * T.Pplus) * km| := by
+      rw [abs_mul, abs_of_pos (by have := hδ.trans_le hξ; positivity : 0 < 2 * (ξ * T.Pplus))]
+    have a3 := abs_add_le (2 * (ξ * T.Pplus) * km - ‖kT‖ ^ 2) (‖kT‖ ^ 2)
+    rw [sub_add_cancel, abs_of_nonneg (sq_nonneg ‖kT‖)] at a3
+    linarith
+  have hS2 : ‖kT‖ ^ 2 ≤ S := le_add_of_nonneg_left (abs_nonneg _)
+  have hS0 : 0 ≤ S := (sq_nonneg _).trans hS2
+  set b := 1 + S / T.m ^ 2 with hb
+  have hb1 : 1 ≤ b := le_add_of_nonneg_right (by positivity)
+  have hb0 : 0 < b := zero_lt_one.trans_le hb1
+  have h1 : 1 + (2 * (δ * T.Pplus) / T.m ^ 2 * km) ^ 2 ≤ b ^ 2 := by
+    have e : |2 * (δ * T.Pplus) / T.m ^ 2 * km| ≤ S / T.m ^ 2 := by
+      rw [abs_mul, abs_of_pos (by positivity : 0 < 2 * (δ * T.Pplus) / T.m ^ 2), div_mul_eq_mul_div]
+      exact div_le_div_of_nonneg_right hS1 (by positivity)
+    have e2 := pow_le_pow_left₀ (abs_nonneg _) e 2
+    rw [sq_abs] at e2
+    have e3 : 0 ≤ S / T.m ^ 2 := by positivity
+    rw [hb]
+    nlinarith
+  have h2 : 1 + ‖T.m⁻¹ • kT‖ ^ 2 ≤ b := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hm), mul_pow, inv_pow, ← div_eq_inv_mul, hb]
+    exact add_le_add_right (div_le_div_of_nonneg_right hS2 (by positivity)) 1
+  have e1 : b ^ (-(3 / 2 : ℝ)) = (b ^ 2) ^ (-(3 / 2 : ℝ) / 2) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hb0.le]
+    norm_num
+  have e2 : b ^ (-(3 / 2 : ℝ)) = b ^ (-(3 : ℝ) / 2) := by norm_num
   unfold treeDom
-  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-  refine inv_anti₀ (by positivity) ?_
-  have hc : 2 * (δ * T.Pplus) / T.m ^ 2 ≤ 2 * (ξ * T.Pplus) / T.m ^ 2 := by gcongr
-  have hc0 : 0 ≤ 2 * (δ * T.Pplus) / T.m ^ 2 := by positivity
-  rw [mul_pow, mul_pow]
-  gcongr
+  calc (b ^ (-(3 / 2 : ℝ))) ^ (0 + 1 + 1) = (b ^ 2) ^ (-(3 / 2 : ℝ) / 2) * b ^ (-(3 : ℝ) / 2) := by
+        rw [← e1, ← e2]; ring
+    _ ≤ _ := mul_le_mul (Real.rpow_le_rpow_of_nonpos (by positivity) h1 (by norm_num))
+        (Real.rpow_le_rpow_of_nonpos (by positivity) h2 (by norm_num)) (by positivity) (by positivity)
 
 /-- **[P4.h14.b5] Bounds of a leg density** `ρ` as a function of the plus fraction, with exponent `α`: for every
 margin `δ > 0` a constant `C` with a uniform majorant bound for `ξ ∈ [δ, 1]`, the Hölder bound for
@@ -98,7 +128,7 @@ theorem HolderDensity.const_mul {T : TargetSubgraph nf} {α : ℝ} {ρ : LC → 
   · rw [← mul_sub, norm_mul, mul_assoc, mul_assoc, ← mul_assoc C]
     exact mul_le_mul_of_nonneg_left (hH ξ hξ ξ' hξ' km kT) (norm_nonneg _)
 
-/-- **[P4.h14.b8] The two-leg amplitude at `![k, k]` has the bounds [P4.h14.b5]**, from [H3] `decay` and
+/-- **[P4.h14.b8] The two-leg amplitude at `![k, k]` has the bounds [P4.h14.b5]**, from [H3] `decay` at `N = 3/2` and
 `holder` at `N = 2`, with the exponent `α` of `holder`. -/
 theorem exists_holderDensity_amp {T : TargetSubgraph nf} (hT : T.CollinearScaling) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ (l r : FieldKind nf)
@@ -108,11 +138,11 @@ theorem exists_holderDensity_amp {T : TargetSubgraph nf} (hT : T.CollinearScalin
         (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).1.colorIdx),
       HolderDensity T α fun k => T.amp [(l, true), (r, false)] ![k, k] spins colors := by
   obtain ⟨α, hα, hα1, hhol⟩ := hT.holder
-  obtain ⟨η, -, hη1, hdec⟩ := hT.decay
+  obtain ⟨η, N₀, -, hη1, hN₀, hdec⟩ := hT.decayMargin.uniform
   have hP := T.Pplus_pos
   have hm := T.m_pos
   refine ⟨α, hα, hα1, fun l r spins colors δ hδ => ?_⟩
-  obtain ⟨C₁, hC₁⟩ := hdec [(l, true), (r, false)] spins colors 2
+  obtain ⟨C₁, -, hC₁⟩ := hdec [(l, true), (r, false)] spins colors (3 / 2) hN₀.le
   obtain ⟨C₂, hC₂⟩ := hhol [(l, true), (r, false)] spins colors δ hδ 2
   have hks : ∀ (k : LC) (j : Fin ([(l, true), (r, false)] : List (FieldKind nf × Bool)).length),
       (![k, k] : Fin 2 → LC) j = k := by
@@ -130,8 +160,8 @@ theorem exists_holderDensity_amp {T : TargetSubgraph nf} (hT : T.CollinearScalin
   · intro ξ hξ km kT
     have hξ0 : 0 < ξ := hδ.trans_le hξ.1
     have h := hC₁ ![(⟨ξ * T.Pplus, km, kT⟩ : LC), ⟨ξ * T.Pplus, km, kT⟩]
-    have hw := decayWeight_two_le_treeDom T l r hδ hξ.1 km kT
-    have hw0 : 0 ≤ T.decayWeight (legs := [(l, true), (r, false)]) 2
+    have hw := decayWeight_le_treeDom T l r le_rfl hδ hξ.1 km kT
+    have hw0 : 0 ≤ T.decayWeight (legs := [(l, true), (r, false)]) (3 / 2)
         ![(⟨ξ * T.Pplus, km, kT⟩ : LC), ⟨ξ * T.Pplus, km, kT⟩] := by
       unfold TargetSubgraph.decayWeight
       exact Finset.prod_nonneg fun j _ => Real.rpow_nonneg (by positivity) _
@@ -156,8 +186,8 @@ theorem exists_holderDensity_amp {T : TargetSubgraph nf} (hT : T.CollinearScalin
     exact hB.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (treeDom_nonneg _ _ _ _))
   · intro ξ hξ ξ' hξ' km kT
     have h := hC₂ _ _ (hint ξ hξ km kT) (hint ξ' hξ' km kT)
-    have hw := decayWeight_two_le_treeDom T l r hδ hξ.1 km kT
-    have hw' := decayWeight_two_le_treeDom T l r hδ hξ'.1 km kT
+    have hw := decayWeight_le_treeDom T l r (N := 2) (by norm_num) hδ hξ.1 km kT
+    have hw' := decayWeight_le_treeDom T l r (N := 2) (by norm_num) hδ hξ'.1 km kT
     have hd : T.collinearDist (legs := [(l, true), (r, false)])
         ![(⟨ξ * T.Pplus, km, kT⟩ : LC), ⟨ξ * T.Pplus, km, kT⟩]
         ![(⟨ξ' * T.Pplus, km, kT⟩ : LC), ⟨ξ' * T.Pplus, km, kT⟩] = 2 * |ξ - ξ'| := by

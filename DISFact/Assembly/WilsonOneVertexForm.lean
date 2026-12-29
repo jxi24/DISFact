@@ -225,11 +225,11 @@ theorem legAmp_flow {T : TargetSubgraph nf} (hT : T.CollinearScaling) (a : Bool)
   · exact legAmp_densW hT f hX hP
   have hX2 := half_pos hX
   have hh : X / 2 < X := half_lt_self hX
-  have h := LadderAmp.sum (Finset.univ : Finset (Fin 3 × Fin 4 × Fin 4)) (X := X / 2) (P := T.Pplus)
+  have h := LadderAmp.sum (Finset.univ : Finset (Fin 3 × Fin 4 × Fin 4)) (X := X / 2) (P := T.Pplus) hT.three_lt_topPower
     (fun c => ((1 / 2 : ℂ) • gammaPlus) c.2.1 c.2.2) fun c _ =>
       ladderAmp_of_H3 hT hX2 (.antiquark f) (.quark f) (Fin.cons c.2.1 (Fin.cons c.2.2 finZeroElim))
         (Fin.cons c.1 (Fin.cons c.1 finZeroElim))
-  have h1 : LadderAmp (X / 2) T.Pplus fun p y => T.treeAntiquarkDensity f ⟨p, y.1, y.2⟩ := by
+  have h1 : LadderAmp hT.topPower (X / 2) T.Pplus fun p y => T.treeAntiquarkDensity f ⟨p, y.1, y.2⟩ := by
     refine cast (congrArg _ (funext fun p => funext fun y => ?_)) h
     unfold TargetSubgraph.treeAntiquarkDensity
     simp only [Fintype.sum_prod_type]
@@ -237,8 +237,8 @@ theorem legAmp_flow {T : TargetSubgraph nf} (hT : T.CollinearScaling) (a : Bool)
   refine ⟨⟨?_, fun N => ?_⟩, fun y hne => ?_⟩
   · exact h1.cont.comp_continuous (f := fun k : LF.Momentum => ((k, X) : LF.Momentum × ℝ)) (by fun_prop)
       fun k => ⟨mem_univ _, hh, hP⟩
-  · obtain ⟨C, hC0, hC⟩ := h1.decay N
-    exact ⟨C, hC0, hC X hh⟩
+  · obtain ⟨C, hC0, hC⟩ := h1.decay X hP N
+    exact ⟨C, hC0, hC X hh le_rfl⟩
   · change T.treeAntiquarkDensity f ⟨X, y.1, y.2⟩ ≠ 0 at hne
     unfold TargetSubgraph.treeAntiquarkDensity at hne
     obtain ⟨c, -, hc⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne

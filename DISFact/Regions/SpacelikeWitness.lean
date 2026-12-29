@@ -1,4 +1,4 @@
-import DISFact.Regions.Hypotheses
+import DISFact.Regions.DecayMargin
 
 /-!
 # Chapter 5 — A spacelike witness target for [P5.V]
@@ -77,14 +77,14 @@ theorem TargetSubgraph.CollinearScalingBase.interior_amp_le {nf : ℕ} {T : Targ
     (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx) {δ : ℝ} (hδ : 0 < δ) (N : ℝ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ ks, T.InteriorConserving δ legs ks →
       ‖T.amp legs ks spins colors‖ ≤ K * T.decayWeight N ks := by
-  obtain ⟨η, -, hη1, hd⟩ := hT.decay
-  obtain ⟨C, hC⟩ := hd legs spins colors N
+  obtain ⟨η, -, hη1, hd⟩ := hT.decayMargin.margin
+  obtain ⟨C, -, hC⟩ := hd legs spins colors δ hδ N
   have hq : 0 < (δ ^ (1 - η)) ^ legs.length := pow_pos (Real.rpow_pos_of_pos hδ _) _
   refine ⟨max C 0 / (δ ^ (1 - η)) ^ legs.length, div_nonneg (le_max_right _ _) hq.le,
     fun ks h => ?_⟩
   have hW : 0 ≤ T.decayWeight N ks :=
     Finset.prod_nonneg fun j _ => Real.rpow_nonneg (by have := T.m_pos; positivity) _
-  have h1 := hC ks
+  have h1 := hC ks h.2.1
   have h2 := T.interior_prod_plus_ge hδ hη1 h
   rw [div_mul_eq_mul_div, le_div_iff₀ hq]
   calc ‖T.amp legs ks spins colors‖ * (δ ^ (1 - η)) ^ legs.length
@@ -194,15 +194,20 @@ theorem TargetSubgraph.CollinearScalingBase.mulMomWeight {nf : ℕ} {T : TargetS
   conservation legs ks spins colors h :=
     hT.conservation legs ks spins colors (right_ne_zero_of_mul h)
   decay := by
-    obtain ⟨η, hη0, hη1, hd⟩ := hT.decay
-    refine ⟨η, hη0, hη1, fun legs spins colors N => ?_⟩
-    obtain ⟨C, hC⟩ := hd legs spins colors N
-    refine ⟨B * C, fun ks => ?_⟩
-    have h1 := hC ks
+    obtain ⟨η, N₀, hη0, hη1, hN₀, hd⟩ := hT.decay
+    refine ⟨η, N₀, hη0, hη1, hN₀, fun legs spins colors => ?_⟩
+    suffices key : ∀ (N C : ℝ) ks,
+        (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤ C * T.decayWeight N ks →
+        (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖w legs ks spins colors * T.amp legs ks spins colors‖ ≤
+          B * C * T.decayWeight N ks by
+      refine ⟨fun δ hδ N => ?_, ?_⟩
+      · obtain ⟨C, hC⟩ := (hd legs spins colors).1 δ hδ N
+        exact ⟨B * C, fun ks hk => key N C ks (hC ks hk)⟩
+      · obtain ⟨C, hC⟩ := (hd legs spins colors).2
+        exact ⟨B * C, fun ks => key N₀ C ks (hC ks)⟩
+    intro N C ks h1
     have h0 : 0 ≤ (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ :=
       mul_nonneg (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) _) (norm_nonneg _)
-    change (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
-        ‖w legs ks spins colors * T.amp legs ks spins colors‖ ≤ B * C * T.decayWeight N ks
     rw [norm_mul]
     calc (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
           (‖w legs ks spins colors‖ * ‖T.amp legs ks spins colors‖)

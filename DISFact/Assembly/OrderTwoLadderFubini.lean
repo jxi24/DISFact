@@ -1,4 +1,5 @@
 import DISFact.Assembly.OrderTwoLadderExchange
+import DISFact.Regions.DecayMargin
 
 /-!
 # [P4.h11.c3.g] Fubini in the target leg of the ladder
@@ -13,7 +14,7 @@ namespace OrderTwo
 
 open Complex MeasureTheory Set Filter Topology DR
 
-variable {X P η : ℝ} {B₀ B₂ : ℝ → LF.Momentum → ℂ} {B₁ : Fin 2 → ℝ → LF.Momentum → ℂ}
+variable {σ₀ X P η : ℝ} {B₀ B₂ : ℝ → LF.Momentum → ℂ} {B₁ : Fin 2 → ℝ → LF.Momentum → ℂ}
 
 /-- **[P4.h11.c3.g.d11]** Majorant in the leg variables. -/
 noncomputable def legDom (y : LF.Momentum) : ℝ :=
@@ -41,15 +42,36 @@ theorem le_legDom {a C : ℝ} (y : LF.Momentum) (ha : 0 ≤ a) (h : a * legSize 
   calc (1 + y.1 ^ 2) * (1 + ‖y.2‖ ^ 2) ^ 2 ≤ legSize y ^ 2 * legSize y ^ 2 := by gcongr
     _ = _ := by ring
 
+/-- **[P4.h11.c3.g.d12]** Majorant in the leg variables with total power `t`. -/
+noncomputable def topDom (t : ℝ) (y : LF.Momentum) : ℝ := legSize y ^ (-t)
+
+/-- **[P4.h11.c3.g.h14a]** It is integrable for `t > 2`. -/
+theorem integrable_topDom {t : ℝ} (ht : 2 < t) : Integrable (topDom t) :=
+  integrable_one_add_abs_add_sq_rpow ht
+
+/-- **[P4.h11.c3.g.h14b]** It is nonnegative. -/
+theorem topDom_nonneg (t : ℝ) (y : LF.Momentum) : 0 ≤ topDom t y :=
+  Real.rpow_nonneg (zero_le_one.trans (legSize_bounds y).1) _
+
+/-- **[P4.h11.c3.g.h14c]** A quantity with decay of power `r`, times the power `u` of the size, is below the majorant
+of power `r − u`. -/
+theorem le_topDom {a C r : ℝ} (u : ℝ) (y : LF.Momentum) (h : a * legSize y ^ r ≤ C) :
+    a * legSize y ^ u ≤ C * topDom (r - u) y := by
+  have hL : 0 < legSize y := zero_lt_one.trans_le (legSize_bounds y).1
+  have e : a * legSize y ^ u = a * legSize y ^ r * legSize y ^ (-(r - u)) := by
+    rw [mul_assoc, ← Real.rpow_add hL]; congr 2; ring
+  rw [e]
+  exact mul_le_mul_of_nonneg_right h (Real.rpow_nonneg hL.le _)
+
 /-- **[P4.h11.c3.g.h15] Bound of the integrated ladder** for `Re ε ≤ 0`: no singularity at `z → 1`. -/
-theorem exists_ladPhi_bound (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X P B₀)
-    (h₂ : LadderAmp X P B₂) (h₁ : ∀ j, LadderAmp X P (B₁ j)) {ε : ℂ} (hre : ε.re ≤ 0)
+theorem exists_ladPhi_bound (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp σ₀ X P B₀)
+    (h₂ : LadderAmp σ₀ X P B₂) (h₁ : ∀ j, LadderAmp σ₀ X P (B₁ j)) {ε : ℂ} (hre : ε.re ≤ 0)
     (hε1 : ‖ε‖ < 1) :
-    ∃ C : ℝ, ∀ p, X < p → ∀ y, ‖ladPhi X η ε B₀ B₂ B₁ p y‖ ≤ C * legDom y := by
-  obtain ⟨C₀, hC₀0, hC₀⟩ := h₀.decay 6
-  obtain ⟨C₂, hC₂0, hC₂⟩ := h₂.decay 6
-  obtain ⟨C₃, hC₃0, hC₃⟩ := (h₁ 0).decay 6
-  obtain ⟨C₄, hC₄0, hC₄⟩ := (h₁ 1).decay 6
+    ∃ C : ℝ, ∀ p, X < p → ∀ y, ‖ladPhi X η ε B₀ B₂ B₁ p y‖ ≤ C * topDom (σ₀ - (1 + -ε.re)) y := by
+  obtain ⟨C₀, hC₀0, hC₀⟩ := h₀.decay_top
+  obtain ⟨C₂, hC₂0, hC₂⟩ := h₂.decay_top
+  obtain ⟨C₃, hC₃0, hC₃⟩ := (h₁ 0).decay_top
+  obtain ⟨C₄, hC₄0, hC₄⟩ := (h₁ 1).decay_top
   set K := 1 + 2 * X + η with hKdef
   have hK : 1 ≤ K := by rw [hKdef]; linarith
   set E := Real.exp (Real.pi * |ε.im|)
@@ -64,6 +86,8 @@ theorem exists_ladPhi_bound (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X P B�
   obtain ⟨l1, l2, l3, l4⟩ := legSize_bounds y
   set L := legSize y
   have hL : 0 < L := zero_lt_one.trans_le l1
+  set Lσ := L ^ (-ε.re) with hLσ
+  have hLσ0 : 0 ≤ Lσ := Real.rpow_nonneg hL.le _
   set b := ‖B₀ p y‖ + ‖B₂ p y‖ + ‖B₁ 0 p y‖ + ‖B₁ 1 p y‖ with hb
   have hb0 : 0 ≤ b := by positivity
   set c := LF.cutFactor (p - X) * (1 - X / p) ^ 2 with hc
@@ -85,18 +109,18 @@ theorem exists_ladPhi_bound (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X P B�
     exact div_le_div_of_nonneg_left Real.pi_pos.le (by positivity) (by gcongr)
   have key : ∀ s : ℝ, |s| = 1 →
       ‖(ladA0 X B₀ B₂ B₁ p y - ladA2 X B₂ p y * ladMass X η s p y) * ladMass X η s p y ^ (-ε)‖ ≤
-        c * ((1 + K) * K * E * (L ^ 2 * b)) := by
+        c * ((1 + K) * K * E * (L * Lσ * b)) := by
     intro s hs
     have hμ : ‖ladMass X η s p y‖ ≤ K * L := norm_ladMass_le hX hp hη hs y
-    have hKL : 1 ≤ K * L := one_le_mul_of_one_le_of_one_le hK l1
-    have hpow : ‖ladMass X η s p y ^ (-ε)‖ ≤ K * L * E := by
+    have hpow : ‖ladMass X η s p y ^ (-ε)‖ ≤ K * Lσ * E := by
       refine (norm_cpow_neg_le _ _).trans (mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le)
       have hr1 : -ε.re ≤ 1 := by
         have := (abs_le.1 (abs_re_le_norm ε)).1; linarith
       calc ‖ladMass X η s p y‖ ^ (-ε.re) ≤ (K * L) ^ (-ε.re) :=
             Real.rpow_le_rpow (norm_nonneg _) hμ (by linarith)
-        _ ≤ (K * L) ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le hKL hr1
-        _ = _ := Real.rpow_one _
+        _ = K ^ (-ε.re) * Lσ := Real.mul_rpow (by linarith) hL.le
+        _ ≤ K ^ (1 : ℝ) * Lσ := mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_le hK hr1) hLσ0
+        _ = _ := by rw [Real.rpow_one]
     have hw : ∀ j, ‖((X / p * y.2 j : ℝ) : ℂ)‖ ≤ L := fun j => by
       rw [norm_real, norm_mul, Real.norm_of_nonneg hz0.le]
       have h5 : ‖y.2 j‖ ≤ ‖y.2‖ := PiLp.norm_apply_le y.2 j
@@ -138,34 +162,36 @@ theorem exists_ladPhi_bound (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X P B�
       rw [add_mul 1 K]
       linarith
     rw [norm_mul]
-    calc _ ≤ c * ((1 + K) * (L * b)) * (K * L * E) := mul_le_mul hnum hpow (norm_nonneg _) (by positivity)
+    calc _ ≤ c * ((1 + K) * (L * b)) * (K * Lσ * E) := mul_le_mul hnum hpow (norm_nonneg _) (by positivity)
       _ = _ := by ring
-  have hbL : L ^ 2 * b * L ^ 4 ≤ C₀ + C₂ + C₃ + C₄ := by
+  have hbL : b * L ^ σ₀ ≤ C₀ + C₂ + C₃ + C₄ := by
     have := hC₀ p hp y; have := hC₂ p hp y; have := hC₃ p hp y; have := hC₄ p hp y
-    calc L ^ 2 * b * L ^ 4 = ‖B₀ p y‖ * L ^ 6 + ‖B₂ p y‖ * L ^ 6 + ‖B₁ 0 p y‖ * L ^ 6 +
-          ‖B₁ 1 p y‖ * L ^ 6 := by rw [hb]; ring
+    calc b * L ^ σ₀ = ‖B₀ p y‖ * L ^ σ₀ + ‖B₂ p y‖ * L ^ σ₀ + ‖B₁ 0 p y‖ * L ^ σ₀ +
+          ‖B₁ 1 p y‖ * L ^ σ₀ := by rw [hb]; ring
       _ ≤ _ := by linarith
-  have hfin := le_legDom y (by positivity) hbL
+  have hfin : L * Lσ * b ≤ (C₀ + C₂ + C₃ + C₄) * topDom (σ₀ - (1 + -ε.re)) y := by
+    refine le_trans (le_of_eq ?_) (le_topDom (1 + -ε.re) y hbL)
+    rw [Real.rpow_add hL, Real.rpow_one, hLσ]; ring
   unfold ladPhi
   rw [norm_mul, norm_mul (2 * (η : ℂ) * I * ((1 - X / p : ℝ) : ℂ))⁻¹]
   calc G * (‖(2 * η * I * ((1 - X / p : ℝ) : ℂ))⁻¹‖ * _)
       ≤ G * (‖(2 * η * I * ((1 - X / p : ℝ) : ℂ))⁻¹‖ *
-          (c * ((1 + K) * K * E * (L ^ 2 * b)) + c * ((1 + K) * K * E * (L ^ 2 * b)))) :=
+          (c * ((1 + K) * K * E * (L * Lσ * b)) + c * ((1 + K) * K * E * (L * Lσ * b)))) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans
           (add_le_add (key 1 abs_one) (key (-1) (by simp)))) (norm_nonneg _)) (norm_nonneg _)
-    _ = G * ((‖(2 * η * I * ((1 - X / p : ℝ) : ℂ))⁻¹‖ * c) * (2 * ((1 + K) * K * E)) * (L ^ 2 * b)) := by
+    _ = G * ((‖(2 * η * I * ((1 - X / p : ℝ) : ℂ))⁻¹‖ * c) * (2 * ((1 + K) * K * E)) * (L * Lσ * b)) := by
         ring
-    _ ≤ G * (D * (2 * ((1 + K) * K * E)) * ((C₀ + C₂ + C₃ + C₄) * legDom y)) := by gcongr
+    _ ≤ G * (D * (2 * ((1 + K) * K * E)) * ((C₀ + C₂ + C₃ + C₄) * topDom (σ₀ - (1 + -ε.re)) y)) := by gcongr
     _ = _ := by ring
 
 /-- **[P4.h11.c3.g.h16]** The integrated ladder is integrable in the target leg. -/
-theorem integrable_ladPhi (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X P B₀)
-    (h₂ : LadderAmp X P B₂) (h₁ : ∀ j, LadderAmp X P (B₁ j)) {ε : ℂ} (hre : ε.re ≤ 0)
-    (hε1 : ‖ε‖ < 1) :
+theorem integrable_ladPhi (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp σ₀ X P B₀)
+    (h₂ : LadderAmp σ₀ X P B₂) (h₁ : ∀ j, LadderAmp σ₀ X P (B₁ j)) {ε : ℂ} (hre : ε.re ≤ 0)
+    (hε1 : ‖ε‖ < 1) (hεσ : ‖ε‖ < σ₀ - 3) :
     Integrable fun y : LF.Momentum × ℝ => ladPhi X η ε B₀ B₂ B₁ y.2 y.1 := by
   obtain ⟨C, hC⟩ := exists_ladPhi_bound hX hη h₀ h₂ h₁ hre hε1
   have hS : MeasurableSet (univ ×ˢ Ioo X P : Set (LF.Momentum × ℝ)) := MeasurableSet.univ.prod measurableSet_Ioo
-  have hm : ∀ {B : ℝ → LF.Momentum → ℂ}, LadderAmp X P B → AEStronglyMeasurable
+  have hm : ∀ {B : ℝ → LF.Momentum → ℂ}, LadderAmp σ₀ X P B → AEStronglyMeasurable
       (fun y : LF.Momentum × ℝ => B y.2 y.1) (volume.restrict (univ ×ˢ Ioo X P)) :=
     fun h => h.cont.aestronglyMeasurable hS
   have hcut : Measurable LF.cutFactor := by
@@ -197,8 +223,8 @@ theorem integrable_ladPhi (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X P B₀
           ladMass X η s y.2 y.1 ^ (-ε)) (volume.restrict (univ ×ˢ Ioo X P)) := fun s =>
       (hA0.sub (hA2.mul (hmass s).aestronglyMeasurable)).mul ((hmass s).pow_const _).aestronglyMeasurable
     exact (m3.aestronglyMeasurable.mul ((m4 1).sub (m4 (-1)))).const_mul _
-  have hdom : Integrable fun y : LF.Momentum × ℝ => (C * legDom y.1) * (Ioo X P).indicator (fun _ => (1 : ℝ)) y.2 :=
-    (integrable_legDom.const_mul C).mul_prod
+  have hdom : Integrable fun y : LF.Momentum × ℝ => (C * topDom (σ₀ - (1 + -ε.re)) y.1) * (Ioo X P).indicator (fun _ => (1 : ℝ)) y.2 :=
+    ((integrable_topDom (by have := (abs_le.1 (abs_re_le_norm ε)).1; linarith)).const_mul C).mul_prod
       ((integrable_indicator_iff measurableSet_Ioo).2 (integrableOn_const (by simp)))
   have hind : Integrable ((univ ×ˢ Ioo X P).indicator
       fun y : LF.Momentum × ℝ => ladPhi X η ε B₀ B₂ B₁ y.2 y.1) := by
@@ -221,15 +247,15 @@ theorem integrable_ladPhi (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X P B₀
 
 /-- **[P4.h11.c3.g] The exchange of the integrations in the ladder:** `(p⁻, p_T)` outside and `l⁺, l_T`
 inside (DIS) against `(p⁺, p_T)` outside and `k⁻` inside the continued transverse integral (PDF). -/
-theorem integral_ladKer_exchange (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X P B₀)
-    (h₂ : LadderAmp X P B₂) (h₁ : ∀ j, LadderAmp X P (B₁ j)) {ε : ℂ} (hre : ε.re < 0)
-    (hε1 : ‖ε‖ < 1) :
+theorem integral_ladKer_exchange (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp σ₀ X P B₀)
+    (h₂ : LadderAmp σ₀ X P B₂) (h₁ : ∀ j, LadderAmp σ₀ X P (B₁ j)) {ε : ℂ} (hre : ε.re < 0)
+    (hε1 : ‖ε‖ < 1) (hεσ : ‖ε‖ < σ₀ - 3) :
     (∫ y : LF.Momentum, ∫ lp : ℝ, splitDR 2
         (fun v ρ => ladKer X η B₀ B₂ B₁ (lp + X) y.1 y.2 (y.2 - v) ρ) (2 - 2 * ε)) =
       ∫ q : LF.Momentum, splitDR 2 (fun v ρ => ∫ m : ℝ,
         ladKer X η B₀ B₂ B₁ q.1 (m + pdfGluonMinus X q v ρ) q.2 v ρ) (2 - 2 * ε) := by
   have hε : ε ≠ 0 := fun h => by rw [h] at hre; exact lt_irrefl _ hre
-  have hI := integrable_ladPhi hX hη h₀ h₂ h₁ hre.le hε1
+  have hI := integrable_ladPhi hX hη h₀ h₂ h₁ hre.le hε1 hεσ
   have hL : ∀ y : LF.Momentum, (∫ lp : ℝ, splitDR 2
       (fun v ρ => ladKer X η B₀ B₂ B₁ (lp + X) y.1 y.2 (y.2 - v) ρ) (2 - 2 * ε)) =
         ∫ p : ℝ, ladPhi X η ε B₀ B₂ B₁ p y := fun y => by
