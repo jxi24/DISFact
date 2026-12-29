@@ -390,7 +390,15 @@ modified), old → new: right side `C w_N` of the size bound (1) in `gluon_zero`
 factor is needed for two gluons on the same side, the `K` factor for one gluon on each side. Both factors are
 inside (1), at a fixed margin `δ₀` of the total fraction, and not in a separate clause with the growth factor
 of `decay`: that factor vanishes at zero gluon plus momentum, where the bound is needed. So the growth for
-`ξ → 0` is not restricted. For one leg on each side the `K` factor is automatic (`K` is the leg momentum). -/
+`ξ → 0` is not restricted. For one leg on each side the `K` factor is automatic (`K` is the leg momentum).
+
+Decay at large and at small plus momentum (decision of the project lead, 2026-12-29, Q-H3-LARGEX, #374), old → new:
+`decay` with `0 < η` and every power `N`, uniformly up to `ξ = 1` → `1/2 < η`; every power `N` at a margin
+`1 − ξ ≥ δ`, with a constant that depends on `δ`; and one power `N₀ > 3/2` uniformly up to `ξ = 1` (`ξ`: the total
+plus fraction leaving `T` on the left). Reasons: (1) for a stable target `k² → −∞` as `ξ → 1`, so decay faster than
+every power there would force the tree PDF to vanish faster than any power of `1 − ξ`, while fitted valence PDFs
+fall like `(1 − ξ)³`. (2) For `η ≤ 1/2` the cat's-ears vertex graph is not power suppressed (numerics on a model,
+`NOTES/generic-targets.md`). The other clauses are unchanged. -/
 structure CollinearScaling : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
   `(0, 1]` of `P⁺` -/
@@ -410,15 +418,19 @@ structure CollinearScaling : Prop where
         ∑ j with (legs.get j).2 = false, (ks j).minus ∧
       (∑ j with (legs.get j).2 = true, (ks j).perp) =
         ∑ j with (legs.get j).2 = false, (ks j).perp
-  /-- decay in the leg virtualities and `k_T` on the collinear scale, faster than any power
-  (decision of the project lead, 2026-12-02, B10), with an integrable growth at small `k⁺`
-  (decision of the project lead, 2026-12-03, condition 4 option (b), marked REVISIT): one exponent
-  `η ∈ (0, 1]`, and for each leg configuration and **every** `N` a constant `C` with
+  /-- decay in the leg virtualities and `k_T` on the collinear scale, with an integrable growth at small `k⁺`
+  (decisions of the project lead, 2026-12-02, B10; 2026-12-03, condition 4 option (b); 2026-12-29, Q-H3-LARGEX):
+  exponents `η ∈ (1/2, 1]` and `N₀ > 3/2`; for each leg configuration (1) for every margin `δ > 0` and **every**
+  power `N` a constant `C` that holds where the total left plus fraction is at most `1 − δ`, and (2) for the one
+  power `N = N₀` a constant `C` that holds everywhere, with
   `∏ⱼ |kⱼ⁺/P⁺|^{1−η} · |amp| ≤ C ∏ⱼ (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}`, i.e.
   `|amp| ≤ C ∏ⱼ |kⱼ⁺/P⁺|^{η−1} (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}` away from `kⱼ⁺ = 0` -/
-  decay : ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧ ∀ legs spins colors, ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
-    (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤
-      C * T.decayWeight N ks
+  decay : ∃ η N₀ : ℝ, 1 / 2 < η ∧ η ≤ 1 ∧ 3 / 2 < N₀ ∧ ∀ legs spins colors,
+    (∀ δ : ℝ, 0 < δ → ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
+      (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1 - δ →
+      (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤ C * T.decayWeight N ks) ∧
+    ∃ C : ℝ, ∀ ks,
+      (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤ C * T.decayWeight N₀ ks
   /-- Hölder continuity in the interior of the support, in collinear units (decision of the
   project lead, 2026-12-03, B19, option (A); Collins §11.2.1): one exponent `α ∈ (0, 1]`, and for
   every margin `δ > 0` and power `N` a constant `C` with

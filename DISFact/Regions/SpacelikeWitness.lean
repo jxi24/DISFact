@@ -194,15 +194,20 @@ theorem TargetSubgraph.CollinearScalingBase.mulMomWeight {nf : ℕ} {T : TargetS
   conservation legs ks spins colors h :=
     hT.conservation legs ks spins colors (right_ne_zero_of_mul h)
   decay := by
-    obtain ⟨η, hη0, hη1, hd⟩ := hT.decay
-    refine ⟨η, hη0, hη1, fun legs spins colors N => ?_⟩
-    obtain ⟨C, hC⟩ := hd legs spins colors N
-    refine ⟨B * C, fun ks => ?_⟩
-    have h1 := hC ks
+    obtain ⟨η, N₀, hη0, hη1, hN₀, hd⟩ := hT.decay
+    refine ⟨η, N₀, hη0, hη1, hN₀, fun legs spins colors => ?_⟩
+    suffices key : ∀ (N C : ℝ) ks,
+        (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤ C * T.decayWeight N ks →
+        (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖w legs ks spins colors * T.amp legs ks spins colors‖ ≤
+          B * C * T.decayWeight N ks by
+      refine ⟨fun δ hδ N => ?_, ?_⟩
+      · obtain ⟨C, hC⟩ := (hd legs spins colors).1 δ hδ N
+        exact ⟨B * C, fun ks hk => key N C ks (hC ks hk)⟩
+      · obtain ⟨C, hC⟩ := (hd legs spins colors).2
+        exact ⟨B * C, fun ks => key N₀ C ks (hC ks)⟩
+    intro N C ks h1
     have h0 : 0 ≤ (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ :=
       mul_nonneg (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) _) (norm_nonneg _)
-    change (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
-        ‖w legs ks spins colors * T.amp legs ks spins colors‖ ≤ B * C * T.decayWeight N ks
     rw [norm_mul]
     calc (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
           (‖w legs ks spins colors‖ * ‖T.amp legs ks spins colors‖)

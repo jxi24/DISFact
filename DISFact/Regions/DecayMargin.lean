@@ -3,10 +3,9 @@ import DISFact.Regions.Hypotheses
 /-!
 # The decay clause of H3 with a margin at large momentum fraction
 
-`TargetSubgraph.DecayMargin` is the weaker form of the clause `decay` of H3 that the project lead approved for
-issue #374 (`NOTES/h3-decay-study.md`): every power `N` only for a total left plus fraction `ξ ≤ 1 − δ`, and one
-power `N₀ > 3/2` uniformly up to `ξ = 1`. The proofs read the decay of a target only through this file, so the
-clause of H3 can be replaced by changing [H3.m1] and [H3.m2] alone.
+`TargetSubgraph.DecayMargin` is the clause `decay` of H3 (issue #374, `NOTES/h3-decay-study.md`) with
+`0 < η` in place of `1/2 < η`: every power `N` only for a total left plus fraction `ξ ≤ 1 − δ`, and one
+power `N₀ > 3/2` uniformly up to `ξ = 1`. The proofs read the decay of a target only through this file.
 -/
 
 namespace DISFact
@@ -22,8 +21,7 @@ that for each leg configuration
 (1) for every margin `δ > 0` and every power `N` there is `C` with `∏ⱼ |kⱼ⁺/P⁺|^{1−η} · |amp| ≤ C w_N` where the total
 left plus fraction is at most `1 − δ`;
 (2) there is `C` with `∏ⱼ |kⱼ⁺/P⁺|^{1−η} · |amp| ≤ C w_{N₀}` everywhere.
-Transitional: the approved clause of H3 (issue #374) has `1/2 < η` in place of `0 < η`, which the present clause
-`decay` does not give. -/
+The clause `decay` of H3 with `0 < η` in place of `1/2 < η`: the proofs need only `0 < η`. -/
 def DecayMargin (T : TargetSubgraph nf) : Prop :=
   ∃ η N₀ : ℝ, 0 < η ∧ η ≤ 1 ∧ 3 / 2 < N₀ ∧ ∀ (legs : List (FieldKind nf × Bool)) spins colors,
     (∀ δ : ℝ, 0 < δ → ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
@@ -36,10 +34,8 @@ variable {T : TargetSubgraph nf}
 
 /-- **[H3.m1]** The clauses [H3.b1] give the decay with a margin [H3.d11]. -/
 theorem CollinearScalingBase.decayMargin (hT : T.CollinearScalingBase) : T.DecayMargin := by
-  obtain ⟨η, h0, h1, H⟩ := hT.decay
-  refine ⟨η, 2, h0, h1, by norm_num, fun legs spins colors => ⟨fun δ _ N => ?_, H legs spins colors 2⟩⟩
-  obtain ⟨C, hC⟩ := H legs spins colors N
-  exact ⟨C, fun ks _ => hC ks⟩
+  obtain ⟨η, N₀, h0, H⟩ := hT.decay
+  exact ⟨η, N₀, by linarith, H⟩
 
 /-- **[H3.m2]** H3 gives the decay with a margin [H3.d11]. -/
 theorem CollinearScaling.decayMargin (hT : T.CollinearScaling) : T.DecayMargin :=

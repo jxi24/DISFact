@@ -723,9 +723,12 @@ structure TargetSubgraph.CollinearScalingBase {nf : ℕ} (T : TargetSubgraph nf)
   `η ∈ (0, 1]`, and for each leg configuration and **every** `N` a constant `C` with
   `∏ⱼ |kⱼ⁺/P⁺|^{1−η} · |amp| ≤ C ∏ⱼ (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}`, i.e.
   `|amp| ≤ C ∏ⱼ |kⱼ⁺/P⁺|^{η−1} (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}` away from `kⱼ⁺ = 0` -/
-  decay : ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧ ∀ legs spins colors, ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
-    (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤
-      C * T.decayWeight N ks
+  decay : ∃ η N₀ : ℝ, 1 / 2 < η ∧ η ≤ 1 ∧ 3 / 2 < N₀ ∧ ∀ legs spins colors,
+    (∀ δ : ℝ, 0 < δ → ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
+      (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1 - δ →
+      (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤ C * T.decayWeight N ks) ∧
+    ∃ C : ℝ, ∀ ks,
+      (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤ C * T.decayWeight N₀ ks
   /-- Hölder continuity in the interior of the support, in collinear units (decision of the
   project lead, 2026-12-03, B19, option (A); Collins §11.2.1): one exponent `α ∈ (0, 1]`, and for
   every margin `δ > 0` and power `N` a constant `C` with
@@ -1045,9 +1048,11 @@ theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScal
     · exact hc.2.2.2.2
     · exact absurd rfl h
   decay := by
-    refine ⟨1, one_pos, le_rfl, fun legs spins colors N => ?_⟩
-    obtain ⟨C, -, hC⟩ := gaussTarget_amp_le_decayWeight nf legs spins colors N
-    exact ⟨C, fun ks => by simpa using hC ks⟩
+    refine ⟨1, 2, by norm_num, le_rfl, by norm_num, fun legs spins colors => ⟨fun δ _ N => ?_, ?_⟩⟩
+    · obtain ⟨C, -, hC⟩ := gaussTarget_amp_le_decayWeight nf legs spins colors N
+      exact ⟨C, fun ks _ => by simpa using hC ks⟩
+    · obtain ⟨C, -, hC⟩ := gaussTarget_amp_le_decayWeight nf legs spins colors 2
+      exact ⟨C, fun ks => by simpa using hC ks⟩
   holder := ⟨1, one_pos, le_rfl, fun legs spins colors δ hδ N =>
     gaussTarget_holder_on nf legs spins colors hδ N ((gaussTarget nf).InteriorConserving δ legs)
       fun _ ⟨h1, h2, h3, h4⟩ => ⟨h1, h2, fun j => (h3 j).2.trans
@@ -1155,15 +1160,20 @@ theorem TargetSubgraph.CollinearScalingBase.mulWeight {nf : ℕ} {T : TargetSubg
   conservation legs ks spins colors h :=
     hT.conservation legs ks spins colors (right_ne_zero_of_mul h)
   decay := by
-    obtain ⟨η, hη0, hη1, hd⟩ := hT.decay
-    refine ⟨η, hη0, hη1, fun legs spins colors N => ?_⟩
-    obtain ⟨C, hC⟩ := hd legs spins colors N
-    refine ⟨B * C, fun ks => ?_⟩
-    have h1 := hC ks
+    obtain ⟨η, N₀, hη0, hη1, hN₀, hd⟩ := hT.decay
+    refine ⟨η, N₀, hη0, hη1, hN₀, fun legs spins colors => ?_⟩
+    suffices key : ∀ (N C : ℝ) ks,
+        (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤ C * T.decayWeight N ks →
+        (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖w legs spins colors * T.amp legs ks spins colors‖ ≤
+          B * C * T.decayWeight N ks by
+      refine ⟨fun δ hδ N => ?_, ?_⟩
+      · obtain ⟨C, hC⟩ := (hd legs spins colors).1 δ hδ N
+        exact ⟨B * C, fun ks hk => key N C ks (hC ks hk)⟩
+      · obtain ⟨C, hC⟩ := (hd legs spins colors).2
+        exact ⟨B * C, fun ks => key N₀ C ks (hC ks)⟩
+    intro N C ks h1
     have h0 : 0 ≤ (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ :=
       mul_nonneg (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) _) (norm_nonneg _)
-    change (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
-        ‖w legs spins colors * T.amp legs ks spins colors‖ ≤ B * C * T.decayWeight N ks
     rw [norm_mul]
     calc (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
           (‖w legs spins colors‖ * ‖T.amp legs ks spins colors‖)
