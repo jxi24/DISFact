@@ -28,8 +28,8 @@ noncomputable def ladWt (T : TargetSubgraph nf) (u : Term (pdfLit f anti)) (κ :
 /-- **[P4.h11.c3.f.h35]** The weights have the support and the decay of the target amplitude (H3). -/
 theorem ladderAmp_ladWt {T : TargetSubgraph nf} (hT : T.CollinearScaling) {X : ℝ} (hX : 0 < X)
     (u : Term (pdfLit f anti)) (κ : ℂ) (M : Matrix (Fin 4) (Fin 4) ℂ) :
-    LadderAmp X T.Pplus (ladWt T u κ M) :=
-  LadderAmp.sum _ _ fun _ _ => ladderAmp_of_H3 hT hX _ _ _ _
+    LadderAmp hT.topPower X T.Pplus (ladWt T u κ M) :=
+  LadderAmp.sum _ hT.three_lt_topPower _ fun _ _ => ladderAmp_of_H3 hT hX _ _ _ _
 
 /-- **[P4.h11.c3.f.d16]** The Dirac matrix of the constant term of `ladNum`. -/
 noncomputable def ladM0 (X : ℝ) : Matrix (Fin 4) (Fin 4) ℂ := (2 * X ^ 2 : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)

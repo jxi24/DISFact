@@ -29,32 +29,55 @@ theorem legSize_bounds (y : LF.Momentum) :
   exact ⟨by linarith, by linarith, by linarith, by nlinarith [sq_nonneg (‖y.2‖ - 1)]⟩
 
 /-- **[P4.h11.c3.g.d2] Weights of the ladder:** continuous for `X < p⁺ < P⁺`, zero for `p⁺ > P⁺`, and of
-rapid decay in `(m, k_T)`, uniformly in `p⁺ > X`. -/
-structure LadderAmp (X P : ℝ) (B : ℝ → LF.Momentum → ℂ) : Prop where
+rapid decay in `(m, k_T)`, uniformly in `X < p⁺ ≤ P₁` for every `P₁ < P⁺`; of decay with the one power `σ₀ > 3`
+uniformly in `p⁺ > X`. -/
+structure LadderAmp (σ₀ X P : ℝ) (B : ℝ → LF.Momentum → ℂ) : Prop where
+  /-- the power up to `p⁺ = P⁺` -/
+  three_lt : 3 < σ₀
   /-- continuity inside the support -/
   cont : ContinuousOn (fun y : LF.Momentum × ℝ => B y.2 y.1) (univ ×ˢ Ioo X P)
   /-- support -/
   supp : ∀ p, P < p → ∀ y, B p y = 0
-  /-- rapid decay -/
-  decay : ∀ N : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ p, X < p → ∀ y, ‖B p y‖ * legSize y ^ N ≤ C
+  /-- rapid decay away from `p⁺ = P⁺` -/
+  decay : ∀ P₁, P₁ < P → ∀ N : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ p, X < p → p ≤ P₁ → ∀ y, ‖B p y‖ * legSize y ^ N ≤ C
+  /-- decay with one power up to `p⁺ = P⁺` -/
+  decay_top : ∃ C : ℝ, 0 ≤ C ∧ ∀ p, X < p → ∀ y, ‖B p y‖ * legSize y ^ σ₀ ≤ C
+
+/-- **[P4.h11.c3.g.h2a]** A weight has rapid decay at each fixed `p⁺ ≠ P⁺`. -/
+theorem LadderAmp.decay_at {σ₀ X P p : ℝ} {B : ℝ → LF.Momentum → ℂ} (hB : LadderAmp σ₀ X P B) (hp : X < p) (hpP : p ≠ P)
+    (N : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ y, ‖B p y‖ * legSize y ^ N ≤ C := by
+  rcases lt_or_gt_of_ne hpP with h | h
+  · obtain ⟨C, hC0, hC⟩ := hB.decay p h N
+    exact ⟨C, hC0, hC p hp le_rfl⟩
+  · exact ⟨0, le_rfl, fun y => by rw [hB.supp p h y, norm_zero, zero_mul]⟩
+
+/-- **[P4.h11.c3.g.h2b]** Bound of a finite linear combination from bounds of the terms with a common weight. -/
+theorem norm_sum_mul_le {ι : Type*} (S : Finset ι) (c : ι → ℂ) {F : ι → ℂ} {C : ι → ℝ} {w : ℝ} (hw : 0 ≤ w)
+    (h : ∀ i ∈ S, ‖F i‖ * w ≤ C i) : ‖∑ i ∈ S, F i * c i‖ * w ≤ ∑ i ∈ S, C i * ‖c i‖ :=
+  calc ‖∑ i ∈ S, F i * c i‖ * w ≤ (∑ i ∈ S, ‖F i * c i‖) * w := mul_le_mul_of_nonneg_right (norm_sum_le _ _) hw
+    _ = ∑ i ∈ S, ‖F i‖ * w * ‖c i‖ := by
+        rw [Finset.sum_mul]
+        exact Finset.sum_congr rfl fun i _ => by rw [norm_mul]; ring
+    _ ≤ _ := Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_right (h i hi) (norm_nonneg _)
 
 /-- **[P4.h11.c3.g.h2]** Finite linear combinations of weights are weights. -/
-theorem LadderAmp.sum {ι : Type*} (S : Finset ι) {X P : ℝ} (c : ι → ℂ) {B : ι → ℝ → LF.Momentum → ℂ}
-    (h : ∀ i ∈ S, LadderAmp X P (B i)) : LadderAmp X P fun p y => ∑ i ∈ S, B i p y * c i where
+theorem LadderAmp.sum {ι : Type*} (S : Finset ι) {σ₀ X P : ℝ} (hσ : 3 < σ₀) (c : ι → ℂ) {B : ι → ℝ → LF.Momentum → ℂ}
+    (h : ∀ i ∈ S, LadderAmp σ₀ X P (B i)) : LadderAmp σ₀ X P fun p y => ∑ i ∈ S, B i p y * c i where
+  three_lt := hσ
   cont := continuousOn_finsetSum S fun i hi => (h i hi).cont.mul continuousOn_const
   supp p hp y := Finset.sum_eq_zero fun i hi => by rw [(h i hi).supp p hp y, zero_mul]
-  decay N := by
+  decay P₁ hP₁ N := by
     classical
-    choose! C hC0 hC using fun i hi => (h i hi).decay N
-    refine ⟨∑ i ∈ S, C i * ‖c i‖, Finset.sum_nonneg fun i hi => mul_nonneg (hC0 i hi) (norm_nonneg _),
-      fun p hp y => ?_⟩
-    have h0 : 0 ≤ legSize y ^ N := pow_nonneg (zero_le_one.trans (legSize_bounds y).1) N
-    calc ‖∑ i ∈ S, B i p y * c i‖ * legSize y ^ N ≤ (∑ i ∈ S, ‖B i p y * c i‖) * legSize y ^ N :=
-          mul_le_mul_of_nonneg_right (norm_sum_le _ _) h0
-      _ = ∑ i ∈ S, ‖B i p y‖ * legSize y ^ N * ‖c i‖ := by
-          rw [Finset.sum_mul]
-          exact Finset.sum_congr rfl fun i _ => by rw [norm_mul]; ring
-      _ ≤ _ := Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_right (hC i hi p hp y) (norm_nonneg _)
+    choose! C hC0 hC using fun i hi => (h i hi).decay P₁ hP₁ N
+    exact ⟨∑ i ∈ S, C i * ‖c i‖, Finset.sum_nonneg fun i hi => mul_nonneg (hC0 i hi) (norm_nonneg _),
+      fun p hp hp1 y => norm_sum_mul_le S c (pow_nonneg (zero_le_one.trans (legSize_bounds y).1) N)
+        fun i hi => hC i hi p hp hp1 y⟩
+  decay_top := by
+    classical
+    choose! C hC0 hC using fun i hi => (h i hi).decay_top
+    exact ⟨∑ i ∈ S, C i * ‖c i‖, Finset.sum_nonneg fun i hi => mul_nonneg (hC0 i hi) (norm_nonneg _),
+      fun p hp y => norm_sum_mul_le S c (Real.rpow_nonneg (zero_le_one.trans (legSize_bounds y).1) _)
+        fun i hi => hC i hi p hp y⟩
 
 /-- **[P4.h11.c3.g.d3]** Virtuality `k² = 2X(m − l⁻) − v² − ρ²` of the struck quark, `l` on shell. -/
 noncomputable def ladVirt (X p m : ℝ) (kT v : EuclideanSpace ℝ (Fin 2)) (ρ : ℝ) : ℝ :=
@@ -187,8 +210,8 @@ theorem ladMass_im (X η s p : ℝ) (y : LF.Momentum) :
   rw [h, add_im, ofReal_im, zero_add, im_ofReal_mul, I_im, mul_one]
 
 /-- **[P4.h11.c3.g.h7]** At fixed `(p⁺, k_T)` a weight and the masses form mixture data in `m`. -/
-theorem LadderAmp.mixedMass {X P p η s : ℝ} (hX : 0 < X) (hp : X < p) (hpP : p ≠ P) (hη : 0 < η)
-    (hs : |s| = 1) {B : ℝ → LF.Momentum → ℂ} (hB : LadderAmp X P B) (kT : EuclideanSpace ℝ (Fin 2)) :
+theorem LadderAmp.mixedMass {σ₀ X P p η s : ℝ} (hX : 0 < X) (hp : X < p) (hpP : p ≠ P) (hη : 0 < η)
+    (hs : |s| = 1) {B : ℝ → LF.Momentum → ℂ} (hB : LadderAmp σ₀ X P B) (kT : EuclideanSpace ℝ (Fin 2)) :
     MixedMass (volume : Measure ℝ) (fun m => B p (m, kT)) (fun m => ladMass X η s p (m, kT))
       (η * (1 - X / p)) := by
   have hp0 : 0 < p := hX.trans hp
@@ -203,7 +226,7 @@ theorem LadderAmp.mixedMass {X P p η s : ℝ} (hX : 0 < X) (hp : X < p) (hpP : 
     unfold ladMass; fun_prop
   refine ⟨mul_pos hη ht, hmB, hmM, fun m => ?_, fun N => ?_⟩
   · rw [ladMass_im, abs_neg, abs_mul, abs_mul, hs, one_mul, abs_of_pos hη, abs_of_pos ht]
-  · obtain ⟨C, hC0, hC⟩ := hB.decay (N + 2)
+  · obtain ⟨C, hC0, hC⟩ := hB.decay_at hp hpP (N + 2)
     set K := 1 + 2 * X + η
     have hK : 0 ≤ K := by positivity
     refine (integrable_inv_one_add_sq.const_mul (K ^ N * C)).mono'
@@ -213,7 +236,7 @@ theorem LadderAmp.mixedMass {X P p η s : ℝ} (hX : 0 < X) (hp : X < p) (hpP : 
     have h3 : 1 + m ^ 2 ≤ legSize (m, kT) ^ 2 := by
       have : |m| + 1 ≤ legSize (m, kT) := by unfold legSize; dsimp only; nlinarith [sq_nonneg ‖kT‖]
       nlinarith [abs_nonneg m, sq_abs m]
-    have h4 := hC p hp (m, kT)
+    have h4 := hC (m, kT)
     have h5 := norm_ladMass_le hX hp hη hs (m, kT)
     rw [Real.norm_of_nonneg (by positivity), ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
     calc ‖B p (m, kT)‖ * ‖ladMass X η s p (m, kT)‖ ^ N * (1 + m ^ 2)
@@ -243,7 +266,7 @@ theorem splitDR_two_zero {ε : ℂ} (hε : ε ≠ 0) (hε1 : ‖ε‖ < 1) :
   rw [h]
   simp
 
-variable {X P η : ℝ} {B₀ B₂ : ℝ → LF.Momentum → ℂ} {B₁ : Fin 2 → ℝ → LF.Momentum → ℂ}
+variable {σ₀ X P η : ℝ} {B₀ B₂ : ℝ → LF.Momentum → ℂ} {B₁ : Fin 2 → ℝ → LF.Momentum → ℂ}
 
 /-- **[P4.h11.c3.g.h9]** Below the threshold the integrand and its integral vanish. -/
 theorem lad_of_le {p : ℝ} (hp : p ≤ X) (m : ℝ) (kT v : EuclideanSpace ℝ (Fin 2)) (ρ : ℝ) (ε : ℂ)
@@ -290,8 +313,8 @@ theorem splitDR_ladKer (hX : 0 < X) (hη : 0 < η) {ε : ℂ} (hε : ε ≠ 0) (
 
 /-- **[P4.h11.c3.g.h12] PDF side:** the integral over the target leg's minus component inside the
 continued transverse integral. -/
-theorem splitDR_integral_ladKer (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X P B₀)
-    (h₂ : LadderAmp X P B₂) (h₁ : ∀ j, LadderAmp X P (B₁ j)) {ε : ℂ} (hε : ε ≠ 0) (hε1 : ‖ε‖ < 1)
+theorem splitDR_integral_ladKer (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp σ₀ X P B₀)
+    (h₂ : LadderAmp σ₀ X P B₂) (h₁ : ∀ j, LadderAmp σ₀ X P (B₁ j)) {ε : ℂ} (hε : ε ≠ 0) (hε1 : ‖ε‖ < 1)
     {p : ℝ} (hpP : p ≠ P) (kT : EuclideanSpace ℝ (Fin 2)) :
     splitDR 2 (fun v ρ => ∫ m : ℝ, ladKer X η B₀ B₂ B₁ p (m + pdfGluonMinus X (p, kT) v ρ) kT v ρ)
       (2 - 2 * ε) = ∫ m : ℝ, ladPhi X η ε B₀ B₂ B₁ p (m, kT) := by
@@ -304,7 +327,7 @@ theorem splitDR_integral_ladKer (hX : 0 < X) (hη : 0 < η) (h₀ : LadderAmp X 
   have hδ : (2 * η * I * ((1 - X / p : ℝ) : ℂ)) ≠ 0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (by exact_mod_cast hη.ne')) I_ne_zero)
       (by exact_mod_cast ht.ne')
-  have hB : ∀ s : ℝ, |s| = 1 → ∀ {B : ℝ → LF.Momentum → ℂ}, LadderAmp X P B →
+  have hB : ∀ s : ℝ, |s| = 1 → ∀ {B : ℝ → LF.Momentum → ℂ}, LadderAmp σ₀ X P B →
       MixedMass (volume : Measure ℝ) (fun m => B p (m, kT)) (fun m => ladMass X η s p (m, kT))
         (η * (1 - X / p)) := fun s hs B h => h.mixedMass hX hp hpP hη hs kT
   have hA2 : ∀ s : ℝ, |s| = 1 → MixedMass (volume : Measure ℝ) (fun m => ladA2 X B₂ p (m, kT))

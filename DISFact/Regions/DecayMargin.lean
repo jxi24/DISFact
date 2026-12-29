@@ -70,6 +70,27 @@ theorem DecayMargin.uniform (h : T.DecayMargin) :
   exact (mul_le_mul_of_nonneg_right (le_max_left _ _) (T.decayWeight_nonneg' _ ks)).trans
     (mul_le_mul_of_nonneg_left (T.decayWeight_anti hN ks) (le_max_right _ _))
 
+/-- **[H3.d12]** The total power of decay of a two-leg amplitude at equal momenta up to `ξ = 1`: `2N₀`, with a power
+`N₀ > 3/2` of [H3.m4]. -/
+noncomputable def CollinearScaling.topPower (hT : T.CollinearScaling) : ℝ :=
+  2 * hT.decayMargin.uniform.choose_spec.choose
+
+/-- **[H3.m9]** The power [H3.d12] is larger than `3`. -/
+theorem CollinearScaling.three_lt_topPower (hT : T.CollinearScaling) : 3 < hT.topPower := by
+  have h := hT.decayMargin.uniform.choose_spec.choose_spec.2.2.1
+  unfold topPower
+  linarith
+
+/-- **[H3.m10]** The uniform bound [H3.m4] with the power `N₀ = topPower / 2`. -/
+theorem CollinearScaling.decay_topPower (hT : T.CollinearScaling) :
+    ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧ ∀ (legs : List (FieldKind nf × Bool)) spins colors, ∃ C : ℝ, 0 ≤ C ∧ ∀ ks,
+      (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤
+        C * T.decayWeight (hT.topPower / 2) ks := by
+  obtain ⟨h0, h1, -, H⟩ := hT.decayMargin.uniform.choose_spec.choose_spec
+  refine ⟨_, h0, h1, fun legs spins colors => H legs spins colors _ (le_of_eq ?_)⟩
+  unfold topPower
+  ring
+
 /-- **[H3.m5]** The left plus fraction of two legs, one on each side of the cut, is the fraction of the left leg. -/
 theorem sum_left_two_leg (l r : FieldKind nf) (k k' : LC) :
     (∑ j with (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).2 = true,
