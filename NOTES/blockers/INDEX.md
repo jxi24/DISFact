@@ -127,6 +127,15 @@ B145 | decided (A) 2026-12-27, not implemented | H1 `pdf_finite` for the gluon a
 B148 | decided (A) 2026-12-27, not implemented | the `ggg` and ghost rules right of the cut lack a factor −1 (derivative coupling, physical outgoing momenta); mirror graphs get the wrong sign, also in `gggLorentzD` (B85); rec. (A) fix `bosonRule` | NOTES/blockers/B148.md
 B152 | decided 2026-12-27, not implemented | two loops: gluons on the Wilson line carry `g₀A₀`, so `pdfBare` needs a counterterm `δ_W` at `eikonalG` vertices from `g³` on; separate colour evaluator for `gggg` | NOTES/blockers/B152.md
 <<<<<<< HEAD
+<<<<<<< HEAD
+||||||| merged common ancestors
+<<<<<<<<< Temporary merge branch 1
+B161 | Lead decision (2026-12-28): option (A), constants uniform in the leg margins, may depend on the margin of the total plus fraction; not implemented | H3 does not give the η → 0 limit of two target K gluons: on the pole line `l₂⁺ = 0` the quark leg reaches 0 and the bound of `holder_gluon` is free there; rec. (A) size bound without gluon growth + power bound on the Hölder constant | NOTES/blockers/B161.md
+B162 | open, decision needed (with B161) | two gluons at small plus momentum: one minus component is not bounded by the leg virtualities, so the pole limit fails also with B161 (A); rec. (A) weight factor `(1 + \|k⁻\|P⁺/m²)^{−(1+β)}` for the gluon legs of the clause | NOTES/blockers/B162.md
+||||||||| f747909
+=========
+=======
+>>>>>>> origin/claude-h3-twopole
 B165 | Lead decision (2026-12-28): option (A), modified; implemented in PR #306 | the clause of B161 (A) does not bound the minus integrals of two target gluons; `gluon_zero` (1) gets decay in the gluon `l⁻` (`ρ > 1`) and in the total momentum `K` (not `β > 1/2`) | NOTES/blockers/B165.md
 ||||||| 841574e
 =======
@@ -134,3 +143,11 @@ B161 | Lead decision (2026-12-28): option (A), constants uniform in the leg marg
 B162 | decided with B165, 2026-12-28, see #306 (H3 clause) | two gluons at small plus momentum: one minus component is not bounded by the leg virtualities, so the pole limit fails also with B161 (A); rec. (A) weight factor `(1 + \|k⁻\|P⁺/m²)^{−(1+β)}` for the gluon legs of the clause | NOTES/blockers/B162.md
 >>>>>>> origin/claude-p4k2-wilson2
 B170 | open, paper study (G01 of #307), off P5.1's path | coefficient recursion [A.1e] subtracts the lower-order coefficient at `ε = 0`; at `a_s²` this loses `O(ε)` × pole | NOTES/blockers/B170.md
+<<<<<<< HEAD
+||||||| merged common ancestors
+>>>>>>>>> Temporary merge branch 2
+=======
+||||||| f747909
+B161 | Lead decision (2026-12-28): option (A), constants uniform in the leg margins, may depend on the margin of the total plus fraction; not implemented | H3 does not give the η → 0 limit of two target K gluons: on the pole line `l₂⁺ = 0` the quark leg reaches 0 and the bound of `holder_gluon` is free there; rec. (A) size bound without gluon growth + power bound on the Hölder constant | NOTES/blockers/B161.md
+B162 | open, decision needed (with B161) | two gluons at small plus momentum: one minus component is not bounded by the leg virtualities, so the pole limit fails also with B161 (A); rec. (A) weight factor `(1 + \|k⁻\|P⁺/m²)^{−(1+β)}` for the gluon legs of the clause | NOTES/blockers/B162.md
+>>>>>>> origin/claude-h3-twopole
