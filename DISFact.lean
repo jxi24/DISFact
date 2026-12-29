@@ -476,6 +476,9 @@ import DISFact.Assembly.OrderTwoAntiReal
 import DISFact.Assembly.OrderTwoAntiRealNest
 import DISFact.Assembly.OrderTwoAntiRealPre
 import DISFact.Assembly.OrderTwoAntiRealSum
+import DISFact.Assembly.OrderTwoAntiRev
+import DISFact.Assembly.OrderTwoAntiRevFlat
+import DISFact.Assembly.OrderTwoAntiRevWord
 import DISFact.Assembly.RegionSumStruck
 import DISFact.Assembly.OrderTwoLadderIntegral
 import DISFact.Assembly.OrderTwoLadderSum

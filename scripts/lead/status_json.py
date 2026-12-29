@@ -1,11 +1,11 @@
-"""Write the proof-status data of the GitHub Pages dashboard (dashboard/status.json), without any LLM.
+"""Write the proof-status data of the GitHub Pages site (status.json), without any LLM.
 
 Usage: python3 scripts/lead/status_json.py [OUT]   (default: <main checkout>/dashboard/status.json)
 
 Collects: counts per chapter from PROGRESS.md on origin/main; open sorry / TODO-def items; open PRs
 with CI state (gh); the last merged PRs; open blockers (NOTES/blockers/INDEX.md). Writes only if the
 content (ignoring the timestamp) changed; exit status 0 = written, 3 = unchanged. Used by the
-GitHub Pages dashboard workflow (.github/workflows/dashboard.yml), which serves dashboard/.
+GitHub Pages workflow (.github/workflows/dashboard.yml), which serves the site built from site/.
 """
 import collections, datetime, json, os, subprocess, sys
 
