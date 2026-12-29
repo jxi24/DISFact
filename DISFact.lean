@@ -310,6 +310,11 @@ import DISFact.Assembly.NonVacuityStruckRadial
 import DISFact.Assembly.NonVacuityStruckReal
 import DISFact.Assembly.NonVacuityStruckTrace
 import DISFact.Assembly.NonVacuityStruckValue
+import DISFact.Assembly.NonVacuityVertexGraph
+import DISFact.Assembly.NonVacuityVertexRegion
+import DISFact.Assembly.NonVacuityVertexRem
+import DISFact.Assembly.NonVacuityVertexSum
+import DISFact.Assembly.NonVacuityVertexPole
 import DISFact.Assembly.GluonTreePdf
 import DISFact.Assembly.HardKernelAntiChain
 import DISFact.Assembly.HardKernelAntiColour
