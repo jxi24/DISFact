@@ -107,7 +107,10 @@ theorem transportsD (f : Fin nf) (anti : Bool) (c : Option Bool) : TransportsD f
     intro h hh
     refine slots_wilD f anti _ _ _ .gluon (Or.inl ?_)
     cases anti <;> simp only [wilChain, ite_true, ite_false, Bool.false_eq_true, List.tail_cons, List.mem_cons, List.not_mem_nil,
-      or_false] at hh <;> rcases hh with rfl | rfl | rfl | rfl <;> simp
+      or_false] at hh <;> rcases hh with rfl | rfl | rfl | rfl <;>
+      first
+        | exact (show (1 : Fin 5) ≠ 0 by decide) | exact (show (2 : Fin 5) ≠ 0 by decide)
+        | exact (show (3 : Fin 5) ≠ 0 by decide) | exact (show (4 : Fin 5) ≠ 0 by decide)
   have hcons : wilChain anti = (wilChain anti).head! :: (wilChain anti).tail := by cases anti <;> rfl
   rw [hcons]
   exact pairHardMatD_relabel_of_two t₀.factorTerm tR.factorTerm (twoTargetGluons_wilD f anti _ _) rfl hpF hvF hins (fun _ => rfl)

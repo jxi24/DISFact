@@ -17,6 +17,21 @@ open _root_.DISFact.GE CtGraphs OrderOne CutGraph
 
 variable {nf : ℕ}
 
+/-- **[P4.h12.b.u.h18]** The pre-integrand [GE.E26a] of a PDF term with a one-line chain on each side and gluon legs at the target. -/
+theorem preIntegrandD_of_singles {G : CutGraph nf} (t : Term G) (H : HardSplit G) (η : ℝ) (d : ℂ) {qA qB : Fin G.g.nH} {vT : Fin G.g.nV}
+    (hk : t.kin.pdf.isSome = true) (hft : t.factorTerm = t) (hc : pdfChain t = some ([qA], [qB], 1))
+    (ht : ((List.finRange G.g.nV).find? fun v => G.g.kind v == .target) = some vT) (hl : pdfGluonLegTarget (Γ := G) vT = true)
+    (h0 : closedFermionLoops (Γ := G) = 0) :
+    preIntegrandD t H η d = 1 / ((Nat.factorial G.g.nV : ℂ) * (Nat.factorial G.g.nH : ℂ)) * GE.eikLinesD t H η *
+      ∑ σ ∈ Finset.univ.filter (fun σ : Assign G => tgtSpinOnly σ),
+        colorFactorD t σ * targetFactor t σ H.loops vT * pdfTargetMatD t H η d [qA] [qB] 1 (fun h => spin4 (G.g.field h) (σ h).1)
+          (spin4 (G.g.field (G.g.pair qB)) (σ (G.g.pair qB)).1) (spin4 (G.g.field qA) (σ qA).1) := by
+  unfold preIntegrandD
+  rw [ite_eq_left hk]
+  unfold pdfPreIntegrandD
+  rw [hc, ht]
+  simp only [List.head?_cons, List.getLast?_singleton, hft, hl, ite_true, h0, pow_zero, mul_one]
+
 section Graph
 
 variable (f : Fin nf) (anti : Bool) (c : Option Bool)
@@ -40,17 +55,12 @@ theorem transportsG : TransportsG f anti c := by
   have hlR : pdfGluonLegTarget (Γ := Γ.relabel σV σH) (σV (0 : Fin 5)) = true := (pdfGluonLegTarget_relabel _).trans hl₀
   have heik := W.eikLinesD (σV := σV) (σH := σH) (Term.base k R.unrelabel) (Term.base k R)
     (fun h L => propMom_base_unrelabel k R h L) ⟨0, L, 0, true⟩ η
-  unfold preIntegrandD
-  rw [ite_eq_left (by simp [Term.base, hk]), ite_eq_left (by simp [Term.base, hk])]
-  unfold pdfPreIntegrandD
-  rw [hcR, htR, hc₀]
-  erw [ht₀]
-  simp only [List.head?_cons, List.getLast?_singleton, hft]
-  erw [hlR, hl₀]
-  simp only [ite_true]
-  erw [closedFermionLoops_wilG_relabel f anti c, closedFermionLoops_wilG f anti c, heik]
+  refine (preIntegrandD_of_singles (Term.base k R) ⟨0, L, 0, true⟩ η d (by simp [Term.base, hk]) (hft R) hcR htR hlR
+    (closedFermionLoops_wilG_relabel f anti c)).trans (Eq.trans ?_ (preIntegrandD_of_singles (Term.base k R.unrelabel) ⟨0, L, 0, true⟩
+      η d (by simp [Term.base, hk]) (hft R.unrelabel) hc₀ ht₀ hl₀ (closedFermionLoops_wilG f anti c)).symm)
+  refine congrArg₂ (· * ·) (congrArg₂ (· * ·) rfl heik) ?_
   rw [sum_assign_unrelabel]
-  refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
+  refine Finset.sum_congr rfl fun σ _ => ?_
   have key : ∀ (h x : Fin 14), x = h → spin4 (Γ.g.field x) (σ x).1 = spin4 (Γ.g.field h) (σ h).1 := by
     rintro h _ rfl
     rfl
