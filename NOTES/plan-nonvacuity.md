@@ -177,7 +177,7 @@ finite, no pole. This is a script with my own normalization of the paper formula
 | 0.5 | 100 | 0.11592 | 6.0e-6 (*) | 0.19543 | −5.4e-5 (*) |
 | 0.5 | 1000 | 0.15233 | 1.3e-5 (*) | 0.23190 | 1.2e-5 (*) |
 
-(*) At the level of the quadrature error of this script (relative 1e-5 to 1e-4 of the two terms; not estimated separately). These entries show the cancellation of the logarithm, not the power.
+(*) Quadrature error, not a value: a finer grid (`x = 0.1, 0.3`, `Q = 100, 1000`) changes these entries by about their own size (e.g. −3.5e-4 → −7.7e-5, 2.9e-5 → −4.6e-5). They show the cancellation of the logarithm, not the power; `x = 0.5` was not repeated.
 
 **What is proved (Lean, Feynman gauge, `ξ = 1`).**
 - Exact cut at `ε → 0`: `ladder_exact_tendsto` [P5.V.1.L2]. `S²` depends on `κ·k_T`, so `splitDR_exact` of the struck line does not apply. Route used: the component of `κ` orthogonal to `k_T` and the
