@@ -270,6 +270,14 @@ import DISFact.Assembly.NonVacuity
 import DISFact.Assembly.NonVacuityScheme
 import DISFact.Assembly.NonVacuityLimit
 import DISFact.Assembly.NonVacuityDisFinite
+import DISFact.Assembly.NonVacuityBall
+import DISFact.Assembly.NonVacuityBallAdm
+import DISFact.Assembly.NonVacuityLadderCut
+import DISFact.Assembly.NonVacuityLadderDom
+import DISFact.Assembly.NonVacuityLadderForm
+import DISFact.Assembly.NonVacuityLadderHard
+import DISFact.Assembly.NonVacuityLadderKernel
+import DISFact.Assembly.NonVacuityLadderValue
 import DISFact.Assembly.NonVacuityLadderExact
 import DISFact.Assembly.NonVacuityLadderFamily
 import DISFact.Assembly.NonVacuityLadderGraph
