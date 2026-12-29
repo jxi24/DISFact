@@ -2734,6 +2734,73 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.S1.e9 | `DISFact.NonVac.radialDimReg_integral_zero` | `DISFact/Assembly/NonVacuityStruckValue.lean` | theorem | proved |  |
 | P5.V.1.S1.e10 | `DISFact.NonVac.ExactForm.breakpoints_eq` | `DISFact/Assembly/NonVacuityStruckValue.lean` | theorem | proved |  |
 | P5.V.1.S1.e11 | `DISFact.NonVac.ExactForm.hardValueOne_eq` | `DISFact/Assembly/NonVacuityStruckValue.lean` | theorem | proved | The value of the hard loop |
+| P5.V.1.X2.t1 | `DISFact.NonVac.firstPair` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
+| P5.V.1.X2.t2 | `DISFact.NonVac.secondPair` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
+| P5.V.1.X2.t3 | `DISFact.NonVac.tabSide` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
+| P5.V.1.X2.t4 | `DISFact.NonVac.realG_tables` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.a1 | `DISFact.NonVac.exists_relabel_of_tables` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | A forward graph with the tables of `realG` is a relabelling of it |
+| P5.V.1.X2.a2 | `DISFact.NonVac.injective_five` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.a | `DISFact.NonVac.exists_first_relabel` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | Graphs with the order `vertexFirst` |
+| P5.V.1.X2.b | `DISFact.NonVac.exists_second_relabel` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | Graphs with the order `vertexSecond` |
+| P5.V.1.X2.c1 | `DISFact.NonVac.sum_two_cuts` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | Two cuts |
+| P5.V.1.X2.c2 | `DISFact.NonVac.vertex_mem_disGraphs` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.c3 | `DISFact.NonVac.tab_index` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.c4 | `DISFact.NonVac.sum_two_cuts_of_eq` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.c5 | `DISFact.NonVac.target_left` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.c | `DISFact.NonVac.first_cut_sum` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | The cut sum of a graph with the order `vertexFirst` |
+| P5.V.1.X2.d | `DISFact.NonVac.second_cut_sum` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | The cut sum of a graph with the order `vertexSecond` |
+| P5.V.1.X4.d1 | `DISFact.NonVac.vtxB` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d2 | `DISFact.NonVac.vtxNum` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d3 | `DISFact.NonVac.vtxPdf` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d4 | `DISFact.NonVac.vtxR` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.h1 | `DISFact.NonVac.vtxW_scale` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h2 | `DISFact.NonVac.vtxReg_eq` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The four region terms |
+| P5.V.1.X4.h3 | `DISFact.NonVac.analyticAt_vtxNum` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h4 | `DISFact.NonVac.vtxW1_zero` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h5 | `DISFact.NonVac.vtxB_zero` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The double pole cancels |
+| P5.V.1.X4.h6 | `DISFact.NonVac.vtxNum_zero` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h7 | `DISFact.NonVac.vtxPdf_zero` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h8 | `DISFact.NonVac.vtx_residue_sum` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The single poles |
+| P5.V.1.X4.d5 | `DISFact.NonVac.vtxRes` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d6 | `DISFact.NonVac.vtxC` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.a | `DISFact.NonVac.vtx_region_limit` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The poles of the region terms cancel |
+| P5.V.1.X4.h9 | `DISFact.NonVac.regPsi_born` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.d7 | `DISFact.NonVac.vtxK` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.b | `DISFact.NonVac.vtxResidue_split` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The UV residue |
+| P5.V.1.X4.d8 | `DISFact.NonVac.vtxLim` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d9 | `DISFact.NonVac.vtxExact` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.c | `DISFact.NonVac.vertex_tendsto_of_exact` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | Reduction of both orders to the exact cuts |
+| P5.V.1.X4.d10 | `DISFact.NonVac.ExactVertexLimit` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def | The open statement on the exact cuts |
+| P5.V.1.X4 | `DISFact.NonVac.orderBound_vertex_of_exact` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The two vertex orders from the exact cuts |
+| P5.V.1.X3.d1 | `DISFact.NonVac.vtxW1` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | def | def |  |
+| P5.V.1.X3.d2 | `DISFact.NonVac.vtxW2` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | def | def |  |
+| P5.V.1.X3.d3 | `DISFact.NonVac.vtxI` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | def | def |  |
+| P5.V.1.X3.d4 | `DISFact.NonVac.vtxT` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | def | def |  |
+| P5.V.1.X3.h1 | `DISFact.NonVac.abs_vtxWeight_le` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h2 | `DISFact.NonVac.vtxW_facts` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h3 | `DISFact.NonVac.vtxEnd_integral` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h4 | `DISFact.NonVac.vtxI_eq` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved | The integral over `p` |
+| P5.V.1.X3.h5 | `DISFact.NonVac.meromorphicAt_vtxT` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h6 | `DISFact.NonVac.vtx_alg` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h7 | `DISFact.NonVac.vtx_conv_value` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved | The convolution with the PDF of the witness |
+| P5.V.1.X3.a | `DISFact.NonVac.vtx_region_real` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved | The region term `T_{T}` of the two real vertex cuts for the witness near `ε = 0` |
+| P5.V.1.X3.g1 | `DISFact.NonVac.outer_orders` | `DISFact/Assembly/NonVacuityVertexRem.lean` | theorem | proved |  |
+| P5.V.1.X3.g2 | `DISFact.NonVac.outer_uv_zero` | `DISFact/Assembly/NonVacuityVertexRem.lean` | theorem | proved |  |
+| P5.V.1.X3.g3 | `DISFact.NonVac.outer_remainder` | `DISFact/Assembly/NonVacuityVertexRem.lean` | theorem | proved | The remainder of a cut of a vertex order |
+| P5.V.1.X3.d5 | `DISFact.NonVac.vtxV` | `DISFact/Assembly/NonVacuityVertexSum.lean` | def | def |  |
+| P5.V.1.X3.d6 | `DISFact.NonVac.vtxUR` | `DISFact/Assembly/NonVacuityVertexSum.lean` | def | def |  |
+| P5.V.1.X3.d7 | `DISFact.NonVac.vtxUV` | `DISFact/Assembly/NonVacuityVertexSum.lean` | def | def |  |
+| P5.V.1.X3.d8 | `DISFact.NonVac.vtxReg` | `DISFact/Assembly/NonVacuityVertexSum.lean` | def | def |  |
+| P5.V.1.X3.h8 | `DISFact.NonVac.wN_eq` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.h9 | `DISFact.NonVac.born_weight'` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.h10 | `DISFact.NonVac.meromorphicAt_vtx` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.b | `DISFact.NonVac.vtx_pdf_real` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The region term `T_{T,x}` of the real cuts |
+| P5.V.1.X3.c | `DISFact.NonVac.vtx_pdf_virtual` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The region term `T_{T,x}` of the virtual cuts |
+| P5.V.1.X3.h11 | `DISFact.NonVac.vtxV_value` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.d | `DISFact.NonVac.vtx_region_virtual` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The region term `T_{T}` of the virtual cuts |
+| P5.V.1.X3.h12 | `DISFact.NonVac.vertex_classes` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.e | `DISFact.NonVac.first_near` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The two cuts of the order `vertexFirst` near `ε = 0` |
+| P5.V.1.X3.f | `DISFact.NonVac.second_near` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The two cuts of the order `vertexSecond` near `ε = 0` |
 | P5.F | `DISFact.sum_conv_coeff_odd` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_coeff_eq_of_agree` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_oneLoopCoeff_three` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |

@@ -2710,6 +2710,73 @@ P5.V.1.S1.d12 | DISFact.NonVac.struckN | NonVacuityStruckValue.lean:19 | The con
 P5.V.1.S1.e9 | DISFact.NonVac.radialDimReg_integral_zero | NonVacuityStruckValue.lean:23 | The transverse integral of `0`
 P5.V.1.S1.e10 | DISFact.NonVac.ExactForm.breakpoints_eq | NonVacuityStruckValue.lean:34 | The breakpoints [GE.E29b] of the hard loop
 P5.V.1.S1.e11 | DISFact.NonVac.ExactForm.hardValueOne_eq | NonVacuityStruckValue.lean:92 | The value of the hard loop at `Re ε < 0`, `η > 0` and a fixed target leg `k`,...
+P5.V.1.X2.t1 | DISFact.NonVac.firstPair | NonVacuityVertexGraph.lean:22 | The partner of each half-edge, gluon vertex on the left target leg
+P5.V.1.X2.t2 | DISFact.NonVac.secondPair | NonVacuityVertexGraph.lean:25 | The partner of each half-edge, gluon vertex on the right target leg
+P5.V.1.X2.t3 | DISFact.NonVac.tabSide | NonVacuityVertexGraph.lean:28 | The sides of the five vertices
+P5.V.1.X2.t4 | DISFact.NonVac.realG_tables | NonVacuityVertexGraph.lean:31 | The tables describe the graphs `realG`
+P5.V.1.X2.a1 | DISFact.NonVac.exists_relabel_of_tables | NonVacuityVertexGraph.lean:45 | A forward graph with the tables of `realG` is a relabelling of it , with any...
+P5.V.1.X2.a2 | DISFact.NonVac.injective_five | NonVacuityVertexGraph.lean:90 | Five different vertices give an injective map
+P5.V.1.X2.a | DISFact.NonVac.exists_first_relabel | NonVacuityVertexGraph.lean:97 | Graphs with the order `vertexFirst` are relabellings of `T x c y c' T`
+P5.V.1.X2.b | DISFact.NonVac.exists_second_relabel | NonVacuityVertexGraph.lean:134 | Graphs with the order `vertexSecond` are relabellings of `T c y c' x T`
+P5.V.1.X2.c1 | DISFact.NonVac.sum_two_cuts | NonVacuityVertexGraph.lean:174 | Two cuts
+P5.V.1.X2.c2 | DISFact.NonVac.vertex_mem_disGraphs | NonVacuityVertexGraph.lean:210 | The labellings of the four cuts are DIS graphs of order two
+P5.V.1.X2.c3 | DISFact.NonVac.tab_index | NonVacuityVertexGraph.lean:222 | On a real cut the target, the photon vertices and gluon vertex `3` are fixed...
+P5.V.1.X2.c4 | DISFact.NonVac.sum_two_cuts_of_eq | NonVacuityVertexGraph.lean:229 | [P5.V.1.X2.c1] for a graph `Γ` that is a relabelled real cut, with its own na...
+P5.V.1.X2.c5 | DISFact.NonVac.target_left | NonVacuityVertexGraph.lean:249 | The target is left of every cut
+P5.V.1.X2.c | DISFact.NonVac.first_cut_sum | NonVacuityVertexGraph.lean:259 | The cut sum of a graph with the order `vertexFirst` for the witness
+P5.V.1.X2.d | DISFact.NonVac.second_cut_sum | NonVacuityVertexGraph.lean:275 | The cut sum of a graph with the order `vertexSecond`
+P5.V.1.X4.d1 | DISFact.NonVac.vtxB | NonVacuityVertexPole.lean:22 | The bracket of the double pole of the two terms `T_{T}`
+P5.V.1.X4.d2 | DISFact.NonVac.vtxNum | NonVacuityVertexPole.lean:26 | `ε²` times the two terms `T_{T}`, at `Q = 1` and without the common constant
+P5.V.1.X4.d3 | DISFact.NonVac.vtxPdf | NonVacuityVertexPole.lean:31 | `ε` times the two terms `T_{T,x}`, without the common constant
+P5.V.1.X4.d4 | DISFact.NonVac.vtxR | NonVacuityVertexPole.lean:35 | The residue of the two terms `T_{T}`
+P5.V.1.X4.h1 | DISFact.NonVac.vtxW_scale | NonVacuityVertexPole.lean:39 | The dependence of the two integrals on `Q`
+P5.V.1.X4.h2 | DISFact.NonVac.vtxReg_eq | NonVacuityVertexPole.lean:54 | The four region terms in terms of the two numerators
+P5.V.1.X4.h3 | DISFact.NonVac.analyticAt_vtxNum | NonVacuityVertexPole.lean:78 | The two numerators are analytic at `0`
+P5.V.1.X4.h4 | DISFact.NonVac.vtxW1_zero | NonVacuityVertexPole.lean:111 | The integral `W₁` at `ε = 0`
+P5.V.1.X4.h5 | DISFact.NonVac.vtxB_zero | NonVacuityVertexPole.lean:126 | The double pole cancels
+P5.V.1.X4.h6 | DISFact.NonVac.vtxNum_zero | NonVacuityVertexPole.lean:149 | The numerator of the terms `T_{T}` vanishes at `0`; its derivative is [P5.V.1...
+P5.V.1.X4.h7 | DISFact.NonVac.vtxPdf_zero | NonVacuityVertexPole.lean:165 | The numerator of the terms `T_{T,x}` at `0`
+P5.V.1.X4.h8 | DISFact.NonVac.vtx_residue_sum | NonVacuityVertexPole.lean:175 | The single poles
+P5.V.1.X4.d5 | DISFact.NonVac.vtxRes | NonVacuityVertexPole.lean:181 | The residue of the UV subtraction of the region terms
+P5.V.1.X4.d6 | DISFact.NonVac.vtxC | NonVacuityVertexPole.lean:184 | The part of the limit of the region terms that does not depend on `Q`
+P5.V.1.X4.a | DISFact.NonVac.vtx_region_limit | NonVacuityVertexPole.lean:190 | The poles of the region terms cancel against the region part of the UV value,...
+P5.V.1.X4.h9 | DISFact.NonVac.regPsi_born | NonVacuityVertexPole.lean:252 | The region density at the Born point
+P5.V.1.X4.d7 | DISFact.NonVac.vtxK | NonVacuityVertexPole.lean:265 | The factor between the Born graph and the UV pole of a vertex cut
+P5.V.1.X4.b | DISFact.NonVac.vtxResidue_split | NonVacuityVertexPole.lean:269 | The UV residue is that of the exact Born graph minus that of the region terms...
+P5.V.1.X4.d8 | DISFact.NonVac.vtxLim | NonVacuityVertexPole.lean:300 | The limit of the region terms with their part of the UV value
+P5.V.1.X4.d9 | DISFact.NonVac.vtxExact | NonVacuityVertexPole.lean:305 | What is left of a vertex order
+P5.V.1.X4.c | DISFact.NonVac.vertex_tendsto_of_exact | NonVacuityVertexPole.lean:313 | Reduction of both orders to the exact cuts
+P5.V.1.X4.d10 | DISFact.NonVac.ExactVertexLimit | NonVacuityVertexPole.lean:337 | The open statement on the exact cuts of the model graphs `Γ₁` (real), `Γ₂` (v...
+P5.V.1.X4 | DISFact.NonVac.orderBound_vertex_of_exact | NonVacuityVertexPole.lean:344 | The two vertex orders from the exact cuts
+P5.V.1.X3.d1 | DISFact.NonVac.vtxW1 | NonVacuityVertexRegion.lean:16 | The first integral that is left after the endpoint `p = x` is split off
+P5.V.1.X3.d2 | DISFact.NonVac.vtxW2 | NonVacuityVertexRegion.lean:20 | The second integral, from the numerator in `4 - 2ε` dimensions
+P5.V.1.X3.d3 | DISFact.NonVac.vtxI | NonVacuityVertexRegion.lean:24 | The integral over `p` of the region term, continued to a neighbourhood of `ε...
+P5.V.1.X3.d4 | DISFact.NonVac.vtxT | NonVacuityVertexRegion.lean:28 | The region term `T_{T}` of a real vertex cut, without the coupling factor
+P5.V.1.X3.h1 | DISFact.NonVac.abs_vtxWeight_le | NonVacuityVertexRegion.lean:32 | The two weights are bounded
+P5.V.1.X3.h2 | DISFact.NonVac.vtxW_facts | NonVacuityVertexRegion.lean:43 | The two integrals are analytic at `0`, and their integrands are integrable fo...
+P5.V.1.X3.h3 | DISFact.NonVac.vtxEnd_integral | NonVacuityVertexRegion.lean:54 | The endpoint integral
+P5.V.1.X3.h4 | DISFact.NonVac.vtxI_eq | NonVacuityVertexRegion.lean:82 | The integral over `p` for `Re ε < 0`
+P5.V.1.X3.h5 | DISFact.NonVac.meromorphicAt_vtxT | NonVacuityVertexRegion.lean:111 | The region term is meromorphic at `0`
+P5.V.1.X3.h6 | DISFact.NonVac.vtx_alg | NonVacuityVertexRegion.lean:133 | The algebra of the integrand
+P5.V.1.X3.h7 | DISFact.NonVac.vtx_conv_value | NonVacuityVertexRegion.lean:153 | The convolution with the PDF of the witness for a hard factor with the coeffi...
+P5.V.1.X3.a | DISFact.NonVac.vtx_region_real | NonVacuityVertexRegion.lean:242 | The region term `T_{T}` of the two real vertex cuts for the witness near `ε =...
+P5.V.1.X3.g1 | DISFact.NonVac.outer_orders | NonVacuityVertexRem.lean:28 | The vertices on the quark line of the graphs `realG`, for a list of quark steps
+P5.V.1.X3.g2 | DISFact.NonVac.outer_uv_zero | NonVacuityVertexRem.lean:91 | The real cuts have no UV value, on every labelling
+P5.V.1.X3.g3 | DISFact.NonVac.outer_remainder | NonVacuityVertexRem.lean:109 | The remainder of a cut of a vertex order
+P5.V.1.X3.d5 | DISFact.NonVac.vtxV | NonVacuityVertexSum.lean:23 | The region term `T_{T}` of a virtual vertex cut, without the coupling factor
+P5.V.1.X3.d6 | DISFact.NonVac.vtxUR | NonVacuityVertexSum.lean:28 | The region term `T_{T,x}` of a real vertex cut, without the coupling factor
+P5.V.1.X3.d7 | DISFact.NonVac.vtxUV | NonVacuityVertexSum.lean:33 | The region term `T_{T,x}` of a virtual vertex cut, without the coupling factor
+P5.V.1.X3.d8 | DISFact.NonVac.vtxReg | NonVacuityVertexSum.lean:38 | All region terms of a vertex order
+P5.V.1.X3.h8 | DISFact.NonVac.wN_eq | NonVacuityVertexSum.lean:42 | The normalization of the PDF graphs in terms of that of the form factor
+P5.V.1.X3.h9 | DISFact.NonVac.born_weight' | NonVacuityVertexSum.lean:69 | The Born factor in front of a PDF graph
+P5.V.1.X3.h10 | DISFact.NonVac.meromorphicAt_vtx | NonVacuityVertexSum.lean:75 | The four functions are meromorphic at `0`
+P5.V.1.X3.b | DISFact.NonVac.vtx_pdf_real | NonVacuityVertexSum.lean:112 | The region term `T_{T,x}` of the real cuts near `ε = 0`, on every labelling
+P5.V.1.X3.c | DISFact.NonVac.vtx_pdf_virtual | NonVacuityVertexSum.lean:156 | The region term `T_{T,x}` of the virtual cuts near `ε = 0`, on every graph of...
+P5.V.1.X3.h11 | DISFact.NonVac.vtxV_value | NonVacuityVertexSum.lean:189 | The value of the form factor term in the normalization of the other region terms
+P5.V.1.X3.d | DISFact.NonVac.vtx_region_virtual | NonVacuityVertexSum.lean:207 | The region term `T_{T}` of the virtual cuts near `ε = 0`, on every graph of t...
+P5.V.1.X3.h12 | DISFact.NonVac.vertex_classes | NonVacuityVertexSum.lean:232 | The classes of the four cuts
+P5.V.1.X3.e | DISFact.NonVac.first_near | NonVacuityVertexSum.lean:249 | The two cuts of the order `vertexFirst` near `ε = 0`
+P5.V.1.X3.f | DISFact.NonVac.second_near | NonVacuityVertexSum.lean:271 | The two cuts of the order `vertexSecond` near `ε = 0`
 P5.F | DISFact.sum_conv_coeff_odd | OddOrder.lean:10 | At odd coupling power the highest hard coefficient multiplies the order-one PDF
 P5.F | DISFact.sum_conv_coeff_eq_of_agree | OddOrder.lean:21 | Any witness agreeing through hard order J gives the full factorized sum throu...
 P5.F | DISFact.sum_conv_oneLoopCoeff_three | OddOrder.lean:34 | The existing one-loop coefficient witness also suffices for the factorized su...
