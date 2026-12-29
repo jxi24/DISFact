@@ -2,6 +2,10 @@ import DISFact.Assembly.FactorizeRemainder
 import DISFact.Assembly.UVStruckLabelSide
 import DISFact.Assembly.UVVertexRightInput
 import DISFact.Assembly.UVVertexTreeValue
+import DISFact.Assembly.OrderTwoMatchingLimit
+import DISFact.Assembly.WilsonOneAnti
+import DISFact.Assembly.WilsonTwoTransG
+import DISFact.Assembly.H3TwoGluon
 
 /-!
 # Chapter 8 — PDFs and coefficient functions: assembly (P4), second part
@@ -640,7 +644,7 @@ theorem sum_regionTermValue_one_ward (ren : MSbarScheme th D) (hren : ren.Valid)
   rw [h1, h2, Finset.mul_sum]
   exact Finset.sum_congr rfl fun p _ => h3 p
 
-/-- **[P4] (TODO) Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the
+/-- **[P4] Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the
 sum over graphs with `gPower = k` of the dim-reg subtraction terms (with MS-bar PDF
 renormalization at `μf`) tends, as `ε → 0`, to the `(g_s/4π)^k` term of the product of
 coefficients (powers of `a_s`) and PDFs (powers of `g_s/(4π)`), decision Q-D6, 2026-12-02,
@@ -650,7 +654,11 @@ times the weight `i.weight x` ([G.3a]: `x` for `F2`; decision of the project lea
 Old → new (project lead 2026-12-27, #261): new hypotheses `k ≤ 2` and `ξ = 1`
 (`th.gaugeParam = 1`; general `ξ` is deferred, #57). Above order two
 `coeff` uses the placeholder value 0 of [G.37], [G.38] (#260), so the general statement is probably
-false at even `k ≥ 4`. The open case is `k = 2`. -/
+false at even `k ≥ 4`.
+
+Proved 2026-12-28: `k = 0` [P4.h7], `k = 1` [P4.h8], `k = 2` [P4.h16] with the class sums of the graphs with one
+[P4.h12.a] and two [P4.h12.b] target K gluons; the limit `η → 0` of the latter is [H3.z] from the H3 clause
+`gluon_zero`. The gluon channel is `0` in the present evaluator (#288). -/
 theorem tendsto_sum_regionTermValue (hξ : th.gaugeParam = 1) (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     {K : ℕ} (hfin : ren.FiniteFor T K) {k : ℕ} (hk : k ≤ K) (hk2 : k ≤ 2)
@@ -668,7 +676,14 @@ theorem tendsto_sum_regionTermValue (hξ : th.gaugeParam = 1) (ren : MSbarScheme
     simpa using tendsto_sum_regionTermValue_one_of_ward ren hren T hT hfin hk i x hμr hμf
       (sum_regionTermValue_one_ward ren hren T hT i x μr μf)
   obtain rfl : k = 2 := by omega
-  · sorry
+  exact tendsto_sum_regionTermValue_two_of_classes hξ ren hren T hT hfin hk i x hμr hμf
+    (by
+      filter_upwards [eventually_gt_atTop (0 : ℝ)] with Q hQ f anti m s _
+      exact WilsonOne.regionXClass i ren.ct hξ T hT μr x.2.1 x.2.2 hQ f anti m s)
+    (by
+      filter_upwards [eventually_gt_atTop (0 : ℝ)] with Q hQ f anti c
+      exact OrderTwo.regionWClass_of_poleRegular ren.ct T
+        (OrderTwo.twoGluonPoleRegular_of_collinearScaling hT) i x.2.1 x.2.2 hQ.ne' μr f anti c)
 
 
 /-- **[P5.1a] P5.1 for one instance, from [R.15], [P4] and [P3].** For one target obeying H3, H1
