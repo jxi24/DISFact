@@ -505,7 +505,7 @@ theorem integrable_treeQuarkDensity_slice (k : Kin nf) (hT : k.T.CollinearScalin
     (fun x z => handbagAmp k f ⟨A, z.1, z.2⟩ ⟨A, z.1, z.2⟩ x)
     (fun x => ((1 / 2 : ℂ) • gammaPlus) x.2.2 x.2.1)
     (fun x => continuous_handbagAmp_proj k hT f hA hAP x)
-    (fun x => exists_handbagAmp_proj_bound k hT f hA x) c
+    (fun x => exists_handbagAmp_proj_bound k hT f hA hAP x) c
 
 /-- **[P4.h7.h37]** Integrability of the Born cut-slice integrand of the tree antiquark density
 from [H3] (`0 < A < P⁺`; [P4.h7.h33], [P4.h7.h35], [R.15a.3.p2m.h136]). -/
@@ -519,7 +519,7 @@ theorem integrable_treeAntiquarkDensity_slice (k : Kin nf) (hT : k.T.CollinearSc
     (fun x z => antiHandbagAmp k f ⟨A, z.1, z.2⟩ ⟨A, z.1, z.2⟩ x)
     (fun x => ((1 / 2 : ℂ) • gammaPlus) x.2.1 x.2.2)
     (fun x => continuous_antiHandbagAmp_proj k hT f hA hAP x)
-    (fun x => exists_antiHandbagAmp_proj_bound k hT f hA x) c
+    (fun x => exists_antiHandbagAmp_proj_bound k hT f hA hAP x) c
 
 /-- **[P4.h7.h38]** [P4.h7.h32] with the integrability premise discharged from [H3]
 ([P4.h7.h36]; `q_T = 0`, `0 < −q̂⁺ < P⁺`). -/

@@ -6,4 +6,5 @@ __pycache__/
 /.claude/handoff/
 /.claude/status-page/
 /dashboard/status.json
+/_site/
 /.claude/settings.local.json

@@ -51,18 +51,19 @@ theorem continuous_antiHandbagAmp_proj {nf : ℕ} (k : Kin nf) (hT : k.T.Colline
 
 /-- **[R.15a.3.p2m.h137]** H3 decay at a fixed positive antiquark plus component. -/
 theorem exists_antiHandbagAmp_proj_bound {nf : ℕ} (k : Kin nf) (hT : k.T.CollinearScaling)
-    (f : Fin nf) {A : ℝ} (hA : 0 < A) (x : Fin 3 × Fin 4 × Fin 4) :
+    (f : Fin nf) {A : ℝ} (hA : 0 < A) (hAP : A < k.T.Pplus) (x : Fin 3 × Fin 4 × Fin 4) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℝ) (v : EuclideanSpace ℝ (Fin 2)),
       ‖antiHandbagAmp k f ⟨A, m, v⟩ ⟨A, m, v⟩ x‖ ≤
         C * ((1 + (|2 * A * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
-  obtain ⟨η, -, -, hdec⟩ := hT.decay
-  obtain ⟨C, hC⟩ := hdec [(.antiquark f, true), (.quark f, false)]
-    (Fin.cons x.2.1 (Fin.cons x.2.2 finZeroElim)) (Fin.cons x.1 (Fin.cons x.1 finZeroElim)) 2
+  obtain ⟨η, -, -, hdec⟩ := hT.decayMargin.margin
+  obtain ⟨C, -, hC⟩ := hdec [(.antiquark f, true), (.quark f, false)]
+    (Fin.cons x.2.1 (Fin.cons x.2.2 finZeroElim)) (Fin.cons x.1 (Fin.cons x.1 finZeroElim))
+    _ (k.T.margin_pos hAP) 2
   have hP := k.T.Pplus_pos
   have hc0p : 0 < (|A / k.T.Pplus| ^ (1 - η)) ^ 2 :=
     pow_pos (Real.rpow_pos_of_pos (abs_pos.2 (div_pos hA hP).ne') _) 2
   refine ⟨max C 0 / (|A / k.T.Pplus| ^ (1 - η)) ^ 2, by positivity, fun m v => ?_⟩
-  have h := hC ![⟨A, m, v⟩, ⟨A, m, v⟩]
+  have h := hC ![⟨A, m, v⟩, ⟨A, m, v⟩] (k.T.two_leg_margin _ _ _ le_rfl)
   simp only [TargetSubgraph.decayWeight, antiHandbag_ks_apply, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin, List.length_cons, List.length_nil] at h
   have hdot : LC.dot ⟨A, m, v⟩ ⟨A, m, v⟩ = 2 * A * m - ‖v‖ ^ 2 := by
@@ -394,7 +395,7 @@ theorem integrable_termEvalDAt_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf
       continuous_finsetSum _ fun x _ =>
         (continuous_antiHandbagAmp_proj k hT f hA hAP x).mul continuous_const
     exact this.measurable
-  choose C hC0 hCb using fun x => exists_antiHandbagAmp_proj_bound k hT f hA x
+  choose C hC0 hCb using fun x => exists_antiHandbagAmp_proj_bound k hT f hA hAP x
   have hGb : ∀ m v, ‖G m v‖ ≤ (∑ x, C x * ‖c x‖) *
       ((1 + (|2 * -(factorKin k).q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
     intro m v
@@ -461,7 +462,7 @@ theorem integrable_termEvalDAt_target_antiCtCurrentRight (f : Fin nf) (k : Kin n
       continuous_finsetSum _ fun x _ =>
         (continuous_antiHandbagAmp_proj k hT f hA hAP x).mul continuous_const
     exact this.measurable
-  choose C hC0 hCb using fun x => exists_antiHandbagAmp_proj_bound k hT f hA x
+  choose C hC0 hCb using fun x => exists_antiHandbagAmp_proj_bound k hT f hA hAP x
   have hGb : ∀ m v, ‖G m v‖ ≤ (∑ x, C x * ‖c x‖) *
       ((1 + (|2 * -(factorKin k).q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
     intro m v

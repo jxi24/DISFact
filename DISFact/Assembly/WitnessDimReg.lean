@@ -1083,7 +1083,7 @@ theorem integrable_spacelikeWitness_projected_cut (ct : CounterTerms th.nf) (f :
           ⟨A, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ + c, p.2⟩ j) := by
   let k := GE.disKin th ct (spacelikeQuarkTarget th.nf f) i x Q μ
   have hT : k.T.CollinearScaling := spacelikeQuarkTarget_collinearScaling th.nf f
-  obtain ⟨C, hC, hdecay⟩ := CtGraphs.exists_handbagAmp_proj_bound k hT f hA j
+  obtain ⟨C, hC, hdecay⟩ := CtGraphs.exists_handbagAmp_proj_bound k hT f hA hAP j
   exact CtGraphs.integrable_slope_slice_of_decay
     (G := fun m v => CtGraphs.handbagAmp k f ⟨A, m, v⟩ ⟨A, m, v⟩ j)
     (CtGraphs.continuous_handbagAmp_proj k hT f hA hAP j).measurable
@@ -1434,13 +1434,13 @@ private theorem integrable_projected_cut_assignment {nf : ℕ} (k : Kin nf)
         Finset.sum_const, Finset.card_univ, Fintype.card_fin]
       fun_prop
     simpa [TargetSubgraph.collinearDist] using hd.tendsto z₀
-  obtain ⟨η, _, _, hdec⟩ := hT.decay
-  obtain ⟨C, hC⟩ := hdec legs spins colors 2
+  obtain ⟨η, _, _, hdec⟩ := hT.decayMargin.margin
+  obtain ⟨C, -, hC⟩ := hdec legs spins colors _ (k.T.margin_pos hAP) 2
   let W := (|A / k.T.Pplus| ^ (1 - η)) ^ 2
   have hW : 0 < W := by dsimp [W]; positivity
   refine CtGraphs.integrable_slope_slice_of_decay hU.measurable hA k.T.m_pos.ne'
     (C := max C 0 / W) (by positivity) (fun m v => ?_) c
-  have hm := hC ![⟨A, m, v⟩, ⟨A, m, v⟩]
+  have hm := hC ![⟨A, m, v⟩, ⟨A, m, v⟩] (k.T.two_leg_margin _ _ _ le_rfl)
   simp only [legs, TargetSubgraph.decayWeight, List.length_cons, List.length_nil, hks,
     Finset.prod_const, Finset.card_univ, Fintype.card_fin] at hm
   have hd : LC.dot ⟨A, m, v⟩ ⟨A, m, v⟩ = 2 * A * m - ‖v‖ ^ 2 := by

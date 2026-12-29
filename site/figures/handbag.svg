@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img" aria-label="Handbag graph with its hard and collinear parts" font-family="inherit">
+<rect x="215" y="58" width="270" height="62" rx="16" fill="var(--hard)" fill-opacity=".13" stroke="var(--hard)" stroke-width="1.5"/>
+<rect x="205" y="150" width="290" height="125" rx="16" fill="var(--col)" fill-opacity=".13" stroke="var(--col)" stroke-width="1.5"/>
+<path d="M285 212L285 90" fill="none" stroke="currentColor" stroke-width="2" /><path d="M7 0L-5 -5.5L-5 5.5Z" fill="currentColor" transform="translate(285.0 151.0) rotate(-90.0)"/>
+<path d="M285 90L350 90" fill="none" stroke="currentColor" stroke-width="2" /><path d="M7 0L-5 -5.5L-5 5.5Z" fill="currentColor" transform="translate(317.5 90.0) rotate(0.0)"/>
+<path d="M350 90L415 90" fill="none" stroke="currentColor" stroke-width="2" /><path d="M7 0L-5 -5.5L-5 5.5Z" fill="currentColor" transform="translate(382.5 90.0) rotate(0.0)"/>
+<path d="M415 90L415 212" fill="none" stroke="currentColor" stroke-width="2" /><path d="M7 0L-5 -5.5L-5 5.5Z" fill="currentColor" transform="translate(415.0 151.0) rotate(90.0)"/>
+<ellipse cx="350" cy="235" rx="105" ry="26" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2"/><text x="292.25" y="240" font-size="15" text-anchor="middle" fill="currentColor" >T</text>
+<path d="M350 30L350 285" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="285" cy="90" r="3.5" fill="currentColor"/>
+<circle cx="415" cy="90" r="3.5" fill="currentColor"/>
+<path d="M210.0 40.0L209.9 42.9L210.1 45.3L211.0 46.7L212.6 46.9L214.9 46.2L217.5 45.0L220.1 43.8L222.4 43.1L224.0 43.3L224.9 44.7L225.1 47.1L225.0 50.0L224.9 52.9L225.1 55.3L226.0 56.7L227.6 56.9L229.9 56.2L232.5 55.0L235.1 53.8L237.4 53.1L239.0 53.3L239.9 54.7L240.1 57.1L240.0 60.0L239.9 62.9L240.1 65.3L241.0 66.7L242.6 66.9L244.9 66.2L247.5 65.0L250.1 63.8L252.4 63.1L254.0 63.3L254.9 64.7L255.1 67.1L255.0 70.0L254.9 72.9L255.1 75.3L256.0 76.7L257.6 76.9L259.9 76.2L262.5 75.0L265.1 73.8L267.4 73.1L269.0 73.3L269.9 74.7L270.1 77.1L270.0 80.0L269.9 82.9L270.1 85.3L271.0 86.7L272.6 86.9L274.9 86.2L277.5 85.0L280.1 83.8L282.4 83.1L284.0 83.3L284.9 84.7L285.1 87.1L285.0 90.0" fill="none" stroke="currentColor" stroke-width="2" />
+<path d="M415.0 90.0L417.6 91.2L419.9 91.9L421.5 91.7L422.4 90.3L422.6 87.9L422.5 85.0L422.4 82.1L422.6 79.7L423.5 78.3L425.1 78.1L427.4 78.8L430.0 80.0L432.6 81.2L434.9 81.9L436.5 81.7L437.4 80.3L437.6 77.9L437.5 75.0L437.4 72.1L437.6 69.7L438.5 68.3L440.1 68.1L442.4 68.8L445.0 70.0L447.6 71.2L449.9 71.9L451.5 71.7L452.4 70.3L452.6 67.9L452.5 65.0L452.4 62.1L452.6 59.7L453.5 58.3L455.1 58.1L457.4 58.8L460.0 60.0L462.6 61.2L464.9 61.9L466.5 61.7L467.4 60.3L467.6 57.9L467.5 55.0L467.4 52.1L467.6 49.7L468.5 48.3L470.1 48.1L472.4 48.8L475.0 50.0L477.6 51.2L479.9 51.9L481.5 51.7L482.4 50.3L482.6 47.9L482.5 45.0L482.4 42.1L482.6 39.7L483.5 38.3L485.1 38.1L487.4 38.8L490.0 40.0" fill="none" stroke="currentColor" stroke-width="2" />
+<text x="195" y="38" font-size="15" text-anchor="end" fill="currentColor" >γ*(q)</text>
+<text x="505" y="38" font-size="15" text-anchor="start" fill="currentColor" >γ*(q)</text>
+<text x="272" y="182" font-size="15" text-anchor="end" fill="currentColor" >k</text>
+<text x="505" y="94" font-size="15" text-anchor="start" fill="var(--hard)" >hard part H</text>
+<text x="510" y="217" font-size="15" text-anchor="start" fill="var(--col)" >target-collinear part A</text>
+<text x="350" y="22" font-size="13" text-anchor="middle" fill="currentColor" >cut (final state)</text>
+</svg>

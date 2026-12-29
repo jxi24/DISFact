@@ -23,9 +23,9 @@ variable {nf : ℕ}
 theorem treeDom_le_one (T : TargetSubgraph nf) (δ km : ℝ) (kT : EuclideanSpace ℝ (Fin 2)) :
     treeDom T δ km kT ≤ 1 := by
   unfold treeDom
-  have h1 : (1 + (2 * (δ * T.Pplus) / T.m ^ 2 * km) ^ 2)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by
-    linarith [sq_nonneg (2 * (δ * T.Pplus) / T.m ^ 2 * km)])
-  have h2 : (1 + ‖T.m⁻¹ • kT‖ ^ 2) ^ (-(4 : ℝ) / 2) ≤ 1 :=
+  have h1 : (1 + (2 * (δ * T.Pplus) / T.m ^ 2 * km) ^ 2) ^ (-(3 / 2 : ℝ) / 2) ≤ 1 :=
+    Real.rpow_le_one_of_one_le_of_nonpos (by linarith [sq_nonneg (2 * (δ * T.Pplus) / T.m ^ 2 * km)]) (by norm_num)
+  have h2 : (1 + ‖T.m⁻¹ • kT‖ ^ 2) ^ (-(3 : ℝ) / 2) ≤ 1 :=
     Real.rpow_le_one_of_one_le_of_nonpos (by linarith [sq_nonneg ‖T.m⁻¹ • kT‖]) (by norm_num)
   exact (mul_le_mul h1 h2 (by positivity) zero_le_one).trans_eq (one_mul 1)
 

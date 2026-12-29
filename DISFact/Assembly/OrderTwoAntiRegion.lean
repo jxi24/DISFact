@@ -102,25 +102,37 @@ theorem collinearScaling_cjTarget {T : TargetSubgraph nf} (hT : T.CollinearScali
       (sum_side_eq g g' true _).trans (h2.trans (sum_side_eq g g' false _).symm),
       (sum_side_eq g g' true _).trans (h3.trans (sum_side_eq g g' false _).symm)⟩
   decay := by
-    obtain ⟨η, h0, h1, H⟩ := hT.decay
-    refine ⟨η, h0, h1, fun legs spins colors N => ?_⟩
+    obtain ⟨η, N₀, h0, h1, h2, H⟩ := hT.decay
+    refine ⟨η, N₀, h0, h1, h2, fun legs spins colors => ?_⟩
     by_cases hl : ∃ g g', legs = [(.quark g, true), (.antiquark g', false)]
     · obtain ⟨g, g', rfl⟩ := hl
-      choose B hB using fun a b : Fin 4 => H [(.antiquark g, true), (.quark g', false)] (Fin.cons a (Fin.cons b finZeroElim))
-        (Fin.cons (colors 0) (Fin.cons (colors 1) finZeroElim)) N
-      refine ⟨∑ a, ∑ b, ‖DiracModel4.C a (spins 0) * DiracModel4.C (spins 1) b‖ * B a b, fun ks => ?_⟩
-      have h2 := norm_cj_sum_le (W := ∏ j : Fin 2, |(ks j).plus / T.Pplus| ^ (1 - η)) (s0 := spins 0) (s1 := spins 1) (B := B)
-        (F := fun a b => T.amp [(.antiquark g, true), (.quark g', false)] ks (Fin.cons a (Fin.cons b finZeroElim))
-          (Fin.cons (colors 0) (Fin.cons (colors 1) finZeroElim)))
-        (V := T.decayWeight (legs := [(.antiquark g, true), (.quark g', false)]) N ks) (fun a b => hB a b ks)
-        (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) _)
-      exact h2
-    · refine ⟨0, fun ks => ?_⟩
-      have : cjAmp T.amp legs ks spins colors = 0 := by
+      have key : ∀ (N : ℝ) (B : Fin 4 → Fin 4 → ℝ) (ks : Fin 2 → LC),
+          (∀ a b, (∏ j : Fin 2, |(ks j).plus / T.Pplus| ^ (1 - η)) *
+            ‖T.amp [(.antiquark g, true), (.quark g', false)] ks (Fin.cons a (Fin.cons b finZeroElim))
+              (Fin.cons (colors 0) (Fin.cons (colors 1) finZeroElim))‖ ≤
+            B a b * T.decayWeight (legs := [(.antiquark g, true), (.quark g', false)]) N ks) →
+          (∏ j : Fin 2, |(ks j).plus / T.Pplus| ^ (1 - η)) *
+            ‖(cjTarget T).amp [(.quark g, true), (.antiquark g', false)] ks spins colors‖ ≤
+            (∑ a, ∑ b, ‖DiracModel4.C a (spins 0) * DiracModel4.C (spins 1) b‖ * B a b) *
+              T.decayWeight (legs := [(.antiquark g, true), (.quark g', false)]) N ks := fun N B ks h =>
+        norm_cj_sum_le (W := ∏ j : Fin 2, |(ks j).plus / T.Pplus| ^ (1 - η)) (s0 := spins 0) (s1 := spins 1) (B := B)
+          (F := fun a b => T.amp [(.antiquark g, true), (.quark g', false)] ks (Fin.cons a (Fin.cons b finZeroElim))
+            (Fin.cons (colors 0) (Fin.cons (colors 1) finZeroElim)))
+          (V := T.decayWeight (legs := [(.antiquark g, true), (.quark g', false)]) N ks) h
+          (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) _)
+      refine ⟨fun δ hδ N => ?_, ?_⟩
+      · choose B hB using fun a b : Fin 4 => (H [(.antiquark g, true), (.quark g', false)]
+          (Fin.cons a (Fin.cons b finZeroElim)) (Fin.cons (colors 0) (Fin.cons (colors 1) finZeroElim))).1 δ hδ N
+        refine ⟨_, fun ks hk => key N B ks fun a b => hB a b ks ?_⟩
+        exact (congrArg (· / T.Pplus) (sum_side_eq g g' true fun j => (ks j).plus)).symm.trans_le hk
+      · choose B hB using fun a b : Fin 4 => (H [(.antiquark g, true), (.quark g', false)]
+          (Fin.cons a (Fin.cons b finZeroElim)) (Fin.cons (colors 0) (Fin.cons (colors 1) finZeroElim))).2
+        exact ⟨_, fun ks => key N₀ B ks fun a b => hB a b ks⟩
+    · have z : ∀ ks, (cjTarget T).amp legs ks spins colors = 0 := fun ks => by
         by_contra h
         exact hl (cjAmp_ne_zero h)
-      change _ * ‖cjAmp T.amp legs ks spins colors‖ ≤ _
-      rw [this, norm_zero, mul_zero, zero_mul]
+      refine ⟨fun δ _ N => ⟨0, fun ks _ => ?_⟩, ⟨0, fun ks => ?_⟩⟩ <;>
+        rw [z, norm_zero, mul_zero, zero_mul]
   holder := by
     obtain ⟨α, h0, h1, H⟩ := hT.holder
     refine ⟨α, h0, h1, fun legs spins colors δ hδ N => ?_⟩
@@ -150,17 +162,22 @@ theorem collinearScaling_cjTarget {T : TargetSubgraph nf} (hT : T.CollinearScali
         exact hl (cjAmp_ne_zero h)
       change ‖cjAmp T.amp legs ks spins colors - cjAmp T.amp legs ks' spins colors‖ ≤ _
       rw [h3, h3, sub_self, norm_zero, zero_mul, zero_mul]
-  holder_gluon := by
-    refine ⟨1, one_pos, le_rfl, fun legs spins colors δ hδ N => ⟨0, fun S ks ks' hk _ => ?_⟩⟩
-    have h3 : ∀ ks, cjAmp T.amp legs ks spins colors = 0 := fun ks => by
+  gluon_zero := by
+    refine ⟨1, one_pos, le_rfl, fun legs spins colors δ₀ hδ₀ N =>
+      ⟨1, 2, 0, 0, one_pos, le_rfl, one_lt_two, le_rfl, fun S δ hδ => ?_⟩⟩
+    have h3 : ∀ k, (cjTarget T).GluonSetConserving δ₀ δ legs S k →
+        ∀ ks, cjAmp T.amp legs ks spins colors = 0 := fun k hk ks => by
       by_contra h
       obtain ⟨g, g', rfl⟩ := cjAmp_ne_zero h
       obtain ⟨⟨i, hi⟩, hS, -⟩ := hk
       have := hS i hi
       change Fin 2 at i
       fin_cases i <;> cases this
-    change ‖cjAmp T.amp legs ks spins colors - cjAmp T.amp legs ks' spins colors‖ ≤ _
-    rw [h3, h3, sub_self, norm_zero, zero_mul, zero_mul]
+    refine ⟨fun ks hk => ?_, fun ks ks' hk _ => ?_⟩
+    · change _ * ‖cjAmp T.amp legs ks spins colors‖ ≤ _
+      rw [h3 ks hk ks, norm_zero, mul_zero, zero_mul]
+    · change ‖cjAmp T.amp legs ks spins colors - cjAmp T.amp legs ks' spins colors‖ ≤ _
+      rw [h3 ks hk ks, h3 ks hk ks', sub_self, norm_zero, zero_mul, zero_mul, zero_mul]
   spacelike legs ks spins colors h := by
     obtain ⟨g, g', rfl⟩ := cjAmp_ne_zero h
     obtain ⟨s, c, h'⟩ := exists_of_cjAmp_ne_zero h

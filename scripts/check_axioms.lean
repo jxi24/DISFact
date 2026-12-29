@@ -11,8 +11,8 @@ Run with `lake env lean scripts/check_axioms.lean`.
   axiom-clean: the abstract P3 [P3.A], the B9 certificate and fix [H2.v3], [H2.v9]–[H2.v11], [R.18], and the
   non-vacuity of H3 [H3.1].
 * `#report_axioms` only reports (a warning if non-standard axioms appear, never an error). Used
-  for the current proof target `dis_factorization_oneLoop`, expected to show `sorryAx` until its
-  dependencies are proved.
+  for proof targets in progress; `dis_factorization_oneLoop` is asserted since 2026-12-28 and
+  no longer reported here.
 -/
 
 open Lean Elab Command
@@ -48,8 +48,9 @@ elab "#report_axioms " id:ident : command => do
 #assert_standard_axioms DISFact.not_isPurePole_msbarFactor_mul_inv_div
 #assert_standard_axioms DISFact.exists_collinearScaling_nontrivial
 
--- Current proof target: report only.
-#report_axioms DISFact.dis_factorization_oneLoop
+-- One-loop milestone, proved 2026-12-28.
+#assert_standard_axioms DISFact.tendsto_sum_regionTermValue
+#assert_standard_axioms DISFact.dis_factorization_oneLoop
 
 -- Final target: fails while any `sorry` remains.
 #print axioms DISFact.dis_factorization

@@ -36,7 +36,7 @@ noncomputable def wilWt (b : Bool) (X η' : ℝ) (p : ℝ) : ℂ :=
 noncomputable def wilPhi (b : Bool) (X η η' : ℝ) (ε : ℂ) (B : ℝ → LF.Momentum → ℂ) (p : ℝ) (y : LF.Momentum) : ℂ :=
   (Real.pi : ℂ) ^ (1 - ε) * Gamma ε * (wilWt b X η' p * B p y * ladMass X η (sgR b) p y ^ (-ε))
 
-variable {b : Bool} {X P η η' : ℝ} {B : ℝ → LF.Momentum → ℂ}
+variable {b : Bool} {σ₀ X P η η' : ℝ} {B : ℝ → LF.Momentum → ℂ}
 
 /-- **[P4.h13.reg.c.u.h2]** Below the threshold everything vanishes. -/
 theorem wil_of_le {p : ℝ} (hp : p ≤ X) : (∀ m kT v ρ, wilKer b X η η' B p m kT v ρ = 0) ∧ wilWt b X η' p = 0 ∧
@@ -99,7 +99,7 @@ theorem splitDR_wilKer (hX : 0 < X) (hη : 0 < η) {ε : ℂ} (hε : ε ≠ 0) (
   simp only [mixIntegrand, integral_dirac]
 
 /-- **[P4.h13.reg.c.u.b] PDF side:** the integral over the target leg's minus component inside the continued integral. -/
-theorem splitDR_integral_wilKer (hX : 0 < X) (hη : 0 < η) (hB : LadderAmp X P B) {ε : ℂ} (hε : ε ≠ 0) (hε1 : ‖ε‖ < 1)
+theorem splitDR_integral_wilKer (hX : 0 < X) (hη : 0 < η) (hB : LadderAmp σ₀ X P B) {ε : ℂ} (hε : ε ≠ 0) (hε1 : ‖ε‖ < 1)
     {p : ℝ} (hpP : p ≠ P) (kT : EuclideanSpace ℝ (Fin 2)) :
     splitDR 2 (fun v ρ => ∫ m : ℝ, wilKer b X η η' B p (m + pdfGluonMinus X (p, kT) v ρ) kT v ρ) (2 - 2 * ε) =
       ∫ m : ℝ, wilPhi b X η η' ε B p (m, kT) := by
@@ -154,10 +154,10 @@ theorem norm_ladMass_le' {p : ℝ} (hX : 0 < X) (hp : X < p) (hη : 0 ≤ η) (h
     _ = _ := by ring
 
 /-- **[P4.h13.reg.c.u.c] The majorant** `(l⁺)^{−1−Re ε}` times an integrable function of `(k⁻, k_T)`, uniform in `η ≤ 1`, `η'`. -/
-theorem exists_wilPhi_bound (b : Bool) (hX : 0 < X) (hB : LadderAmp X P B) {ε : ℂ} (hre : ε.re < 0) (hε1 : ‖ε‖ < 1) :
+theorem exists_wilPhi_bound (b : Bool) (hX : 0 < X) (hB : LadderAmp σ₀ X P B) {ε : ℂ} (hre : ε.re < 0) (hε1 : ‖ε‖ < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ η η', 0 ≤ η → η ≤ 1 → ∀ p, X < p → ∀ y,
-      ‖wilPhi b X η η' ε B p y‖ ≤ C * ((p - X) ^ (-ε.re - 1) * legDom y) := by
-  obtain ⟨C₀, hC₀0, hC₀⟩ := hB.decay 5
+      ‖wilPhi b X η η' ε B p y‖ ≤ C * ((p - X) ^ (-ε.re - 1) * topDom (σ₀ - 1) y) := by
+  obtain ⟨C₀, hC₀0, hC₀⟩ := hB.decay_top
   set σ := -ε.re with hσ
   have hσ0 : 0 < σ := by rw [hσ]; linarith
   have hσ1 : σ ≤ 1 := by have := (abs_le.1 (abs_re_le_norm ε)).1; rw [hσ]; linarith
@@ -192,23 +192,23 @@ theorem exists_wilPhi_bound (b : Bool) (hX : 0 < X) (hB : LadderAmp X P B) {ε :
         gcongr
         calc L ^ σ ≤ L ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le l1 hσ1
           _ = L := Real.rpow_one L
-  have hb : ‖B p y‖ * L ≤ C₀ * legDom y := le_legDom y (by positivity) (by
-    refine le_trans (le_of_eq ?_) (hC₀ p hp y); ring)
+  have hb : ‖B p y‖ * L ≤ C₀ * topDom (σ₀ - 1) y := by
+    simpa only [Real.rpow_one] using le_topDom 1 y (hC₀ p hp y)
   have hpow : (p - X) ^ (σ - 1) = (p - X) ^ σ * (p - X)⁻¹ := by rw [Real.rpow_sub_one hl.ne', div_eq_mul_inv]
   unfold wilPhi
   rw [norm_mul, norm_mul (_ * _) (_ ^ _), norm_mul (wilWt _ _ _ _), hpow]
   calc _ ≤ G * (2 * Real.pi * (p - X)⁻¹ * ‖B p y‖ * (E * ((p - X) ^ σ * (K ^ σ * L)))) := by gcongr
     _ = G * (2 * Real.pi) * E * K ^ σ * ((p - X) ^ σ * (p - X)⁻¹) * (‖B p y‖ * L) := by ring
-    _ ≤ G * (2 * Real.pi) * E * K ^ σ * ((p - X) ^ σ * (p - X)⁻¹) * (C₀ * legDom y) := by gcongr
+    _ ≤ G * (2 * Real.pi) * E * K ^ σ * ((p - X) ^ σ * (p - X)⁻¹) * (C₀ * topDom (σ₀ - 1) y) := by gcongr
     _ = _ := by ring
 
 /-- **[P4.h13.reg.c.u.d5]** The majorant as a function on the space of `(p⁺, (k⁻, k_T))`. -/
-noncomputable def wilDom (X P σ : ℝ) (z : ℝ × LF.Momentum) : ℝ :=
-  (Ioc X P).indicator (fun p => (p - X) ^ (σ - 1)) z.1 * legDom z.2
+noncomputable def wilDom (X P σ t : ℝ) (z : ℝ × LF.Momentum) : ℝ :=
+  (Ioc X P).indicator (fun p => (p - X) ^ (σ - 1)) z.1 * topDom t z.2
 
-/-- **[P4.h13.reg.c.u.h7]** It is integrable for `σ > 0`. -/
-theorem integrable_wilDom (X P : ℝ) {σ : ℝ} (hσ : 0 < σ) : Integrable (wilDom X P σ) := by
-  refine Integrable.mul_prod ?_ integrable_legDom
+/-- **[P4.h13.reg.c.u.h7]** It is integrable for `σ > 0` and `t > 2`. -/
+theorem integrable_wilDom (X P : ℝ) {σ t : ℝ} (hσ : 0 < σ) (ht : 2 < t) : Integrable (wilDom X P σ t) := by
+  refine Integrable.mul_prod ?_ (integrable_topDom ht)
   rw [integrable_indicator_iff measurableSet_Ioc]
   rcases le_or_gt P X with h | h
   · rw [Ioc_eq_empty (not_lt.2 h)]; exact integrableOn_empty
@@ -219,8 +219,8 @@ theorem integrable_wilDom (X P : ℝ) {σ : ℝ} (hσ : 0 < σ) : Integrable (wi
   exact (intervalIntegrable_iff_integrableOn_Ioc_of_le h.le).1 h2
 
 /-- **[P4.h13.reg.c.u.h8]** The integrand is below the majorant everywhere. -/
-theorem norm_wilPhi_le_dom (b : Bool) (hX : 0 < X) (hB : LadderAmp X P B) {ε : ℂ} (hre : ε.re < 0) (hε1 : ‖ε‖ < 1) :
-    ∃ C : ℝ, ∀ η η', 0 ≤ η → η ≤ 1 → ∀ z : ℝ × LF.Momentum, ‖wilPhi b X η η' ε B z.1 z.2‖ ≤ C * wilDom X P (-ε.re) z := by
+theorem norm_wilPhi_le_dom (b : Bool) (hX : 0 < X) (hB : LadderAmp σ₀ X P B) {ε : ℂ} (hre : ε.re < 0) (hε1 : ‖ε‖ < 1) :
+    ∃ C : ℝ, ∀ η η', 0 ≤ η → η ≤ 1 → ∀ z : ℝ × LF.Momentum, ‖wilPhi b X η η' ε B z.1 z.2‖ ≤ C * wilDom X P (-ε.re) (σ₀ - 1) z := by
   obtain ⟨C, hC0, hC⟩ := exists_wilPhi_bound b hX hB hre hε1
   refine ⟨C, fun η η' hη hη1 z => ?_⟩
   unfold wilDom
@@ -273,7 +273,7 @@ theorem continuousAt_ladMass (s : ℝ) {z : ℝ × LF.Momentum} (hz : z.1 ≠ 0)
   exact h1.mul ((continuous_ofReal.continuousAt.comp h2).sub continuousAt_const)
 
 /-- **[P4.h13.reg.c.u.h9]** Joint measurability. -/
-theorem aestronglyMeasurable_wilPhi (hX : 0 < X) (hη : 0 < η) (hB : LadderAmp X P B) (ε : ℂ) :
+theorem aestronglyMeasurable_wilPhi (hX : 0 < X) (hη : 0 < η) (hB : LadderAmp σ₀ X P B) (ε : ℂ) :
     AEStronglyMeasurable (fun z : ℝ × LF.Momentum => wilPhi b X η η' ε B z.1 z.2) := by
   have hS : MeasurableSet (Ioo X P ×ˢ (univ : Set LF.Momentum)) := measurableSet_Ioo.prod MeasurableSet.univ
   have hc : ContinuousOn (fun z : ℝ × LF.Momentum => wilPhi b X η η' ε B z.1 z.2) (Ioo X P ×ˢ univ) := by
@@ -303,10 +303,10 @@ theorem aestronglyMeasurable_wilPhi (hX : 0 < X) (hη : 0 < η) (hB : LadderAmp 
       rw [hB.supp z.1 (lt_of_le_of_ne (not_lt.1 fun h4 => h ⟨⟨h3, h4⟩, mem_univ _⟩) (Ne.symm hz))]; ring
 
 /-- **[P4.h13.reg.c.u.h10]** The integrand is integrable in `(p⁺, (k⁻, k_T))`. -/
-theorem integrable_wilPhi (hX : 0 < X) (hη : 0 < η) (hη1 : η ≤ 1) (hB : LadderAmp X P B) {ε : ℂ} (hre : ε.re < 0)
+theorem integrable_wilPhi (hX : 0 < X) (hη : 0 < η) (hη1 : η ≤ 1) (hB : LadderAmp σ₀ X P B) {ε : ℂ} (hre : ε.re < 0)
     (hε1 : ‖ε‖ < 1) : Integrable fun z : ℝ × LF.Momentum => wilPhi b X η η' ε B z.1 z.2 := by
   obtain ⟨C, hC⟩ := norm_wilPhi_le_dom b hX hB hre hε1
-  exact ((integrable_wilDom X P (by linarith)).const_mul C).mono' (aestronglyMeasurable_wilPhi hX hη hB ε)
+  exact ((integrable_wilDom X P (by linarith) (by linarith [hB.three_lt])).const_mul C).mono' (aestronglyMeasurable_wilPhi hX hη hB ε)
     (.of_forall (hC η η' hη.le hη1))
 
 /-- **[P4.h13.reg.c.u.d] The two orders of integration agree**, and both are the integral over `(p⁺, (k⁻, k_T))`. -/
@@ -327,15 +327,15 @@ theorem wilPhi_fubini {F : ℝ × LF.Momentum → ℂ} (hF : Integrable F) :
 
 /-- **[P4.h13.reg.c.u.e] The limit `η → 0⁺`**, eikonal `i0` at `κη`: it does not depend on `κ`. The target density is `0` at timelike
 `k`. -/
-theorem tendsto_integral_wilPhi (b : Bool) (κ : ℝ) (hX : 0 < X) (hB : LadderAmp X P B)
+theorem tendsto_integral_wilPhi (b : Bool) (κ : ℝ) (hX : 0 < X) (hB : LadderAmp σ₀ X P B)
     (hs : ∀ p, X < p → ∀ y, B p y ≠ 0 → 2 * p * y.1 ≤ ‖y.2‖ ^ 2) {ε : ℂ} (hre : ε.re < 0) (hε1 : ‖ε‖ < 1) :
     Tendsto (fun η : ℝ => ∫ z : ℝ × LF.Momentum, wilPhi b X η (κ * η) ε B z.1 z.2) (𝓝[>] 0)
       (𝓝 (∫ z : ℝ × LF.Momentum, wilPhi b X 0 0 ε B z.1 z.2)) := by
   obtain ⟨C, hC⟩ := norm_wilPhi_le_dom b hX hB hre hε1
   have h01 : ∀ᶠ η : ℝ in 𝓝[>] 0, 0 < η ∧ η ≤ 1 := by
     filter_upwards [Ioc_mem_nhdsGT (zero_lt_one' ℝ)] with η hη using hη
-  refine tendsto_integral_filter_of_dominated_convergence (fun z => C * wilDom X P (-ε.re) z) ?_ ?_
-    ((integrable_wilDom X P (by linarith)).const_mul C) (.of_forall fun z => ?_)
+  refine tendsto_integral_filter_of_dominated_convergence (fun z => C * wilDom X P (-ε.re) (σ₀ - 1) z) ?_ ?_
+    ((integrable_wilDom X P (by linarith) (by linarith [hB.three_lt])).const_mul C) (.of_forall fun z => ?_)
   · filter_upwards [h01] with η hη using aestronglyMeasurable_wilPhi hX hη.1 hB ε
   · filter_upwards [h01] with η hη using .of_forall (hC η (κ * η) hη.1.le hη.2)
   rcases le_or_gt z.1 X with hp | hp
@@ -402,7 +402,7 @@ noncomputable def wilU (b : Bool) (X : ℝ) (B : ℝ → LF.Momentum → ℂ) (C
 
 /-- **[P4.h13.reg.c.u.g]** A family that is `w₀ C(ε)` times the integral at small `η`, with the eikonal `i0` at `κη`, has the continued
 limit `w₀` times that of [P4.h13.reg.c.u.d6]. -/
-theorem limCont_wil (b : Bool) (κ : ℝ) (hX : 0 < X) (hB : LadderAmp X P B)
+theorem limCont_wil (b : Bool) (κ : ℝ) (hX : 0 < X) (hB : LadderAmp σ₀ X P B)
     (hs : ∀ p, X < p → ∀ y, B p y ≠ 0 → 2 * p * y.1 ≤ ‖y.2‖ ^ 2) {v : ℝ → ℂ → ℂ} {C : ℂ → ℂ} {w₀ : ℂ}
     (hv : ∀ ε : ℂ, ε.re < 0 → ‖ε‖ < 1 → ∀ η, 0 < η → η ≤ 1 →
       v η ε = w₀ * C ε * ∫ z : ℝ × LF.Momentum, wilPhi b X η (κ * η) ε B z.1 z.2) {ε : ℂ} (hε : ‖ε‖ < 1) :
@@ -427,9 +427,9 @@ noncomputable def densW {nf : ℕ} (T : TargetSubgraph nf) (f : Fin nf) (p : ℝ
 
 /-- **[P4.h13.reg.c.u.h11]** It has support, continuity and decay from [H3], and vanishes at timelike momentum. -/
 theorem ladderAmp_densW {nf : ℕ} {T : TargetSubgraph nf} (hT : T.CollinearScaling) (f : Fin nf) (hX : 0 < X) :
-    LadderAmp X T.Pplus (densW T f) ∧ ∀ p, X < p → ∀ y, densW T f p y ≠ 0 → 2 * p * y.1 ≤ ‖y.2‖ ^ 2 := by
+    LadderAmp hT.topPower X T.Pplus (densW T f) ∧ ∀ p, X < p → ∀ y, densW T f p y ≠ 0 → 2 * p * y.1 ≤ ‖y.2‖ ^ 2 := by
   constructor
-  · have h := LadderAmp.sum (Finset.univ : Finset (Fin 3 × Fin 4 × Fin 4)) (X := X) (P := T.Pplus)
+  · have h := LadderAmp.sum (Finset.univ : Finset (Fin 3 × Fin 4 × Fin 4)) (X := X) (P := T.Pplus) hT.three_lt_topPower
       (fun c => ((1 / 2 : ℂ) • gammaPlus) c.2.2 c.2.1) fun c _ =>
         ladderAmp_of_H3 hT hX (.quark f) (.antiquark f) (Fin.cons c.2.1 (Fin.cons c.2.2 finZeroElim))
           (Fin.cons c.1 (Fin.cons c.1 finZeroElim))

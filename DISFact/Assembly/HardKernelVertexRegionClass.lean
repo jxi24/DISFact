@@ -83,11 +83,11 @@ theorem integrable_flowDensity (K : Kin th.nf) (hT : K.T.CollinearScaling) (a : 
   · change Integrable fun p : LF.Momentum => K.T.treeAntiquarkDensity f ⟨A, p.1, p.2⟩
     simp only [treeAntiquarkDensity_eq_sum_antiHandbagAmp]
     exact integrable_slice_of_sum hA K.T.m_pos.ne' (fun x z => antiHandbagAmp K f ⟨A, z.1, z.2⟩ ⟨A, z.1, z.2⟩ x)
-      _ (fun x => continuous_antiHandbagAmp_proj K hT f hA hAP x) (fun x => exists_antiHandbagAmp_proj_bound K hT f hA x)
+      _ (fun x => continuous_antiHandbagAmp_proj K hT f hA hAP x) (fun x => exists_antiHandbagAmp_proj_bound K hT f hA hAP x)
   · change Integrable fun p : LF.Momentum => K.T.treeQuarkDensity f ⟨A, p.1, p.2⟩
     simp only [treeQuarkDensity_eq_sum_handbagAmp]
     exact integrable_slice_of_sum hA K.T.m_pos.ne' (fun x z => handbagAmp K f ⟨A, z.1, z.2⟩ ⟨A, z.1, z.2⟩ x)
-      _ (fun x => continuous_handbagAmp_proj K hT f hA hAP x) (fun x => exists_handbagAmp_proj_bound K hT f hA x)
+      _ (fun x => continuous_handbagAmp_proj K hT f hA hAP x) (fun x => exists_handbagAmp_proj_bound K hT f hA hAP x)
 
 /-- **[P4.h13.reg.e14.e.h4]** The Collins tree PDFs as integrals over `(k⁻, k_T)`. -/
 theorem collinsTreePdf_eq_integral (K : Kin th.nf) (hT : K.T.CollinearScaling) (a : Bool) (f : Fin th.nf) {x : ℝ}

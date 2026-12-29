@@ -1,5 +1,7 @@
 # H3 `decay` at large x: study for issue #366
 
+**Update 2026-12-29:** adopted with `1/2 < η` and implemented in Lean (#374, `Q-H3-LARGEX.md`). The study below describes the clause before the change.
+
 Tags: **[L]** read off from the Lean source, **[P]** paper argument, **[N]** numerical (`scripts/h3_decay_check.py`, 40 s).
 **No Lean was compiled.** Nothing here changes H3; section 5 is a proposal for the project lead. FR = `DISFact/Graphs/FeynmanRules.lean`, other files are in `DISFact/Assembly/`.
 Notation: `ξ` = total plus fraction leaving `T` on the left, `M` target mass, `S = 1 + (|k²| + k_T²)/m²`, `w_N = ∏ S_j^(−N)`.
