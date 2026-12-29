@@ -189,6 +189,7 @@ import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
 import DISFact.Regions.DecayMargin
 import DISFact.Regions.SpacelikeWitness
+import DISFact.Regions.EdgeWitness
 import DISFact.Graphs.RelabelValue
 import DISFact.Graphs.FermionOrder
 import DISFact.Graphs.QuarkReturns
@@ -266,6 +267,9 @@ import DISFact.Assembly.FactorizeRemainder
 import DISFact.Assembly.MatchingSplit
 import DISFact.Assembly.GraphRemainder
 import DISFact.Assembly.NonVacuity
+import DISFact.Assembly.NonVacuityScheme
+import DISFact.Assembly.NonVacuityLimit
+import DISFact.Assembly.NonVacuityDisFinite
 import DISFact.Assembly.GluonTreePdf
 import DISFact.Assembly.HardKernelAntiChain
 import DISFact.Assembly.HardKernelAntiColour

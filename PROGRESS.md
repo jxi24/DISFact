@@ -2245,6 +2245,30 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.S.2 | `DISFact.summedRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Power counting |
 | P5.S.3 | `DISFact.graphRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | H4 and H5 give the bound for each forward graph |
 | P5.V.1 | `DISFact.OneLoopGraphRemainderNonvacuous` | `DISFact/Assembly/NonVacuity.lean` | def | def | Statement, not proved: the assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target |
+| P5.V.1.R1 | `DISFact.CtGraphs.eventually_ct_eq_msbarDelta2_of_se` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | The counterterms from `se_finite` alone |
+| P5.V.1.R2 | `DISFact.CtGraphs.vertexSide_at` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | The vertex side at one `Q` |
+| P5.V.1.R3 | `DISFact.CtGraphs.tendsto_sum_notKeep_of_ct` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | The other graphs at one `Q` |
+| P5.V.1.R4 | `DISFact.exists_tendsto_sum_remainderUVValueD_of_se` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | The UV values summed over all graphs have a limit at every `Q > 0` |
+| P5.V.1.R5 | `DISFact.dis_finite_two_of_summedRemainder` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | `dis_finite` at `k = 2` from the PDFs and the summed remainder |
+| P5.V.1.R6 | `DISFact.dis_finite_two_of_graphRemainder` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | `dis_finite` at `k = 2` from the PDFs, `se_finite` and the remainder of each forward graph |
+| P5.V.1.V1 | `DISFact.DR.neBot_nhdsWithin_re_neg` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved |  |
+| P5.V.1.V1a | `DISFact.DR.nhdsWithin_re_neg_le` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved |  |
+| P5.V.1.V0 | `DISFact.DR.DominatedHolo` | `DISFact/Assembly/NonVacuityLimit.lean` | structure | def | Dominated holomorphic family |
+| P5.V.1.V0a | `DISFact.DR.DominatedHolo.integrable` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved |  |
+| P5.V.1.V0b | `DISFact.DR.DominatedHolo.analyticAt` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved |  |
+| P5.V.1.V2 | `DISFact.DR.tendsto_of_eq_integral_re_neg` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | One meromorphic function |
+| P5.V.1.V3 | `DISFact.DR.tendsto_sum_of_continued` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | Finite sum of continued terms |
+| P5.V.1.V4 | `DISFact.DR.tendsto_sum_of_continued_integrands` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | The same with an integrand per term |
+| P5.V.1.V5 | `DISFact.DR.mul_limCont_eventuallyEq` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | A factor times a continued limit |
+| P5.V.1.V6 | `DISFact.termEvalD_eventuallyEq_of_one` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | A graph term with one hard loop |
+| P5.V.1.V7 | `DISFact.tendsto_cutSum_remainderValueDExt` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | The cut sum of the `d`-extended remainder of one forward graph has a limit |
+| P5.V.1.V8 | `DISFact.graphClause_of_continued` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | The clause of [P5.S.d2] for one forward graph |
+| P5.V.1.C1 | `DISFact.nonVacuityPole` | `DISFact/Assembly/NonVacuityScheme.lean` | def | def | Pole coefficients of the counterterms |
+| P5.V.1.C2 | `DISFact.nonVacuityScheme` | `DISFact/Assembly/NonVacuityScheme.lean` | def | def | The scheme of [P5.V.1] |
+| P5.V.1.C3 | `DISFact.nonVacuityScheme_valid` | `DISFact/Assembly/NonVacuityScheme.lean` | theorem | proved | The scheme obeys H2 |
+| P5.V.1.C4 | `DISFact.nonVacuityScheme_ctQuark` | `DISFact/Assembly/NonVacuityScheme.lean` | theorem | proved |  |
+| P5.V.1.C5 | `DISFact.nonVacuityScheme_ctCurrent` | `DISFact/Assembly/NonVacuityScheme.lean` | theorem | proved |  |
+| P5.V.1.C6 | `DISFact.nonVacuityScheme_se_finite` | `DISFact/Assembly/NonVacuityScheme.lean` | theorem | proved | The self-energy part of H1 |
 | P5.F | `DISFact.sum_conv_coeff_odd` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_coeff_eq_of_agree` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_oneLoopCoeff_three` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
@@ -12334,6 +12358,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.m6 | `DISFact.TargetSubgraph.two_leg_margin` | `DISFact/Regions/DecayMargin.lean` | theorem | proved |  |
 | H3.m7 | `DISFact.TargetSubgraph.margin_pos` | `DISFact/Regions/DecayMargin.lean` | theorem | proved |  |
 | H3.m8 | `DISFact.integrable_one_add_abs_add_sq_rpow` | `DISFact/Regions/DecayMargin.lean` | theorem | proved | Integrable majorant |
+| P5.V.1.W1 | `DISFact.edgeWeight` | `DISFact/Regions/EdgeWitness.lean` | def | def | Edge weight |
+| P5.V.1.W2 | `DISFact.spacelikeCutoff_sub_one` | `DISFact/Regions/EdgeWitness.lean` | theorem | proved |  |
+| P5.V.1.W3 | `DISFact.edgeWeight_exchange` | `DISFact/Regions/EdgeWitness.lean` | theorem | proved |  |
+| P5.V.1.W4 | `DISFact.edgeQuarkTarget` | `DISFact/Regions/EdgeWitness.lean` | def | def | Witness target of [P5.V.1] |
+| P5.V.1.W5 | `DISFact.edgeWeight_lip` | `DISFact/Regions/EdgeWitness.lean` | theorem | proved |  |
+| P5.V.1.W6 | `DISFact.edgeQuarkTarget_collinearScaling` | `DISFact/Regions/EdgeWitness.lean` | theorem | proved | The witness obeys H3 |
+| P5.V.1.W8 | `DISFact.edgeQuarkTarget_support` | `DISFact/Regions/EdgeWitness.lean` | theorem | proved | Support |
+| P5.V.1.W7 | `DISFact.edgeQuarkTarget_density` | `DISFact/Regions/EdgeWitness.lean` | theorem | proved | Tree density, relative form |
+| P5.V.1.W9 | `DISFact.edgeQuarkTarget_density_eq` | `DISFact/Regions/EdgeWitness.lean` | theorem | proved | Tree density in closed form |
+| P5.V.1.W10 | `DISFact.edgeQuarkTarget_density_ne` | `DISFact/Regions/EdgeWitness.lean` | theorem | proved |  |
 | G.42a | `DISFact.FGraph.adj_symm` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.42b | `DISFact.FGraph.connected_of_root` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.42c | `DISFact.FGraph.inducedConnected_of_root` | `DISFact/Regions/Examples.lean` | theorem | proved |  |

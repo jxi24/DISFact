@@ -2220,6 +2220,30 @@ P5.S.1 | DISFact.factorization_of_summedRemainderSuppressed | MatchingSplit.lean
 P5.S.2 | DISFact.summedRemainderSuppressed_of_H4_H5 | MatchingSplit.lean:94 | Power counting
 P5.S.3 | DISFact.graphRemainderSuppressed_of_H4_H5 | MatchingSplit.lean:114 | H4 and H5 give the bound for each forward graph ([P5.S.d2]) through `k = 2`
 P5.V.1 | DISFact.OneLoopGraphRemainderNonvacuous | NonVacuity.lean:26 | Statement, not proved
+P5.V.1.R1 | DISFact.CtGraphs.eventually_ct_eq_msbarDelta2_of_se | NonVacuityDisFinite.lean:27 | The counterterms from `se_finite` alone
+P5.V.1.R2 | DISFact.CtGraphs.vertexSide_at | NonVacuityDisFinite.lean:39 | The vertex side at one `Q`
+P5.V.1.R3 | DISFact.CtGraphs.tendsto_sum_notKeep_of_ct | NonVacuityDisFinite.lean:85 | The other graphs at one `Q`
+P5.V.1.R4 | DISFact.exists_tendsto_sum_remainderUVValueD_of_se | NonVacuityDisFinite.lean:152 | The UV values summed over all graphs have a limit at every `Q > 0` , for `k ≤...
+P5.V.1.R5 | DISFact.dis_finite_two_of_summedRemainder | NonVacuityDisFinite.lean:198 | `dis_finite` at `k = 2` from the PDFs and the summed remainder , at each `Q > 0`
+P5.V.1.R6 | DISFact.dis_finite_two_of_graphRemainder | NonVacuityDisFinite.lean:226 | `dis_finite` at `k = 2` from the PDFs, `se_finite` and the remainder of each...
+P5.V.1.V1 | DISFact.DR.neBot_nhdsWithin_re_neg | NonVacuityLimit.lean:29 | The left half plane accumulates at `0`
+P5.V.1.V1a | DISFact.DR.nhdsWithin_re_neg_le | NonVacuityLimit.lean:34 | The left half plane does not contain `0`
+P5.V.1.V0 | DISFact.DR.DominatedHolo | NonVacuityLimit.lean:39 | Dominated holomorphic family
+P5.V.1.V0a | DISFact.DR.DominatedHolo.integrable | NonVacuityLimit.lean:50 | Each member of a dominated holomorphic family is integrable
+P5.V.1.V0b | DISFact.DR.DominatedHolo.analyticAt | NonVacuityLimit.lean:55 | Its integral is analytic at `0`
+P5.V.1.V2 | DISFact.DR.tendsto_of_eq_integral_re_neg | NonVacuityLimit.lean:65 | One meromorphic function
+P5.V.1.V3 | DISFact.DR.tendsto_sum_of_continued | NonVacuityLimit.lean:81 | Finite sum of continued terms
+P5.V.1.V4 | DISFact.DR.tendsto_sum_of_continued_integrands | NonVacuityLimit.lean:92 | The same with an integrand per term
+P5.V.1.V5 | DISFact.DR.mul_limCont_eventuallyEq | NonVacuityLimit.lean:104 | A factor times a continued limit
+P5.V.1.V6 | DISFact.termEvalD_eventuallyEq_of_one | NonVacuityLimit.lean:116 | A graph term with one hard loop
+P5.V.1.V7 | DISFact.tendsto_cutSum_remainderValueDExt | NonVacuityLimit.lean:139 | The cut sum of the `d`-extended remainder of one forward graph has a limit (a...
+P5.V.1.V8 | DISFact.graphClause_of_continued | NonVacuityLimit.lean:174 | The clause of [P5.S.d2] for one forward graph from [P5.V.1.V7]
+P5.V.1.C1 | DISFact.nonVacuityPole | NonVacuityScheme.lean:19 | Pole coefficients of the counterterms
+P5.V.1.C2 | DISFact.nonVacuityScheme | NonVacuityScheme.lean:26 | The scheme of [P5.V.1]
+P5.V.1.C3 | DISFact.nonVacuityScheme_valid | NonVacuityScheme.lean:30 | The scheme obeys H2 , for every theory (all charges, all flavors)
+P5.V.1.C4 | DISFact.nonVacuityScheme_ctQuark | NonVacuityScheme.lean:34 | The quark field counterterm is the MS-bar `δ₂` [G.34a.4a] in Feynman gauge, a...
+P5.V.1.C5 | DISFact.nonVacuityScheme_ctCurrent | NonVacuityScheme.lean:41 | The current counterterm is the same function
+P5.V.1.C6 | DISFact.nonVacuityScheme_se_finite | NonVacuityScheme.lean:47 | The self-energy part of H1 (`se_finite` of [H1.fin]) for the scheme, in Feynm...
 P5.F | DISFact.sum_conv_coeff_odd | OddOrder.lean:10 | At odd coupling power the highest hard coefficient multiplies the order-one PDF
 P5.F | DISFact.sum_conv_coeff_eq_of_agree | OddOrder.lean:21 | Any witness agreeing through hard order J gives the full factorized sum throu...
 P5.F | DISFact.sum_conv_oneLoopCoeff_three | OddOrder.lean:34 | The existing one-loop coefficient witness also suffices for the factorized su...
