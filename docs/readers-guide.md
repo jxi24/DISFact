@@ -5,11 +5,11 @@ from left to right. A single set of hard coefficients must work for **every**
 target satisfying the hypotheses. The coefficients are chosen before the target.
 The size and power of the error can depend on the target and on the fixed kinematics.
 
-**Proof status at 7a70def.** The four-dimensional remainder bound and the comparison
-with dimensional regularization are proved. The matching of the summed region terms
-at coupling power two remains open in [P4](../DISFact/Assembly/Factorize.lean).
-The main theorem therefore still depends on a Lean placeholder. A successful build
-alone does not certify the result. All-orders factorization remains open too.
+**Proof status.** The one-loop theorem is proved from hypotheses H1–H5, for k ≤ 2, in
+Feynman gauge, for quark and antiquark channels. All-orders factorization is stated but open.
+A successful build alone does not certify a result: `#print axioms` must list only
+`propext`, `Classical.choice` and `Quot.sound`. That some nontrivial target satisfies all
+hypotheses together (`oneLoop_hypotheses_nonvacuous`) is also still open.
 
 ## 1. What is the prediction?
 
@@ -73,13 +73,19 @@ cut-summed remainder at sufficiently large Q. Almost-everywhere convergence,
 regularity at transverse dimension two and an integrable majorant uniform
 in small nonzero ε allow the limit through the outer integral.
 
-Two potential exclusions matter when testing a model at k = 2.
-The analyses in [B103](../NOTES/blockers/B103.md) and [B105](../NOTES/blockers/B105.md)
-indicate an integrability failure if the γ⁻ component stays nonzero at k⁻ = 0.
-[B135](../NOTES/blockers/B135.md) describes a different problem for a gluon-pair
-amplitude whose fusion remainder in four dimensions is nonzero. It cannot
-match the evaluator's zero regulated value. These are physics diagnostics
-outside the formal proof.
+Three restrictions matter when testing a model. They come from paper arguments and
+numerics outside the formal proof.
+
+- **Spin structure.** H5 integrability fails at k = 2 if the γ⁻ component stays nonzero at
+  k⁻ = 0 ([B103](../NOTES/blockers/B103.md), [B105](../NOTES/blockers/B105.md)). The theorem
+  `dis_factorization_oneLoop_of_graphRemainder` ([file](../DISFact/Assembly/GraphRemainder.lean))
+  replaces H4 and H5 by one weaker assumption on each graph. In a [model study](../NOTES/generic-targets.md)
+  the vertex graph satisfies it for such targets.
+- **Gluon pairs.** For a gluon-pair amplitude the four-dimensional fusion remainder can be
+  nonzero. It cannot match the evaluator's zero regulated value ([B135](../NOTES/blockers/B135.md)).
+- **Large x.** H3 asks for decay in k² faster than every power. For a stable proton this makes
+  the tree PDF vanish faster than any power of 1 − ξ, unlike [fitted PDFs](../NOTES/pdf-sets.md).
+  A [weaker clause](../NOTES/h3-decay-study.md) is proposed, not adopted.
 
 ## 3. What is calculated?
 
@@ -155,6 +161,8 @@ dependencies. Start with these four tests, then inspect the main theorem.
 | `BornCheck.born_check` | Does the Born calculation reproduce the expected normalization? |
 | `GE.pdfTreeLabellings_value` | What does the sum over tree PDF labellings evaluate to? |
 | `HardKernel.isCoeffLimit_coeff_one` | Does the chosen one-loop quark coefficient realize the limiting pairing under its hypotheses? |
+
+The one-loop quark coefficients also agree with the [published results](../NOTES/coefficient-literature.md).
 
 ## 6. Comparison with Collins
 

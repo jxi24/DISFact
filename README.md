@@ -1,6 +1,6 @@
 # DISFact
 
-[Physicist’s reading guide](docs/readers-guide.md) · Follow the one-loop argument from the observable to the open matching step.
+[Physicist’s reading guide](docs/readers-guide.md) · Follow the one-loop argument from the observable to the factorized form. The [project website](https://jxi24.github.io/DISFact/) has the same material in more detail, with diagrams, checks, limits and live status.
 
 A Lean 4 + Mathlib formalization of **leading-twist collinear factorization for inclusive
 deep-inelastic scattering (DIS)**. It follows the Collins–Soper–Sterman subtraction argument as
@@ -151,14 +151,14 @@ Every declaration has a docstring that starts with its blueprint ID in bold, e.g
 
 ## Status and roadmap
 
-As of 2026-12-28, `PROGRESS.md` tracks:
-- about **9,500 theorems and lemmas proved**, and **9 stated with `sorry`**;
+As of 2026-12-29, `PROGRESS.md` tracks:
+- about **9,500 theorems and lemmas proved**, and **8 stated with `sorry`**;
 - about **2,500 definitions**, none with a `sorry` body. The graph values and the integrand still
   carry the tag **TODO-def**: some graph classes outside the present scope evaluate to 0 (listed in
   their docstrings).
 
-`dis_factorization_oneLoop` depends on one open statement: the assembly [P4]
-(`tendsto_sum_regionTermValue`) at order `k = 2`.
+`dis_factorization_oneLoop` is proved from H1–H5 (Feynman gauge, `k ≤ 2`, quark and antiquark channels) and depends only
+on Lean's standard axioms. No remaining `sorry` is on its path.
 
 Done so far:
 - **Subtraction method** (Collins §10.1, §10.7):
@@ -185,11 +185,10 @@ Next steps:
 1. Dimensional regularization following Peskin & Schroeder App. A.3–A.4. Done: d-dimensional
    numerator algebra, Feynman parameters (A.40), the Euclidean master formulas, the scaleless
    1/ε_IR − 1/ε_UV cancellation, and Wilson's axioms for the concrete construction.
-2. Finish [P4] at `k = 2`. This completes `dis_factorization_oneLoop`.
-3. Show that the hypotheses of the one-loop theorem can hold together for a nontrivial target
+2. Show that the hypotheses of the one-loop theorem can hold together for a nontrivial target
    (`oneLoop_hypotheses_nonvacuous`).
-4. The gluon channel at one loop (issue #288).
-5. All-order H4/H5 and the QCD Ward/BRST argument (Collins §11.3).
+3. The gluon channel at one loop (issue #288).
+4. All-order H4/H5 and the QCD Ward/BRST argument (Collins §11.3).
 
 Open problems are listed in [`NOTES/blockers/INDEX.md`](NOTES/blockers/INDEX.md).
 
