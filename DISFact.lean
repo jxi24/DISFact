@@ -276,7 +276,11 @@ import DISFact.Assembly.NonVacuityLow
 import DISFact.Assembly.NonVacuityLowAssembly
 import DISFact.Assembly.NonVacuityLowBound
 import DISFact.Assembly.NonVacuityStruckAll
+import DISFact.Assembly.NonVacuityFamilies
 import DISFact.Assembly.NonVacuityStruckBorn
+import DISFact.Assembly.NonVacuityStruckBound
+import DISFact.Assembly.NonVacuityStruckBoundDens
+import DISFact.Assembly.NonVacuityStruckBoundRep
 import DISFact.Assembly.NonVacuityStruckCoef
 import DISFact.Assembly.NonVacuityStruckGraph
 import DISFact.Assembly.NonVacuityStruckMellin
