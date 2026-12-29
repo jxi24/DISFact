@@ -2247,6 +2247,67 @@ P5.V.1.R3 | DISFact.CtGraphs.tendsto_sum_notKeep_of_ct | NonVacuityDisFinite.lea
 P5.V.1.R4 | DISFact.exists_tendsto_sum_remainderUVValueD_of_se | NonVacuityDisFinite.lean:152 | The UV values summed over all graphs have a limit at every `Q > 0` , for `k ≤...
 P5.V.1.R5 | DISFact.dis_finite_two_of_summedRemainder | NonVacuityDisFinite.lean:198 | `dis_finite` at `k = 2` from the PDFs and the summed remainder , at each `Q > 0`
 P5.V.1.R6 | DISFact.dis_finite_two_of_graphRemainder | NonVacuityDisFinite.lean:226 | `dis_finite` at `k = 2` from the PDFs, `se_finite` and the remainder of each...
+P5.V.1.S5.d5 | DISFact.NonVac.OrderBound | NonVacuityFamilies.lean:17 | The clause of `FamilyBound` for one quark order
+P5.V.1.S5.f1 | DISFact.NonVac.orderBound_struck | NonVacuityFamilies.lean:26 | The struck order
+P5.V.1.S5.f2 | DISFact.NonVac.familyBound_of_orders | NonVacuityFamilies.lean:30 | `FamilyBound` from the ladder and the two vertex orders
+P5.V.1.L2.b1 | DISFact.NonVac.leg_exact_ladder | NonVacuityLadderExact.lean:19 | The target legs of the exact term
+P5.V.1.L2.b2 | DISFact.NonVac.preIntegrandD_exact_ladder | NonVacuityLadderExact.lean:38 | The pre-integrand of the exact ladder cut in terms of the matrices of the har...
+P5.V.1.L2.b3 | DISFact.NonVac.ladder_lines | NonVacuityLadderExact.lean:74 | The coefficients of the two uncut lines agree, and those of all quark lines o...
+P5.V.1.L2.b4 | DISFact.NonVac.ladder_pre_algebra | NonVacuityLadderExact.lean:109 | The algebra of the two photon modes
+P5.V.1.L2.b | DISFact.NonVac.ladder_pre | NonVacuityLadderExact.lean:123 | The pre-integrand of the exact ladder cut , representative labelling, at `ε ≠ 0`
+P5.V.1.L4.f1 | DISFact.NonVac.ladder_steps | NonVacuityLadderFamily.lean:21 | The steps of the quark line of a ladder graph
+P5.V.1.L4.f2 | DISFact.NonVac.quark_end | NonVacuityLadderFamily.lean:29 | A quark half-edge at the start of a step ends at the end of the step
+P5.V.1.L4.f3 | DISFact.NonVac.antiquark_end | NonVacuityLadderFamily.lean:35 | An antiquark half-edge at the end of a step comes from the start of the step
+P5.V.1.L4.f4 | DISFact.NonVac.ladder_skel | NonVacuityLadderFamily.lean:42 | The skeleton of the real cut of a ladder graph
+P5.V.1.L4.f5 | DISFact.NonVac.ladder_parallel_zero | NonVacuityLadderFamily.lean:84 | Two cut lines with the same loop momentum
+P5.V.1.L4.f6 | DISFact.NonVac.ladder_crossed_zero | NonVacuityLadderFamily.lean:112 | The crossed cut of a ladder graph has the remainder `0`
+P5.V.1.L4.d | DISFact.NonVac.ladder_cut_sum | NonVacuityLadderFamily.lean:155 | The cut sum of a ladder graph for the witness
+P5.V.1.L4.g1 | DISFact.NonVac.ladder_order | NonVacuityLadderGraph.lean:23 | The order of the vertices on the quark line of the ladder
+P5.V.1.L4.g2 | DISFact.NonVac.ladder_uvSubs | NonVacuityLadderGraph.lean:60 | No UV subtraction and no counterterm vertex on any labelling of the ladder cut
+P5.V.1.L4.g3 | DISFact.NonVac.ladder_remainder_split | NonVacuityLadderGraph.lean:73 | The remainder is the graph value minus the region terms minus the UV value
+P5.V.1.L4.g4 | DISFact.NonVac.ladder_two_zero | NonVacuityLadderGraph.lean:84 | The regions `{T, x}` and `{T, y}` of the ladder have the value `0`
+P5.V.1.L4.g5 | DISFact.NonVac.ladder_relabel_mem | NonVacuityLadderGraph.lean:106 | A relabelled graph is in the labelling class
+P5.V.1.L4.b | DISFact.NonVac.ladder_remainder_near | NonVacuityLadderGraph.lean:119 | The remainder of the ladder cut near `ε = 0` , on every labelling
+P5.V.1.L4.c | DISFact.NonVac.ladder_remainder_tendsto | NonVacuityLadderGraph.lean:145 | The remainder of the ladder cut has a limit if the exact cut has one
+P5.V.1.L4.h1 | DISFact.NonVac.hasDerivAt_integral_of_dominatedHolo | NonVacuityLadderPole.lean:15 | The derivative at `0` of a dominated holomorphic integral is the integral of...
+P5.V.1.L4.d1 | DISFact.NonVac.ladF' | NonVacuityLadderPole.lean:40 | The derivative at `ε = 0` of the integrand [P5.V.1.P3.d4] of the PDF ladder
+P5.V.1.L4.d2 | DISFact.NonVac.ladS' | NonVacuityLadderPole.lean:45 | The derivative of the integrand of [P5.V.1.L3.d1], with the sign changed
+P5.V.1.L4.d3 | DISFact.NonVac.ladL | NonVacuityLadderPole.lean:49 | The integrand of the finite part of the two region terms
+P5.V.1.L4.h2a | DISFact.NonVac.hasDerivAt_cpow_neg | NonVacuityLadderPole.lean:53 | Derivative of a power with real base
+P5.V.1.L4.h2 | DISFact.NonVac.hasDerivAt_ladF | NonVacuityLadderPole.lean:61 | The derivative of the ladder integrand
+P5.V.1.L4.h3 | DISFact.NonVac.hasDerivAt_ladL | NonVacuityLadderPole.lean:102 | The PDF ladder integral has the derivative `∫ ladF'`
+P5.V.1.L4.h4 | DISFact.NonVac.hasDerivAt_ladA | NonVacuityLadderPole.lean:116 | The collinear integral has the derivative `-∫ ladS'`
+P5.V.1.L4.h5 | DISFact.NonVac.ladF_zero_eq | NonVacuityLadderPole.lean:138 | At `ε = 0` the two integrals agree, up to the constant of the density
+P5.V.1.L4.a | DISFact.NonVac.ladder_region_limit | NonVacuityLadderPole.lean:152 | The poles of the two region terms cancel
+P5.V.1.L3.h1 | DISFact.NonVac.ladder_eq_of_re_neg | NonVacuityLadderRegion.lean:22 | Two meromorphic functions that agree for `Re ε < 0` near `0` agree near `0`
+P5.V.1.L3.d1 | DISFact.NonVac.ladA | NonVacuityLadderRegion.lean:34 | The integral of the region term, metric photon mode
+P5.V.1.L3.d2 | DISFact.NonVac.ladB | NonVacuityLadderRegion.lean:38 | The same for the momentum photon mode
+P5.V.1.L3.d3 | DISFact.NonVac.ladN | NonVacuityLadderRegion.lean:42 | The common constant of the two region terms
+P5.V.1.L3.d4 | DISFact.NonVac.regCoefB | NonVacuityLadderRegion.lean:45 | Coefficient of the momentum photon mode in the region term
+P5.V.1.L3.h2 | DISFact.NonVac.integral_inv_sub | NonVacuityLadderRegion.lean:51 | The variable `p = x/z`
+P5.V.1.L3.h3 | DISFact.NonVac.analyticAt_ladInt | NonVacuityLadderRegion.lean:87 | The integrals over `p` are analytic at `ε = 0`
+P5.V.1.L3.h4 | DISFact.NonVac.abs_ladWeight_le | NonVacuityLadderRegion.lean:128 | Bounds of the two weights
+P5.V.1.L3.h5 | DISFact.NonVac.analyticAt_ladAB | NonVacuityLadderRegion.lean:145 | `ladA` and `ladB` are analytic at `0`
+P5.V.1.L3.h5b | DISFact.NonVac.integrable_ladAB | NonVacuityLadderRegion.lean:154 | The integrands are integrable for `Re ε < 0`
+P5.V.1.L3.h6 | DISFact.NonVac.edge_treePdf | NonVacuityLadderRegion.lean:175 | The tree PDF of the witness is `(1 - p)²` times the constant [P5.V.1.P4.d2]
+P5.V.1.L3.d5 | DISFact.NonVac.ladT | NonVacuityLadderRegion.lean:199 | The region term `T_{T}` without the coupling factor
+P5.V.1.L3.h5c | DISFact.NonVac.gamma_mero | NonVacuityLadderRegion.lean:204 | `Γ(ε)` and `Γ(-ε)` are meromorphic at `0`; the other factors are analytic there
+P5.V.1.L3.h5d | DISFact.NonVac.analyticAt_wN | NonVacuityLadderRegion.lean:221 | The normalization is analytic at `0`
+P5.V.1.L3.h5e | DISFact.NonVac.meromorphicAt_ladT | NonVacuityLadderRegion.lean:230 | The region term `T_{T}` is meromorphic at `0`
+P5.V.1.L3.h5f | DISFact.NonVac.meromorphicAt_ladG | NonVacuityLadderRegion.lean:244 | The PDF ladder is meromorphic at `0`
+P5.V.1.L3.h7 | DISFact.NonVac.photon_weights | NonVacuityLadderRegion.lean:250 | The photon weights of the kernel over `StructFn.weight z`
+P5.V.1.L3.a | DISFact.NonVac.ladder_region_value | NonVacuityLadderRegion.lean:261 | The region term `T_{T}` of the ladder cut for the witness near `ε = 0` , on e...
+P5.V.1.L3.h8 | DISFact.NonVac.ladder_self_mem | NonVacuityLadderRegion.lean:385 | A graph is one of its labellings
+P5.V.1.L3.d6 | DISFact.NonVac.ladU | NonVacuityLadderRegion.lean:390 | The region term `T_{T,x,y}` without the coupling factor, with the UV pole of...
+P5.V.1.L3.h9 | DISFact.NonVac.pdfLadder_value | NonVacuityLadderRegion.lean:396 | The value of one labelling of the PDF ladder near `ε = 0`
+P5.V.1.L3.h9a | DISFact.NonVac.born_weight | NonVacuityLadderRegion.lean:408 | The Born factor of the region `{T, x, y}`
+P5.V.1.L3.b | DISFact.NonVac.ladder_top_value | NonVacuityLadderRegion.lean:419 | The region term `T_{T,x,y}` of the ladder cut for the witness near `ε = 0` ,...
+P5.V.1.L2.h1 | DISFact.NonVac.rawMat_rung_massive | NonVacuityLadderTrace.lean:21 | The rung in the momentum photon mode with a massive `P`, with its pairs of `l...
+P5.V.1.L2.h2 | DISFact.NonVac.trace_rung_massive | NonVacuityLadderTrace.lean:77 | The trace of the momentum words with `γ⁻/2`, massive `P`, `z` the square of t...
+P5.V.1.L2.d1 | DISFact.NonVac.rungWordM | NonVacuityLadderTrace.lean:113 | The matrices of the eight words of the rung in the momentum photon mode, mass...
+P5.V.1.L2.d2 | DISFact.NonVac.ladN1 | NonVacuityLadderTrace.lean:122 | The numerator of the metric photon mode
+P5.V.1.L2.d3 | DISFact.NonVac.ladN2 | NonVacuityLadderTrace.lean:125 | The numerator of the momentum photon mode, massive `P`
+P5.V.1.L2.a | DISFact.NonVac.trace_ladder_exact | NonVacuityLadderTrace.lean:131 | The two traces of the exact ladder cut
 P5.V.1.V1 | DISFact.DR.neBot_nhdsWithin_re_neg | NonVacuityLimit.lean:29 | The left half plane accumulates at `0`
 P5.V.1.V1a | DISFact.DR.nhdsWithin_re_neg_le | NonVacuityLimit.lean:34 | The left half plane does not contain `0`
 P5.V.1.V0 | DISFact.DR.DominatedHolo | NonVacuityLimit.lean:39 | Dominated holomorphic family
@@ -2460,6 +2521,35 @@ P5.V.1.S3.a2 | DISFact.NonVac.ctCurrentVal_gamma | NonVacuityStruckBorn.lean:35 
 P5.V.1.S3.a3 | DISFact.NonVac.born_exact_edge | NonVacuityStruckBorn.lean:63 | The exact Born handbag of the witness at `ε = 0`
 P5.V.1.S3.a4 | DISFact.NonVac.born_region_edge | NonVacuityStruckBorn.lean:97 | The region term of the Born handbag of the witness at `ε = 0`
 P5.V.1.S3 | DISFact.NonVac.struck_pole_cancel | NonVacuityStruckBorn.lean:119 | The poles cancel
+P5.V.1.S5.e1 | DISFact.NonVac.interp_bound | NonVacuityStruckBound.lean:17 | From `a ≤ M/Q²` and `a ≤ M Q K^{1/2}` to a bound with a small power of `K/Q²`
+P5.V.1.S5.e2 | DISFact.NonVac.mellinConst_struckF_le | NonVacuityStruckBound.lean:38 | The constant term of the metric mode is `O(1/Q)`
+P5.V.1.S5.e3 | DISFact.NonVac.mellinConst_struckS_le | NonVacuityStruckBound.lean:71 | The constant term of the momenta mode is `O(Q)`
+P5.V.1.S5.t4 | DISFact.NonVac.struckLim_isBigO | NonVacuityStruckBound.lean:86 | The struck-line limit is `O(1/Q)` at fixed `x` and `μ`
+P5.V.1.S5 | DISFact.NonVac.struck_family_bound | NonVacuityStruckBound.lean:154 | The struck-line case of `FamilyBound` [P5.V.1.Z5.d1]
+P5.V.1.S5.c1 | DISFact.NonVac.cutoff_bounds | NonVacuityStruckBoundDens.lean:17 | The cutoff `2q⁻` is of order `Q²`
+P5.V.1.S5.c2 | DISFact.NonVac.cA_bounds | NonVacuityStruckBoundDens.lean:43 | The metric coefficient tends to the region coefficient, with an error `O(1/Q²)`
+P5.V.1.S5.c3 | DISFact.NonVac.cB_bounds | NonVacuityStruckBoundDens.lean:65 | The momenta coefficient and its derivative at `ε = 0` are `O(1/Q²)`
+P5.V.1.S5.d4 | DISFact.NonVac.gI | NonVacuityStruckBoundDens.lean:100 | The integral of `exp(-k_T²)`
+P5.V.1.S5.c4 | DISFact.NonVac.edge_dom | NonVacuityStruckBoundDens.lean:103 | The dominating functions with an edge singularity
+P5.V.1.S5.c5 | DISFact.NonVac.gI_nonneg | NonVacuityStruckBoundDens.lean:116 | `0 ≤ ∫ exp(-k_T²)`
+P5.V.1.S5.c6 | DISFact.NonVac.integrable_bA | NonVacuityStruckBoundDens.lean:119 | Integrability of the metric integrand
+P5.V.1.S5.t1 | DISFact.NonVac.struckF_small | NonVacuityStruckBoundDens.lean:124 | `struckF = O(1/Q²)` , uniformly for `0 ≤ K ≤ 2q⁻`
+P5.V.1.S5.t2 | DISFact.NonVac.struckF_holder | NonVacuityStruckBoundDens.lean:160 | Hölder bound of `struckF` at `K = 0` , with a constant of order `Q`
+P5.V.1.S5.t3 | DISFact.NonVac.struckS_bounds | NonVacuityStruckBoundDens.lean:230 | `struckS` is bounded and Hölder at `K = 0` , uniformly in `Q`
+P5.V.1.S5.d1 | DISFact.NonVac.bW | NonVacuityStruckBoundRep.lean:16 | The weight in `z = (k⁻, k_T)`
+P5.V.1.S5.d2 | DISFact.NonVac.bA | NonVacuityStruckBoundRep.lean:19 | The `k⁺` profile at `X = (K + k_T²)/(2(k⁻ + q⁻))`
+P5.V.1.S5.d3 | DISFact.NonVac.bD | NonVacuityStruckBoundRep.lean:23 | The dominating function `exp(-|k⁻|) exp(-k_T²)`
+P5.V.1.S5.a1 | DISFact.NonVac.integrable_bD | NonVacuityStruckBoundRep.lean:26 | The dominating function is integrable
+P5.V.1.S5.a2 | DISFact.NonVac.bW_bounds | NonVacuityStruckBoundRep.lean:31 | The weight times `exp(|k⁻|) exp(k_T²)` is at most the dominating function
+P5.V.1.S5.a3 | DISFact.NonVac.bW_integrable | NonVacuityStruckBoundRep.lean:55 | Measurability, and integrability of the weight times a bounded function
+P5.V.1.S5.a4 | DISFact.NonVac.bA_props | NonVacuityStruckBoundRep.lean:68 | The profile function is measurable, with values in `[0, 6]`
+P5.V.1.S5.b1 | DISFact.NonVac.subst_minus | NonVacuityStruckBoundRep.lean:79 | Change of variable `X ↦ s/X - q`
+P5.V.1.S5.b2 | DISFact.NonVac.outPsi_rep | NonVacuityStruckBoundRep.lean:105 | The metric density in the variables `(k⁻, k_T)`
+P5.V.1.S5.b3 | DISFact.NonVac.regPsi_rep | NonVacuityStruckBoundRep.lean:130 | The region density in the same variables
+P5.V.1.S5.b4 | DISFact.NonVac.nx_rel | NonVacuityStruckBoundRep.lean:141 | Kinematics
+P5.V.1.S5.b5 | DISFact.NonVac.bA_sub_reg | NonVacuityStruckBoundRep.lean:162 | The integrands of the metric and the region density differ by `O(1/Q²)` , for...
+P5.V.1.S5.b6 | DISFact.NonVac.bA_holder | NonVacuityStruckBoundRep.lean:238 | Hölder bound of the metric integrand in `K`
+P5.V.1.S5.b7 | DISFact.NonVac.integral_edge_pow | NonVacuityStruckBoundRep.lean:255 | Integral of `(t - a)^{-s}` over `(a, b)`, `s < 1`
 P5.V.1.S4.d1 | DISFact.NonVac.nx | NonVacuityStruckCoef.lean:17 | The Nachtmann variable of the witness
 P5.V.1.S4.d2 | DISFact.NonVac.nq | NonVacuityStruckCoef.lean:20 | The minus component `Q²/(2 x_N)` of the photon
 P5.V.1.S4.d3 | DISFact.NonVac.npq | NonVacuityStruckCoef.lean:23 | `P·q`
