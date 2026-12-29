@@ -55,6 +55,8 @@ No region (`¬Keep`), so the remainder is the graph minus the UV value. `T` = pr
 - H3 bounds every spin component by the same function and allows any `0 < e ≤ 1`, so on paper such a `T` is admitted. I did not check a complete H3 or H1 proof for it (nor its antisymmetrization, `amp_exchange`).
 - If confirmed, `GraphRemainderSuppressed` is false for such targets with `e ≤ 1/2`. It is a hypothesis, so no theorem becomes false; the theorem does not apply to them. **Decision for the project lead:** say so in the docstring,
   or constrain `e` or the wee spin components. This touches `decay`, so coordinate with #366.
+- **What `e > 1/2` means** [P]. For the two-quark amplitude H3 allows `f⁰ ~ ξ^(2e−3)` (`NOTES/pdf-sets.md`), so `e > 1/2` says that `f⁰` grows more slowly than `ξ^(−2)`, i.e. that the momentum integral `∫ξ f⁰ dξ` converges
+  at small `ξ`. The fitted sets grow at most like `ξ^(−1.38)`, which needs only `e ≤ 0.81`. So the clause `1/2 < η` in place of `0 < η` would exclude no realistic quark PDF.
 - Dropping the UV value leaves the pole `(tree)/ε`, not 0: no finite limit (failing control). A mass gap does not act: the total momentum of the two legs is fixed to `−q`.
 - The different cuts contain `T` at unrelated arguments (H3), so I bound each cut and do not add them. One virtual cut and the two real cuts of its loop were computed; the `q → −q` ones follow by symmetry [P].
 - Error: 1e-2 relative at `e = 0.5`, 3e-3 at 0.75, 6e-4 at 1.
