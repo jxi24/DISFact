@@ -2245,12 +2245,94 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.S.2 | `DISFact.summedRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Power counting |
 | P5.S.3 | `DISFact.graphRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | H4 and H5 give the bound for each forward graph |
 | P5.V.1 | `DISFact.OneLoopGraphRemainderNonvacuous` | `DISFact/Assembly/NonVacuity.lean` | def | def | Statement, not proved: the assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target |
+| P5.V.1.B1 | `DISFact.NonVacuityZero.integral_tw_pos` | `DISFact/Assembly/NonVacuityBorn.lean` | theorem | proved |  |
+| P5.V.1.B2 | `DISFact.NonVacuityZero.bornTreeT_edge_ne` | `DISFact/Assembly/NonVacuityBorn.lean` | theorem | proved |  |
+| P5.V.1.B3 | `DISFact.NonVacuityZero.F_zero_edge` | `DISFact/Assembly/NonVacuityBorn.lean` | theorem | proved |  |
+| P5.V.1.B4 | `DISFact.NonVacuityZero.eventually_F_zero_ne` | `DISFact/Assembly/NonVacuityBorn.lean` | theorem | proved | The structure functions of the witness at order `g_s⁰` are not 0 |
+| P5.V.1.B | `DISFact.NonVacuityZero.exists_F_zero_ne` | `DISFact/Assembly/NonVacuityBorn.lean` | theorem | proved | The last clause of [P5.V.1] |
+| P5.V.1.Z.d1 | `DISFact.NonVacuityZero.pairLegs` | `DISFact/Assembly/NonVacuityClassify.lean` | abbrev | def |  |
+| P5.V.1.Z.d2 | `DISFact.NonVacuityZero.OnlyPair` | `DISFact/Assembly/NonVacuityClassify.lean` | def | def |  |
+| P5.V.1.Z.h1 | `DISFact.NonVacuityZero.edge_onlyPair` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved |  |
+| P5.V.1.Z.h2 | `DISFact.NonVacuityZero.NotPair` | `DISFact/Assembly/NonVacuityClassify.lean` | def | def |  |
+| P5.V.1.Z.h3 | `DISFact.NonVacuityZero.targetFactor_eq_zero` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved |  |
+| P5.V.1.Z.h4 | `DISFact.NonVacuityZero.preIntegrandD_eq_zero` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved |  |
+| P5.V.1.Z.h5 | `DISFact.NonVacuityZero.remainder_eq_zero_of_terms` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved |  |
+| P5.V.1.Z.h6 | `DISFact.NonVacuityZero.remainder_eq_zero_of_supported` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved |  |
+| P5.V.1.Z.h7 | `DISFact.NonVacuityZero.remainder_eq_zero_of_notPair` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved |  |
+| P5.V.1.Z.h8 | `DISFact.NonVacuityZero.disGraphValue_eq_zero_of_notPair` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved |  |
+| P5.V.1.Z.h9 | `DISFact.NonVacuityZero.notPair_of_field` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved |  |
+| P5.V.1.Z4.d1 | `DISFact.NonVacuityZero.Family` | `DISFact/Assembly/NonVacuityClassify.lean` | def | def |  |
+| P5.V.1.Z4 | `DISFact.NonVacuityZero.family_or_remainder_zero` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved | Classification at order two for the witness |
+| P5.V.1.Z4.h1 | `DISFact.NonVacuityZero.remainder_eq_zero_of_not_cutSides` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved | Cuts of a family graph |
+| P5.V.1.Z4.h2 | `DISFact.NonVacuityZero.graphClause_two_of_families` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved | The clause of [P5.S.d2] at order two |
+| P5.V.1.Z4.h3 | `DISFact.NonVacuityZero.graphLimit_two_of_families` | `DISFact/Assembly/NonVacuityClassify.lean` | theorem | proved | The limits for `dis_finite` at order two |
 | P5.V.1.R1 | `DISFact.CtGraphs.eventually_ct_eq_msbarDelta2_of_se` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | The counterterms from `se_finite` alone |
 | P5.V.1.R2 | `DISFact.CtGraphs.vertexSide_at` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | The vertex side at one `Q` |
 | P5.V.1.R3 | `DISFact.CtGraphs.tendsto_sum_notKeep_of_ct` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | The other graphs at one `Q` |
 | P5.V.1.R4 | `DISFact.exists_tendsto_sum_remainderUVValueD_of_se` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | The UV values summed over all graphs have a limit at every `Q > 0` |
 | P5.V.1.R5 | `DISFact.dis_finite_two_of_summedRemainder` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | `dis_finite` at `k = 2` from the PDFs and the summed remainder |
 | P5.V.1.R6 | `DISFact.dis_finite_two_of_graphRemainder` | `DISFact/Assembly/NonVacuityDisFinite.lean` | theorem | proved | `dis_finite` at `k = 2` from the PDFs, `se_finite` and the remainder of each forward graph |
+| P5.V.1.S5.d5 | `DISFact.NonVac.OrderBound` | `DISFact/Assembly/NonVacuityFamilies.lean` | def | def | The clause of `FamilyBound` for one quark order |
+| P5.V.1.S5.f1 | `DISFact.NonVac.orderBound_struck` | `DISFact/Assembly/NonVacuityFamilies.lean` | theorem | proved |  |
+| P5.V.1.S5.f2 | `DISFact.NonVac.familyBound_of_orders` | `DISFact/Assembly/NonVacuityFamilies.lean` | theorem | proved | `FamilyBound` from the ladder and the two vertex orders |
+| P5.V.1.L2.b1 | `DISFact.NonVac.leg_exact_ladder` | `DISFact/Assembly/NonVacuityLadderExact.lean` | theorem | proved |  |
+| P5.V.1.L2.b2 | `DISFact.NonVac.preIntegrandD_exact_ladder` | `DISFact/Assembly/NonVacuityLadderExact.lean` | theorem | proved |  |
+| P5.V.1.L2.b3 | `DISFact.NonVac.ladder_lines` | `DISFact/Assembly/NonVacuityLadderExact.lean` | theorem | proved |  |
+| P5.V.1.L2.b4 | `DISFact.NonVac.ladder_pre_algebra` | `DISFact/Assembly/NonVacuityLadderExact.lean` | theorem | proved |  |
+| P5.V.1.L2.b | `DISFact.NonVac.ladder_pre` | `DISFact/Assembly/NonVacuityLadderExact.lean` | theorem | proved | The pre-integrand of the exact ladder cut |
+| P5.V.1.L4.f1 | `DISFact.NonVac.ladder_steps` | `DISFact/Assembly/NonVacuityLadderFamily.lean` | theorem | proved |  |
+| P5.V.1.L4.f2 | `DISFact.NonVac.quark_end` | `DISFact/Assembly/NonVacuityLadderFamily.lean` | theorem | proved |  |
+| P5.V.1.L4.f3 | `DISFact.NonVac.antiquark_end` | `DISFact/Assembly/NonVacuityLadderFamily.lean` | theorem | proved |  |
+| P5.V.1.L4.f4 | `DISFact.NonVac.ladder_skel` | `DISFact/Assembly/NonVacuityLadderFamily.lean` | theorem | proved |  |
+| P5.V.1.L4.f5 | `DISFact.NonVac.ladder_parallel_zero` | `DISFact/Assembly/NonVacuityLadderFamily.lean` | theorem | proved |  |
+| P5.V.1.L4.f6 | `DISFact.NonVac.ladder_crossed_zero` | `DISFact/Assembly/NonVacuityLadderFamily.lean` | theorem | proved | The crossed cut of a ladder graph |
+| P5.V.1.L4.d | `DISFact.NonVac.ladder_cut_sum` | `DISFact/Assembly/NonVacuityLadderFamily.lean` | theorem | proved | The cut sum of a ladder graph for the witness |
+| P5.V.1.L4.g1 | `DISFact.NonVac.ladder_order` | `DISFact/Assembly/NonVacuityLadderGraph.lean` | theorem | proved |  |
+| P5.V.1.L4.g2 | `DISFact.NonVac.ladder_uvSubs` | `DISFact/Assembly/NonVacuityLadderGraph.lean` | theorem | proved |  |
+| P5.V.1.L4.g3 | `DISFact.NonVac.ladder_remainder_split` | `DISFact/Assembly/NonVacuityLadderGraph.lean` | theorem | proved |  |
+| P5.V.1.L4.g4 | `DISFact.NonVac.ladder_two_zero` | `DISFact/Assembly/NonVacuityLadderGraph.lean` | theorem | proved |  |
+| P5.V.1.L4.g5 | `DISFact.NonVac.ladder_relabel_mem` | `DISFact/Assembly/NonVacuityLadderGraph.lean` | theorem | proved |  |
+| P5.V.1.L4.b | `DISFact.NonVac.ladder_remainder_near` | `DISFact/Assembly/NonVacuityLadderGraph.lean` | theorem | proved | The remainder of the ladder cut near `ε = 0` |
+| P5.V.1.L4.c | `DISFact.NonVac.ladder_remainder_tendsto` | `DISFact/Assembly/NonVacuityLadderGraph.lean` | theorem | proved | The remainder of the ladder cut has a limit if the exact cut has one |
+| P5.V.1.L4.h1 | `DISFact.NonVac.hasDerivAt_integral_of_dominatedHolo` | `DISFact/Assembly/NonVacuityLadderPole.lean` | theorem | proved | The derivative at `0` of a dominated holomorphic integral |
+| P5.V.1.L4.d1 | `DISFact.NonVac.ladF'` | `DISFact/Assembly/NonVacuityLadderPole.lean` | def | def |  |
+| P5.V.1.L4.d2 | `DISFact.NonVac.ladS'` | `DISFact/Assembly/NonVacuityLadderPole.lean` | def | def |  |
+| P5.V.1.L4.d3 | `DISFact.NonVac.ladL` | `DISFact/Assembly/NonVacuityLadderPole.lean` | def | def |  |
+| P5.V.1.L4.h2a | `DISFact.NonVac.hasDerivAt_cpow_neg` | `DISFact/Assembly/NonVacuityLadderPole.lean` | theorem | proved |  |
+| P5.V.1.L4.h2 | `DISFact.NonVac.hasDerivAt_ladF` | `DISFact/Assembly/NonVacuityLadderPole.lean` | theorem | proved |  |
+| P5.V.1.L4.h3 | `DISFact.NonVac.hasDerivAt_ladL` | `DISFact/Assembly/NonVacuityLadderPole.lean` | theorem | proved |  |
+| P5.V.1.L4.h4 | `DISFact.NonVac.hasDerivAt_ladA` | `DISFact/Assembly/NonVacuityLadderPole.lean` | theorem | proved |  |
+| P5.V.1.L4.h5 | `DISFact.NonVac.ladF_zero_eq` | `DISFact/Assembly/NonVacuityLadderPole.lean` | theorem | proved |  |
+| P5.V.1.L4.a | `DISFact.NonVac.ladder_region_limit` | `DISFact/Assembly/NonVacuityLadderPole.lean` | theorem | proved | The poles of the two region terms cancel |
+| P5.V.1.L3.h1 | `DISFact.NonVac.ladder_eq_of_re_neg` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.d1 | `DISFact.NonVac.ladA` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | def | def |  |
+| P5.V.1.L3.d2 | `DISFact.NonVac.ladB` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | def | def |  |
+| P5.V.1.L3.d3 | `DISFact.NonVac.ladN` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | def | def |  |
+| P5.V.1.L3.d4 | `DISFact.NonVac.regCoefB` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | def | def |  |
+| P5.V.1.L3.h2 | `DISFact.NonVac.integral_inv_sub` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved | The variable `p = x/z` |
+| P5.V.1.L3.h3 | `DISFact.NonVac.analyticAt_ladInt` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.h4 | `DISFact.NonVac.abs_ladWeight_le` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.h5 | `DISFact.NonVac.analyticAt_ladAB` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.h5b | `DISFact.NonVac.integrable_ladAB` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.h6 | `DISFact.NonVac.edge_treePdf` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.d5 | `DISFact.NonVac.ladT` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | def | def |  |
+| P5.V.1.L3.h5c | `DISFact.NonVac.gamma_mero` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.h5d | `DISFact.NonVac.analyticAt_wN` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.h5e | `DISFact.NonVac.meromorphicAt_ladT` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.h5f | `DISFact.NonVac.meromorphicAt_ladG` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.h7 | `DISFact.NonVac.photon_weights` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.a | `DISFact.NonVac.ladder_region_value` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved | The region term `T_{T}` of the ladder cut for the witness near `ε = 0` |
+| P5.V.1.L3.h8 | `DISFact.NonVac.ladder_self_mem` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.d6 | `DISFact.NonVac.ladU` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | def | def |  |
+| P5.V.1.L3.h9 | `DISFact.NonVac.pdfLadder_value` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.h9a | `DISFact.NonVac.born_weight` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved |  |
+| P5.V.1.L3.b | `DISFact.NonVac.ladder_top_value` | `DISFact/Assembly/NonVacuityLadderRegion.lean` | theorem | proved | The region term `T_{T,x,y}` of the ladder cut for the witness near `ε = 0` |
+| P5.V.1.L2.h1 | `DISFact.NonVac.rawMat_rung_massive` | `DISFact/Assembly/NonVacuityLadderTrace.lean` | theorem | proved |  |
+| P5.V.1.L2.h2 | `DISFact.NonVac.trace_rung_massive` | `DISFact/Assembly/NonVacuityLadderTrace.lean` | theorem | proved |  |
+| P5.V.1.L2.d1 | `DISFact.NonVac.rungWordM` | `DISFact/Assembly/NonVacuityLadderTrace.lean` | def | def |  |
+| P5.V.1.L2.d2 | `DISFact.NonVac.ladN1` | `DISFact/Assembly/NonVacuityLadderTrace.lean` | def | def |  |
+| P5.V.1.L2.d3 | `DISFact.NonVac.ladN2` | `DISFact/Assembly/NonVacuityLadderTrace.lean` | def | def |  |
+| P5.V.1.L2.a | `DISFact.NonVac.trace_ladder_exact` | `DISFact/Assembly/NonVacuityLadderTrace.lean` | theorem | proved | The two traces of the exact ladder cut |
 | P5.V.1.V1 | `DISFact.DR.neBot_nhdsWithin_re_neg` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved |  |
 | P5.V.1.V1a | `DISFact.DR.nhdsWithin_re_neg_le` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved |  |
 | P5.V.1.V0 | `DISFact.DR.DominatedHolo` | `DISFact/Assembly/NonVacuityLimit.lean` | structure | def | Dominated holomorphic family |
@@ -2263,6 +2345,69 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.V6 | `DISFact.termEvalD_eventuallyEq_of_one` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | A graph term with one hard loop |
 | P5.V.1.V7 | `DISFact.tendsto_cutSum_remainderValueDExt` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | The cut sum of the `d`-extended remainder of one forward graph has a limit |
 | P5.V.1.V8 | `DISFact.graphClause_of_continued` | `DISFact/Assembly/NonVacuityLimit.lean` | theorem | proved | The clause of [P5.S.d2] for one forward graph |
+| P5.V.1.Z1.h1 | `DISFact.NonVacuityZero.gluon_count_parity` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z1.h2 | `DISFact.NonVacuityZero.exists_target_gluon` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved | A graph with an odd power of `g_s` has a gluon leg at the target |
+| P5.V.1.Z2.h1 | `DISFact.NonVacuityZero.notPair_of_order_one` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z1.h3 | `DISFact.NonVacuityZero.pdfBare_one_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z1 | `DISFact.NonVacuityZero.pdf_finite_le_one` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved | `pdf_finite` of [H1.fin] at `k ≤ 1` |
+| P5.V.1.Z2.h2 | `DISFact.NonVacuityZero.disSum_one_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z3.h1 | `DISFact.NonVacuityZero.remainder_one_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z2.h3 | `DISFact.NonVacuityZero.order_zero_cases` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z2.h3a | `DISFact.NonVacuityZero.self_mem_labellings` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z3.h2a | `DISFact.NonVacuityZero.targetFinset_relabel` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z2.d1 | `DISFact.NonVacuityZero.exactBorn` | `DISFact/Assembly/NonVacuityLow.lean` | def | def |  |
+| P5.V.1.Z2.h4 | `DISFact.NonVacuityZero.notPair_antiHandbagB` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z2.h5 | `DISFact.NonVacuityZero.bornSum_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z2.h6 | `DISFact.NonVacuityZero.disSum_zero_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z2.h7 | `DISFact.NonVacuityZero.tendsto_epsSlope` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z2.h8 | `DISFact.NonVacuityZero.eventually_ne_one` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z2.h9 | `DISFact.NonVacuityZero.tendsto_disSum_zero_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z2 | `DISFact.NonVacuityZero.dis_finite_le_one` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved | `dis_finite` of [H1.fin] at `k ≤ 1` |
+| P5.V.1.Z3.h2b | `DISFact.NonVacuityZero.regionTerm_antiHandbag_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z3.h2c | `DISFact.NonVacuityZero.remainder_handbag_relabel` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z3.h2 | `DISFact.NonVacuityZero.remainder_handbag_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z3.h3 | `DISFact.NonVacuityZero.cutSum_zero_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z3.h4 | `DISFact.NonVacuityZero.tendsto_bornSub_edge` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z3.h5 | `DISFact.NonVacuityZero.graphClause_le_one_of_bound` | `DISFact/Assembly/NonVacuityLow.lean` | theorem | proved |  |
+| P5.V.1.Z5.d1 | `DISFact.NonVacuityZero.FamilyBound` | `DISFact/Assembly/NonVacuityLowAssembly.lean` | def | def | What remains at order two |
+| P5.V.1.Z5.h1 | `DISFact.NonVacuityZero.finiteFor_one` | `DISFact/Assembly/NonVacuityLowAssembly.lean` | theorem | proved | H1 through `K = 1` |
+| P5.V.1.Z5.h2 | `DISFact.NonVacuityZero.finiteFor_two_of_families` | `DISFact/Assembly/NonVacuityLowAssembly.lean` | theorem | proved | H1 through `K = 2` |
+| P5.V.1.Z5.h3 | `DISFact.NonVacuityZero.graphRemainderSuppressed_of_families` | `DISFact/Assembly/NonVacuityLowAssembly.lean` | theorem | proved | `GraphRemainderSuppressed` [P5.S.d2] |
+| P5.V.1.Z5 | `DISFact.NonVacuityZero.nonvacuous_of_families` | `DISFact/Assembly/NonVacuityLowAssembly.lean` | theorem | proved | The statement [P5.V.1] from the four families at order two |
+| P5.V.1.Z3.d1 | `DISFact.NonVacuityZero.tw` | `DISFact/Assembly/NonVacuityLowBound.lean` | def | def |  |
+| P5.V.1.Z3.d2 | `DISFact.NonVacuityZero.gd` | `DISFact/Assembly/NonVacuityLowBound.lean` | def | def |  |
+| P5.V.1.Z3.h6a | `DISFact.NonVacuityZero.integrable_exp_abs` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h6b | `DISFact.NonVacuityZero.integrable_gauss` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h6 | `DISFact.NonVacuityZero.integrable_gd` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h7 | `DISFact.NonVacuityZero.wG_le` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h8 | `DISFact.NonVacuityZero.tw_bounds` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h9 | `DISFact.NonVacuityZero.exp_le_gd` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h10 | `DISFact.NonVacuityZero.tw_compare` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h11 | `DISFact.NonVacuityZero.integrable_tw` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h12 | `DISFact.NonVacuityZero.trace_gammaMinus_slash` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.d3 | `DISFact.NonVacuityZero.sp` | `DISFact/Assembly/NonVacuityLowBound.lean` | def | def |  |
+| P5.V.1.Z3.d3 | `DISFact.NonVacuityZero.co` | `DISFact/Assembly/NonVacuityLowBound.lean` | def | def |  |
+| P5.V.1.Z3.d4 | `DISFact.NonVacuityZero.ea` | `DISFact/Assembly/NonVacuityLowBound.lean` | abbrev | def |  |
+| P5.V.1.Z3.h13 | `DISFact.NonVacuityZero.ea_eq` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.d5 | `DISFact.NonVacuityZero.φm` | `DISFact/Assembly/NonVacuityLowBound.lean` | def | def |  |
+| P5.V.1.Z3.h14 | `DISFact.NonVacuityZero.sum_φm` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.d6 | `DISFact.NonVacuityZero.dp` | `DISFact/Assembly/NonVacuityLowBound.lean` | def | def |  |
+| P5.V.1.Z3.h15 | `DISFact.NonVacuityZero.integrable_dp` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h16 | `DISFact.NonVacuityZero.ps` | `DISFact/Assembly/NonVacuityLowBound.lean` | def | def |  |
+| P5.V.1.Z3.h17a | `DISFact.NonVacuityZero.spinSum_edge` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h17b | `DISFact.NonVacuityZero.edge_P` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h17 | `DISFact.NonVacuityZero.ctCurrentVal_edge` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.d7 | `DISFact.NonVacuityZero.ew` | `DISFact/Assembly/NonVacuityLowBound.lean` | def | def |  |
+| P5.V.1.Z3.h18 | `DISFact.NonVacuityZero.bornPull_edge` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h19 | `DISFact.NonVacuityZero.ew_facts` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h20 | `DISFact.NonVacuityZero.integral_bornCut_edge` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h21 | `DISFact.NonVacuityZero.xN_facts` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.d8 | `DISFact.NonVacuityZero.wr` | `DISFact/Assembly/NonVacuityLowBound.lean` | def | def |  |
+| P5.V.1.Z3.h22 | `DISFact.NonVacuityZero.ps_bounds` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h23 | `DISFact.NonVacuityZero.bornTreeT_edge` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3.h24 | `DISFact.NonVacuityZero.bornSub_bound` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved | The handbag remainder is `O(1/Q²)` |
+| P5.V.1.Z3.h25 | `DISFact.NonVacuityZero.isBigO_bornSub_edge` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved |  |
+| P5.V.1.Z3 | `DISFact.NonVacuityZero.graphClause_le_one` | `DISFact/Assembly/NonVacuityLowBound.lean` | theorem | proved | The clause of `GraphRemainderSuppressed` [P5.S.d2] at `k ≤ 1` for the witness |
 | P5.V.1.P4.h8 | `DISFact.NonVacuityPdf.analyticAt_const_cpow` | `DISFact/Assembly/NonVacuityPdf.lean` | theorem | proved |  |
 | P5.V.1.P4.h8a | `DISFact.NonVacuityPdf.wN_facts` | `DISFact/Assembly/NonVacuityPdf.lean` | theorem | proved |  |
 | P5.V.1.P4.h8b | `DISFact.NonVacuityPdf.msbar_facts` | `DISFact/Assembly/NonVacuityPdf.lean` | theorem | proved |  |
@@ -2385,6 +2530,74 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.C4 | `DISFact.nonVacuityScheme_ctQuark` | `DISFact/Assembly/NonVacuityScheme.lean` | theorem | proved |  |
 | P5.V.1.C5 | `DISFact.nonVacuityScheme_ctCurrent` | `DISFact/Assembly/NonVacuityScheme.lean` | theorem | proved |  |
 | P5.V.1.C6 | `DISFact.nonVacuityScheme_se_finite` | `DISFact/Assembly/NonVacuityScheme.lean` | theorem | proved | The self-energy part of H1 |
+| P5.V.1.S4.t1 | `DISFact.NonVac.tabVtx` | `DISFact/Assembly/NonVacuityStruckAll.lean` | def | def |  |
+| P5.V.1.S4.t2 | `DISFact.NonVac.tabPair` | `DISFact/Assembly/NonVacuityStruckAll.lean` | def | def |  |
+| P5.V.1.S4.t3 | `DISFact.NonVac.tabSpec` | `DISFact/Assembly/NonVacuityStruckAll.lean` | def | def |  |
+| P5.V.1.S4.t4 | `DISFact.NonVac.specField` | `DISFact/Assembly/NonVacuityStruckAll.lean` | def | def |  |
+| P5.V.1.S4.t5 | `DISFact.NonVac.tabKind` | `DISFact/Assembly/NonVacuityStruckAll.lean` | def | def |  |
+| P5.V.1.S4.t6 | `DISFact.NonVac.struckCut_tables` | `DISFact/Assembly/NonVacuityStruckAll.lean` | theorem | proved |  |
+| P5.V.1.S4.t7 | `DISFact.NonVac.tab_props` | `DISFact/Assembly/NonVacuityStruckAll.lean` | theorem | proved |  |
+| P5.V.1.S4.t8 | `DISFact.NonVac.specField_injective` | `DISFact/Assembly/NonVacuityStruckAll.lean` | theorem | proved |  |
+| P5.V.1.S4.t9 | `DISFact.NonVac.exists_struck_relabel` | `DISFact/Assembly/NonVacuityStruckAll.lean` | theorem | proved | A forward graph with the struck order is a relabelling of the model graph |
+| P5.V.1.S4.t10 | `DISFact.NonVac.struck_limit_relabel` | `DISFact/Assembly/NonVacuityStruckAll.lean` | theorem | proved |  |
+| P5.V.1.S4.t11 | `DISFact.NonVac.struck_limit` | `DISFact/Assembly/NonVacuityStruckAll.lean` | theorem | proved | Every struck-line forward graph has a limit at every `Q > 0` |
+| P5.V.1.S3.a1 | `DISFact.NonVac.trace_born_exact` | `DISFact/Assembly/NonVacuityStruckBorn.lean` | theorem | proved |  |
+| P5.V.1.S3.a2 | `DISFact.NonVac.ctCurrentVal_gamma` | `DISFact/Assembly/NonVacuityStruckBorn.lean` | theorem | proved |  |
+| P5.V.1.S3.a3 | `DISFact.NonVac.born_exact_edge` | `DISFact/Assembly/NonVacuityStruckBorn.lean` | theorem | proved | The exact Born handbag of the witness at `ε = 0` |
+| P5.V.1.S3.a4 | `DISFact.NonVac.born_region_edge` | `DISFact/Assembly/NonVacuityStruckBorn.lean` | theorem | proved | The region term of the Born handbag of the witness at `ε = 0` |
+| P5.V.1.S3 | `DISFact.NonVac.struck_pole_cancel` | `DISFact/Assembly/NonVacuityStruckBorn.lean` | theorem | proved | The poles cancel |
+| P5.V.1.S5.e1 | `DISFact.NonVac.interp_bound` | `DISFact/Assembly/NonVacuityStruckBound.lean` | theorem | proved |  |
+| P5.V.1.S5.e2 | `DISFact.NonVac.mellinConst_struckF_le` | `DISFact/Assembly/NonVacuityStruckBound.lean` | theorem | proved |  |
+| P5.V.1.S5.e3 | `DISFact.NonVac.mellinConst_struckS_le` | `DISFact/Assembly/NonVacuityStruckBound.lean` | theorem | proved |  |
+| P5.V.1.S5.t4 | `DISFact.NonVac.struckLim_isBigO` | `DISFact/Assembly/NonVacuityStruckBound.lean` | theorem | proved | The struck-line limit is `O(1/Q)` |
+| P5.V.1.S5 | `DISFact.NonVac.struck_family_bound` | `DISFact/Assembly/NonVacuityStruckBound.lean` | theorem | proved | The struck-line case of `FamilyBound` |
+| P5.V.1.S5.c1 | `DISFact.NonVac.cutoff_bounds` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | theorem | proved |  |
+| P5.V.1.S5.c2 | `DISFact.NonVac.cA_bounds` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | theorem | proved |  |
+| P5.V.1.S5.c3 | `DISFact.NonVac.cB_bounds` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | theorem | proved |  |
+| P5.V.1.S5.d4 | `DISFact.NonVac.gI` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | def | def |  |
+| P5.V.1.S5.c4 | `DISFact.NonVac.edge_dom` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | theorem | proved |  |
+| P5.V.1.S5.c5 | `DISFact.NonVac.gI_nonneg` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | theorem | proved |  |
+| P5.V.1.S5.c6 | `DISFact.NonVac.integrable_bA` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | theorem | proved |  |
+| P5.V.1.S5.t1 | `DISFact.NonVac.struckF_small` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | theorem | proved | `struckF = O(1/Q²)` |
+| P5.V.1.S5.t2 | `DISFact.NonVac.struckF_holder` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | theorem | proved | Hölder bound of `struckF` at `K = 0` |
+| P5.V.1.S5.t3 | `DISFact.NonVac.struckS_bounds` | `DISFact/Assembly/NonVacuityStruckBoundDens.lean` | theorem | proved | `struckS` is bounded and Hölder at `K = 0` |
+| P5.V.1.S5.d1 | `DISFact.NonVac.bW` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | def | def |  |
+| P5.V.1.S5.d2 | `DISFact.NonVac.bA` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | def | def |  |
+| P5.V.1.S5.d3 | `DISFact.NonVac.bD` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | def | def |  |
+| P5.V.1.S5.a1 | `DISFact.NonVac.integrable_bD` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved |  |
+| P5.V.1.S5.a2 | `DISFact.NonVac.bW_bounds` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved |  |
+| P5.V.1.S5.a3 | `DISFact.NonVac.bW_integrable` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved |  |
+| P5.V.1.S5.a4 | `DISFact.NonVac.bA_props` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved |  |
+| P5.V.1.S5.b1 | `DISFact.NonVac.subst_minus` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved | Change of variable `X ↦ s/X - q` |
+| P5.V.1.S5.b2 | `DISFact.NonVac.outPsi_rep` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved | The metric density in the variables `(k⁻, k_T)` |
+| P5.V.1.S5.b3 | `DISFact.NonVac.regPsi_rep` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved | The region density in the same variables |
+| P5.V.1.S5.b4 | `DISFact.NonVac.nx_rel` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved |  |
+| P5.V.1.S5.b5 | `DISFact.NonVac.bA_sub_reg` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved | The integrands of the metric and the region density differ by `O(1/Q²)` |
+| P5.V.1.S5.b6 | `DISFact.NonVac.bA_holder` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved | Hölder bound of the metric integrand in `K` |
+| P5.V.1.S5.b7 | `DISFact.NonVac.integral_edge_pow` | `DISFact/Assembly/NonVacuityStruckBoundRep.lean` | theorem | proved |  |
+| P5.V.1.S4.d1 | `DISFact.NonVac.nx` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.d2 | `DISFact.NonVac.nq` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.d3 | `DISFact.NonVac.npq` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.d4 | `DISFact.NonVac.npt` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.d5 | `DISFact.NonVac.cA` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.d6 | `DISFact.NonVac.cB` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.b1 | `DISFact.NonVac.nx_pos_le` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.b2 | `DISFact.NonVac.kin_edge` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.b3 | `DISFact.NonVac.coef_edge` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.b11 | `DISFact.NonVac.analyticAt_cB` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.d7 | `DISFact.NonVac.gk` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.b4 | `DISFact.NonVac.gk_props` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.b5 | `DISFact.NonVac.edgeDens_gk` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.d8 | `DISFact.NonVac.edgeNorm` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.b6 | `DISFact.NonVac.regPsi_eq` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.b7 | `DISFact.NonVac.le_rpow_half` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.b8 | `DISFact.NonVac.regPsi_props` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.d9 | `DISFact.NonVac.struckF` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.d10 | `DISFact.NonVac.struckS` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.d11 | `DISFact.NonVac.mellinConst` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def |  |
+| P5.V.1.S4.d12 | `DISFact.NonVac.struckLim` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | def | def | The limit of the cut sum of a struck-line forward graph |
+| P5.V.1.S4.b9 | `DISFact.NonVac.eventuallyEq_of_re_neg` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
+| P5.V.1.S4.b10 | `DISFact.NonVac.struck_dens_props` | `DISFact/Assembly/NonVacuityStruckCoef.lean` | theorem | proved |  |
 | P5.V.1.S1.d13 | `DISFact.NonVac.struckC` | `DISFact/Assembly/NonVacuityStruckForm.lean` | def | def |  |
 | P5.V.1.S1.d14 | `DISFact.NonVac.struckA` | `DISFact/Assembly/NonVacuityStruckForm.lean` | def | def |  |
 | P5.V.1.S1.d15 | `DISFact.NonVac.struckB` | `DISFact/Assembly/NonVacuityStruckForm.lean` | def | def |  |
@@ -2395,6 +2608,29 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.S1.f2 | `DISFact.NonVac.exactForm_struck` | `DISFact/Assembly/NonVacuityStruckForm.lean` | theorem | proved | The exact struck line, real cut, has the form [P5.V.1.S1.d11] |
 | P5.V.1.S1.f3 | `DISFact.NonVac.ExactForm.of_unrelabel` | `DISFact/Assembly/NonVacuityStruckForm.lean` | theorem | proved |  |
 | P5.V.1.S1.f | `DISFact.NonVac.exists_exactForm_struck` | `DISFact/Assembly/NonVacuityStruckForm.lean` | theorem | proved | The exact real cut of the struck line on every labelling |
+| P5.V.1.S3.b5c | `DISFact.NonVac.graph_struck_none` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b5 | `DISFact.NonVac.remainder_real` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved | The remainder of the real cut |
+| P5.V.1.S3.b6j | `DISFact.NonVac.halfEdge` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | def | def |  |
+| P5.V.1.S3.b6i | `DISFact.NonVac.halfEdge_bijective` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6w | `DISFact.NonVac.vertexId` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | def | def |  |
+| P5.V.1.S3.b6x | `DISFact.NonVac.vertexId_bijective` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6k | `DISFact.NonVac.struckCut_vtx` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6l | `DISFact.NonVac.struckCut_pair` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6m | `DISFact.NonVac.struckCut_field` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6n | `DISFact.NonVac.struckCut_kind` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6o | `DISFact.NonVac.vMap` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | def | def |  |
+| P5.V.1.S3.b6p | `DISFact.NonVac.hMap` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | def | def |  |
+| P5.V.1.S3.b6q | `DISFact.NonVac.maps_bijective` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6r | `DISFact.NonVac.maps_vtx` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6s | `DISFact.NonVac.maps_pair` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6t | `DISFact.NonVac.maps_field` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6u | `DISFact.NonVac.maps_kind` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6v | `DISFact.NonVac.maps_side` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b6 | `DISFact.NonVac.struckCut_mem_labellings` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b7a | `DISFact.NonVac.graph_struck_some` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved |  |
+| P5.V.1.S3.b7 | `DISFact.NonVac.remainder_virtual` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved | The remainder of a virtual cut |
+| P5.V.1.S3.b8 | `DISFact.NonVac.remainder_crossed` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved | The crossed cut has remainder `0` |
+| P5.V.1.S3.b9 | `DISFact.NonVac.struck_cut_sum` | `DISFact/Assembly/NonVacuityStruckGraph.lean` | theorem | proved | The cut sum of a struck-line forward graph |
 | P5.V.1.S1.d2 | `DISFact.NonVac.virtKer` | `DISFact/Assembly/NonVacuityStruckInner.lean` | def | def |  |
 | P5.V.1.S1.d3 | `DISFact.NonVac.SliceReg` | `DISFact/Assembly/NonVacuityStruckInner.lean` | structure | def |  |
 | P5.V.1.S1.d4 | `DISFact.NonVac.virtDens` | `DISFact/Assembly/NonVacuityStruckInner.lean` | def | def |  |
@@ -2422,6 +2658,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.S1.g10 | `DISFact.NonVac.mellin_pole` | `DISFact/Assembly/NonVacuityStruckLimit.lean` | theorem | proved | Continuation |
 | P5.V.1.S1.g11 | `DISFact.NonVac.norm_virtKer_le` | `DISFact/Assembly/NonVacuityStruckLimit.lean` | theorem | proved |  |
 | P5.V.1.S1.g12 | `DISFact.NonVac.tendsto_outer` | `DISFact/Assembly/NonVacuityStruckLimit.lean` | theorem | proved | The limit `η → 0⁺` of the integral over the target leg |
+| P5.V.1.S4.a1 | `DISFact.NonVac.mellin_pole_val` | `DISFact/Assembly/NonVacuityStruckMellin.lean` | theorem | proved |  |
+| P5.V.1.S4.a2 | `DISFact.NonVac.norm_mellin_const_le` | `DISFact/Assembly/NonVacuityStruckMellin.lean` | theorem | proved | Bound of the constant term |
+| P5.V.1.S4.a3 | `DISFact.NonVac.struck_pole_limit` | `DISFact/Assembly/NonVacuityStruckMellin.lean` | theorem | proved | Cancellation of the poles |
 | P5.V.1.S1.d16 | `DISFact.NonVac.StruckDens` | `DISFact/Assembly/NonVacuityStruckOuter.lean` | structure | def | Conditions on the target density |
 | P5.V.1.S1.d17 | `DISFact.NonVac.outH` | `DISFact/Assembly/NonVacuityStruckOuter.lean` | def | def |  |
 | P5.V.1.S1.d18 | `DISFact.NonVac.outPsi` | `DISFact/Assembly/NonVacuityStruckOuter.lean` | def | def |  |
@@ -2461,6 +2700,32 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.S1.h7 | `DISFact.NonVac.meromorphicAt_struckAB` | `DISFact/Assembly/NonVacuityStruckReal.lean` | theorem | proved |  |
 | P5.V.1.S1.h8 | `DISFact.NonVac.outPsi_linear` | `DISFact/Assembly/NonVacuityStruckReal.lean` | theorem | proved |  |
 | P5.V.1.S1 | `DISFact.NonVac.struck_real_value` | `DISFact/Assembly/NonVacuityStruckReal.lean` | theorem | proved | The real cut of the struck line for the witness at `ε ≠ 0` |
+| P5.V.1.S2.d1 | `DISFact.NonVac.regPsi` | `DISFact/Assembly/NonVacuityStruckRegion.lean` | def | def |  |
+| P5.V.1.S2.d2 | `DISFact.NonVac.regCoef` | `DISFact/Assembly/NonVacuityStruckRegion.lean` | def | def |  |
+| P5.V.1.S2.h1 | `DISFact.NonVac.regPsi_zero` | `DISFact/Assembly/NonVacuityStruckRegion.lean` | theorem | proved |  |
+| P5.V.1.S2.h2 | `DISFact.NonVac.integral_shat` | `DISFact/Assembly/NonVacuityStruckRegion.lean` | theorem | proved | The variable `K = Q² (1 - z)/z` |
+| P5.V.1.S2 | `DISFact.NonVac.struck_region_value` | `DISFact/Assembly/NonVacuityStruckRegion.lean` | theorem | proved | The region term of the real cut of the struck line for the witness at `ε ≠ 0` |
+| P5.V.1.S3.d1 | `DISFact.NonVac.struckCut` | `DISFact/Assembly/NonVacuityStruckRem.lean` | abbrev | def |  |
+| P5.V.1.S3.b5b | `DISFact.NonVac.relabel_mem` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b5d | `DISFact.NonVac.relabel_mem_self` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b6a | `DISFact.NonVac.relabel_mem_of_mem` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b1 | `DISFact.NonVac.struck_order` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b2 | `DISFact.NonVac.uvSubsOf_struckCut` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b3 | `DISFact.NonVac.hasCt_struckCut` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b4 | `DISFact.NonVac.remainderValueDExt_eq` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b5a | `DISFact.NonVac.remainder_of_contents` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b7b | `DISFact.NonVac.remainder_of_shape` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b8a | `DISFact.NonVac.evalD_zero_of_parallel` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.d2 | `DISFact.NonVac.inClass_relabel` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b6c | `DISFact.NonVac.inClass_relabel_of` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b6d | `DISFact.NonVac.inClass_of_bijective` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b6e | `DISFact.NonVac.InClass.exists_relabel` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b6f | `DISFact.NonVac.InClass.mem_disGraphs` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b6g | `DISFact.NonVac.InClass.remainder` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S3.b6h | `DISFact.NonVac.InClass.remainder_virtual` | `DISFact/Assembly/NonVacuityStruckRem.lean` | theorem | proved |  |
+| P5.V.1.S4.c1 | `DISFact.NonVac.struck_real_expand` | `DISFact/Assembly/NonVacuityStruckSum.lean` | theorem | proved | The real cut near `ε = 0` |
+| P5.V.1.S4.c2 | `DISFact.NonVac.factors_at_zero` | `DISFact/Assembly/NonVacuityStruckSum.lean` | theorem | proved |  |
+| P5.V.1.S4.c3 | `DISFact.NonVac.struck_tendsto` | `DISFact/Assembly/NonVacuityStruckSum.lean` | theorem | proved | The limit of the three cuts |
 | P5.V.1.S1.c7 | `DISFact.NonVac.slash_sandwich` | `DISFact/Assembly/NonVacuityStruckTrace.lean` | theorem | proved |  |
 | P5.V.1.S1.c8 | `DISFact.NonVac.trace_momenta_exact` | `DISFact/Assembly/NonVacuityStruckTrace.lean` | theorem | proved |  |
 | P5.V.1.S1.d10 | `DISFact.NonVac.struckFac` | `DISFact/Assembly/NonVacuityStruckTrace.lean` | def | def |  |
@@ -2469,6 +2734,73 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.S1.e9 | `DISFact.NonVac.radialDimReg_integral_zero` | `DISFact/Assembly/NonVacuityStruckValue.lean` | theorem | proved |  |
 | P5.V.1.S1.e10 | `DISFact.NonVac.ExactForm.breakpoints_eq` | `DISFact/Assembly/NonVacuityStruckValue.lean` | theorem | proved |  |
 | P5.V.1.S1.e11 | `DISFact.NonVac.ExactForm.hardValueOne_eq` | `DISFact/Assembly/NonVacuityStruckValue.lean` | theorem | proved | The value of the hard loop |
+| P5.V.1.X2.t1 | `DISFact.NonVac.firstPair` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
+| P5.V.1.X2.t2 | `DISFact.NonVac.secondPair` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
+| P5.V.1.X2.t3 | `DISFact.NonVac.tabSide` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
+| P5.V.1.X2.t4 | `DISFact.NonVac.realG_tables` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.a1 | `DISFact.NonVac.exists_relabel_of_tables` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | A forward graph with the tables of `realG` is a relabelling of it |
+| P5.V.1.X2.a2 | `DISFact.NonVac.injective_five` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.a | `DISFact.NonVac.exists_first_relabel` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | Graphs with the order `vertexFirst` |
+| P5.V.1.X2.b | `DISFact.NonVac.exists_second_relabel` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | Graphs with the order `vertexSecond` |
+| P5.V.1.X2.c1 | `DISFact.NonVac.sum_two_cuts` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | Two cuts |
+| P5.V.1.X2.c2 | `DISFact.NonVac.vertex_mem_disGraphs` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.c3 | `DISFact.NonVac.tab_index` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.c4 | `DISFact.NonVac.sum_two_cuts_of_eq` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.c5 | `DISFact.NonVac.target_left` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
+| P5.V.1.X2.c | `DISFact.NonVac.first_cut_sum` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | The cut sum of a graph with the order `vertexFirst` |
+| P5.V.1.X2.d | `DISFact.NonVac.second_cut_sum` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | The cut sum of a graph with the order `vertexSecond` |
+| P5.V.1.X4.d1 | `DISFact.NonVac.vtxB` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d2 | `DISFact.NonVac.vtxNum` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d3 | `DISFact.NonVac.vtxPdf` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d4 | `DISFact.NonVac.vtxR` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.h1 | `DISFact.NonVac.vtxW_scale` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h2 | `DISFact.NonVac.vtxReg_eq` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The four region terms |
+| P5.V.1.X4.h3 | `DISFact.NonVac.analyticAt_vtxNum` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h4 | `DISFact.NonVac.vtxW1_zero` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h5 | `DISFact.NonVac.vtxB_zero` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The double pole cancels |
+| P5.V.1.X4.h6 | `DISFact.NonVac.vtxNum_zero` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h7 | `DISFact.NonVac.vtxPdf_zero` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.h8 | `DISFact.NonVac.vtx_residue_sum` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The single poles |
+| P5.V.1.X4.d5 | `DISFact.NonVac.vtxRes` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d6 | `DISFact.NonVac.vtxC` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.a | `DISFact.NonVac.vtx_region_limit` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The poles of the region terms cancel |
+| P5.V.1.X4.h9 | `DISFact.NonVac.regPsi_born` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved |  |
+| P5.V.1.X4.d7 | `DISFact.NonVac.vtxK` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.b | `DISFact.NonVac.vtxResidue_split` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The UV residue |
+| P5.V.1.X4.d8 | `DISFact.NonVac.vtxLim` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.d9 | `DISFact.NonVac.vtxExact` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
+| P5.V.1.X4.c | `DISFact.NonVac.vertex_tendsto_of_exact` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | Reduction of both orders to the exact cuts |
+| P5.V.1.X4.d10 | `DISFact.NonVac.ExactVertexLimit` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def | The open statement on the exact cuts |
+| P5.V.1.X4 | `DISFact.NonVac.orderBound_vertex_of_exact` | `DISFact/Assembly/NonVacuityVertexPole.lean` | theorem | proved | The two vertex orders from the exact cuts |
+| P5.V.1.X3.d1 | `DISFact.NonVac.vtxW1` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | def | def |  |
+| P5.V.1.X3.d2 | `DISFact.NonVac.vtxW2` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | def | def |  |
+| P5.V.1.X3.d3 | `DISFact.NonVac.vtxI` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | def | def |  |
+| P5.V.1.X3.d4 | `DISFact.NonVac.vtxT` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | def | def |  |
+| P5.V.1.X3.h1 | `DISFact.NonVac.abs_vtxWeight_le` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h2 | `DISFact.NonVac.vtxW_facts` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h3 | `DISFact.NonVac.vtxEnd_integral` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h4 | `DISFact.NonVac.vtxI_eq` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved | The integral over `p` |
+| P5.V.1.X3.h5 | `DISFact.NonVac.meromorphicAt_vtxT` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h6 | `DISFact.NonVac.vtx_alg` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved |  |
+| P5.V.1.X3.h7 | `DISFact.NonVac.vtx_conv_value` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved | The convolution with the PDF of the witness |
+| P5.V.1.X3.a | `DISFact.NonVac.vtx_region_real` | `DISFact/Assembly/NonVacuityVertexRegion.lean` | theorem | proved | The region term `T_{T}` of the two real vertex cuts for the witness near `ε = 0` |
+| P5.V.1.X3.g1 | `DISFact.NonVac.outer_orders` | `DISFact/Assembly/NonVacuityVertexRem.lean` | theorem | proved |  |
+| P5.V.1.X3.g2 | `DISFact.NonVac.outer_uv_zero` | `DISFact/Assembly/NonVacuityVertexRem.lean` | theorem | proved |  |
+| P5.V.1.X3.g3 | `DISFact.NonVac.outer_remainder` | `DISFact/Assembly/NonVacuityVertexRem.lean` | theorem | proved | The remainder of a cut of a vertex order |
+| P5.V.1.X3.d5 | `DISFact.NonVac.vtxV` | `DISFact/Assembly/NonVacuityVertexSum.lean` | def | def |  |
+| P5.V.1.X3.d6 | `DISFact.NonVac.vtxUR` | `DISFact/Assembly/NonVacuityVertexSum.lean` | def | def |  |
+| P5.V.1.X3.d7 | `DISFact.NonVac.vtxUV` | `DISFact/Assembly/NonVacuityVertexSum.lean` | def | def |  |
+| P5.V.1.X3.d8 | `DISFact.NonVac.vtxReg` | `DISFact/Assembly/NonVacuityVertexSum.lean` | def | def |  |
+| P5.V.1.X3.h8 | `DISFact.NonVac.wN_eq` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.h9 | `DISFact.NonVac.born_weight'` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.h10 | `DISFact.NonVac.meromorphicAt_vtx` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.b | `DISFact.NonVac.vtx_pdf_real` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The region term `T_{T,x}` of the real cuts |
+| P5.V.1.X3.c | `DISFact.NonVac.vtx_pdf_virtual` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The region term `T_{T,x}` of the virtual cuts |
+| P5.V.1.X3.h11 | `DISFact.NonVac.vtxV_value` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.d | `DISFact.NonVac.vtx_region_virtual` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The region term `T_{T}` of the virtual cuts |
+| P5.V.1.X3.h12 | `DISFact.NonVac.vertex_classes` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved |  |
+| P5.V.1.X3.e | `DISFact.NonVac.first_near` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The two cuts of the order `vertexFirst` near `ε = 0` |
+| P5.V.1.X3.f | `DISFact.NonVac.second_near` | `DISFact/Assembly/NonVacuityVertexSum.lean` | theorem | proved | The two cuts of the order `vertexSecond` near `ε = 0` |
 | P5.F | `DISFact.sum_conv_coeff_odd` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_coeff_eq_of_agree` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_oneLoopCoeff_three` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
