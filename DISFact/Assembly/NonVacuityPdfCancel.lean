@@ -34,6 +34,7 @@ theorem hasDerivAt_Gamma_two : ∃ g : ℂ, HasDerivAt Gamma g 1 ∧ HasDerivAt 
     rw [sub_add_cancel] at this
     exact this
 
+/-- **[P5.V.1.P4.h1a]** `Γ` is analytic at 1. -/
 theorem analyticAt_Gamma_one : AnalyticAt ℂ Gamma 1 := by
   refine DifferentiableOn.analyticAt (s := {s : ℂ | 0 < s.re}) (fun s hs => ?_)
     ((isOpen_lt continuous_const continuous_re).mem_nhds (by simp))
@@ -41,6 +42,7 @@ theorem analyticAt_Gamma_one : AnalyticAt ℂ Gamma 1 := by
   have hs' : 0 < s.re := hs
   rw [h] at hs'; simp at hs'; linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
 
+/-- **[P5.V.1.P4.h1b]** `Γ` is analytic at 2. -/
 theorem analyticAt_Gamma_two : AnalyticAt ℂ Gamma 2 := by
   refine DifferentiableOn.analyticAt (s := {s : ℂ | 0 < s.re}) (fun s hs => ?_)
     ((isOpen_lt continuous_const continuous_re).mem_nhds (by simp))
@@ -99,11 +101,13 @@ theorem endQ_facts {X : ℝ} (hX1 : X < 1) : AnalyticAt ℂ (endQ X) 0 ∧ endQ 
 /-- **[P5.V.1.P4.h4]** The integral `∫ G` of the witness. -/
 noncomputable def wF : ℂ := ∫ k, (wG k : ℂ)
 
+/-- **[P5.V.1.P4.h4a]** An integral over `(X, 1)` of a real integrand as an interval integral. -/
 theorem integral_Ioo_ind {X : ℝ} (hX1 : X ≤ 1) {f : ℝ → ℂ} {g : ℝ → ℝ} (h : ∀ p ∈ Ioo X 1, f p = g p) :
     ∫ p, (Ioo X 1).indicator f p = ((∫ p in X..1, g p : ℝ) : ℂ) := by
   rw [integral_indicator measurableSet_Ioo, setIntegral_congr_fun measurableSet_Ioo h, ← integral_Ioc_eq_integral_Ioo,
     ← intervalIntegral.integral_of_le hX1, ← intervalIntegral.integral_ofReal]
 
+/-- **[P5.V.1.P4.h4b]** An interval integral from an antiderivative. -/
 theorem integral_FTC {a b : ℝ} (hab : a ≤ b) {F f : ℝ → ℝ} (h : ∀ p ∈ Icc a b, HasDerivAt F (f p) p)
     (hc : ContinuousOn f (Icc a b)) : ∫ p in a..b, f p = F b - F a := by
   refine intervalIntegral.integral_eq_sub_of_hasDerivAt (fun p hp => h p (by rwa [uIcc_of_le hab] at hp)) ?_

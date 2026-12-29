@@ -43,12 +43,14 @@ theorem rpow_le_three {t a : ℝ} (ht : 0 < t) (ha : |a| ≤ 1) : t ^ a ≤ 1 + 
   · have := Real.rpow_le_rpow_of_exponent_ge ht h h1
     rw [Real.rpow_neg_one] at this; linarith
 
-/-- **[P5.V.1.P2.h2]** `G` is not negative, and if it is not 0 then `k⁻ < 0`. -/
+/-- **[P5.V.1.P2.h2]** `G` is not negative. -/
 theorem wG_nonneg (k : LF.Momentum) : 0 ≤ wG k := by unfold wG; positivity
 
+/-- **[P5.V.1.P2.h2a]** If `G` is not 0, then `k⁻ < 0`. -/
 theorem wG_neg {k : LF.Momentum} (h : wG k ≠ 0) : k.1 < 0 :=
   neg_of_spacelikeCutoff_ne_zero fun h0 => h (by simp [wG, h0])
 
+/-- **[P5.V.1.P2.h2b]** The constant of the bounds is not negative. -/
 theorem wK_nonneg {X : ℝ} (hX : 0 < X) : 0 ≤ wK X := by unfold wK; positivity
 
 /-- **[P5.V.1.P2.h3]** Bounds of `V` for `k⁻ < 0`. -/
@@ -111,6 +113,7 @@ theorem wG_mul_le {X v : ℝ} (hX : 0 < X) {k : LF.Momentum} (hk : k.1 < 0) (h1 
     _ ≤ 6 * (2 + 1 / (2 * X)) * 256 := by gcongr
     _ = wK X := by unfold wK; ring
 
+/-- **[P5.V.1.P2.h4a]** The majorant is not negative. -/
 theorem legDom_nonneg' (k : LF.Momentum) : 0 ≤ legDom k := by
   have := le_legDom (a := 0) (C := 1) k le_rfl (by simp)
   linarith
@@ -214,11 +217,13 @@ theorem measurable_wP (X : ℝ) (ε : ℂ) : Measurable fun y : ℝ × LF.Moment
   unfold wP wV
   fun_prop
 
+/-- **[P5.V.1.P2.h7a]** Measurability of `G V^{-ε}` at `z = 1`. -/
 theorem measurable_wP_one (X : ℝ) (ε : ℂ) : Measurable (wP X 1 ε) := by
   have h1 := continuous_wG.measurable
   unfold wP wV
   fun_prop
 
+/-- **[P5.V.1.P2.h7b]** Joint measurability of the second integrand. -/
 theorem measurable_wQ (X : ℝ) (ε : ℂ) : Measurable fun y : ℝ × LF.Momentum => wQ X (X / y.1) ε y.2 := by
   have h1 := continuous_wG.measurable
   unfold wQ wV
@@ -233,6 +238,7 @@ theorem differentiable_wP (hX : 0 < X) (hX1 : X ≤ 1) (hz : 0 < z) (hz1 : z ≤
   have hvc : ((wV X z k : ℝ) : ℂ) ≠ 0 := by exact_mod_cast h4.ne'
   exact fun ε => (differentiableAt_id.neg.const_cpow (.inl hvc)).const_mul _
 
+/-- **[P5.V.1.P2.h8a]** The second integrand is entire in `ε`. -/
 theorem differentiable_wQ (hX : 0 < X) (hX1 : X ≤ 1) (hz : 0 < z) (hz1 : z ≤ 1) (k : LF.Momentum) :
     Differentiable ℂ fun ε => wQ X z ε k := by
   by_cases h0 : wG k = 0
@@ -256,6 +262,7 @@ theorem dominated_wP_one (hX : 0 < X) (hX1 : X ≤ 1) :
 /-- **[P5.V.1.P2.h9]** At `ε = 0` the power is 1 and only `G` remains. -/
 theorem wP_zero (X z : ℝ) (k : LF.Momentum) : wP X z 0 k = wG k := by simp [wP]
 
+/-- **[P5.V.1.P2.h9a]** The value of [P5.V.1.P2.d6] at `ε = 0`. -/
 theorem wI_zero (X : ℝ) : wI X 0 = ∫ k, (wG k : ℂ) := by simp only [wI, wP_zero]
 
 end NonVacuityPdf

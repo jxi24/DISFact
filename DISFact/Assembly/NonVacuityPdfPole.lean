@@ -77,6 +77,7 @@ theorem integrable_edge {s : ℝ} (hs : -1 < s) (X : ℝ) :
 theorem integrable_pm {f : ℝ → ℂ} {g : LF.Momentum → ℂ} (hf : Integrable f) (hg : Integrable g) :
     Integrable fun y : ℝ × LF.Momentum => f y.1 * g y.2 := hf.mul_prod hg
 
+/-- **[P5.V.1.P3.h3b]** The integral of such a product. -/
 theorem integral_pm (f : ℝ → ℂ) (g : LF.Momentum → ℂ) :
     ∫ y : ℝ × LF.Momentum, f y.1 * g y.2 = (∫ p, f p) * ∫ k, g k := integral_prod_mul f g
 
@@ -84,9 +85,11 @@ theorem integral_pm (f : ℝ → ℂ) (g : LF.Momentum → ℂ) :
 noncomputable def edgeDom (X C : ℝ) (y : ℝ × LF.Momentum) : ℝ :=
   C * ((Ioo X 1).indicator (fun p : ℝ => (p - X) ^ (-(1 / 2) : ℝ)) y.1 * legDom y.2)
 
+/-- **[P5.V.1.P3.h4a]** The majorant is integrable. -/
 theorem integrable_edgeDom (X C : ℝ) : Integrable (edgeDom X C) :=
   ((integrable_edge (by norm_num) X).mul_prod integrable_legDom).const_mul C
 
+/-- **[P5.V.1.P3.h4b]** Measurability of [P5.V.1.P3.d1]. -/
 theorem measurable_wW (X : ℝ) (ε : ℂ) : Measurable (wW X ε) := by unfold wW; fun_prop
 
 /-- **[P5.V.1.P3.a] The subtracted real integrand is a dominated holomorphic family.** -/

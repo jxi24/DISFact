@@ -39,6 +39,7 @@ noncomputable def wN (ε : ℂ) : ℂ :=
 /-- **[P5.V.1.P2.d8]** Number of labellings of a class. -/
 noncomputable def wL : ℂ := (Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)
 
+/-- **[P5.V.1.P2.h11b]** The number of labellings is not 0. -/
 theorem wL_ne : wL ≠ 0 :=
   mul_ne_zero (by exact_mod_cast Nat.factorial_ne_zero 5) (by exact_mod_cast Nat.factorial_ne_zero 12)
 
@@ -46,9 +47,11 @@ theorem wL_ne : wL ≠ 0 :=
 theorem eikonalProp_zero (b : Bool) (l : ℝ) : Model.SM.eikonalProp b l 0 = Chain.sideConj b I / l := by
   simp [Model.SM.eikonalProp]
 
+/-- **[P5.V.1.P2.h11c]** The phases on the two sides of the cut are inverse. -/
 theorem phase_mul (b : Bool) : Chain.sideConj b I * Chain.sideConj (!b) I = 1 := by
   cases b <;> simp [Chain.sideConj]
 
+/-- **[P5.V.1.P2.h11d]** The same for the phase of the quark line. -/
 theorem phase_sgI (b : Bool) : Chain.sideConj (!b) I * sgI b = 1 := by
   cases b <;> simp [Chain.sideConj, sgI]
 
