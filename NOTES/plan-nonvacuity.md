@@ -191,6 +191,92 @@ finite, no pole. This is a script with my own normalization of the paper formula
 
 **Open.** The exponent `1/2` is not sharp (numbers: about 2). Gauge parameter `ξ ≠ 1` is not treated. The two vertex orders are section 6.X.
 
+### 6.X Vertex orders: poles, split and numbers (run X-1)
+
+**Cuts.** `vertexFirst`: real cut `outerLeftG` (quark + gluon) and virtual cut `vertexG`. `vertexSecond`: `outerRightG` and `vertexRG`. All other cuts give 0 ([X2.c], [X2.d]).
+Regions of each cut: `{T}` and `{T,x}`; the nested term is inside `T_{T,x}`. The UV value is 0 on the real cuts ([X3.g2]). On the virtual cuts it is `(poleFactor ε/ε)·vtxResidue`, and `vtxResidue` is
+the residue of the exact Born graph minus that of its region term ([X4.b]).
+
+**Exact cuts** at `ε ≠ 0` (script normalization: common factor `g²C_F·2π/(2π)^d` dropped, `P = (1,½,0)`, `m = 1`, `X` = Nachtmann variable, `q⁺ = −X`, `q⁻ = Q²/(2X)`, `K = k+q`, `S = k−l`,
+`κ = −k² > 0`, density `ρ = (1−k⁺)² wG(k⁻,k_T)`). `N₀`, `N₂`: parts of the trace of degree 0 and 2 in the loop momentum.
+
+- Virtual: `E_V = ∫ ρ(k⁺_V)/(2K⁻) · π^{2−ε} ∫dx₁dx₂ [−Γ(1+ε) Δ^{−1−ε} N₀ + ½Γ(ε) Δ^{−ε} N₂]`, `Δ = x₁(x₂Q² + x₀κ)`. Poles: UV from `Γ(ε)N₂`; jet pole from `x₁ → 0`, `B(−ε,1−ε)`.
+- Real: `E_R = ∫ ρ/(2K⁻) ∫ds (−2π)·½π^{1−ε}/Γ(1−ε) ∫dy (y(1−y)s)^{−ε} ⟨N/(S² s)⟩`, `s = K²`. Jet pole at `s = 0`. There `S² = −(yQ² + (1−y)κ)`, which is the bracket of `Δ` with `y` as Feynman
+  parameter. So the jet poles of `E_R` and `E_V` cancel at each fixed `(k⁻, k_T, y)`.
+
+**Region terms** (proved for the evaluator, common factor `couplingFactor·ladN·regCoef`):
+
+- `T_V`: `−½ wF (1−x)² (Q²)^{−ε} Γ(1−ε)²Γ(1+ε)/Γ(1−2ε) · (2−ε+2ε²)/(ε²(1−2ε))` (`vtxV`).
+- `T_R`: `−wF Γ(1−ε)/Γ(1−2ε)/(ε(1−2ε)) · {(1−ε)[(1−x)²(Q²(1−x)/x)^{−ε}/(−ε) − W₁(ε)] − ε²W₂(ε)}` (`vtxT`). `W₁`, `W₂` are analytic at 0.
+- `U_R`: `Γ(ε)[∫subF + (1−x)^{−ε}/(−ε)·(1−x)² wI(ε)]` (`vtxUR`). `U_V`: `Γ(ε) wB(ε)/ε · (1−x)² wI(ε)` (`vtxUV`).
+
+**Poles per forward graph** (coefficients of `wF(1−x)²` for the double poles):
+
+| pole | terms | cancels in |
+|---|---|---|
+| UV `1/ε`, exact Born | `E_V`; UV value | `E` |
+| jet `1/ε`, `K² → 0` | `E_V`, `E_R` | `E`, before the integral over `(k, y)` |
+| soft-collinear `1/ε²`, hard terms | `T_V`: −1; `T_R`: +1 | `T`, [X4.h5] |
+| soft-collinear `1/ε²`, PDF terms | `U_V`: +1; `U_R`: −1 | `T`, `endQ` |
+| all other `1/ε` of `T_V, T_R, U_V, U_R` | sum `wF(1−x)²/2` ([X4.h8]) | the region part of the UV value, `T` |
+
+**Split.** `E = E_V + E_R − UV(Born exact)` and `T = T_V + T_R + U_V + U_R − UV(Born region)` are finite separately at every `Q`. The remainder is `E − T`. For `T` this is proved ([X4.a]), with limit
+`vtxLim = C − c·R·ln Q²`, `C` independent of `Q`. For `E` it rests on the script.
+
+**Numbers** (`x = 0.3`, `m = 1`; each entry is the mean of `ε = ∓0.003`). (a): contraction with `−g_{μν}`. (b): with `P_μP_ν/(1+(Q²/2x)²/Q²)`, where `T = 0`.
+
+| `Q` | (a) `E` | (a) `T` | (a) `E − T` | (b) `E` |
+|---:|---:|---:|---:|---:|
+| 1 | −7.54 | −81.64 | 74.10 | −2.606 |
+| 10 | −249.25 | −251.54 | 2.283 | 2.38e-2 |
+| 100 | −421.45 | −421.49 | 3.9e-2 | 2.57e-4 |
+| 1000 | −591.54 | −591.54 | 6.6e-4 | 2.58e-6 |
+
+At `Q = 10`, (a) is 3.288, 2.364, 2.291, 2.275 for `ε = −0.1, −0.01, −0.001, +0.001`: finite, although single terms are up to 5.4e7 at `ε = −0.001`. The remainder falls about like `Q^{−2}` with logs
+(`p = 1` is enough). At `Q = 1000` the two single `ε` values are off by ±0.3 with opposite signs, which I read as quadrature noise, so 6.6e-4 is only a rough value.
+Limits of the check: it is a script with my own normalization, not the evaluator, and it is not committed. The relative factor 2 of the PDF terms was guessed; the cancellation of the double and
+single poles confirms it. Independent check of [X4.d4]: the slope of the script's `T` in `ln Q²` agrees with `R` to about 0.1 %.
+
+**Route: each cut as "poles + analytic", not V7** (`tendsto_cutSum_remainderValueDExt`). V7 needs one dominated family for both cuts in a strip. The virtual cut has a UV pole (converges for `Re ε > 0`)
+and a jet pole (converges for `Re ε < 0`), so there is no such strip. The poles sit in explicit Gamma and Beta factors. The difference quotient in `k⁺` ([VSJ.10], [VSJ.14]) explains the
+cancellation but is not needed.
+
+**What is open:** `ExactVertexLimit` ([X4.d10]), i.e. `E` has a limit at every `Q > 0` and `E − vtxLim` is a power of `1/Q`. Then `orderBound_vertex_of_exact` gives `OrderBound` for both orders.
+
+- Real cut: at fixed `k`, the mean over `(y, κ)` of a polynomial over the *first* power of the affine function `S² = k² − 2k·l`, analytic in `ε` near 0 with a dominated family, and
+  continuous at `s = K² → 0`. This is what is needed from `NonVacuityBall.lean`; not checked whether its present lemmas cover the limit `s → 0`.
+- Virtual cut: see "Virtual cut, run X-2" below. The transverse integral at finite `η` is done; the `l⁺` and `k` integrals and the limit are open.
+- Mirror: region terms and UV value are the same for both orders ([X3.e], [X3.f]). Only the exact values need a mirror (complex conjugation). I found mirror lemmas only for pre-integrands.
+
+**Virtual cut, run X-2** (`NonVacuityVertexVirt*.lean`, IDs [P5.V.1.X5.*]).
+
+*Route:* `l⁻` contour at finite `η` first, then one Feynman parameter `τ` for the two transverse denominators that are left, then `η → 0`. Reasons:
+
+- The evaluator does the `l⁻` integral inside the regulated one and takes `η → 0` outside all integrals. Feynman parameters for all three denominators first would need an exchange of these integrals.
+- Partial fractions, used on shell, do not work: for `k_T ≠ 0` the two denominators have different centres.
+- The regulated integral and `∫dτ` need not be exchanged by hand: the hard loop [P0.Ha] (`splitDR_hardLoop`) already gives the value with Feynman parameters, any centres and any polynomial numerator.
+
+*Formulas:* `X = −q⁺`, `K⁺ = k⁺ − X`, `Q² = 2Xq⁻`. The support is `0 < l⁺ < k⁺`, in two regions (on shell only one).
+
+| region | pole | second centre, mass | `x₁`, `x₂` |
+|---|---|---|---|
+| `0 < l⁺ < K⁺` | gluon | `(l⁺/K⁺) k_T`, 0 | `τ l⁺/k⁺`, `(1−τ) l⁺/K⁺` |
+| `K⁺ < l⁺ < k⁺` | quark `k − l` | `k_T`, `t(1−t)Q²`, `t = (k⁺−l⁺)/X` | `1 − x₀ − x₂`, `(1−τ)t`, with `x₀ = τ(1 − l⁺/k⁺)` |
+
+The first denominator is the same in both: centre `(l⁺/k⁺) k_T`, mass `u(1−u)κ`, `u = l⁺/k⁺`. In both regions the joined bracket is `Δ = x₁(x₀κ + x₂Q²)`, so the formula for `E_V` above has the right `Δ` ([X5.e5], [X5.e6]).
+
+*Proved:* pre-integrand for every routing of the class ([X5.b]) and the exact form on every labelling ([X5.f1]); `l⁻` value and support ([X5.c1]–[X5.c4]); hard integrand in both regions ([X5.f2], [X5.f3]);
+transverse integral for every polynomial numerator at every `0 < |ε| < 1/2`, as `Γ(1+ε−m−|S|/2)` times a `τ` integral ([X5.j1], [X5.j4]), and that the numerator is polynomial ([X5.j5]);
+`η → 0` of the `τ` integral with a bound uniform in `η` for `−1 < Re w ≤ 0` ([X5.j2], [X5.j3]); the factorized parameter integral with its jet pole and an entire rest ([X5.g4], [X5.g5]).
+
+*Open, in this order:*
+
+1. Put [X5.f2]/[X5.f3] and [X5.j4] together. The arc term (`virtA2`) does not depend on `(v, ρ)` and has regulated integral 0 (`splitGood_const` in `SplitUVTerms.lean`).
+2. The `l⁺` integral at finite `η` over the two regions (`endpointDR`), and `η → 0` under it. [X5.j3] covers exponents with `Re w ≤ 0`; the UV terms `m + |S|/2 ≥ 1` have `Re w > 0` for `Re ε < 0` and need the easy bounded case.
+3. The change of variables `(l⁺, τ) → (x₁, x₂)` from the two regions to one simplex. On paper only.
+4. The integral over `(k⁺, k_T)` with a dominated bound. `κ → 0` at the edge of the support has not been studied.
+5. The connection to `evalD` (pattern: `struck_real_value`).
+
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
 - `F = 0` with zero charges is argued, not proved in Lean. That `F ≠ 0` at `k = 2` is argued only.
