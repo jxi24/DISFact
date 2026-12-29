@@ -135,6 +135,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.B1.h41 | `DISFact.CtGraphs.lcX` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
 | H.B1.h42 | `DISFact.CtGraphs.smallPlus` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
 | H.B1.h42 | `DISFact.CtGraphs.legB` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
+| H.B1.h42a | `DISFact.CtGraphs.chainM` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
+| H.B1.h42a | `DISFact.CtGraphs.chainM_nonneg` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
 | H.B1.h42 | `DISFact.CtGraphs.chainU` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
 | H.B1.h42 | `DISFact.CtGraphs.chainF` | `DISFact/Assembly/BornCatEarsLimit.lean` | def | def |  |
 | H.B1.h42 | `DISFact.CtGraphs.smallPlus_nonneg` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
@@ -145,6 +147,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.B1.h42 | `DISFact.CtGraphs.integrable_smallPlus_chainU` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
 | H.B1.h43 | `DISFact.CtGraphs.legB_le` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
 | H.B1.h44 | `DISFact.CtGraphs.legB_mul_le` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | Pointwise bound of the two legs of one chain |
+| H.B1.h45a | `DISFact.CtGraphs.norm_chainF_le` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
 | H.B1.h45 | `DISFact.CtGraphs.integrable_chainF` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
 | H.B1.h45 | `DISFact.CtGraphs.tendsto_integral_chainF` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved | The one-chain majorant vanishes |
 | H.B1.h46 | `DISFact.CtGraphs.integrable_chainPair` | `DISFact/Assembly/BornCatEarsLimit.lean` | theorem | proved |  |
@@ -2949,6 +2952,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.b4 | `DISFact.OrderTwo.regionTermExpr_ladder_top` | `DISFact/Assembly/OrderTwoLadder.lean` | theorem | proved |  |
 | P4.h11.b5a | `DISFact.OrderTwo.isLimCont_mul` | `DISFact/Assembly/OrderTwoLadder.lean` | theorem | proved |  |
 | P4.h11.b5 | `DISFact.OrderTwo.limCont_eq_mul` | `DISFact/Assembly/OrderTwoLadder.lean` | theorem | proved |  |
+| P4.h11.c3.g.h17a | `DISFact.OrderTwo.mul_legSize_rpow_le` | `DISFact/Assembly/OrderTwoLadderAmp.lean` | theorem | proved |  |
 | P4.h11.c3.g.h17 | `DISFact.OrderTwo.ladderAmp_of_H3` | `DISFact/Assembly/OrderTwoLadderAmp.lean` | theorem | proved |  |
 | P4.h11.c1.g0 | `DISFact.OrderTwo.ladderChain` | `DISFact/Assembly/OrderTwoLadderChain.lean` | def | def |  |
 | P4.h11.c1.g1 | `DISFact.OrderTwo.ladder_cutReps` | `DISFact/Assembly/OrderTwoLadderChain.lean` | theorem | proved |  |
@@ -2991,6 +2995,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c3.g.d1 | `DISFact.OrderTwo.legSize` | `DISFact/Assembly/OrderTwoLadderExchange.lean` | def | def |  |
 | P4.h11.c3.g.h1 | `DISFact.OrderTwo.legSize_bounds` | `DISFact/Assembly/OrderTwoLadderExchange.lean` | theorem | proved |  |
 | P4.h11.c3.g.d2 | `DISFact.OrderTwo.LadderAmp` | `DISFact/Assembly/OrderTwoLadderExchange.lean` | structure | def | Weights of the ladder |
+| P4.h11.c3.g.h2a | `DISFact.OrderTwo.LadderAmp.decay_at` | `DISFact/Assembly/OrderTwoLadderExchange.lean` | theorem | proved |  |
+| P4.h11.c3.g.h2b | `DISFact.OrderTwo.norm_sum_mul_le` | `DISFact/Assembly/OrderTwoLadderExchange.lean` | theorem | proved |  |
 | P4.h11.c3.g.h2 | `DISFact.OrderTwo.LadderAmp.sum` | `DISFact/Assembly/OrderTwoLadderExchange.lean` | theorem | proved |  |
 | P4.h11.c3.g.d3 | `DISFact.OrderTwo.ladVirt` | `DISFact/Assembly/OrderTwoLadderExchange.lean` | def | def |  |
 | P4.h11.c3.g.d4 | `DISFact.OrderTwo.ladKer` | `DISFact/Assembly/OrderTwoLadderExchange.lean` | def | def | The integrand of the ladder |
@@ -3035,6 +3041,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c3.g.d11 | `DISFact.OrderTwo.legDom` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | def | def |  |
 | P4.h11.c3.g.h13 | `DISFact.OrderTwo.integrable_legDom` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | theorem | proved |  |
 | P4.h11.c3.g.h14 | `DISFact.OrderTwo.le_legDom` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | theorem | proved |  |
+| P4.h11.c3.g.d12 | `DISFact.OrderTwo.topDom` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | def | def |  |
+| P4.h11.c3.g.h14a | `DISFact.OrderTwo.integrable_topDom` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | theorem | proved |  |
+| P4.h11.c3.g.h14b | `DISFact.OrderTwo.topDom_nonneg` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | theorem | proved |  |
+| P4.h11.c3.g.h14c | `DISFact.OrderTwo.le_topDom` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | theorem | proved |  |
 | P4.h11.c3.g.h15 | `DISFact.OrderTwo.exists_ladPhi_bound` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | theorem | proved | Bound of the integrated ladder |
 | P4.h11.c3.g.h16 | `DISFact.OrderTwo.integrable_ladPhi` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | theorem | proved |  |
 | P4.h11.c3.g | `DISFact.OrderTwo.integral_ladKer_exchange` | `DISFact/Assembly/OrderTwoLadderFubini.lean` | theorem | proved | The exchange of the integrations in the ladder |
@@ -4584,7 +4594,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h14.b1 | `DISFact.treeDom` | `DISFact/Assembly/TreePdfHolder.lean` | def | def |  |
 | P4.h14.b2 | `DISFact.treeDom_nonneg` | `DISFact/Assembly/TreePdfHolder.lean` | theorem | proved |  |
 | P4.h14.b3 | `DISFact.integrable_treeDom` | `DISFact/Assembly/TreePdfHolder.lean` | theorem | proved |  |
-| P4.h14.b4 | `DISFact.decayWeight_two_le_treeDom` | `DISFact/Assembly/TreePdfHolder.lean` | theorem | proved | The [H3] weight at `N = 2` |
+| P4.h14.b4 | `DISFact.decayWeight_le_treeDom` | `DISFact/Assembly/TreePdfHolder.lean` | theorem | proved | The [H3] weight at `N ≥ 3/2` |
 | P4.h14.b5 | `DISFact.HolderDensity` | `DISFact/Assembly/TreePdfHolder.lean` | def | def | Bounds of a leg density |
 | P4.h14.b6 | `DISFact.HolderDensity.sum` | `DISFact/Assembly/TreePdfHolder.lean` | theorem | proved |  |
 | P4.h14.b7 | `DISFact.HolderDensity.const_mul` | `DISFact/Assembly/TreePdfHolder.lean` | theorem | proved |  |
@@ -5648,7 +5658,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.E.h2w66 | `DISFact.CtGraphs.integrable_loopMaj` | `DISFact/Assembly/UVCatEarsCtFGHintMaj.lean` | theorem | proved | Fubini majorant |
 | R.15a.3.E.h2w67 | `DISFact.CtGraphs.intervalIntegrable_abs_rpow` | `DISFact/Assembly/UVCatEarsCtFGHintMaj.lean` | theorem | proved |  |
 | R.15a.3.E.h2w67 | `DISFact.CtGraphs.integrable_loopPlus` | `DISFact/Assembly/UVCatEarsCtFGHintMaj.lean` | theorem | proved | Small-`k⁺` factor |
-| R.15a.3.E.h2w68 | `DISFact.CtGraphs.weight_le` | `DISFact/Assembly/UVCatEarsCtFGHintMaj.lean` | theorem | proved | Leg weight bound |
+| R.15a.3.E.h2w68 | `DISFact.CtGraphs.weight_le` | `DISFact/Assembly/UVCatEarsCtFGHintMaj.lean` | theorem | proved | Leg weight bounds |
 | R.15a.3.E.h2w69 | `DISFact.CtGraphs.loopW` | `DISFact/Assembly/UVCatEarsCtFGHintMaj.lean` | def | def | Separated loop weight |
 | R.15a.3.E.h2w69 | `DISFact.CtGraphs.legW` | `DISFact/Assembly/UVCatEarsCtFGHintMaj.lean` | def | def | Leg weight |
 | R.15a.3.E.h2w69 | `DISFact.CtGraphs.loopPlus` | `DISFact/Assembly/UVCatEarsCtFGHintMaj.lean` | def | def | Small-`k⁺` factor |
@@ -12311,6 +12321,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.15a | `DISFact.collinearSubtracted` | `DISFact/Regions/Approximator.lean` | def | def | Collinear-subtracted integrand |
 | RG.15b | `DISFact.maximalTerms` | `DISFact/Regions/Approximator.lean` | def | def | Maximal-region terms |
 | RG.15c | `DISFact.regionRemainder_eq_sub` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| H3.d11 | `DISFact.TargetSubgraph.DecayMargin` | `DISFact/Regions/DecayMargin.lean` | def | def | Decay with a margin at large momentum fraction |
+| H3.m1 | `DISFact.TargetSubgraph.CollinearScalingBase.decayMargin` | `DISFact/Regions/DecayMargin.lean` | theorem | proved |  |
+| H3.m2 | `DISFact.TargetSubgraph.CollinearScaling.decayMargin` | `DISFact/Regions/DecayMargin.lean` | theorem | proved |  |
+| H3.m3 | `DISFact.TargetSubgraph.DecayMargin.margin` | `DISFact/Regions/DecayMargin.lean` | theorem | proved | Every power at a margin |
+| H3.m4 | `DISFact.TargetSubgraph.DecayMargin.uniform` | `DISFact/Regions/DecayMargin.lean` | theorem | proved | One power up to `ξ = 1` |
+| H3.d12 | `DISFact.TargetSubgraph.CollinearScaling.topPower` | `DISFact/Regions/DecayMargin.lean` | def | def |  |
+| H3.m9 | `DISFact.TargetSubgraph.CollinearScaling.three_lt_topPower` | `DISFact/Regions/DecayMargin.lean` | theorem | proved |  |
+| H3.m10 | `DISFact.TargetSubgraph.CollinearScaling.decay_topPower` | `DISFact/Regions/DecayMargin.lean` | theorem | proved |  |
+| H3.m5 | `DISFact.TargetSubgraph.sum_left_two_leg` | `DISFact/Regions/DecayMargin.lean` | theorem | proved |  |
+| H3.m6 | `DISFact.TargetSubgraph.two_leg_margin` | `DISFact/Regions/DecayMargin.lean` | theorem | proved |  |
+| H3.m7 | `DISFact.TargetSubgraph.margin_pos` | `DISFact/Regions/DecayMargin.lean` | theorem | proved |  |
+| H3.m8 | `DISFact.integrable_one_add_abs_add_sq_rpow` | `DISFact/Regions/DecayMargin.lean` | theorem | proved | Integrable majorant |
 | G.42a | `DISFact.FGraph.adj_symm` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.42b | `DISFact.FGraph.connected_of_root` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.42c | `DISFact.FGraph.inducedConnected_of_root` | `DISFact/Regions/Examples.lean` | theorem | proved |  |

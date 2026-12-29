@@ -110,36 +110,39 @@ H.B1.h41 | DISFact.CtGraphs.LX | BornCatEarsLimit.lean:20 | The coordinates `(k�
 H.B1.h41 | DISFact.CtGraphs.isAddHaar_LX | BornCatEarsLimit.lean:23 | Lebesgue measure on the coordinates of one loop is translation invariant
 H.B1.h41 | DISFact.CtGraphs.lcX | BornCatEarsLimit.lean:29 | The coordinates of a light-cone vector
 H.B1.h42 | DISFact.CtGraphs.smallPlus | BornCatEarsLimit.lean:32 | Small-`k⁺` growth `|s|^e` on the support `|s| ≤ P`
-H.B1.h42 | DISFact.CtGraphs.legB | BornCatEarsLimit.lean:35 | Bound of one target leg by H3 `decay` at `N = 4` and `leg_support`
-H.B1.h42 | DISFact.CtGraphs.chainU | BornCatEarsLimit.lean:38 | Weight of `(k⁻, k_T)` for a leg with `|k⁺| ≥ δ`
-H.B1.h42 | DISFact.CtGraphs.chainF | BornCatEarsLimit.lean:43 | One-chain majorant in the shifted variable `z = (k⁺ + y⁺, k⁻, k_T)`
-H.B1.h42 | DISFact.CtGraphs.smallPlus_nonneg | BornCatEarsLimit.lean:47 | `smallPlus` is nonnegative
-H.B1.h42 | DISFact.CtGraphs.chainU_nonneg | BornCatEarsLimit.lean:51 | `chainU` is nonnegative
-H.B1.h42 | DISFact.CtGraphs.legB_nonneg | BornCatEarsLimit.lean:55 | `legB` is nonnegative
-H.B1.h42 | DISFact.CtGraphs.measurable_smallPlus | BornCatEarsLimit.lean:59 | `smallPlus` is measurable
-H.B1.h42 | DISFact.CtGraphs.measurable_legW | BornCatEarsLimit.lean:63 | `legW` is measurable
-H.B1.h42 | DISFact.CtGraphs.integrable_smallPlus_chainU | BornCatEarsLimit.lean:67 | The fixed majorant `smallPlus · chainU` is integrable for `−1 < e`, `δ > 0`
-H.B1.h43 | DISFact.CtGraphs.legB_le | BornCatEarsLimit.lean:80 | A leg with `|k⁺| ≥ δ` is bounded by `δ^e` times the fixed weight in `(k⁻, k_T)`
-H.B1.h44 | DISFact.CtGraphs.legB_mul_le | BornCatEarsLimit.lean:98 | Pointwise bound of the two legs of one chain by two shifted majorants, for `2...
-H.B1.h45 | DISFact.CtGraphs.integrable_chainF | BornCatEarsLimit.lean:124 | The one-chain majorant is integrable
-H.B1.h45 | DISFact.CtGraphs.tendsto_integral_chainF | BornCatEarsLimit.lean:137 | The one-chain majorant vanishes as `|y⁻| → ∞` (dominated convergence off `k⁺...
-H.B1.h46 | DISFact.CtGraphs.integrable_chainPair | BornCatEarsLimit.lean:175 | The product of the two leg bounds of one chain is integrable
-H.B1.h46 | DISFact.CtGraphs.tendsto_integral_chainPair | BornCatEarsLimit.lean:189 | One chain vanishes
-H.B1.h47 | DISFact.CtGraphs.DecayAt | BornCatEarsLimit.lean:213 | The bound in the clause `decay` of [H3] at a fixed exponent `η`
-H.B1.h47 | DISFact.CtGraphs.norm_amp_le_prod | BornCatEarsLimit.lean:218 | H3 bound of the target amplitude by leg bounds , off `kⱼ⁺ = 0`
-H.B1.h48 | DISFact.CtGraphs.legB_zsmul | BornCatEarsLimit.lean:250 | The leg bound is even
-H.B1.h48 | DISFact.CtGraphs.norm_targetFactorOn_le | BornCatEarsLimit.lean:261 | H3 bound of the ordered target amplitude [GE.E11] of base terms
-H.B1.h49 | DISFact.CtGraphs.lineMomentum_tree | BornCatEarsLimit.lean:309 | Leg momenta of tree cut 1 for every routing
-H.B1.h50 | DISFact.CtGraphs.earsMaj | BornCatEarsLimit.lean:332 | The product of the four leg bounds, in the momenta of [H.B1.h49]
-H.B1.h51 | DISFact.CtGraphs.xNachtmann_bounds | BornCatEarsLimit.lean:336 | Photon momentum at large `Q`
-H.B1.h51 | DISFact.CtGraphs.exists_photonMom_bounds | BornCatEarsLimit.lean:351 | `|q⁺|` is bounded below and `|q⁻| → ∞` as `Q → ∞`
-H.B1.h52 | DISFact.CtGraphs.projector_bounds | BornCatEarsLimit.lean:372 | Projector invariants at large `Q`
-H.B1.h52 | DISFact.CtGraphs.exists_projector_bound | BornCatEarsLimit.lean:418 | The projector weights at `d = 4` and the ratio `r` are bounded as `Q → ∞`
-H.B1.h53 | DISFact.CtGraphs.norm_preIntegrandD_tree_le | BornCatEarsLimit.lean:475 | Pre-integrand bound at `d = 4`
-H.B1.h54 | DISFact.CtGraphs.tendsto_integral_preIntegrandD_tree | BornCatEarsLimit.lean:523 | The `d = 4` value of tree cut 1 vanishes as `Q → ∞`, for every routing
-H.B1.h55 | DISFact.CtGraphs.preIntegrandD_tree_lin | BornCatEarsLimit.lean:594 | Dimension dependence of tree cut 1
-H.B1.h56 | DISFact.CtGraphs.tendsto_integral_preIntegrandD_tree_d | BornCatEarsLimit.lean:631 | The dim-reg integral of tree cut 1 vanishes as `Q → ∞`, at every `d`
-H.B1.h40 | DISFact.CtGraphs.tendsto_evalD_catEarsFG | BornCatEarsLimit.lean:666 | The order-zero cat's ears vanish as `Q → ∞` (B130, step 2)
+H.B1.h42 | DISFact.CtGraphs.legB | BornCatEarsLimit.lean:35 | Bound of one target leg by H3 `decay` at `N = 3/2` and `leg_support`
+H.B1.h42a | DISFact.CtGraphs.chainM | BornCatEarsLimit.lean:38 | Weight of `k⁻` for a leg with `|k⁺| ≥ δ`
+H.B1.h42a | DISFact.CtGraphs.chainM_nonneg | BornCatEarsLimit.lean:41 | `chainM` is nonnegative
+H.B1.h42 | DISFact.CtGraphs.chainU | BornCatEarsLimit.lean:45 | Weight of `(k⁻, k_T)` for a pair of legs
+H.B1.h42 | DISFact.CtGraphs.chainF | BornCatEarsLimit.lean:50 | One-chain majorant in the shifted variable `z = (k⁺ + y⁺, k⁻, k_T + y_T)`
+H.B1.h42 | DISFact.CtGraphs.smallPlus_nonneg | BornCatEarsLimit.lean:54 | `smallPlus` is nonnegative
+H.B1.h42 | DISFact.CtGraphs.chainU_nonneg | BornCatEarsLimit.lean:58 | `chainU` is nonnegative
+H.B1.h42 | DISFact.CtGraphs.legB_nonneg | BornCatEarsLimit.lean:62 | `legB` is nonnegative
+H.B1.h42 | DISFact.CtGraphs.measurable_smallPlus | BornCatEarsLimit.lean:66 | `smallPlus` is measurable
+H.B1.h42 | DISFact.CtGraphs.measurable_legW | BornCatEarsLimit.lean:70 | `legW` is measurable
+H.B1.h42 | DISFact.CtGraphs.integrable_smallPlus_chainU | BornCatEarsLimit.lean:74 | The fixed majorant `smallPlus · chainU` is integrable for `−1 < e`, `δ > 0`
+H.B1.h43 | DISFact.CtGraphs.legB_le | BornCatEarsLimit.lean:87 | A leg with `|k⁺| ≥ δ` is bounded by `δ^e` times the fixed weight in `k⁻`
+H.B1.h44 | DISFact.CtGraphs.legB_mul_le | BornCatEarsLimit.lean:105 | Pointwise bound of the two legs of one chain by two shifted majorants, for `2...
+H.B1.h45a | DISFact.CtGraphs.norm_chainF_le | BornCatEarsLimit.lean:131 | The one-chain majorant is below the fixed majorant
+H.B1.h45 | DISFact.CtGraphs.integrable_chainF | BornCatEarsLimit.lean:141 | The one-chain majorant is integrable
+H.B1.h45 | DISFact.CtGraphs.tendsto_integral_chainF | BornCatEarsLimit.lean:152 | The one-chain majorant vanishes as `|y⁻| → ∞` (dominated convergence off `k⁺...
+H.B1.h46 | DISFact.CtGraphs.integrable_chainPair | BornCatEarsLimit.lean:184 | The product of the two leg bounds of one chain is integrable
+H.B1.h46 | DISFact.CtGraphs.tendsto_integral_chainPair | BornCatEarsLimit.lean:198 | One chain vanishes
+H.B1.h47 | DISFact.CtGraphs.DecayAt | BornCatEarsLimit.lean:222 | The uniform bound of [H3.d11] at the power `3/2` and a fixed exponent `η`
+H.B1.h47 | DISFact.CtGraphs.norm_amp_le_prod | BornCatEarsLimit.lean:227 | H3 bound of the target amplitude by leg bounds , off `kⱼ⁺ = 0`
+H.B1.h48 | DISFact.CtGraphs.legB_zsmul | BornCatEarsLimit.lean:259 | The leg bound is even
+H.B1.h48 | DISFact.CtGraphs.norm_targetFactorOn_le | BornCatEarsLimit.lean:270 | H3 bound of the ordered target amplitude [GE.E11] of base terms
+H.B1.h49 | DISFact.CtGraphs.lineMomentum_tree | BornCatEarsLimit.lean:318 | Leg momenta of tree cut 1 for every routing
+H.B1.h50 | DISFact.CtGraphs.earsMaj | BornCatEarsLimit.lean:341 | The product of the four leg bounds, in the momenta of [H.B1.h49]
+H.B1.h51 | DISFact.CtGraphs.xNachtmann_bounds | BornCatEarsLimit.lean:345 | Photon momentum at large `Q`
+H.B1.h51 | DISFact.CtGraphs.exists_photonMom_bounds | BornCatEarsLimit.lean:360 | `|q⁺|` is bounded below and `|q⁻| → ∞` as `Q → ∞`
+H.B1.h52 | DISFact.CtGraphs.projector_bounds | BornCatEarsLimit.lean:381 | Projector invariants at large `Q`
+H.B1.h52 | DISFact.CtGraphs.exists_projector_bound | BornCatEarsLimit.lean:427 | The projector weights at `d = 4` and the ratio `r` are bounded as `Q → ∞`
+H.B1.h53 | DISFact.CtGraphs.norm_preIntegrandD_tree_le | BornCatEarsLimit.lean:484 | Pre-integrand bound at `d = 4`
+H.B1.h54 | DISFact.CtGraphs.tendsto_integral_preIntegrandD_tree | BornCatEarsLimit.lean:532 | The `d = 4` value of tree cut 1 vanishes as `Q → ∞`, for every routing
+H.B1.h55 | DISFact.CtGraphs.preIntegrandD_tree_lin | BornCatEarsLimit.lean:606 | Dimension dependence of tree cut 1
+H.B1.h56 | DISFact.CtGraphs.tendsto_integral_preIntegrandD_tree_d | BornCatEarsLimit.lean:643 | The dim-reg integral of tree cut 1 vanishes as `Q → ∞`, at every `d`
+H.B1.h40 | DISFact.CtGraphs.tendsto_evalD_catEarsFG | BornCatEarsLimit.lean:678 | The order-zero cat's ears vanish as `Q → ∞` (B130, step 2)
 H.B1.h83 | DISFact.CtGraphs.onShellInsertion_handbag | BornCheckAssembly.lean:20 | The bare Born quark handbag has no on-shell insertion
 H.B1.h84 | DISFact.CtGraphs.evalD_disExpr_handbag_relabel | BornCheckAssembly.lean:31 | The bare quark Born handbag has the same dim-reg value on every labelling (qu...
 H.B1.h85 | DISFact.CtGraphs.sum_evalD_bornLabellings | BornCheckAssembly.lean:90 | Sum of the bare values over the two Born labelling classes of flavour `f`
@@ -155,17 +158,17 @@ H.B1.h82 | DISFact.born_current_pair | BornClassifyCatEars.lean:23 | The quark a
 H.B1.h80 | DISFact.mem_disGraphs_zero | BornClassifyCatEars.lean:37 | Classification of the order-zero DIS graphs
 H.B1.h18 | DISFact.CtGraphs.legAmp | BornHandbagLimit.lean:19 | Two-leg target amplitude as a function of the common leg momentum
 H.B1.h19 | DISFact.CtGraphs.weights_le_of_decay | BornHandbagLimit.lean:26 | Decay in `k⁻` and `k_T` from decay in `k²` and `k_T`, for `k⁺ ≥ A₀ > 0`
-H.B1.h20 | DISFact.CtGraphs.bornAmp_of_H3 | BornHandbagLimit.lean:60 | [H3] gives [H.B1.h5] for a two-leg amplitude
-H.B1.h21 | DISFact.CtGraphs.slashEntry | BornHandbagLimit.lean:143 | Matrix entry of `v̸` as a functional of `v`
-H.B1.h22 | DISFact.CtGraphs.momEntry | BornHandbagLimit.lean:147 | Matrix entry of `P̸ v̸ P̸` as a functional of `v`
-H.B1.h23 | DISFact.CtGraphs.bornFunctional | BornHandbagLimit.lean:154 | The `F2` Born functional at `Q`
-H.B1.h24 | DISFact.CtGraphs.handbagMat_entry_F2 | BornHandbagLimit.lean:159 | [H.B1.h23] is the entry of the Born matrix
-H.B1.h25 | DISFact.CtGraphs.tendsto_f2Ratio_disKin | BornHandbagLimit.lean:179 | The projector ratio tends to `2x`
-H.B1.h26 | DISFact.CtGraphs.tendsto_photonSplit_snd | BornHandbagLimit.lean:196 | The momentum part of the projector tends to `0`
-H.B1.h27 | DISFact.CtGraphs.tendsto_bornFunctional | BornHandbagLimit.lean:219 | Limit of the Born functional
-H.B1.h28 | DISFact.CtGraphs.tendsto_xNachtmann | BornHandbagLimit.lean:228 | The Nachtmann variable tends to `x`
-H.B1.h29 | DISFact.CtGraphs.tendsto_integral_legs | BornHandbagLimit.lean:240 | Limit of the bare handbag integral for either leg order, `idx` the Dirac labe...
-H.B1.h1 | DISFact.CtGraphs.tendsto_bornSum_F2 | BornHandbagLimit.lean:311 | The `Q → ∞` limit of the bare Born handbags from H3 only
+H.B1.h20 | DISFact.CtGraphs.bornAmp_of_H3 | BornHandbagLimit.lean:55 | [H3] gives [H.B1.h5] for a two-leg amplitude
+H.B1.h21 | DISFact.CtGraphs.slashEntry | BornHandbagLimit.lean:144 | Matrix entry of `v̸` as a functional of `v`
+H.B1.h22 | DISFact.CtGraphs.momEntry | BornHandbagLimit.lean:148 | Matrix entry of `P̸ v̸ P̸` as a functional of `v`
+H.B1.h23 | DISFact.CtGraphs.bornFunctional | BornHandbagLimit.lean:155 | The `F2` Born functional at `Q`
+H.B1.h24 | DISFact.CtGraphs.handbagMat_entry_F2 | BornHandbagLimit.lean:160 | [H.B1.h23] is the entry of the Born matrix
+H.B1.h25 | DISFact.CtGraphs.tendsto_f2Ratio_disKin | BornHandbagLimit.lean:180 | The projector ratio tends to `2x`
+H.B1.h26 | DISFact.CtGraphs.tendsto_photonSplit_snd | BornHandbagLimit.lean:197 | The momentum part of the projector tends to `0`
+H.B1.h27 | DISFact.CtGraphs.tendsto_bornFunctional | BornHandbagLimit.lean:220 | Limit of the Born functional
+H.B1.h28 | DISFact.CtGraphs.tendsto_xNachtmann | BornHandbagLimit.lean:229 | The Nachtmann variable tends to `x`
+H.B1.h29 | DISFact.CtGraphs.tendsto_integral_legs | BornHandbagLimit.lean:241 | Limit of the bare handbag integral for either leg order, `idx` the Dirac labe...
+H.B1.h1 | DISFact.CtGraphs.tendsto_bornSum_F2 | BornHandbagLimit.lean:312 | The `Q → ∞` limit of the bare Born handbags from H3 only
 H.B1.h2 | DISFact.CtGraphs.TPlane | BornHandbagLimitCore.lean:19 | Transverse plane
 H.B1.h3 | DISFact.CtGraphs.bornCutFun | BornHandbagLimitCore.lean:23 | Cut integrand of a handbag with target amplitude `a x (k⁺, k⁻, k_T)`, Born fu...
 H.B1.h4 | DISFact.CtGraphs.bornPull | BornHandbagLimitCore.lean:28 | The integrand [H.B1.h3] in the variables `z = (k⁻, k_T)`, including the Jacobian
@@ -181,10 +184,10 @@ H.B1.h12 | DISFact.CtGraphs.bornEdge | BornHandbagLimitCore.lean:187 | Dominatin
 H.B1.h12b | DISFact.CtGraphs.bornEdge_nonneg | BornHandbagLimitCore.lean:191 | [H.B1.h12] is non-negative
 H.B1.h12a | DISFact.CtGraphs.integrable_bornEdge | BornHandbagLimitCore.lean:198 | [H.B1.h12] is integrable
 H.B1.h13 | DISFact.CtGraphs.exists_bornPull_dom | BornHandbagLimitCore.lean:250 | The two bounds
-H.B1.h14 | DISFact.CtGraphs.aestronglyMeasurable_bornPull | BornHandbagLimitCore.lean:305 | Measurability of [H.B1.h4]
-H.B1.h15 | DISFact.CtGraphs.bornLim | BornHandbagLimitCore.lean:366 | Limit integrand
-H.B1.h16 | DISFact.CtGraphs.tendsto_bornPull | BornHandbagLimitCore.lean:370 | Pointwise limit of [H.B1.h4]
-H.B1.h17 | DISFact.CtGraphs.tendsto_integral_bornCutFun | BornHandbagLimitCore.lean:411 | Limit of the handbag integral from support, continuity and decay of the targe...
+H.B1.h14 | DISFact.CtGraphs.aestronglyMeasurable_bornPull | BornHandbagLimitCore.lean:304 | Measurability of [H.B1.h4]
+H.B1.h15 | DISFact.CtGraphs.bornLim | BornHandbagLimitCore.lean:365 | Limit integrand
+H.B1.h16 | DISFact.CtGraphs.tendsto_bornPull | BornHandbagLimitCore.lean:369 | Pointwise limit of [H.B1.h4]
+H.B1.h17 | DISFact.CtGraphs.tendsto_integral_bornCutFun | BornHandbagLimitCore.lean:410 | Limit of the handbag integral from support, continuity and decay of the targe...
 A.1e | DISFact.conv_coeff_tree_eq_delta_mul | BornSubtraction.lean:11 | The Born coefficient acts pointwise even on a regulated PDF for which no test...
 A.1e | DISFact.coeffEpsPairing_succ_born | BornSubtraction.lean:18 | In every positive hard order the highest PDF order enters pointwise with the...
 A.1d | DISFact.partonicPDFRenConv_two_eq | BornSubtraction.lean:34 | At coupling power two only the diagonal first-order factor enters
@@ -1335,7 +1338,7 @@ P4.h13.reg.c.u.h5 | DISFact.RegionReal.norm_eikonalProp_le | HardKernelRealTopLi
 P4.h13.reg.c.u.h6 | DISFact.RegionReal.norm_ladMass_le' | HardKernelRealTopLimit.lean:132 | Size of the mass, with its zero at `l⁺ = 0`
 P4.h13.reg.c.u.c | DISFact.RegionReal.exists_wilPhi_bound | HardKernelRealTopLimit.lean:157 | The majorant `(l⁺)^{−1−Re ε}` times an integrable function of `(k⁻, k_T)`, un...
 P4.h13.reg.c.u.d5 | DISFact.RegionReal.wilDom | HardKernelRealTopLimit.lean:206 | The majorant as a function on the space of `(p⁺, (k⁻, k_T))`
-P4.h13.reg.c.u.h7 | DISFact.RegionReal.integrable_wilDom | HardKernelRealTopLimit.lean:210 | It is integrable for `σ > 0`
+P4.h13.reg.c.u.h7 | DISFact.RegionReal.integrable_wilDom | HardKernelRealTopLimit.lean:210 | It is integrable for `σ > 0` and `t > 2`
 P4.h13.reg.c.u.h8 | DISFact.RegionReal.norm_wilPhi_le_dom | HardKernelRealTopLimit.lean:222 | The integrand is below the majorant everywhere
 P4.h13.reg.c.u.h9a | DISFact.RegionReal.continuousAt_eikonalProp | HardKernelRealTopLimit.lean:236 | The eikonal propagator is continuous in `(l⁺, η')` off `l⁺ = 0`
 P4.h13.reg.c.u.h9b | DISFact.RegionReal.continuousAt_wilWt | HardKernelRealTopLimit.lean:250 | The factor in front of the tadpole is continuous above the threshold
@@ -2527,26 +2530,26 @@ P4.h8.w.d3 | DISFact.OrderOne.lcSub | OrderOneWardH3.lean:23 | Difference of two
 P4.h8.w.d4 | DISFact.OrderOne.legWeight | OrderOneWardH3.lean:26 | Decay factor [H3.d1] of one leg
 P4.h8.w.d5 | DISFact.OrderOne.legDist | OrderOneWardH3.lean:30 | Contribution of one leg to the distance [H3.d2]
 P4.h8.w.d6 | DISFact.OrderOne.WardLegs | OrderOneWardH3.lean:36 | Leg configurations with one quark of momentum `K` on one side of the cut, and...
-P4.h8.w.h6 | DISFact.OrderOne.wardLegs_left | OrderOneWardH3.lean:50 | Gluon on the left of the cut
-P4.h8.w.h7 | DISFact.OrderOne.wardLegs_right | OrderOneWardH3.lean:88 | Gluon on the right of the cut
-P4.h8.w.d7 | DISFact.OrderOne.legMajorant | OrderOneWardH3.lean:127 | Integrable majorant of one leg in its minus and transverse components, for a...
-P4.h8.w.h8 | DISFact.OrderOne.legMajorant_nonneg_even | OrderOneWardH3.lean:132 | The leg majorant is nonnegative and even
-P4.h8.w.h9 | DISFact.OrderOne.integrable_legMajorant | OrderOneWardH3.lean:140 | The leg majorant is integrable
-P4.h8.w.h10 | DISFact.OrderOne.legWeight_mem | OrderOneWardH3.lean:148 | Range of the decay factor of one leg
-P4.h8.w.h11 | DISFact.OrderOne.legWeight_le_majorant | OrderOneWardH3.lean:158 | The decay factor at power `4` is below the majorant
-P4.h8.w.d8 | DISFact.OrderOne.plusGrowth | OrderOneWardH3.lean:191 | Small-plus growth [H3] `decay` cut off by the per-leg support
-P4.h8.w.h12 | DISFact.OrderOne.integrable_plusGrowth | OrderOneWardH3.lean:195 | The small-plus growth is nonnegative and integrable for exponent `e < 1`
-P4.h8.w.d9 | DISFact.OrderOne.PoleRegular | OrderOneWardH3.lean:239 | Hypotheses of the parametric pole limit [P4.h8.w17] for a function of the sli...
-P4.h8.w.h13 | DISFact.OrderOne.PoleRegular.sum | OrderOneWardH3.lean:244 | Pole-regular functions are closed under finite linear combinations
-P4.h8.w.d10 | DISFact.OrderOne.sliceAmp | OrderOneWardH3.lean:264 | The three-leg amplitude on the slice `K⁺ = A`
-P4.h8.w.h14 | DISFact.OrderOne.sliceAmp_eq_zero | OrderOneWardH3.lean:271 | The slice amplitude vanishes outside the per-leg support
-P4.h8.w.h15 | DISFact.OrderOne.continuousOn_sliceAmp | OrderOneWardH3.lean:288 | Continuity of the slice amplitude where the quark `K − g` is off zero plus an...
-P4.h8.w.h16 | DISFact.OrderOne.aestronglyMeasurable_sliceAmp | OrderOneWardH3.lean:344 | Joint measurability of the slice amplitude
-P4.h8.w.d11 | DISFact.OrderOne.sliceMajorant | OrderOneWardH3.lean:384 | Integrable majorant in the slice variables
-P4.h8.w.h17 | DISFact.OrderOne.integrable_sliceMajorant | OrderOneWardH3.lean:388 | The two parts of the slice majorant are integrable
-P4.h8.w.h18 | DISFact.OrderOne.exists_sliceAmp_bound | OrderOneWardH3.lean:408 | Decay bound of the slice amplitude ([H3] `decay` at power `4`)
-P4.h8.w.h19 | DISFact.OrderOne.integrable_sliceAmp | OrderOneWardH3.lean:520 | Joint integrability of the slice amplitude from [H3]
-P4.h8.w.h20 | DISFact.OrderOne.exists_poleRegular_sliceAmp | OrderOneWardH3.lean:544 | The three-leg amplitude on the slice satisfies the hypotheses of the pole lim...
+P4.h8.w.h6 | DISFact.OrderOne.wardLegs_left | OrderOneWardH3.lean:51 | Gluon on the left of the cut
+P4.h8.w.h7 | DISFact.OrderOne.wardLegs_right | OrderOneWardH3.lean:90 | Gluon on the right of the cut
+P4.h8.w.d7 | DISFact.OrderOne.legMajorant | OrderOneWardH3.lean:130 | Integrable majorant of one leg in its minus and transverse components, for a...
+P4.h8.w.h8 | DISFact.OrderOne.legMajorant_nonneg_even | OrderOneWardH3.lean:135 | The leg majorant is nonnegative and even
+P4.h8.w.h9 | DISFact.OrderOne.integrable_legMajorant | OrderOneWardH3.lean:143 | The leg majorant is integrable
+P4.h8.w.h10 | DISFact.OrderOne.legWeight_mem | OrderOneWardH3.lean:151 | Range of the decay factor of one leg
+P4.h8.w.h11 | DISFact.OrderOne.legWeight_le_majorant | OrderOneWardH3.lean:161 | The decay factor at power `4` is below the majorant
+P4.h8.w.d8 | DISFact.OrderOne.plusGrowth | OrderOneWardH3.lean:194 | Small-plus growth [H3] `decay` cut off by the per-leg support
+P4.h8.w.h12 | DISFact.OrderOne.integrable_plusGrowth | OrderOneWardH3.lean:198 | The small-plus growth is nonnegative and integrable for exponent `e < 1`
+P4.h8.w.d9 | DISFact.OrderOne.PoleRegular | OrderOneWardH3.lean:242 | Hypotheses of the parametric pole limit [P4.h8.w17] for a function of the sli...
+P4.h8.w.h13 | DISFact.OrderOne.PoleRegular.sum | OrderOneWardH3.lean:247 | Pole-regular functions are closed under finite linear combinations
+P4.h8.w.d10 | DISFact.OrderOne.sliceAmp | OrderOneWardH3.lean:267 | The three-leg amplitude on the slice `K⁺ = A`
+P4.h8.w.h14 | DISFact.OrderOne.sliceAmp_eq_zero | OrderOneWardH3.lean:274 | The slice amplitude vanishes outside the per-leg support
+P4.h8.w.h15 | DISFact.OrderOne.continuousOn_sliceAmp | OrderOneWardH3.lean:291 | Continuity of the slice amplitude where the quark `K − g` is off zero plus an...
+P4.h8.w.h16 | DISFact.OrderOne.aestronglyMeasurable_sliceAmp | OrderOneWardH3.lean:347 | Joint measurability of the slice amplitude
+P4.h8.w.d11 | DISFact.OrderOne.sliceMajorant | OrderOneWardH3.lean:387 | Integrable majorant in the slice variables
+P4.h8.w.h17 | DISFact.OrderOne.integrable_sliceMajorant | OrderOneWardH3.lean:391 | The two parts of the slice majorant are integrable
+P4.h8.w.h18 | DISFact.OrderOne.exists_sliceAmp_bound | OrderOneWardH3.lean:411 | Decay bound of the slice amplitude ([H3] `decay` at power `4`)
+P4.h8.w.h19 | DISFact.OrderOne.integrable_sliceAmp | OrderOneWardH3.lean:523 | Joint integrability of the slice amplitude from [H3]
+P4.h8.w.h20 | DISFact.OrderOne.exists_poleRegular_sliceAmp | OrderOneWardH3.lean:547 | The three-leg amplitude on the slice satisfies the hypotheses of the pole lim...
 P4.h8.w.h5a | DISFact.OrderOne.flatMatD_ward_smul | OrderOneWardHard.lean:18 | [P4.h8.w.h4] for multiples of the three vectors
 P4.h8.w.h5 | DISFact.OrderOne.pairHardMatD_adjChain | OrderOneWardHard.lean:43 | Hard matrix of the representative on the quark flow
 P4.h8.w.h54 | DISFact.OrderOne.evalD_adjacent_eq_pole | OrderOneWardMatch.lean:17 | The projected cut-adjacent representative as the limit of the common pole int...
@@ -2724,13 +2727,13 @@ P4.h13.anti.t.h5 | DISFact.sum_side_eq | OrderTwoAntiRegion.lean:49 | A sum over
 P4.h13.anti.t.h6 | DISFact.norm_cj_sum_le | OrderTwoAntiRegion.lean:55 | A bound for the conjugate amplitude from bounds for each spin component
 P4.h13.anti.t.h7 | DISFact.cjAmp_sub | OrderTwoAntiRegion.lean:72 | The difference of two conjugate amplitudes
 P4.h13.anti.t1 | DISFact.collinearScaling_cjTarget | OrderTwoAntiRegion.lean:86 | The conjugate target obeys [H3] if the target does
-P4.h13.anti.t2 | DISFact.pdfBare_cjTarget | OrderTwoAntiRegion.lean:183 | The bare tree PDF of an antiquark is the one of the quark in the conjugate ta...
-P4.h13.anti.t.a1 | DISFact.GE.dual_eq_gluon | OrderTwoAntiRegion.lean:196 | A species is the gluon exactly when its dual is
-P4.h13.anti.t.a2 | DISFact.GE.quarkAttach_rev | OrderTwoAntiRegion.lean:200 | The quark attachments [RG.11.d9] agree
-P4.h13.anti.t.a3a | DISFact.GE.ite_map | OrderTwoAntiRegion.lean:207 | Three tests with values, under a map
-P4.h13.anti.t.a3 | DISFact.GE.uvSubsOf_rev | OrderTwoAntiRegion.lean:213 | The UV entries [GE.19a] of the reversed graph
-P4.h13.anti.t.a4 | DISFact.GE.revTerm_region | OrderTwoAntiRegion.lean:247 | The region term [RG.11.d8] of a reversed term
-P4.h13.anti.t.a5 | DISFact.GE.approxChain_rev | OrderTwoAntiRegion.lean:277 | A list of approximators on a labelling and on its reversal
+P4.h13.anti.t2 | DISFact.pdfBare_cjTarget | OrderTwoAntiRegion.lean:195 | The bare tree PDF of an antiquark is the one of the quark in the conjugate ta...
+P4.h13.anti.t.a1 | DISFact.GE.dual_eq_gluon | OrderTwoAntiRegion.lean:208 | A species is the gluon exactly when its dual is
+P4.h13.anti.t.a2 | DISFact.GE.quarkAttach_rev | OrderTwoAntiRegion.lean:212 | The quark attachments [RG.11.d9] agree
+P4.h13.anti.t.a3a | DISFact.GE.ite_map | OrderTwoAntiRegion.lean:219 | Three tests with values, under a map
+P4.h13.anti.t.a3 | DISFact.GE.uvSubsOf_rev | OrderTwoAntiRegion.lean:225 | The UV entries [GE.19a] of the reversed graph
+P4.h13.anti.t.a4 | DISFact.GE.revTerm_region | OrderTwoAntiRegion.lean:259 | The region term [RG.11.d8] of a reversed term
+P4.h13.anti.t.a5 | DISFact.GE.approxChain_rev | OrderTwoAntiRegion.lean:289 | A list of approximators on a labelling and on its reversal
 P4.h13.anti.v.a1 | DISFact.GE.gluonReps_rev | OrderTwoAntiRev.lean:23 | The gluon lines of the reversed graph
 P4.h13.anti.v.a2 | DISFact.GE.lineEps | OrderTwoAntiRev.lean:33 | The factor of a quark line
 P4.h13.anti.v.a3 | DISFact.GE.revL_line | OrderTwoAntiRev.lean:38 | A quark line read backwards
@@ -2925,7 +2928,8 @@ P4.h11.b3 | DISFact.OrderTwo.regionTermExpr_of_isMin | OrderTwoLadder.lean:224 |
 P4.h11.b4 | DISFact.OrderTwo.regionTermExpr_ladder_top | OrderTwoLadder.lean:237 | `{T, x, y}` is minimal in the ladder, so its region term is `T_R Γ`
 P4.h11.b5a | DISFact.OrderTwo.isLimCont_mul | OrderTwoLadder.lean:259 | One direction of [P4.h11.b5]
 P4.h11.b5 | DISFact.OrderTwo.limCont_eq_mul | OrderTwoLadder.lean:276 | The continued limit [P0.d41] is fixed by the values at `Re ε < 0`
-P4.h11.c3.g.h17 | DISFact.OrderTwo.ladderAmp_of_H3 | OrderTwoLadderAmp.lean:20 | The two-leg amplitude at `![k, k]`, `k = (p⁺, m, k_T)`, is a weight of the la...
+P4.h11.c3.g.h17a | DISFact.OrderTwo.mul_legSize_rpow_le | OrderTwoLadderAmp.lean:20 | Decay `U^{−N}` per leg, `U = 1 + (|k²| + k_T²)/M²`, gives decay `2N` in the s...
+P4.h11.c3.g.h17 | DISFact.OrderTwo.ladderAmp_of_H3 | OrderTwoLadderAmp.lean:74 | The two-leg amplitude at `![k, k]`, `k = (p⁺, m, k_T)`, is a weight of the la...
 P4.h11.c1.g0 | DISFact.OrderTwo.ladderChain | OrderTwoLadderChain.lean:23 | The chain of the ladder along the fermion flow
 P4.h11.c1.g1 | DISFact.OrderTwo.ladder_cutReps | OrderTwoLadderChain.lean:26 | The cut lines of the ladder
 P4.h11.c1.g1a | DISFact.OrderTwo.ladderLit | OrderTwoLadderChain.lean:37 | The representative with its data written out, for the finite checks
@@ -2966,26 +2970,28 @@ P4.h11.c3.f.h33 | DISFact.OrderTwo.ladder_fermionLoops | OrderTwoLadderDisPoint.
 P4.h11.c3.f.h34 | DISFact.OrderTwo.dis_point | OrderTwoLadderDisPoint.lean:68 | The integrand of the DIS ladder at a point
 P4.h11.c3.g.d1 | DISFact.OrderTwo.legSize | OrderTwoLadderExchange.lean:21 | Size of the target leg variables `y = (m, k_T)`
 P4.h11.c3.g.h1 | DISFact.OrderTwo.legSize_bounds | OrderTwoLadderExchange.lean:24 | Bounds by the size of the leg variables
-P4.h11.c3.g.d2 | DISFact.OrderTwo.LadderAmp | OrderTwoLadderExchange.lean:33 | Weights of the ladder
-P4.h11.c3.g.h2 | DISFact.OrderTwo.LadderAmp.sum | OrderTwoLadderExchange.lean:42 | Finite linear combinations of weights are weights
-P4.h11.c3.g.d3 | DISFact.OrderTwo.ladVirt | OrderTwoLadderExchange.lean:60 | Virtuality `k² = 2X(m − l⁻) − v² − ρ²` of the struck quark, `l` on shell
-P4.h11.c3.g.d4 | DISFact.OrderTwo.ladKer | OrderTwoLadderExchange.lean:65 | The integrand of the ladder in the target leg `(p, m, k_T)` and the struck qu...
-P4.h11.c3.g.d5 | DISFact.OrderTwo.ladMass | OrderTwoLadderExchange.lean:72 | The complex masses `μ_± = (1 − z)(z k_T² − 2Xm ∓ iη)`, `s = ±1`
-P4.h11.c3.g.d6 | DISFact.OrderTwo.ladA0 | OrderTwoLadderExchange.lean:76 | Weight of the constant term
-P4.h11.c3.g.d7 | DISFact.OrderTwo.ladA2 | OrderTwoLadderExchange.lean:82 | Weight of `W`
-P4.h11.c3.g.d8 | DISFact.OrderTwo.ladA1 | OrderTwoLadderExchange.lean:86 | Weights of the terms linear in `w`
-P4.h11.c3.g.d9 | DISFact.OrderTwo.ladDir | OrderTwoLadderExchange.lean:92 | Directions of the terms linear in `w`
-P4.h11.c3.g.h3 | DISFact.OrderTwo.ladVirt_eq | OrderTwoLadderExchange.lean:97 | `k² = 2Xm − z k_T² − W/(1 − z)`, `W = (v − z k_T)² + ρ²`
-P4.h11.c3.g.h4 | DISFact.OrderTwo.ladKer_eq | OrderTwoLadderExchange.lean:110 | The integrand in the variable `w = v − z k_T` has the form of [P4.h11.c3.e5.d1]
-P4.h11.c3.g.h5 | DISFact.OrderTwo.norm_ladMass_le | OrderTwoLadderExchange.lean:158 | Size of the masses
-P4.h11.c3.g.h6 | DISFact.OrderTwo.ladMass_im | OrderTwoLadderExchange.lean:182 | The masses keep the distance `η(1 − z)` to the real axis
-P4.h11.c3.g.h7 | DISFact.OrderTwo.LadderAmp.mixedMass | OrderTwoLadderExchange.lean:190 | At fixed `(p⁺, k_T)` a weight and the masses form mixture data in `m`
-P4.h11.c3.g.d10 | DISFact.OrderTwo.ladPhi | OrderTwoLadderExchange.lean:225 | The continued transverse integral of the ladder at fixed target leg
-P4.h11.c3.g.h8 | DISFact.OrderTwo.splitDR_two_zero | OrderTwoLadderExchange.lean:232 | The split continuation of `0`
-P4.h11.c3.g.h9 | DISFact.OrderTwo.lad_of_le | OrderTwoLadderExchange.lean:249 | Below the threshold the integrand and its integral vanish
-P4.h11.c3.g.h10 | DISFact.OrderTwo.ladMass_neg | OrderTwoLadderExchange.lean:258 | The two masses differ by `2iη(1 − z)`
-P4.h11.c3.g.h11 | DISFact.OrderTwo.splitDR_ladKer | OrderTwoLadderExchange.lean:264 | DIS side
-P4.h11.c3.g.h12 | DISFact.OrderTwo.splitDR_integral_ladKer | OrderTwoLadderExchange.lean:293 | PDF side
+P4.h11.c3.g.d2 | DISFact.OrderTwo.LadderAmp | OrderTwoLadderExchange.lean:34 | Weights of the ladder
+P4.h11.c3.g.h2a | DISFact.OrderTwo.LadderAmp.decay_at | OrderTwoLadderExchange.lean:47 | A weight has rapid decay at each fixed `p⁺ ≠ P⁺`
+P4.h11.c3.g.h2b | DISFact.OrderTwo.norm_sum_mul_le | OrderTwoLadderExchange.lean:55 | Bound of a finite linear combination from bounds of the terms with a common w...
+P4.h11.c3.g.h2 | DISFact.OrderTwo.LadderAmp.sum | OrderTwoLadderExchange.lean:64 | Finite linear combinations of weights are weights
+P4.h11.c3.g.d3 | DISFact.OrderTwo.ladVirt | OrderTwoLadderExchange.lean:83 | Virtuality `k² = 2X(m − l⁻) − v² − ρ²` of the struck quark, `l` on shell
+P4.h11.c3.g.d4 | DISFact.OrderTwo.ladKer | OrderTwoLadderExchange.lean:88 | The integrand of the ladder in the target leg `(p, m, k_T)` and the struck qu...
+P4.h11.c3.g.d5 | DISFact.OrderTwo.ladMass | OrderTwoLadderExchange.lean:95 | The complex masses `μ_± = (1 − z)(z k_T² − 2Xm ∓ iη)`, `s = ±1`
+P4.h11.c3.g.d6 | DISFact.OrderTwo.ladA0 | OrderTwoLadderExchange.lean:99 | Weight of the constant term
+P4.h11.c3.g.d7 | DISFact.OrderTwo.ladA2 | OrderTwoLadderExchange.lean:105 | Weight of `W`
+P4.h11.c3.g.d8 | DISFact.OrderTwo.ladA1 | OrderTwoLadderExchange.lean:109 | Weights of the terms linear in `w`
+P4.h11.c3.g.d9 | DISFact.OrderTwo.ladDir | OrderTwoLadderExchange.lean:115 | Directions of the terms linear in `w`
+P4.h11.c3.g.h3 | DISFact.OrderTwo.ladVirt_eq | OrderTwoLadderExchange.lean:120 | `k² = 2Xm − z k_T² − W/(1 − z)`, `W = (v − z k_T)² + ρ²`
+P4.h11.c3.g.h4 | DISFact.OrderTwo.ladKer_eq | OrderTwoLadderExchange.lean:133 | The integrand in the variable `w = v − z k_T` has the form of [P4.h11.c3.e5.d1]
+P4.h11.c3.g.h5 | DISFact.OrderTwo.norm_ladMass_le | OrderTwoLadderExchange.lean:181 | Size of the masses
+P4.h11.c3.g.h6 | DISFact.OrderTwo.ladMass_im | OrderTwoLadderExchange.lean:205 | The masses keep the distance `η(1 − z)` to the real axis
+P4.h11.c3.g.h7 | DISFact.OrderTwo.LadderAmp.mixedMass | OrderTwoLadderExchange.lean:213 | At fixed `(p⁺, k_T)` a weight and the masses form mixture data in `m`
+P4.h11.c3.g.d10 | DISFact.OrderTwo.ladPhi | OrderTwoLadderExchange.lean:248 | The continued transverse integral of the ladder at fixed target leg
+P4.h11.c3.g.h8 | DISFact.OrderTwo.splitDR_two_zero | OrderTwoLadderExchange.lean:255 | The split continuation of `0`
+P4.h11.c3.g.h9 | DISFact.OrderTwo.lad_of_le | OrderTwoLadderExchange.lean:272 | Below the threshold the integrand and its integral vanish
+P4.h11.c3.g.h10 | DISFact.OrderTwo.ladMass_neg | OrderTwoLadderExchange.lean:281 | The two masses differ by `2iη(1 − z)`
+P4.h11.c3.g.h11 | DISFact.OrderTwo.splitDR_ladKer | OrderTwoLadderExchange.lean:287 | DIS side
+P4.h11.c3.g.h12 | DISFact.OrderTwo.splitDR_integral_ladKer | OrderTwoLadderExchange.lean:316 | PDF side
 P4.h11.c3.f.h1 | DISFact.OrderTwo.flatMatD_ladder | OrderTwoLadderFlat.lean:24 | The rung `γ^α (a̸ + c l̸_T) g̸ (a̸ + c l̸_T) γ_α` in the scheme `r = 2`, `d ≠ 4`
 P4.h11.c3.f.d1 | DISFact.OrderTwo.ladNum | OrderTwoLadderFlat.lean:65 | Numerator of the ladder `2X² γ⁻ + 2X v̸_T + (v² + ρ²) γ⁺`
 P4.h11.c3.f.h2 | DISFact.OrderTwo.gamma_cvec | OrderTwoLadderFlat.lean:71 | Light-cone components of a slashed vector
@@ -3008,12 +3014,16 @@ P4.h11.c1.d7 | DISFact.OrderTwo.topInt | OrderTwoLadderFlip.lean:216 | The integ
 P4.h11.c1.w3 | DISFact.OrderTwo.topInt_flip | OrderTwoLadderFlip.lean:227 | Change of routing in the integrand
 P4.h11.c1.d8 | DISFact.OrderTwo.topValue | OrderTwoLadderFlip.lean:293 | The integral of the region term over `p` and `l`
 P4.h11.c1.w4 | DISFact.OrderTwo.topValue_eq | OrderTwoLadderFlip.lean:299 | The integral does not depend on the routing
-P4.h11.c3.g.d11 | DISFact.OrderTwo.legDom | OrderTwoLadderFubini.lean:19 | Majorant in the leg variables
-P4.h11.c3.g.h13 | DISFact.OrderTwo.integrable_legDom | OrderTwoLadderFubini.lean:23 | The majorant is integrable
-P4.h11.c3.g.h14 | DISFact.OrderTwo.le_legDom | OrderTwoLadderFubini.lean:27 | A quantity with four powers of decay is below the majorant
-P4.h11.c3.g.h15 | DISFact.OrderTwo.exists_ladPhi_bound | OrderTwoLadderFubini.lean:45 | Bound of the integrated ladder for `Re ε ≤ 0`
-P4.h11.c3.g.h16 | DISFact.OrderTwo.integrable_ladPhi | OrderTwoLadderFubini.lean:162 | The integrated ladder is integrable in the target leg
-P4.h11.c3.g | DISFact.OrderTwo.integral_ladKer_exchange | OrderTwoLadderFubini.lean:224 | The exchange of the integrations in the ladder
+P4.h11.c3.g.d11 | DISFact.OrderTwo.legDom | OrderTwoLadderFubini.lean:20 | Majorant in the leg variables
+P4.h11.c3.g.h13 | DISFact.OrderTwo.integrable_legDom | OrderTwoLadderFubini.lean:24 | The majorant is integrable
+P4.h11.c3.g.h14 | DISFact.OrderTwo.le_legDom | OrderTwoLadderFubini.lean:28 | A quantity with four powers of decay is below the majorant
+P4.h11.c3.g.d12 | DISFact.OrderTwo.topDom | OrderTwoLadderFubini.lean:46 | Majorant in the leg variables with total power `t`
+P4.h11.c3.g.h14a | DISFact.OrderTwo.integrable_topDom | OrderTwoLadderFubini.lean:49 | It is integrable for `t > 2`
+P4.h11.c3.g.h14b | DISFact.OrderTwo.topDom_nonneg | OrderTwoLadderFubini.lean:53 | It is nonnegative
+P4.h11.c3.g.h14c | DISFact.OrderTwo.le_topDom | OrderTwoLadderFubini.lean:58 | A quantity with decay of power `r`, times the power `u` of the size, is below...
+P4.h11.c3.g.h15 | DISFact.OrderTwo.exists_ladPhi_bound | OrderTwoLadderFubini.lean:67 | Bound of the integrated ladder for `Re ε ≤ 0`
+P4.h11.c3.g.h16 | DISFact.OrderTwo.integrable_ladPhi | OrderTwoLadderFubini.lean:188 | The integrated ladder is integrable in the target leg
+P4.h11.c3.g | DISFact.OrderTwo.integral_ladKer_exchange | OrderTwoLadderFubini.lean:250 | The exchange of the integrations in the ladder
 P4.h11.c3.f.d4a | DISFact.OrderTwo.wilsonColorOf | OrderTwoLadderIndex.lean:21 | The colour matrix [GE.E9e] of a Wilson emission as a function of the colour l...
 P4.h11.c3.f.d4 | DISFact.OrderTwo.colorOf | OrderTwoLadderIndex.lean:34 | The colour factor [GE.E25] as a function of the fundamental and adjoint colou...
 P4.h11.c3.f.h19a | DISFact.OrderTwo.colorFactorD_eq_colorOf | OrderTwoLadderIndex.lean:80 | The colour factor reads the colour labels only
@@ -3221,7 +3231,7 @@ P4.h11.c1.r8 | DISFact.OrderTwo.ladderRoute_of_coord | OrderTwoLadderRoute.lean:
 P4.h11.c1.r9 | DISFact.OrderTwo.exists_ladderRoute | OrderTwoLadderRoute.lean:271 | Every routing [GE.7] of a labelling of the ladder has one target loop and one...
 P4.h11.c1.r10 | DISFact.OrderTwo.ladder_hardShape | OrderTwoLadderRoute.lean:307 | One hard direction
 P4.h11.c3 | DISFact.OrderTwo.evalD_ladder_top_eq_pdfLadder | OrderTwoLadderSum.lean:36 | Matching of the representatives
-P4.h11.c | DISFact.OrderTwo.sum_ladder_top_eq_pdfLadder | OrderTwoLadderSum.lean:64 | Matching of the ladder class
+P4.h11.c | DISFact.OrderTwo.sum_ladder_top_eq_pdfLadder | OrderTwoLadderSum.lean:65 | Matching of the ladder class
 P4.h11.c1.t1 | DISFact.GE.solveLoops_two_cut | OrderTwoLadderTerm.lean:22 | Solve loops [GE.E14g] of two cut lines
 P4.h11.c1.t2 | DISFact.GE.momSub_comp_id | OrderTwoLadderTerm.lean:103 | The identity substitution on the right [GE.10]
 P4.h11.c1.t3 | DISFact.GE.hardSub_apply_of_all | OrderTwoLadderTerm.lean:117 | The hard-part substitution [RG.11.d4] when every loop flows into the hard part
@@ -3534,12 +3544,12 @@ R.15a.3.p2m.h119 | DISFact.CtGraphs.termEvalDAt_antiPairTermRight_eq_sign | Part
 R.15a.3.p2m.h144 | DISFact.CtGraphs.antiHandbag_ks_apply | PartnerIdentityAntiProjectedHi.lean:16 | The two antiquark target-leg momenta coincide at the hard map
 R.15a.3.p2m.h136 | DISFact.CtGraphs.continuous_antiHandbagAmp_proj | PartnerIdentityAntiProjectedHi.lean:22 | H3 Hölder continuity at a fixed positive antiquark plus component
 R.15a.3.p2m.h137 | DISFact.CtGraphs.exists_antiHandbagAmp_proj_bound | PartnerIdentityAntiProjectedHi.lean:53 | H3 decay at a fixed positive antiquark plus component
-R.15a.3.p2m.h138 | DISFact.CtGraphs.hardMap_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedHi.lean:77 | The projected antiquark current-counterterm target-leg momenta at the hard map
-R.15a.3.p2m.h139 | DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedHi.lean:141 | The hard-map Jacobian for the projected antiquark current counterterm
-R.15a.3.p2m.h141 | DISFact.CtGraphs.hardMap_target_antiCtCurrentRight | PartnerIdentityAntiProjectedHi.lean:218 | The projected antiquark current-counterterm target-leg momenta at the hard map
-R.15a.3.p2m.h142 | DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentRight | PartnerIdentityAntiProjectedHi.lean:282 | The hard-map Jacobian for the projected antiquark current counterterm
-R.15a.3.p2m.h140 | DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedHi.lean:364 | H3 integrability for the projected antiquark current counterterm
-R.15a.3.p2m.h143 | DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentRight | PartnerIdentityAntiProjectedHi.lean:431 | H3 integrability for the projected antiquark current counterterm
+R.15a.3.p2m.h138 | DISFact.CtGraphs.hardMap_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedHi.lean:78 | The projected antiquark current-counterterm target-leg momenta at the hard map
+R.15a.3.p2m.h139 | DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedHi.lean:142 | The hard-map Jacobian for the projected antiquark current counterterm
+R.15a.3.p2m.h141 | DISFact.CtGraphs.hardMap_target_antiCtCurrentRight | PartnerIdentityAntiProjectedHi.lean:219 | The projected antiquark current-counterterm target-leg momenta at the hard map
+R.15a.3.p2m.h142 | DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentRight | PartnerIdentityAntiProjectedHi.lean:283 | The hard-map Jacobian for the projected antiquark current counterterm
+R.15a.3.p2m.h140 | DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedHi.lean:365 | H3 integrability for the projected antiquark current counterterm
+R.15a.3.p2m.h143 | DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentRight | PartnerIdentityAntiProjectedHi.lean:432 | H3 integrability for the projected antiquark current counterterm
 R.15a.3.p2m.h145 | DISFact.CtGraphs.dot_lcNeg_self | PartnerIdentityAntiProjectedLimit.lean:15 | The square of the self-energy momentum is orientation independent
 R.15a.3.p2m.h120 | DISFact.CtGraphs.qCoeff_two_antiCtCurrentLeft | PartnerIdentityAntiProjectedLimit.lean:19 | The routed current-counterterm cut carries the photon momentum once
 R.15a.3.p2m.h121 | DISFact.CtGraphs.qCoeff_two_antiCtQuarkLeft | PartnerIdentityAntiProjectedLimit.lean:31 | The routed quark-counterterm cut carries the photon momentum once
@@ -3572,30 +3582,30 @@ R.15a.3.p2j.h32 | DISFact.CtGraphs.flatMatD_metric_ctR_lT | PartnerIdentityChain
 R.15a.3.p2j.h33 | DISFact.CtGraphs.flatMatD_momenta_ctR_lT | PartnerIdentityChain.lean:245 | [GE.E24g] of the momenta line `c w̸ w̸ P̸ v̸ P̸` plus the zero `l̸_T` terms o...
 R.15a.3.p2j.h34 | DISFact.CtGraphs.chainMatTD_ctQuarkRight | PartnerIdentityChain.lean:266 | Chain matrix of the right `ctQuark` handbag [GE.E24l] at regulated direction `0`
 R.15a.3.p2j.h35 | DISFact.CtGraphs.chainMatTD_ctQuarkRight_eq | PartnerIdentityChain.lean:312 | The fixed-`η` chain identity, right side (B61 step 2)
-R.15a.3.p2j.h105 | DISFact.CtGraphs.lfDom | PartnerIdentityIntegrable.lean:25 | Dominating function on light-front momenta `(s, v)`
-R.15a.3.p2j.h106 | DISFact.CtGraphs.integrable_lfDom | PartnerIdentityIntegrable.lean:31 | The dominating function [R.15a.3.p2j.h105] is integrable
-R.15a.3.p2j.h107 | DISFact.CtGraphs.continuousAt_amp_of_holder | PartnerIdentityIntegrable.lean:67 | Continuity of the target amplitude from [H3] `holder`
-R.15a.3.p2j.h108 | DISFact.CtGraphs.one_add_le_of_decay | PartnerIdentityIntegrable.lean:93 | Lower bound of the decay variable (real inequality behind the domination)
-R.15a.3.p2j.h109 | DISFact.CtGraphs.norm_cvec_le | PartnerIdentityIntegrable.lean:135 | The photon-vector components are bounded by the light-cone components
-R.15a.3.p2j.h110 | DISFact.CtGraphs.ctCurrentVal | PartnerIdentityIntegrable.lean:162 | The `ctCurrent` handbag integrand as a function of the light-front part `p` o...
-R.15a.3.p2j.h111 | DISFact.CtGraphs.exists_handbagMat_entry | PartnerIdentityIntegrable.lean:169 | Each entry of the charge-weighted projected Born matrix [R.15a.3.p2j.h47] is...
-R.15a.3.p2j.h112 | DISFact.CtGraphs.handbag_ks_apply | PartnerIdentityIntegrable.lean:187 | Both legs of a handbag at `![m, m]` carry `m`
-R.15a.3.p2m.h82 | DISFact.CtGraphs.interiorConserving_two_leg_handbag | PartnerIdentityIntegrable.lean:192 | The two-leg interior condition depends on the cut sides and momenta
-R.15a.3.p2j.h113 | DISFact.CtGraphs.interiorConserving_handbag | PartnerIdentityIntegrable.lean:215 | Interior handbag configurations
-R.15a.3.p2j.h114 | DISFact.CtGraphs.exists_handbagAmp_bound | PartnerIdentityIntegrable.lean:222 | [H3] decay at a handbag configuration
-R.15a.3.p2j.h115 | DISFact.CtGraphs.legMom_comps | PartnerIdentityIntegrable.lean:238 | Light-cone components of the target-leg momentum [R.15a.3.p2j.h77] for `q_T = 0`
-R.15a.3.p2j.h116 | DISFact.CtGraphs.dot_legMom | PartnerIdentityIntegrable.lean:245 | The virtuality of the target leg
-R.15a.3.p2j.h117 | DISFact.CtGraphs.volume_plus_eq | PartnerIdentityIntegrable.lean:254 | A hyperplane of fixed plus component is Lebesgue-null
-R.15a.3.p2j.h118 | DISFact.CtGraphs.continuousAt_cvec_onShell | PartnerIdentityIntegrable.lean:260 | The photon vector of the on-shell momentum is continuous at `p⁺ ≠ 0`
-R.15a.3.p2m.h81 | DISFact.CtGraphs.integrable_handbag_cut | PartnerIdentityIntegrable.lean:280 | The one-cut handbag integral is integrable for a target contraction with [H3]...
-R.15a.3.p2m.h83 | DISFact.CtGraphs.integrable_target_handbag_cut | PartnerIdentityIntegrable.lean:470 | Apply the one-cut integrability estimate to a target's two-leg amplitude on o...
-R.15a.3.p2j.h119 | DISFact.CtGraphs.integrable_ctCurrentVal | PartnerIdentityIntegrable.lean:542 | Integrability of the `ctCurrent` handbag integrand [R.15a.3.p2j.h110] from [H3]
-R.15a.3.p2j.h120 | DISFact.CtGraphs.lcNeg_lcNeg_eq | PartnerIdentityIntegrable.lean:559 | `−(−v) = v` for light-cone vectors
-R.15a.3.p2j.h121 | DISFact.CtGraphs.integrable_comp_affine_loop | PartnerIdentityIntegrable.lean:564 | Integrability under an affine change of variables on one-point loop spaces (i...
-R.15a.3.p2j.h122 | DISFact.CtGraphs.integrable_termEvalDAt_ctCurrentLeft | PartnerIdentityIntegrable.lean:579 | Integrability of the left `ctCurrent` value [GE.E29] at `η = 0`
-R.15a.3.p2j.h123 | DISFact.CtGraphs.integrable_termEvalDAt_ctCurrentRight | PartnerIdentityIntegrable.lean:610 | Integrability of the right `ctCurrent` value (as [h122])
-R.15a.3.p2j.h124 | DISFact.CtGraphs.disKin_q_plus_neg | PartnerIdentityIntegrable.lean:641 | In the DIS frame [GE.3a], `q⁺ = −x_N P⁺ < 0` for `x > 0`
-R.15a.3.p2j.h125 | DISFact.CtGraphs.integrable_ctCurrent_dis | PartnerIdentityIntegrable.lean:653 | The integrability input of [R.15a.3.p2j.h104] for every `Q` and `ε`
+R.15a.3.p2j.h105 | DISFact.CtGraphs.lfDom | PartnerIdentityIntegrable.lean:26 | Dominating function on light-front momenta `(s, v)`
+R.15a.3.p2j.h106 | DISFact.CtGraphs.integrable_lfDom | PartnerIdentityIntegrable.lean:32 | The dominating function [R.15a.3.p2j.h105] is integrable
+R.15a.3.p2j.h107 | DISFact.CtGraphs.continuousAt_amp_of_holder | PartnerIdentityIntegrable.lean:68 | Continuity of the target amplitude from [H3] `holder`
+R.15a.3.p2j.h108 | DISFact.CtGraphs.one_add_le_of_decay | PartnerIdentityIntegrable.lean:94 | Lower bound of the decay variable (real inequality behind the domination)
+R.15a.3.p2j.h109 | DISFact.CtGraphs.norm_cvec_le | PartnerIdentityIntegrable.lean:136 | The photon-vector components are bounded by the light-cone components
+R.15a.3.p2j.h110 | DISFact.CtGraphs.ctCurrentVal | PartnerIdentityIntegrable.lean:163 | The `ctCurrent` handbag integrand as a function of the light-front part `p` o...
+R.15a.3.p2j.h111 | DISFact.CtGraphs.exists_handbagMat_entry | PartnerIdentityIntegrable.lean:170 | Each entry of the charge-weighted projected Born matrix [R.15a.3.p2j.h47] is...
+R.15a.3.p2j.h112 | DISFact.CtGraphs.handbag_ks_apply | PartnerIdentityIntegrable.lean:188 | Both legs of a handbag at `![m, m]` carry `m`
+R.15a.3.p2m.h82 | DISFact.CtGraphs.interiorConserving_two_leg_handbag | PartnerIdentityIntegrable.lean:193 | The two-leg interior condition depends on the cut sides and momenta
+R.15a.3.p2j.h113 | DISFact.CtGraphs.interiorConserving_handbag | PartnerIdentityIntegrable.lean:216 | Interior handbag configurations
+R.15a.3.p2j.h114 | DISFact.CtGraphs.exists_handbagAmp_bound | PartnerIdentityIntegrable.lean:223 | [H3] decay at a handbag configuration
+R.15a.3.p2j.h115 | DISFact.CtGraphs.legMom_comps | PartnerIdentityIntegrable.lean:239 | Light-cone components of the target-leg momentum [R.15a.3.p2j.h77] for `q_T = 0`
+R.15a.3.p2j.h116 | DISFact.CtGraphs.dot_legMom | PartnerIdentityIntegrable.lean:246 | The virtuality of the target leg
+R.15a.3.p2j.h117 | DISFact.CtGraphs.volume_plus_eq | PartnerIdentityIntegrable.lean:255 | A hyperplane of fixed plus component is Lebesgue-null
+R.15a.3.p2j.h118 | DISFact.CtGraphs.continuousAt_cvec_onShell | PartnerIdentityIntegrable.lean:261 | The photon vector of the on-shell momentum is continuous at `p⁺ ≠ 0`
+R.15a.3.p2m.h81 | DISFact.CtGraphs.integrable_handbag_cut | PartnerIdentityIntegrable.lean:281 | The one-cut handbag integral is integrable for a target contraction with [H3]...
+R.15a.3.p2m.h83 | DISFact.CtGraphs.integrable_target_handbag_cut | PartnerIdentityIntegrable.lean:471 | Apply the one-cut integrability estimate to a target's two-leg amplitude on o...
+R.15a.3.p2j.h119 | DISFact.CtGraphs.integrable_ctCurrentVal | PartnerIdentityIntegrable.lean:543 | Integrability of the `ctCurrent` handbag integrand [R.15a.3.p2j.h110] from [H3]
+R.15a.3.p2j.h120 | DISFact.CtGraphs.lcNeg_lcNeg_eq | PartnerIdentityIntegrable.lean:560 | `−(−v) = v` for light-cone vectors
+R.15a.3.p2j.h121 | DISFact.CtGraphs.integrable_comp_affine_loop | PartnerIdentityIntegrable.lean:565 | Integrability under an affine change of variables on one-point loop spaces (i...
+R.15a.3.p2j.h122 | DISFact.CtGraphs.integrable_termEvalDAt_ctCurrentLeft | PartnerIdentityIntegrable.lean:580 | Integrability of the left `ctCurrent` value [GE.E29] at `η = 0`
+R.15a.3.p2j.h123 | DISFact.CtGraphs.integrable_termEvalDAt_ctCurrentRight | PartnerIdentityIntegrable.lean:611 | Integrability of the right `ctCurrent` value (as [h122])
+R.15a.3.p2j.h124 | DISFact.CtGraphs.disKin_q_plus_neg | PartnerIdentityIntegrable.lean:642 | In the DIS frame [GE.3a], `q⁺ = −x_N P⁺ < 0` for `x > 0`
+R.15a.3.p2j.h125 | DISFact.CtGraphs.integrable_ctCurrent_dis | PartnerIdentityIntegrable.lean:654 | The integrability input of [R.15a.3.p2j.h104] for every `Q` and `ε`
 R.15a.3.p2j.h36 | DISFact.CtGraphs.handbagAmp | PartnerIdentityLift.lean:22 | Target amplitude of a handbag at the leg momenta `m0` (quark, left) and `m1`...
 R.15a.3.p2j.h38 | DISFact.CtGraphs.colAt | PartnerIdentityLift.lean:29 | Fundamental colour label of half-edge `h` under the assignment `σ` ([GE.E3a])
 R.15a.3.p2j.h39 | DISFact.CtGraphs.colorFactorD_ctCurrentLeft | PartnerIdentityLift.lean:34 | The colour factor [GE.E25] of [R.15a.3.c1]
@@ -4565,14 +4575,14 @@ R.15a.3.E.h2y36b | DISFact.LF.integral_weighted_loopA0 | ThreeLineLoopIntegral.l
 P4.h14.b1 | DISFact.treeDom | TreePdfHolder.lean:20 | Majorant in `(k⁻, k_T)` of the two-leg amplitude for plus fractions `≥ δ`
 P4.h14.b2 | DISFact.treeDom_nonneg | TreePdfHolder.lean:24 | The majorant [P4.h14.b1] is nonnegative
 P4.h14.b3 | DISFact.integrable_treeDom | TreePdfHolder.lean:29 | The majorant [P4.h14.b1] is integrable in `(k_T, k⁻)` for `δ > 0`
-P4.h14.b4 | DISFact.decayWeight_two_le_treeDom | TreePdfHolder.lean:43 | The [H3] weight at `N = 2` of `![k, k]`, `k = (ξP⁺, k⁻, k_T)`, is at most the...
-P4.h14.b5 | DISFact.HolderDensity | TreePdfHolder.lean:69 | Bounds of a leg density `ρ` as a function of the plus fraction, with exponent...
-P4.h14.b6 | DISFact.HolderDensity.sum | TreePdfHolder.lean:77 | Finite sums of densities with [P4.h14.b5] have it
-P4.h14.b7 | DISFact.HolderDensity.const_mul | TreePdfHolder.lean:90 | Constant multiples of a density with [P4.h14.b5] have it
-P4.h14.b8 | DISFact.exists_holderDensity_amp | TreePdfHolder.lean:103 | The two-leg amplitude at `![k, k]` has the bounds [P4.h14.b5] , from [H3] `de...
-P4.h14.b9 | DISFact.HolderDensity.collinsTreePdf_bounds | TreePdfHolder.lean:209 | The tree PDF of a density with [P4.h14.b5] is bounded on `[δ, 1]` and Hölder...
-P4.h14.b10 | DISFact.exists_holderAt_of_interior | TreePdfHolder.lean:248 | Endpoint form for [P4.h14.a2]
-P4.h14.b | DISFact.exists_treePdf_holderAt | TreePdfHolder.lean:295 | The tree PDFs `f⁰` under H3 ([P4.h4])
+P4.h14.b4 | DISFact.decayWeight_le_treeDom | TreePdfHolder.lean:46 | The [H3] weight at `N ≥ 3/2` of `![k, k]`, `k = (ξP⁺, k⁻, k_T)`, is at most t...
+P4.h14.b5 | DISFact.HolderDensity | TreePdfHolder.lean:99 | Bounds of a leg density `ρ` as a function of the plus fraction, with exponent...
+P4.h14.b6 | DISFact.HolderDensity.sum | TreePdfHolder.lean:107 | Finite sums of densities with [P4.h14.b5] have it
+P4.h14.b7 | DISFact.HolderDensity.const_mul | TreePdfHolder.lean:120 | Constant multiples of a density with [P4.h14.b5] have it
+P4.h14.b8 | DISFact.exists_holderDensity_amp | TreePdfHolder.lean:133 | The two-leg amplitude at `![k, k]` has the bounds [P4.h14.b5] , from [H3] `de...
+P4.h14.b9 | DISFact.HolderDensity.collinsTreePdf_bounds | TreePdfHolder.lean:239 | The tree PDF of a density with [P4.h14.b5] is bounded on `[δ, 1]` and Hölder...
+P4.h14.b10 | DISFact.exists_holderAt_of_interior | TreePdfHolder.lean:278 | Endpoint form for [P4.h14.a2]
+P4.h14.b | DISFact.exists_treePdf_holderAt | TreePdfHolder.lean:325 | The tree PDFs `f⁰` under H3 ([P4.h4])
 P4.h11.v1 | DISFact.GE.mulVec_inv_row | TwoCutValue.lean:16 | One row of a linear system whose row `g` has a single entry, in column `c`
 P4.h11.v.d1 | DISFact.GE.TwoCut | TwoCutValue.lean:29 | Two loops and two cut lines
 P4.h11.v.d2 | DISFact.GE.twoCutMom | TwoCutValue.lean:53 | The momenta of [GE.E29k] for two cut lines
@@ -5630,19 +5640,19 @@ R.15a.3.E.h2w77 | DISFact.CtGraphs.twoChain_coeffs | UVCatEarsCtFGHintLegs.lean:
 R.15a.3.E.h2w66 | DISFact.CtGraphs.integrable_loopMaj | UVCatEarsCtFGHintMaj.lean:22 | Fubini majorant
 R.15a.3.E.h2w67 | DISFact.CtGraphs.intervalIntegrable_abs_rpow | UVCatEarsCtFGHintMaj.lean:75 | `|x|^e` is interval integrable for `e > −1`
 R.15a.3.E.h2w67 | DISFact.CtGraphs.integrable_loopPlus | UVCatEarsCtFGHintMaj.lean:94 | Small-`k⁺` factor
-R.15a.3.E.h2w68 | DISFact.CtGraphs.weight_le | UVCatEarsCtFGHintMaj.lean:121 | Leg weight bound
-R.15a.3.E.h2w69 | DISFact.CtGraphs.loopW | UVCatEarsCtFGHintMaj.lean:159 | Separated loop weight `(1 + |sm|/μ²)^{−2} (1 + |v|²/(2μ²))^{−2}` at `x = (s,...
-R.15a.3.E.h2w69 | DISFact.CtGraphs.legW | UVCatEarsCtFGHintMaj.lean:164 | Leg weight `(1 + (|k²| + |k_T|²)/μ²)^{−4}` at `k = (s, m, v)` (`k² = 2sm − |v...
-R.15a.3.E.h2w69 | DISFact.CtGraphs.loopPlus | UVCatEarsCtFGHintMaj.lean:168 | Small-`k⁺` factor of [R.15a.3.E.h2w67]
-R.15a.3.E.h2w69 | DISFact.CtGraphs.loopMaj | UVCatEarsCtFGHintMaj.lean:172 | One-loop majorant for the leg pair `x`, `x + y`
-R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_transW | UVCatEarsCtFGHintMaj.lean:176 | The transverse weight `(1 + |v|²/(2μ²))^{−2}` is integrable on `ℝ²`
-R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_loopPlusW | UVCatEarsCtFGHintMaj.lean:187 | `loopPlus · loopW` is integrable ([R.15a.3.E.h2w66], [R.15a.3.E.h2w67])
-R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_loopMaj' | UVCatEarsCtFGHintMaj.lean:206 | The one-loop majorant is integrable for `y⁺ ≠ 0` (second term by translation)
-R.15a.3.E.h2w71 | DISFact.CtGraphs.legW_nonneg | UVCatEarsCtFGHintMaj.lean:216 | The leg weight is nonnegative
-R.15a.3.E.h2w71 | DISFact.CtGraphs.legW_le_one | UVCatEarsCtFGHintMaj.lean:220 | The leg weight is at most `1`
-R.15a.3.E.h2w71 | DISFact.CtGraphs.le_loopMaj | UVCatEarsCtFGHintMaj.lean:226 | Pointwise bound by the majorant
-R.15a.3.E.h2w72 | DISFact.CtGraphs.legW_lc | UVCatEarsCtFGHintMaj.lean:259 | Light-cone form of the leg weight
-R.15a.3.E.h2w72 | DISFact.CtGraphs.integrable_loopMaj_two | UVCatEarsCtFGHintMaj.lean:266 | Two-loop majorant
+R.15a.3.E.h2w68 | DISFact.CtGraphs.weight_le | UVCatEarsCtFGHintMaj.lean:121 | Leg weight bounds
+R.15a.3.E.h2w69 | DISFact.CtGraphs.loopW | UVCatEarsCtFGHintMaj.lean:152 | Separated loop weight `(1 + |sm|/μ²)^{−3/2} (1 + |v + w|²/(2μ²))^{−3/2}` at `...
+R.15a.3.E.h2w69 | DISFact.CtGraphs.legW | UVCatEarsCtFGHintMaj.lean:157 | Leg weight `(1 + (|k²| + |k_T|²)/μ²)^{−3/2}` at `k = (s, m, v)` (`k² = 2sm −...
+R.15a.3.E.h2w69 | DISFact.CtGraphs.loopPlus | UVCatEarsCtFGHintMaj.lean:161 | Small-`k⁺` factor of [R.15a.3.E.h2w67]
+R.15a.3.E.h2w69 | DISFact.CtGraphs.loopMaj | UVCatEarsCtFGHintMaj.lean:165 | One-loop majorant for the leg pair `x`, `x + y`
+R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_transW | UVCatEarsCtFGHintMaj.lean:169 | The transverse weight `(1 + |v|²/(2μ²))^{−3/2}` is integrable on `ℝ²`
+R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_loopPlusW | UVCatEarsCtFGHintMaj.lean:180 | `loopPlus · loopW` is integrable ([R.15a.3.E.h2w66], [R.15a.3.E.h2w67])
+R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_loopMaj' | UVCatEarsCtFGHintMaj.lean:200 | The one-loop majorant is integrable for `y⁺ ≠ 0` (second term by translation)
+R.15a.3.E.h2w71 | DISFact.CtGraphs.legW_nonneg | UVCatEarsCtFGHintMaj.lean:210 | The leg weight is nonnegative
+R.15a.3.E.h2w71 | DISFact.CtGraphs.legW_le_one | UVCatEarsCtFGHintMaj.lean:214 | The leg weight is at most `1`
+R.15a.3.E.h2w71 | DISFact.CtGraphs.le_loopMaj | UVCatEarsCtFGHintMaj.lean:220 | Pointwise bound by the majorant
+R.15a.3.E.h2w72 | DISFact.CtGraphs.legW_lc | UVCatEarsCtFGHintMaj.lean:260 | Light-cone form of the leg weight
+R.15a.3.E.h2w72 | DISFact.CtGraphs.integrable_loopMaj_two | UVCatEarsCtFGHintMaj.lean:267 | Two-loop majorant
 R.15a.3.E.h2w73 | DISFact.CtGraphs.aestronglyMeasurable_amp_comp | UVCatEarsCtFGHintMeas.lean:26 | Measurability of the target amplitude along a map `g` with continuous compone...
 R.15a.3.E.h2w74 | DISFact.CtGraphs.twoLoopLeg | UVCatEarsCtFGHintMeas.lean:144 | The four target legs of two loops `z = (z₁, z₂)` with external shifts `y`, `y'`
 R.15a.3.E.h2w74 | DISFact.CtGraphs.loopMaj_nonneg | UVCatEarsCtFGHintMeas.lean:148 | The one-loop majorant is nonnegative
@@ -5650,7 +5660,7 @@ R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_fst_fst_ne | UVCatEarsCtFGHintMeas.lean:15
 R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_snd_fst_ne | UVCatEarsCtFGHintMeas.lean:164 | The same for the second loop
 R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_twoLoopLeg_ne | UVCatEarsCtFGHintMeas.lean:173 | Each of the four legs has plus component `≠ b` a.e
 R.15a.3.E.h2w74 | DISFact.CtGraphs.div_abs_div_rpow | UVCatEarsCtFGHintMeas.lean:184 | `w / |a/P|^{1−η} = P^{1−η} |a|^{η−1} w` for `a ≠ 0`, `P > 0`
-R.15a.3.E.h2w74 | DISFact.CtGraphs.integrable_amp_twoLoop | UVCatEarsCtFGHintMeas.lean:196 | Integrability of a two-loop four-leg target amplitude ([H3] `decay` at `N = 4...
+R.15a.3.E.h2w74 | DISFact.CtGraphs.integrable_amp_twoLoop | UVCatEarsCtFGHintMeas.lean:196 | Integrability of a two-loop four-leg target amplitude ([H3] `decay` at `N = 3...
 R.15a.3.E.h2w75 | DISFact.CtGraphs.measurePreserving_twoLoopLX | UVCatEarsCtFGHintMeas.lean:280 | Two loops' light-front variables and free minus components as `(ℝ×(ℝ×ℝ²))²`
 R.15a.3.E.h2w23 | DISFact.Chain.cdrTermEps_fscale | UVCatEarsCtFGScale.lean:21 | The extra-dimension CDR step commutes with scaling the coefficient
 R.15a.3.E.h2w23 | DISFact.Chain.uncrossSplitEps_fscale | UVCatEarsCtFGScale.lean:38 | The `r = 2` pipeline commutes with scaling every coefficient

@@ -83,9 +83,10 @@ numerics outside the formal proof.
   the vertex graph satisfies it for such targets.
 - **Gluon pairs.** For a gluon-pair amplitude the four-dimensional fusion remainder can be
   nonzero. It cannot match the evaluator's zero regulated value ([B135](../NOTES/blockers/B135.md)).
-- **Large x.** H3 asks for decay in k² faster than every power. For a stable proton this makes
-  the tree PDF vanish faster than any power of 1 − ξ, unlike [fitted PDFs](../NOTES/pdf-sets.md).
-  A [weaker clause](../NOTES/h3-decay-study.md) is proposed, not adopted.
+- **Large x.** For a stable proton k² → −∞ as ξ → 1. H3 asks for decay faster than every
+  power only at a margin from ξ = 1, and for one power N₀ > 3/2 per leg up to ξ = 1. This allows a tree
+  PDF that falls like (1 − ξ)^b with b > 2 ([study](../NOTES/h3-decay-study.md)). [Fitted
+  valence PDFs](../NOTES/pdf-sets.md) typically have b near 3.
 
 ## 3. What is calculated?
 

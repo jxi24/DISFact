@@ -23,7 +23,7 @@ If no target satisfied H1 to H5, the theorem would be empty. H3 alone can be sat
 ### Hypotheses that are stronger than necessary
 
 - H5 excludes targets with a general spin structure. The [weaker version](result.md#three-versions-in-lean) of the theorem removes this at the price of one assumption on the remainder.
-- H3 does not fit a stable proton at large \(x\). A [weaker clause](gh:NOTES/h3-decay-study.md) is proposed, not adopted.
+- H3 excludes a stable proton whose lowest-order density falls like \((1-\xi)^b\) with \(b\le2\) at large \(x\) ([note](gh:NOTES/h3-decay-study.md)). Typical fits have \(b\approx3\), but some NNPDF replicas fall more slowly.
 
 ### Smaller restrictions
 
