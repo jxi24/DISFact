@@ -56,8 +56,11 @@ project lead, 2026-12-03, B12 option (iii); compensator form, option (iii′), d
   `η → 0⁺` of the integrand on the real contour. The lemmas for the detour ([LF.25], [LF.26],
   `Foundations/Contour.lean`) are not used by any graph value. So ring zeros get no special
   treatment here, and a target for which they spoil integrability does not satisfy H5;
-Then `∑_Γ (disGraphValue − DR[disIntegrand])` tends to `0` as `ε → 0` at `k ≤ 2`, which is what
-[R.15] needs. Beyond one loop the 4-dimensional
+What [R.15] needs at `k ≤ 2` is weaker than equality with the dim-reg values. After the region
+subtractions, the dim-reg values of the UV subtractions and counterterms, summed over graphs, tend as
+`ε → 0` to a power-suppressed `L(Q)` ([R.15a.3], [R.15a.3.E]; hypotheses there). This limit is not `0`
+in general: the `ε`-dependence of the photon projector times the UV pole leaves a finite rest (B95).
+Beyond one loop the 4-dimensional
 renormalized integrand is not available in this form (`NOTES/blockers.md` B1). Normalization as
 for [G.34]: coefficient of `(g_s/4π)^{gPower Γ}`, labelling factor `1/(nV! · nH!)` (decisions
 Q-D2 and Q-D6, 2026-12-02). 
