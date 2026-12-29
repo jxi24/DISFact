@@ -1,5 +1,7 @@
 # DISFact
 
+[Physicist’s reading guide](docs/readers-guide.md) · Follow the one-loop argument from the observable to the open matching step.
+
 A Lean 4 + Mathlib formalization of **leading-twist collinear factorization for inclusive
 deep-inelastic scattering (DIS)**. It follows the Collins–Soper–Sterman subtraction argument as
 presented in J. C. Collins, *Foundations of Perturbative QCD* (Cambridge, 2011), chapters 6–11.
