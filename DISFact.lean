@@ -314,7 +314,10 @@ import DISFact.Assembly.NonVacuityVertexGraph
 import DISFact.Assembly.NonVacuityVertexRegion
 import DISFact.Assembly.NonVacuityVertexRem
 import DISFact.Assembly.NonVacuityVertexSum
+import DISFact.Assembly.NonVacuityVertexVirtForm
+import DISFact.Assembly.NonVacuityVertexVirtMinus
 import DISFact.Assembly.NonVacuityVertexVirtPre
+import DISFact.Assembly.NonVacuityVertexVirtRes
 import DISFact.Assembly.NonVacuityVertexVirtTrace
 import DISFact.Assembly.NonVacuityVertexPole
 import DISFact.Assembly.GluonTreePdf
