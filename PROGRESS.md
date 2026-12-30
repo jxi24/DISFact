@@ -25,7 +25,6 @@ Open questions: `NOTES/questions/INDEX.md`. Blockers: `NOTES/blockers/INDEX.md`.
 
 Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms.lean` (fails on
 `sorryAx` until the last `sorry` is gone).
-
 | ID | Lean name | File | Kind | Status | Notes |
 |---|---|---|---|---|---|
 | P4.h1 | `DISFact.bornCutFraction_lt_bjorken` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
@@ -9856,6 +9855,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | LF.16 | `DISFact.LF.tendsto_log_sub_log` | `DISFact/Foundations/Residue.lean` | theorem | proved | The symmetric integral of a single pole |
 | G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
 | GE.E24g.b58 | `DISFact.GE.vertexCorrLeft_matrix` | `DISFact/Graphs/B58Check.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence` | `DISFact/Graphs/BeamIncidence.lean` | structure | def |  |
+| G.29 | `DISFact.reindex` | `DISFact/Graphs/BeamIncidence.lean` | def | def |  |
+| G.22 | `DISFact.BeamIncidence.reindex_incidence` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence.exchange_twice` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence.singleton` | `DISFact/Graphs/BeamIncidence.lean` | def | def |  |
+| G.20 | `DISFact.BeamIncidence.singleton_dis` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.21 | `DISFact.BeamIncidence.singleton_pdf` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence.twoSites` | `DISFact/Graphs/BeamIncidence.lean` | def | def |  |
+| G.22 | `DISFact.BeamIncidence.twoSites_exchange` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence.no_alias` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
 | G.38.E33 | `DISFact.Chain.Atom.map` | `DISFact/Graphs/BoostEquivariance.lean` | def | def |  |
 | G.38.E33 | `DISFact.Chain.ftMap` | `DISFact/Graphs/BoostEquivariance.lean` | def | def |  |
 | G.38.E33 | `DISFact.Chain.filter_ftMap` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved |  |
@@ -10269,6 +10278,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many PDF cut graphs at each power of `g_s` |
 | G.25 | `DISFact.disGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.26 | `DISFact.pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
+| G.18 | `DISFact.CutMeasurement.crosses` | `DISFact/Graphs/CutMeasurement.lean` | def | def |  |
+| G.18 | `DISFact.CutMeasurement.crosses_map` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.18 | `DISFact.CutMeasurement.physicalCrossing` | `DISFact/Graphs/CutMeasurement.lean` | def | def |  |
+| G.18 | `DISFact.CutMeasurement.crossing_iff` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.21a | `DISFact.CutMeasurement.wilson_iff` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.20 | `DISFact.CutMeasurement.currents` | `DISFact/Graphs/CutMeasurement.lean` | def | def |  |
+| G.20 | `DISFact.CutMeasurement.selected` | `DISFact/Graphs/CutMeasurement.lean` | def | def |  |
+| G.20 | `DISFact.CutMeasurement.selected_iff` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.25 | `DISFact.CutMeasurement.filter_dis` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.25 | `DISFact.CutMeasurement.measured_dis` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.25 | `DISFact.CutMeasurement.measured_relabel` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.25 | `DISFact.CutMeasurement.distinguishing_weight` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.20 | `DISFact.CutMeasurement.dis_cut_not_wilson` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
+| G.21 | `DISFact.CutMeasurement.pdf_wilson_crossing` | `DISFact/Graphs/CutMeasurement.lean` | theorem | proved |  |
 | R.15c.1.h89 | `DISFact.Chain.PTerm` | `DISFact/Graphs/ElimPoly.lean` | abbrev | def | A flat term with a polynomial coefficient |
 | R.15c.1.h89 | `DISFact.Chain.PTerm.eval` | `DISFact/Graphs/ElimPoly.lean` | def | def | Evaluation of a polynomial term |
 | R.15c.1.h90 | `DISFact.Chain.cpairRevP` | `DISFact/Graphs/ElimPoly.lean` | def | def | [N.U3] with polynomial coefficients |
@@ -12276,6 +12299,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
+| G.39 | `DISFact.WilsonOrientation.Ray` | `DISFact/Graphs/WilsonOrientation.lean` | inductive | def |  |
+| G.39 | `DISFact.WilsonOrientation.Path` | `DISFact/Graphs/WilsonOrientation.lean` | structure | def |  |
+| G.39 | `DISFact.WilsonOrientation.Path.backwards` | `DISFact/Graphs/WilsonOrientation.lean` | def | def |  |
+| G.39 | `DISFact.WilsonOrientation.Path.backwards_backwards` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| GE.E32d | `DISFact.WilsonOrientation.Emission` | `DISFact/Graphs/WilsonOrientation.lean` | structure | def |  |
+| GE.E32d | `DISFact.WilsonOrientation.plus` | `DISFact/Graphs/WilsonOrientation.lean` | def | def |  |
+| G.41 | `DISFact.WilsonOrientation.plus_sides` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| G.40 | `DISFact.WilsonOrientation.prop_left` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| N.W2 | `DISFact.WilsonOrientation.prop_conj` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| N.W1 | `DISFact.WilsonOrientation.vertex_sides` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| GE.E32d | `DISFact.WilsonOrientation.futureFactors` | `DISFact/Graphs/WilsonOrientation.lean` | def | def |  |
+| N.W2 | `DISFact.WilsonOrientation.dis` | `DISFact/Graphs/WilsonOrientation.lean` | def | def |  |
+| N.W2 | `DISFact.WilsonOrientation.dis_nil` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| N.W2 | `DISFact.WilsonOrientation.dis_one` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| N.W2 | `DISFact.WilsonOrientation.dis_two` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| GE.E9e | `DISFact.WilsonOrientation.swapped_pair` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| GE.E9e | `DISFact.WilsonOrientation.matrix_order` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
 | P5.F | `DISFact.dis_factorization_feynmanGauge` | `DISFact/Main.lean` | theorem | sorry | Milestone: `dis_factorization` in Feynman gauge |
 | P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | proved | First milestone: one loop, Feynman gauge |
 | P5.V | `DISFact.oneLoop_hypotheses_nonvacuous` | `DISFact/Main.lean` | theorem | sorry | (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a nontrivial target |
