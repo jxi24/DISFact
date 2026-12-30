@@ -1,4 +1,4 @@
-import DISFact.Graphs.GluonPdfOperator
+import DISFact.Graphs.GluonPdfSpin
 import DISFact.Graphs.TreePdfCollins
 import DISFact.Assembly.PartnerIdentityProjectedDecay
 
@@ -117,6 +117,56 @@ theorem treeGluonEntry_bound (hT : T.CollinearScaling) {A : ℝ}
 end TargetSubgraph
 
 namespace GE
+
+/-- **[G2.g1]** Covariant two-gluon target matrix at common momentum k. -/
+noncomputable def treePairMatrix (T : TargetSubgraph nf) (k : LC) (c : Fin 8)
+    (a b : Fin 4) : ℂ :=
+  T.amp [(.gluon, true), (.gluon, false)] ![k,k]
+    (Fin.cons a (Fin.cons b finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim))
+
+/-- **[G2.g1]** The two-gluon specialization of [GE.E11] on the tree routing. -/
+theorem treeTarget_base (k : Kin nf) (R : MomentumRouting (pdfTree (.gluon : Parton nf)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0)
+    (H : HardSplit (pdfTree (.gluon : Parton nf))) (c : Fin 8) (a b : Fin 4) :
+    treeTarget (Term.base k R) H c a b = treePairMatrix k.T (H.loops default) c a b := by
+  unfold treeTarget treePairMatrix
+  rw [targetFactor_eq_on_of_edges (targetFactorEdges_pdfTree .gluon (Term.base k R)) (by simp)]
+  dsimp only [targetFactorOn]
+  have hm : ∀ h, (Term.base k R).vertexMom h H.loops = lineMomentum R k.q h H.loops := fun h => by
+    simp [Term.vertexMom, Term.base, MomSub.id_apply]
+  congr 1
+  · funext j
+    fin_cases j
+    · change (Term.base k R).vertexMom 0 H.loops = H.loops default
+      rw [hm, lineMomentum_pdfTree _ R hc hq]
+      simp
+    · change lcNeg ((Term.base k R).vertexMom 1 H.loops) = H.loops default
+      rw [hm, lineMomentum_pdfTree _ R hc hq]
+      simp [lcNeg]
+  all_goals funext j; fin_cases j <;> rfl
+
+/-- **[G2.g1]** On the measured plus slice the staged evaluator on the
+representative graph gives the Collins density times the labelling weight.
+D1 here is precisely the equality of covariant components 0 and 3 in
+each of the two slots, restricted to the diagonal colour and momentum. -/
+theorem gluonOpPre_tree_density (k : Kin nf) (R : MomentumRouting (pdfTree (.gluon : Parton nf)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0)
+    (H : HardSplit (pdfTree (.gluon : Parton nf))) (η ξ : ℝ) (d : ℂ)
+    (pdf : k.pdf = some (.gluon, ξ)) (gauge : k.gaugeParam = 1)
+    (splitH : H.extra = true ∨ ∀ j, H.dir j = 0)
+    (slice : (H.loops default).plus = ξ * k.T.Pplus)
+    (left : ∀ c b, treePairMatrix k.T (H.loops default) c 0 b =
+      treePairMatrix k.T (H.loops default) c 3 b)
+    (right : ∀ c a, treePairMatrix k.T (H.loops default) c a 0 =
+      treePairMatrix k.T (H.loops default) c a 3) :
+    gluonOpPre (Term.base k R) H η d =
+      some (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+        k.T.treeGluonDensity (H.loops default)) := by
+  have ht := treeTarget_base k R hc hq H
+  rw [gluonOpPre_tree_trace _ _ _ ξ _ pdf gauge splitH
+    (fun c b => by rw [ht, ht, left]) (fun c a => by rw [ht, ht, right])]
+  simp only [ht, TargetSubgraph.treeGluonDensity, slice, Fin.sum_univ_two]
+  rfl
 
 /-- **[G2.g1]** At tree level under D1, the six-term operator [GE.E23a]
 contracts to the transverse density. The pairing already sums the target
