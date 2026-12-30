@@ -74,6 +74,43 @@ theorem integral_swap3 {μ ν ρ : Measure ℝ} [SFinite μ] [SFinite ν] [SFini
   rw [← hm.integral_comp' H, integral_prod _ h1, integral_prod_symm _ h1.integral_prod_left]
   rfl
 
+/-- **[P5.V.1.X9.h17]** The integral over `(y, θ)` of the metric mode at fixed `(k, σ)`. -/
+theorem real_metric_pt (hG : StruckDens G M L) (hx : 0 < x) (Pp Pm : ℝ) (A : ℂ) {ε : ℂ} (hε : ε.re < 0) (p : LF.Momentum) {σ : ℝ}
+    (hσ0 : 0 < σ) :
+    ∫ y in Ioo (0 : ℝ) 1, ∫ θ in Ioo (0 : ℝ) Real.pi, polW x qm ε (p, (y, (σ, θ))) * polA G (realNum Pp Pm x qm A 0 ε) x qm p y σ θ =
+      (4 : ℂ) ^ ε * sinInt ε * (polX x ε p * polS qm ε σ * G p.1 (polU x qm p σ) p.2 *
+        ∫ y in Ioo (0 : ℝ) 1, ((4 * (y * (1 - y)) : ℝ) : ℂ) ^ (-ε) *
+          metG x qm A ε (p.1 - x) (polU x qm p σ + qm) (2 * (p.1 - x) * σ) (1 - 2 * y)) := by
+  by_cases hX : 0 < p.1 - x
+  swap
+  · have h0 : polX x ε p = 0 := by unfold polX; rw [ite_eq_right hX]
+    simp only [polW, h0, zero_mul, mul_zero, integral_zero]
+  by_cases hu : polU x qm p σ < 0
+  swap
+  · have h0 : G p.1 (polU x qm p σ) p.2 = 0 := hG.minus _ _ _ (not_lt.1 hu)
+    simp only [polA, h0, zero_mul, mul_zero, integral_zero]
+  have h4 : ∀ y ∈ Ioo (0 : ℝ) 1, ((y * (1 - y) : ℝ) : ℂ) ^ (-ε) = (4 : ℂ) ^ ε * ((4 * (y * (1 - y)) : ℝ) : ℂ) ^ (-ε) := fun y hy => by
+    have h5 : (4 : ℂ) ≠ 0 := by norm_num
+    have hc : (4 : ℂ) ^ ε * (4 : ℂ) ^ (-ε) = 1 := by rw [← cpow_add _ _ h5, add_neg_cancel, cpow_zero]
+    rw [ofReal_mul 4, mul_cpow_ofReal_nonneg (by norm_num) (mul_pos hy.1 (sub_pos.2 hy.2)).le, ← mul_assoc,
+      show ((4 : ℝ) : ℂ) = 4 by norm_num, hc, one_mul]
+  have hm := vmet_angle (q := qm) Pp Pm A (ε := ε) (by linarith) hx hX hσ0 hu
+  have e2 : ∫ y in Ioo (0 : ℝ) 1, ∫ θ in Ioo (0 : ℝ) Real.pi, polW x qm ε (p, (y, (σ, θ))) *
+      polA G (realNum Pp Pm x qm A 0 ε) x qm p y σ θ = polX x ε p * polS qm ε σ * G p.1 (polU x qm p σ) p.2 * (4 : ℂ) ^ ε *
+        ∫ y in Ioo (0 : ℝ) 1, ∫ θ in Ioo (0 : ℝ) Real.pi, ((4 * (y * (1 - y)) : ℝ) : ℂ) ^ (-ε) * ((Real.sin θ : ℝ) : ℂ) ^ (-2 * ε) *
+          ((realS x qm (polPt x p y σ θ) : ℂ)⁻¹ * realNum Pp Pm x qm A 0 ε (polPt x p y σ θ)) := by
+    rw [← integral_const_mul]
+    refine setIntegral_congr_fun measurableSet_Ioo fun y hy => ?_
+    beta_reduce
+    rw [← integral_const_mul]
+    refine integral_congr_ae (Eventually.of_forall fun θ => ?_)
+    simp only [polW, polA]
+    rw [h4 y hy]
+    ring
+  refine e2.trans ?_
+  rw [hm]
+  ring
+
 /-- **[P5.V.1.X9.29] The metric mode of the real cut at `Re ε < 0` with one angle:** integrals over `k`, `σ = K²/(2K⁺)` and `y`, with the
 integrand [P5.V.1.X9.d19]. -/
 theorem real_metric (hG : StruckDens G M L) (hL : 0 ≤ L) (hx : 0 < x) (hq : 0 < qm) (Pp Pm : ℝ) (A : ℂ) {ε : ℂ} (hε : ε.re < 0)
@@ -92,34 +129,6 @@ theorem real_metric (hG : StruckDens G M L) (hL : 0 ≤ L) (hx : 0 < x) (hq : 0 
   refine setIntegral_congr_fun measurableSet_Ioi fun σ hσ => ?_
   have hσ0 : 0 < σ := hσ
   beta_reduce
-  by_cases hX : 0 < p.1 - x
-  swap
-  · have h0 : polX x ε p = 0 := by unfold polX; rw [ite_eq_right hX]
-    simp only [polW, h0, zero_mul, mul_zero, integral_zero]
-  by_cases hu : polU x qm p σ < 0
-  swap
-  · have h0 : G p.1 (polU x qm p σ) p.2 = 0 := hG.minus _ _ _ (not_lt.1 hu)
-    simp only [polA, h0, zero_mul, mul_zero, integral_zero]
-  have h4 : ∀ y ∈ Ioo (0 : ℝ) 1, ((y * (1 - y) : ℝ) : ℂ) ^ (-ε) = (4 : ℂ) ^ ε * ((4 * (y * (1 - y)) : ℝ) : ℂ) ^ (-ε) := fun y hy => by
-    have h5 : (4 : ℂ) ≠ 0 := by norm_num
-    have hc : (4 : ℂ) ^ ε * (4 : ℂ) ^ (-ε) = 1 := by rw [← cpow_add _ _ h5, add_neg_cancel, cpow_zero]
-    rw [ofReal_mul 4, mul_cpow_ofReal_nonneg (by norm_num) (mul_pos hy.1 (sub_pos.2 hy.2)).le, ← mul_assoc,
-      show ((4 : ℝ) : ℂ) = 4 by norm_num, hc, one_mul]
-  have hm := met_angle (q := qm) Pp Pm A (ε := ε) (by linarith) hx hX hσ0 hu
-  have e2 : ∫ y in Ioo (0 : ℝ) 1, ∫ θ in Ioo (0 : ℝ) Real.pi, polW x qm ε (p, (y, (σ, θ))) *
-      polA G (realNum Pp Pm x qm A 0 ε) x qm p y σ θ = polX x ε p * polS qm ε σ * G p.1 (polU x qm p σ) p.2 * (4 : ℂ) ^ ε *
-        ∫ y in Ioo (0 : ℝ) 1, ∫ θ in Ioo (0 : ℝ) Real.pi, ((4 * (y * (1 - y)) : ℝ) : ℂ) ^ (-ε) * ((Real.sin θ : ℝ) : ℂ) ^ (-2 * ε) *
-          ((realS x qm (polPt x p y σ θ) : ℂ)⁻¹ * realNum Pp Pm x qm A 0 ε (polPt x p y σ θ)) := by
-    rw [← integral_const_mul]
-    refine setIntegral_congr_fun measurableSet_Ioo fun y hy => ?_
-    beta_reduce
-    rw [← integral_const_mul]
-    refine integral_congr_ae (Eventually.of_forall fun θ => ?_)
-    simp only [polW, polA]
-    rw [h4 y hy]
-    ring
-  refine e2.trans ?_
-  rw [hm]
-  ring
+  exact real_metric_pt hG hx Pp Pm A hε p hσ0
 
 end DISFact.NonVac

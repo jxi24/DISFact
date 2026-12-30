@@ -379,8 +379,9 @@ Single terms are 80 to 260. The fall is about `Q^{−2}` at both `ε`. Only real
 directions of the gluon, the weight is rotation invariant ([X9.22]), and `S²` is linear on the sphere, so only one angle is left ([X9.24]). For the metric mode (proved, [X9.27]), with `K = K⁺`, `M = K⁻`, `t = 1 − 2y`:
 `S² = ρt − c₀`, `(k−l)⁻ → M/2 + λt`, `c₀ = 2xq + Kq − xM`, `ρ² = (xM − qK)² + Q²s`, `c₀² − ρ² = −k² Q²` ([X9.h13]). These are smooth at `s → 0`; nothing depends on `s/k_T²` any more. Next steps:
 
-1. For `Re ε < 0` write pole + rest as one integral over `(p, σ, y, θ)` without subtraction, apply [X9.27] at fixed `(p, σ)`.
-2. Variables `(k⁻, k_T, s)` instead of `(k⁺, k_T, σ)`: `K = (s + k_T²)/(2(q + k⁻))`. Then `s^{−1−ε} ds` and smooth functions of `s/Q²` and `K`. The shift of `k⁺` by `k_T²/Q²` is an argument shift in smooth functions, `O(Q^{−2})`.
+1. Done ([X9.28], [X9.29]): for `Re ε < 0` pole + rest is one integral over `(p, σ, y, θ)` without subtraction, and at fixed `(p, σ)` the metric mode has one angle.
+2. Done ([X9.30], `real_metric_var`): variables `z = (k⁻, k_T)` and `K`. The metric mode is `4^ε Θ(ε) ∫dz bW(z) ∫₀^∞ dK gk(x_N + K) s^{−1−ε} metY`, `s = 2K(q + k⁻) − k_T²`, `metY` = the `y` integral of `metG`. Still to do: `K → s`,
+   where the shift of `K` by `k_T²/(2(q + k⁻))` is an argument shift in smooth functions, `O(Q^{−2})`.
 3. `y`-integral: `−S² = 2ρ(y + (c₀−ρ)/(2ρ))`, `(c₀−ρ) ≈ wV(x, x/p)`, `2ρ ≈ 2pq`. The part with `y` in the numerator gives `vtxT`, the endpoint `y → 0` gives `vtxUR`. Error `(wV/Q²)^{1−δ}`.
 4. The momenta mode has the coefficient `O(Q^{−2})` ([S5.c3]); a bound of its integral by `Q^{2−p}` is enough.
 

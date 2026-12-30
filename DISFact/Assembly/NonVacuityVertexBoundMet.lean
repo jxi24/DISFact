@@ -26,20 +26,20 @@ noncomputable def metG (x q : ℝ) (A ε : ℂ) (K M s t : ℝ) : ℂ :=
     (2 + ε) * (((s / 2 - K * q + x * M) * (M / 2 + metL x q K M s * t) : ℝ) : ℂ)) * ((metR x q K M s * t - metC x q K M : ℝ) : ℂ)⁻¹
 
 /-- **[P5.V.1.X9.h13] Kinematics:** `c₀² - ρ² = -k² Q²`, with `k² = 2 k⁺ k⁻ - k_T²` and `Q² = 2xq`. -/
-theorem met_kin {x q K M s : ℝ} (h0 : 0 ≤ (x * M - q * K) ^ 2 + 2 * x * q * s) :
+theorem vmet_kin {x q K M s : ℝ} (h0 : 0 ≤ (x * M - q * K) ^ 2 + 2 * x * q * s) :
     metC x q K M ^ 2 - metR x q K M s ^ 2 = (2 * K * q + 2 * x * q - 2 * x * M - s) * (2 * x * q) := by
   unfold metC metR
   rw [Real.sq_sqrt h0]
   ring
 
 /-- **[P5.V.1.X9.h14]** `S²` is negative for every direction, if `k⁻ < 0`. -/
-theorem met_neg {x q K M s t : ℝ} (hx : 0 < x) (hK : 0 < K) (hM : 0 < M) (hMq : M < q) (hs : 0 ≤ s) (hsM : s ≤ 2 * K * M)
+theorem vmet_neg {x q K M s t : ℝ} (hx : 0 < x) (hK : 0 < K) (hM : 0 < M) (hMq : M < q) (hs : 0 ≤ s) (hsM : s ≤ 2 * K * M)
     (ht : t ∈ Icc (-1 : ℝ) 1) : metR x q K M s < metC x q K M ∧ metR x q K M s * t - metC x q K M ≤ metR x q K M s - metC x q K M := by
   have hq : 0 < q := hM.trans hMq
   have h0 : 0 ≤ (x * M - q * K) ^ 2 + 2 * x * q * s := by positivity
   have hr : 0 ≤ metR x q K M s := Real.sqrt_nonneg _
   have hc : 0 < metC x q K M := by unfold metC; nlinarith [mul_pos hx (sub_pos.2 hMq), mul_pos hx hq, mul_pos hK hq]
-  have hk := met_kin h0
+  have hk := vmet_kin h0
   have hp : 0 < (2 * K * q + 2 * x * q - 2 * x * M - s) * (2 * x * q) := by
     refine mul_pos ?_ (by positivity)
     nlinarith [mul_pos hx (sub_pos.2 hMq), mul_pos hK (sub_pos.2 hMq)]
@@ -48,7 +48,7 @@ theorem met_neg {x q K M s t : ℝ} (hx : 0 < x) (hK : 0 < K) (hM : 0 < M) (hMq 
 
 /-- **[P5.V.1.X9.25] The kinematic point in the rotated directions.** `c`, `s'` are the cosine and sine of the rotation, `a = 1 - 2y`,
 `b = 2√(y(1-y)) cos θ`. -/
-theorem met_point {x q : ℝ} {p : LF.Momentum} (hK : 0 < p.1 - x) {y σ : ℝ} (hσ : 0 ≤ σ) (θ : ℝ)
+theorem vmet_point {x q : ℝ} {p : LF.Momentum} (hK : 0 < p.1 - x) {y σ : ℝ} (hσ : 0 ≤ σ) (θ : ℝ)
     (hR : 0 < metR x q (p.1 - x) (polU x q p σ + q) (2 * (p.1 - x) * σ)) :
     let K := p.1 - x
     let M := polU x q p σ + q
@@ -114,7 +114,7 @@ theorem met_point {x q : ℝ} {p : LF.Momentum} (hK : 0 < p.1 - x) {y σ : ℝ} 
     ring
 
 /-- **[P5.V.1.X9.26]** The metric numerators [P5.V.1.X7.d13] in terms of `S²` and `(k-l)⁻`. -/
-theorem met_num {x q : ℝ} (Pp Pm : ℝ) (A ε : ℂ) (p : LF.Momentum) (y σ θ : ℝ) :
+theorem vmet_num {x q : ℝ} (Pp Pm : ℝ) (A ε : ℂ) (p : LF.Momentum) (y σ θ : ℝ) :
     let K := p.1 - x
     let M := polU x q p σ + q
     let s := 2 * K * σ
@@ -137,7 +137,7 @@ theorem met_num {x q : ℝ} (Pp Pm : ℝ) (A ε : ℂ) (p : LF.Momentum) (y σ �
   ring
 
 /-- **[P5.V.1.X9.27] The metric mode of the real cut with one angle:** at fixed `k` and `K² > 0`, the integral over `(y, θ)`. -/
-theorem met_angle {x q : ℝ} (Pp Pm : ℝ) (A : ℂ) {ε : ℂ} (hε : ε.re < 1 / 2) (hx : 0 < x) {p : LF.Momentum} (hK : 0 < p.1 - x) {σ : ℝ}
+theorem vmet_angle {x q : ℝ} (Pp Pm : ℝ) (A : ℂ) {ε : ℂ} (hε : ε.re < 1 / 2) (hx : 0 < x) {p : LF.Momentum} (hK : 0 < p.1 - x) {σ : ℝ}
     (hσ : 0 < σ) (hu : polU x q p σ < 0) :
     ∫ y in Ioo (0 : ℝ) 1, ∫ θ in Ioo (0 : ℝ) Real.pi, ((4 * (y * (1 - y)) : ℝ) : ℂ) ^ (-ε) * ((Real.sin θ : ℝ) : ℂ) ^ (-2 * ε) *
         ((realS x q (polPt x p y σ θ) : ℂ)⁻¹ * realNum Pp Pm x q A 0 ε (polPt x p y σ θ)) =
@@ -163,13 +163,13 @@ theorem met_angle {x q : ℝ} (Pp Pm : ℝ) (A : ℂ) {ε : ℂ} (hε : ε.re < 
       metR x q K M s * (c * (1 - 2 * y) - d * (2 * Real.sqrt (y * (1 - y)) * Real.cos θ)) - metC x q K M ∧
       (polPt x p y σ θ).2.1 = M / 2 + metL x q K M s * (c * (1 - 2 * y) - d * (2 * Real.sqrt (y * (1 - y)) * Real.cos θ)) +
         l * (d * (1 - 2 * y) + c * (2 * Real.sqrt (y * (1 - y)) * Real.cos θ)) := fun y θ => by
-    have h := met_point hK (y := y) hσ.le θ hR'
+    have h := vmet_point hK (y := y) hσ.le θ hR'
     dsimp only at h
     rw [← hKe] at h
     rw [show 2 * K * σ = s by rw [hse, hKe], ← hMe, ← hc, ← hd, ← hl] at h
     exact h
   have hne : ∀ t ∈ Icc (-1 : ℝ) 1, metR x q K M s * t - metC x q K M ≠ 0 := fun t ht => by
-    obtain ⟨n1, n2⟩ := met_neg hx hK0 hM hMq hs.le hsM ht
+    obtain ⟨n1, n2⟩ := vmet_neg hx hK0 hM hMq hs.le hsM ht
     exact (by linarith : metR x q K M s * t - metC x q K M < 0).ne
   let g₁ : ℝ → ℂ := fun t => A * (1 - ε) * ((ε * (s / 2 : ℝ) - (2 + ε) * (s / 2 - K * q + x * M : ℝ)) * (l : ℂ)) *
     ((metR x q K M s * t - metC x q K M : ℝ) : ℂ)⁻¹
@@ -191,7 +191,7 @@ theorem met_angle {x q : ℝ} (Pp Pm : ℝ) (A : ℂ) {ε : ℂ} (hε : ε.re < 
   refine integral_congr_ae (Eventually.of_forall fun y => integral_congr_ae (Eventually.of_forall fun θ => ?_))
   beta_reduce
   congr 1
-  have hn := met_num (x := x) (q := q) Pp Pm A ε p y σ θ
+  have hn := vmet_num (x := x) (q := q) Pp Pm A ε p y σ θ
   dsimp only at hn
   rw [← hKe] at hn
   rw [show 2 * K * σ = s by rw [hse, hKe], ← hMe, (key y θ).2.1, (key y θ).2.2] at hn
