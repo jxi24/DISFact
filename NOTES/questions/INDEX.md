@@ -73,3 +73,4 @@ Q-TIMELIKE | decided (A) | timelike target legs make the k = 2 ladder diverge li
 Q-IDFERM | decided (a), implemented | identical target quark legs: [GE.E11] target factor gets (−1)^(crossings of the open quark chains in slot order); +1 for one chain (project lead 2026-12-25) | NOTES/questions/Q-IDFERM.md
 Q-CUTSIGN | decided (a) | implemented in [GE.E12b] (project lead 2026-12-25): a quark line that crosses the cut and returns (open chain, or closed loop with ≥ 4 cut lines) misses a −1 per return in every evaluator | NOTES/questions/Q-CUTSIGN.md
 Q-H3-LARGEX | decided | H3 `decay` at large x (split at a margin from `ξ = 1`) and at small `k⁺` (`η > 1/2`): text approved and implemented (#374; lead 2026-12-29) | NOTES/questions/Q-H3-LARGEX.md
+Q-GENERIC | decided | theorem for a class of targets (#387): `MinusExpandable` and `EdgeRegular` as a separate assumption, H3 unchanged (lead 2026-12-30) | NOTES/questions/Q-GENERIC.md

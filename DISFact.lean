@@ -202,6 +202,7 @@ import DISFact.Graphs.QuarkReturns
 import DISFact.Graphs.RootOffTarget
 import DISFact.Graphs.TreePdfCollins
 import DISFact.Regions.TargetTop
+import DISFact.Regions.RegularTarget
 import DISFact.Ward.Eikonal
 import DISFact.Ward.WardIdentity
 import DISFact.Ward.CurrentWard
