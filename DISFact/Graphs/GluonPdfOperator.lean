@@ -87,7 +87,9 @@ theorem adjointPath_one (g b a : Model.SM.Adj) :
 theorem adjointPath_two (g h b a : Model.SM.Adj) :
     adjointPath [g, h] b a =
       ∑ c, GluonPDF.adjointGenerator h b c * GluonPDF.adjointGenerator g c a := by
-  simp [adjointPath, ite_mul]
+  rw [adjointPath]
+  exact Finset.sum_congr rfl fun c _ => congrArg (· * GluonPDF.adjointGenerator g c a)
+    (adjointPath_one h b c)
 
 /-- **[GE.E25]** The common colour at the cut is summed once. -/
 noncomputable def adjointCut (L R : List Model.SM.Adj) (a b : Model.SM.Adj) : ℂ :=
@@ -96,7 +98,10 @@ noncomputable def adjointCut (L R : List Model.SM.Adj) (a b : Model.SM.Adj) : �
 /-- **[GE.E25]** Without emissions the cut carries the adjoint identity. -/
 theorem adjointCut_nil (a b : Model.SM.Adj) :
     adjointCut [] [] a b = if a = b then 1 else 0 := by
-  by_cases eq : a = b <;> simp [adjointCut, adjointPath, ite_mul, eq]
+  by_cases eq : a = b
+  · subst b
+    simp [adjointCut, adjointPath]
+  · simp [adjointCut, adjointPath, eq, Ne.symm eq]
 
 /-- **[G.21b]** One outward step [GE.E9c] records the colour of the
 emitted gluon at the reached vertex. The caller checks for the cut. -/
