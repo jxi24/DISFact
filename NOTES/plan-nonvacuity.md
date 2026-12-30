@@ -157,15 +157,39 @@ Quadrature, `x = 0.3`, `m = 1`, `ε = 0`:
 
 Correction (2026-12-29): the first version of the last two columns dropped the `P²` terms of `N₂` although `m = 1`; `E_b − T_b` was off by up to about 20 %. The two formulas agree for `m → 0`.
 
-So the remainder falls about like `Q^{−2}` with logs (`p = 1` is enough). At `Q = 10`, `E_a − T_a − U_a` is 1.71e-3, 9.2e-4, 8.6e-4, 8.5e-4 for `ε = −0.1, −0.01, −0.001, +0.001`:
+So the remainder falls about like `Q^{−2}` with logs. At `Q = 10`, `E_a − T_a − U_a` is 1.71e-3, 9.2e-4, 8.6e-4, 8.5e-4 for `ε = −0.1, −0.01, −0.001, +0.001`:
 finite, no pole. This is a script with my own normalization of the paper formulas; it is not the evaluator.
 
-**Route for `E` in Lean.** `S²` depends on `κ·k_T`, so the isotropic lemma `splitDR_exact` of the struck line does not apply. Do not integrate by parts in `ρ`: in polar coordinates the
-fixed component of `κ` orthogonal to `k_T` and the extra radius `ρ` combine to one radius, with weight `sin^{−2ε}φ`. This weight is integrable for `Re ε < 1/2`, so `E` is one
-dominated holomorphic integral on both sides of `ε = 0`, and its limit is the integral at `ε = 0`.
-Done: traces and pre-integrand ([P5.V.1.L2.a], [P5.V.1.L2.b]: `trace_ladder_exact`, `ladder_pre`). Open: two-cut kinematics, polar lemma, `η → 0⁺`.
-Caution for the polar lemma: `splitDR_of_full` asks for a continuation that is meromorphic on all of `ℂ`, not only on `Re s > 1`. The dominated integral alone does not give it;
-one needs the expansion of the angular and radial integrals at their end points, or a variant of the lemma with a weaker hypothesis (not checked whether `splitDR` permits one).
+**Second script (run L-3): the Lean definitions.** `ladE` (from `ladF`, `lker`, `lcm'`, `ladNorm`, `ladMu`) and the region part (`ladL`, `ladB`, `regCoef`, `regCoefB`, `wF`) transcribed literally, `m = 1`, in units of `ladN e 0`:
+
+| `x` | `Q` | `F1`: `ladE` | `F1`: `ladLim` | `F2`: `ladE` | `F2`: `ladLim` |
+|---:|---:|---:|---:|---:|---:|
+| 0.1 | 1 | 0.80175 | −1.0e-1 | 0.24761 | −8.1e-2 |
+| 0.1 | 10 | 2.41242 | 1.6e-3 | 0.63050 | 1.3e-4 |
+| 0.1 | 100 | 3.91888 | −4.3e-4 (*) | 0.93199 | −8.1e-5 (*) |
+| 0.1 | 1000 | 5.42747 | −3.5e-4 (*) | 1.23370 | −7.0e-5 (*) |
+| 0.3 | 1 | 0.05621 | −1.0e-1 | 0.04499 | −2.1e-1 |
+| 0.3 | 10 | 0.38915 | −1.3e-3 | 0.38731 | −4.5e-3 |
+| 0.3 | 100 | 0.62047 | 2.9e-5 (*) | 0.52979 | −2.6e-5 (*) |
+| 0.3 | 1000 | 0.85038 | −1.8e-5 (*) | 0.66778 | −1.1e-5 (*) |
+| 0.5 | 1 | 0.00674 | −3.6e-2 | 0.00632 | −1.2e-1 |
+| 0.5 | 10 | 0.07828 | −1.2e-3 | 0.15361 | −5.5e-3 |
+| 0.5 | 100 | 0.11592 | 6.0e-6 (*) | 0.19543 | −5.4e-5 (*) |
+| 0.5 | 1000 | 0.15233 | 1.3e-5 (*) | 0.23190 | 1.2e-5 (*) |
+
+(*) Quadrature error, not a value: a finer grid (`x = 0.1, 0.3`, `Q = 100, 1000`) changes these entries by about their own size (e.g. −3.5e-4 → −7.7e-5, 2.9e-5 → −4.6e-5). They show the cancellation of the logarithm, not the power; `x = 0.5` was not repeated.
+
+**What is proved (Lean, Feynman gauge, `ξ = 1`).**
+- Exact cut at `ε → 0`: `ladder_exact_tendsto` [P5.V.1.L2]. `S²` depends on `κ·k_T`, so `splitDR_exact` of the struck line does not apply. Route used: the component of `κ` orthogonal to `k_T` and the
+  extra radius `ρ` are combined to one radius `r`; the parallel component is `w`. The cut is one dominated integral over `(k⁺, k_T, y, r, w)` on both sides of `ε = 0`; its limit is the integral at `ε = 0` (`ladE`).
+- Limit of the cut sum: `ladder_sum_tendsto` [P5.V.1.L9], `0` or `ladLim`.
+- Power bound: `ladLim_isBigO` [P5.V.1.L10.8], `ladLim = O((m/Q)^{1/2})` for `0 < x < 1`; and `orderBound_ladder` [P5.V.1.L10.9], `OrderBound th f .ladder`. Steps (`NonVacuityLadderBound*.lean`):
+  1. `r = R sin θ`, `w = R cos θ`, `R² = 2X(k⁻ + q⁻) − k_T²`: the exact cut becomes an integral over `(k⁻, k_T, X, y, θ)`, `X = k⁺ − x_N`, the variables of the region terms [L10.1].
+  2. `S² = −2T`, and the metric numerator `ladN1` is exactly `2(q⁻)²c⁺`. `∫dy dθ (1−y)/T²` is elementary [L10.2]; it depends only on Lorentz invariants (discriminant `2 x_N q⁻ |k²|`).
+  3. Metric mode minus region integrand is `O((q⁻)^{−1/2})` times an integrable function, everywhere in `(X, k⁻, k_T)` [L10.5]; `x_N → x` by a Lipschitz bound.
+  4. Momentum mode: kernel `= q⁻y/(k⁺)² + O(q⁻ (q⁻X(1−y))^{−1/4})` [L10.3]; coefficient `O(1/Q²)`. This step gives the exponent `1/2`.
+
+**Open.** The exponent `1/2` is not sharp (numbers: about 2). Gauge parameter `ξ ≠ 1` is not treated. The two vertex orders are section 6.X.
 
 ### 6.X Vertex orders: poles, split and numbers (run X-1)
 
@@ -220,7 +244,7 @@ cancellation but is not needed.
 **What is open:** `ExactVertexLimit` ([X4.d10]), i.e. `E` has a limit at every `Q > 0` and `E − vtxLim` is a power of `1/Q`. Then `orderBound_vertex_of_exact` gives `OrderBound` for both orders.
 
 - Real cut: at fixed `k`, the mean over `(y, κ)` of a polynomial over the *first* power of the affine function `S² = k² − 2k·l`, analytic in `ε` near 0 with a dominated family, and
-  continuous at `s = K² → 0`. This is what is needed from `NonVacuityBall.lean`; not checked whether its present lemmas cover the limit `s → 0`.
+  continuous at `s = K² → 0`. Done: see "Real cut, run X-3" below.
 - Virtual cut: the value near `ε = 0`, its two poles and the cancellation of the UV pole are proved, see "Virtual cut, run X-3" below. Its finite part at large `Q` is open.
 - Mirror: region terms and UV value are the same for both orders ([X3.e], [X3.f]). Only the exact values need a mirror (complex conjugation). I found mirror lemmas only for pre-integrands.
 
@@ -279,6 +303,39 @@ the evaluator of the real cut.
 `ε > 0`). The two closed forms were found with computer algebra before the proof.
 
 *Open:* the finite part at large `Q` (`H(0)` is only shown to exist; `ExactVertexLimit` also needs the rate), and the mirror cut `vertexRG` of the second order.
+
+**Real cut, run X-3** (`NonVacuityVertexReal*.lean`, IDs [P5.V.1.X7.*]). Done for `outerLeftG` on every labelling.
+
+*Final form* (`real_exact_value` [X7], witness, every `Q > 0`): for `ε ≠ 0` near 0
+
+`evalD … (outerLeftG) ε = couplingFactor μ ε 2 · ( −J(ε)/ε + A(ε) )`, with `J` and `A` analytic at 0 ([X7.9f]).
+
+Variables: `p = (k⁺, k_T)`, `X = k⁺ − x_N`, `y = l⁺/X`, `σ = s/(2X)`, `θ` = angle between the relative transverse momentum and `k_T`. Then `K⁻ = k_T²/(2X) + σ`, `k⁻ = K⁻ − q⁻`,
+`r = √s sin θ`, `w = √s cos θ`. The Jacobian removes the factor `1/X` ([X7.5i]). At `η = 0` the integrand is
+
+`(2X)^{−1−ε} (y(1−y))^{−ε} σ^{−1−ε} (sin θ)^{−2ε} · A(p, y, σ, θ)`, amplitude `A` = density × numerator / `S²` ([X7.d21]).
+
+- `J(ε) = N(ε) (q⁻)^{−ε} Θ(ε) R(ε)`, `Θ(ε) = ∫₀^π (sin θ)^{−2ε} dθ`, `R(ε) = ∫ d³p dy (2X)^{−1−ε} (y(1−y))^{−ε} A(p, y, 0)`. `N(ε)` is `genNorm` with the constant `virtC` of the virtual cut.
+- `A(ε)`: the same integral over `0 < σ < q⁻` with `A(σ) − A(0)` in place of `A(σ)`, times `N(ε)`.
+- Residue: `J(0) = N(0) π R(0)` ([X7.10], [X7.10c]). There `k⁻ = k_T²/(2X) − q⁻` and `−S² = yQ² + (1−y)|k²|` ([X7.10a]). The outer variables are `(k⁺, k_T)`, as in the virtual cut, where the
+  on-shell condition fixes the same `k⁻`; so the two residues can be compared at fixed `(k⁺, k_T, y)`. The two metric numerators are then equal, `(1−y)K⁻(x_N K⁻ − Xq⁻)` ([X7.10b]).
+
+*Why the subtraction converges:* `|S²| ≥ 2x_N|k⁻|`, and the density is quadratic in `k⁻` at `k⁻ = 0` ([X7.7a]; linear, as used for the ladder, is not enough). So `|A(σ) − A(0)| ≤ C√σ` uniformly in `p`, `y`, `θ`
+([X7.7]). For `η → 0`: `|s − iη|^{−1} ≤ s^{−1}`, integrable for `Re ε < 0` ([X7.8]).
+
+*Other lemmas:* traces ([X7.1a]) and pre-integrand ([X7.2]) with the numerators [X5.d1], [X5.d2] of the virtual cut; two-cut form on every labelling ([X7.3]); transverse integral and hard loop for any smooth kernel in
+`(c⁺, c⁻, X, K⁻, s)` ([X7.4a], [X7.5f]).
+
+*What is left for `vertexFirst`* ([X7.11], `vtxExact_tendsto_of_virtual`): if the virtual cut minus its UV pole is `couplingFactor · (J'(ε)/ε + V(ε))` with `J'`, `V` analytic and `J'(0) = J(0)`, then `vtxExact`
+tends to `(dJ'/dε)(0) − (dJ/dε)(0) + A(0) + V(0)`. Open: this form of the virtual cut, `J'(0) = J(0)`, and the bound in `1/Q`. Mirror cut `outerRightG`: open.
+
+*Numbers* (script, not committed; `x = 0.3`, `Q = 3`, `m = 1`, weights 1 and 0.1 of the photon modes):
+
+- The numerators [X7.d13] agree with explicit 4 × 4 traces at two random points at `ε = 0`, to 14 digits (`d = 4` only; no check of the `ε` terms of the trace).
+- `pole + rest` against the integral without subtraction at `η = 0`, on the same grid: 10.1700553 and 10.1700554 at `ε = −0.12`; 15.63369 and 15.63371 at `ε = −0.08`. This tests the split in `σ`, not the
+  absolute value: a coarser grid moves both by about 0.2 %.
+- At `η = 10^{−6}` the integral is still 15 % (`ε = −0.12`) and 27 % (`ε = −0.08`) below the limit: the approach is only like `η^{|ε|}`.
+- The residue was not compared numerically with that of the virtual cut.
 
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
