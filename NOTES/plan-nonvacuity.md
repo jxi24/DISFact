@@ -319,8 +319,8 @@ tends to `(dJ'/dε)(0) − (dJ/dε)(0) + A(0) + V(0)`. Open: this form of the vi
 density, and need no statement on the size of the values.
 
 - Conjugation of the regulated integrals ([X8.1], `SplitConj.lean`): `splitDR`, `endpointRegAny`, `limCont` of the conjugate integrand at `ε` are the conjugate values at `conj ε`, also where the integrals are junk values.
-- The routing of a graph is chosen, so the two terms cannot be compared line by line. A term with one hard loop is reduced to a *profile* ([X8.3], `LoopProfile`): breakpoints and regulated integrand as functions of the
-  target leg `p` and `y = l⁺`. Its value depends on nothing else. Conjugate profiles give conjugate values ([X8.4]).
+- The routing of a graph is chosen, so the two terms cannot be compared line by line. A term with one hard loop is reduced to a *profile* ([X8.2c], `LoopProfile`): breakpoints and regulated integrand as functions of the
+  target leg `p` and `y = l⁺`. Its value depends on nothing else. Conjugate profiles give conjugate values ([X8.2]).
 - Virtual cut: the `l⁻` integral is only a principal value. Its arc term depends on the sign of the loop variable in the routing, but not on the transverse momentum, so the regulated integral drops it ([X8.7b], [X8.7c]).
 - The UV pole, the exact Born graph at `ε = 0` and `vtxLim` are real ([X8.9], [X8.10b]).
 
