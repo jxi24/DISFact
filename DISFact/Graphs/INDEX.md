@@ -439,6 +439,20 @@ G.23 | DISFact.finite_disGraphs | CutGraph.lean:340 | Finitely many DIS cut grap
 G.24 | DISFact.finite_pdfGraphs | CutGraph.lean:365 | Finitely many PDF cut graphs at each power of `g_s`
 G.25 | DISFact.disGraphs | CutGraph.lean:388 | The finite set of DIS cut graphs with total `g_s` power `k` (decision Q-D6, 2...
 G.26 | DISFact.pdfGraphs | CutGraph.lean:392 | The finite set of PDF cut graphs for parton `a` with total `g_s` power `k` (d...
+G.18 | DISFact.CutMeasurement.crosses | CutMeasurement.lean:15 | An edge crosses between two observed vertices on opposite sides
+G.18 | DISFact.CutMeasurement.crosses_map | CutMeasurement.lean:19 | Transport incidence through any vertex map preserving the two tests
+G.18 | DISFact.CutMeasurement.physicalCrossing | CutMeasurement.lean:27 | DIS excludes the target at either endpoint
+G.18 | DISFact.CutMeasurement.crossing_iff | CutMeasurement.lean:31 | The specialized crossing agrees on every half-edge
+G.21a | DISFact.CutMeasurement.wilson_iff | CutMeasurement.lean:34 | An observed Wilson propagator also needs the eikonal field test
+G.20 | DISFact.CutMeasurement.currents | CutMeasurement.lean:38 | The current pair, including current counterterms, is process data
+G.20 | DISFact.CutMeasurement.selected | CutMeasurement.lean:44 | DIS selection with an explicit current test and observed cut species
+G.20 | DISFact.CutMeasurement.selected_iff | CutMeasurement.lean:56 | Both directions preserve Q-TLEG and the target side convention
+G.25 | DISFact.CutMeasurement.filter_dis | CutMeasurement.lean:67 | Filtering a finite labelled sample by the specialized predicate
+G.25 | DISFact.CutMeasurement.measured_dis | CutMeasurement.lean:79 | Agreement for every measurement, retaining labelled amplitudes
+G.25 | DISFact.CutMeasurement.measured_relabel | CutMeasurement.lean:87 | A relabelling preserves a measured sum if it transports both factors
+G.25 | DISFact.CutMeasurement.distinguishing_weight | CutMeasurement.lean:94 | Opposite contributions need not cancel for a distinguishing weight
+G.20 | DISFact.CutMeasurement.dis_cut_not_wilson | CutMeasurement.lean:98 | A physical DIS cut cannot be a Wilson cut
+G.21 | DISFact.CutMeasurement.pdf_wilson_crossing | CutMeasurement.lean:106 | A PDF eikonal slot reaches an observed Wilson crossing
 R.15c.1.h89 | DISFact.Chain.PTerm | ElimPoly.lean:24 | A flat term with a polynomial coefficient in `d`
 R.15c.1.h89 | DISFact.Chain.PTerm.eval | ElimPoly.lean:27 | Evaluation of a polynomial term at `d`
 R.15c.1.h90 | DISFact.Chain.cpairRevP | ElimPoly.lean:30 | [N.U3] with polynomial coefficients

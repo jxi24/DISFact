@@ -46,6 +46,7 @@ import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.EndpointBetaGen
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
+import DISFact.Graphs.CutMeasurement
 import DISFact.Graphs.GluonPDF
 import DISFact.Graphs.GluonPDFColor
 import DISFact.Graphs.GluonPDFExample
