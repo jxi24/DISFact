@@ -244,7 +244,7 @@ cancellation but is not needed.
 **What is open:** `ExactVertexLimit` ([X4.d10]), i.e. `E` has a limit at every `Q > 0` and `E − vtxLim` is a power of `1/Q`. Then `orderBound_vertex_of_exact` gives `OrderBound` for both orders.
 
 - Real cut: at fixed `k`, the mean over `(y, κ)` of a polynomial over the *first* power of the affine function `S² = k² − 2k·l`, analytic in `ε` near 0 with a dominated family, and
-  continuous at `s = K² → 0`. This is what is needed from `NonVacuityBall.lean`; not checked whether its present lemmas cover the limit `s → 0`.
+  continuous at `s = K² → 0`. Done: see "Real cut, run X-3" below.
 - Virtual cut: see "Virtual cut, run X-2" below. The transverse integral at finite `η` is done; the `l⁺` and `k` integrals and the limit are open.
 - Mirror: region terms and UV value are the same for both orders ([X3.e], [X3.f]). Only the exact values need a mirror (complex conjugation). I found mirror lemmas only for pre-integrands.
 
@@ -276,6 +276,39 @@ transverse integral for every polynomial numerator at every `0 < |ε| < 1/2`, as
 3. The change of variables `(l⁺, τ) → (x₁, x₂)` from the two regions to one simplex. On paper only.
 4. The integral over `(k⁺, k_T)` with a dominated bound. `κ → 0` at the edge of the support has not been studied.
 5. The connection to `evalD` (pattern: `struck_real_value`).
+
+**Real cut, run X-3** (`NonVacuityVertexReal*.lean`, IDs [P5.V.1.X7.*]). Done for `outerLeftG` on every labelling.
+
+*Final form* (`real_exact_value` [X7], witness, every `Q > 0`): for `ε ≠ 0` near 0
+
+`evalD … (outerLeftG) ε = couplingFactor μ ε 2 · ( −J(ε)/ε + A(ε) )`, with `J` and `A` analytic at 0 ([X7.9f]).
+
+Variables: `p = (k⁺, k_T)`, `X = k⁺ − x_N`, `y = l⁺/X`, `σ = s/(2X)`, `θ` = angle between the relative transverse momentum and `k_T`. Then `K⁻ = k_T²/(2X) + σ`, `k⁻ = K⁻ − q⁻`,
+`r = √s sin θ`, `w = √s cos θ`. The Jacobian removes the factor `1/X` ([X7.5i]). At `η = 0` the integrand is
+
+`(2X)^{−1−ε} (y(1−y))^{−ε} σ^{−1−ε} (sin θ)^{−2ε} · A(p, y, σ, θ)`, amplitude `A` = density × numerator / `S²` ([X7.d21]).
+
+- `J(ε) = N(ε) (q⁻)^{−ε} Θ(ε) R(ε)`, `Θ(ε) = ∫₀^π (sin θ)^{−2ε} dθ`, `R(ε) = ∫ d³p dy (2X)^{−1−ε} (y(1−y))^{−ε} A(p, y, 0)`. `N(ε)` is `genNorm` with the constant `virtC` of the virtual cut.
+- `A(ε)`: the same integral over `0 < σ < q⁻` with `A(σ) − A(0)` in place of `A(σ)`, times `N(ε)`.
+- Residue: `J(0) = N(0) π R(0)` ([X7.10], [X7.10c]). There `k⁻ = k_T²/(2X) − q⁻` and `−S² = yQ² + (1−y)|k²|` ([X7.10a]). The outer variables are `(k⁺, k_T)`, as in the virtual cut, where the
+  on-shell condition fixes the same `k⁻`; so the two residues can be compared at fixed `(k⁺, k_T, y)`. The two metric numerators are then equal, `(1−y)K⁻(x_N K⁻ − Xq⁻)` ([X7.10b]).
+
+*Why the subtraction converges:* `|S²| ≥ 2x_N|k⁻|`, and the density is quadratic in `k⁻` at `k⁻ = 0` ([X7.7a]; linear, as used for the ladder, is not enough). So `|A(σ) − A(0)| ≤ C√σ` uniformly in `p`, `y`, `θ`
+([X7.7]). For `η → 0`: `|s − iη|^{−1} ≤ s^{−1}`, integrable for `Re ε < 0` ([X7.8]).
+
+*Other lemmas:* traces ([X7.1a]) and pre-integrand ([X7.2]) with the numerators [X5.d1], [X5.d2] of the virtual cut; two-cut form on every labelling ([X7.3]); transverse integral and hard loop for any smooth kernel in
+`(c⁺, c⁻, X, K⁻, s)` ([X7.4a], [X7.5f]).
+
+*What is left for `vertexFirst`* ([X7.11], `vtxExact_tendsto_of_virtual`): if the virtual cut minus its UV pole is `couplingFactor · (J'(ε)/ε + V(ε))` with `J'`, `V` analytic and `J'(0) = J(0)`, then `vtxExact`
+tends to `(dJ'/dε)(0) − (dJ/dε)(0) + A(0) + V(0)`. Open: this form of the virtual cut, `J'(0) = J(0)`, and the bound in `1/Q`. Mirror cut `outerRightG`: open.
+
+*Numbers* (script, not committed; `x = 0.3`, `Q = 3`, `m = 1`, weights 1 and 0.1 of the photon modes):
+
+- The numerators [X7.d13] agree with explicit 4 × 4 traces at two random points at `ε = 0`, to 14 digits (`d = 4` only; no check of the `ε` terms of the trace).
+- `pole + rest` against the integral without subtraction at `η = 0`, on the same grid: 10.1700553 and 10.1700554 at `ε = −0.12`; 15.63369 and 15.63371 at `ε = −0.08`. This tests the split in `σ`, not the
+  absolute value: a coarser grid moves both by about 0.2 %.
+- At `η = 10^{−6}` the integral is still 15 % (`ε = −0.12`) and 27 % (`ε = −0.08`) below the limit: the approach is only like `η^{|ε|}`.
+- The residue was not compared numerically with that of the virtual cut.
 
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.

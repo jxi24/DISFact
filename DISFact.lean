@@ -345,6 +345,7 @@ import DISFact.Assembly.NonVacuityVertexRealHard
 import DISFact.Assembly.NonVacuityVertexRealKernel
 import DISFact.Assembly.NonVacuityVertexRealLim
 import DISFact.Assembly.NonVacuityVertexRealPre
+import DISFact.Assembly.NonVacuityVertexRealValue
 import DISFact.Assembly.NonVacuityVertexVirtForm
 import DISFact.Assembly.NonVacuityVertexVirtGraph
 import DISFact.Assembly.NonVacuityVertexVirtHard
