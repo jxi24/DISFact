@@ -2,42 +2,48 @@ import DISFact.Graphs.GluonPdfPre
 
 /-! # [G.38] The representative gluon tree and its transverse reduction under D1 -/
 
-namespace DISFact.GE
-variable {nf : ℕ}
-open GluonNet
+namespace DISFact.GE.GluonNet
 
-/-- **[G.38]** Target ends on the two operator propagators. -/
-private noncomputable def treeEnds (a b : Fin 4) : List (Piece 6) :=
-  [⟨1, [], [(2, .vec [(1, [.vec (Chain.basisSlot a)])])]⟩,
-   ⟨1, [], [(4, .vec [(1, [.vec (Chain.basisSlot b)])])]⟩]
+variable {nf : ℕ} {Γ : CutGraph nf}
 
-set_option maxRecDepth 4096 in
-/-- **[G.38]** One metric yields the scalar product of the target slots. -/
-private theorem treeMetric (H : HardSplit (pdfTree (.gluon : Parton nf))) (d c : ℂ)
-    (a b : Fin 4) :
-    contract? H d [2,4] [⟨c, [(2,4)], []⟩] (treeEnds a b) =
+/-- **[G.38]** A target vector on one half-edge. -/
+noncomputable def targetPiece {n : ℕ} (i : Fin n) (a : Fin 4) : Piece n :=
+  ⟨1, [], [(i, .vec [(1, [.vec (Chain.basisSlot a)])])]⟩
+
+/-- **[G.38]** Single metric link in either enumeration of two target legs. -/
+theorem metric_pair (H : HardSplit Γ) (d c : ℂ) (i j : Fin Γ.g.nH) (h : i ≠ j)
+    (a b : Fin 4) (rev : Bool) :
+    contract? H d (if rev then [j,i] else [i,j]) [⟨c, [(i,j)], []⟩]
+      (if rev then [targetPiece j b, targetPiece i a] else [targetPiece i a, targetPiece j b]) =
       some ⟨c * DiracModel4.g (Chain.basisSlot a) (Chain.basisSlot b), fun _ => none⟩ := by
-  change some (⟨(c * (1 * (1 * 1))) * (0 + 1 * 1 *
-    DiracModel4.g (Chain.basisSlot a) (Chain.basisSlot b)), fun _ => none⟩ :
-    GluonNetResult (pdfTree (.gluon : Parton nf))) = _
-  simp
+  have sc (a b : Fin 4) : scalar? H.lsq [(1, [.vec (Chain.basisSlot a)])]
+      [(1, [.vec (Chain.basisSlot b)])] =
+        some (DiracModel4.g (Chain.basisSlot a) (Chain.basisSlot b)) := by
+    change some (0 + 1 * 1 * DiracModel4.g (Chain.basisSlot a) (Chain.basisSlot b)) = _
+    simp
+  cases rev <;>
+    simp [contract?, targetPiece, covers, ports, components, List.eraseDups_cons,
+      List.count_cons, h, Ne.symm h, guard, List.foldlM_cons, consume?, sc]
+  simp [DiracModel4.g, mul_comm]
 
-set_option maxRecDepth 4096 in
-/-- **[G.38]** A linear pair produces two independent scalar paths. -/
-private theorem treeLinear (H : HardSplit (pdfTree (.gluon : Parton nf))) (d c : ℂ)
-    (a b : Fin 4) (u v : GluonNetLine) (x y : ℂ)
+/-- **[G.38]** Two scalar paths, independent of the enumeration of the target legs. -/
+theorem linear_pair (H : HardSplit Γ) (d c : ℂ) (i j : Fin Γ.g.nH) (h : i ≠ j)
+    (a b : Fin 4) (rev : Bool) (u v : GluonNetLine) (x y : ℂ)
     (hu : scalar? H.lsq u [(1, [.vec (Chain.basisSlot a)])] = some x)
     (hv : scalar? H.lsq v [(1, [.vec (Chain.basisSlot b)])] = some y) :
-    contract? H d [2,4] [⟨c, [], [(2,.vec u), (4,.vec v)]⟩] (treeEnds a b) =
+    contract? H d (if rev then [j,i] else [i,j]) [⟨c, [], [(i,.vec u), (j,.vec v)]⟩]
+      (if rev then [targetPiece j b, targetPiece i a] else [targetPiece i a, targetPiece j b]) =
       some ⟨c * x * y, fun _ => none⟩ := by
-  let G := pdfTree (.gluon : Parton nf)
-  let init : GluonNetResult G := ⟨c * (1 * (1 * 1)), fun _ => none⟩
-  change ((consume? H.lsq d 2 init
-    [(2,.vec u), (2,.vec [(1, [.vec (Chain.basisSlot a)])])]).bind fun p =>
-    (consume? H.lsq d 4 p
-    [(4,.vec v), (4,.vec [(1, [.vec (Chain.basisSlot b)])])]).bind fun q => some q) = _
-  simp [consume?, hu, hv, init]
-  rfl
+  cases rev <;>
+    simp [contract?, targetPiece, covers, ports, components, List.eraseDups_cons,
+      List.count_cons, h, Ne.symm h, guard, List.foldlM_cons, consume?, hu, hv, mul_right_comm]
+
+
+end DISFact.GE.GluonNet
+
+namespace DISFact.GE
+open GluonNet
+variable {nf : ℕ} {Γ : CutGraph nf}
 
 /-- **[G.38]** A target basis slot reads the Cartesian component. -/
 noncomputable def treeSlot (q : LC) (a : Fin 4) : ℂ :=
@@ -65,16 +71,49 @@ noncomputable def treeSpin (K : ℂ) (p q : LC) (w : ℂ) (a b : Fin 4) : ℂ :=
   K * n a * m b + K * m a * n b + treeSlot q a * n b + n a * treeSlot p b +
     w * n a * n b
 
-/-- **[G.38]** There is no quark line in the gluon tree. -/
-private theorem treeNoQuark (t : Term (pdfTree (.gluon : Parton nf)))
-    (H : HardSplit (pdfTree (.gluon : Parton nf))) (η : ℝ) (d : ℂ)
-    (σ : Assign (pdfTree (.gluon : Parton nf))) (net : GluonNetResult (pdfTree (.gluon : Parton nf))) :
-    gluonPdfFermions t H η d σ net = 1 := by
-  change (1 : ℂ) * 1 = 1
-  simp
+set_option maxHeartbeats 600000 in
+/-- **[G.38]** Evaluate the operator on a pair of target legs independently
+of the relative order of their half-edge numbers. -/
+theorem lorentzNetD_pair_value (t : Term Γ) (H : HardSplit Γ) (η K : ℝ) (d : ℂ)
+    (splitH : H.extra = true ∨ ∀ j, H.dir j = 0) (σ : Assign Γ)
+    (i j : Fin Γ.g.nH) (hne : i ≠ j) (a b : Fin 4) (rev : Bool)
+    (inner : innerGluonReps (Γ := Γ) = [])
+    (hv : (List.finRange Γ.g.nV).filter (fun v => Γ.g.kind v == .ggg) = [])
+    (hq : (List.finRange Γ.g.nH).filter (fun h =>
+      match Γ.g.field h with | .quark _ => true | _ => false) = [])
+    (hh : (List.finRange Γ.g.nH).filter (fun h =>
+      Γ.g.field h == .gluon && !(Γ.g.kind (Γ.g.vtx h) == .target)) =
+        if rev then [j,i] else [i,j])
+    (hf : (if rev then [j,i] else [i,j]).flatMap (fixedVertex Γ) = [])
+    (he : (if rev then [j,i] else [i,j]).flatMap
+      (targetEnd Γ fun h => spin4 (Γ.g.field h) (σ h).1) =
+        if rev then [targetPiece j b, targetPiece i a] else [targetPiece i a, targetPiece j b]) :
+    lorentzNetD t H η d σ K i j =
+      some (treeSpin K ⟨0,0,(lcNeg (t.propMom i H.loops)).perp⟩
+        ⟨0,0,(t.propMom j H.loops).perp⟩
+        (gluonOpDot (lcNeg (t.propMom i H.loops)) (t.propMom j H.loops)
+          (ltCoeff t H.dir i) (ltCoeff t H.dir j) H.lsq / K) a b) := by
+  have h : (H.extra || (List.finRange Γ.g.loops).all fun k => H.dir k == 0) = true := by
+    rcases splitH with h | h <;> simp [h]
+  have noQ (net : GluonNetResult Γ) : gluonPdfFermions t H η d σ net = 1 := by
+    unfold gluonPdfFermions
+    erw [hq]
+    simp
+  unfold lorentzNetD gluonNetChoices?
+  simp only [h, inner, hv, hh, hf, he]
+  simp only [guard, ↓reduceIte, pure_bind, bind_pure_comp, Option.map_eq_map]
+  simp only [List.mapM_nil, gluonOpTerms, gluonOpExpansion,
+    gluonOpTransverse, List.mapM_cons, GluonNet.pair?, Option.pure_def, Option.bind_eq_bind,
+    Option.bind_some, List.sections, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+    List.map_cons, List.map_nil, List.cons_append, List.nil_append]
+  rw [metric_pair H d _ i j hne a b rev,
+    linear_pair H d _ i j hne a b rev _ _ _ _ (treeScalarOne _ wilsonDir _) (treeScalarOne _ ⟨1,0,0⟩ _),
+    linear_pair H d _ i j hne a b rev _ _ _ _ (treeScalarOne _ ⟨1,0,0⟩ _) (treeScalarOne _ wilsonDir _),
+    linear_pair H d _ i j hne a b rev _ _ _ _ (treeScalar _ _ _ _) (treeScalarOne _ wilsonDir _),
+    linear_pair H d _ i j hne a b rev _ _ _ _ (treeScalarOne _ wilsonDir _) (treeScalar _ _ _ _),
+    linear_pair H d _ i j hne a b rev _ _ _ _ (treeScalarOne _ wilsonDir _) (treeScalarOne _ wilsonDir _)]
+  simp [noQ, treeSpin, add_assoc]
 
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 300000 in
 /-- **[G.38]** Evaluate the six contractions on arbitrary target slots. -/
 theorem lorentzNetD_tree_value (t : Term (pdfTree (.gluon : Parton nf)))
     (H : HardSplit (pdfTree (.gluon : Parton nf))) (η K : ℝ) (d : ℂ)
@@ -85,37 +124,8 @@ theorem lorentzNetD_tree_value (t : Term (pdfTree (.gluon : Parton nf)))
         ⟨0,0,(t.propMom 4 H.loops).perp⟩
         (gluonOpDot (lcNeg (t.propMom 2 H.loops)) (t.propMom 4 H.loops)
           (ltCoeff t H.dir 2) (ltCoeff t H.dir 4) H.lsq / K) (σ 0).1 (σ 1).1) := by
-  have h : (H.extra || (List.finRange (pdfTree (.gluon : Parton nf)).g.loops).all
-      fun i => H.dir i == 0) = true := by
-    rcases splitH with h | h <;> simp [h]
-  unfold lorentzNetD gluonNetChoices?
-  rw [h]
-  simp only [guard, ↓reduceIte, pure_bind, bind_pure_comp, Option.map_eq_map]
-  have inner : innerGluonReps (Γ := pdfTree (.gluon : Parton nf)) = [] := rfl
-  rw [inner]
-  let G := pdfTree (.gluon : Parton nf)
-  have hv : (List.finRange G.g.nV).filter (fun v => G.g.kind v == .ggg) = [] := rfl
-  have hh : (List.finRange G.g.nH).filter (fun i =>
-      G.g.field i == .gluon && !(G.g.kind (G.g.vtx i) == .target)) = [2,4] := rfl
-  rw [hv, hh]
-  simp only [List.mapM_nil, gluonOpTerms, gluonOpExpansion,
-    gluonOpTransverse, List.mapM_cons, GluonNet.pair?, Option.pure_def, Option.bind_eq_bind,
-    Option.bind_some, List.sections, List.flatMap_cons, List.flatMap_nil, List.append_nil,
-    List.map_cons, List.map_nil, List.cons_append, List.nil_append]
-  have f2 : fixedVertex G 2 = [] := rfl
-  have f4 : fixedVertex G 4 = [] := rfl
-  have ends (μ : Fin G.g.nH → Fin 4) :
-      targetEnd G μ 2 ++ targetEnd G μ 4 = treeEnds (μ 0) (μ 1) := rfl
-  dsimp [G] at f2 f4 ends
-  simp only [f2, f4, ends, List.nil_append]
-  rw [treeMetric H d _ _ _,
-    treeLinear H d _ _ _ _ _ _ _ (treeScalarOne _ wilsonDir _) (treeScalarOne _ ⟨1,0,0⟩ _),
-    treeLinear H d _ _ _ _ _ _ _ (treeScalarOne _ ⟨1,0,0⟩ _) (treeScalarOne _ wilsonDir _),
-    treeLinear H d _ _ _ _ _ _ _ (treeScalar _ _ _ _) (treeScalarOne _ wilsonDir _),
-    treeLinear H d _ _ _ _ _ _ _ (treeScalarOne _ wilsonDir _) (treeScalar _ _ _ _),
-    treeLinear H d _ _ _ _ _ _ _ (treeScalarOne _ wilsonDir _) (treeScalarOne _ wilsonDir _)]
-  simp [treeNoQuark, treeSpin, add_assoc]
-  rfl
+  exact lorentzNetD_pair_value t H η K d splitH σ 2 4 (by change (2 : Fin 6) ≠ 4; decide)
+    (σ 0).1 (σ 1).1 false rfl rfl rfl rfl rfl rfl
 
 /-- **[G2.g1]** D1 on each covariant target slot eliminates all five
 longitudinal terms and the time and longitudinal parts of the metric. -/
