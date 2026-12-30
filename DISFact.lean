@@ -348,8 +348,10 @@ import DISFact.Assembly.NonVacuityVertexBoundRot
 import DISFact.Assembly.NonVacuityVertexBoundMet
 import DISFact.Assembly.NonVacuityVertexBoundReal
 import DISFact.Assembly.NonVacuityVertexBoundRealAmp
+import DISFact.Assembly.NonVacuityVertexBoundRealBulk
 import DISFact.Assembly.NonVacuityVertexBoundRealEnd
 import DISFact.Assembly.NonVacuityVertexBoundRealGrow
+import DISFact.Assembly.NonVacuityVertexBoundRealLim
 import DISFact.Assembly.NonVacuityVertexBoundRealReg
 import DISFact.Assembly.NonVacuityVertexBoundVar
 import DISFact.Assembly.NonVacuityVertexVirtEta
