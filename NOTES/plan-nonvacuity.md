@@ -326,7 +326,7 @@ Variables: `p = (k⁺, k_T)`, `X = k⁺ − x_N`, `y = l⁺/X`, `σ = s/(2X)`, `
 *Other lemmas:* traces ([X7.1a]) and pre-integrand ([X7.2]) with the numerators [X5.d1], [X5.d2] of the virtual cut; two-cut form on every labelling ([X7.3]); transverse integral and hard loop for any smooth kernel in
 `(c⁺, c⁻, X, K⁻, s)` ([X7.4a], [X7.5f]).
 
-*What is left for `vertexFirst`* ([X7.11], `vtxExact_tendsto_of_virtual`): if the virtual cut minus its UV pole is `couplingFactor · (J'(ε)/ε + V(ε))` with `J'`, `V` analytic and `J'(0) = J(0)`, then `vtxExact`
+*What is left for `vertexFirst`* (status before run X-5; [X7.11], `vtxExact_tendsto_of_virtual`): if the virtual cut minus its UV pole is `couplingFactor · (J'(ε)/ε + V(ε))` with `J'`, `V` analytic and `J'(0) = J(0)`, then `vtxExact`
 tends to `(dJ'/dε)(0) − (dJ/dε)(0) + A(0) + V(0)`. Open: this form of the virtual cut, `J'(0) = J(0)`, and the bound in `1/Q`. Mirror cut `outerRightG`: open.
 
 *Numbers* (script, not committed; `x = 0.3`, `Q = 3`, `m = 1`, weights 1 and 0.1 of the photon modes):
@@ -336,6 +336,59 @@ tends to `(dJ'/dε)(0) − (dJ/dε)(0) + A(0) + V(0)`. Open: this form of the vi
   absolute value: a coarser grid moves both by about 0.2 %.
 - At `η = 10^{−6}` the integral is still 15 % (`ε = −0.12`) and 27 % (`ε = −0.08`) below the limit: the approach is only like `η^{|ε|}`.
 - The residue was not compared numerically with that of the virtual cut.
+
+**Limit and bound, run X-5** (first order; `NonVacuityVertexLimit.lean`, `NonVacuityVertexBound*.lean`, IDs [P5.V.1.X9.*]).
+
+*Limit (proved).* `genNorm·π = virtNrm` at `ε = 0` ([X9.3]) and the integrand of the real residue is `−virtJet` at each `(k⁺, k_T, y)` ([X9.1]). So `jetRes = −realJet(0)` ([X9.4]) and the jet poles cancel.
+`vtxExact → E(Q) = vtxE = Φ'(0) + Ψ(0)` at every `Q > 0` on every labelling ([X9.10]). `Φ` (`vtxPhi`) is the coefficient of `1/ε` of both cuts and the UV value, `Φ(0) = 0` ([X9.8]); `Ψ` (`vtxPsi`) is the rest.
+
+*Numbers* (script, literal copy of the Lean definitions `famJ, famR, famH, famU, realRes, realRest, vtxNum, vtxPdf, …`, not committed; `m = μ = 1`; everything over `ladN(0)·regCoef`):
+
+| `x` | `Q` | `E` (F1) | `vtxLim` | `E − vtxLim` F1 | F2 |
+|---:|---:|---:|---:|---:|---:|
+| 0.3 | 1 | −0.1375 | −1.0340 | 9.0e-1 | 8.9e-1 |
+| 0.3 | 10 | −3.1562 | −3.1854 | 2.92e-2 | 4.11e-2 |
+| 0.3 | 30 | −4.2075 | −4.2119 | 4.3e-3 | 6.1e-3 |
+| 0.3 | 100 | −5.3363 | −5.3368 | 5.0e-4 | 7.0e-4 |
+| 0.3 | 1000 | −7.48817 | −7.48817 | 7.4e-6 | 1.0e-5 |
+| 0.6 | 1 | −0.0400 | −0.1061 | 6.6e-2 | 8.0e-2 |
+| 0.6 | 10 | −1.7428 | −1.7542 | 1.13e-2 | 3.63e-2 |
+| 0.6 | 100 | −3.4020 | −3.4022 | 2.3e-4 | 7.2e-4 |
+| 0.6 | 1000 | −5.05026 | −5.05027 | 8.1e-6 | 1.5e-5 |
+
+It falls about like `Q^{−2}` with logs. `Φ(0)` is below `1e−9` in all runs. The last digits at `Q = 1000` are close to the quadrature error. (The rows `x = 0.3`, `Q = 1` use a coarser grid.)
+
+*Bound without finite parts (proved).* Expanding `E` and `vtxC` to order `ε⁰` would need dilogarithms on both sides. It is not needed. Let `f_Q(ε)` be exact cuts minus region terms (`vtxRemF`), holomorphic on a ball that
+does not depend on `Q` ([X9.15]), with `f_Q(0) = E − vtxLim` ([X9.16]). Suppose `|f_Q| ≤ C_δ Q^M` for `δ ≤ |ε| ≤ r`, any `M`, and `|f_Q| ≤ C_δ Q^{−p}` on `Re ε = −δ` for every small `δ > 0`, with `p` independent of `δ`.
+The maximum principle on the half disc `Re ε > −δ`, `|ε + δ| < r`, with the barrier `exp(−ln Q · (2br w − b w²))`, `w = ε + δ`, `b r² = M + p`, gives `|f_Q(0)| ≤ C Q^{−p + 2(M+p)δ/r}` ([X9.h2]). A small fixed `δ` gives `Q^{−p/2}` ([X9.11]).
+Both conditions together are `EpsSmall` ([X9.d9]). The three parts can be treated separately ([X9.17]): `vtxDR` (real), `vtxDV` (virtual), `vtxDB` (Born). `vtxDB = O(Q^{−2})` is proved ([X9.18]).
+So **`EpsSmall vtxDR` and `EpsSmall vtxDV` are all that is left** ([X9.20], `orderBound_first_of_epsSmall`).
+
+*Check that each cut alone is small* (same script, `x = 0.3`, over `ladN(ε)·regCoef`):
+
+| `ε` | `Q` | real F1 | real F2 | virtual F1 | virtual F2 |
+|---:|---:|---:|---:|---:|---:|
+| −0.1 | 100 | 8.0e-3 | 5.1e-3 | −7.1e-3 | −3.7e-3 |
+| −0.1 | 1000 | 9.1e-5 | 3.1e-5 | −9.0e-5 | −2.2e-5 |
+| −0.05 | 100 | 1.2e-2 | 7.6e-3 | −1.2e-2 | −6.2e-3 |
+| −0.05 | 1000 | 1.0e-4 | 1.5e-5 | −1.2e-4 | −2.9e-5 |
+
+Single terms are 80 to 260. The fall is about `Q^{−2}` at both `ε`. Only real `ε < 0` was tried; no `ε` off the real axis and no check of the growth for `Re ε > 0`.
+
+*Real cut at `Re ε = −δ`.* The danger is the region `K⁺ ~ k_T²/Q²` (`s ~ k_T²`): there `(y, θ)` integrands do not simplify, and a crude bound gives only `Q^{−2δ}`, so `p` would depend on `δ`. Remedy: `(y, θ)` are coordinates on the sphere of
+directions of the gluon, the weight is rotation invariant ([X9.22]), and `S²` is linear on the sphere, so only one angle is left ([X9.24]). For the metric mode (proved, [X9.27]), with `K = K⁺`, `M = K⁻`, `t = 1 − 2y`:
+`S² = ρt − c₀`, `(k−l)⁻ → M/2 + λt`, `c₀ = 2xq + Kq − xM`, `ρ² = (xM − qK)² + Q²s`, `c₀² − ρ² = −k² Q²` ([X9.h13]). These are smooth at `s → 0`; nothing depends on `s/k_T²` any more. Next steps:
+
+1. For `Re ε < 0` write pole + rest as one integral over `(p, σ, y, θ)` without subtraction, apply [X9.27] at fixed `(p, σ)`.
+2. Variables `(k⁻, k_T, s)` instead of `(k⁺, k_T, σ)`: `K = (s + k_T²)/(2(q + k⁻))`. Then `s^{−1−ε} ds` and smooth functions of `s/Q²` and `K`. The shift of `k⁺` by `k_T²/Q²` is an argument shift in smooth functions, `O(Q^{−2})`.
+3. `y`-integral: `−S² = 2ρ(y + (c₀−ρ)/(2ρ))`, `(c₀−ρ) ≈ wV(x, x/p)`, `2ρ ≈ 2pq`. The part with `y` in the numerator gives `vtxT`, the endpoint `y → 0` gives `vtxUR`. Error `(wV/Q²)^{1−δ}`.
+4. The momenta mode has the coefficient `O(Q^{−2})` ([S5.c3]); a bound of its integral by `Q^{2−p}` is enough.
+
+*Virtual cut at `Re ε = −δ`:* bring the two regions to the simplex `(x₁, x₂)` first (table of run X-2), since `x₁ ~ k_T²/Q²` in the first region has the same problem. Then `Δ = x₁(x₂Q² + x₀κ)`; terms with a power of `x₂` give `vtxV`, the
+endpoint `x₂ → 0` gives `vtxUV`.
+
+*Growth for `δ ≤ |ε| ≤ r`:* any power of `Q`. The constants of `famJ_bound` etc. and `polA_bound` depend on `q⁻` through compactness (`exists_numBound`, `genBox_bound`). They must be made polynomial in `q⁻`, or the reduced forms of steps 1 to 3
+be continued to `Re ε > 0`.
 
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
