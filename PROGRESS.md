@@ -2901,6 +2901,58 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.S1.e9 | `DISFact.NonVac.radialDimReg_integral_zero` | `DISFact/Assembly/NonVacuityStruckValue.lean` | theorem | proved |  |
 | P5.V.1.S1.e10 | `DISFact.NonVac.ExactForm.breakpoints_eq` | `DISFact/Assembly/NonVacuityStruckValue.lean` | theorem | proved |  |
 | P5.V.1.S1.e11 | `DISFact.NonVac.ExactForm.hardValueOne_eq` | `DISFact/Assembly/NonVacuityStruckValue.lean` | theorem | proved | The value of the hard loop |
+| P5.V.1.X9.h1 | `DISFact.NonVac.barrier_re` | `DISFact/Assembly/NonVacuityVertexBound.lean` | theorem | proved |  |
+| P5.V.1.X9.h2 | `DISFact.NonVac.half_disc_bound` | `DISFact/Assembly/NonVacuityVertexBound.lean` | theorem | proved | Maximum principle on a half disc |
+| P5.V.1.X9.11 | `DISFact.NonVac.zero_bound_of_lines` | `DISFact/Assembly/NonVacuityVertexBound.lean` | theorem | proved | A bound at `ε = 0` from bounds at `ε ≠ 0` |
+| P5.V.1.X9.h7 | `DISFact.NonVac.vtxRes_born` | `DISFact/Assembly/NonVacuityVertexBoundBorn.lean` | theorem | proved |  |
+| P5.V.1.X9.18 | `DISFact.NonVac.vtxDB_bound` | `DISFact/Assembly/NonVacuityVertexBoundBorn.lean` | theorem | proved | The Born graph |
+| P5.V.1.X9.19 | `DISFact.NonVac.epsSmall_vtxDB` | `DISFact/Assembly/NonVacuityVertexBoundBorn.lean` | theorem | proved |  |
+| P5.V.1.X9.20 | `DISFact.NonVac.orderBound_first_of_epsSmall` | `DISFact/Assembly/NonVacuityVertexBoundBorn.lean` | theorem | proved | What is left for the first vertex order |
+| P5.V.1.X9.d16 | `DISFact.NonVac.metC` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | def | def |  |
+| P5.V.1.X9.d17 | `DISFact.NonVac.metR` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | def | def |  |
+| P5.V.1.X9.d18 | `DISFact.NonVac.metL` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | def | def |  |
+| P5.V.1.X9.d19 | `DISFact.NonVac.metG` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | def | def |  |
+| P5.V.1.X9.h13 | `DISFact.NonVac.vmet_kin` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | theorem | proved | Kinematics |
+| P5.V.1.X9.h14 | `DISFact.NonVac.vmet_neg` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | theorem | proved |  |
+| P5.V.1.X9.25 | `DISFact.NonVac.vmet_point` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | theorem | proved | The kinematic point in the rotated directions |
+| P5.V.1.X9.26 | `DISFact.NonVac.vmet_num` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | theorem | proved |  |
+| P5.V.1.X9.27 | `DISFact.NonVac.vmet_angle` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | theorem | proved | The metric mode of the real cut with one angle |
+| P5.V.1.X9.28 | `DISFact.NonVac.real_unsub` | `DISFact/Assembly/NonVacuityVertexBoundReal.lean` | theorem | proved |  |
+| P5.V.1.X9.h15 | `DISFact.NonVac.integral_swap3` | `DISFact/Assembly/NonVacuityVertexBoundReal.lean` | theorem | proved |  |
+| P5.V.1.X9.h17 | `DISFact.NonVac.real_metric_pt` | `DISFact/Assembly/NonVacuityVertexBoundReal.lean` | theorem | proved |  |
+| P5.V.1.X9.29 | `DISFact.NonVac.real_metric` | `DISFact/Assembly/NonVacuityVertexBoundReal.lean` | theorem | proved | The metric mode of the real cut at `Re ε < 0` with one angle |
+| P5.V.1.X9.d9 | `DISFact.NonVac.EpsSmall` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | def | def | Small at `ε ≠ 0` |
+| P5.V.1.X9.h3 | `DISFact.NonVac.EpsSmall.sub` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
+| P5.V.1.X9.h4 | `DISFact.NonVac.EpsSmall.mul` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
+| P5.V.1.X9.12 | `DISFact.NonVac.EpsSmall.at_zero` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
+| P5.V.1.X9.h5 | `DISFact.NonVac.dominated_differentiableAt` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
+| P5.V.1.X9.h6 | `DISFact.NonVac.vtxW_differentiableAt` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
+| P5.V.1.X9.d10 | `DISFact.NonVac.vtxRegF` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | def | def |  |
+| P5.V.1.X9.13 | `DISFact.NonVac.vtxRegF_facts` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
+| P5.V.1.X9.d11 | `DISFact.NonVac.vtxDR` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | def | def |  |
+| P5.V.1.X9.d12 | `DISFact.NonVac.vtxDV` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | def | def |  |
+| P5.V.1.X9.d13 | `DISFact.NonVac.vtxDB` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | def | def |  |
+| P5.V.1.X9.d14 | `DISFact.NonVac.vtxRemF` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | def | def |  |
+| P5.V.1.X9.14 | `DISFact.NonVac.vtxRemF_eq` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
+| P5.V.1.X9.15 | `DISFact.NonVac.vtxRemF_holo` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
+| P5.V.1.X9.16 | `DISFact.NonVac.vtxRemF_zero` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
+| P5.V.1.X9.17 | `DISFact.NonVac.exactVertexLimit_first` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved | The first vertex order from bounds at `ε ≠ 0` |
+| P5.V.1.X9.d15 | `DISFact.NonVac.discW` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | def | def |  |
+| P5.V.1.X9.h8 | `DISFact.NonVac.integral_theta_disc` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | theorem | proved |  |
+| P5.V.1.X9.21 | `DISFact.NonVac.integral_disc` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | theorem | proved | The integral over `(y, θ)` as an integral over the unit disc |
+| P5.V.1.X9.h9 | `DISFact.NonVac.discW_rot` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | theorem | proved |  |
+| P5.V.1.X9.h10 | `DISFact.NonVac.integral_rot` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | theorem | proved |  |
+| P5.V.1.X9.22 | `DISFact.NonVac.disc_rot` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | theorem | proved | Rotation invariance of the phase space |
+| P5.V.1.X9.23 | `DISFact.NonVac.disc_odd` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | theorem | proved |  |
+| P5.V.1.X9.h11 | `DISFact.NonVac.integrable_discW` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | theorem | proved |  |
+| P5.V.1.X9.h12 | `DISFact.NonVac.integrable_discW_mul` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | theorem | proved |  |
+| P5.V.1.X9.24 | `DISFact.NonVac.integral_one_angle` | `DISFact/Assembly/NonVacuityVertexBoundRot.lean` | theorem | proved | One angle is enough |
+| P5.V.1.X9.d20 | `DISFact.NonVac.metS` | `DISFact/Assembly/NonVacuityVertexBoundVar.lean` | def | def |  |
+| P5.V.1.X9.d21 | `DISFact.NonVac.metY` | `DISFact/Assembly/NonVacuityVertexBoundVar.lean` | def | def |  |
+| P5.V.1.X9.d22 | `DISFact.NonVac.metI` | `DISFact/Assembly/NonVacuityVertexBoundVar.lean` | def | def |  |
+| P5.V.1.X9.h16 | `DISFact.NonVac.integrable_partial` | `DISFact/Assembly/NonVacuityVertexBoundVar.lean` | theorem | proved |  |
+| P5.V.1.X9.h18 | `DISFact.NonVac.metI_eq` | `DISFact/Assembly/NonVacuityVertexBoundVar.lean` | theorem | proved |  |
+| P5.V.1.X9.30 | `DISFact.NonVac.real_metric_var` | `DISFact/Assembly/NonVacuityVertexBoundVar.lean` | theorem | proved | The metric mode of the real cut at `Re ε < 0` in the variables `z = (k⁻, k_T)` and `K⁺` |
 | P5.V.1.X2.t1 | `DISFact.NonVac.firstPair` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
 | P5.V.1.X2.t2 | `DISFact.NonVac.secondPair` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
 | P5.V.1.X2.t3 | `DISFact.NonVac.tabSide` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
@@ -2916,6 +2968,126 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.X2.c5 | `DISFact.NonVac.target_left` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved |  |
 | P5.V.1.X2.c | `DISFact.NonVac.first_cut_sum` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | The cut sum of a graph with the order `vertexFirst` |
 | P5.V.1.X2.d | `DISFact.NonVac.second_cut_sum` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | theorem | proved | The cut sum of a graph with the order `vertexSecond` |
+| P5.V.1.X9.1 | `DISFact.NonVac.jet_point` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved | The jet pole at fixed `(k⁺, k_T, y)` |
+| P5.V.1.X9.2 | `DISFact.NonVac.realRes_eq_jet` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved |  |
+| P5.V.1.X9.3 | `DISFact.NonVac.genNorm_virtNrm` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved |  |
+| P5.V.1.X9.4 | `DISFact.NonVac.jetRes_eq` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved | The two jet poles cancel |
+| P5.V.1.X9.d1 | `DISFact.NonVac.virtUJ` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | def | def |  |
+| P5.V.1.X9.d2 | `DISFact.NonVac.virtRH` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | def | def |  |
+| P5.V.1.X9.5 | `DISFact.NonVac.virtPol_eq` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved |  |
+| P5.V.1.X9.d3 | `DISFact.NonVac.vtxW` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | def | def |  |
+| P5.V.1.X9.d4 | `DISFact.NonVac.vtxLin` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | def | def |  |
+| P5.V.1.X9.d5 | `DISFact.NonVac.vtxPhi` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | def | def | The coefficient of `1/ε` in both cuts and the UV value, |
+| P5.V.1.X9.d6 | `DISFact.NonVac.vtxPsi` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | def | def | The part of both cuts without a pole, |
+| P5.V.1.X9.d7 | `DISFact.NonVac.vtxFun` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | def | def | Both exact cuts minus the UV value as one function, |
+| P5.V.1.X9.d8 | `DISFact.NonVac.vtxE` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | def | def | The limit `E(Q)` |
+| P5.V.1.X9.6 | `DISFact.NonVac.analyticAt_vtxLin` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved |  |
+| P5.V.1.X9.7 | `DISFact.NonVac.analyticAt_vtxPhi` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved |  |
+| P5.V.1.X9.8 | `DISFact.NonVac.vtxPhi_zero` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved | All poles cancel |
+| P5.V.1.X9.9 | `DISFact.NonVac.vtxExact_eq` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved | Both exact cuts of the first vertex order minus the UV value of the exact Born graph, |
+| P5.V.1.X9.10 | `DISFact.NonVac.vtxExact_tendsto` | `DISFact/Assembly/NonVacuityVertexLimit.lean` | theorem | proved | The limit of the exact cuts of the first vertex order |
+| P5.V.1.X8.9a | `DISFact.NonVac.wP_conj` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9a | `DISFact.NonVac.wI_conj` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9a | `DISFact.NonVac.conj_wF` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9a | `DISFact.NonVac.subF_conj` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9a | `DISFact.NonVac.subI_conj` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9b | `DISFact.NonVac.vtxW_conj` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9b | `DISFact.NonVac.ladN_conj` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9b | `DISFact.NonVac.conj_regCoef` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9c | `DISFact.NonVac.vtxReg_conj` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved | The region terms are real |
+| P5.V.1.X8.9d | `DISFact.NonVac.couplingFactor_conj_two` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9d | `DISFact.NonVac.poleFactor_conj` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9e | `DISFact.NonVac.conj_limit` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.9 | `DISFact.NonVac.conj_vtxLim` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved | The limit of the region terms is real |
+| P5.V.1.X8.10a | `DISFact.NonVac.conj_edge_density` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.10b | `DISFact.NonVac.conj_born_edge` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved |  |
+| P5.V.1.X8.10 | `DISFact.NonVac.vtxExact_mirror` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved | What is left of the second order [P5.V.1.X4.d9] |
+| P5.V.1.X8 | `DISFact.NonVac.exactVertexLimit_mirror` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved | The second vertex order follows from the first |
+| P5.V.1.X8.11 | `DISFact.NonVac.orderBound_vertex_of_first` | `DISFact/Assembly/NonVacuityVertexMirror.lean` | theorem | proved | Both orders from the first one |
+| P5.V.1.X8.2a | `DISFact.NonVac.pairSum` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | def | def |  |
+| P5.V.1.X8.2a | `DISFact.NonVac.pairSum_eq` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.2a | `DISFact.NonVac.pairSum_concat` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.2a | `DISFact.NonVac.pairSum_reverse` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.2a | `DISFact.NonVac.pairSum_map` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.2a | `DISFact.NonVac.pairSum_congr` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.2b | `DISFact.NonVac.profVal` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | def | def |  |
+| P5.V.1.X8.2b | `DISFact.NonVac.profVal_conj` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.2c | `DISFact.NonVac.LoopProfile` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | structure | def | A term with the profile `(B, Φ)` |
+| P5.V.1.X8.2d | `DISFact.NonVac.breakpoints_eq_of_mem` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.2e | `DISFact.NonVac.LoopProfile.hardValueOne_eq` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved | The hard loop |
+| P5.V.1.X8.2f | `DISFact.NonVac.LoopProfile.termEvalD_eq` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved | The value [GE.15] of a term with a profile |
+| P5.V.1.X8.2g | `DISFact.NonVac.couplingFactor_conj` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.2 | `DISFact.NonVac.termEvalD_conj_of_profile` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved | Conjugate profiles give conjugate values at conjugate `ε` |
+| P5.V.1.X8.3a | `DISFact.NonVac.cutInt` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | def | def |  |
+| P5.V.1.X8.3a | `DISFact.NonVac.cutProf` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | def | def |  |
+| P5.V.1.X8.3b | `DISFact.NonVac.splitDR_sign` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.3 | `DISFact.NonVac.CutForm.profile` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved | A two-cut term [P5.V.1.L5.d1] has the profile [P5.V.1.X8.3a] |
+| P5.V.1.X8.3c | `DISFact.NonVac.loopNorm_conj` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.3c | `DISFact.NonVac.transverseDim_conj` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.3d | `DISFact.NonVac.cutProf_conj` | `DISFact/Assembly/NonVacuityVertexMirrorEval.lean` | theorem | proved |  |
+| P5.V.1.X8.7a | `DISFact.NonVac.lowSum` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | def | def |  |
+| P5.V.1.X8.7a | `DISFact.NonVac.arcTerm` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | def | def |  |
+| P5.V.1.X8.7a | `DISFact.NonVac.sum_neg_threeRes` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7b | `DISFact.NonVac.minusValue_low` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7b | `DISFact.NonVac.lfPole_neg` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7c | `DISFact.NonVac.minusValue_low_conj` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved | The `l⁻` integral of the conjugate integrand |
+| P5.V.1.X8.7d | `DISFact.NonVac.VirtGen` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | structure | def |  |
+| P5.V.1.X8.7g | `DISFact.NonVac.virtK` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | def | def |  |
+| P5.V.1.X8.7g | `DISFact.NonVac.virtLeg` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | def | def |  |
+| P5.V.1.X8.7e | `DISFact.NonVac.VirtGen.cutJac_eq` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7e | `DISFact.NonVac.VirtGen.assemble` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7e | `DISFact.NonVac.VirtGen.gluon` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7e | `DISFact.NonVac.VirtGen.hardIntegrand_eq` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7f | `DISFact.NonVac.VirtGen.brk` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7g | `DISFact.NonVac.virtPre` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | def | def |  |
+| P5.V.1.X8.7g | `DISFact.NonVac.virtInt` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | def | def |  |
+| P5.V.1.X8.7g | `DISFact.NonVac.virtProf` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | def | def |  |
+| P5.V.1.X8.7h | `DISFact.NonVac.virtPre_eq` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7i | `DISFact.NonVac.virtX_good` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved |  |
+| P5.V.1.X8.7 | `DISFact.NonVac.VirtGen.profile` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved | A virtual cut has the profile [P5.V.1.X8.7g] |
+| P5.V.1.X8.7' | `DISFact.NonVac.VirtGen.profile_conj` | `DISFact/Assembly/NonVacuityVertexMirrorLoop.lean` | theorem | proved | The conjugate pre-integrand has the conjugate profile |
+| P5.V.1.X8.6c | `DISFact.NonVac.realPreR` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | def | def |  |
+| P5.V.1.X8.6c | `DISFact.NonVac.realPreR_eq` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved |  |
+| P5.V.1.X8.6a | `DISFact.NonVac.leg_real_right` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved |  |
+| P5.V.1.X8.6b | `DISFact.NonVac.preIntegrandD_real_right` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved |  |
+| P5.V.1.X8.6d | `DISFact.NonVac.real_pre_right` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved | The pre-integrand of the exact cut `outerRightG` |
+| P5.V.1.X8.6e | `DISFact.NonVac.cutForm_right` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved | The exact real vertex cut has the form [P5.V.1.L5.d1] |
+| P5.V.1.X8.6 | `DISFact.NonVac.exists_cutForm_right` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved | The exact real cut `outerRightG` on every labelling |
+| P5.V.1.X8.6g | `DISFact.NonVac.HasProfile` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | def | def |  |
+| P5.V.1.X8.6g | `DISFact.NonVac.HasProfile.evalD_conj` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved |  |
+| P5.V.1.X8.6h | `DISFact.NonVac.hasProfile_outerLeft` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved |  |
+| P5.V.1.X8.6h | `DISFact.NonVac.hasProfile_outerRight` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved |  |
+| P5.V.1.X8.6i | `DISFact.NonVac.coupling_outerLeft` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved |  |
+| P5.V.1.X8.6i | `DISFact.NonVac.coupling_outerRight` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved |  |
+| P5.V.1.X8.6f | `DISFact.NonVac.evalD_outerRight_eq` | `DISFact/Assembly/NonVacuityVertexMirrorReal.lean` | theorem | proved | The exact real cuts of the two orders are conjugate |
+| P5.V.1.X8.4a | `DISFact.NonVac.crossMatPR` | `DISFact/Assembly/NonVacuityVertexMirrorTrace.lean` | def | def |  |
+| P5.V.1.X8.4b | `DISFact.NonVac.trace_mirror_metric` | `DISFact/Assembly/NonVacuityVertexMirrorTrace.lean` | theorem | proved |  |
+| P5.V.1.X8.4c | `DISFact.NonVac.trace_mirror_momenta` | `DISFact/Assembly/NonVacuityVertexMirrorTrace.lean` | theorem | proved |  |
+| P5.V.1.X8.4d | `DISFact.NonVac.rawMat_mirror` | `DISFact/Assembly/NonVacuityVertexMirrorTrace.lean` | theorem | proved |  |
+| P5.V.1.X8.4 | `DISFact.NonVac.trace_real_right` | `DISFact/Assembly/NonVacuityVertexMirrorTrace.lean` | theorem | proved | The two traces of the exact real cut `outerRightG` |
+| P5.V.1.X8.5a | `DISFact.NonVac.virtMatR` | `DISFact/Assembly/NonVacuityVertexMirrorTrace.lean` | def | def |  |
+| P5.V.1.X8.5 | `DISFact.NonVac.trace_virt_right` | `DISFact/Assembly/NonVacuityVertexMirrorTrace.lean` | theorem | proved | The two traces of the exact virtual cut `vertexRG` |
+| P5.V.1.X8.5b | `DISFact.NonVac.virtNum_conj` | `DISFact/Assembly/NonVacuityVertexMirrorTrace.lean` | theorem | proved |  |
+| P5.V.1.X8.5b | `DISFact.NonVac.virtC_conj` | `DISFact/Assembly/NonVacuityVertexMirrorTrace.lean` | theorem | proved |  |
+| P5.V.1.X8.8a | `DISFact.NonVac.cutReps_vertexRG` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8a | `DISFact.NonVac.virt_lines_right` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8a | `DISFact.NonVac.tgtLoop_virt_right` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8a | `DISFact.NonVac.vertexRG_oneGluonChain` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8b | `DISFact.NonVac.leg_virt_right` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8c | `DISFact.NonVac.preIntegrandD_virt_right` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8d | `DISFact.NonVac.graph_outer_vertexR` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8d | `DISFact.NonVac.exists_loopRoute_vertexR` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved | Every routing [GE.7] of a labelling of `vertexRG` |
+| P5.V.1.X8.8e | `DISFact.NonVac.virt_all_left` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8e | `DISFact.NonVac.virt_all_right` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8c' | `DISFact.NonVac.virt_right_algebra` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8c' | `DISFact.NonVac.virt_pre_right` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved | The pre-integrand of `vertexRG` |
+| P5.V.1.X8.8f | `DISFact.NonVac.exists_virtGen_left` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved | The form [P5.V.1.X8.7d] of `vertexG` on every labelling |
+| P5.V.1.X8.8g | `DISFact.NonVac.exists_virtGen_right` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved | The form [P5.V.1.X8.7d] of `vertexRG` on every labelling |
+| P5.V.1.X8.8h | `DISFact.NonVac.hasProfile_vertex` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8h | `DISFact.NonVac.hasProfile_vertexR` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8i | `DISFact.NonVac.coupling_vertex` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8i | `DISFact.NonVac.coupling_vertexR` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved |  |
+| P5.V.1.X8.8 | `DISFact.NonVac.evalD_vertexR_eq` | `DISFact/Assembly/NonVacuityVertexMirrorVirt.lean` | theorem | proved | The exact virtual cuts of the two orders are conjugate |
 | P5.V.1.X4.d1 | `DISFact.NonVac.vtxB` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
 | P5.V.1.X4.d2 | `DISFact.NonVac.vtxNum` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
 | P5.V.1.X4.d3 | `DISFact.NonVac.vtxPdf` | `DISFact/Assembly/NonVacuityVertexPole.lean` | def | def |  |
@@ -10213,6 +10385,36 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.G3.h40 | `DISFact.DR.differentiable_bubG` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
 | P0.G3.h41 | `DISFact.DR.bubQ_le_ball` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
 | P0.G3.h42 | `DISFact.DR.bub_ir` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | The ball piece is holomorphic |
+| P5.V.1.X8.1a | `DISFact.DR.cj` | `DISFact/DimReg/SplitConj.lean` | def | def |  |
+| P5.V.1.X8.1a | `DISFact.DR.cj_cj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1b | `DISFact.DR.tendsto_conj_nhdsNE` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1c | `DISFact.DR.analyticAt_cj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1d | `DISFact.DR.meromorphicAt_cj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1e | `DISFact.DR.meromorphicNFAt_cj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1f | `DISFact.DR.tendsto_conj_codiscreteWithin` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1g | `DISFact.DR.conj_cpow_ofReal` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1g | `DISFact.DR.cjTerms` | `DISFact/DimReg/SplitConj.lean` | def | def |  |
+| P5.V.1.X8.1g | `DISFact.DR.powerSum_cj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1g | `DISFact.DR.powerSumIntegral_cj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1h | `DISFact.DR.IRExpansion.conj` | `DISFact/DimReg/SplitConj.lean` | def | def |  |
+| P5.V.1.X8.1h | `DISFact.DR.UVExpansion.conj` | `DISFact/DimReg/SplitConj.lean` | def | def |  |
+| P5.V.1.X8.1h | `DISFact.DR.RadialAdmissible.conj` | `DISFact/DimReg/SplitConj.lean` | def | def |  |
+| P5.V.1.X8.1i | `DISFact.DR.irPart_conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1i | `DISFact.DR.uvPart_conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1j | `DISFact.DR.radialDRAny_conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved | The radial continuation of the conjugate |
+| P5.V.1.X8.1k | `DISFact.DR.sphereArea_conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1k | `DISFact.DR.transverseDR_conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1l | `DISFact.DR.ContinuesPiece.conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1m | `DISFact.DR.StableRadius.conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1 | `DISFact.DR.splitDR_conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved | The split continuation [P0.d38] of the conjugate |
+| P5.V.1.X8.1n | `DISFact.DR.splitDR_congr_transverse` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1o | `DISFact.DR.splitDR_add_const` | `DISFact/DimReg/SplitConj.lean` | theorem | proved | A constant drops out |
+| P5.V.1.X8.1p | `DISFact.DR.EndpointData.conj` | `DISFact/DimReg/SplitConj.lean` | def | def |  |
+| P5.V.1.X8.1p | `DISFact.DR.endpointRegAny_conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved | The endpoint integral [P0.E2.d4] of the conjugate |
+| P5.V.1.X8.1q | `DISFact.DR.EndpointData.refl` | `DISFact/DimReg/SplitConj.lean` | def | def |  |
+| P5.V.1.X8.1q | `DISFact.DR.endpointRegAny_reflect` | `DISFact/DimReg/SplitConj.lean` | theorem | proved | The endpoint integral is invariant under `x ↦ L - x` |
+| P5.V.1.X8.1r | `DISFact.DR.IsLimCont.conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved |  |
+| P5.V.1.X8.1s | `DISFact.DR.limCont_conj` | `DISFact/DimReg/SplitConj.lean` | theorem | proved | The continued limit [P0.d41] of the conjugate |
 | P0.S1 | `DISFact.DR.eq_of_meromorphicNFOn_of_codiscrete` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Normal forms are determined off a discrete set |
 | P0.S2 | `DISFact.DR.toMeromorphicNFOn_congr` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
 | P0.S3 | `DISFact.DR.eventuallyEq_codiscrete_of_codiscreteWithin` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Identity theorem from an open set |
