@@ -12283,6 +12283,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
+| G.39 | `DISFact.WilsonOrientation.Ray` | `DISFact/Graphs/WilsonOrientation.lean` | inductive | def |  |
+| G.39 | `DISFact.WilsonOrientation.Path` | `DISFact/Graphs/WilsonOrientation.lean` | structure | def |  |
+| G.39 | `DISFact.WilsonOrientation.Path.backwards` | `DISFact/Graphs/WilsonOrientation.lean` | def | def |  |
+| G.39 | `DISFact.WilsonOrientation.Path.backwards_backwards` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| GE.E32d | `DISFact.WilsonOrientation.Emission` | `DISFact/Graphs/WilsonOrientation.lean` | structure | def |  |
+| GE.E32d | `DISFact.WilsonOrientation.plus` | `DISFact/Graphs/WilsonOrientation.lean` | def | def |  |
+| G.41 | `DISFact.WilsonOrientation.plus_sides` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| G.40 | `DISFact.WilsonOrientation.prop_left` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| N.W2 | `DISFact.WilsonOrientation.prop_conj` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| N.W1 | `DISFact.WilsonOrientation.vertex_sides` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| GE.E32d | `DISFact.WilsonOrientation.futureFactors` | `DISFact/Graphs/WilsonOrientation.lean` | def | def |  |
+| N.W2 | `DISFact.WilsonOrientation.dis` | `DISFact/Graphs/WilsonOrientation.lean` | def | def |  |
+| N.W2 | `DISFact.WilsonOrientation.dis_nil` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| N.W2 | `DISFact.WilsonOrientation.dis_one` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| N.W2 | `DISFact.WilsonOrientation.dis_two` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| GE.E9e | `DISFact.WilsonOrientation.swapped_pair` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
+| GE.E9e | `DISFact.WilsonOrientation.matrix_order` | `DISFact/Graphs/WilsonOrientation.lean` | theorem | proved |  |
 | P5.F | `DISFact.dis_factorization_feynmanGauge` | `DISFact/Main.lean` | theorem | sorry | Milestone: `dis_factorization` in Feynman gauge |
 | P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | proved | First milestone: one loop, Feynman gauge |
 | P5.V | `DISFact.oneLoop_hypotheses_nonvacuous` | `DISFact/Main.lean` | theorem | sorry | (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a nontrivial target |

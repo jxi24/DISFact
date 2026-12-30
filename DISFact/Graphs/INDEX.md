@@ -2485,3 +2485,20 @@ N.U15 | DISFact.Chain.cdr_pair_rules | Uncross.lean:784 | Composition with the n
 G.39 | DISFact.wilsonDir | WilsonLine.lean:21 | Wilson-line direction `n = (0, 1, 0_T)` (light-like, minus direction)
 G.40 | DISFact.eikonalDenom | WilsonLine.lean:25 | Eikonal denominator `n·k + iδ` with regulator `δ > 0` (the `+i0` prescription...
 G.41 | DISFact.dot_wilsonDir | WilsonLine.lean:28 | `n·k` for `n = wilsonDir` picks out the plus component
+G.39 | DISFact.WilsonOrientation.Ray | WilsonOrientation.lean:19 | Direction of the ray, independent of the side of the cut
+G.39 | DISFact.WilsonOrientation.Path | WilsonOrientation.lean:24 | Side and ordered data on a ray
+G.39 | DISFact.WilsonOrientation.Path.backwards | WilsonOrientation.lean:29 | Read the same data in the opposite order
+G.39 | DISFact.WilsonOrientation.Path.backwards_backwards | WilsonOrientation.lean:33 | Reading a word backwards twice preserves the side and every emission
+GE.E32d | DISFact.WilsonOrientation.Emission | WilsonOrientation.lean:38 | Both half-edge momenta of the gluon and the vector at the vertex
+GE.E32d | DISFact.WilsonOrientation.plus | WilsonOrientation.lean:46 | Select the half-edge as in `eikEmissions`, then project on the DIS ray
+G.41 | DISFact.WilsonOrientation.plus_sides | WilsonOrientation.lean:50 | The left projection uses the line end and the right uses its mate
+G.40 | DISFact.WilsonOrientation.prop_left | WilsonOrientation.lean:55 | The left propagator uses exactly the Q7 denominator on the DIS ray
+N.W2 | DISFact.WilsonOrientation.prop_conj | WilsonOrientation.lean:60 | Complex conjugation at fixed real momentum is separate from routing
+N.W1 | DISFact.WilsonOrientation.vertex_sides | WilsonOrientation.lean:67 | Conjugate the scalar coupling on the right, with a common tensor slot
+GE.E32d | DISFact.WilsonOrientation.futureFactors | WilsonOrientation.lean:74 | On the future ray, each uncut segment sees every remaining emission
+N.W2 | DISFact.WilsonOrientation.dis | WilsonOrientation.lean:81 | Scalar rule for a future-pointing path with no opposite-ray rule
+N.W2 | DISFact.WilsonOrientation.dis_nil | WilsonOrientation.lean:85 | With no emissions only the cut segment remains
+N.W2 | DISFact.WilsonOrientation.dis_one | WilsonOrientation.lean:88 | One emission supplies one vertex and one uncut segment
+N.W2 | DISFact.WilsonOrientation.dis_two | WilsonOrientation.lean:95 | The operator-side denominator sees both gluons, the outer one only the last
+GE.E9e | DISFact.WilsonOrientation.swapped_pair | WilsonOrientation.lean:104 | A noncommuting pair of colour letters detects accidental word reversal
+GE.E9e | DISFact.WilsonOrientation.matrix_order | WilsonOrientation.lean:111 | Matrix units supply a concrete order-sensitive regression test
