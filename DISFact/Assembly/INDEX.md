@@ -2273,6 +2273,81 @@ P5.V.1.R6 | DISFact.dis_finite_two_of_graphRemainder | NonVacuityDisFinite.lean:
 P5.V.1.S5.d5 | DISFact.NonVac.OrderBound | NonVacuityFamilies.lean:17 | The clause of `FamilyBound` for one quark order
 P5.V.1.S5.f1 | DISFact.NonVac.orderBound_struck | NonVacuityFamilies.lean:26 | The struck order
 P5.V.1.S5.f2 | DISFact.NonVac.familyBound_of_orders | NonVacuityFamilies.lean:30 | `FamilyBound` from the ladder and the two vertex orders
+P5.V.1.L10.8.a | DISFact.NonVac.ladNorm_eq | NonVacuityLadderBound.lean:19 | The constants of the exact cut and of the region terms
+P5.V.1.L10.8.b | DISFact.NonVac.ladE_eq | NonVacuityLadderBound.lean:31 | The exact cut in terms of the two integrals
+P5.V.1.L10.8.c | DISFact.NonVac.wF_ladB | NonVacuityLadderBound.lean:56 | The second region term in the variables of the exact cut
+P5.V.1.L10.8.d | DISFact.NonVac.cB_limit | NonVacuityLadderBound.lean:92 | The momentum coefficient of the exact cut times `q⁻` tends to the one of the...
+P5.V.1.L10.8 | DISFact.NonVac.ladLim_isBigO | NonVacuityLadderBound.lean:147 | The ladder limit is power suppressed
+P5.V.1.L10.9 | DISFact.NonVac.orderBound_ladder | NonVacuityLadderBound.lean:246 | The ladder order satisfies its clause of `FamilyBound` in Feynman gauge
+P5.V.1.L10.2.a | DISFact.NonVac.integral_azimuth | NonVacuityLadderBoundAng.lean:14 | The integral over the azimuth
+P5.V.1.L10.2.b | DISFact.NonVac.integral_polar | NonVacuityLadderBoundAng.lean:68 | The integral over `v`
+P5.V.1.L10.2.c | DISFact.NonVac.polar_lower | NonVacuityLadderBoundAng.lean:178 | Lower bound of the propagator
+P5.V.1.L10.2 | DISFact.NonVac.integral_angles | NonVacuityLadderBoundAng.lean:200 | The integral over both angles , with integrability
+P5.V.1.L10.6.d1 | DISFact.NonVac.ladMu1 | NonVacuityLadderBoundInt.lean:15 | The measure of `(k⁻, k_T)` and `X > 0`
+P5.V.1.L10.6.d1a | DISFact.NonVac.sFinite_ladMu1 | NonVacuityLadderBoundInt.lean:18 | It is s-finite
+P5.V.1.L10.6.d2 | DISFact.NonVac.lF1 | NonVacuityLadderBoundInt.lean:21 | The integrand of the metric mode
+P5.V.1.L10.6.d3 | DISFact.NonVac.lF2 | NonVacuityLadderBoundInt.lean:25 | The integrand of the momentum mode
+P5.V.1.L10.6.a1 | DISFact.NonVac.ae_kT | NonVacuityLadderBoundInt.lean:30 | Almost every transverse momentum is not `0`
+P5.V.1.L10.6.a2 | DISFact.NonVac.ladNu_ae | NonVacuityLadderBoundInt.lean:38 | The ranges of the new variables
+P5.V.1.L10.6.a3 | DISFact.NonVac.edgeDens_weight | NonVacuityLadderBoundInt.lean:48 | The witness density in terms of the profiles
+P5.V.1.L10.6.a4 | DISFact.NonVac.ladH_phi | NonVacuityLadderBoundInt.lean:56 | The integrand of the exact cut in the new variables
+P5.V.1.L10.6.a | DISFact.NonVac.exact_split | NonVacuityLadderBoundInt.lean:80 | The exact cut as two real integrals in the new variables
+P5.V.1.L10.6.b1 | DISFact.NonVac.bW_zero | NonVacuityLadderBoundInt.lean:114 | The weight vanishes for `k⁻ ≥ 0`
+P5.V.1.L10.6.b | DISFact.NonVac.exact_metric | NonVacuityLadderBoundInt.lean:119 | The metric mode after the angular integrals
+P5.V.1.L10.6.c1 | DISFact.NonVac.ladL_eq | NonVacuityLadderBoundInt.lean:168 | The integrand of the region terms is `gk · bW · lH`
+P5.V.1.L10.6.c | DISFact.NonVac.region_metric | NonVacuityLadderBoundInt.lean:213 | The logarithmic region term in the variables of the exact cut
+P5.V.1.L10.3.d1 | DISFact.NonVac.lP | NonVacuityLadderBoundKin.lean:16 | `T` at `c⁺ = 0`
+P5.V.1.L10.3.d2 | DISFact.NonVac.lP' | NonVacuityLadderBoundKin.lean:19 | `T` at `c⁺ = X`
+P5.V.1.L10.3.d3 | DISFact.NonVac.lBb | NonVacuityLadderBoundKin.lean:22 | The square of the coefficient of `√(y(1-y)) cos θ`
+P5.V.1.L10.3.d4 | DISFact.NonVac.lE | NonVacuityLadderBoundKin.lean:25 | The virtuality `-k²` of the target leg
+P5.V.1.L10.3.d5 | DISFact.NonVac.lT | NonVacuityLadderBoundKin.lean:28 | `T = -S²/2`
+P5.V.1.L10.3.d6 | DISFact.NonVac.lCm | NonVacuityLadderBoundKin.lean:32 | `c⁻` in the new variables
+P5.V.1.L10.3.a | DISFact.NonVac.lP_props | NonVacuityLadderBoundKin.lean:36 | Signs and the discriminant
+P5.V.1.L10.3.b | DISFact.NonVac.lT_eq | NonVacuityLadderBoundKin.lean:58 | `S² = -2T`, and `c⁻` from `T`
+P5.V.1.L10.3.c | DISFact.NonVac.lker_eq | NonVacuityLadderBoundKin.lean:72 | The kernel at `i0 = 0` through `T`
+P5.V.1.L10.3.d | DISFact.NonVac.lT_lower | NonVacuityLadderBoundKin.lean:89 | Lower bounds of `T`
+P5.V.1.L10.3.e1 | DISFact.NonVac.lkN2_eq | NonVacuityLadderBoundKin.lean:112 | Algebraic form of the numerator of the momentum mode
+P5.V.1.L10.3.e2 | DISFact.NonVac.lkN2_main | NonVacuityLadderBoundKin.lean:122 | The kernel of the momentum mode is its leading term up to a constant
+P5.V.1.L10.3.e3 | DISFact.NonVac.quarter_bound | NonVacuityLadderBoundKin.lean:163 | Interpolation
+P5.V.1.L10.3.e4 | DISFact.NonVac.lCm_sub | NonVacuityLadderBoundKin.lean:186 | `c⁻` is near `q⁻ y`
+P5.V.1.L10.3.e | DISFact.NonVac.lkN2_limit | NonVacuityLadderBoundKin.lean:225 | The kernel of the momentum mode and its limit , with a rate
+P5.V.1.L10.1.a | DISFact.NonVac.lint_half_polar | NonVacuityLadderBoundMap.lean:17 | Polar coordinates on the half plane
+P5.V.1.L10.1.b | DISFact.NonVac.lint_radius | NonVacuityLadderBoundMap.lean:56 | The radius as a function of `k⁻`
+P5.V.1.L10.1.d1 | DISFact.NonVac.ladNu | NonVacuityLadderBoundMap.lean:91 | The new variables
+P5.V.1.L10.1.d2 | DISFact.NonVac.ladSet | NonVacuityLadderBoundMap.lean:96 | `s > 0`
+P5.V.1.L10.1.d3 | DISFact.NonVac.ladPhi | NonVacuityLadderBoundMap.lean:99 | The old variables as functions of the new ones
+P5.V.1.L10.1.c1 | DISFact.NonVac.measurable_ladPhi | NonVacuityLadderBoundMap.lean:104 | 
+P5.V.1.L10.1.c2 | DISFact.NonVac.measurableSet_ladSet | NonVacuityLadderBoundMap.lean:107 | 
+P5.V.1.L10.1.c3 | DISFact.NonVac.lint_ladPhi | NonVacuityLadderBoundMap.lean:111 | The change of variables for nonnegative functions
+P5.V.1.L10.1 | DISFact.NonVac.integral_ladPhi | NonVacuityLadderBoundMap.lean:193 | The exact cut in the new variables , with integrability
+P5.V.1.L10.4.d1 | DISFact.NonVac.lS | NonVacuityLadderBoundMet.lean:15 | The square root in the logarithm of the exact kernel
+P5.V.1.L10.4.d2 | DISFact.NonVac.lK | NonVacuityLadderBoundMet.lean:18 | The metric kernel of the exact cut after both angular integrals, times `2/π`
+P5.V.1.L10.4.d3 | DISFact.NonVac.lH | NonVacuityLadderBoundMet.lean:25 | The integrand of the two region terms at `k⁺ = x + X`
+P5.V.1.L10.4.a1 | DISFact.NonVac.abs_log_le_sqrt | NonVacuityLadderBoundMet.lean:29 | A power bound of the logarithm
+P5.V.1.L10.4.a2 | DISFact.NonVac.lH_log | NonVacuityLadderBoundMet.lean:40 | Bound of the logarithm of the region integrand
+P5.V.1.L10.4.a3 | DISFact.NonVac.lH_bound | NonVacuityLadderBoundMet.lean:97 | Bound of the region integrand
+P5.V.1.L10.4.b1 | DISFact.NonVac.lK_stable | NonVacuityLadderBoundMet.lean:125 | Stability of the closed form
+P5.V.1.L10.4.b2 | DISFact.NonVac.lK_form | NonVacuityLadderBoundMet.lean:254 | The exact kernel in units of `q⁻`
+P5.V.1.L10.5.a1 | DISFact.NonVac.lAng | NonVacuityLadderBoundPt.lean:16 | The angular weight of the crude bound
+P5.V.1.L10.5.a2 | DISFact.NonVac.integrable_lAng | NonVacuityLadderBoundPt.lean:19 | The angular weight is integrable
+P5.V.1.L10.5.b1 | DISFact.NonVac.lK_integral | NonVacuityLadderBoundPt.lean:46 | The metric kernel is the angular integral
+P5.V.1.L10.5.b2 | DISFact.NonVac.lK_crude | NonVacuityLadderBoundPt.lean:58 | Crude bound of the metric kernel
+P5.V.1.L10.5.c1 | DISFact.NonVac.met_good | NonVacuityLadderBoundPt.lean:121 | The bound for large `q⁻`
+P5.V.1.L10.5.c | DISFact.NonVac.met_point | NonVacuityLadderBoundPt.lean:211 | Pointwise bound at the same `x` , everywhere in `(X, k⁻, k_T)`
+P5.V.1.L10.5.d | DISFact.NonVac.lH_lip | NonVacuityLadderBoundPt.lean:325 | The region integrand is Lipschitz in `x`
+P5.V.1.L10.7.a1 | DISFact.NonVac.weight_bounds | NonVacuityLadderBoundTot.lean:15 | The powers of `W` are absorbed by the weight
+P5.V.1.L10.7.a2 | DISFact.NonVac.lD1 | NonVacuityLadderBoundTot.lean:60 | The dominating function of the metric mode
+P5.V.1.L10.7.a3 | DISFact.NonVac.integrable_lD1 | NonVacuityLadderBoundTot.lean:63 | It is integrable
+P5.V.1.L10.7.a4 | DISFact.NonVac.kin_large | NonVacuityLadderBoundTot.lean:67 | The kinematic constants for `Q ≥ 2`
+P5.V.1.L10.7.a5 | DISFact.NonVac.gk_zero | NonVacuityLadderBoundTot.lean:94 | The `k⁺` profile vanishes beyond `1`
+P5.V.1.L10.7.a | DISFact.NonVac.met_total | NonVacuityLadderBoundTot.lean:102 | Metric mode minus region term , and the size of the region term
+P5.V.1.L10.7.d1 | DISFact.NonVac.lQ | NonVacuityLadderBoundTot.lean:258 | The `k⁺` integral of the momentum mode
+P5.V.1.L10.7.b1 | DISFact.NonVac.lQ_props | NonVacuityLadderBoundTot.lean:261 | Bounds of `lQ`
+P5.V.1.L10.7.b2 | DISFact.NonVac.lD2 | NonVacuityLadderBoundTot.lean:331 | The dominating function of the momentum mode
+P5.V.1.L10.7.b3 | DISFact.NonVac.integrable_lD2 | NonVacuityLadderBoundTot.lean:335 | It is integrable
+P5.V.1.L10.7.b4 | DISFact.NonVac.lG2 | NonVacuityLadderBoundTot.lean:345 | The leading term of the momentum mode
+P5.V.1.L10.7.b5 | DISFact.NonVac.integral_lG2 | NonVacuityLadderBoundTot.lean:349 | Its integral
+P5.V.1.L10.7.b | DISFact.NonVac.mom_total | NonVacuityLadderBoundTot.lean:369 | The momentum mode is its leading term up to `O(Q^{3/2})`
 P5.V.1.L5.d1 | DISFact.NonVac.CutForm | NonVacuityLadderCut.lean:20 | An exact term with a quark cut `hq` and a gluon cut `hg`
 P5.V.1.L5.a1 | DISFact.NonVac.CutForm.index | NonVacuityLadderCut.lean:59 | The two cut lines by index
 P5.V.1.L5.a2 | DISFact.NonVac.CutForm.lineMom | NonVacuityLadderCut.lean:71 | The momenta of the two cut lines
@@ -2840,6 +2915,113 @@ P5.V.1.X4.d9 | DISFact.NonVac.vtxExact | NonVacuityVertexPole.lean:305 | What is
 P5.V.1.X4.c | DISFact.NonVac.vertex_tendsto_of_exact | NonVacuityVertexPole.lean:313 | Reduction of both orders to the exact cuts
 P5.V.1.X4.d10 | DISFact.NonVac.ExactVertexLimit | NonVacuityVertexPole.lean:337 | The open statement on the exact cuts of the model graphs `Γ₁` (real), `Γ₂` (v...
 P5.V.1.X4 | DISFact.NonVac.orderBound_vertex_of_exact | NonVacuityVertexPole.lean:344 | The two vertex orders from the exact cuts
+P5.V.1.X7.d18 | DISFact.NonVac.QuadDens | NonVacuityVertexRealAmp.lean:16 | A density that vanishes quadratically at `k⁻ = 0`, with the matching Lipschit...
+P5.V.1.X7.7a | DISFact.NonVac.quadDens_edge | NonVacuityVertexRealAmp.lean:20 | The density of the witness has this property
+P5.V.1.X7.d19 | DISFact.NonVac.polPt | NonVacuityVertexRealAmp.lean:63 | The arguments of the kernel in the variables `p`, `y`, `σ`, `θ`
+P5.V.1.X7.d20 | DISFact.NonVac.polU | NonVacuityVertexRealAmp.lean:67 | The minus component `k⁻` of the target leg
+P5.V.1.X7.d21 | DISFact.NonVac.polA | NonVacuityVertexRealAmp.lean:70 | The amplitude
+P5.V.1.X7.7b | DISFact.NonVac.polU_eq | NonVacuityVertexRealAmp.lean:77 | `k⁻` grows linearly in `σ`
+P5.V.1.X7.7c | DISFact.NonVac.genSupp_iff | NonVacuityVertexRealAmp.lean:81 | The physical region in terms of `k⁻`
+P5.V.1.X7.7d | DISFact.NonVac.polPt_mem | NonVacuityVertexRealAmp.lean:90 | On the physical region the arguments lie in the box and `|S²| ≥ 2x|k⁻| > 0`
+P5.V.1.X7.7e | DISFact.NonVac.polG_zero | NonVacuityVertexRealAmp.lean:103 | Outside the physical region the density vanishes
+P5.V.1.X7.7f | DISFact.NonVac.polA_bound | NonVacuityVertexRealAmp.lean:110 | Density over `S²` times a bounded numerator is bounded , also with the regula...
+P5.V.1.X7.7g | DISFact.NonVac.polPt_dist | NonVacuityVertexRealAmp.lean:130 | The arguments of the kernel move by `O(√σ)`
+P5.V.1.X7.7h | DISFact.NonVac.genBox_lip | NonVacuityVertexRealAmp.lean:186 | A smooth function is Lipschitz on the box
+P5.V.1.X7.7 | DISFact.NonVac.polA_sub | NonVacuityVertexRealAmp.lean:197 | The subtraction bound
+P5.V.1.X7.d8 | DISFact.NonVac.GenSupp | NonVacuityVertexRealDom.lean:19 | The physical region
+P5.V.1.X7.d9 | DISFact.NonVac.genBox | NonVacuityVertexRealDom.lean:22 | A box that contains the arguments of the kernel on the physical region
+P5.V.1.X7.5a | DISFact.NonVac.genPt_mem | NonVacuityVertexRealDom.lean:25 | The arguments of the kernel lie in the box
+P5.V.1.X7.5b | DISFact.NonVac.genBox_bound | NonVacuityVertexRealDom.lean:38 | A continuous kernel is bounded on the box
+P5.V.1.X7.5c | DISFact.NonVac.dens_zero | NonVacuityVertexRealDom.lean:45 | The density vanishes outside the physical region
+P5.V.1.X7.5d | DISFact.NonVac.genH_bound | NonVacuityVertexRealDom.lean:55 | Density times continuous kernel is bounded , with bounded support
+P5.V.1.X7.5e | DISFact.NonVac.measurable_genH | NonVacuityVertexRealDom.lean:72 | Joint measurability
+P5.V.1.X7.5.b1 | DISFact.NonVac.genH_le_B2 | NonVacuityVertexRealDom.lean:80 | The bound at fixed `p` and `y`
+P5.V.1.X7.5.b2 | DISFact.NonVac.genIn_eq | NonVacuityVertexRealDom.lean:104 | The integrand at fixed `p` and `y` is integrable, and [P5.V.1.L7.d2] is its i...
+P5.V.1.X7.5.b | DISFact.NonVac.genIn_cont | NonVacuityVertexRealDom.lean:126 | At fixed `p` the integral over `r` and `w` is bounded and continuous in `0 <...
+P5.V.1.X7.d10 | DISFact.NonVac.genF | NonVacuityVertexRealDom.lean:151 | The integrand over `p`, `y`, `r`, `w`
+P5.V.1.X7.5.c | DISFact.NonVac.genF_dom | NonVacuityVertexRealDom.lean:157 | The integrable bound of the integrand, uniform in `|Re ε| ≤ 1/4`
+P5.V.1.X7.5.c2 | DISFact.NonVac.measurable_genF | NonVacuityVertexRealDom.lean:191 | The integrand is measurable
+P5.V.1.X7.5.d | DISFact.NonVac.integral_genF | NonVacuityVertexRealDom.lean:198 | Fubini
+P5.V.1.X7.5f | DISFact.NonVac.gen_hardValueOne | NonVacuityVertexRealDom.lean:223 | The value of the hard loop at fixed target leg, `η > 0`, `-1/4 ≤ Re ε < 0`
+P5.V.1.X7.d11 | DISFact.NonVac.polMu | NonVacuityVertexRealDom.lean:285 | The measure on `(p, y, σ, θ)`
+P5.V.1.X7.d12 | DISFact.NonVac.polPhi | NonVacuityVertexRealDom.lean:290 | The old variables as functions of the new ones
+P5.V.1.X7.5g | DISFact.NonVac.measurable_polPhi | NonVacuityVertexRealDom.lean:294 | 
+P5.V.1.X7.5h | DISFact.NonVac.lint_pol | NonVacuityVertexRealDom.lean:297 | The change of variables at fixed `p`, for nonnegative functions
+P5.V.1.X7.5i | DISFact.NonVac.integral_polPhi | NonVacuityVertexRealDom.lean:315 | The change of variables , with integrability
+P5.V.1.X7.d2 | DISFact.NonVac.realPre | NonVacuityVertexRealForm.lean:17 | The pre-integrand [P5.V.1.X7.2] as a function of the target leg `kk`, the cut...
+P5.V.1.X7.3a | DISFact.NonVac.cutForm_real | NonVacuityVertexRealForm.lean:25 | The exact real vertex cut has the form [P5.V.1.L5.d1]
+P5.V.1.X7.3 | DISFact.NonVac.exists_cutForm_real | NonVacuityVertexRealForm.lean:108 | The exact real vertex cut on every labelling
+P5.V.1.X7.d3 | DISFact.NonVac.genPt | NonVacuityVertexRealHard.lean:16 | The arguments of the kernel
+P5.V.1.X7.d4 | DISFact.NonVac.genH | NonVacuityVertexRealHard.lean:20 | Density times kernel in the variables `p = (k⁺, k_T)`, `y`, `r`, `w`
+P5.V.1.X7.d5 | DISFact.NonVac.genIn | NonVacuityVertexRealHard.lean:25 | The integral over `r` and `w` at fixed `p` and `y`
+P5.V.1.X7.d6 | DISFact.NonVac.genNorm | NonVacuityVertexRealHard.lean:30 | The constant of a two-cut term whose pre-integrand has the constant `cst`
+P5.V.1.X7.d7 | DISFact.NonVac.OnShellPre | NonVacuityVertexRealHard.lean:35 | The pre-integrand with both cut lines on shell is a constant times the densit...
+P5.V.1.X7.4a | DISFact.NonVac.gen_hardPlus | NonVacuityVertexRealHard.lean:47 | The transverse integral of a two-cut term at `η > 0`, `Re ε < 0`, `0 < l⁺ < X...
+P5.V.1.X7.d13 | DISFact.NonVac.realN | NonVacuityVertexRealKernel.lean:16 | The six numerators, `P = (Pp, Pm)`, `x = -q⁺`, `qm = q⁻`
+P5.V.1.X7.d14 | DISFact.NonVac.realCoef | NonVacuityVertexRealKernel.lean:28 | Their coefficients, from the weights `A`, `B` of the two photon modes
+P5.V.1.X7.d15 | DISFact.NonVac.realNum | NonVacuityVertexRealKernel.lean:32 | The numerator of the real cut
+P5.V.1.X7.d16 | DISFact.NonVac.realS | NonVacuityVertexRealKernel.lean:36 | The virtuality `S²` as a function of the arguments of the kernel
+P5.V.1.X7.d17 | DISFact.NonVac.realKer | NonVacuityVertexRealKernel.lean:39 | The kernel at `i0 = η` for a numerator `n`
+P5.V.1.X7.6a | DISFact.NonVac.contDiff_realN | NonVacuityVertexRealKernel.lean:45 | The numerators are smooth
+P5.V.1.X7.6b | DISFact.NonVac.contDiff_realNum | NonVacuityVertexRealKernel.lean:55 | The full numerator is smooth
+P5.V.1.X7.6g | DISFact.NonVac.contDiff_realS | NonVacuityVertexRealKernel.lean:60 | The virtuality is smooth
+P5.V.1.X7.6c | DISFact.NonVac.add_I_ne | NonVacuityVertexRealKernel.lean:64 | A real number plus `iη` does not vanish
+P5.V.1.X7.6d | DISFact.NonVac.contDiff_realKer | NonVacuityVertexRealKernel.lean:68 | The kernel is smooth for `η > 0`
+P5.V.1.X7.6e | DISFact.NonVac.reg_inv_bound | NonVacuityVertexRealKernel.lean:77 | Bounds of the regulated propagators, uniform in `η`
+P5.V.1.X7.6f | DISFact.NonVac.tendsto_reg_inv | NonVacuityVertexRealKernel.lean:84 | The regulated propagators at `η → 0`
+P5.V.1.X7.6 | DISFact.NonVac.realPre_onShell | NonVacuityVertexRealKernel.lean:98 | The pre-integrand [P5.V.1.X7.d2] with both cut lines on shell is `virtC` time...
+P5.V.1.X7.d22 | DISFact.NonVac.polX | NonVacuityVertexRealLim.lean:19 | The weight in `k⁺`
+P5.V.1.X7.d23 | DISFact.NonVac.polS | NonVacuityVertexRealLim.lean:23 | The weight in `σ`, cut off at `q⁻`
+P5.V.1.X7.d24 | DISFact.NonVac.polW | NonVacuityVertexRealLim.lean:26 | The full weight
+P5.V.1.X7.d25 | DISFact.NonVac.sinInt | NonVacuityVertexRealLim.lean:30 | The angular integral `Θ(ε) = ∫₀^π (sin θ)^{-2ε} dθ`
+P5.V.1.X7.d26 | DISFact.NonVac.realRes | NonVacuityVertexRealLim.lean:33 | The integral `R(ε)` of the amplitude at `s = 0`, over `(k⁺, k_T)` and `y`
+P5.V.1.X7.d27 | DISFact.NonVac.realRest | NonVacuityVertexRealLim.lean:38 | The rest
+P5.V.1.X7.8a | DISFact.NonVac.polMu_ae | NonVacuityVertexRealLim.lean:44 | Almost everywhere `0 < y < 1`, `σ > 0`, `0 < θ < π`
+P5.V.1.X7.8b | DISFact.NonVac.sin_pow_bound | NonVacuityVertexRealLim.lean:55 | The angular weight below an integrable bound
+P5.V.1.X7.8c | DISFact.NonVac.polX_bound | NonVacuityVertexRealLim.lean:89 | The weight in `k⁺` below an integrable bound, on the physical region at `σ = 0`
+P5.V.1.X7.8s | DISFact.NonVac.outDom_nonneg | NonVacuityVertexRealLim.lean:103 | 
+P5.V.1.X7.8t | DISFact.NonVac.ladBy_nonneg | NonVacuityVertexRealLim.lean:109 | 
+P5.V.1.X7.8d | DISFact.NonVac.measurable_polA | NonVacuityVertexRealLim.lean:113 | Measurability of the amplitude in all variables
+P5.V.1.X7.8e | DISFact.NonVac.measurable_polW | NonVacuityVertexRealLim.lean:127 | Measurability of the weights
+P5.V.1.X7.8f | DISFact.NonVac.polS_bound | NonVacuityVertexRealLim.lean:136 | The power of `σ` below its bounds
+P5.V.1.X7.8g | DISFact.NonVac.integrable_polB | NonVacuityVertexRealLim.lean:153 | The integrable bounds are products
+P5.V.1.X7.8h | DISFact.NonVac.integrable_sigma | NonVacuityVertexRealLim.lean:159 | A power of `σ` on `(0, q⁻)` is integrable
+P5.V.1.X7.8i | DISFact.NonVac.polA_zero_theta | NonVacuityVertexRealLim.lean:165 | At `σ = 0` the amplitude does not depend on `θ`
+P5.V.1.X7.8j | DISFact.NonVac.polA_zero | NonVacuityVertexRealLim.lean:169 | Outside the physical region at `σ = 0` the amplitude vanishes for all `σ ≥ 0`
+P5.V.1.X7.8k | DISFact.NonVac.analyticAt_sinInt | NonVacuityVertexRealLim.lean:180 | `Θ` is analytic at `0`, with `Θ(0) = π`
+P5.V.1.X7.8l | DISFact.NonVac.polX_diff | NonVacuityVertexRealLim.lean:193 | The weights are holomorphic in `ε`
+P5.V.1.X7.8u | DISFact.NonVac.polS_diff | NonVacuityVertexRealLim.lean:200 | 
+P5.V.1.X7.8v | DISFact.NonVac.ypow_diff | NonVacuityVertexRealLim.lean:209 | 
+P5.V.1.X7.8m | DISFact.NonVac.realRes_holo | NonVacuityVertexRealLim.lean:213 | `R` is analytic at `ε = 0`
+P5.V.1.X7.8n | DISFact.NonVac.realRest_holo | NonVacuityVertexRealLim.lean:244 | The rest is analytic at `ε = 0`
+P5.V.1.X7.8o | DISFact.NonVac.integral_polS | NonVacuityVertexRealLim.lean:297 | The integral over `σ` at `Re ε < 0`
+P5.V.1.X7.8p | DISFact.NonVac.integral_pole | NonVacuityVertexRealLim.lean:306 | The jet pole
+P5.V.1.X7.d28 | DISFact.NonVac.polF | NonVacuityVertexRealLim.lean:329 | The integrand at `i0 = η` in the variables `p`, `y`, `σ`, `θ`
+P5.V.1.X7.8q | DISFact.NonVac.integral_genF_pol | NonVacuityVertexRealLim.lean:336 | The integral over `(p, y, r, w)` in the new variables
+P5.V.1.X7.8r | DISFact.NonVac.jet_reg | NonVacuityVertexRealLim.lean:402 | The regulated propagator of the struck line below its value at `η = 0`
+P5.V.1.X7.8 | DISFact.NonVac.tendsto_real | NonVacuityVertexRealLim.lean:415 | The limit `η → 0⁺` of the real cut at `-1/8 ≤ Re ε < 0`
+P5.V.1.X7.d1 | DISFact.NonVac.realDen | NonVacuityVertexRealPre.lean:19 | The product of the two Feynman denominators at `i0 = η`
+P5.V.1.X7.1a | DISFact.NonVac.trace_real_exact | NonVacuityVertexRealPre.lean:25 | The two traces of the exact real vertex cut
+P5.V.1.X7.2a | DISFact.NonVac.leg_exact_real | NonVacuityVertexRealPre.lean:126 | The target legs of the exact term
+P5.V.1.X7.2b | DISFact.NonVac.preIntegrandD_exact_real | NonVacuityVertexRealPre.lean:145 | The pre-integrand of the exact real vertex cut in terms of the matrices of th...
+P5.V.1.X7.2c | DISFact.NonVac.real_pre_algebra | NonVacuityVertexRealPre.lean:181 | The algebra of the two photon modes
+P5.V.1.X7.2 | DISFact.NonVac.real_pre | NonVacuityVertexRealPre.lean:193 | The pre-integrand of the exact real vertex cut , representative labelling, at...
+P5.V.1.X7.9a | DISFact.NonVac.contDiff_realNc | NonVacuityVertexRealValue.lean:20 | The numerators as complex functions are smooth
+P5.V.1.X7.9b | DISFact.NonVac.polA_sum | NonVacuityVertexRealValue.lean:24 | The amplitude is linear in the numerator
+P5.V.1.X7.9c | DISFact.NonVac.real_linear | NonVacuityVertexRealValue.lean:31 | `R` and the rest are linear in the numerator, near `ε = 0`
+P5.V.1.X7.9d | DISFact.NonVac.analyticAt_genNorm | NonVacuityVertexRealValue.lean:60 | The constant of the cut is analytic at `ε = 0`
+P5.V.1.X7.d29 | DISFact.NonVac.realC | NonVacuityVertexRealValue.lean:74 | The coefficients [P5.V.1.X7.d14] of the witness at `ε`
+P5.V.1.X7.d30 | DISFact.NonVac.realJet | NonVacuityVertexRealValue.lean:81 | The jet residue function `J(ε)` of the exact real cut of the witness
+P5.V.1.X7.d31 | DISFact.NonVac.realReg | NonVacuityVertexRealValue.lean:88 | The analytic rest `A(ε)` of the exact real cut of the witness
+P5.V.1.X7.9e | DISFact.NonVac.photon_signs | NonVacuityVertexRealValue.lean:95 | Signs of the photon momentum of the witness
+P5.V.1.X7.9f | DISFact.NonVac.analyticAt_real | NonVacuityVertexRealValue.lean:105 | `J` and `A` are analytic at `ε = 0`
+P5.V.1.X7.9g | DISFact.NonVac.real_final_form | NonVacuityVertexRealValue.lean:129 | The final form at fixed `ε` in terms of the full numerator [P5.V.1.X7.d15]
+P5.V.1.X7 | DISFact.NonVac.real_exact_value | NonVacuityVertexRealValue.lean:147 | The exact real cut of the vertex graph near `ε = 0` , for the witness, at eve...
+P5.V.1.X7.10a | DISFact.NonVac.realS_jet | NonVacuityVertexRealValue.lean:208 | The virtuality on the jet pole
+P5.V.1.X7.10b | DISFact.NonVac.realN_jet | NonVacuityVertexRealValue.lean:223 | The metric numerators on the jet pole are equal
+P5.V.1.X7.10c | DISFact.NonVac.realRes_zero | NonVacuityVertexRealValue.lean:236 | `R(0)` is the integral over `(k⁺, k_T)` and `y` of `1/(2X)` times the amplitu...
+P5.V.1.X7.10 | DISFact.NonVac.realJet_zero | NonVacuityVertexRealValue.lean:249 | The residue of the jet pole at `ε = 0`
+P5.V.1.X7.11 | DISFact.NonVac.vtxExact_tendsto_of_virtual | NonVacuityVertexRealValue.lean:268 | What is left for the first vertex order
 P5.V.1.X3.d1 | DISFact.NonVac.vtxW1 | NonVacuityVertexRegion.lean:16 | The first integral that is left after the endpoint `p = x` is split off
 P5.V.1.X3.d2 | DISFact.NonVac.vtxW2 | NonVacuityVertexRegion.lean:20 | The second integral, from the numerator in `4 - 2ε` dimensions
 P5.V.1.X3.d3 | DISFact.NonVac.vtxI | NonVacuityVertexRegion.lean:24 | The integral over `p` of the region term, continued to a neighbourhood of `ε...
@@ -2869,6 +3051,80 @@ P5.V.1.X3.d | DISFact.NonVac.vtx_region_virtual | NonVacuityVertexSum.lean:207 |
 P5.V.1.X3.h12 | DISFact.NonVac.vertex_classes | NonVacuityVertexSum.lean:232 | The classes of the four cuts
 P5.V.1.X3.e | DISFact.NonVac.first_near | NonVacuityVertexSum.lean:249 | The two cuts of the order `vertexFirst` near `ε = 0`
 P5.V.1.X3.f | DISFact.NonVac.second_near | NonVacuityVertexSum.lean:271 | The two cuts of the order `vertexSecond` near `ε = 0`
+P5.V.1.X6.d3 | DISFact.NonVac.virtF | NonVacuityVertexVirtAlg.lean:15 | The numerator as a polynomial in `t = ⟨k_T, l_T⟩`, `S = l_T² + ρ²`, `M = l⁻`
+P5.V.1.X6.d4 | DISFact.NonVac.virtF2 | NonVacuityVertexVirtAlg.lean:29 | The coefficient of `M²`
+P5.V.1.X6.d5 | DISFact.NonVac.virtFS | NonVacuityVertexVirtAlg.lean:33 | The coefficient of `S`
+P5.V.1.X6.2a | DISFact.NonVac.virtNumC_eq_virtF | NonVacuityVertexVirtAlg.lean:37 | The numerator [P5.V.1.X5.d17] in these variables
+P5.V.1.X6.d6 | DISFact.NonVac.virtG | NonVacuityVertexVirtAlg.lean:48 | The numerator with `S = h M + s₀ + s₁ t`, the value of `S` at the pole
+P5.V.1.X6.d7 | DISFact.NonVac.virtQ | NonVacuityVertexVirtAlg.lean:52 | The numerator on the triple cut `M = e₁ t + b₁`
+P5.V.1.X6.d8 | DISFact.NonVac.virtW | NonVacuityVertexVirtAlg.lean:56 | The numerator over the second denominator
+P5.V.1.X6.d9 | DISFact.NonVac.virtQ2 | NonVacuityVertexVirtAlg.lean:61 | The coefficient of `t²` on the triple cut
+P5.V.1.X6.h9 | DISFact.NonVac.virtQ_poly | NonVacuityVertexVirtAlg.lean:66 | The triple cut is quadratic in `t`, the second numerator linear
+P5.V.1.X6.2b | DISFact.NonVac.virtF_div | NonVacuityVertexVirtAlg.lean:77 | Division with remainder
+P5.V.1.X6.h40 | DISFact.NonVac.norm_mul_le_of | NonVacuityVertexVirtAna.lean:14 | Norm of a product
+P5.V.1.X6.h41 | DISFact.NonVac.norm_cpow_pos | NonVacuityVertexVirtAna.lean:18 | Norms of powers of a positive bracket for `|ε| ≤ 1/8`
+P5.V.1.X6.h42 | DISFact.NonVac.pref_le | NonVacuityVertexVirtAna.lean:25 | The prefactors on the support
+P5.V.1.X6.h43 | DISFact.NonVac.low_dens | NonVacuityVertexVirtAna.lean:49 | The first region against the density, for every `0 ≤ τ < 1`
+P5.V.1.X6.h44 | DISFact.NonVac.vDens_supp | NonVacuityVertexVirtAna.lean:73 | Support alternative for [P5.V.1.X6.d32]
+P5.V.1.X6.h45 | DISFact.NonVac.famJ_bound | NonVacuityVertexVirtAna.lean:87 | The jet coefficient is dominated, uniformly for `|ε| ≤ 1/8`
+P5.V.1.X6.h46 | DISFact.NonVac.famH_bound | NonVacuityVertexVirtAna.lean:115 | The second region is dominated, uniformly for `|ε| ≤ 1/8`
+P5.V.1.X6.h47 | DISFact.NonVac.famU_bound | NonVacuityVertexVirtAna.lean:141 | The UV coefficient is dominated, uniformly for `|ε| ≤ 1/8`
+P5.V.1.X6.h48 | DISFact.NonVac.famR_bound | NonVacuityVertexVirtAna.lean:176 | The rest of the first region is dominated, uniformly for `|ε| ≤ 1/8`
+P5.V.1.X6.h17 | DISFact.NonVac.rpow_neg_le_const | NonVacuityVertexVirtBound.lean:15 | Elementary bounds of negative powers
+P5.V.1.X6.h17a | DISFact.NonVac.rpow_neg_geom | NonVacuityVertexVirtBound.lean:23 | Two lower bounds give their geometric mean
+P5.V.1.X6.h17b | DISFact.NonVac.rpow_neg_mono | NonVacuityVertexVirtBound.lean:31 | On `(0, 1]` a more negative power is larger
+P5.V.1.X6.d26 | DISFact.NonVac.virtOm | NonVacuityVertexVirtBound.lean:35 | The weight in `y` and `τ`
+P5.V.1.X6.h18 | DISFact.NonVac.le_virtOm | NonVacuityVertexVirtBound.lean:38 | Powers of `x` and `1 - x` below the weight
+P5.V.1.X6.h18a | DISFact.NonVac.integrable_virtOm | NonVacuityVertexVirtBound.lean:47 | The weight is integrable for `β < 1`
+P5.V.1.X6.d27 | DISFact.NonVac.VirtSupp | NonVacuityVertexVirtBound.lean:59 | The kinematics on the support of the target density
+P5.V.1.X6.h19 | DISFact.NonVac.VirtSupp.facts | NonVacuityVertexVirtBound.lean:72 | Elementary consequences; `a = q⁻ - K⁻`
+P5.V.1.X6.h20 | DISFact.NonVac.VirtSupp.BL | NonVacuityVertexVirtBound.lean:85 | Lower and upper bounds of the bracket of the first region, also at `τ = 0`
+P5.V.1.X6.h21 | DISFact.NonVac.VirtSupp.BH | NonVacuityVertexVirtBound.lean:125 | Lower and upper bounds of the bracket of the second region
+P5.V.1.X6.d28 | DISFact.NonVac.VirtSupp.bC | NonVacuityVertexVirtBound.lean:171 | The constant of the bounds
+P5.V.1.X6.h22 | DISFact.NonVac.VirtSupp.bound_low | NonVacuityVertexVirtBound.lean:174 | The first region is integrable against the density `O(a)`
+P5.V.1.X6.h23 | DISFact.NonVac.VirtSupp.bound_high | NonVacuityVertexVirtBound.lean:218 | The second region is integrable against the density `O(a)`, also near `ε = 0`
+P5.V.1.X6.h15c | DISFact.NonVac.continuous_virtF_aux | NonVacuityVertexVirtCont.lean:18 | The numerator as a polynomial in the products of momenta is continuous
+P5.V.1.X6.h15 | DISFact.NonVac.continuous_virtF | NonVacuityVertexVirtCont.lean:44 | The numerator is jointly continuous
+P5.V.1.X6.h15a | DISFact.NonVac.continuous_virtF2 | NonVacuityVertexVirtCont.lean:62 | The coefficients are jointly continuous
+P5.V.1.X6.h15b | DISFact.NonVac.continuous_virtQ | NonVacuityVertexVirtCont.lean:87 | The reduced numerators are jointly continuous
+P5.V.1.X6.h16 | DISFact.NonVac.differentiable_virtNum | NonVacuityVertexVirtCont.lean:118 | The numerators are polynomials in `ε`
+P5.V.1.X6.h24 | DISFact.NonVac.cont_nums | NonVacuityVertexVirtDom.lean:19 | Joint continuity of the numerators in `(ε, k⁺, 1/k⁺, K⁻, k_T², y, t)`
+P5.V.1.X6.h25 | DISFact.NonVac.virtNL_sub | NonVacuityVertexVirtDom.lean:37 | The numerator of the first region is Lipschitz in `t`
+P5.V.1.X6.h26a | DISFact.NonVac.bound_of_cont | NonVacuityVertexVirtDom.lean:50 | A continuous function of these variables is bounded on the support
+P5.V.1.X6.h26 | DISFact.NonVac.exists_numBound | NonVacuityVertexVirtDom.lean:62 | All numerators are bounded on the support, uniformly for `|ε| ≤ 1`
+P5.V.1.X6.h27 | DISFact.NonVac.norm_cpow_eta | NonVacuityVertexVirtDom.lean:99 | Both powers of a bracket, at `0 ≤ η ≤ 1` and `|ε| ≤ 1/8`, below one real power
+P5.V.1.X6.d29 | DISFact.NonVac.virtMu3 | NonVacuityVertexVirtDom.lean:120 | The measure over `(k⁺, k_T)`, `y`, `τ`
+P5.V.1.X6.d30 | DISFact.NonVac.virtWt | NonVacuityVertexVirtDom.lean:126 | The weight
+P5.V.1.X6.h28 | DISFact.NonVac.virtWt_facts | NonVacuityVertexVirtDom.lean:130 | The weight is integrable; `y`, `τ` are in the unit interval almost everywhere
+P5.V.1.X6.h29 | DISFact.NonVac.dens_supp | NonVacuityVertexVirtDom.lean:142 | The density on and off the support
+P5.V.1.X6.h80 | DISFact.NonVac.exists_laurent | NonVacuityVertexVirtEnd.lean:17 | An analytic function over `ε` is its value at `0` over `ε` plus an analytic f...
+P5.V.1.X6.d47 | DISFact.NonVac.jetRes | NonVacuityVertexVirtEnd.lean:26 | The residue of the real cut at the jet pole, as it must be to cancel the one...
+P5.V.1.X6.h81 | DISFact.NonVac.virtNrm_uv | NonVacuityVertexVirtEnd.lean:31 | The constant of the UV pole
+P5.V.1.X6.h82 | DISFact.NonVac.integral_born | NonVacuityVertexVirtEnd.lean:49 | The Born integral of [P5.V.1.X6.9] is [P5.V.1.S1.d18] at `K = 0`
+P5.V.1.X6.h83 | DISFact.NonVac.virtPol_laurent | NonVacuityVertexVirtEnd.lean:63 | Poles of [P5.V.1.X6.d41] with analytic weights `N`, `a`, `b`, and a UV value...
+P5.V.1.X6.h84 | DISFact.NonVac.virtVal_laurent | NonVacuityVertexVirtEnd.lean:117 | [P5.V.1.X6.10] for general exact kinematic data and a general density
+P5.V.1.X6.10 | DISFact.NonVac.virt_cut_sub_uv | NonVacuityVertexVirtEnd.lean:164 | The exact virtual vertex cut with the UV value of the exact Born graph subtra...
+P5.V.1.X6.11 | DISFact.NonVac.vtxExact_tendsto_of_real | NonVacuityVertexVirtEnd.lean:195 | What the real cut must give
+P5.V.1.X6.h30 | DISFact.NonVac.one_le_virtOm | NonVacuityVertexVirtEta.lean:14 | The weight is at least 1
+P5.V.1.X6.d31 | DISFact.NonVac.VirtSupp.wt | NonVacuityVertexVirtEta.lean:23 | The pointwise weight at one momentum
+P5.V.1.X6.h31 | DISFact.NonVac.VirtSupp.terms | NonVacuityVertexVirtEta.lean:26 | The four types of terms below the weight, for a density `g ≤ L a`
+P5.V.1.X6.h32 | DISFact.NonVac.VirtSupp.brackets | NonVacuityVertexVirtEta.lean:91 | Both brackets are in `(0, 6 q⁻]`, that of the tadpole too
+P5.V.1.X6.h33 | DISFact.NonVac.centre_le | NonVacuityVertexVirtEta.lean:125 | The joined centres are bounded
+P5.V.1.X6.h34 | DISFact.NonVac.virtFam_bound | NonVacuityVertexVirtEta.lean:157 | The bound uniform in `η` at fixed `Re ε < 0`
+P5.V.1.X6.d16 | DISFact.NonVac.virtNL | NonVacuityVertexVirtFam.lean:15 | Numerator on the triple cut in the first region; `i = 1/k⁺`, `Km = K⁻`, `t` t...
+P5.V.1.X6.d17 | DISFact.NonVac.virtNL2 | NonVacuityVertexVirtFam.lean:20 | Its coefficient of `t²`
+P5.V.1.X6.d18 | DISFact.NonVac.virtWL | NonVacuityVertexVirtFam.lean:25 | Numerator of the massless tadpole of the first region
+P5.V.1.X6.d19 | DISFact.NonVac.virtNH | NonVacuityVertexVirtFam.lean:30 | Numerator on the triple cut in the second region
+P5.V.1.X6.d20 | DISFact.NonVac.virtNH2 | NonVacuityVertexVirtFam.lean:35 | Its coefficient of `t²`
+P5.V.1.X6.d21 | DISFact.NonVac.virtWH | NonVacuityVertexVirtFam.lean:40 | Numerator of the tadpole of the second region
+P5.V.1.X6.d22 | DISFact.NonVac.virtBL | NonVacuityVertexVirtFam.lean:45 | The bracket of the first region without `τ l⁺/k⁺`; `u = l⁺/k⁺`
+P5.V.1.X6.d23 | DISFact.NonVac.virtBH | NonVacuityVertexVirtFam.lean:48 | The bracket of the second region without `x₁ y`; `w = X/k⁺`
+P5.V.1.X6.d24 | DISFact.NonVac.virtX1 | NonVacuityVertexVirtFam.lean:51 | The Feynman parameter `x₁` in the second region
+P5.V.1.X6.5a | DISFact.NonVac.virtL_unit | NonVacuityVertexVirtFam.lean:54 | The first region on the unit interval
+P5.V.1.X6.5b | DISFact.NonVac.virtH_unit | NonVacuityVertexVirtFam.lean:97 | The second region on the unit interval
+P5.V.1.X6.d25 | DISFact.NonVac.virtFam | NonVacuityVertexVirtFam.lean:136 | The integrand of the exact virtual cut over `(k⁺, k_T, y, τ)`, without `2π² C...
+P5.V.1.X6.h14 | DISFact.NonVac.integral_tau_four | NonVacuityVertexVirtFam.lean:157 | Linearity of the `τ` integral
+P5.V.1.X6.5c | DISFact.NonVac.virtHard_eq_fam | NonVacuityVertexVirtFam.lean:177 | The hard loop at fixed `(k⁺, k_T)` is the integral of [P5.V.1.X6.d25] over `(...
 P5.V.1.X5.d8 | DISFact.NonVac.lcSub | NonVacuityVertexVirtForm.lean:20 | Difference of two momenta
 P5.V.1.X5.d9 | DISFact.NonVac.virtNumL | NonVacuityVertexVirtForm.lean:23 | The numerator [P5.V.1.X5.d6] at the loop momentum `l`
 P5.V.1.X5.d10 | DISFact.NonVac.virtA2 | NonVacuityVertexVirtForm.lean:27 | The coefficient of `(l⁻)²` in the numerator
@@ -2893,6 +3149,31 @@ P5.V.1.X5.d20 | DISFact.NonVac.virtNumC | NonVacuityVertexVirtHard.lean:15 | The
 P5.V.1.X5.h19 | DISFact.NonVac.threeRes_const_mul | NonVacuityVertexVirtHard.lean:19 | The residue numerator is linear in a common factor
 P5.V.1.X5.f2 | DISFact.NonVac.VirtForm.hardIntegrand_low | NonVacuityVertexVirtHard.lean:25 | The hard integrand for `0 < l⁺ < K⁺`
 P5.V.1.X5.f3 | DISFact.NonVac.VirtForm.hardIntegrand_high | NonVacuityVertexVirtHard.lean:92 | The hard integrand for `K⁺ < l⁺ < k⁺`, `l⁻` at the pole `(k - l)² = -iη`
+P5.V.1.X6.h50 | DISFact.NonVac.measurable_fams | NonVacuityVertexVirtHolo.lean:16 | The four families are measurable
+P5.V.1.X6.h51 | DISFact.NonVac.differentiable_fams | NonVacuityVertexVirtHolo.lean:44 | The four families are entire in `ε`
+P5.V.1.X6.d40 | DISFact.NonVac.virtMu2 | NonVacuityVertexVirtHolo.lean:83 | The measure over `(k⁺, k_T)` and `y`
+P5.V.1.X6.7b | DISFact.NonVac.dominated_fams | NonVacuityVertexVirtHolo.lean:88 | The four families are dominated holomorphic families on `|ε| < 1/8`
+P5.V.1.X6.h52 | DISFact.NonVac.integral_jet | NonVacuityVertexVirtHolo.lean:116 | The `τ` integral of the jet pole
+P5.V.1.X6.h53 | DISFact.NonVac.integral_jet_mul | NonVacuityVertexVirtHolo.lean:127 | A function of `(k, y)` times a power of `τ`, integrated over [P5.V.1.X6.d29]
+P5.V.1.X6.h54 | DISFact.NonVac.integral_split | NonVacuityVertexVirtHolo.lean:139 | Linearity for the split [P5.V.1.X6.7a]
+P5.V.1.X6.d41 | DISFact.NonVac.virtPol | NonVacuityVertexVirtHolo.lean:151 | The value of the exact virtual cut without prefactor, for one photon mode
+P5.V.1.X6.7 | DISFact.NonVac.integral_virtFam | NonVacuityVertexVirtHolo.lean:157 | The poles of the exact virtual cut
+P5.V.1.X6.h55 | DISFact.NonVac.meromorphicAt_virtPol | NonVacuityVertexVirtHolo.lean:168 | The value [P5.V.1.X6.d41] is meromorphic at `0`
+P5.V.1.X6.h35a | DISFact.NonVac.meas_comp | NonVacuityVertexVirtLim.lean:16 | A continuous function of the variables of [P5.V.1.X6.h24] is measurable in `(...
+P5.V.1.X6.h35b | DISFact.NonVac.meas_brackets | NonVacuityVertexVirtLim.lean:26 | The brackets are measurable
+P5.V.1.X6.h35c | DISFact.NonVac.meas_kap | NonVacuityVertexVirtLim.lean:36 | The virtuality is measurable
+P5.V.1.X6.h35 | DISFact.NonVac.measurable_parts | NonVacuityVertexVirtLim.lean:44 | The numerators, the brackets and the density are measurable in `(k⁺, k_T, y, τ)`
+P5.V.1.X6.h36 | DISFact.NonVac.measurable_virtFam | NonVacuityVertexVirtLim.lean:74 | The integrand is measurable
+P5.V.1.X6.h37 | DISFact.NonVac.tendsto_virtFam | NonVacuityVertexVirtLim.lean:95 | The pointwise limit `η → 0⁺`
+P5.V.1.X6.6 | DISFact.NonVac.tendsto_virtOuter | NonVacuityVertexVirtLim.lean:127 | The limit `η → 0⁺` of the outer integral of the exact virtual cut for `-1/8 ≤...
+P5.V.1.X6.d14 | DISFact.NonVac.VirtLines | NonVacuityVertexVirtLines.lean:15 | The lines of the hard loop
+P5.V.1.X6.h10 | DISFact.NonVac.VirtForm.virtLines | NonVacuityVertexVirtLines.lean:25 | The lines of the virtual vertex cut on every labelling
+P5.V.1.X6.h11 | DISFact.NonVac.VirtForm.breakpoint_iff | NonVacuityVertexVirtLines.lean:90 | The breakpoints of the hard loop
+P5.V.1.X6.h12 | DISFact.NonVac.continuous_virtTau | NonVacuityVertexVirtLines.lean:141 | Continuity of the `τ` integral in a parameter, at finite `η`
+P5.V.1.X6.h13a | DISFact.NonVac.continuous_virtReg | NonVacuityVertexVirtLines.lean:154 | The regional value is continuous in its parameters at finite `η`
+P5.V.1.X6.h13 | DISFact.NonVac.continuous_virtL_virtH | NonVacuityVertexVirtLines.lean:185 | Both regional values are continuous in `l⁺` at finite `η`
+P5.V.1.X6.d15 | DISFact.NonVac.virtHard | NonVacuityVertexVirtLines.lean:208 | The hard loop without the common factor
+P5.V.1.X6.4 | DISFact.NonVac.VirtForm.hardValueOne_eq | NonVacuityVertexVirtLines.lean:213 | The value of the hard loop at finite `η`, on every labelling
 P5.V.1.X5.d7 | DISFact.NonVac.threeRes | NonVacuityVertexVirtMinus.lean:16 | The residue at pole `j` of `(A₀ + A₁ M + A₂ M²) / ∏ (M - pᵢ)`
 P5.V.1.X5.h6 | DISFact.NonVac.sum_threeRes | NonVacuityVertexVirtMinus.lean:20 | The three residues sum to the leading coefficient
 P5.V.1.X5.h7 | DISFact.NonVac.lfPole_injective | NonVacuityVertexVirtMinus.lean:41 | Light-front poles with different `x` differ
@@ -2921,6 +3202,15 @@ P5.V.1.X5.j1 | DISFact.NonVac.radialDimReg_virt | NonVacuityVertexVirtPerp.lean:
 P5.V.1.X5.h24 | DISFact.NonVac.virtJ_bracket_ge | NonVacuityVertexVirtPerp.lean:185 | Lower bound of the bracket in `τ`
 P5.V.1.X5.j2 | DISFact.NonVac.norm_virtJ_le | NonVacuityVertexVirtPerp.lean:193 | Bound of the parameter integral, uniform in `η`
 P5.V.1.X5.j3 | DISFact.NonVac.tendsto_virtJ | NonVacuityVertexVirtPerp.lean:217 | The limit `η → 0` of the parameter integral at `-1 < Re w ≤ 0`, `Δ₁ > 0`, `Δ₂...
+P5.V.1.X6.h38 | DISFact.NonVac.norm_cpow_sub_cpow_le | NonVacuityVertexVirtPole.lean:17 | Hölder bound of a power with exponent `1/4`
+P5.V.1.X6.h39 | DISFact.NonVac.rpow_small | NonVacuityVertexVirtPole.lean:67 | A small power below the fixed power `-1/8`
+P5.V.1.X6.d32 | DISFact.NonVac.vDens | NonVacuityVertexVirtPole.lean:81 | The density on the mass shell of `k + q`
+P5.V.1.X6.d33 | DISFact.NonVac.vKap | NonVacuityVertexVirtPole.lean:84 | `κ = -k²`
+P5.V.1.X6.d34 | DISFact.NonVac.famJ | NonVacuityVertexVirtPole.lean:87 | The jet pole
+P5.V.1.X6.d35 | DISFact.NonVac.famR | NonVacuityVertexVirtPole.lean:93 | The rest of the first region
+P5.V.1.X6.d36 | DISFact.NonVac.famH | NonVacuityVertexVirtPole.lean:102 | The second region, two denominators
+P5.V.1.X6.d37 | DISFact.NonVac.famU | NonVacuityVertexVirtPole.lean:109 | The coefficient of the UV pole `Γ(ε)`
+P5.V.1.X6.7a | DISFact.NonVac.virtFam_split | NonVacuityVertexVirtPole.lean:124 | The integrand at `η = 0` in terms of the four families
 P5.V.1.X5.h25 | DISFact.NonVac.radialDimReg_sum_at | NonVacuityVertexVirtPoly.lean:13 | Linearity of the regulated integral at one dimension where all summands are a...
 P5.V.1.X5.j4 | DISFact.NonVac.exists_virt_poly | NonVacuityVertexVirtPoly.lean:22 | The transverse integral for a polynomial numerator `P` in `(v, ρ²)`
 P5.V.1.X5.h26 | DISFact.NonVac.polyNum_mul | NonVacuityVertexVirtPoly.lean:47 | Polynomial numerators are closed under products
@@ -2939,6 +3229,32 @@ P5.V.1.X5.h4a | DISFact.NonVac.virt_pre_algebra | NonVacuityVertexVirtPre.lean:1
 P5.V.1.X5.b | DISFact.NonVac.virt_pre | NonVacuityVertexVirtPre.lean:127 | The pre-integrand of the exact virtual vertex cut , representative labelling,...
 P5.V.1.X5.h5a | DISFact.NonVac.graph_outer_vertex | NonVacuityVertexVirtPre.lean:167 | `vertexG` is the representative of its shape
 P5.V.1.X5.h5 | DISFact.NonVac.exists_loopRoute_vertex | NonVacuityVertexVirtPre.lean:184 | Every routing [GE.7] of a labelling of `vertexG` has the gluon as loop coordi...
+P5.V.1.X6.d1 | DISFact.NonVac.HasDR | NonVacuityVertexVirtQuad.lean:14 | The regulated integral of `f` at `ε` is `x`, and `f` is good and analytic there
+P5.V.1.X6.h1 | DISFact.NonVac.HasDR.lin | NonVacuityVertexVirtQuad.lean:19 | Linear combinations
+P5.V.1.X6.h2 | DISFact.NonVac.hasDR_const | NonVacuityVertexVirtQuad.lean:46 | A constant has regulated integral `0`
+P5.V.1.X6.h3 | DISFact.NonVac.hardLoopJ_one | NonVacuityVertexVirtQuad.lean:54 | The simplex integral for one denominator
+P5.V.1.X6.1a | DISFact.NonVac.hasDR_tad | NonVacuityVertexVirtQuad.lean:68 | The regulated tadpole with a product of linear forms at finite `η`, centre `P...
+P5.V.1.X6.h4 | DISFact.NonVac.sphereMoment_eq_plane | NonVacuityVertexVirtQuad.lean:144 | The sphere moment of all forms from an integral over the plane
+P5.V.1.X6.h5 | DISFact.NonVac.sphereMoment_isometry | NonVacuityVertexVirtQuad.lean:164 | The sphere moments are invariant under isometries
+P5.V.1.X6.h6 | DISFact.NonVac.sphereMoment_zero_one | NonVacuityVertexVirtQuad.lean:185 | The first moment is `0`, the area is `2π`
+P5.V.1.X6.h7 | DISFact.NonVac.sphereMoment_two | NonVacuityVertexVirtQuad.lean:204 | The second moment
+P5.V.1.X6.d2 | DISFact.NonVac.virtTau | NonVacuityVertexVirtQuad.lean:242 | The `τ` integral over a function of the joined centre
+P5.V.1.X6.h8 | DISFact.NonVac.integrable_virtTau | NonVacuityVertexVirtQuad.lean:247 | The `τ` integrand is integrable at finite `η`
+P5.V.1.X6.1 | DISFact.NonVac.hasDR_quad | NonVacuityVertexVirtQuad.lean:259 | The transverse integral in closed form
+P5.V.1.X6.h60 | DISFact.NonVac.virtQ_lin | NonVacuityVertexVirtReal.lean:21 | The numerators are linear in the two photon modes
+P5.V.1.X6.h61 | DISFact.NonVac.fams_lin | NonVacuityVertexVirtReal.lean:47 | The four families are linear in the two photon modes
+P5.V.1.X6.h62 | DISFact.NonVac.integral_lin | NonVacuityVertexVirtReal.lean:76 | Linearity under the integral
+P5.V.1.X6.h63 | DISFact.NonVac.virtPol_lin | NonVacuityVertexVirtReal.lean:82 | The value [P5.V.1.X6.d41] is linear in the two photon modes
+P5.V.1.X6.d42 | DISFact.NonVac.virtNrm | NonVacuityVertexVirtReal.lean:98 | The prefactor of the virtual cut
+P5.V.1.X6.h64 | DISFact.NonVac.analyticAt_virtNrm | NonVacuityVertexVirtReal.lean:101 | The prefactor is analytic at `0`
+P5.V.1.X6.d43 | DISFact.NonVac.virtVal | NonVacuityVertexVirtReal.lean:112 | The value of the exact virtual cut with its prefactor and both photon modes
+P5.V.1.X6.8 | DISFact.NonVac.virt_cut_value | NonVacuityVertexVirtReal.lean:121 | The exact virtual vertex cut for the witness at `ε ≠ 0`
+P5.V.1.X6.d10 | DISFact.NonVac.virtReg | NonVacuityVertexVirtReg.lean:12 | The transverse value of one region, with weight `r` for two denominators and...
+P5.V.1.X6.3a | DISFact.NonVac.hasDR_region | NonVacuityVertexVirtReg.lean:19 | The transverse integral of the numerator over the two denominators, if they a...
+P5.V.1.X6.d11 | DISFact.NonVac.virtL | NonVacuityVertexVirtReg.lean:74 | The value of the region `0 < l⁺ < K⁺` (gluon pole), without the common factor
+P5.V.1.X6.d12 | DISFact.NonVac.virtH | NonVacuityVertexVirtReg.lean:81 | The value of the region `K⁺ < l⁺ < k⁺` (quark pole), without the common factor
+P5.V.1.X6.d13 | DISFact.NonVac.virtCom | NonVacuityVertexVirtReg.lean:93 | The common factor of the hard loop
+P5.V.1.X6.3 | DISFact.NonVac.VirtForm.hardPlus_eq | NonVacuityVertexVirtReg.lean:97 | The `l⁺` integrand of the hard loop in the two regions, at every `η > 0` and...
 P5.V.1.X5.d16 | DISFact.NonVac.virtDn | NonVacuityVertexVirtRes.lean:18 | A transverse denominator with centre `c`, mass term `Δ` and `i0 = η`
 P5.V.1.X5.h13 | DISFact.NonVac.norm_sub_smul_sq | NonVacuityVertexVirtRes.lean:21 | `|v - c kT|²` in terms of scalars
 P5.V.1.X5.h14 | DISFact.NonVac.threeRes_div | NonVacuityVertexVirtRes.lean:27 | The product over the two other poles
@@ -2956,6 +3272,16 @@ P5.V.1.X5.h2 | DISFact.NonVac.trace_virt_momenta | NonVacuityVertexVirtTrace.lea
 P5.V.1.X5.d3 | DISFact.NonVac.virtDen | NonVacuityVertexVirtTrace.lean:93 | The product of the three Feynman denominators at `i0 = η`, invariants `l²`, `...
 P5.V.1.X5.d4 | DISFact.NonVac.virtMat | NonVacuityVertexVirtTrace.lean:97 | The matrix of the hard line of `vertexG`
 P5.V.1.X5.a | DISFact.NonVac.trace_virt_exact | NonVacuityVertexVirtTrace.lean:104 | The two traces of the exact virtual vertex cut
+P5.V.1.X6.d44 | DISFact.NonVac.jetNum | NonVacuityVertexVirtUV.lean:17 | The numerator at the jet pole, `l = y K`; `Km = k_T²/(2K⁺)`, `Kp = K⁺`
+P5.V.1.X6.h70 | DISFact.NonVac.jet_num | NonVacuityVertexVirtUV.lean:20 | The two parts of the numerator at the jet pole
+P5.V.1.X6.h71 | DISFact.NonVac.uv_num | NonVacuityVertexVirtUV.lean:40 | The UV numerators at `ε = 0` add up to a linear function of `y`
+P5.V.1.X6.h72 | DISFact.NonVac.integral_linear | NonVacuityVertexVirtUV.lean:63 | Integral of a linear function
+P5.V.1.X6.d45 | DISFact.NonVac.famW | NonVacuityVertexVirtUV.lean:75 | The scaleless tadpole of the first region
+P5.V.1.X6.d46 | DISFact.NonVac.virtJet | NonVacuityVertexVirtUV.lean:80 | The jet coefficient
+P5.V.1.X6.9a | DISFact.NonVac.famJ_add_famW | NonVacuityVertexVirtUV.lean:87 | The jet pole
+P5.V.1.X6.9b | DISFact.NonVac.integral_famU_add_famW | NonVacuityVertexVirtUV.lean:124 | The UV pole
+P5.V.1.X6.h73 | DISFact.NonVac.dominated_famW | NonVacuityVertexVirtUV.lean:144 | The tadpole is a dominated holomorphic family
+P5.V.1.X6.9 | DISFact.NonVac.integral_poles | NonVacuityVertexVirtUV.lean:189 | The two pole coefficients
 P5.F | DISFact.sum_conv_coeff_odd | OddOrder.lean:10 | At odd coupling power the highest hard coefficient multiplies the order-one PDF
 P5.F | DISFact.sum_conv_coeff_eq_of_agree | OddOrder.lean:21 | Any witness agreeing through hard order J gives the full factorized sum throu...
 P5.F | DISFact.sum_conv_oneLoopCoeff_three | OddOrder.lean:34 | The existing one-loop coefficient witness also suffices for the factorized su...
