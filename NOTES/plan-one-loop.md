@@ -18,7 +18,7 @@ Details: `study-p4k2-matching.md` (A), `study-p4k2-kernel.md` (B), `study-witnes
 | D2 (#258) | B133: projected momentum at the hard end of a K gluon | **approved** (A) | h12.a0, h15 |
 | D3 (#259) | B134: several gluons in `holder_gluon` | **done** (A), #293 | h12.b |
 | D4 (#260) | the three `sorry` branches (B, section 7): `0` for graphs of order above two in `partonicDISValue`, `partonicPDFValue`; `0` for gluon in gluon at order two (derived: scaleless); `couplingPow` from PR #226 | **approved**, implemented 2026-12-27 on `lead/fill-sorry-branches`: the three definitions have no `sorryAx`; the only declaration with its own `sorry` under [P5.1] is `tendsto_sum_regionTermValue` [P4] | `#print axioms` of [P5.1] |
-| D5 (#271) | B135: [P5.V] and [R.15c.3] | open | [P5.V] only |
+| D5 (#271) | B135: [P5.V] and [R.15c.3] | [P5.V.1] proved 2026-12-30 (`GraphRemainderSuppressed` in place of H4, H5); [P5.V] open; [R.15c.3] withdrawn | [P5.V] only |
 
 [P4] is stated for every `k` and every `ξ`. A new theorem [P4.le2] with `k ≤ 2`, `ξ = 1` is enough for [P5.1a], which has both. Decision (project lead, 2026-12-27): [P4] `tendsto_sum_regionTermValue` is restricted to `k ≤ 2` and `ξ = 1` as part of #261 (before: it keeps its general statement); a separate [P4.le2] is not needed. Reason: with the value 0 above order two (#260) it is probably false at even `k ≥ 4`.
 

@@ -75,6 +75,16 @@ H3.m5 | DISFact.TargetSubgraph.sum_left_two_leg | DecayMargin.lean:91 | The left
 H3.m6 | DISFact.TargetSubgraph.two_leg_margin | DecayMargin.lean:97 | The margin of two legs at plus momentum at most `P₁`
 H3.m7 | DISFact.TargetSubgraph.margin_pos | DecayMargin.lean:104 | The margin `1 − P₁/P⁺` is positive for `P₁ < P⁺`
 H3.m8 | DISFact.integrable_one_add_abs_add_sq_rpow | DecayMargin.lean:110 | Integrable majorant `(1 + |k⁻| + k_T²)^{−s}` for every total power `s > 2`
+P5.V.1.W1 | DISFact.edgeWeight | EdgeWitness.lean:17 | Edge weight
+P5.V.1.W2 | DISFact.spacelikeCutoff_sub_one | EdgeWitness.lean:23 | `ψ(u - 1) = 1 - u` for `0 ≤ u ≤ 1`
+P5.V.1.W3 | DISFact.edgeWeight_exchange | EdgeWitness.lean:28 | The edge weight does not change when two identical legs are exchanged
+P5.V.1.W4 | DISFact.edgeQuarkTarget | EdgeWitness.lean:36 | Witness target of [P5.V.1] for flavor `f`
+P5.V.1.W5 | DISFact.edgeWeight_lip | EdgeWitness.lean:40 | The edge weight is Lipschitz with constant 1 in `collinearDist`
+P5.V.1.W6 | DISFact.edgeQuarkTarget_collinearScaling | EdgeWitness.lean:51 | The witness obeys H3 , with all its clauses
+P5.V.1.W8 | DISFact.edgeQuarkTarget_support | EdgeWitness.lean:62 | Support
+P5.V.1.W7 | DISFact.edgeQuarkTarget_density | EdgeWitness.lean:76 | Tree density, relative form
+P5.V.1.W9 | DISFact.edgeQuarkTarget_density_eq | EdgeWitness.lean:90 | Tree density in closed form
+P5.V.1.W10 | DISFact.edgeQuarkTarget_density_ne | EdgeWitness.lean:126 | The tree density is not 0 at `k = (1/2, -1, 0_T)`
 G.42a | DISFact.FGraph.adj_symm | Examples.lean:31 | The propagator relation on vertices is symmetric (propagators are undirected)
 G.42b | DISFact.FGraph.connected_of_root | Examples.lean:38 | A graph is connected if every vertex is reachable from one root
 G.42c | DISFact.FGraph.inducedConnected_of_root | Examples.lean:55 | A vertex set induces a connected subgraph if every member is reachable from o...
