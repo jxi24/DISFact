@@ -177,6 +177,7 @@ import DISFact.Renorm.CouplingSeries
 import DISFact.Renorm.CouplingGhost
 import DISFact.Renorm.CouplingFactors
 import DISFact.Renorm.MSbar
+import DISFact.Renorm.ConvolutionSlots
 import DISFact.Renorm.Hypotheses
 import DISFact.Graphs.BornCheck
 import DISFact.Renorm.Laurent

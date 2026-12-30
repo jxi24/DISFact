@@ -12514,6 +12514,21 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.T8 | `DISFact.CutGraph.IsDISBase.isRegion_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | `{T}` is a region given a region and the clauses [RG.5a], [RG.5b] |
 | RG.T9 | `DISFact.CutGraph.IsDISBase.exists_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | The target vertex |
 | RG.T10 | `DISFact.CutGraph.IsDISBase.exists_top_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | B32 (g): the top region is target-only, with one parton per side |
+| P4 | `DISFact.ConvolutionSlots.orders` | `DISFact/Renorm/ConvolutionSlots.lean` | def | def |  |
+| P4 | `DISFact.ConvolutionSlots.mem_orders` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| P4 | `DISFact.ConvolutionSlots.bounded_orders` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| P4 | `DISFact.ConvolutionSlots.dis_orders` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| P4 | `DISFact.ConvolutionSlots.orders_through_four` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| R.8 | `DISFact.ConvolutionSlots.Admissible` | `DISFact/Renorm/ConvolutionSlots.lean` | def | def |  |
+| R.8 | `DISFact.ConvolutionSlots.pair` | `DISFact/Renorm/ConvolutionSlots.lean` | def | def |  |
+| R.8 | `DISFact.ConvolutionSlots.IteratedDomain` | `DISFact/Renorm/ConvolutionSlots.lean` | def | def |  |
+| R.8 | `DISFact.ConvolutionSlots.Admissible.mul` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| R.8 | `DISFact.ConvolutionSlots.conv_mul` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| R.8 | `DISFact.ConvolutionSlots.domain_product` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| R.8 | `DISFact.ConvolutionSlots.pair_product` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| R.8 | `DISFact.ConvolutionSlots.pair_product_swap` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| R.9 | `DISFact.ConvolutionSlots.pair_delta_right` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
+| R.9 | `DISFact.ConvolutionSlots.pair_delta_left` | `DISFact/Renorm/ConvolutionSlots.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.CouplingExpansion.coeff_comp_mul_pow` | `DISFact/Renorm/CouplingComposition.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.CouplingExpansion.first_Za` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.CouplingExpansion.square_coeff_two` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
