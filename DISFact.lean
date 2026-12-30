@@ -340,6 +340,8 @@ import DISFact.Assembly.NonVacuityVertexVirtCont
 import DISFact.Assembly.NonVacuityVertexVirtDom
 import DISFact.Assembly.NonVacuityVertexVirtEnd
 import DISFact.Assembly.NonVacuityVertexLimit
+import DISFact.Assembly.NonVacuityVertexBound
+import DISFact.Assembly.NonVacuityVertexBoundRed
 import DISFact.Assembly.NonVacuityVertexVirtEta
 import DISFact.Assembly.NonVacuityVertexVirtFam
 import DISFact.Assembly.NonVacuityVertexRealAmp
