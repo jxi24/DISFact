@@ -7,16 +7,14 @@ namespace DISFact.GE
 open GluonNet
 section
 variable {nf : ℕ} (v : Equiv.Perm (Fin 3)) (e : Equiv.Perm (Fin 6))
-local notation "G₀" => pdfTree (Parton.gluon : Parton nf)
-local notation "G₁" => CutGraph.relabel G₀ v e
 
 /-- **[G.38]** Relabelled internal gluon ports are the operator pair in either order. -/
 private theorem tree_ports :
     ∃ rev : Bool, (List.finRange 6).filter (fun h : Fin 6 =>
-      (G₁).g.field h == .gluon && !((G₁).g.kind ((G₁).g.vtx h) == .target)) =
+      ((pdfTree (.gluon : Parton nf)).relabel v e).g.field h == .gluon && !(((pdfTree (.gluon : Parton nf)).relabel v e).g.kind (((pdfTree (.gluon : Parton nf)).relabel v e).g.vtx h) == .target)) =
       if rev then [e 4,e 2] else [e 2,e 4] := by
   suffices hp : ((List.finRange 6).filter (fun h : Fin 6 =>
-      (G₁).g.field h == .gluon && !((G₁).g.kind ((G₁).g.vtx h) == .target))).Perm
+      ((pdfTree (.gluon : Parton nf)).relabel v e).g.field h == .gluon && !(((pdfTree (.gluon : Parton nf)).relabel v e).g.kind (((pdfTree (.gluon : Parton nf)).relabel v e).g.vtx h) == .target))).Perm
         [e 2,e 4] by
     rcases List.perm_pair.1 hp with h|h
     · exact ⟨false,h⟩
@@ -31,7 +29,7 @@ private theorem tree_ports :
   fin_cases x <;> simp (config := {decide := true}) [Parton.toField, FieldKind.dual]
 
 /-- **[G.38]** There are no internal gluon propagators on any labelled tree. -/
-private theorem tree_no_inner : innerGluonReps (Γ := G₁) = [] := by
+private theorem tree_no_inner : innerGluonReps (Γ := (pdfTree (.gluon : Parton nf)).relabel v e) = [] := by
   refine filter_eq_nil_of_none fun y hy => ?_
   obtain ⟨x,rfl⟩ := e.surjective y
   have hf := (Bool.and_eq_true _ _ |>.mp (List.mem_filter.mp hy).2).2
@@ -41,42 +39,42 @@ private theorem tree_no_inner : innerGluonReps (Γ := G₁) = [] := by
 
 /-- **[G.38]** The two possible target ends are read at the transported half-edges. -/
 private theorem tree_pair_data (μ : Fin 6 → Fin 4) (rev : Bool) :
-    (if rev then [e 4,e 2] else [e 2,e 4]).flatMap (fixedVertex (G₁)) = [] ∧
-    (if rev then [e 4,e 2] else [e 2,e 4]).flatMap (targetEnd (G₁) μ) =
+    (if rev then [e 4,e 2] else [e 2,e 4]).flatMap (fixedVertex ((pdfTree (.gluon : Parton nf)).relabel v e)) = [] ∧
+    (if rev then [e 4,e 2] else [e 2,e 4]).flatMap (targetEnd ((pdfTree (.gluon : Parton nf)).relabel v e) μ) =
       if rev then [targetPiece (e 4) (μ (e 1)),targetPiece (e 2) (μ (e 0))]
       else [targetPiece (e 2) (μ (e 0)),targetPiece (e 4) (μ (e 1))] := by
-  have A : ∀ i : Fin 6, fixedVertex (G₁) (e i) = [] := by
+  have A : ∀ i : Fin 6, fixedVertex ((pdfTree (.gluon : Parton nf)).relabel v e) (e i) = [] := by
     intro i
     dsimp only [fixedVertex]
     erw [relabel_vtx, relabel_kind]
     fin_cases i <;> rfl
-  have B (i : Fin 6) (h : (G₀).g.kind ((G₀).g.vtx ((G₀).g.pair i)) = .target) :
-      targetEnd (G₁) μ (e i) = [targetPiece (e i) (μ (e ((G₀).g.pair i)))] := by
+  have B (i : Fin 6) (h : (pdfTree (.gluon : Parton nf)).g.kind ((pdfTree (.gluon : Parton nf)).g.vtx ((pdfTree (.gluon : Parton nf)).g.pair i)) = .target) :
+      targetEnd ((pdfTree (.gluon : Parton nf)).relabel v e) μ (e i) = [targetPiece (e i) (μ (e ((pdfTree (.gluon : Parton nf)).g.pair i)))] := by
     dsimp only [targetEnd]
     erw [relabel_pair, relabel_vtx, relabel_kind, h]
     rfl
   cases rev <;> constructor
-  · change fixedVertex (G₁) (e 2) ++ (fixedVertex (G₁) (e 4) ++ []) = []
+  · change fixedVertex ((pdfTree (.gluon : Parton nf)).relabel v e) (e 2) ++ (fixedVertex ((pdfTree (.gluon : Parton nf)).relabel v e) (e 4) ++ []) = []
     rw [A, A]; rfl
-  · change targetEnd (G₁) μ (e 2) ++ (targetEnd (G₁) μ (e 4) ++ []) = _
+  · change targetEnd ((pdfTree (.gluon : Parton nf)).relabel v e) μ (e 2) ++ (targetEnd ((pdfTree (.gluon : Parton nf)).relabel v e) μ (e 4) ++ []) = _
     rw [B 2 rfl, B 4 rfl]; rfl
-  · change fixedVertex (G₁) (e 4) ++ (fixedVertex (G₁) (e 2) ++ []) = []
+  · change fixedVertex ((pdfTree (.gluon : Parton nf)).relabel v e) (e 4) ++ (fixedVertex ((pdfTree (.gluon : Parton nf)).relabel v e) (e 2) ++ []) = []
     rw [A, A]; rfl
-  · change targetEnd (G₁) μ (e 4) ++ (targetEnd (G₁) μ (e 2) ++ []) = _
+  · change targetEnd ((pdfTree (.gluon : Parton nf)).relabel v e) μ (e 4) ++ (targetEnd ((pdfTree (.gluon : Parton nf)).relabel v e) μ (e 2) ++ []) = _
     rw [B 2 rfl, B 4 rfl]; rfl
 
 /-- **[G.38]** A relabelled tree has the same spin kernel on the
 transported assignment, with momenta read at the two operator slots. -/
-theorem lorentzNetD_tree_label (t : Term (G₁)) (H : HardSplit (G₁)) (η K : ℝ) (d : ℂ)
-    (splitH : H.extra = true ∨ ∀ j, H.dir j = 0) (σ : Assign (G₀)) :
+theorem lorentzNetD_tree_label (t : Term ((pdfTree (.gluon : Parton nf)).relabel v e)) (H : HardSplit ((pdfTree (.gluon : Parton nf)).relabel v e)) (η K : ℝ) (d : ℂ)
+    (splitH : H.extra = true ∨ ∀ j, H.dir j = 0) (σ : Assign (pdfTree (.gluon : Parton nf))) :
     lorentzNetD t H η d (fun h => σ (e.symm h)) K (e 2) (e 4) =
       some (treeSpin K ⟨0,0,(lcNeg (t.propMom (e 2) H.loops)).perp⟩
         ⟨0,0,(t.propMom (e 4) H.loops).perp⟩
         (gluonOpDot (lcNeg (t.propMom (e 2) H.loops)) (t.propMom (e 4) H.loops)
           (ltCoeff t H.dir (e 2)) (ltCoeff t H.dir (e 4)) H.lsq / K) (σ 0).1 (σ 1).1) := by
   obtain ⟨rev,hh⟩ := tree_ports (nf := nf) v e
-  let μ := fun h : Fin 6 => spin4 ((G₀).g.field (e.symm h)) (σ (e.symm h)).1
-  have hm (i : Fin 6) : μ (e i) = spin4 ((G₀).g.field i) (σ i).1 := by
+  let μ := fun h : Fin 6 => spin4 ((pdfTree (.gluon : Parton nf)).g.field (e.symm h)) (σ (e.symm h)).1
+  have hm (i : Fin 6) : μ (e i) = spin4 ((pdfTree (.gluon : Parton nf)).g.field i) (σ i).1 := by
     unfold μ
     rw [Equiv.symm_apply_apply]
   obtain ⟨hf,he⟩ := tree_pair_data (nf := nf) v e μ rev
@@ -94,13 +92,13 @@ theorem lorentzNetD_tree_label (t : Term (G₁)) (H : HardSplit (G₁)) (η K : 
 
 /-- **[G.38]** The operator search is unique on each side of a labelled tree. -/
 theorem gluonPdfEnd_tree_label :
-    gluonPdfEnd (G₁) true = some (e 2) ∧ gluonPdfEnd (G₁) false = some (e 4) := by
+    gluonPdfEnd ((pdfTree (.gluon : Parton nf)).relabel v e) true = some (e 2) ∧ gluonPdfEnd ((pdfTree (.gluon : Parton nf)).relabel v e) false = some (e 4) := by
   have key (l : Bool) (i : Fin 3) (x : Fin 6)
-      (hi : (G₀).side i = l) (hk : (G₀).g.kind i = .pdfOp .gluon)
-      (hx : (hList (G₀) i).filter (fun h => decide ((G₀).g.field h = .gluon)) = [x]) :
-      gluonPdfEnd (G₁) l = some (e x) := by
+      (hi : (pdfTree (.gluon : Parton nf)).side i = l) (hk : (pdfTree (.gluon : Parton nf)).g.kind i = .pdfOp .gluon)
+      (hx : (hList (pdfTree (.gluon : Parton nf)) i).filter (fun h => decide ((pdfTree (.gluon : Parton nf)).g.field h = .gluon)) = [x]) :
+      gluonPdfEnd ((pdfTree (.gluon : Parton nf)).relabel v e) l = some (e x) := by
     unfold gluonPdfEnd
-    erw [find?_eq_some_of_unique (p := fun w => (G₁).side w == l && (G₁).g.kind w == .pdfOp .gluon) (List.mem_finRange (v i)) (by
+    erw [find?_eq_some_of_unique (p := fun w => ((pdfTree (.gluon : Parton nf)).relabel v e).side w == l && ((pdfTree (.gluon : Parton nf)).relabel v e).g.kind w == .pdfOp .gluon) (List.mem_finRange (v i)) (by
       erw [relabel_side, relabel_kind, hi, hk]; simp) (by
       intro y _ hy
       obtain ⟨z,rfl⟩ := v.surjective y
@@ -111,18 +109,18 @@ theorem gluonPdfEnd_tree_label :
   exact ⟨key true 1 2 rfl rfl rfl, key false 2 4 rfl rfl rfl⟩
 
 /-- **[GE.E25]** The tree Wilson cut and all vertex colours commute with labelling. -/
-theorem gluonColorD_tree_label (σ : Assign (G₀)) :
-    gluonColorD (fun h => σ (e.symm h) : Assign (G₁)) (e 2) (e 4) =
+theorem gluonColorD_tree_label (σ : Assign (pdfTree (.gluon : Parton nf))) :
+    gluonColorD (fun h => σ (e.symm h) : Assign ((pdfTree (.gluon : Parton nf)).relabel v e)) (e 2) (e 4) =
       gluonColorD σ 2 4 := by
-  let τ : Assign (G₁) := fun h => σ (e.symm h)
-  have path (i r : Fin 6) (x : Fin 3) (hi : (G₀).g.vtx i = x)
-      (hr : (hList (G₀) x).filter (fun h => decide ((G₀).g.field h = .eikonal)) = [r])
-      (cut : Canon.isCut (G₀) r = true) : wilsonPathColors τ (e i) = some [] := by
-    have hc := (isCut_relabel (G₀) v e r).trans cut
+  let τ : Assign ((pdfTree (.gluon : Parton nf)).relabel v e) := fun h => σ (e.symm h)
+  have path (i r : Fin 6) (x : Fin 3) (hi : (pdfTree (.gluon : Parton nf)).g.vtx i = x)
+      (hr : (hList (pdfTree (.gluon : Parton nf)) x).filter (fun h => decide ((pdfTree (.gluon : Parton nf)).g.field h = .eikonal)) = [r])
+      (cut : Canon.isCut (pdfTree (.gluon : Parton nf)) r = true) : wilsonPathColors τ (e i) = some [] := by
+    have hc := (isCut_relabel (pdfTree (.gluon : Parton nf)) v e r).trans cut
     unfold wilsonPathColors
     erw [relabel_vtx, hi, findField_relabelT (σV := v) (σH := e) .gluon x .eikonal hr]
     change wilsonWalk τ (5+1) (e r) = _
-    have doneCut (y : Fin (G₁).g.nH) (hy : Canon.isCut (G₁) y = true) :
+    have doneCut (y : Fin ((pdfTree (.gluon : Parton nf)).relabel v e).g.nH) (hy : Canon.isCut ((pdfTree (.gluon : Parton nf)).relabel v e) y = true) :
         wilsonWalk τ (Nat.succ 5) y = some [] := by
       rw [wilsonWalk, ite_eq_left hy]
     exact doneCut _ hc
@@ -132,9 +130,9 @@ theorem gluonColorD_tree_label (σ : Assign (G₀)) :
     erw [relabel_kind]
     fin_cases x <;> rfl
   have V₀ (y : Fin 3) : gluonPdfVertexColor σ y = 1 := by fin_cases y <;> rfl
-  have A (i : Fin 6) : adjOf ((G₁).g.field (e i)) (τ (e i)).2 =
-      adjOf ((G₀).g.field i) (σ i).2 := by
-    change adjOf ((G₀).g.field (e.symm (e i))) (σ (e.symm (e i))).2 = _
+  have A (i : Fin 6) : adjOf (((pdfTree (.gluon : Parton nf)).relabel v e).g.field (e i)) (τ (e i)).2 =
+      adjOf ((pdfTree (.gluon : Parton nf)).g.field i) (σ i).2 := by
+    change adjOf ((pdfTree (.gluon : Parton nf)).g.field (e.symm (e i))) (σ (e.symm (e i))).2 = _
     rw [Equiv.symm_apply_apply]
   have W : wilsonColor τ (e 2) (e 4) = wilsonColor σ 2 4 := by
     rw [wilsonColor_of_nil _ _ _ (path 2 3 1 rfl rfl rfl) (path 4 5 2 rfl rfl rfl),
@@ -148,14 +146,14 @@ theorem gluonColorD_tree_label (σ : Assign (G₀)) :
 
 /-- **[G2.g1]** Apply D1 after reindexing the assignment sum. Only the
 common-colour assignments require a target matrix identity. -/
-theorem tree_label_sum (t : Term (G₁)) (H : HardSplit (G₁)) (η K : ℝ) (d : ℂ)
+theorem tree_label_sum (t : Term ((pdfTree (.gluon : Parton nf)).relabel v e)) (H : HardSplit ((pdfTree (.gluon : Parton nf)).relabel v e)) (η K : ℝ) (d : ℂ)
     (splitH : H.extra = true ∨ ∀ j, H.dir j = 0)
     (M : Fin 8 → Fin 4 → Fin 4 → ℂ)
     (hm : ∀ x, targetFactor t (fun h => treeGluonAssign nf x (e.symm h))
         H.loops (v 0) = M x.1 x.2.1 x.2.2)
     (left : ∀ c b, M c 0 b = M c 3 b)
     (right : ∀ c a, M c a 0 = M c a 3) :
-    (gluonPdfSum (G₁) fun τ =>
+    (gluonPdfSum ((pdfTree (.gluon : Parton nf)).relabel v e) fun τ =>
       (lorentzNetD t.factorTerm H η d τ K (e 2) (e 4)).map fun z =>
         gluonColorD τ (e 2) (e 4) * targetFactor t τ H.loops (v 0) * z) =
       some ((K : ℂ) * ∑ c, (M c 1 1 + M c 2 2)) := by
@@ -164,9 +162,9 @@ theorem tree_label_sum (t : Term (G₁)) (H : HardSplit (G₁)) (η K : ℝ) (d 
   let q := u.propMom (e 4) H.loops
   let w := gluonOpDot p q (ltCoeff u H.dir (e 2)) (ltCoeff u H.dir (e 4)) H.lsq / K
   let S := treeSpin K ⟨0,0,p.perp⟩ ⟨0,0,q.perp⟩ w
-  let A (σ : Assign (G₀)) := targetFactor t (fun h => σ (e.symm h)) H.loops (v 0)
-  let F (σ : Assign (G₀)) := some (A σ * S (σ 0).1 (σ 1).1)
-  refine (gluonPdfSum_relabel (Γ := G₀) v e
+  let A (σ : Assign (pdfTree (.gluon : Parton nf))) := targetFactor t (fun h => σ (e.symm h)) H.loops (v 0)
+  let F (σ : Assign (pdfTree (.gluon : Parton nf))) := some (A σ * S (σ 0).1 (σ 1).1)
+  refine (gluonPdfSum_relabel (Γ := pdfTree (.gluon : Parton nf)) v e
     (fun σ => (F σ).map fun z => gluonColorD σ 2 4 * z) _ ?_).trans ?_
   · intro σ _
     rw [lorentzNetD_tree_label v e _ _ _ _ _ splitH σ, gluonColorD_tree_label v e σ]
@@ -184,9 +182,9 @@ theorem tree_label_sum (t : Term (G₁)) (H : HardSplit (G₁)) (η K : ℝ) (d 
 
 /-- **[G2.g1]** Every labelling contributes the same weighted density,
 even when the routing and split are chosen separately on each labelling. -/
-theorem gluonOpPre_label_density (k : Kin nf) (R : MomentumRouting (G₁))
+theorem gluonOpPre_label_density (k : Kin nf) (R : MomentumRouting ((pdfTree (.gluon : Parton nf)).relabel v e))
     (hc : ∀ j, R.coord j = e 3) (hq : ∀ h, R.qCoeff h = 0)
-    (H : HardSplit (G₁)) (η ξ : ℝ) (d : ℂ)
+    (H : HardSplit ((pdfTree (.gluon : Parton nf)).relabel v e)) (η ξ : ℝ) (d : ℂ)
     (pdf : k.pdf = some (.gluon, ξ)) (gauge : k.gaugeParam = 1)
     (splitH : H.extra = true ∨ ∀ j, H.dir j = 0)
     (l : LC) (hl : H.loops default = l) (slice : l.plus = ξ * k.T.Pplus)
@@ -203,7 +201,7 @@ theorem gluonOpPre_label_density (k : Kin nf) (R : MomentumRouting (G₁))
     exact h
   have hs := tree_label_sum v e (Term.base k R) H η (ξ * k.T.Pplus) d splitH
     (treePairMatrix k.T l) hm left right
-  have hp : (G₁).g.gPower ≤ 2 := by
+  have hp : ((pdfTree (.gluon : Parton nf)).relabel v e).g.gPower ≤ 2 := by
     rw [CutGraph.gPower_relabel, gPower_pdfTree]; decide
   have ht := gluonPdfEnd_tree_label (nf := nf) v e
   have hpdf : (Term.base k R).kin.pdf = some (.gluon, ξ) := pdf
