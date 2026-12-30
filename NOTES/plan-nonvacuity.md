@@ -315,7 +315,7 @@ tends to `(dJ'/dε)(0) − (dJ/dε)(0) + A(0) + V(0)`. Open: this form of the vi
 *Result* (`exactVertexLimit_mirror` [X8]): `ExactVertexLimit` for `outerLeftG`, `vertexG` implies `ExactVertexLimit` for `outerRightG`, `vertexRG`, with the conjugate limit. So only the first order has to be computed;
 `orderBound_vertex_of_first` [X8.11] gives both order bounds from it.
 
-*Why:* for every `ε` and all labellings, `evalD (right cut) ε = conj (evalD (left cut) (conj ε))`: real cut [X8.6f] (any `ξ`), virtual cut [X8.8] (`ξ = 1`). Both hold for any target with [GammaTarget] and a real tree
+*Why:* for every `ε` and all labellings, `evalD (right cut) ε = conj (evalD (left cut) (conj ε))`: real cut [X8.6f] (any `ξ`), virtual cut [X8.8] (`ξ = 1`). Both hold for any target with `GammaTarget` and a real tree
 density, and need no statement on the size of the values.
 
 - Conjugation of the regulated integrals ([X8.1], `SplitConj.lean`): `splitDR`, `endpointRegAny`, `limCont` of the conjugate integrand at `ε` are the conjugate values at `conj ε`, also where the integrals are junk values.
