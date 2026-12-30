@@ -332,6 +332,7 @@ import DISFact.Assembly.NonVacuityVertexVirtFam
 import DISFact.Assembly.NonVacuityVertexVirtForm
 import DISFact.Assembly.NonVacuityVertexVirtGraph
 import DISFact.Assembly.NonVacuityVertexVirtHard
+import DISFact.Assembly.NonVacuityVertexVirtHolo
 import DISFact.Assembly.NonVacuityVertexVirtLim
 import DISFact.Assembly.NonVacuityVertexVirtLines
 import DISFact.Assembly.NonVacuityVertexVirtMinus
