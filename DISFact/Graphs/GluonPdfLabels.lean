@@ -208,9 +208,9 @@ theorem gluonOpPre_label_density (k : Kin nf) (R : MomentumRouting ((pdfTree (.g
   have hg : (Term.base k R).kin.gaugeParam = 1 := gauge
   unfold gluonOpPre
   rw [hpdf, ht.1, ht.2, findTarget_relabelT]
-  simp only [hg, hp, splitH, true_and, closedFermionLoops_relabelT, eikLinesD_relabelT,
-    pow_zero, mul_one]
+  simp only [closedFermionLoops_relabelT, eikLinesD_relabelT, pow_zero, mul_one]
   rw [ite_eq_left (by
+    refine ⟨hg, hp, splitH, ?_⟩
     intro y
     obtain ⟨z,rfl⟩ := v.surjective y
     erw [relabel_kind]
@@ -241,6 +241,61 @@ theorem gluonOpPre_label_sum {nf : ℕ} (k : Kin nf) (η ξ : ℝ) (d : ℂ)
   simp only [val, Option.getD_some, Finset.sum_const, Finset.card_univ,
     Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
   norm_num [Nat.factorial]
-  <;> ring
+  ring
+
+/-- **[G2.g1]** The canonical routing exists and pins the loop to the
+transported cut Wilson edge, including for gluon operators. -/
+theorem gluon_tree_routing {nf : ℕ} (v : Equiv.Perm (Fin 3)) (e : Equiv.Perm (Fin 6)) :
+    ∃ R ∈ routing ((pdfTree (.gluon : Parton nf)).relabel v e),
+      (∀ j, R.coord j = e 3) ∧ ∀ h, R.qCoeff h = 0 := by
+  have hp := CutGraph.IsPDF.relabel (pdfTree_gluon_isPDF (nf := nf)) v e
+  obtain ⟨R,hR,⟨j,hj⟩,hq⟩ := routing_pdf_cutWilson hp (e 3) (by
+    erw [Canon.cutWilson_relabel]; rfl) (by erw [side_vtx_relabel]; rfl)
+  exact ⟨R,hR,fun i => (congrArg R.coord (Subsingleton.elim i j)).trans hj,hq⟩
+
+/-- **[G2.g1]** The labelled order-zero integrand at a common momentum.
+The routing and contraction success proofs below justify the default. -/
+noncomputable def gluonTreeSlice {nf : ℕ} (k : Kin nf) (η : ℝ) (d : ℂ) (l : LC) : ℂ :=
+  ∑ v : Equiv.Perm (Fin 3), ∑ e : Equiv.Perm (Fin 6),
+    ((routing ((pdfTree (.gluon : Parton nf)).relabel v e)).bind fun R =>
+      gluonOpPre (Term.base k R) ⟨fun _ => 0, fun _ => l, 0, false⟩ η d).getD 0
+
+/-- **[G2.g1]** The canonical labelled sum equals the transverse density,
+without any external choice of momentum routing. -/
+theorem gluonTreeSlice_eq {nf : ℕ} (k : Kin nf) (η ξ : ℝ) (d : ℂ)
+    (pdf : k.pdf = some (.gluon, ξ)) (gauge : k.gaugeParam = 1)
+    (l : LC) (slice : l.plus = ξ * k.T.Pplus)
+    (left : ∀ c b, treePairMatrix k.T l c 0 b = treePairMatrix k.T l c 3 b)
+    (right : ∀ c a, treePairMatrix k.T l c a 0 = treePairMatrix k.T l c a 3) :
+    gluonTreeSlice k η d l = k.T.treeGluonDensity l := by
+  classical
+  choose R hR hdata using gluon_tree_routing (nf := nf)
+  let H (v : Equiv.Perm (Fin 3)) (e : Equiv.Perm (Fin 6)) :
+      HardSplit ((pdfTree (.gluon : Parton nf)).relabel v e) :=
+    ⟨fun _ => 0, fun _ => l, 0, false⟩
+  refine Eq.trans ?_ (gluonOpPre_label_sum k η ξ d pdf gauge l slice left right R H
+    (fun v e => (hdata v e).1) (fun v e => (hdata v e).2)
+    (fun _ _ => rfl) (fun _ _ => Or.inr fun _ => rfl))
+  unfold gluonTreeSlice
+  refine Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun e _ => ?_
+  have hr : routing ((pdfTree (.gluon : Parton nf)).relabel v e) = some (R v e) := hR v e
+  rw [hr]
+  rfl
+
+open MeasureTheory in
+/-- **[G2.g1]** Collins's interior tree PDF as the integral of the staged
+evaluator summed over all tree labellings on the measured slice. -/
+theorem gluonTreeSlice_integral {nf : ℕ} (k : Kin nf) (η ξ : ℝ) (d : ℂ)
+    (pdf : k.pdf = some (.gluon, ξ)) (gauge : k.gaugeParam = 1)
+    (hT : k.T.CollinearScaling) (hξ : 0 < ξ) (hξ1 : ξ < 1)
+    (left : ∀ l c b, treePairMatrix k.T l c 0 b = treePairMatrix k.T l c 3 b)
+    (right : ∀ l c a, treePairMatrix k.T l c a 0 = treePairMatrix k.T l c a 3) :
+    collinsTreePdf k.T k.T.treeGluonDensity ξ =
+      ((2 * Real.pi : ℂ) ^ 4)⁻¹ * ∫ p : LF.Momentum,
+        gluonTreeSlice k η d ⟨ξ * k.T.Pplus, p.1, p.2⟩ := by
+  rw [collinsTreePdf_gluon_eq_integral hT hξ hξ1]
+  refine congrArg _ (integral_congr_ae (ae_of_all _ fun p => ?_))
+  exact (gluonTreeSlice_eq k η ξ d pdf gauge ⟨ξ * k.T.Pplus, p.1, p.2⟩ rfl
+    (left _) (right _)).symm
 
 end DISFact.GE
