@@ -327,6 +327,7 @@ import DISFact.Assembly.NonVacuityVertexVirtAna
 import DISFact.Assembly.NonVacuityVertexVirtBound
 import DISFact.Assembly.NonVacuityVertexVirtCont
 import DISFact.Assembly.NonVacuityVertexVirtDom
+import DISFact.Assembly.NonVacuityVertexVirtEnd
 import DISFact.Assembly.NonVacuityVertexVirtEta
 import DISFact.Assembly.NonVacuityVertexVirtFam
 import DISFact.Assembly.NonVacuityVertexVirtForm

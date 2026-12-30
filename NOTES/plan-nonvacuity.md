@@ -221,7 +221,7 @@ cancellation but is not needed.
 
 - Real cut: at fixed `k`, the mean over `(y, κ)` of a polynomial over the *first* power of the affine function `S² = k² − 2k·l`, analytic in `ε` near 0 with a dominated family, and
   continuous at `s = K² → 0`. This is what is needed from `NonVacuityBall.lean`; not checked whether its present lemmas cover the limit `s → 0`.
-- Virtual cut: see "Virtual cut, run X-2" below. The transverse integral at finite `η` is done; the `l⁺` and `k` integrals and the limit are open.
+- Virtual cut: the value near `ε = 0`, its two poles and the cancellation of the UV pole are proved, see "Virtual cut, run X-3" below. Its finite part at large `Q` is open.
 - Mirror: region terms and UV value are the same for both orders ([X3.e], [X3.f]). Only the exact values need a mirror (complex conjugation). I found mirror lemmas only for pre-integrands.
 
 **Virtual cut, run X-2** (`NonVacuityVertexVirt*.lean`, IDs [P5.V.1.X5.*]).
@@ -252,6 +252,33 @@ transverse integral for every polynomial numerator at every `0 < |ε| < 1/2`, as
 3. The change of variables `(l⁺, τ) → (x₁, x₂)` from the two regions to one simplex. On paper only.
 4. The integral over `(k⁺, k_T)` with a dominated bound. `κ → 0` at the edge of the support has not been studied.
 5. The connection to `evalD` (pattern: `struck_real_value`).
+
+**Virtual cut, run X-3** (`NonVacuityVertexVirt*.lean`, IDs [P5.V.1.X6.*]). The value of the exact cut `vertexG` for the witness near `ε = 0` is proved.
+
+*Route:* the map to `(x₁, x₂)` is not needed. In each region `l⁺` is scaled to `y ∈ (0,1)`; the Feynman parameter `τ` stays. All bounds are uniform in `η ∈ [0,1]` against
+`(K⁺)^{−13/8} (y(1−y))^{−β} (τ(1−τ))^{−β}`, `β < 1`. The witness density vanishes linearly in `−k⁻`, which pays for `κ → 0`.
+
+*Formulas:* `X = −q⁺`, `K⁺ = k⁺ − X`, `K⁻ = k_T²/(2K⁺)`, `T = k_T²`, `κ = −k²`, `D(k) = ` density at `k⁻ = K⁻ − q⁻`, `A`, `B` the photon weights (`photonSplit`).
+
+- For `Re ε < 0`: value `= N(ε) [Γ(1+ε)(−(1/ε)∫famJ + ∫famR + ∫famH) + Γ(ε)∫famU]`, the four integrals analytic at 0 ([X6.7], [X6.7b]). `N = virtNrm`. The pole at `K² → 0` comes only from the region `0 < l⁺ < K⁺`, `τ → 0`.
+- `famJ` alone is not the jet coefficient and `famU` alone is not the Born integrand. The scaleless tadpole of the first region is 0 at `η → 0`; a UV pole and a jet pole cancel in it. With it added to
+  both coefficients ([X6.9a], [X6.9b]):
+  - UV: `¼ D (A K⁻ + B (P⁻)² K⁺)/K⁺` at fixed `(k⁺, k_T)`, the Born integrand;
+  - jet: `virtJet = D · T(1−y)[(A − B P⁺P⁻) q⁻ − X(A K⁻/K⁺ + B (P⁻)²)] / (2K⁺ ((1−y)κ + yQ²))`. The bracket times `T(1−y)` is the full numerator at `l = yK`, `ε = 0` ([X6.h70]).
+- Virtual cut minus the UV value of the exact Born graph `= −R/ε + H(ε)`, `H` analytic at 0, `R = N(0) ∫d³k ∫₀¹dy virtJet` (`jetRes`), on every labelling ([X6.10], `virt_cut_sub_uv`).
+
+*Target for the real cut* (`outerLeftG`, can be proved without the virtual files except the definition `jetRes`): near `ε = 0`
+
+`evalD(real cut) = R/ε + H₁(ε)`, `H₁` continuous at 0, `R = jetRes K (virtC e) (edgeDens f)`.
+
+Then `vtxExact` has a limit (`vtxExact_tendsto_of_real`, [X6.11]). In the real cut `y = l⁺/K⁺` is the gluon fraction and `s = K²`; `−S² = (1−y)κ + yQ²` at `s = 0`. The residue must agree at each fixed
+`(k⁺, k_T, y)`: phase space `∫ds s^{−1−ε}` gives `−1/ε` and `1/S²` gives the second sign. I checked the two signs and the factor only with the formulas `E_V`, `E_R` above (script normalization), not with
+the evaluator of the real cut.
+
+*Checks:* `virtHard` at `η → 0` over the integrand of `E_V` is `−1` (sign convention of the script) to about `4e−9` in 8 cases (`ε = −0.2, −0.35`, two points `(k⁺, k_T)`, each photon mode; fixed `k` only, no
+`ε > 0`). The two closed forms were found with computer algebra before the proof.
+
+*Open:* the finite part at large `Q` (`H(0)` is only shown to exist; `ExactVertexLimit` also needs the rate), and the mirror cut `vertexRG` of the second order.
 
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
