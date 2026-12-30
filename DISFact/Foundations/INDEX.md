@@ -80,6 +80,23 @@ LF.25d | DISFact.LF.detourSet | Contour.lean:185 | Points of the detour
 LF.25b | DISFact.LF.integral_comp_affine_mul | Contour.lean:189 | Affine substitution
 LF.25c | DISFact.LF.integral_detourPoint | Contour.lean:199 | Real-variable form of the detour integral (B15 (b′)
 LF.26 | DISFact.LF.tendsto_integral_detourPoint | Contour.lean:320 | B15 (b′) in real variables
+CS.1 | DISFact.CutSum.cutSum | CutSum.lean:39 | Sum over the cuts of the states in `s` with energies `E`
+CS.1a | DISFact.CutSum.cutSum_congr | CutSum.lean:43 | The sum over the cuts sees only the weights and energies of the states in `s`
+CS.1b | DISFact.CutSum.cutSum_singleton | CutSum.lean:49 | One state
+CS.1c | DISFact.CutSum.cutSum_pair | CutSum.lean:53 | Two states
+CS.1d | DISFact.CutSum.cutSum_pair_eq | CutSum.lean:62 | The sum over the cuts of two states is the difference quotient of the weight
+CS.2 | DISFact.CutSum.smul_cutSum_insert_insert | CutSum.lean:69 | Divided-difference recursion
+CS.3 | DISFact.CutSum.cutSum_polynomial_eq_zero | CutSum.lean:111 | Polynomial weight
+CS.3a | DISFact.CutSum.cutSum_vector_polynomial_eq_zero | CutSum.lean:121 | Polynomial weight with vector coefficients
+CS.4 | DISFact.CutSum.cutSum_frozen_eq_zero | CutSum.lean:135 | Frozen weight
+CS.5 | DISFact.CutSum.cutSum_single_ne_zero | CutSum.lean:144 | Counterexample
+CS.6 | DISFact.CutSum.norm_cutSum_pair | CutSum.lean:158 | Norm of the sum over the cuts of two states
+CS.6a | DISFact.CutSum.norm_cutSum_pair_le | CutSum.lean:165 | Two-state Hölder bound
+CS.6b | DISFact.CutSum.norm_two_states_le | CutSum.lean:173 | Two-state Hölder bound for a function of the energy , written out
+CS.7 | DISFact.CutSum.tendsto_norm_cutSum_distinguishing | CutSum.lean:184 | Counterexample
+CS.8a | DISFact.CutSum.exists_iterated_deriv_eq_zero | CutSum.lean:197 | Iterated Rolle
+CS.8b | DISFact.CutSum.exists_cutSum_eq | CutSum.lean:218 | Mean value form
+CS.8 | DISFact.CutSum.norm_cutSum_le | CutSum.lean:261 | Bound for a smooth weight
 F1.D1a | DISFact.DiracTraceRules.sandwich | Dirac.lean:19 | Sandwich bilinear map `(x, y) ↦ x̸ X y̸`
 F1.D1a | DISFact.DiracTraceRules.sandwich_apply | Dirac.lean:24 | `sandwich γ X x y = x̸ X y̸`
 F1.D1 | DISFact.DiracTraceRules | Dirac.lean:30 | Dirac trace rules in `d` dimensions (axiomatic; no `γ₅`)

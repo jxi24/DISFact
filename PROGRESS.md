@@ -9757,6 +9757,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | LF.25b | `DISFact.LF.integral_comp_affine_mul` | `DISFact/Foundations/Contour.lean` | theorem | proved | Affine substitution |
 | LF.25c | `DISFact.LF.integral_detourPoint` | `DISFact/Foundations/Contour.lean` | theorem | proved | Real-variable form of the detour integral |
 | LF.26 | `DISFact.LF.tendsto_integral_detourPoint` | `DISFact/Foundations/Contour.lean` | theorem | proved | B15 (b′) in real variables |
+| CS.1 | `DISFact.CutSum.cutSum` | `DISFact/Foundations/CutSum.lean` | def | def | Sum over the cuts |
+| CS.1a | `DISFact.CutSum.cutSum_congr` | `DISFact/Foundations/CutSum.lean` | theorem | proved |  |
+| CS.1b | `DISFact.CutSum.cutSum_singleton` | `DISFact/Foundations/CutSum.lean` | theorem | proved |  |
+| CS.1c | `DISFact.CutSum.cutSum_pair` | `DISFact/Foundations/CutSum.lean` | theorem | proved |  |
+| CS.1d | `DISFact.CutSum.cutSum_pair_eq` | `DISFact/Foundations/CutSum.lean` | theorem | proved |  |
+| CS.2 | `DISFact.CutSum.smul_cutSum_insert_insert` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Divided-difference recursion |
+| CS.3 | `DISFact.CutSum.cutSum_polynomial_eq_zero` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Polynomial weight |
+| CS.3a | `DISFact.CutSum.cutSum_vector_polynomial_eq_zero` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Polynomial weight with vector coefficients |
+| CS.4 | `DISFact.CutSum.cutSum_frozen_eq_zero` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Frozen weight |
+| CS.5 | `DISFact.CutSum.cutSum_single_ne_zero` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Counterexample: a weight that selects one cut |
+| CS.6 | `DISFact.CutSum.norm_cutSum_pair` | `DISFact/Foundations/CutSum.lean` | theorem | proved |  |
+| CS.6a | `DISFact.CutSum.norm_cutSum_pair_le` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Two-state Hölder bound |
+| CS.6b | `DISFact.CutSum.norm_two_states_le` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Two-state Hölder bound for a function of the energy |
+| CS.7 | `DISFact.CutSum.tendsto_norm_cutSum_distinguishing` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Counterexample: a weight that tells the cuts apart gives an unbounded sum |
+| CS.8a | `DISFact.CutSum.exists_iterated_deriv_eq_zero` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Iterated Rolle |
+| CS.8b | `DISFact.CutSum.exists_cutSum_eq` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Mean value form |
+| CS.8 | `DISFact.CutSum.norm_cutSum_le` | `DISFact/Foundations/CutSum.lean` | theorem | proved | Bound for a smooth weight |
 | F1.D1a | `DISFact.DiracTraceRules.sandwich` | `DISFact/Foundations/Dirac.lean` | def | def | Sandwich bilinear map |
 | F1.D1a | `DISFact.DiracTraceRules` | `DISFact/Foundations/Dirac.lean` | structure | def |  |
 | F1.D2 | `DISFact.DiracTraceRules.slash_mul_self` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
@@ -12406,6 +12423,54 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.ex5a | `DISFact.targetTadpole_isRegion` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | RG.ex5 | `DISFact.targetTadpole_region_unique` | `DISFact/Regions/Examples.lean` | theorem | proved | The target tadpole has exactly one region, `A = {target, counterterm vertex}` |
 | RG.ex4 | `DISFact.exists_disGraph_without_topRegion` | `DISFact/Regions/Examples.lean` | theorem | proved | A DIS graph without a top region |
+| ER.1 | `DISFact.RegionRole` | `DISFact/Regions/ExtRegion.lean` | inductive | def | Role of a vertex |
+| ER.2 | `(instance)` | `DISFact/Regions/ExtRegion.lean` | instance | def | Order of roles |
+| ER.2a | `DISFact.RegionRole.le_iff` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.2b | `(instance)` | `DISFact/Regions/ExtRegion.lean` | instance | def |  |
+| ER.2c | `(instance)` | `DISFact/Regions/ExtRegion.lean` | instance | def |  |
+| ER.2d | `(instance)` | `DISFact/Regions/ExtRegion.lean` | instance | def |  |
+| ER.2e | `DISFact.RegionRole.soft_lt_coll` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.2f | `DISFact.RegionRole.coll_lt_hard` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.2g | `DISFact.RegionRole.coll_le_coll_iff` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.3 | `DISFact.RegionRole.line` | `DISFact/Regions/ExtRegion.lean` | def | def | Role of an internal line from the roles of its two ends |
+| ER.3a | `DISFact.RegionRole.line_comm` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.3b | `DISFact.RegionRole.line_coll_coll` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.3c | `DISFact.RegionRole.isGLB_line` | `DISFact/Regions/ExtRegion.lean` | theorem | proved | The role of a line is the greatest lower bound of the roles of its ends |
+| ER.4 | `DISFact.ExtLabel` | `DISFact/Regions/ExtRegion.lean` | abbrev | def | Extended label |
+| ER.4a | `DISFact.ExtLabel.part` | `DISFact/Regions/ExtRegion.lean` | def | def |  |
+| ER.4b | `DISFact.ExtLabel.mem_part` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.5 | `DISFact.ExtLabel.lineRole` | `DISFact/Regions/ExtRegion.lean` | def | def | Role of the line |
+| ER.5a | `DISFact.ExtLabel.lineRole_pair` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.6 | `DISFact.Region.toExt` | `DISFact/Regions/ExtRegion.lean` | def | def | Label of an existing region |
+| ER.6a | `DISFact.Region.part_toExt` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.7a | `DISFact.Region.toExt_le_iff` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.7 | `DISFact.Region.toExtEmbedding` | `DISFact/Regions/ExtRegion.lean` | def | def | The regions of a cut graph embed into the extended labels |
+| ER.7b | `DISFact.Region.toExt_eq_or` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.7c | `DISFact.Region.lineRole_toExt_ne_soft` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.7d | `DISFact.Region.lineRole_toExt_attachment` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.8 | `DISFact.ExtLabel.AnchoredBy` | `DISFact/Regions/ExtRegion.lean` | structure | def | Anchored directions |
+| ER.8a | `DISFact.Region.toExt_anchoredBy` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.10 | `DISFact.DISDirection` | `DISFact/Regions/ExtRegion.lean` | inductive | def | Collinear directions of inclusive DIS |
+| ER.10a | `DISFact.DISDirection.anchored` | `DISFact/Regions/ExtRegion.lean` | def | def |  |
+| ER.11 | `DISFact.GE.vertexCorrReal` | `DISFact/Regions/ExtRegion.lean` | abbrev | def | Real cut of the vertex graph |
+| ER.11a | `DISFact.GE.vertexCorrReal_isDIS` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.11b | `DISFact.GE.vertexCorrReal_mem_disGraphs` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.11c | `DISFact.GE.side_mem_cutsOf` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.11d | `DISFact.GE.vertexCorr_cuts` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.12 | `DISFact.GE.vertexLabel` | `DISFact/Regions/ExtRegion.lean` | def | def | Labels of the vertex graph |
+| ER.12S | `DISFact.GE.vertexSoft` | `DISFact/Regions/ExtRegion.lean` | def | def |  |
+| ER.12A | `DISFact.GE.vertexTarget` | `DISFact/Regions/ExtRegion.lean` | def | def |  |
+| ER.12J | `DISFact.GE.vertexJet` | `DISFact/Regions/ExtRegion.lean` | def | def |  |
+| ER.12H | `DISFact.GE.vertexHard` | `DISFact/Regions/ExtRegion.lean` | def | def |  |
+| ER.12a | `DISFact.GE.vertexLabel_le_iff` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.13 | `DISFact.GE.vertex_order` | `DISFact/Regions/ExtRegion.lean` | theorem | proved | Order of the four labels |
+| ER.14 | `DISFact.GE.vertex_gluon_role` | `DISFact/Regions/ExtRegion.lean` | theorem | proved | Role of the gluon |
+| ER.14a | `DISFact.GE.vertexLabel_anchoredBy` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.15a | `DISFact.GE.vertexCorrLeft_isRegion_target` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.15b | `DISFact.GE.vertexCorrReal_isRegion` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.15c | `DISFact.GE.vertexCorrReal_isRegion_target` | `DISFact/Regions/ExtRegion.lean` | theorem | proved |  |
+| ER.15 | `DISFact.GE.vertex_toExt` | `DISFact/Regions/ExtRegion.lean` | theorem | proved | The existing regions on both cuts are the labels `H` and `A` |
+| ER.16 | `DISFact.GE.vertex_soft_jet_new` | `DISFact/Regions/ExtRegion.lean` | theorem | proved | The labels `S` and `J` are new |
 | H4.d1 | `DISFact.powerScale` | `DISFact/Regions/Hypotheses.lean` | def | def |  |
 | H4.d2 | `DISFact.accuracyWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Accuracy weight |
 | H4 | `DISFact.LeadingRegions.InclusiveDIS` | `DISFact/Regions/Hypotheses.lean` | structure | def | Leading regions and power counting |
@@ -12554,6 +12619,73 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.T8 | `DISFact.CutGraph.IsDISBase.isRegion_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | `{T}` is a region given a region and the clauses [RG.5a], [RG.5b] |
 | RG.T9 | `DISFact.CutGraph.IsDISBase.exists_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | The target vertex |
 | RG.T10 | `DISFact.CutGraph.IsDISBase.exists_top_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | B32 (g): the top region is target-only, with one parton per side |
+| VSJ.1a | `DISFact.LC.dot_self` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | Invariant square |
+| VSJ.1 | `DISFact.VertexPoint` | `DISFact/Regions/VertexSoftJet.lean` | structure | def | Fixed variables of the vertex graph |
+| VSJ.2a | `DISFact.VertexPoint.KMinus` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.2b | `DISFact.VertexPoint.k` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.2c | `DISFact.VertexPoint.K` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.2d | `DISFact.VertexPoint.l` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.2e | `DISFact.VertexPoint.Kl` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.2f | `DISFact.VertexPoint.kl` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.2 | `DISFact.VertexPoint.Physical` | `DISFact/Regions/VertexSoftJet.lean` | structure | def | Physical range of the struck system |
+| VSJ.2g | `DISFact.VertexPoint.Physical.K_pos` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.2h | `DISFact.VertexPoint.Physical.sub_pos` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.3a | `DISFact.VertexPoint.eV` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.3b | `DISFact.VertexPoint.lR` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.3c | `DISFact.VertexPoint.rPlus` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.3d | `DISFact.VertexPoint.eR` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.3e | `DISFact.VertexPoint.lV` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.3 | `DISFact.VertexPoint.sq_K` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.4a | `DISFact.VertexPoint.sq_l` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.4b | `DISFact.VertexPoint.sq_Kl` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.4 | `DISFact.VertexPoint.real_cut_iff` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The real cut |
+| VSJ.5a | `DISFact.VertexPoint.virtual_cut_iff` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The virtual cut |
+| VSJ.5b | `DISFact.VertexPoint.lR_sub_lV` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.5c | `DISFact.VertexPoint.Kl_eq` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.5 | `DISFact.VertexPoint.kl_eq` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The target-side line `k − l` has the same momentum on the two cuts |
+| VSJ.6 | `DISFact.VertexPoint.jet_mass` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The energy difference is the jet mass |
+| VSJ.6a | `DISFact.VertexPoint.eV_le_eR` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.7 | `DISFact.VertexPoint.tendsto_loop_integral` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | One pole above the axis |
+| VSJ.8a | `DISFact.VertexPoint.tendsto_loop3` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.8b | `DISFact.VertexPoint.tendsto_loop2` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.9a | `DISFact.VertexPoint.smul_add_smul_eq` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.9V | `DISFact.VertexPoint.exactV` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Exact graph, virtual cut |
+| VSJ.9R | `DISFact.VertexPoint.exactR` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Exact graph, real cut |
+| VSJ.8 | `DISFact.VertexPoint.tendsto_exactV` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The virtual term is the loop integral |
+| VSJ.10a | `DISFact.VertexPoint.exactFactor` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.10b | `DISFact.VertexPoint.weight` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Numerator as a function of `k⁺` alone |
+| VSJ.10c | `DISFact.VertexPoint.exactV_eq` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.10d | `DISFact.VertexPoint.exactR_eq` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.10 | `DISFact.VertexPoint.exact_cutSum` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The exact cut sum is the two-state sum |
+| VSJ.11 | `DISFact.VertexPoint.norm_exact_cutSum_le` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | Hölder bound of the exact cut sum |
+| VSJ.11a | `DISFact.VertexPoint.norm_exactV` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.13V | `DISFact.VertexPoint.jetV` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Jet approximator, virtual cut |
+| VSJ.13R | `DISFact.VertexPoint.jetR` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Jet approximator, real cut |
+| VSJ.12a | `DISFact.VertexPoint.dot_wilson_of_minus_eq_zero` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.12 | `DISFact.VertexPoint.tendsto_jetV` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The virtual jet term is the loop integral |
+| VSJ.14a | `DISFact.VertexPoint.jet_cutSum_eq` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | Jet approximator, cut sum for `w⁻ = 0` |
+| VSJ.14 | `DISFact.VertexPoint.jet_cutSum` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The jet approximator cancels in the sum over the two cuts |
+| VSJ.14b | `DISFact.VertexPoint.numerator_same` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.14c | `DISFact.VertexPoint.jet_cutSum_eq_zero_iff` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The condition on the numerator is necessary |
+| VSJ.15 | `DISFact.VertexPoint.jet_cutSum_wilson` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | Wilson line of any direction |
+| VSJ.16a | `DISFact.VertexPoint.eik` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Eikonal struck line |
+| VSJ.16b | `DISFact.VertexPoint.sq_Kl_eq_eik` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.16c | `DISFact.VertexPoint.eS` | `DISFact/Regions/VertexSoftJet.lean` | def | def |  |
+| VSJ.16d | `DISFact.VertexPoint.soft_virtual_cut_iff` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.16e | `DISFact.VertexPoint.soft_real_cut_iff` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved |  |
+| VSJ.17V | `DISFact.VertexPoint.softV` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Soft approximator, virtual cut |
+| VSJ.17R | `DISFact.VertexPoint.softR` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Soft approximator, real cut |
+| VSJ.17 | `DISFact.VertexPoint.tendsto_softV` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The virtual soft term is the loop integral |
+| VSJ.18a | `DISFact.VertexPoint.soft_cutSum_eq` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | Soft approximator, cut sum for `w⁻ = 0` |
+| VSJ.18 | `DISFact.VertexPoint.soft_cutSum` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The soft approximator cancels in the sum over the two cuts |
+| VSJ.18b | `DISFact.VertexPoint.soft_cutSum_wilson` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | Soft approximator, Wilson line of any direction |
+| VSJ.19V | `DISFact.VertexPoint.targetV` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Target-collinear approximator, virtual cut |
+| VSJ.19R | `DISFact.VertexPoint.targetR` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Target-collinear approximator, real cut |
+| VSJ.19 | `DISFact.VertexPoint.tendsto_targetV` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The virtual target-collinear term is the loop integral |
+| VSJ.20a | `DISFact.VertexPoint.target_cutSum_eq` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | Target-collinear approximator, cut sum |
+| VSJ.21a | `DISFact.VertexPoint.targetRay` | `DISFact/Regions/VertexSoftJet.lean` | def | def | Target-collinear ray |
+| VSJ.21 | `DISFact.VertexPoint.target_cutSum_ray` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | The target-collinear term does not cancel at leading power |
+| VSJ.22 | `DISFact.VertexPoint.target_not_cancel` | `DISFact/Regions/VertexSoftJet.lean` | theorem | proved | Explicit example |
 | H2.d5 | `DISFact.CouplingExpansion.coeff_comp_mul_pow` | `DISFact/Renorm/CouplingComposition.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.CouplingExpansion.first_Za` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.CouplingExpansion.square_coeff_two` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |

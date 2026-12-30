@@ -192,6 +192,9 @@ import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
 import DISFact.Regions.DecayMargin
 import DISFact.Regions.SpacelikeWitness
+import DISFact.Foundations.CutSum
+import DISFact.Regions.ExtRegion
+import DISFact.Regions.VertexSoftJet
 import DISFact.Graphs.RelabelValue
 import DISFact.Graphs.FermionOrder
 import DISFact.Graphs.QuarkReturns
