@@ -211,10 +211,10 @@ Z3 = np.array([0., .5, 1.])
 V3 = np.linalg.inv(np.vander(Z3, 3, increasing=True))
 
 
-def regions(pr, phi, x, Q, eps):
+def regions(pr, phi, x, Q, eps, Pm=.5):
     """(R1, UV of R1, R2) at complex eps, for tau = (1,0,0)."""
     Q2, qm = Q*Q, Q*Q/(2*x)
-    P, tau = np.array([1., .5, 0, 0]), np.array([1., 0, 0, 0])
+    P, tau = np.array([1., Pm, 0, 0]), np.array([1., 0, 0, 0])
     f = lambda xi: feps(phi, xi, 0.)
     fx = f(np.array(x))
     # virtual, k^2 = K^2 = 0
