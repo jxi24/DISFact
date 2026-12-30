@@ -391,7 +391,10 @@ endpoint `x₂ → 0` gives `vtxUV`.
 *Growth for `δ ≤ |ε| ≤ r`:* any power of `Q`. The constants of `famJ_bound` etc. and `polA_bound` depend on `q⁻` through compactness (`exists_numBound`, `genBox_bound`). They must be made polynomial in `q⁻`, or the reduced forms of steps 1 to 3
 be continued to `Re ε > 0`.
 
-**Real bound, run X-6** (`NonVacuityVertexBoundReal{Amp,Grow,Reg,End,Bulk,...}.lean`, IDs [P5.V.1.X11.*]). Goal: `EpsSmall vtxDR`.
+**Real bound, run X-6** (`NonVacuityVertexBoundReal{Amp,Grow,Reg,End,Bulk,Lim,Pt,Tot,Met,Mom,All}.lean`, IDs [P5.V.1.X11.*]).
+
+*Result (proved, `epsSmall_vtxDR` [X11]):* `EpsSmall (vtxDR nf f e i x)` for `0 < x < 1` and both structure functions, with `p = 1/2`. Growth is `vtxDR_grow` [X11.9], decay is `vtxDR_decay` [X11.29]
+(metric mode [X11.24], its limit [X11.23], [X11.15], [X11.16]; momenta mode [X11.28]; the rest is `cA − regCoef = O(1/Q²)` and `x/x_N − 1 = O(1/Q²)`, [X11.h40]). The proof gives `Q^{2δ−1}`; the numbers below fall like `Q^{−2}`.
 
 *Growth (proved, `vtxDR_grow` [X11.9]).* The original integrals are used, not the reduced form. The numerators and `S²` and their Lipschitz constants on the box are at most a power of `q⁻` ([X11.1]), so the constants of
 [X7.7f] and [X7.7] are too ([X11.4]); `∫ outDom = O(q⁻)`. This covers `Re ε > 0`, since `realJet` and `realReg` are already subtracted at `s = 0`. In the region terms `Q` scales out as `(Q²)^{−ε}` ([X11.7]).
