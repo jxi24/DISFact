@@ -600,6 +600,110 @@ P4.h11.c1.p9 | DISFact.GE.sqD_neg_dir | FlatParity.lean:118 | Squared line momen
 P4.h11.c1.p10 | DISFact.GE.flipLT_matLine | FlatParity.lean:123 | Dirac insertions carry no `l̸_T`
 P4.h11.c1.p11 | DISFact.GE.quarkLineD_neg_dir | FlatParity.lean:145 | Quark lines [GE.E22] at the reversed direction
 P4.h11.c1.p12 | DISFact.GE.labelsPaired_flipLT | FlatParity.lean:159 | Label counts do not see the reversal [GE.E24z3]
+P5.G.b.1.d1 | DISFact.NonVac.pairMat | GenericLadder.lean:22 | The colour trace of the quark pair amplitude at equal momenta, a Dirac matrix
+P5.G.b.1.d2 | DISFact.NonVac.dirDot | GenericLadder.lean:27 | The vector component of a Dirac matrix along `v`
+P5.G.b.1.a1 | DISFact.NonVac.dirDot_vector | GenericLadder.lean:30 | The vector component of `c τ̸/2`
+P5.G.b.1.a2 | DISFact.NonVac.dirDot_other | GenericLadder.lean:37 | The scalar, pseudoscalar, tensor and axial Dirac matrices have no vector comp...
+P5.G.b.1.a3 | DISFact.NonVac.pairMat_octet | GenericLadder.lean:54 | An amplitude with a traceless colour matrix (octet) has `Φ = 0`
+P5.G.b.1.a4 | DISFact.NonVac.gamma_cvec_gammaPlus | GenericLadder.lean:65 | `γ(cvec (0,1,0)) = γ⁺`
+P5.G.b.1.a | DISFact.NonVac.treeQuarkDensity_eq_dirDot | GenericLadder.lean:72 | The target region keeps one component
+P5.G.b.1.d3 | DISFact.NonVac.VectorTarget | GenericLadder.lean:84 | The target has the vector component `ρ(m) τ(m)` only
+P5.G.b.1.a5 | DISFact.NonVac.GammaTarget.vectorTarget | GenericLadder.lean:88 | The old class [P5.V.1.S1.d8] is the case `τ = (1,0,0)`
+P5.G.b.1.a6 | DISFact.NonVac.VectorTarget.density | GenericLadder.lean:97 | The tree density of a vector target is `ρ τ⁺`
+P5.G.b.1.d4 | DISFact.NonVac.ladV1 | GenericLadder.lean:105 | The vector of the hard line, metric photon mode
+P5.G.b.1.d5 | DISFact.NonVac.ladV2 | GenericLadder.lean:108 | The vector of the hard line, momentum photon mode, massive `P`
+P5.G.b.1.b1 | DISFact.NonVac.nest_vector | GenericLadder.lean:113 | The metric words add up to a vector
+P5.G.b.1.b2 | DISFact.NonVac.rung_vector | GenericLadder.lean:126 | The momentum words add up to a vector, massive `P`
+P5.G.b.1.b | DISFact.NonVac.hardMat_ladder | GenericLadder.lean:157 | The hard line of the exact ladder cut is a vector , in both photon modes
+P5.G.b.1.c1 | DISFact.NonVac.sum_exact_gen | GenericLadder.lean:258 | The target sum of the exact term for every amplitude
+P5.G.b.1.c2 | DISFact.NonVac.preIntegrandD_exact_gen | GenericLadder.lean:327 | The pre-integrand of an exact real-emission term for every amplitude
+P5.G.b.1.c3 | DISFact.NonVac.preIntegrandD_ladder_gen | GenericLadder.lean:380 | The pre-integrand of the exact ladder cut for every amplitude, matrix form
+P5.G.b.1.c | DISFact.NonVac.ladder_pre_gen | GenericLadder.lean:417 | The pre-integrand of the exact ladder cut for every target amplitude , as [P5...
+P5.G.b.2.a1 | DISFact.NonVac.integral_azimuth_one | GenericLadderAngles.lean:17 | The integral of the first inverse power over the azimuth
+P5.G.b.2.h1 | DISFact.NonVac.polar_pos | GenericLadderAngles.lean:56 | The radicand is positive on `[0, 1]`
+P5.G.b.2.h2 | DISFact.NonVac.hasDerivAt_polar_root | GenericLadderAngles.lean:69 | The derivative of the root
+P5.G.b.2.a2 | DISFact.NonVac.integral_polar_zero | GenericLadderAngles.lean:83 | The integral of `A(v)/√q(v)³`
+P5.G.b.2.a3 | DISFact.NonVac.integral_polar_log | GenericLadderAngles.lean:114 | The integral of `1/√q(v)`
+P5.G.b.2.h3 | DISFact.NonVac.angles_pos | GenericLadderAngles.lean:176 | `T` is positive on the closed rectangle
+P5.G.b.2.h4 | DISFact.NonVac.angles_cond | GenericLadderAngles.lean:187 | The azimuth conditions inside the interval
+P5.G.b.2.a4 | DISFact.NonVac.integral_angles_sq | GenericLadderAngles.lean:197 | The integral of `1/T²` over both angles, with integrability
+P5.G.b.2.a5 | DISFact.NonVac.integral_angles_one | GenericLadderAngles.lean:225 | The integral of `1/T` over both angles, with integrability
+P5.G.b.2.h5 | DISFact.NonVac.integral_three | GenericLadderAngles.lean:256 | Linearity for three terms
+P5.G.b.2.d1 | DISFact.NonVac.lCt | GenericLadderAngles.lean:266 | The component of the transverse momentum of the cut quark (and of the uncut l...
+P5.G.b.2.d2 | DISFact.NonVac.lKk | GenericLadderAngles.lean:270 | `k·K` with `K = k + q`
+P5.G.b.2.d3 | DISFact.NonVac.lLg | GenericLadderAngles.lean:273 | The logarithm of the exact kernels
+P5.G.b.2.d4 | DISFact.NonVac.lKT | GenericLadderAngles.lean:277 | The metric kernel of the exact cut for the transverse unit vector along `k_T`...
+P5.G.b.2.d5 | DISFact.NonVac.lKP | GenericLadderAngles.lean:282 | The same for `γ⁺`
+P5.G.b.2.b1 | DISFact.NonVac.lCt_eq | GenericLadderAngles.lean:288 | The transverse component is linear in `T` and `y`
+P5.G.b.2.b | DISFact.NonVac.lKT_integral | GenericLadderAngles.lean:303 | The transverse kernel after the angular integrals
+P5.G.b.2.c | DISFact.NonVac.lKP_integral | GenericLadderAngles.lean:368 | The `γ⁺` kernel after the angular integrals
+P5.G.b.3.a1 | DISFact.NonVac.lad_log | GenericLadderBound.lean:20 | Signs and the two-sided bound of the logarithm
+P5.G.b.3.a2 | DISFact.NonVac.lad_crude | GenericLadderBound.lean:43 | The transverse kernel is at most `2/|k²|`
+P5.G.b.3.a3 | DISFact.NonVac.lad_small | GenericLadderBound.lean:83 | The kinematics for `8 (|k²| + k_T²) ≤ Q²`
+P5.G.b.3.a4 | DISFact.NonVac.lad_trans | GenericLadderBound.lean:128 | The transverse kernel minus its leading singular part `z/|k²|`
+P5.G.b.3.b1 | DISFact.NonVac.lad_kin | GenericLadderBound.lean:200 | The exact kernels in the variables of the inequalities
+P5.G.b.3.b | DISFact.NonVac.lKT_sub_region | GenericLadderBound.lean:222 | The transverse component
+P5.G.b.3.c1 | DISFact.NonVac.lK_crude' | GenericLadderBound.lean:241 | Crude bound of the metric kernel
+P5.G.b.3.c2 | DISFact.NonVac.lad_log_sqrt | GenericLadderBound.lean:265 | The logarithm for large `|k²| + k_T²`
+P5.G.b.3.c | DISFact.NonVac.lKP_sub_region | GenericLadderBound.lean:299 | The `γ⁺` component
+P5.G.b.5.d1 | DISFact.NonVac.lMt | GenericLadderMom.lean:18 | The kernel of the momentum photon mode for the transverse unit vector along `...
+P5.G.b.5.a1 | DISFact.NonVac.lCt_sq_le | GenericLadderMom.lean:23 | `c_∥² ≤ 2 c⁺ c⁻` for the cut quark
+P5.G.b.5.a | DISFact.NonVac.lMt_le | GenericLadderMom.lean:41 | The pointwise bound in the cut angles
+P5.G.b.5 | DISFact.NonVac.lMt_integral_le | GenericLadderMom.lean:128 | The momentum mode of the transverse component is power suppressed
+P5.G.b.6 | DISFact.NonVac.integral_trans_remainder | GenericLadderMom.lean:184 | The transverse remainder over the physical region , for any density `φ(X, k⁻,...
+P5.G.b.1.d6 | DISFact.NonVac.ladN1v | GenericLadderRegion.lean:20 | The numerator of the metric photon mode for `Φ = τ̸/2`
+P5.G.b.1.d7 | DISFact.NonVac.ladN2v | GenericLadderRegion.lean:23 | The numerator of the momentum photon mode for `Φ = τ̸/2`
+P5.G.b.1.e1 | DISFact.NonVac.ladV_dot | GenericLadderRegion.lean:27 | The vector components of the hard line along `τ`
+P5.G.b.1.e | DISFact.NonVac.ladder_pre_vector | GenericLadderRegion.lean:40 | The pre-integrand of the exact ladder cut for a target `Φ = ρ τ̸/2` , any vec...
+P5.G.b.1.e2 | DISFact.NonVac.ladN1v_onShell | GenericLadderRegion.lean:56 | The metric numerator on shell , `c² = 0`, `r = c - q`
+P5.G.b.1.e3 | DISFact.NonVac.ladN1v_perp | GenericLadderRegion.lean:69 | The transverse component, `q = (-x, q⁻, 0)`
+P5.G.b.1.e4 | DISFact.NonVac.ladN1v_plus | GenericLadderRegion.lean:80 | The `γ⁺` component
+P5.G.b.1.e5 | DISFact.NonVac.ladN2v_perp | GenericLadderRegion.lean:92 | The transverse component of the momentum photon mode, `P` without transverse...
+P5.G.b.4.a1 | DISFact.NonVac.ladWt_vector | GenericLadderRegion.lean:104 | The weight of the PDF ladder for a vector matrix and every target amplitude
+P5.G.b.4.a | DISFact.NonVac.ladWt_vectorTarget | GenericLadderRegion.lean:115 | The weights of the PDF ladder for `Φ = ρ τ̸/2`
+P5.G.b.4.h1 | DISFact.NonVac.integral_bubble | GenericLadderRegion.lean:139 | `∫ d²w / (w² + M)² = π/M`, with integrability
+P5.G.b.4.b | DISFact.NonVac.integral_ladKer_finite | GenericLadderRegion.lean:172 | The gluon-in-PDF region without the quadratic weight , `d = 4`, `i0 = 0`
+P5.G.b.4 | DISFact.NonVac.integral_ladK_vector | GenericLadderRegion.lean:243 | The gluon-in-PDF region for a target without tree density (`τ⁺ = 0`)
+P5.G.a.d1 | DISFact.NonVac.GenDens | GenericVertexReal.lean:24 | Density of a general target in units `P⁺ = m = 1`
+P5.G.a.d2 | DISFact.NonVac.genExp | GenericVertexReal.lean:46 | The exponent left after interpolation
+P5.G.a.d3 | DISFact.NonVac.genV | GenericVertexReal.lean:49 | The spacelike virtuality `-k²` of the target leg
+P5.G.a.d4 | DISFact.NonVac.genPow | GenericVertexReal.lean:52 | The integrable singularity at `k² = 0`
+P5.G.a.1 | DISFact.NonVac.le_interp | GenericVertexReal.lean:59 | Interpolation between two bounds
+P5.G.a.2 | DISFact.NonVac.genExp_mem | GenericVertexReal.lean:66 | The remaining exponent is positive and at most `1/4`
+P5.G.a.3 | DISFact.NonVac.GenDens.bdd | GenericVertexReal.lean:75 | On `k⁺ ≥ x` the density is bounded
+P5.G.a.4 | DISFact.NonVac.GenDens.weighted | GenericVertexReal.lean:92 | Hölder bound with an integrable weight at `k⁺ → 1`, for the smaller exponent...
+P5.G.a.5 | DISFact.NonVac.dens_vanish | GenericVertexReal.lean:119 | The density vanishes like a power of `|k²|`
+P5.G.a.6 | DISFact.NonVac.genV_eq | GenericVertexReal.lean:135 | `-k²` in terms of `σ` and `k_T²`
+P5.G.a.7 | DISFact.NonVac.genV_sub | GenericVertexReal.lean:140 | `-k²` falls linearly in `σ`
+P5.G.a.8 | DISFact.NonVac.genV_region | GenericVertexReal.lean:144 | On `k² < 0`
+P5.G.a.9 | DISFact.NonVac.genS_bound | GenericVertexReal.lean:162 | The struck line is at least as far off shell as `x` times the target leg
+P5.G.a.10 | DISFact.NonVac.inv_sub_interp | GenericVertexReal.lean:203 | Difference of two inverses, interpolated
+P5.G.a.11 | DISFact.NonVac.genPow_mul | GenericVertexReal.lean:230 | Two exponents of `V`
+P5.G.a.12 | DISFact.NonVac.genPow_nonneg | GenericVertexReal.lean:242 | The singular power is not negative
+P5.G.a.13 | DISFact.NonVac.polA_zero_gen | GenericVertexReal.lean:248 | Outside `k² < 0` the amplitude vanishes
+P5.G.a.14 | DISFact.NonVac.polA_bound_gen | GenericVertexReal.lean:259 | The amplitude at `s = 0` is at most `(1-k⁺)^{-1/4} |k²|^{β/2-1}`
+P5.G.a.15 | DISFact.NonVac.polA_sub_gen | GenericVertexReal.lean:292 | The subtraction bound without `QuadDens` (analogue of `polA_sub` [P5.V.1.X7.7])
+P5.G.a.16 | DISFact.NonVac.lintegral_radial | GenericVertexReal.lean:442 | The radial integral of the singularity in the transverse plane
+P5.G.a.d5 | DISFact.NonVac.genJ | GenericVertexReal.lean:496 | The bound in the target leg at fixed `σ`
+P5.G.a.17 | DISFact.NonVac.genJ_reg | GenericVertexReal.lean:500 | The bound is not negative and measurable
+P5.G.a.18 | DISFact.NonVac.lintegral_genJ | GenericVertexReal.lean:521 | The integral over the target leg is bounded uniformly in `σ`
+P5.G.a.19 | DISFact.NonVac.integrable_slice | GenericVertexReal.lean:585 | Integrability from a uniform bound on the slices
+P5.G.a.20 | DISFact.NonVac.measurable_polA_gen | GenericVertexReal.lean:606 | Measurability of the amplitude in all variables
+P5.G.a.21 | DISFact.NonVac.polX_bound_gen | GenericVertexReal.lean:618 | The weight in `k⁺` below its bound
+P5.G.a.22 | DISFact.NonVac.polS_bound_gen | GenericVertexReal.lean:630 | The weight in `σ` times a small power, below an integrable bound
+P5.G.a.d7 | DISFact.NonVac.genS | GenericVertexReal.lean:647 | The bound in `σ`
+P5.G.a.d8 | DISFact.NonVac.genZ | GenericVertexReal.lean:650 | The bound in `y`, `σ`, `θ`
+P5.G.a.d9 | DISFact.NonVac.genB | GenericVertexReal.lean:653 | The bound of the rest in all variables
+P5.G.a.23a | DISFact.NonVac.integrable_genB | GenericVertexReal.lean:657 | The bound is integrable
+P5.G.a.23b | DISFact.NonVac.realRest_le | GenericVertexReal.lean:680 | The pointwise bound of the rest
+P5.G.a.23 | DISFact.NonVac.realRest_holo_gen | GenericVertexReal.lean:747 | The rest of the vertex real cut is analytic at `ε = 0` for a general target d...
+P5.G.a.24 | DISFact.NonVac.realRes_holo_gen | GenericVertexReal.lean:766 | The coefficient of the jet pole is analytic at `ε = 0` for a general target d...
+P5.G.a.25 | DISFact.NonVac.analyticAt_realRest_gen | GenericVertexReal.lean:804 | The rest of the real cut is analytic at `ε = 0`
+P5.G.a.d6 | DISFact.NonVac.pairDens | GenericVertexReal.lean:816 | One component of the pair amplitude in units `P⁺ = m = 1`
+P5.G.a.26 | DISFact.NonVac.pairLegs_sum | GenericVertexReal.lean:820 | Both sides of the cut have exactly one leg of the pair
+P5.G.a.27 | DISFact.NonVac.measurable_pairDens | GenericVertexReal.lean:827 | Measurability follows from the joint Hölder continuity of H3 inside the support
+P5.G.a.28 | DISFact.NonVac.genDens_of_target | GenericVertexReal.lean:897 | H3 with `EdgeRegular` and `MinusExpandable` implies the density interface [P5...
+P5.G.a.29 | DISFact.NonVac.realRest_holo_target | GenericVertexReal.lean:982 | For a target with H3 and the regularity conditions the rest of the vertex rea...
 P4.g0.a | DISFact.pdfPreIntegrandD_eq_zero_of_gluonOp | GluonTreePdf.lean:18 | A PDF term whose graph has a gluon operator is outside the scope of the PDF c...
 P4.g0.b | DISFact.exists_op_leg_target | GluonTreePdf.lean:52 | If a graph has only the target `t` and two operators `v`, `w`, some leg of `v...
 P4.g0.c | DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero | GluonTreePdf.lean:103 | In an order-zero PDF graph, for every parton, each line carries the loop mome...

@@ -305,6 +305,12 @@ import DISFact.Assembly.NonVacuityClassify
 import DISFact.Assembly.NonVacuityLow
 import DISFact.Assembly.NonVacuityLowAssembly
 import DISFact.Assembly.NonVacuityProof
+import DISFact.Assembly.GenericVertexReal
+import DISFact.Assembly.GenericLadder
+import DISFact.Assembly.GenericLadderAngles
+import DISFact.Assembly.GenericLadderBound
+import DISFact.Assembly.GenericLadderRegion
+import DISFact.Assembly.GenericLadderMom
 import DISFact.Assembly.NonVacuityLowBound
 import DISFact.Assembly.NonVacuityStruckAll
 import DISFact.Assembly.NonVacuityFamilies

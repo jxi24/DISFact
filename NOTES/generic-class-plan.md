@@ -121,6 +121,14 @@ Calibration: the example took 19 runs against an estimate of 34–50, a factor 0
 2. **The small and transverse Dirac components.** They need separate power counting; the example says nothing about them. Test: the ladder graph (one cut, no UV value) with one transverse component, numerators and bound; 1 run. Part A's numbers come first.
 3. **Four-quark legs.** The number of graphs is not known here, in particular those with a gluon between the struck quark and a second quark line. If one of them is leading power, it needs region terms. Test: list them from `disGraphs` at `k = 2` on paper; half a run, no Lean.
 
+## Results of the test runs (2026-12-30)
+- **(a) Vertex real cut: works** [L, `GenericVertexReal.lean`]. H3 + `EdgeRegular` + `MinusExpandable` give the interface `GenDens` for every pair component (`genDens_of_target`), and the subtracted real cut is
+  dominated and analytic at `ε = 0` without `QuadDens` (`realRest_holo_target`), on a ball independent of `Q`. `MinusNonpos` is not needed there. The dependence of the bound on `Q` is not tracked: this is now the main risk of WP 7 and 8.
+- **(b) Ladder, other Dirac components: works** [L, `GenericLadder*.lean`]. Only vector components contribute (`dirDot_other`, `pairMat_octet`). For `γ_T` and `γ⁺` the `1/|k²|` terms of exact graph and gluon-in-PDF region
+  cancel up to `(|k²|+k_T²)/Q² · ln` in the metric mode (`lKT_sub_region`, `lKP_sub_region`). Open: the link to the evaluator for a general density, the region outside phase space, the `γ⁺` momentum mode.
+- **(c) Other target legs:** `NOTES/generic-class-graph-list.md`. Four-quark amplitudes with one gluon exchange are probably not suppressed under H3; gluon legs next to the pair are leading power.
+- **Revised estimate, quark pairs (old way of estimating):** WP 0: 1–2, 1: 2–3, 2: 2–3, 3: 3–4, 4: 4–6, 5: 2–3, 6: 3–4, 7: 5–7, 8: 4–5, 9: 2–3, 10: 1–2; total **29–42** instead of 36–53.
+
 ## Decisions needed from the project lead
 1. The text of S: S2 (recommended), S1, or S3; and whether it is a separate hypothesis of the new theorem or a clause of H3.
 2. `EdgeRegular`: accept it as an additional condition? Without it (or a substitute) the theorem is false for some targets [P].
