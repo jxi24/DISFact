@@ -391,6 +391,36 @@ endpoint `x₂ → 0` gives `vtxUV`.
 *Growth for `δ ≤ |ε| ≤ r`:* any power of `Q`. The constants of `famJ_bound` etc. and `polA_bound` depend on `q⁻` through compactness (`exists_numBound`, `genBox_bound`). They must be made polynomial in `q⁻`, or the reduced forms of steps 1 to 3
 be continued to `Re ε > 0`.
 
+**Real bound, run X-6** (`NonVacuityVertexBoundReal{Amp,Grow,Reg,End,Bulk,...}.lean`, IDs [P5.V.1.X11.*]). Goal: `EpsSmall vtxDR`.
+
+*Growth (proved, `vtxDR_grow` [X11.9]).* The original integrals are used, not the reduced form. The numerators and `S²` and their Lipschitz constants on the box are at most a power of `q⁻` ([X11.1]), so the constants of
+[X7.7f] and [X7.7] are too ([X11.4]); `∫ outDom = O(q⁻)`. This covers `Re ε > 0`, since `realJet` and `realReg` are already subtracted at `s = 0`. In the region terms `Q` scales out as `(Q²)^{−ε}` ([X11.7]).
+
+*Decay on `Re ε = −δ`, metric mode.* Scale out `q = q⁻`: `h = 1/q`, `K⁻ = qm`, `m = 1 + hk⁻`, `s = 2qk`, `K = (k + hk_T²/2)/m`, `R = ρ/q`. Then `metY = −A(1−ε)4^{−ε}(q/2) · sB`, with `S² = −2ρ(y + a)`,
+`a = (c₀−ρ)/(2ρ)`, `a = xh|k²|/((c+R)R)`. The only non-smooth function of `a` is the endpoint integral ([X11.10]):
+
+`∫₀¹ (y(1−y))^{−ε}/(y+a) dy = B(−ε, 1−ε) + Γ(ε)Γ(1−ε) a^{−ε} + O(a + √a)`.
+
+At `h → 0`, with `p = x + k`: `sB → p⁻¹[(2(1+ε)x − 2εp) B(1−ε,1−ε) − 2x(B(−ε,1−ε) + Γ(ε)Γ(1−ε) a₀^{−ε})]`, `a₀ = h·wV(x, x/p)/(2p)`. The first two terms give `vtxT`
+(`(1−ε+ε²)x/p − ε²` after `B(−ε,1−ε) = −(1−2ε)B(1−ε,1−ε)/ε`), the last gives `vtxUR`. Error `√h` times a power of `1 + |k⁻| + k_T²` for `h(1+|k⁻|+k_T²)² ≤ x²/64`; outside, the density is exponentially small.
+
+*Momenta mode.* Coefficient `O(1/Q²)`. In the sum of the four numerators the terms `K⁻l⁻(k−l)⁻(P⁺)²` and `x K⁻(k−l)⁻P⁺P⁻` cancel, and what is left is at most `C q² K⁺`. With `|S²| ≥ 2(1−y)K⁺q` the amplitude is at most `Cq/(1−y)`,
+integrable against `(y(1−y))^δ`. So the mode is `O(q^{δ−1})`. (`|S²| ≥ 2x|k⁻|` alone gives only `q^δ`.)
+
+*Numbers* (script, not committed; `x = 0.3`, `m = 1`, over `ladN(ε)·regCoef`; exact metric mode from the scaled form, momenta mode by direct quadrature; F1, `|difference|` = real cut minus region terms):
+
+| `ε` | `Q` | region terms | `|difference|` F1 | F2 | momenta mode F1 |
+|---:|---:|---:|---:|---:|---:|
+| −0.05+0.08i | 10 | 16.14+22.11i | 2.9e-1 | 2.0e-1 | 4.8e-4 |
+| −0.05+0.08i | 100 | 52.50+46.04i | 6.3e-3 | 3.8e-3 | 4.5e-6 |
+| −0.05+0.08i | 1000 | 106.07+57.67i | 7.1e-5 | 3.0e-5 | 5.7e-8 |
+| 0.06+0.05i | 10 | −22.56+20.23i | 2.9e-1 | 1.8e-1 | 1.6e-4 |
+| 0.06+0.05i | 100 | −39.55+44.26i | 4.9e-3 | 2.8e-3 | 2.2e-6 |
+| 0.06+0.05i | 1000 | −47.94+64.95i | 3.4e-5 | 8.0e-6 | 1.7e-8 |
+| −0.1 | 1000 | 166.87 | 1.1e-4 | 5.1e-5 | 9.9e-8 |
+
+A finer outer grid at `Q = 100`, `ε = −0.05+0.08i` changes the F1 difference from 6.33e-3 to 6.35e-3.
+
 **Mirror, run X-4** (`NonVacuityVertexMirror*.lean`, `DimReg/SplitConj.lean`, IDs [P5.V.1.X8.*]). Done: the second vertex order follows from the first, for `ξ = 1`.
 
 *Result* (`exactVertexLimit_mirror` [X8]): `ExactVertexLimit` for `outerLeftG`, `vertexG` implies `ExactVertexLimit` for `outerRightG`, `vertexRG`, with the conjugate limit. So only the first order has to be computed;
