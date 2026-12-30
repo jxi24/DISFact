@@ -163,4 +163,99 @@ theorem gluonPdfVertexColor_relabel (wf : Γ.g.WellFormed) (σ : Assign Γ)
       simp only [Option.map_some, Option.map_none, pdf_adj_label, pdf_fund_label]
   case pdfOp a => cases a <;> rfl
 
+open GluonNet
+
+/-- **[G.38]** Evaluate the actual colour and Lorentz slots at a cubic
+vertex against a linear test on the remaining tensor. -/
+noncomputable def cubicTest (t : Term Γ) (H : HardSplit Γ) (σ : Assign Γ)
+    (φ : Probe Γ.g.nH) (x : Fin Γ.g.nV) : ℂ :=
+  gluonPdfVertexColor σ x * ((gggTermsD t H x).map fun term =>
+    match term with
+    | (γ, (a,b), c, .lin u) => γ * probeLine φ a b c u
+    | _ => 0).sum
+
+/-- **[G.38]** Read the three slots at the vertex in the order of hList. -/
+private theorem cubicTest_slots (t : Term Γ) (H : HardSplit Γ) (σ : Assign Γ)
+    (φ : Probe Γ.g.nH) (x : Fin Γ.g.nV) (hx : Γ.g.kind x = .ggg) (a b c : Fin Γ.g.nH)
+    (hs : ((hList Γ x).filter fun i => Γ.g.field i = .gluon) = [a,b,c]) :
+    cubicTest t H σ φ x = probeCubic t H x
+      (fun i => adjOf (Γ.g.field i) (σ i).2) φ a b c := by
+  let l := (hList Γ x).filter fun i => Γ.g.field i = .gluon
+  have ha : slotHE Γ x [.gluon,.gluon,.gluon] 0 = some a := by
+    change l[0]? = some a
+    rw [show l = _ from hs]; rfl
+  have hb : slotHE Γ x [.gluon,.gluon,.gluon] 1 = some b := by
+    change l[1]? = some b
+    rw [show l = _ from hs]; rfl
+  have hc : slotHE Γ x [.gluon,.gluon,.gluon] 2 = some c := by
+    change l[2]? = some c
+    rw [show l = _ from hs]; rfl
+  simp only [cubicTest, gluonPdfVertexColor, hx, gggTermsD, ha, hb, hc, probeCubic]
+  rfl
+
+/-- **[G.38]** Cyclic rotations and transpositions suffice for an
+arbitrary permutation of three different half-edges. -/
+private theorem cubicTest_perm {α : Type} (F : α → α → α → ℂ)
+    (rot : ∀ a b c, F a b c = F b c a) (sw : ∀ a b c, F a b c = F b a c)
+    (a b c i j k : α) (perm : [i,j,k].Perm [a,b,c]) (nd : [i,j,k].Nodup) :
+    F i j k = F a b c := by
+  have hi := perm.mem_iff.mp (show i ∈ [i,j,k] by simp)
+  have hj := perm.mem_iff.mp (show j ∈ [i,j,k] by simp)
+  have hk := perm.mem_iff.mp (show k ∈ [i,j,k] by simp)
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hi hj hk
+  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at nd
+  obtain ⟨⟨ij,ik⟩,jk,_⟩ := nd
+  symm
+  rcases hi with rfl|rfl|rfl <;> rcases hj with rfl|rfl|rfl <;>
+    rcases hk with rfl|rfl|rfl <;> first
+      | contradiction
+      | rfl
+      | exact rot _ _ _
+      | exact (rot _ _ _).symm
+      | exact sw _ _ _
+      | exact (rot _ _ _).trans (sw _ _ _)
+      | exact (rot _ _ _).symm.trans (sw _ _ _)
+
+set_option maxHeartbeats 600000 in
+/-- **[G.38]** Transport of the actual ordered three-gluon slots, including
+the sign of the colour tensor. The test on the other ports is pulled
+back along the permutation on the unordered metric pair and vector slot. -/
+theorem cubicTest_relabel (wf : Γ.g.WellFormed) (σ : Assign Γ) (x : Fin Γ.g.nV)
+    (hx : Γ.g.kind x = .ggg) (k : Kin nf) (R : MomentumRouting (Γ.relabel v e))
+    (H : HardSplit (Γ.relabel v e)) (φ ψ : Probe Γ.g.nH)
+    (pull : ∀ a b c w, ψ (min (e a) (e b)) (max (e a) (e b)) (e c) w =
+        φ (min a b) (max a b) c w) :
+    cubicTest (Term.base k R) H (fun i => σ (e.symm i)) ψ (v x) =
+      cubicTest (Term.base k R.unrelabel) ⟨H.dir,H.loops,H.lsq,H.extra⟩ σ φ x := by
+  have sig : (Γ.g.kind x).signature =
+      some ({.gluon,.gluon,.gluon} : Multiset (FieldKind nf)) := by rw [hx]; rfl
+  obtain hs | ⟨_,bad,_⟩ := wf.signature x _ sig
+  case inr => rw [hx] at bad; cases bad
+  have len := pdf_slot_count (Γ := Γ) x .gluon
+  simp [hs] at len
+  obtain ⟨a,b,c,habc⟩ := List.length_eq_three.mp len
+  have hp := pdf_slots_perm (Γ := Γ) v e x .gluon
+  erw [habc, List.map_cons, List.map_cons, List.map_cons, List.map_nil] at hp
+  obtain ⟨i,j,l,hijl⟩ := List.length_eq_three.mp hp.length_eq
+  have nd : [i,j,l].Nodup := by
+    rw [← hijl]
+    exact ((List.nodup_finRange _).filter _).filter _
+  rw [hijl] at hp
+  let τ : Assign (Γ.relabel v e) := fun y => σ (e.symm y)
+  let col := fun y => adjOf ((Γ.relabel v e).g.field y) (τ y).2
+  have hx' := (relabel_kind Γ v e x).trans hx
+  erw [cubicTest_slots _ _ _ _ _ hx' _ _ _ hijl, cubicTest_slots _ _ _ _ _ hx _ _ _ habc]
+  have perm := cubicTest_perm _ (probeCubic_rotate (Term.base k R) H (v x) col ψ)
+    (probeCubic_swap (Term.base k R) H (v x) col ψ) _ _ _ _ _ _ hp nd
+  refine perm.trans ?_
+  have lp (r s z : Fin Γ.g.nH) (u : GluonNetLine) :
+      probeLine (n := (Γ.relabel v e).g.nH) ψ (e r) (e s) (e z) u = probeLine φ r s z u := by
+    change probeLine (n := Γ.g.nH) ψ (e r) (e s) (e z) u = _
+    unfold probeLine
+    simp only [pull]
+  have vl (y : Fin Γ.g.nH) : vtxLine (Term.base k R) H (e y) =
+      vtxLine (Term.base k R.unrelabel) ⟨H.dir,H.loops,H.lsq,H.extra⟩ y := rfl
+  simp only [probeCubic, col, τ, pdf_adj_label, gggTermsAt, relabel_side, List.map_cons,
+    List.map_nil, List.sum_cons, List.sum_nil, vl, lp]
+
 end DISFact.GE
