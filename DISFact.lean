@@ -46,6 +46,7 @@ import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.EndpointBetaGen
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
+import DISFact.Graphs.CutMeasurement
 import DISFact.Graphs.GluonPDF
 import DISFact.Graphs.GluonPDFColor
 import DISFact.Graphs.GluonPDFExample
@@ -107,6 +108,7 @@ import DISFact.Graphs.LightFrontLoop
 import DISFact.Graphs.LightFrontMinus
 import DISFact.Graphs.FeynmanHelpers
 import DISFact.Graphs.FeynmanRules
+import DISFact.Graphs.BeamIncidence
 import DISFact.Graphs.SelfEnergy
 import DISFact.Graphs.PartonicVertex
 import DISFact.Graphs.PartonicReal
@@ -160,6 +162,7 @@ import DISFact.Graphs.CDREps
 import DISFact.Graphs.CDREpsMoments
 import DISFact.Graphs.Model.SM
 import DISFact.Graphs.Model.SMChecks
+import DISFact.Graphs.WilsonOrientation
 import DISFact.Graphs.Model.Rules
 import DISFact.Graphs.Model.RulesConj
 import DISFact.Graphs.Model.SMChecksExtra
