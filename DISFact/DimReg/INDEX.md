@@ -743,6 +743,36 @@ P0.G3.h39 | DISFact.DR.bub_uv_piece | SplitBubbleLine.lean:771 | The UV piece on
 P0.G3.h40 | DISFact.DR.differentiable_bubG | SplitBubbleLine.lean:788 | At a parallel point `t ∉ {0, −q}`, `c ↦ g(c, t)` is entire
 P0.G3.h41 | DISFact.DR.bubQ_le_ball | SplitBubbleLine.lean:807 | On the ball `|t| < R`, `Q_x(t) ≤ (R + |q|)²`
 P0.G3.h42 | DISFact.DR.bub_ir | SplitBubbleLine.lean:823 | The ball piece is holomorphic (T3d)
+P5.V.1.X8.1a | DISFact.DR.cj | SplitConj.lean:20 | The function `z ↦ conj (F (conj z))`
+P5.V.1.X8.1a | DISFact.DR.cj_cj | SplitConj.lean:23 | It is an involution
+P5.V.1.X8.1b | DISFact.DR.tendsto_conj_nhdsNE | SplitConj.lean:26 | Conjugation maps punctured neighbourhoods to punctured neighbourhoods
+P5.V.1.X8.1c | DISFact.DR.analyticAt_cj | SplitConj.lean:31 | Analytic functions
+P5.V.1.X8.1d | DISFact.DR.meromorphicAt_cj | SplitConj.lean:40 | Meromorphic functions
+P5.V.1.X8.1e | DISFact.DR.meromorphicNFAt_cj | SplitConj.lean:46 | Functions in meromorphic normal form
+P5.V.1.X8.1f | DISFact.DR.tendsto_conj_codiscreteWithin | SplitConj.lean:58 | Discrete exceptional sets in a symmetric set
+P5.V.1.X8.1g | DISFact.DR.conj_cpow_ofReal | SplitConj.lean:72 | Powers of a nonnegative base
+P5.V.1.X8.1g | DISFact.DR.cjTerms | SplitConj.lean:76 | The conjugate terms of an expansion
+P5.V.1.X8.1g | DISFact.DR.powerSum_cj | SplitConj.lean:79 | 
+P5.V.1.X8.1g | DISFact.DR.powerSumIntegral_cj | SplitConj.lean:86 | 
+P5.V.1.X8.1h | DISFact.DR.IRExpansion.conj | SplitConj.lean:94 | The conjugate small-`r` expansion
+P5.V.1.X8.1h | DISFact.DR.UVExpansion.conj | SplitConj.lean:103 | The conjugate large-`r` expansion
+P5.V.1.X8.1h | DISFact.DR.RadialAdmissible.conj | SplitConj.lean:112 | The conjugate admissibility data
+P5.V.1.X8.1i | DISFact.DR.irPart_conj | SplitConj.lean:120 | 
+P5.V.1.X8.1i | DISFact.DR.uvPart_conj | SplitConj.lean:129 | 
+P5.V.1.X8.1j | DISFact.DR.radialDRAny_conj | SplitConj.lean:139 | The radial continuation of the conjugate
+P5.V.1.X8.1k | DISFact.DR.sphereArea_conj | SplitConj.lean:154 | The area factor
+P5.V.1.X8.1k | DISFact.DR.transverseDR_conj | SplitConj.lean:159 | The transverse continuation
+P5.V.1.X8.1l | DISFact.DR.ContinuesPiece.conj | SplitConj.lean:166 | Continuation of a piece from a symmetric set
+P5.V.1.X8.1m | DISFact.DR.StableRadius.conj | SplitConj.lean:181 | The conjugate of a stable radius
+P5.V.1.X8.1 | DISFact.DR.splitDR_conj | SplitConj.lean:202 | The split continuation [P0.d38] of the conjugate , for every integrand and ev...
+P5.V.1.X8.1n | DISFact.DR.splitDR_congr_transverse | SplitConj.lean:214 | The split continuation depends on the transverse continuation only
+P5.V.1.X8.1o | DISFact.DR.splitDR_add_const | SplitConj.lean:229 | A constant drops out of the split continuation of any integrand, at every `s`
+P5.V.1.X8.1p | DISFact.DR.EndpointData.conj | SplitConj.lean:246 | The conjugate endpoint data
+P5.V.1.X8.1p | DISFact.DR.endpointRegAny_conj | SplitConj.lean:255 | The endpoint integral [P0.E2.d4] of the conjugate
+P5.V.1.X8.1q | DISFact.DR.EndpointData.refl | SplitConj.lean:271 | The reflected endpoint data
+P5.V.1.X8.1q | DISFact.DR.endpointRegAny_reflect | SplitConj.lean:280 | The endpoint integral is invariant under `x ↦ L - x`
+P5.V.1.X8.1r | DISFact.DR.IsLimCont.conj | SplitConj.lean:294 | 
+P5.V.1.X8.1s | DISFact.DR.limCont_conj | SplitConj.lean:304 | The continued limit [P0.d41] of the conjugate
 P0.S1 | DISFact.DR.eq_of_meromorphicNFOn_of_codiscrete | SplitDR.lean:27 | Normal forms are determined off a discrete set
 P0.S2 | DISFact.DR.toMeromorphicNFOn_congr | SplitDR.lean:34 | Meromorphic functions that agree off a discrete set have the same normal form
 P0.S3 | DISFact.DR.eventuallyEq_codiscrete_of_codiscreteWithin | SplitDR.lean:44 | Identity theorem from an open set

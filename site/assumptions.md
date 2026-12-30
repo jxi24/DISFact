@@ -60,4 +60,5 @@ This is not proved. What is known, on paper and by numerics:
 
 - **H5 is too strong for a general target.** One of its integrals diverges if the small spin component of \(T\) does not vanish at \(k^-=0\). The weaker assumption of `dis_factorization_oneLoop_of_graphRemainder` avoids this. In a model calculation it holds for the vertex graph with such targets ([note](gh:NOTES/generic-targets.md)).
 - **H3 allows realistic behaviour at large \(x\).** For a stable proton \(k^2\to-\infty\) as \(\xi\to1\). The decay clause was weakened there, so that a lowest-order density may fall like \((1-\xi)^b\) for each \(b>2\). Fitted valence densities have \(b\approx3\) ([note](gh:NOTES/h3-decay-study.md)).
-- That a nontrivial target satisfies all hypotheses at once is stated in Lean (`oneLoop_hypotheses_nonvacuous`) and still open. The first step is the same statement for the weaker assumption that replaces H4 and H5 ([plan](gh:NOTES/plan-nonvacuity.md)).
+- An explicit model target with quark density \(\propto(1-\xi)^2\) satisfies the assumptions of the version of the theorem that replaces H4 and H5 by a weaker condition on the summed cuts. This is proved (`oneLoop_graphRemainder_hypotheses_nonvacuous`, [notes](gh:NOTES/plan-nonvacuity.md)).
+- The same with H4 and H5 themselves is stated in Lean (`oneLoop_hypotheses_nonvacuous`) and still open.

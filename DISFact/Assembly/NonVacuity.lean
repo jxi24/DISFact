@@ -7,16 +7,16 @@ import DISFact.Assembly.GraphRemainder
 graph ([P5.S.d2]). [P5.V.1] states that a nontrivial target satisfies all of them at once. It is the
 first step towards [P5.V] (`DISFact/Main.lean`), which asks the same with H4 and H5.
 
-It is a proposition here, not a theorem: it is not proved. The theorem
-`oneLoop_graphRemainder_hypotheses_nonvacuous` is added with its proof.
+The statement is a definition here. It is proved in `NonVacuityProof.lean`, as
+`oneLoop_graphRemainder_hypotheses_nonvacuous`.
 
-The proof must not use [P5.S.4] or [P5.S.5], and must not assume H1: otherwise it would be circular.
+The proof does not use [P5.S.4] or [P5.S.5] and does not assume H1: otherwise it would be circular.
 Plan and task list: `NOTES/plan-nonvacuity.md`.
 -/
 
 namespace DISFact
 
-/-- **[P5.V.1] Statement, not proved: the assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target**
+/-- **[P5.V.1] Statement: the assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target**
 (decision of the project lead, 2026-12-29). For every theory in Feynman gauge there is one valid
 MS-bar scheme (H2) such that, for every flavor `f` with nonzero charge, one target obeys H3, H1
 finiteness through `K = 2` and `GraphRemainderSuppressed` [P5.S.d2] at once; its tree-level
