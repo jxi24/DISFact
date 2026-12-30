@@ -107,6 +107,67 @@ def components (ties : List (Fin n × Fin n)) : Fin n → Fin n :=
     let a := r e.1
     let b := r e.2
     fun h => if r h = b then a else r h) id
+/-- **[G.38]** A metric identifies its two ports permanently, even if a
+later merge changes the name of their component. -/
+theorem components_tie (ts : List (Fin n × Fin n)) {i j : Fin n} (h : (i,j) ∈ ts) :
+    components ts i = components ts j := by
+  induction ts using List.reverseRecOn with
+  | nil => simp at h
+  | append_singleton ts x ih =>
+    simp only [components, List.foldl_append, List.foldl_cons, List.foldl_nil]
+    simp only [List.mem_append, List.mem_singleton] at h
+    rcases h with h | rfl
+    · unfold components at ih
+      rw [ih h]
+    · simp
+
+/-- **[G.38]** Every function constant on metric links factors through
+the representative map. This rules out accidental component mergers. -/
+theorem components_factor {α : Type*} (ts : List (Fin n × Fin n)) (f : Fin n → α)
+    (hf : ∀ x ∈ ts, f x.1 = f x.2) (i : Fin n) :
+    f (components ts i) = f i := by
+  induction ts using List.reverseRecOn generalizing i with
+  | nil => rfl
+  | append_singleton ts x ih =>
+    have H := ih (fun y hy => hf y (List.mem_append_left _ hy))
+    have hx := hf x (by simp)
+    simp only [components, List.foldl_append, List.foldl_cons, List.foldl_nil]
+    change f (if components ts i = components ts x.2 then components ts x.1
+      else components ts i) = f i -- fold over the last tie
+    split
+    · next he => exact (H _).trans (hx.trans ((H _).symm.trans
+        ((congrArg f he.symm).trans (H _))))
+    · exact H _
+
+/-- **[G.38]** The partition is invariant under arbitrary reordering,
+reversal and duplication of links, up to the given half-edge permutation.
+The two lists need only generate the same connections. -/
+theorem components_relabel (ts us : List (Fin n × Fin n)) (e : Equiv.Perm (Fin n))
+    (forward : ∀ x ∈ ts, components us (e x.1) = components us (e x.2))
+    (backward : ∀ x ∈ us, components ts (e.symm x.1) = components ts (e.symm x.2))
+    (i j : Fin n) :
+    components us (e i) = components us (e j) ↔ components ts i = components ts j := by
+  have F := components_factor ts (fun a => components us (e a)) forward
+  have B := components_factor us (fun a => components ts (e.symm a)) backward
+  constructor
+  · intro h
+    simpa only [Equiv.symm_apply_apply] using
+      ((B (e i)).symm.trans ((congrArg (fun a => components ts (e.symm a)) h).trans (B (e j))))
+  · intro h
+    exact (F i).symm.trans ((congrArg (fun a => components us (e a)) h).trans (F j))
+/-- **[G.38]** Reordering a relabelled list of metric links leaves the
+partition unchanged, with no assumptions on the order of traversal. -/
+theorem components_perm (ts us : List (Fin n × Fin n)) (e : Equiv.Perm (Fin n))
+    (p : us.Perm (ts.map fun x => (e x.1, e x.2))) (i j : Fin n) :
+    components us (e i) = components us (e j) ↔ components ts i = components ts j := by
+  apply components_relabel ts us e _ _ i j
+  · intro x hx
+    exact components_tie us (p.mem_iff.mpr (List.mem_map.mpr ⟨x, hx, rfl⟩))
+  · intro x hx
+    obtain ⟨⟨a,b⟩, hab, rfl⟩ := List.mem_map.mp (p.mem_iff.mp hx)
+    simpa only [Equiv.symm_apply_apply] using components_tie ts hab
+
+
 
 /-- **[G.38]** Scalar product of two linear ends in the extra-dimensional
 split. Retain the full product for each path, including powers of lsq

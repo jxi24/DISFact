@@ -144,4 +144,38 @@ theorem gluonPdfEnd_tree :
     gluonPdfEnd (pdfTree (.gluon : Parton nf)) false = some 4 := by
   constructor <;> rfl
 
+open Classical in
+/-- **[GE.E25]** On the representative tree the two propagator tests
+and the adjoint Wilson delta leave exactly one common gluon colour. -/
+theorem gluonColorD_tree (σ : Assign (pdfTree (.gluon : Parton nf))) :
+    gluonColorD σ 2 4 =
+      if (σ 0).2 = (σ 2).2 ∧ (σ 1).2 = (σ 4).2 ∧ (σ 2).2 = (σ 4).2
+      then 1 else 0 := by
+  classical
+  have hv : ∀ v, gluonPdfVertexColor σ v = 1 := by
+    intro v
+    change Fin 3 at v
+    fin_cases v <;> rfl
+  have hm : gluonPdfLinesMatch σ ↔ (σ 0).2 = (σ 2).2 ∧ (σ 1).2 = (σ 4).2 := by
+    constructor
+    · intro h
+      exact ⟨(h 0 (by change (FieldKind.gluon : FieldKind nf) ≠ .eikonal; exact nofun)).1,
+        (h 1 (by change (FieldKind.gluon : FieldKind nf) ≠ .eikonal; exact nofun)).1⟩
+    · rintro ⟨a,b⟩ i
+      change Fin 6 at i
+      fin_cases i
+      · exact fun _ => ⟨a, rfl⟩
+      · exact fun _ => ⟨b, rfl⟩
+      · exact fun _ => ⟨a.symm, rfl⟩
+      · exact fun h => (h rfl).elim
+      · exact fun _ => ⟨b.symm, rfl⟩
+      · exact fun h => (h rfl).elim
+  simp only [gluonColorD, hm, hv, Finset.prod_const_one, mul_one, wilsonColor_pdfTree]
+  by_cases h : (σ 0).2 = (σ 2).2 ∧ (σ 1).2 = (σ 4).2
+  · rw [ite_eq_left h, if_congr (show ((σ 0).2 = (σ 2).2 ∧ (σ 1).2 = (σ 4).2 ∧
+        (σ 2).2 = (σ 4).2) ↔ (σ 2).2 = (σ 4).2 from
+          ⟨fun k => k.2.2, fun k => ⟨h.1,h.2,k⟩⟩) rfl rfl]
+    congr 1
+  · rw [ite_eq_right h, ite_eq_right (fun k => h ⟨k.1, k.2.1⟩)]
+
 end DISFact.GE
