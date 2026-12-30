@@ -191,7 +191,8 @@ order is today's order `A(R') ⊆ A(R)` [P].
 
 Sizes are guesses from #271 (14 lemmas, 66–91 runs, so 5–6 per lemma that touches the evaluator); S1–S3 do not touch it.
 
-**Ready to start, no approved definition touched:** S1, S2 (with the order marked provisional, D3), S3.
+**Status 2026-12-30:** S1 ([CS.1]–[CS.8]), S2 ([ER.1]–[ER.16], order provisional, D3) and S3 ([VSJ.1]–[VSJ.22]) are proved. No approved definition was touched. S3 is a scalar model at fixed loop
+variables; it is not linked to the evaluator. That link is S4, not started.
 
 ## 7. Where the design may fail
 1. The evaluator takes only upper residues ([LF.27a]) and `½` per side for the struck line. The script uses the same upper residues for the vertex and a K²-derivative for the struck line. Agreement of S4 with
