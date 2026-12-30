@@ -323,7 +323,10 @@ import DISFact.Assembly.NonVacuityVertexRegion
 import DISFact.Assembly.NonVacuityVertexRem
 import DISFact.Assembly.NonVacuityVertexSum
 import DISFact.Assembly.NonVacuityVertexVirtAlg
+import DISFact.Assembly.NonVacuityVertexVirtBound
 import DISFact.Assembly.NonVacuityVertexVirtCont
+import DISFact.Assembly.NonVacuityVertexVirtDom
+import DISFact.Assembly.NonVacuityVertexVirtEta
 import DISFact.Assembly.NonVacuityVertexVirtFam
 import DISFact.Assembly.NonVacuityVertexVirtForm
 import DISFact.Assembly.NonVacuityVertexVirtGraph
