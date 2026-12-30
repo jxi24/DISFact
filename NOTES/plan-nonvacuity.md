@@ -5,8 +5,10 @@ Items marked **[L, scratch]** were compiled with no `sorry` (axioms `propext`, `
 Earlier notes: `study-witness-dimreg.md` (study C), `witness-graph-remainder.md` (#343), `blockers/B135.md`, `B138.md`.
 
 **Decided (project lead, 2026-12-29):** all recommendations of section 8. [P5.V] is corrected in `Main.lean`, (I) is [P5.V.1] in
-`Assembly/NonVacuity.lean`, [R.15c.3] is withdrawn. [P5.V.1] is a named proposition `OneLoopGraphRemainderNonvacuous` until it is proved,
-because the CI scan rejects new unproved theorems.
+`Assembly/NonVacuity.lean`, [R.15c.3] is withdrawn.
+
+**Status (2026-12-30): (I) = [P5.V.1] is proved**, `oneLoop_graphRemainder_hypotheses_nonvacuous` in `Assembly/NonVacuityProof.lean`, in 19 agent runs. Sections 6.L and 6.X
+describe the proof. (II) = [P5.V], with H4 and H5, is open; the proof gives limits and bounds of the summed cuts, not the absolute integrals of H5.
 
 ## Summary
 1. [P5.V] needs two repairs: a charge hypothesis, and a witness that vanishes at `k⁺ = P⁺`. The witness is not part of the statement.
@@ -466,6 +468,7 @@ density, and need no statement on the size of the values.
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
 - `F = 0` with zero charges is argued, not proved in Lean. That `F ≠ 0` at `k = 2` is argued only.
+- [P5.V.1] is proved for Feynman gauge only. The exponents in the proof (1/2 or 1) are not sharp; the scripts show about 2.
 - The numbers of runs rest on judgement. The saving for `dimReg` in (II) assumes that the region values fit its admissibility data.
 
 ## 8. Decisions for the project lead

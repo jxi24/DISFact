@@ -18,7 +18,7 @@ It also restricts the targets: for a target with a two-gluon amplitude, the true
 
 ### Can all hypotheses hold together?
 
-If no target satisfied H1 to H5, the theorem would be empty. H3 alone can be satisfied, and that is proved. That a nontrivial target satisfies all five is stated as `oneLoop_hypotheses_nonvacuous` and still open ([issue #271](https://github.com/jxi24/DISFact/issues/271)).
+If no target satisfied H1 to H5, the theorem would be empty. For the version of the theorem that replaces H4 and H5 by a weaker condition on the summed cuts, it is proved that a nontrivial model target satisfies all assumptions together (`oneLoop_graphRemainder_hypotheses_nonvacuous`). The same for H1 to H5 is stated as `oneLoop_hypotheses_nonvacuous` and still open ([issue #271](https://github.com/jxi24/DISFact/issues/271)).
 
 ### Hypotheses that are stronger than necessary
 

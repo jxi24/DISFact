@@ -15,7 +15,7 @@ F_i(x,Q) \;=\; w_i(x)\sum_{a}\int_x^1\frac{\mathrm d\xi}{\xi}\;C_{i,a}\!\left(\f
 
 - **Proved.** For every target that satisfies the hypotheses, the formula holds order by order through one loop, for \(F_1\) and \(F_2\), at fixed \(0<x<1\) as \(Q\to\infty\). The coefficients are fixed before the target is chosen: that is universality.
 - **Assumed.** Finiteness of the renormalized quantities, properties of the target amplitude, and power counting. These are five explicit hypotheses, H1 to H5. [Read what each one says](assumptions.md).
-- **Not covered.** The gluon channel, quark masses, and orders beyond one loop. It is also not proved that some target satisfies all hypotheses together. [Read the full list of limits](scope.md).
+- **Not covered.** The gluon channel, quark masses, and orders beyond one loop. That some target satisfies all hypotheses together is proved only for the version of the theorem with a weaker condition in place of H4 and H5. [Read the full list of limits](scope.md).
 
 The one-loop quark coefficients that come out of the formal definitions agree with the published \(\overline{\text{MS}}\) results. [See the formulas](coefficients.md).
 

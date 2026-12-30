@@ -14,8 +14,8 @@ Status legend: **def** = definition, no `sorry`; **TODO-def** = definition with 
 Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (k ≤ 2, Feynman gauge; orders in
 powers of g_s/(4π)) → **P5.F** `dis_factorization_feynmanGauge` (all orders; needs B1/Q10 and
 B5/Q18) → **P5** `dis_factorization` (general ξ). Joint non-vacuity of P5.1's hypotheses is
-**P5.V** `oneLoop_hypotheses_nonvacuous` (sorry); first target **P5.V.1**, the same for P5.S.5
-(stated as a proposition, not proved; `NOTES/plan-nonvacuity.md`, #271).
+**P5.V** `oneLoop_hypotheses_nonvacuous` (sorry); the same for P5.S.5 is **P5.V.1**
+`oneLoop_graphRemainder_hypotheses_nonvacuous` (proved; `NOTES/plan-nonvacuity.md`, #271).
 
 Axiom-clean (only `propext`, `Classical.choice`, `Quot.sound`; `#print axioms` on ICER): the
 P3 `remainder_bound`, abstract P3 **[P3.A]**; the split **[R.15]**; Wilson's axioms **[P0b]**; the B9 certificate **[H2.v3]**, **[H2.v9]**; H2 non-vacuity **[H2.v10]**,
@@ -2243,7 +2243,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.S.1 | `DISFact.factorization_of_summedRemainderSuppressed` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Matching |
 | P5.S.2 | `DISFact.summedRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Power counting |
 | P5.S.3 | `DISFact.graphRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | H4 and H5 give the bound for each forward graph |
-| P5.V.1 | `DISFact.OneLoopGraphRemainderNonvacuous` | `DISFact/Assembly/NonVacuity.lean` | def | def | Statement, not proved: the assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target |
+| P5.V.1 | `DISFact.OneLoopGraphRemainderNonvacuous` | `DISFact/Assembly/NonVacuity.lean` | def | def | Statement: the assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target |
 | P5.V.1.Ball1.a | `DISFact.DR.exists_polar_half` | `DISFact/Assembly/NonVacuityBall.lean` | theorem | proved |  |
 | P5.V.1.Ball1.b | `DISFact.DR.integral_cpow_gauss` | `DISFact/Assembly/NonVacuityBall.lean` | theorem | proved |  |
 | P5.V.1.Ball1 | `DISFact.DR.polar_half` | `DISFact/Assembly/NonVacuityBall.lean` | theorem | proved | One flat direction and `s - 2` radial ones are `s - 1` radial ones |
@@ -2690,6 +2690,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.P1.h9 | `DISFact.NonVacuityPdf.sum_shapes_of_wilson` | `DISFact/Assembly/NonVacuityPdfZero.lean` | theorem | proved |  |
 | P5.V.1.P1.d2 | `DISFact.NonVacuityPdf.edgeClass` | `DISFact/Assembly/NonVacuityPdfZero.lean` | def | def |  |
 | P5.V.1.P1.c | `DISFact.NonVacuityPdf.sum_pdfGraphs_two_edge` | `DISFact/Assembly/NonVacuityPdfZero.lean` | theorem | proved |  |
+| P5.V.1.h1 | `DISFact.NonVac.exactVertexLimit_first_all` | `DISFact/Assembly/NonVacuityProof.lean` | theorem | proved |  |
+| P5.V.1 | `DISFact.oneLoop_graphRemainder_hypotheses_nonvacuous` | `DISFact/Assembly/NonVacuityProof.lean` | theorem | proved | The assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target |
 | P5.V.1.C1 | `DISFact.nonVacuityPole` | `DISFact/Assembly/NonVacuityScheme.lean` | def | def | Pole coefficients of the counterterms |
 | P5.V.1.C2 | `DISFact.nonVacuityScheme` | `DISFact/Assembly/NonVacuityScheme.lean` | def | def | The scheme of [P5.V.1] |
 | P5.V.1.C3 | `DISFact.nonVacuityScheme_valid` | `DISFact/Assembly/NonVacuityScheme.lean` | theorem | proved | The scheme obeys H2 |
@@ -2916,10 +2918,111 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.X9.25 | `DISFact.NonVac.vmet_point` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | theorem | proved | The kinematic point in the rotated directions |
 | P5.V.1.X9.26 | `DISFact.NonVac.vmet_num` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | theorem | proved |  |
 | P5.V.1.X9.27 | `DISFact.NonVac.vmet_angle` | `DISFact/Assembly/NonVacuityVertexBoundMet.lean` | theorem | proved | The metric mode of the real cut with one angle |
+| P5.V.1.X10.d1 | `DISFact.NonVac.vJ` | `DISFact/Assembly/NonVacuityVertexBoundOneDim.lean` | def | def |  |
+| P5.V.1.X10.h1 | `DISFact.NonVac.virtM_pos` | `DISFact/Assembly/NonVacuityVertexBoundOneDim.lean` | theorem | proved |  |
+| P5.V.1.X10.h2 | `DISFact.NonVac.virtM_cont` | `DISFact/Assembly/NonVacuityVertexBoundOneDim.lean` | theorem | proved |  |
+| P5.V.1.X10.h3 | `DISFact.NonVac.virtM_int` | `DISFact/Assembly/NonVacuityVertexBoundOneDim.lean` | theorem | proved |  |
+| P5.V.1.X10.h4 | `DISFact.NonVac.virtM_deriv` | `DISFact/Assembly/NonVacuityVertexBoundOneDim.lean` | theorem | proved |  |
+| P5.V.1.X10.1 | `DISFact.NonVac.vJ_zero` | `DISFact/Assembly/NonVacuityVertexBoundOneDim.lean` | theorem | proved | The integrals `J_n` in closed form |
+| P5.V.1.X10.2 | `DISFact.NonVac.vJ_succ` | `DISFact/Assembly/NonVacuityVertexBoundOneDim.lean` | theorem | proved |  |
+| P5.V.1.X10.3 | `DISFact.NonVac.vJ_up` | `DISFact/Assembly/NonVacuityVertexBoundOneDim.lean` | theorem | proved |  |
+| P5.V.1.X10.h5 | `DISFact.NonVac.differentiable_vJ` | `DISFact/Assembly/NonVacuityVertexBoundOneDim.lean` | theorem | proved |  |
 | P5.V.1.X9.28 | `DISFact.NonVac.real_unsub` | `DISFact/Assembly/NonVacuityVertexBoundReal.lean` | theorem | proved |  |
 | P5.V.1.X9.h15 | `DISFact.NonVac.integral_swap3` | `DISFact/Assembly/NonVacuityVertexBoundReal.lean` | theorem | proved |  |
 | P5.V.1.X9.h17 | `DISFact.NonVac.real_metric_pt` | `DISFact/Assembly/NonVacuityVertexBoundReal.lean` | theorem | proved |  |
 | P5.V.1.X9.29 | `DISFact.NonVac.real_metric` | `DISFact/Assembly/NonVacuityVertexBoundReal.lean` | theorem | proved | The metric mode of the real cut at `Re ε < 0` with one angle |
+| P5.V.1.X11.h39 | `DISFact.NonVac.real_modes` | `DISFact/Assembly/NonVacuityVertexBoundRealAll.lean` | theorem | proved |  |
+| P5.V.1.X11.h40 | `DISFact.NonVac.region_diff` | `DISFact/Assembly/NonVacuityVertexBoundRealAll.lean` | theorem | proved |  |
+| P5.V.1.X11.29 | `DISFact.NonVac.vtxDR_decay` | `DISFact/Assembly/NonVacuityVertexBoundRealAll.lean` | theorem | proved | The exact real cut minus the region terms falls like `Q^{-1/2}` |
+| P5.V.1.X11 | `DISFact.NonVac.epsSmall_vtxDR` | `DISFact/Assembly/NonVacuityVertexBoundRealAll.lean` | theorem | proved | The exact real vertex cut minus its region terms is `EpsSmall` |
+| P5.V.1.X11.d1 | `DISFact.NonVac.PolB` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | def | def |  |
+| P5.V.1.X11.h1 | `DISFact.NonVac.pow_mono_bound` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | theorem | proved |  |
+| P5.V.1.X11.h2 | `DISFact.NonVac.polB_basic` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | theorem | proved |  |
+| P5.V.1.X11.h3 | `DISFact.NonVac.PolB.mul` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | theorem | proved |  |
+| P5.V.1.X11.h4 | `DISFact.NonVac.PolB.add` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | theorem | proved |  |
+| P5.V.1.X11.h5 | `DISFact.NonVac.PolB.sub` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | theorem | proved |  |
+| P5.V.1.X11.1 | `DISFact.NonVac.polB_real` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | theorem | proved |  |
+| P5.V.1.X11.2 | `DISFact.NonVac.polA_sub_const` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | theorem | proved |  |
+| P5.V.1.X11.3 | `DISFact.NonVac.polA_bound_const` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | theorem | proved |  |
+| P5.V.1.X11.4 | `DISFact.NonVac.polA_grow` | `DISFact/Assembly/NonVacuityVertexBoundRealAmp.lean` | theorem | proved | The amplitude is at most a power of `q⁻` |
+| P5.V.1.X11.d4 | `DISFact.NonVac.sR` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d5 | `DISFact.NonVac.sL` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d6 | `DISFact.NonVac.sA` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d7 | `DISFact.NonVac.sN0` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d8 | `DISFact.NonVac.sN1` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d9 | `DISFact.NonVac.sB` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d10 | `DISFact.NonVac.sB0` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.h21 | `DISFact.NonVac.endJ_integrable` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | theorem | proved |  |
+| P5.V.1.X11.11 | `DISFact.NonVac.metY_scaled` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | theorem | proved |  |
+| P5.V.1.X11.h22 | `DISFact.NonVac.line_const` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | theorem | proved |  |
+| P5.V.1.X11.d11 | `DISFact.NonVac.BulkPt` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | structure | def |  |
+| P5.V.1.X11.d11a | `DISFact.NonVac.w` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d13 | `DISFact.NonVac.BulkPt.m` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d14 | `DISFact.NonVac.BulkPt.K` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d15 | `DISFact.NonVac.BulkPt.a` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.d16 | `DISFact.NonVac.BulkPt.bulk` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | def | def |  |
+| P5.V.1.X11.12 | `DISFact.NonVac.bulk_near` | `DISFact/Assembly/NonVacuityVertexBoundRealBulk.lean` | theorem | proved | The scaled integrand tends to hard part plus endpoint part |
+| P5.V.1.X11.h12 | `DISFact.NonVac.cpow_sub_one_le` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved |  |
+| P5.V.1.X11.h13 | `DISFact.NonVac.mellin_end` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved |  |
+| P5.V.1.X11.d2 | `DISFact.NonVac.endJ` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | def | def |  |
+| P5.V.1.X11.h14 | `DISFact.NonVac.ypow_split` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved |  |
+| P5.V.1.X11.10 | `DISFact.NonVac.endJ_regions` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved | The endpoint integral by regions |
+| P5.V.1.X11.d3 | `DISFact.NonVac.Nr` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | def | def |  |
+| P5.V.1.X11.h15 | `DISFact.NonVac.Nr.same` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved |  |
+| P5.V.1.X11.h16 | `DISFact.NonVac.Nr.bound` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved |  |
+| P5.V.1.X11.h17 | `DISFact.NonVac.Nr.add` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved |  |
+| P5.V.1.X11.h18 | `DISFact.NonVac.Nr.mul` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved |  |
+| P5.V.1.X11.h19 | `DISFact.NonVac.Nr.inv` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved |  |
+| P5.V.1.X11.h20 | `DISFact.NonVac.Nr.sqrt` | `DISFact/Assembly/NonVacuityVertexBoundRealEnd.lean` | theorem | proved |  |
+| P5.V.1.X11.h6 | `DISFact.NonVac.outDom_grow` | `DISFact/Assembly/NonVacuityVertexBoundRealGrow.lean` | theorem | proved |  |
+| P5.V.1.X11.h7 | `DISFact.NonVac.sigma_grow` | `DISFact/Assembly/NonVacuityVertexBoundRealGrow.lean` | theorem | proved |  |
+| P5.V.1.X11.h8 | `DISFact.NonVac.polS_grow` | `DISFact/Assembly/NonVacuityVertexBoundRealGrow.lean` | theorem | proved |  |
+| P5.V.1.X11.5 | `DISFact.NonVac.realInt_grow` | `DISFact/Assembly/NonVacuityVertexBoundRealGrow.lean` | theorem | proved | Both integrals of the real cut are at most a power of `q⁻` |
+| P5.V.1.X11.h9 | `DISFact.NonVac.photon_edge` | `DISFact/Assembly/NonVacuityVertexBoundRealGrow.lean` | theorem | proved |  |
+| P5.V.1.X11.h10 | `DISFact.NonVac.cB_small` | `DISFact/Assembly/NonVacuityVertexBoundRealGrow.lean` | theorem | proved |  |
+| P5.V.1.X11.h11 | `DISFact.NonVac.bdd_near` | `DISFact/Assembly/NonVacuityVertexBoundRealGrow.lean` | theorem | proved |  |
+| P5.V.1.X11.6 | `DISFact.NonVac.real_grow` | `DISFact/Assembly/NonVacuityVertexBoundRealGrow.lean` | theorem | proved |  |
+| P5.V.1.X11.13 | `DISFact.NonVac.sinInt_val` | `DISFact/Assembly/NonVacuityVertexBoundRealLim.lean` | theorem | proved |  |
+| P5.V.1.X11.14 | `DISFact.NonVac.real_norm` | `DISFact/Assembly/NonVacuityVertexBoundRealLim.lean` | theorem | proved |  |
+| P5.V.1.X11.d17 | `DISFact.NonVac.limH` | `DISFact/Assembly/NonVacuityVertexBoundRealLim.lean` | def | def |  |
+| P5.V.1.X11.d18 | `DISFact.NonVac.limA` | `DISFact/Assembly/NonVacuityVertexBoundRealLim.lean` | def | def |  |
+| P5.V.1.X11.d19 | `DISFact.NonVac.limU` | `DISFact/Assembly/NonVacuityVertexBoundRealLim.lean` | def | def |  |
+| P5.V.1.X11.15 | `DISFact.NonVac.limH_eq` | `DISFact/Assembly/NonVacuityVertexBoundRealLim.lean` | theorem | proved | The hard part is the region term `T_{T}` |
+| P5.V.1.X11.16 | `DISFact.NonVac.limU_eq` | `DISFact/Assembly/NonVacuityVertexBoundRealLim.lean` | theorem | proved | The endpoint part is the region term `T_{T,x}` |
+| P5.V.1.X11.d23 | `DISFact.NonVac.limV` | `DISFact/Assembly/NonVacuityVertexBoundRealMet.lean` | def | def |  |
+| P5.V.1.X11.23 | `DISFact.NonVac.lim_total` | `DISFact/Assembly/NonVacuityVertexBoundRealMet.lean` | theorem | proved |  |
+| P5.V.1.X11.24 | `DISFact.NonVac.metric_near` | `DISFact/Assembly/NonVacuityVertexBoundRealMet.lean` | theorem | proved |  |
+| P5.V.1.X11.25 | `DISFact.NonVac.mom_num` | `DISFact/Assembly/NonVacuityVertexBoundRealMom.lean` | theorem | proved | The numerator of the momenta mode is `O(q² K⁺)` |
+| P5.V.1.X11.h35 | `DISFact.NonVac.kpow_refl` | `DISFact/Assembly/NonVacuityVertexBoundRealMom.lean` | theorem | proved |  |
+| P5.V.1.X11.26 | `DISFact.NonVac.mom_pt` | `DISFact/Assembly/NonVacuityVertexBoundRealMom.lean` | theorem | proved |  |
+| P5.V.1.X11.27 | `DISFact.NonVac.subst_outer` | `DISFact/Assembly/NonVacuityVertexBoundRealMom.lean` | theorem | proved |  |
+| P5.V.1.X11.h36 | `DISFact.NonVac.mom_fixed` | `DISFact/Assembly/NonVacuityVertexBoundRealMom.lean` | theorem | proved |  |
+| P5.V.1.X11.h37 | `DISFact.NonVac.polMu_outer` | `DISFact/Assembly/NonVacuityVertexBoundRealMom.lean` | theorem | proved |  |
+| P5.V.1.X11.h38 | `DISFact.NonVac.mom_sect` | `DISFact/Assembly/NonVacuityVertexBoundRealMom.lean` | theorem | proved |  |
+| P5.V.1.X11.28 | `DISFact.NonVac.mom_bound` | `DISFact/Assembly/NonVacuityVertexBoundRealMom.lean` | theorem | proved | The momenta mode on `Re ε = -δ` |
+| P5.V.1.X11.17 | `DISFact.NonVac.metG_crude` | `DISFact/Assembly/NonVacuityVertexBoundRealPt.lean` | theorem | proved |  |
+| P5.V.1.X11.h23 | `DISFact.NonVac.bW_div` | `DISFact/Assembly/NonVacuityVertexBoundRealPt.lean` | theorem | proved |  |
+| P5.V.1.X11.18 | `DISFact.NonVac.metI_crude` | `DISFact/Assembly/NonVacuityVertexBoundRealPt.lean` | theorem | proved |  |
+| P5.V.1.X11.d20 | `DISFact.NonVac.limZ` | `DISFact/Assembly/NonVacuityVertexBoundRealPt.lean` | def | def |  |
+| P5.V.1.X11.h24 | `DISFact.NonVac.kpow_int` | `DISFact/Assembly/NonVacuityVertexBoundRealPt.lean` | theorem | proved |  |
+| P5.V.1.X11.19 | `DISFact.NonVac.limA_bound` | `DISFact/Assembly/NonVacuityVertexBoundRealPt.lean` | theorem | proved |  |
+| P5.V.1.X11.20 | `DISFact.NonVac.lim_bound` | `DISFact/Assembly/NonVacuityVertexBoundRealPt.lean` | theorem | proved |  |
+| P5.V.1.X11.7 | `DISFact.NonVac.vtxI_scale` | `DISFact/Assembly/NonVacuityVertexBoundRealReg.lean` | theorem | proved |  |
+| P5.V.1.X11.8 | `DISFact.NonVac.region_grow` | `DISFact/Assembly/NonVacuityVertexBoundRealReg.lean` | theorem | proved |  |
+| P5.V.1.X11.9 | `DISFact.NonVac.vtxDR_grow` | `DISFact/Assembly/NonVacuityVertexBoundRealReg.lean` | theorem | proved | Growth of the real cut minus its region terms |
+| P5.V.1.X11.d21 | `DISFact.NonVac.metC0` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | def | def |  |
+| P5.V.1.X11.h25 | `DISFact.NonVac.metC0_le` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.h26 | `DISFact.NonVac.lim_integrable` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.h27 | `DISFact.NonVac.measurable_lim` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.h34 | `DISFact.NonVac.measurable_lim_sect` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.h30 | `DISFact.NonVac.bulk_raw` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.h31 | `DISFact.NonVac.metI_scaled` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.h33 | `DISFact.NonVac.subst_affine` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.21 | `DISFact.NonVac.metI_bulk` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.d22 | `DISFact.NonVac.domZ` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | def | def |  |
+| P5.V.1.X11.h28 | `DISFact.NonVac.integrable_domZ` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.h29 | `DISFact.NonVac.weight_exp` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
+| P5.V.1.X11.22 | `DISFact.NonVac.metI_near` | `DISFact/Assembly/NonVacuityVertexBoundRealTot.lean` | theorem | proved |  |
 | P5.V.1.X9.d9 | `DISFact.NonVac.EpsSmall` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | def | def | Small at `ε ≠ 0` |
 | P5.V.1.X9.h3 | `DISFact.NonVac.EpsSmall.sub` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
 | P5.V.1.X9.h4 | `DISFact.NonVac.EpsSmall.mul` | `DISFact/Assembly/NonVacuityVertexBoundRed.lean` | theorem | proved |  |
@@ -2952,6 +3055,92 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.1.X9.h16 | `DISFact.NonVac.integrable_partial` | `DISFact/Assembly/NonVacuityVertexBoundVar.lean` | theorem | proved |  |
 | P5.V.1.X9.h18 | `DISFact.NonVac.metI_eq` | `DISFact/Assembly/NonVacuityVertexBoundVar.lean` | theorem | proved |  |
 | P5.V.1.X9.30 | `DISFact.NonVac.real_metric_var` | `DISFact/Assembly/NonVacuityVertexBoundVar.lean` | theorem | proved | The metric mode of the real cut at `Re ε < 0` in the variables `z = (k⁻, k_T)` and `K⁺` |
+| P5.V.1.X10.d13 | `DISFact.NonVac.vB` | `DISFact/Assembly/NonVacuityVertexBoundVirtBeta.lean` | def | def |  |
+| P5.V.1.X10.h16 | `DISFact.NonVac.vB_values` | `DISFact/Assembly/NonVacuityVertexBoundVirtBeta.lean` | theorem | proved |  |
+| P5.V.1.X10.7 | `DISFact.NonVac.simplex_monomial` | `DISFact/Assembly/NonVacuityVertexBoundVirtBeta.lean` | theorem | proved |  |
+| P5.V.1.X10.d14 | `DISFact.NonVac.vCo` | `DISFact/Assembly/NonVacuityVertexBoundVirtBeta.lean` | def | def |  |
+| P5.V.1.X10.8 | `DISFact.NonVac.simplex_poly` | `DISFact/Assembly/NonVacuityVertexBoundVirtBeta.lean` | theorem | proved | The triple cut over the simplex |
+| P5.V.1.X10.9 | `DISFact.NonVac.simplex_uv` | `DISFact/Assembly/NonVacuityVertexBoundVirtBeta.lean` | theorem | proved | The UV pole over the simplex |
+| P5.V.1.X10.10 | `DISFact.NonVac.tadpole_int` | `DISFact/Assembly/NonVacuityVertexBoundVirtBeta.lean` | theorem | proved | The tadpole |
+| P5.V.1.X10.h25 | `DISFact.NonVac.homog_bound` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved |  |
+| P5.V.1.X10.h28 | `DISFact.NonVac.vCof_diff` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved |  |
+| P5.V.1.X10.h32 | `DISFact.NonVac.diff_of_affine` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved |  |
+| P5.V.1.X10.15 | `DISFact.NonVac.vMode_metric` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved | The coefficients of the metric mode |
+| P5.V.1.X10.16 | `DISFact.NonVac.vMode_momenta` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved | The coefficients of the momenta mode |
+| P5.V.1.X10.h35 | `DISFact.NonVac.vCof_cont` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved |  |
+| P5.V.1.X10.h26 | `DISFact.NonVac.vcoef_cont` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved |  |
+| P5.V.1.X10.d19 | `DISFact.NonVac.VBd` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | def | def | Crude bounds of the coefficients |
+| P5.V.1.X10.17 | `DISFact.NonVac.vA_crude` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved |  |
+| P5.V.1.X10.18 | `DISFact.NonVac.vB_crude` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved |  |
+| P5.V.1.X10.19 | `DISFact.NonVac.vA_fine` | `DISFact/Assembly/NonVacuityVertexBoundVirtCoef.lean` | theorem | proved | The metric mode near the collinear limit |
+| P5.V.1.X10.h18 | `DISFact.NonVac.dominated_fams_fixed` | `DISFact/Assembly/NonVacuityVertexBoundVirtCont.lean` | theorem | proved |  |
+| P5.V.1.X10.h19 | `DISFact.NonVac.differentiableAt_vB` | `DISFact/Assembly/NonVacuityVertexBoundVirtCont.lean` | theorem | proved |  |
+| P5.V.1.X10.d16 | `DISFact.NonVac.vE` | `DISFact/Assembly/NonVacuityVertexBoundVirtCont.lean` | def | def |  |
+| P5.V.1.X10.d17 | `DISFact.NonVac.VMode` | `DISFact/Assembly/NonVacuityVertexBoundVirtCont.lean` | structure | def | The coefficients of a photon mode |
+| P5.V.1.X10.12 | `DISFact.NonVac.fams_all` | `DISFact/Assembly/NonVacuityVertexBoundVirtCont.lean` | theorem | proved | The four families at a fixed target leg for `0 < |ε| < 1/8` |
+| P5.V.1.X10.h20 | `DISFact.NonVac.integral_four` | `DISFact/Assembly/NonVacuityVertexBoundVirtCont.lean` | theorem | proved |  |
+| P5.V.1.X10.13 | `DISFact.NonVac.virtPol_closed` | `DISFact/Assembly/NonVacuityVertexBoundVirtCont.lean` | theorem | proved | The virtual cut as one integral over the target leg, |
+| P5.V.1.X10.27 | `DISFact.NonVac.weight_integral` | `DISFact/Assembly/NonVacuityVertexBoundVirtEnd.lean` | theorem | proved |  |
+| P5.V.1.X10.h39 | `DISFact.NonVac.virtEnd_cB_small` | `DISFact/Assembly/NonVacuityVertexBoundVirtEnd.lean` | theorem | proved |  |
+| P5.V.1.X10.28 | `DISFact.NonVac.region_integral` | `DISFact/Assembly/NonVacuityVertexBoundVirtEnd.lean` | theorem | proved |  |
+| P5.V.1.X10.d25 | `DISFact.NonVac.virtEndPre` | `DISFact/Assembly/NonVacuityVertexBoundVirtEnd.lean` | def | def |  |
+| P5.V.1.X10.29 | `DISFact.NonVac.region_terms` | `DISFact/Assembly/NonVacuityVertexBoundVirtEnd.lean` | theorem | proved |  |
+| P5.V.1.X10.30 | `DISFact.NonVac.virtEndPre_cont` | `DISFact/Assembly/NonVacuityVertexBoundVirtEnd.lean` | theorem | proved |  |
+| P5.V.1.X10.31 | `DISFact.NonVac.vtxDV_bound` | `DISFact/Assembly/NonVacuityVertexBoundVirtEnd.lean` | theorem | proved | The exact virtual vertex cut minus its region terms is `O(1/Q)`, |
+| P5.V.1.X10.32 | `DISFact.NonVac.epsSmall_vtxDV` | `DISFact/Assembly/NonVacuityVertexBoundVirtEnd.lean` | theorem | proved | The virtual vertex cut minus its region terms is small at `ε ≠ 0`, |
+| P5.V.1.X10.h33 | `DISFact.NonVac.region_algebra` | `DISFact/Assembly/NonVacuityVertexBoundVirtFine.lean` | theorem | proved |  |
+| P5.V.1.X10.h34 | `DISFact.NonVac.coeff_split` | `DISFact/Assembly/NonVacuityVertexBoundVirtFine.lean` | theorem | proved |  |
+| P5.V.1.X10.23 | `DISFact.NonVac.vP_fine` | `DISFact/Assembly/NonVacuityVertexBoundVirtFine.lean` | theorem | proved | The metric mode is the sum of the two regions up to `O(1/q⁻)`, |
+| P5.V.1.X10.d15 | `DISFact.NonVac.vW` | `DISFact/Assembly/NonVacuityVertexBoundVirtFix.lean` | def | def |  |
+| P5.V.1.X10.h17 | `DISFact.NonVac.cpow_three` | `DISFact/Assembly/NonVacuityVertexBoundVirtFix.lean` | theorem | proved |  |
+| P5.V.1.X10.11 | `DISFact.NonVac.fams_left` | `DISFact/Assembly/NonVacuityVertexBoundVirtFix.lean` | theorem | proved | The four families at `Re ε < 0` and fixed `(k⁺, k_T)` |
+| P5.V.1.X10.h27 | `DISFact.NonVac.rpow_sixteenth` | `DISFact/Assembly/NonVacuityVertexBoundVirtJ.lean` | theorem | proved |  |
+| P5.V.1.X10.20 | `DISFact.NonVac.vJ_bounds` | `DISFact/Assembly/NonVacuityVertexBoundVirtJ.lean` | theorem | proved | The bound of `J₀`, `J₁`, `J₂` and of the powers, |
+| P5.V.1.X10.21 | `DISFact.NonVac.vW_crude` | `DISFact/Assembly/NonVacuityVertexBoundVirtJ.lean` | theorem | proved | The crude bound of the closed form |
+| P5.V.1.X10.d3 | `DISFact.NonVac.vCof` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | def | def |  |
+| P5.V.1.X10.d4 | `DISFact.NonVac.vcA` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | def | def |  |
+| P5.V.1.X10.d5 | `DISFact.NonVac.vnA` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | def | def |  |
+| P5.V.1.X10.d6 | `DISFact.NonVac.vwA` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | def | def |  |
+| P5.V.1.X10.d10 | `DISFact.NonVac.vPoly` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | def | def |  |
+| P5.V.1.X10.h9 | `DISFact.NonVac.vPoly_vCof` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | theorem | proved |  |
+| P5.V.1.X10.d11 | `DISFact.NonVac.vMom` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | def | def |  |
+| P5.V.1.X10.h10 | `DISFact.NonVac.quad_div` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | theorem | proved |  |
+| P5.V.1.X10.h11 | `DISFact.NonVac.virtNL_eq` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | theorem | proved |  |
+| P5.V.1.X10.h12 | `DISFact.NonVac.virtNH_eq_NL` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | theorem | proved |  |
+| P5.V.1.X10.d12 | `DISFact.NonVac.VNum` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | structure | def | The numerators of one photon mode on the simplex |
+| P5.V.1.X10.h12 | `DISFact.NonVac.virtF_metric` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | theorem | proved |  |
+| P5.V.1.X10.5 | `DISFact.NonVac.vNum_metric` | `DISFact/Assembly/NonVacuityVertexBoundVirtNum.lean` | theorem | proved | The metric mode |
+| P5.V.1.X10.d7 | `DISFact.NonVac.vcB` | `DISFact/Assembly/NonVacuityVertexBoundVirtNumB.lean` | def | def |  |
+| P5.V.1.X10.d8 | `DISFact.NonVac.vnB` | `DISFact/Assembly/NonVacuityVertexBoundVirtNumB.lean` | def | def |  |
+| P5.V.1.X10.d9 | `DISFact.NonVac.vwB` | `DISFact/Assembly/NonVacuityVertexBoundVirtNumB.lean` | def | def |  |
+| P5.V.1.X10.h13 | `DISFact.NonVac.virtF_momenta` | `DISFact/Assembly/NonVacuityVertexBoundVirtNumB.lean` | theorem | proved |  |
+| P5.V.1.X10.6 | `DISFact.NonVac.vNum_momenta` | `DISFact/Assembly/NonVacuityVertexBoundVirtNumB.lean` | theorem | proved | The momenta mode |
+| P5.V.1.X10.d20 | `DISFact.NonVac.vMz` | `DISFact/Assembly/NonVacuityVertexBoundVirtPt.lean` | def | def |  |
+| P5.V.1.X10.d21 | `DISFact.NonVac.vP` | `DISFact/Assembly/NonVacuityVertexBoundVirtPt.lean` | def | def |  |
+| P5.V.1.X10.h29 | `DISFact.NonVac.cpow_sub_le` | `DISFact/Assembly/NonVacuityVertexBoundVirtPt.lean` | theorem | proved |  |
+| P5.V.1.X10.d22 | `DISFact.NonVac.VKin` | `DISFact/Assembly/NonVacuityVertexBoundVirtPt.lean` | structure | def |  |
+| P5.V.1.X10.h30 | `DISFact.NonVac.VKin.facts` | `DISFact/Assembly/NonVacuityVertexBoundVirtPt.lean` | theorem | proved |  |
+| P5.V.1.X10.22 | `DISFact.NonVac.vP_crude` | `DISFact/Assembly/NonVacuityVertexBoundVirtPt.lean` | theorem | proved | The crude bound at a fixed target leg |
+| P5.V.1.X10.h31 | `DISFact.NonVac.vMz_bound` | `DISFact/Assembly/NonVacuityVertexBoundVirtPt.lean` | theorem | proved |  |
+| P5.V.1.X10.h21 | `DISFact.NonVac.integral_inv_subst` | `DISFact/Assembly/NonVacuityVertexBoundVirtRep.lean` | theorem | proved |  |
+| P5.V.1.X10.d18 | `DISFact.NonVac.vZ` | `DISFact/Assembly/NonVacuityVertexBoundVirtRep.lean` | def | def |  |
+| P5.V.1.X10.14 | `DISFact.NonVac.target_rep` | `DISFact/Assembly/NonVacuityVertexBoundVirtRep.lean` | theorem | proved | The target integral in the variables `(k⁻, k_T)` |
+| P5.V.1.X10.h22 | `DISFact.NonVac.measurable_vJ` | `DISFact/Assembly/NonVacuityVertexBoundVirtRep.lean` | theorem | proved |  |
+| P5.V.1.X10.h23 | `DISFact.NonVac.measurable_vZ` | `DISFact/Assembly/NonVacuityVertexBoundVirtRep.lean` | theorem | proved |  |
+| P5.V.1.X10.h24 | `DISFact.NonVac.measurable_vE` | `DISFact/Assembly/NonVacuityVertexBoundVirtRep.lean` | theorem | proved |  |
+| P5.V.1.X10.d2 | `DISFact.NonVac.vSq` | `DISFact/Assembly/NonVacuityVertexBoundVirtSimplex.lean` | def | def |  |
+| P5.V.1.X10.h6 | `DISFact.NonVac.measurableSet_vSq` | `DISFact/Assembly/NonVacuityVertexBoundVirtSimplex.lean` | theorem | proved |  |
+| P5.V.1.X10.h7 | `DISFact.NonVac.det_plane` | `DISFact/Assembly/NonVacuityVertexBoundVirtSimplex.lean` | theorem | proved |  |
+| P5.V.1.X10.h8 | `DISFact.NonVac.vSq_map` | `DISFact/Assembly/NonVacuityVertexBoundVirtSimplex.lean` | theorem | proved |  |
+| P5.V.1.X10.4 | `DISFact.NonVac.simplex_regions` | `DISFact/Assembly/NonVacuityVertexBoundVirtSimplex.lean` | theorem | proved | The two regions add up to the simplex |
+| P5.V.1.X10.d23 | `DISFact.NonVac.vHz` | `DISFact/Assembly/NonVacuityVertexBoundVirtTot.lean` | def | def |  |
+| P5.V.1.X10.h36 | `DISFact.NonVac.integrable_gauss_inv` | `DISFact/Assembly/NonVacuityVertexBoundVirtTot.lean` | theorem | proved |  |
+| P5.V.1.X10.24 | `DISFact.NonVac.edge_weight` | `DISFact/Assembly/NonVacuityVertexBoundVirtTot.lean` | theorem | proved |  |
+| P5.V.1.X10.h37 | `DISFact.NonVac.vZ_eq` | `DISFact/Assembly/NonVacuityVertexBoundVirtTot.lean` | theorem | proved |  |
+| P5.V.1.X10.d24 | `DISFact.NonVac.vS` | `DISFact/Assembly/NonVacuityVertexBoundVirtTot.lean` | def | def |  |
+| P5.V.1.X10.h38 | `DISFact.NonVac.edge_ratio` | `DISFact/Assembly/NonVacuityVertexBoundVirtTot.lean` | theorem | proved |  |
+| P5.V.1.X10.25 | `DISFact.NonVac.vZ_crude` | `DISFact/Assembly/NonVacuityVertexBoundVirtTot.lean` | theorem | proved | The pointwise bound of any mode with bounded coefficients |
+| P5.V.1.X10.26 | `DISFact.NonVac.vZ_metric` | `DISFact/Assembly/NonVacuityVertexBoundVirtTot.lean` | theorem | proved | The pointwise bound of the metric mode minus the two regions |
 | P5.V.1.X2.t1 | `DISFact.NonVac.firstPair` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
 | P5.V.1.X2.t2 | `DISFact.NonVac.secondPair` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |
 | P5.V.1.X2.t3 | `DISFact.NonVac.tabSide` | `DISFact/Assembly/NonVacuityVertexGraph.lean` | def | def |  |

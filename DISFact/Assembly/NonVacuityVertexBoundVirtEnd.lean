@@ -49,7 +49,7 @@ theorem weight_integral : ∃ E : ℝ, 0 ≤ E ∧ ∀ (q B : ℝ) (F : LF.Momen
     _ = _ := by ring
 
 /-- **[P5.V.1.X10.h39]** The momenta coefficient is `O(1/Q²)` for all `ε` near `0`. -/
-theorem cB_small (i : StructFn) {x : ℝ} (hx : 0 < x) (hx1 : x < 1) : ∃ c, 0 ≤ c ∧ ∀ Q, 0 < Q → ∀ ε : ℂ, ‖ε‖ ≤ 1 / 16 →
+theorem virtEnd_cB_small (i : StructFn) {x : ℝ} (hx : 0 < x) (hx1 : x < 1) : ∃ c, 0 ≤ c ∧ ∀ Q, 0 < Q → ∀ ε : ℂ, ‖ε‖ ≤ 1 / 16 →
     ‖cB i x Q ε‖ ≤ c / Q ^ 2 := by
   obtain ⟨c, hc, h⟩ := cB_bounds i hx hx1
   refine ⟨4 * c, by positivity, fun Q hQ ε hε => ?_⟩
@@ -101,11 +101,11 @@ theorem region_integral {x : ℝ} (hx : 0 < x) (hx1 : x < 1) (X q : ℝ) {ε : �
   ring
 
 /-- **[P5.V.1.X10.d25]** The common factor of the virtual cut. -/
-noncomputable def virtPre (e : ℝ) (ε : ℂ) : ℂ := virtNrm (virtC e) ε * (Gamma (1 + ε) * vB ε)
+noncomputable def virtEndPre (e : ℝ) (ε : ℂ) : ℂ := virtNrm (virtC e) ε * (Gamma (1 + ε) * vB ε)
 
 /-- **[P5.V.1.X10.29]** The region terms `vtxV + vtxUV` with the factor of the exact cut. -/
 theorem region_terms (e : ℝ) (i : StructFn) {x : ℝ} (hx : 0 < x) (hx1 : x < 1) {Q X q : ℝ} (hQ : Q ^ 2 = 2 * X * q) {ε : ℂ} (h0 : ε ≠ 0)
-    (h1 : ‖ε‖ ≤ 1 / 16) : vtxV e i x Q ε + vtxUV e i x ε = virtPre e ε * (regCoef i x / (1 - ε) *
+    (h1 : ‖ε‖ ≤ 1 / 16) : vtxV e i x Q ε + vtxUV e i x ε = virtEndPre e ε * (regCoef i x / (1 - ε) *
       ∫ z : LF.Momentum, (bW z : ℂ) * (gk x * vMz x X q ε |z.1| (‖z.2‖ ^ 2))) := by
   have hr := abs_le.1 ((abs_re_le_norm ε).trans h1)
   have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_pos.ne'
@@ -129,7 +129,7 @@ theorem region_terms (e : ℝ) (i : StructFn) {x : ℝ} (hx : 0 < x) (hx1 : x < 
     field_simp
     ring
   rw [region_integral hx hx1 X q (by linarith)]
-  unfold virtPre vtxV vtxUV vB wB
+  unfold virtEndPre vtxV vtxUV vB wB
   rw [eN, e1, e2, e3, hQ]
   generalize Gamma (1 - 2 * ε) = G2 at *
   generalize Gamma (1 - ε) = G1 at *
@@ -138,14 +138,14 @@ theorem region_terms (e : ℝ) (i : StructFn) {x : ℝ} (hx : 0 < x) (hx1 : x < 
   ring
 
 /-- **[P5.V.1.X10.30]** The factor of the virtual cut is continuous near `ε = 0`. -/
-theorem virtPre_cont (e : ℝ) : ContinuousOn (virtPre e) (Metric.closedBall 0 (1 / 16)) := fun ε hε => by
+theorem virtEndPre_cont (e : ℝ) : ContinuousOn (virtEndPre e) (Metric.closedBall 0 (1 / 16)) := fun ε hε => by
   have h : ‖ε‖ < 1 / 8 := lt_of_le_of_lt (mem_closedBall_zero_iff.1 hε) (by norm_num)
   have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_pos.ne'
   have h2 : (2 * Real.pi : ℂ) ≠ 0 := mul_ne_zero two_ne_zero hπ
   obtain ⟨d1, d2⟩ := differentiableAt_vB h
   have c1 : ContinuousAt (fun ε : ℂ => (2 * Real.pi : ℂ) ^ (2 * ε)) ε := (continuousAt_const_cpow h2).comp (by fun_prop)
   have c2 : ContinuousAt (fun ε : ℂ => (Real.pi : ℂ) ^ (-ε)) ε := (continuousAt_const_cpow hπ).comp (by fun_prop)
-  unfold virtPre virtNrm loopNorm
+  unfold virtEndPre virtNrm loopNorm
   exact (((((continuousAt_const.mul c1).mul continuousAt_const).mul continuousAt_const).mul (c2.mul continuousAt_const)).mul
     (d2.continuousAt.mul d1.continuousAt)).continuousWithinAt
 
@@ -170,8 +170,8 @@ theorem vtxDV_bound (th : QCDTheory) (f : Fin th.nf) (e : ℝ) (i : StructFn) {x
   obtain ⟨C3, p3, h3⟩ := vZ_crude hd hd1 hδ pA
   obtain ⟨C4, p4, h4⟩ := vMz_bound hd hd1 hδ
   obtain ⟨E, pE, hE⟩ := weight_integral
-  obtain ⟨c, pc, hc⟩ := cB_small i hx hx1
-  obtain ⟨N, hN⟩ := (isCompact_closedBall (0 : ℂ) (1 / 16)).exists_bound_of_continuousOn (virtPre_cont e)
+  obtain ⟨c, pc, hc⟩ := virtEnd_cB_small i hx hx1
+  obtain ⟨N, hN⟩ := (isCompact_closedBall (0 : ℂ) (1 / 16)).exists_bound_of_continuousOn (virtEndPre_cont e)
   have N0 : 0 ≤ N := (norm_nonneg _).trans (hN 0 (by simp))
   have m0 : 0 < ‖(Pm : ℂ) ^ 2‖ := norm_pos_iff.2 (pow_ne_zero 2 hPm')
   refine ⟨N * (2 * (C1 * 2 * E) + c / ‖(Pm : ℂ) ^ 2‖ * (C2 * (2 / x) * E) + 4 * 2 * (6 * C4 * (2 / x) * E)), fun Q hQ ε e1 e2 => ?_⟩
@@ -287,7 +287,7 @@ theorem vtxDV_bound (th : QCDTheory) (f : Fin th.nf) (e : ℝ) (i : StructFn) {x
   have vB' := pv (vMode_momenta Pp Pm X q) (by rw [← hFB]; exact iB)
   rw [← hFA] at vA
   rw [← hFB] at vB'
-  have key : vtxDV th.nf f e i x Q ε = virtPre e ε * (cA i x Q / (1 - ε) * (∫ z : LF.Momentum, (bW z : ℂ) * (FA z - FM z)) +
+  have key : vtxDV th.nf f e i x Q ε = virtEndPre e ε * (cA i x Q / (1 - ε) * (∫ z : LF.Momentum, (bW z : ℂ) * (FA z - FM z)) +
       cB i x Q ε / (Pm : ℂ) ^ 2 * (∫ z : LF.Momentum, (bW z : ℂ) * FB z) +
       (cA i x Q - regCoef i x) / (1 - ε) * ∫ z : LF.Momentum, (bW z : ℂ) * FM z) := by
     have es : ∫ z : LF.Momentum, (bW z : ℂ) * (FA z - FM z) = (∫ z : LF.Momentum, (bW z : ℂ) * FA z) - ∫ z : LF.Momentum, (bW z : ℂ) * FM z := by
@@ -297,7 +297,7 @@ theorem vtxDV_bound (th : QCDTheory) (f : Fin th.nf) (e : ℝ) (i : StructFn) {x
     unfold vtxLin
     dsimp only
     rw [w1, w2, q1, q2, ← hPp, ← hPm, vA, vB', hFM]
-    unfold virtPre
+    unfold virtEndPre
     ring
   obtain ⟨a1, -, a3⟩ := cA_bounds i hx hx1 hQ0
   have i1 : ‖(1 - ε)‖⁻¹ ≤ 2 := by rw [inv_le_comm₀ (by linarith) (by norm_num)]; linarith

@@ -185,7 +185,9 @@ Next steps:
 1. Dimensional regularization following Peskin & Schroeder App. A.3–A.4. Done: d-dimensional
    numerator algebra, Feynman parameters (A.40), the Euclidean master formulas, the scaleless
    1/ε_IR − 1/ε_UV cancellation, and Wilson's axioms for the concrete construction.
-2. Show that the hypotheses of the one-loop theorem can hold together for a nontrivial target
+2. Show that the hypotheses of the one-loop theorem can hold together for a nontrivial target.
+   Done with `GraphRemainderSuppressed` in place of H4 and H5
+   (`oneLoop_graphRemainder_hypotheses_nonvacuous`); open with H4 and H5
    (`oneLoop_hypotheses_nonvacuous`).
 3. The gluon channel at one loop (issue #288).
 4. All-order H4/H5 and the QCD Ward/BRST argument (Collins §11.3).
