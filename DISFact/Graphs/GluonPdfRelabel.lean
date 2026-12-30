@@ -1,0 +1,96 @@
+import DISFact.Graphs.GluonPdfPre
+import DISFact.Assembly.CtHandbagRelabelRouting
+
+/-! # [G.38] Label transport for the single-endpoint PDF assignment sum -/
+
+namespace DISFact.GE
+
+variable {nf : ℕ} {Γ : CutGraph nf}
+  (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fin Γ.g.nH))
+
+/-- **[G.38]** Fixing dummy Wilson indices commutes with the half-edge permutation. -/
+theorem gluonPdfIndex_relabel (σ : Assign Γ) :
+    gluonPdfIndex (fun j => σ (e.symm j) : Assign (Γ.relabel v e)) ↔ gluonPdfIndex σ := by
+  unfold gluonPdfIndex
+  rw [tgtSpinOnly_unrelabel]
+  apply and_congr_right
+  intro _
+  constructor
+  · intro h i hi
+    have hh := h (e i)
+    change Γ.g.field (e.symm (e i)) = .eikonal →
+      col3 (Γ.g.field (e.symm (e i))) (σ (e.symm (e i))).2 = 0 at hh
+    rw [Equiv.symm_apply_apply] at hh
+    exact hh hi
+  · intro h i
+    exact h (e.symm i)
+
+/-- **[G.38]** The line test uses both orientations, so swapping which
+end has the smaller half-edge number does not affect the product. -/
+theorem gluonPdfLinesMatch_relabel (σ : Assign Γ) :
+    gluonPdfLinesMatch (fun j => σ (e.symm j) : Assign (Γ.relabel v e)) ↔
+      gluonPdfLinesMatch σ := by
+  let a (i : Fin Γ.g.nH) := adjOf (Γ.g.field i) (σ i).2
+  let c (i : Fin Γ.g.nH) := col3 (Γ.g.field i) (σ i).2
+  change (∀ j, Γ.g.field (e.symm j) ≠ .eikonal →
+    a (e.symm j) = a (e.symm (e (Γ.g.pair (e.symm j)))) ∧
+    c (e.symm j) = c (e.symm (e (Γ.g.pair (e.symm j))))) ↔ _
+  simp only [Equiv.symm_apply_apply]
+  constructor
+  · intro h i
+    have hi := h (e i)
+    rw [Equiv.symm_apply_apply] at hi
+    exact hi
+  · intro h i
+    exact h (e.symm i)
+
+/-- **[G.38]** Reindex the entire optional sum. The hypothesis concerns
+the local tensor evaluation on admissible assignments only. A failed
+contraction is preserved as well as a successful value. -/
+theorem gluonPdfSum_relabel (F : Assign Γ → Option ℂ)
+    (F' : Assign (Γ.relabel v e) → Option ℂ)
+    (h : ∀ σ : Assign Γ, gluonPdfIndex σ → F' (fun j => σ (e.symm j)) = F σ) :
+    gluonPdfSum (Γ.relabel v e) F' = gluonPdfSum Γ F := by
+  classical
+  let E : Assign Γ ≃ Assign (Γ.relabel v e) :=
+    Equiv.piCongrLeft' (fun i => HIdx Γ i) e
+  have hi (σ : Assign Γ) : gluonPdfIndex (E σ) ↔ gluonPdfIndex σ :=
+    gluonPdfIndex_relabel v e σ
+  have hv (σ : Assign Γ) (hs : gluonPdfIndex σ) : F' (E σ) = F σ := h σ hs
+  unfold gluonPdfSum
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  have ho : (∀ τ, gluonPdfIndex τ → (F' τ).isSome = true) ↔
+      (∀ σ, gluonPdfIndex σ → (F σ).isSome = true) := by
+    constructor
+    · intro H σ hs
+      rw [← hv σ hs]
+      exact H _ ((hi σ).2 hs)
+    · intro H τ
+      obtain ⟨σ, rfl⟩ := E.surjective τ
+      intro hs
+      rw [hv σ ((hi σ).1 hs)]
+      exact H σ ((hi σ).1 hs)
+  simp only [ho]
+  split
+  · apply congrArg some
+    rw [Finset.sum_filter, Finset.sum_filter]
+    symm
+    refine Fintype.sum_equiv E _ _ fun σ => ?_
+    by_cases hs : gluonPdfIndex σ
+    · simp only [if_pos hs, if_pos ((hi σ).2 hs), hv σ hs]
+    · simp only [if_neg hs, if_neg (mt (hi σ).1 hs)]
+  · rfl
+
+/-- **[G.38]** Relabelling the routing preserves every operator term,
+including its two signed coefficients and the transverse scalar product. -/
+theorem gluonOpTerms_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel v e))
+    (H : HardSplit (Γ.relabel v e)) (K : ℝ) (l r : Fin Γ.g.nH) :
+    gluonOpTerms (Term.base k R) H K (e l) (e r) =
+      gluonOpTerms (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ K l r := by
+  simp only [gluonOpTerms]
+  erw [propMom_base_unrelabel (σV := v) k R l H.loops,
+    propMom_base_unrelabel (σV := v) k R r H.loops,
+    ltCoeff_base_unrelabel (σV := v) k R H.dir l,
+    ltCoeff_base_unrelabel (σV := v) k R H.dir r]
+
+end DISFact.GE

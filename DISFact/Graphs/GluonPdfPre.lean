@@ -1,0 +1,147 @@
+import DISFact.Graphs.GluonPdfOperator
+import DISFact.Graphs.GluonPdfNet
+
+/-!
+# [G.38] Gluon PDF pre-integrand, staged for #288
+
+The eikonal colour sum belongs to the adjoint Wilson path. The two gluon
+edges at the operators enter a single numerator. No change to [GE.E26a].
+The scope is bare terms through two powers, without region marks.
+-/
+
+namespace DISFact.GE
+
+variable {nf : ℕ} {Γ : CutGraph nf}
+
+/-- **[GE.E25]** Keep the existing target spin convention and choose one
+representative for every unused fundamental Wilson colour. -/
+def gluonPdfIndex (σ : Assign Γ) : Prop :=
+  tgtSpinOnly σ ∧ ∀ h, Γ.g.field h = .eikonal → col3 (Γ.g.field h) (σ h).2 = 0
+
+/-- **[GE.E25]** Adjoint indices on a gluon propagator and fundamental
+indices on a quark propagator must agree at both ends. Applying this
+test at both ends avoids choosing a representative by its label. -/
+def gluonPdfLinesMatch (σ : Assign Γ) : Prop :=
+  ∀ h, Γ.g.field h ≠ .eikonal →
+    adjOf (Γ.g.field h) (σ h).2 = adjOf (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 ∧
+    col3 (Γ.g.field h) (σ h).2 = col3 (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2
+
+/-- **[GE.E25]** Vertex colours in the slot order of [N.R1].
+The operator and Wilson colours are contracted together in [G.21b]. -/
+noncomputable def gluonPdfVertexColor (σ : Assign Γ) (v : Fin Γ.g.nV) : ℂ :=
+  let adj := fun h => adjOf (Γ.g.field h) (σ h).2
+  let fund := fun h => col3 (Γ.g.field h) (σ h).2
+  match Γ.g.kind v with
+  | .target | .pdfOp .gluon | .eikonalG => 1
+  | .qqg f =>
+    match findField Γ v (.quark f) 0, findField Γ v (.antiquark f) 0, findField Γ v .gluon 0 with
+    | some o, some i, some g => SU3.su3.t (adj g) (fund o) (fund i)
+    | _, _, _ => 0
+  | .ggg =>
+    let slot := slotHE Γ v [.gluon, .gluon, .gluon]
+    match slot 0, slot 1, slot 2 with
+    | some a, some b, some c => SU3.su3.structConst (adj a) (adj b) (adj c)
+    | _, _, _ => 0
+  | _ => 0
+
+open Classical in
+/-- **[GE.E25]** Colour contraction for the bare single-endpoint operator.
+The external gluon slots hL and hR belong to the two PDF vertices. -/
+noncomputable def gluonColorD (σ : Assign Γ) (hL hR : Fin Γ.g.nH) : ℂ :=
+  if gluonPdfLinesMatch σ then wilsonColor σ hL hR * ∏ v, gluonPdfVertexColor σ v
+  else 0
+
+/-- **[GE.E24f]** Insert the Lorentz network slot at an ordinary quark
+vertex. Its generator belongs to the colour product. -/
+noncomputable def gluonPdfQuarkVertex (net : GluonNetResult Γ) (v : Fin Γ.g.nV) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  match findField Γ v .gluon 0 with
+  | some g => fsmul (Chain.sideConj (Γ.side v) (Complex.I * (4 * Real.pi : ℂ)))
+      ((net.slot g).getD [])
+  | none => []
+
+/-- **[GE.E24g]** A chain ordered along the flow contributes matrices in
+reverse order. At the initial target leg there is no quark vertex. -/
+noncomputable def gluonPdfChain (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (net : GluonNetResult Γ) (hs : List (Fin Γ.g.nH)) (closed : Bool) :
+    Matrix (Fin 4) (Fin 4) ℂ :=
+  let elems := hs.reverse.flatMap fun h =>
+    if closed || Γ.g.kind (Γ.g.vtx h) != .target then
+      [quarkLineD t H η h, gluonPdfQuarkVertex net (Γ.g.vtx h)]
+    else [quarkLineD t H η h]
+  flatMatD H d (elems.foldr fmul fone)
+
+/-- **[GE.E12b]** Start a closed chain at its least quark half-edge,
+stopping before the first return. The sign is supplied by [GE.E12b]. -/
+def gluonPdfCycle (Γ : CutGraph nf) (h : Fin Γ.g.nH) : List (Fin Γ.g.nH) :=
+  h :: (walkQuark (Γ := Γ) Γ.g.nH h).takeWhile (· != h)
+
+/-- **[GE.E24q]** Open-chain entries and closed-chain traces for a single
+network resolution. The vertex at the end of an open chain must be T. -/
+noncomputable def gluonPdfFermions (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (σ : Assign Γ) (net : GluonNetResult Γ) : ℂ :=
+  let quarks := (List.finRange Γ.g.nH).filter fun h =>
+    match Γ.g.field h with | .quark _ => true | _ => false
+  let paths := quarks.filter fun h => Γ.g.kind (Γ.g.vtx h) == .target
+  let cycles := quarks.filter fun h =>
+    let w := walkQuark (Γ := Γ) Γ.g.nH h
+    w.contains h && w.all (fun j => decide (h ≤ j))
+  let entry := fun h =>
+    let hs := h :: walkQuark (Γ := Γ) Γ.g.nH h
+    let last := hs.getLast?.getD h
+    if Γ.g.kind (Γ.g.vtx (Γ.g.pair last)) == .target then
+      chainEntryD (gluonPdfChain t H η d net hs false) σ hs
+    else 0
+  (paths.map entry).prod * (cycles.map fun h =>
+    Matrix.trace (gluonPdfChain t H η d net (gluonPdfCycle Γ h) true)).prod
+
+/-- **[G.38]** Contract the endpoint pair and all Lorentz choices with
+the quark chains, keeping the full dependence on the regulated length. -/
+noncomputable def lorentzNetD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (σ : Assign Γ) (K : ℝ) (hL hR : Fin Γ.g.nH) : Option ℂ := do
+  let μT := fun h => spin4 (Γ.g.field h) (σ h).1
+  let choices ← gluonNetChoices? t H η d μT hL hR (gluonOpTerms t H K hL hR)
+  return (choices.map fun net => net.coeff * gluonPdfFermions t H η d σ net).sum
+
+/-- **[G.38]** Find the gluon half-edge at the unique operator on this side. -/
+def gluonPdfEnd (Γ : CutGraph nf) (left : Bool) : Option (Fin Γ.g.nH) :=
+  ((List.finRange Γ.g.nV).find? fun v =>
+    Γ.side v == left && Γ.g.kind v == .pdfOp .gluon).bind fun v => findField Γ v .gluon 0
+
+open Classical in
+/-- **[G.38]** Sum over the physical spin and colour assignments. Abort
+if a required contraction is outside the supported scope. -/
+noncomputable def gluonPdfSum (Γ : CutGraph nf) (F : Assign Γ → Option ℂ) : Option ℂ :=
+  let S := Finset.univ.filter fun σ : Assign Γ => gluonPdfIndex σ
+  if ∀ σ ∈ S, (F σ).isSome = true then some (∑ σ ∈ S, (F σ).getD 0) else none
+
+open Classical in
+/-- **[G.38]** Bare gluon PDF pre-integrand for the supported unmarked
+Feynman-gauge graphs. The optional result distinguishes missing scope
+from a zero integrand. Mixed angular averaging is left open in N0 §8.
+This definition is unused by the active evaluator. -/
+noncomputable def gluonOpPre (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : Option ℂ :=
+  match t.kin.pdf, gluonPdfEnd Γ true, gluonPdfEnd Γ false,
+      (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
+  | some (.gluon, ξ), some hL, some hR, some vT =>
+    let u := t.factorTerm
+    if t.kin.gaugeParam = 1 ∧ Γ.g.gPower ≤ 2 ∧ (H.extra = true ∨ ∀ j, H.dir j = 0) ∧
+        (∀ v, match Γ.g.kind v with
+          | .target | .qqg _ | .ggg | .eikonalG | .pdfOp .gluon => True
+          | _ => False) then
+      let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
+      let total := gluonPdfSum Γ fun σ =>
+        (lorentzNetD u H η d σ (ξ * t.kin.T.Pplus) hL hR).map fun L =>
+          gluonColorD σ hL hR * targetFactor t σ H.loops vT * L
+      total.map fun z =>
+        label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * eikLinesD u H η * z
+    else none
+  | _, _, _, _ => none
+
+/-- **[G.38]** The representative tree has the two expected gluon slots. -/
+theorem gluonPdfEnd_tree :
+    gluonPdfEnd (pdfTree (.gluon : Parton nf)) true = some 2 ∧
+    gluonPdfEnd (pdfTree (.gluon : Parton nf)) false = some 4 := by
+  constructor <;> rfl
+
+end DISFact.GE

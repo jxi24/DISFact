@@ -14,7 +14,17 @@
 
 The sum over partons formally includes the gluon, but each gluon term is zero in this version. The part of the code that evaluates graphs returns zero for the gluon operator and for photon–gluon fusion. This is a limit of the implementation and says nothing about gluons in hadrons.
 
-It also restricts the targets: for a target with a two-gluon amplitude, the true four-dimensional remainder is not zero while the regulated value is, so H5 can fail. The work is planned in [issue #288](https://github.com/jxi24/DISFact/issues/288).
+For targets with a two-gluon amplitude, H5 can fail if the four-dimensional fusion remainder is nonzero while its regulated value vanishes.
+
+#### What changes when gluons enter the sum?
+
+At coupling power two there are two places to look. The hard correction for an incoming gluon multiplies the tree gluon PDF. The quark PDF also receives a contribution from gluon splitting. The proof has to account for both in the same factorization scheme.
+
+[Issue #288](https://github.com/jxi24/DISFact/issues/288) tracks the implementation. The [operator design](gh:NOTES/design-gluon-pdf.md) uses a single endpoint on each side of the cut and an adjoint Wilson line. With no Wilson emissions the color factor reduces to a Kronecker delta. This gives a first check on the tree normalization.
+
+The [operator terms](gh:DISFact/Graphs/GluonPdfOperator.lean), [Lorentz contractions](gh:DISFact/Graphs/GluonPdfNet.lean) and [pre-integrand](gh:DISFact/Graphs/GluonPdfPre.lean) are separate from the evaluator used in the theorem. The [tree calculation](gh:DISFact/Graphs/GluonPdfTree.lean) studies the transverse density at interior momentum fractions. The [relabelling work](gh:DISFact/Graphs/GluonPdfRelabel.lean) addresses how the index sum transforms when half-edges are renamed.
+
+The joint switch still requires photon–gluon fusion, quark–gluon mixing in the PDF counterterms, and a matching proof that retains the gluon summand. The [numerical comparisons](gh:scripts/gluon_pdf_check_d.py) test individual graph classes before integration. They leave the regulated graph sums and their limits to be proved.
 
 ### Can all hypotheses hold together?
 

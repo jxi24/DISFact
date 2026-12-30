@@ -774,3 +774,9 @@ import DISFact.Assembly.WilsonOneVertexForm
 import DISFact.Assembly.WilsonOneVertexKernel
 import DISFact.Assembly.WilsonOneVertexPdf
 import DISFact.Assembly.WilsonOneVertexSum
+
+import DISFact.Graphs.GluonPdfOperator
+import DISFact.Graphs.GluonPdfNet
+import DISFact.Graphs.GluonPdfPre
+import DISFact.Graphs.GluonPdfRelabel
+import DISFact.Graphs.GluonPdfTree
