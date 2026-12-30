@@ -283,4 +283,53 @@ theorem gluonOpPre_tree (t : Term (pdfTree (.gluon : Parton nf)))
   rw [ite_eq_left (by refine ⟨hp, ?_⟩; intro v; fin_cases v <;> trivial), hs]
   rfl
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+/-- **[G.38]** The six tree terms always contract in the supported split.
+The target slots can be arbitrary and no colour constraint is needed. -/
+theorem lorentzNetD_tree_isSome (t : Term (pdfTree (.gluon : Parton nf)))
+    (H : HardSplit (pdfTree (.gluon : Parton nf))) (η K : ℝ) (d : ℂ)
+    (splitH : H.extra = true ∨ ∀ j, H.dir j = 0)
+    (σ : Assign (pdfTree (.gluon : Parton nf))) :
+    (lorentzNetD t H η d σ K 2 4).isSome = true := by
+  have h : (H.extra || (List.finRange (pdfTree (.gluon : Parton nf)).g.loops).all
+      fun i => H.dir i == 0) = true := by
+    rcases splitH with h | h <;> simp [h]
+  unfold lorentzNetD gluonNetChoices?
+  rw [h]
+  simp only [guard, ↓reduceIte, pure_bind, bind_pure_comp, Option.map_eq_map,
+    Option.isSome_map]
+  have inner : innerGluonReps (Γ := pdfTree (.gluon : Parton nf)) = [] := rfl
+  rw [inner]
+  let G := pdfTree (.gluon : Parton nf)
+  have hv : (List.finRange G.g.nV).filter (fun v => G.g.kind v == .ggg) = [] := rfl
+  have hh : (List.finRange G.g.nH).filter (fun i =>
+      G.g.field i == .gluon && !(G.g.kind (G.g.vtx i) == .target)) = [2,4] := rfl
+  rw [hv, hh]
+  simp only [List.mapM_nil, gluonOpTerms, gluonOpExpansion,
+    gluonOpTransverse, List.mapM_cons, GluonNet.pair?, Option.pure_def, Option.bind_eq_bind,
+    Option.bind_some, List.sections, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+    List.map_cons, List.map_nil, List.cons_append, List.nil_append]
+  have chain {α β : Type} (a : Option α) (f : α → Option β)
+      (ha : a.isSome = true) (hf : ∀ x, (f x).isSome = true) :
+      (a.bind f).isSome = true := by
+    cases a with
+    | none => cases ha
+    | some x => exact hf x
+  repeat' first | (with_reducible apply chain _ _) | (intro _)
+  all_goals rfl
+
+/-- **[G.38]** The supported tree sum has 128 terms with no additional
+Lorentz success hypothesis. -/
+theorem gluonOpPre_tree_sum (t : Term (pdfTree (.gluon : Parton nf)))
+    (H : HardSplit (pdfTree (.gluon : Parton nf))) (η ξ : ℝ) (d : ℂ)
+    (pdf : t.kin.pdf = some (.gluon, ξ)) (gauge : t.kin.gaugeParam = 1)
+    (splitH : H.extra = true ∨ ∀ j, H.dir j = 0) :
+    gluonOpPre t H η d = some (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+      ∑ x, ((lorentzNetD t.factorTerm H η d (treeGluonAssign nf x)
+        (ξ * t.kin.T.Pplus) 2 4).map fun z =>
+          targetFactor t (treeGluonAssign nf x) H.loops 0 * z).getD 0) := by
+  exact gluonOpPre_tree t H η ξ d pdf gauge splitH fun σ _ =>
+    lorentzNetD_tree_isSome t.factorTerm H η _ d splitH σ
+
 end DISFact.GE
