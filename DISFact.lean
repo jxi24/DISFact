@@ -338,6 +338,13 @@ import DISFact.Assembly.NonVacuityVertexGraph
 import DISFact.Assembly.NonVacuityVertexRegion
 import DISFact.Assembly.NonVacuityVertexRem
 import DISFact.Assembly.NonVacuityVertexSum
+import DISFact.Assembly.NonVacuityVertexRealAmp
+import DISFact.Assembly.NonVacuityVertexRealDom
+import DISFact.Assembly.NonVacuityVertexRealForm
+import DISFact.Assembly.NonVacuityVertexRealHard
+import DISFact.Assembly.NonVacuityVertexRealKernel
+import DISFact.Assembly.NonVacuityVertexRealLim
+import DISFact.Assembly.NonVacuityVertexRealPre
 import DISFact.Assembly.NonVacuityVertexVirtForm
 import DISFact.Assembly.NonVacuityVertexVirtGraph
 import DISFact.Assembly.NonVacuityVertexVirtHard
