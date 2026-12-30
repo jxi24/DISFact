@@ -1626,7 +1626,7 @@ theorem dimRegContinuity_spacelikeWitness_order_one (ren : MSbarScheme th radial
   exact dimRegContinuity_spacelikeWitness_gluon ren f i x μr
     (GE.exists_target_gluon_of_order_one hΓ.1 hΓ.2)
 
-/-- **[P5.V.d1]** Witness case of [R.15c.3]: the gluon-initiated order-two cuts vanish,
+/-- **[P5.V.d1]** Witness case of [R.15c.3] (withdrawn): the gluon-initiated order-two cuts vanish,
 including the UV contributions. -/
 theorem dimRegContinuity_spacelikeWitness_order_two_gluon (ren : MSbarScheme th radialDimReg)
     (f : Fin th.nf) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ) {G : FGraph th.nf}

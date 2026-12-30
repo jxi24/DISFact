@@ -8,13 +8,14 @@ exactly 27 lines; keep it so.
 Status legend: **def** = definition, no `sorry`; **TODO-def** = definition with a `sorry` body
 (none left; the tag TODO-def on G.34–G.36, GE.14, GE.15 means partial scope); **sorry** = stated, proof TODO;
 **proved** = no `sorry` in the proof. A **proved** row can still depend on `sorryAx` through a
-`sorry` lemma it uses: W.1 `ct_ctCurrent_eq_ctQuark` (through W.1b), P5.S.1, P5.S.4–P5.S.6, P5.1a and P5.1
-`dis_factorization_oneLoop` (through P4 at k = 2) are proved only conditionally.
+`sorry` lemma it uses: W.1 `ct_ctCurrent_eq_ctQuark` (through W.1b) and R.15c. P5.1
+`dis_factorization_oneLoop` and P5.S.5 `dis_factorization_oneLoop_of_graphRemainder` are proved, axiom-clean.
 
 Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (k ≤ 2, Feynman gauge; orders in
 powers of g_s/(4π)) → **P5.F** `dis_factorization_feynmanGauge` (all orders; needs B1/Q10 and
 B5/Q18) → **P5** `dis_factorization` (general ξ). Joint non-vacuity of P5.1's hypotheses is
-**P5.V** `oneLoop_hypotheses_nonvacuous` (sorry; waits on R.15c and H4/H5 of the witness; B135).
+**P5.V** `oneLoop_hypotheses_nonvacuous` (sorry); first target **P5.V.1**, the same for P5.S.5
+(stated as a proposition, not proved; `NOTES/plan-nonvacuity.md`, #271).
 
 Axiom-clean (only `propext`, `Classical.choice`, `Quot.sound`; `#print axioms` on ICER): the
 P3 `remainder_bound`, abstract P3 **[P3.A]**; the split **[R.15]**; Wilson's axioms **[P0b]**; the B9 certificate **[H2.v3]**, **[H2.v9]**; H2 non-vacuity **[H2.v10]**,
@@ -2243,6 +2244,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.S.1 | `DISFact.factorization_of_summedRemainderSuppressed` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Matching |
 | P5.S.2 | `DISFact.summedRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | Power counting |
 | P5.S.3 | `DISFact.graphRemainderSuppressed_of_H4_H5` | `DISFact/Assembly/MatchingSplit.lean` | theorem | proved | H4 and H5 give the bound for each forward graph |
+| P5.V.1 | `DISFact.OneLoopGraphRemainderNonvacuous` | `DISFact/Assembly/NonVacuity.lean` | def | def | Statement, not proved: the assumptions of [P5.S.5] are jointly satisfiable, by a nontrivial target |
 | P5.F | `DISFact.sum_conv_coeff_odd` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_coeff_eq_of_agree` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.F | `DISFact.sum_conv_oneLoopCoeff_three` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
@@ -2255,7 +2257,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h63 | `DISFact.tendsto_term_photonBubble` | `DISFact/Assembly/OpenTasks.lean` | theorem | proved | Bubble terms reduce to the 4-d value |
 | R.15c.1 | `DISFact.dimRegContinuity_lowOrder` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c.2 | `DISFact.dimRegContinuity_counterterm` | `DISFact/Assembly/OpenTasks.lean` | theorem | proved |  |
-| R.15c.3 | `DISFact.dimRegContinuity_gluon` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c.4 | `DISFact.dimRegContinuity_quark` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c | `DISFact.dimRegContinuity_oneLoop` | `DISFact/Assembly/OpenTasks.lean` | theorem | proved | The H5 clause `dimReg` at one loop |
 | P4.h8.s1.m1 | `DISFact.orderOneAdjacentGraph_isDIS` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
