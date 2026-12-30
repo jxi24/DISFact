@@ -300,6 +300,7 @@ import DISFact.Assembly.NonVacuityBorn
 import DISFact.Assembly.NonVacuityClassify
 import DISFact.Assembly.NonVacuityLow
 import DISFact.Assembly.NonVacuityLowAssembly
+import DISFact.Assembly.NonVacuityProof
 import DISFact.Assembly.NonVacuityLowBound
 import DISFact.Assembly.NonVacuityStruckAll
 import DISFact.Assembly.NonVacuityFamilies
@@ -347,6 +348,17 @@ import DISFact.Assembly.NonVacuityVertexBoundBorn
 import DISFact.Assembly.NonVacuityVertexBoundRot
 import DISFact.Assembly.NonVacuityVertexBoundMet
 import DISFact.Assembly.NonVacuityVertexBoundReal
+import DISFact.Assembly.NonVacuityVertexBoundRealAll
+import DISFact.Assembly.NonVacuityVertexBoundRealAmp
+import DISFact.Assembly.NonVacuityVertexBoundRealBulk
+import DISFact.Assembly.NonVacuityVertexBoundRealEnd
+import DISFact.Assembly.NonVacuityVertexBoundRealGrow
+import DISFact.Assembly.NonVacuityVertexBoundRealLim
+import DISFact.Assembly.NonVacuityVertexBoundRealMet
+import DISFact.Assembly.NonVacuityVertexBoundRealMom
+import DISFact.Assembly.NonVacuityVertexBoundRealPt
+import DISFact.Assembly.NonVacuityVertexBoundRealReg
+import DISFact.Assembly.NonVacuityVertexBoundRealTot
 import DISFact.Assembly.NonVacuityVertexBoundVar
 import DISFact.Assembly.NonVacuityVertexBoundOneDim
 import DISFact.Assembly.NonVacuityVertexBoundVirtSimplex
