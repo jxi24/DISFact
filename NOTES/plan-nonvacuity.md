@@ -391,6 +391,29 @@ endpoint `x₂ → 0` gives `vtxUV`.
 *Growth for `δ ≤ |ε| ≤ r`:* any power of `Q`. The constants of `famJ_bound` etc. and `polA_bound` depend on `q⁻` through compactness (`exists_numBound`, `genBox_bound`). They must be made polynomial in `q⁻`, or the reduced forms of steps 1 to 3
 be continued to `Re ε > 0`.
 
+**Virtual bound, run X-6** (`NonVacuityVertexBoundVirt*.lean`, `NonVacuityVertexBoundOneDim.lean`, IDs [P5.V.1.X10.*]). Proved: `EpsSmall (vtxDV th.nf f e i x)` for `0 < x < 1`, both structure functions ([X10.32], `epsSmall_vtxDV`).
+
+*Statement proved* ([X10.31]): `‖vtxDV‖ ≤ C(δ) Q^{−1}` for `Q ≥ 2`, `δ ≤ |ε| ≤ 1/16`, on both sides of `Re ε = 0`. So `r = 1/16`, `M = −1`, `p = 1`. The estimate gives `(q⁻)^{−15/16} ~ Q^{−15/8}`; it was rounded down.
+
+*Derivation* (`X = −q⁺`, `K = k⁺ − X`, `h = k⁻ + q⁻`, `T = k_T² = 2Kh`, `u = −k⁻`, `κ = T + 2(X+K)u`, `Q² = 2Xq⁻`, `S = 1 + u + T`):
+1. The two regions of the cut have the same numerator polynomial and tile the simplex ([X10.4] to [X10.6]). With `x₁ = a`, `x₂ = (1−a)u'`: `Δ = a(1−a)(u'Q² + (1−u')κ)`; the `a`-integral is a Beta function ([X10.8]).
+2. What is left is `J_n = ∫₀¹ u'^n (u'Q² + (1−u')κ)^{−1−ε} du'` with `−ε(Q²−κ)J₀ = Q^{−2ε} − κ^{−ε}` and `(n+1−ε)(Q²−κ)J_{n+1} + (n+1)κJ_n = Q^{−2ε}` ([X10.1], [X10.2]). The only pole near `0` is `ε = 0`, so no continuation in `ε` is needed.
+3. Closed form of `virtPol` ([X10.13]) as an integral over `(k⁻, k_T)` with the weight `bW` ([X10.14]).
+4. `S ≤ d q⁻/2`: `K = O(S/q⁻)`, `h = q⁻ − u`, and the metric mode is `gk(x)[(1−ε)²/(2ε²)·(T+2xu)^{−ε} − (1−ε)(2−ε+2ε²)/(4ε²)·Q^{−2ε}]` plus `O((q⁻)^{−15/16} S² (1+u^{−1/2}))` ([X10.23]). The first term integrates to `vtxUV`, the second to `vtxV` ([X10.29]).
+5. `S > d q⁻/2`: crude bound times `2S/(d q⁻)`. At `h → 0` the support `T ≤ 2h` gives `1/h ≤ √2/(|k_T|√h)`, which is integrable ([X10.24]).
+6. The momenta mode has the coefficient `O(Q^{−2})` and the crude bound `(q⁻)^{1/16}` ([X10.25]).
+
+*Numbers* (script, not committed). Closed form against direct integration at one target leg, both modes, `ε = −0.08+0.05i` and `0.07+0.04i`: agreement about `1e-11`. `|vtxDV/wN|` at `x = 0.3` (only this `x`), `Q = 10, 100, 1000`:
+
+| `ε` | `F1` | `F2` |
+|---|---|---|
+| `−0.08+0.05i` | 0.140, 3.4e-3, 6.3e-5 | 0.0459, 1.1e-3, 2.0e-5 |
+| `−0.03+0.1i` | 0.115, 2.4e-3, 3.8e-5 | 0.0390, 7.8e-4, 1.2e-5 |
+| `0.07+0.04i` | 0.141, 2.4e-3, 3.1e-5 | 0.0514, 8.4e-4, 1.1e-5 |
+| `0.1` | 0.113, 1.8e-3, 2.3e-5 | 0.0421, 6.5e-4, 8.0e-6 |
+
+Left for `orderBound_first_of_epsSmall` ([X9.20]): the same statement for `vtxDR`.
+
 **Mirror, run X-4** (`NonVacuityVertexMirror*.lean`, `DimReg/SplitConj.lean`, IDs [P5.V.1.X8.*]). Done: the second vertex order follows from the first, for `ξ = 1`.
 
 *Result* (`exactVertexLimit_mirror` [X8]): `ExactVertexLimit` for `outerLeftG`, `vertexG` implies `ExactVertexLimit` for `outerRightG`, `vertexRG`, with the conjugate limit. So only the first order has to be computed;
