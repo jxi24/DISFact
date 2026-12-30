@@ -342,6 +342,7 @@ import DISFact.Assembly.NonVacuityVertexVirtPole
 import DISFact.Assembly.NonVacuityVertexVirtPoly
 import DISFact.Assembly.NonVacuityVertexVirtPre
 import DISFact.Assembly.NonVacuityVertexVirtQuad
+import DISFact.Assembly.NonVacuityVertexVirtReal
 import DISFact.Assembly.NonVacuityVertexVirtReg
 import DISFact.Assembly.NonVacuityVertexVirtRes
 import DISFact.Assembly.NonVacuityVertexVirtTrace
