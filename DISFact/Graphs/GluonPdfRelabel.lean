@@ -1,4 +1,4 @@
-import DISFact.Graphs.GluonPdfPre
+import DISFact.Graphs.GluonPdfWilson
 import DISFact.Assembly.CtHandbagRelabelRouting
 
 /-! # [G.38] Label transport for the single-endpoint PDF assignment sum -/
@@ -77,8 +77,8 @@ theorem gluonPdfSum_relabel (F : Assign Γ → Option ℂ)
     symm
     refine Fintype.sum_equiv E _ _ fun σ => ?_
     by_cases hs : gluonPdfIndex σ
-    · simp only [if_pos hs, if_pos ((hi σ).2 hs), hv σ hs]
-    · simp only [if_neg hs, if_neg (mt (hi σ).1 hs)]
+    · simp only [ite_eq_left hs, ite_eq_left ((hi σ).2 hs), hv σ hs]
+    · simp only [ite_eq_right hs, ite_eq_right (mt (hi σ).1 hs)]
   · rfl
 
 /-- **[G.38]** Relabelling the routing preserves every operator term,
@@ -92,5 +92,19 @@ theorem gluonOpTerms_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabe
     propMom_base_unrelabel (σV := v) k R r H.loops,
     ltCoeff_base_unrelabel (σV := v) k R H.dir l,
     ltCoeff_base_unrelabel (σV := v) k R H.dir r]
+
+/-- **[GE.E25]** Full colour transport when no antisymmetric three-gluon
+vertex is present. There is no bound on the Wilson emission count. -/
+theorem gluonColorD_relabel_of_no_ggg (wf : Γ.g.WellFormed) (σ : Assign Γ)
+    (i j : Fin Γ.g.nH) (hi : Γ.g.kind (Γ.g.vtx i) = .pdfOp .gluon)
+    (hj : Γ.g.kind (Γ.g.vtx j) = .pdfOp .gluon) (no3 : ∀ x, Γ.g.kind x ≠ .ggg) :
+    gluonColorD (fun h => σ (e.symm h) : Assign (Γ.relabel v e)) (e i) (e j) =
+      gluonColorD σ i j := by
+  classical
+  unfold gluonColorD
+  refine if_congr (gluonPdfLinesMatch_relabel v e σ) ?_ rfl
+  refine congrArg₂ (· * ·) (wilsonColor_relabel v e wf σ i j hi hj) ?_
+  exact (Fintype.prod_equiv v _ _ fun x =>
+    (gluonPdfVertexColor_relabel v e wf σ x (no3 x)).symm).symm
 
 end DISFact.GE

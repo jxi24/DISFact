@@ -112,37 +112,9 @@ theorem gluonPdfEnd_tree_label :
 theorem gluonColorD_tree_label (σ : Assign (pdfTree (.gluon : Parton nf))) :
     gluonColorD (fun h => σ (e.symm h) : Assign ((pdfTree (.gluon : Parton nf)).relabel v e)) (e 2) (e 4) =
       gluonColorD σ 2 4 := by
-  let τ : Assign ((pdfTree (.gluon : Parton nf)).relabel v e) := fun h => σ (e.symm h)
-  have path (i r : Fin 6) (x : Fin 3) (hi : (pdfTree (.gluon : Parton nf)).g.vtx i = x)
-      (hr : (hList (pdfTree (.gluon : Parton nf)) x).filter (fun h => decide ((pdfTree (.gluon : Parton nf)).g.field h = .eikonal)) = [r])
-      (cut : Canon.isCut (pdfTree (.gluon : Parton nf)) r = true) : wilsonPathColors τ (e i) = some [] := by
-    have hc := (isCut_relabel (pdfTree (.gluon : Parton nf)) v e r).trans cut
-    unfold wilsonPathColors
-    erw [relabel_vtx, hi, findField_relabelT (σV := v) (σH := e) .gluon x .eikonal hr]
-    change wilsonWalk τ (5+1) (e r) = _
-    have doneCut (y : Fin ((pdfTree (.gluon : Parton nf)).relabel v e).g.nH) (hy : Canon.isCut ((pdfTree (.gluon : Parton nf)).relabel v e) y = true) :
-        wilsonWalk τ (Nat.succ 5) y = some [] := by
-      rw [wilsonWalk, ite_eq_left hy]
-    exact doneCut _ hc
-  have V (y : Fin 3) : gluonPdfVertexColor τ y = 1 := by
-    obtain ⟨x,rfl⟩ := v.surjective y
-    dsimp only [gluonPdfVertexColor]
-    erw [relabel_kind]
-    fin_cases x <;> rfl
-  have V₀ (y : Fin 3) : gluonPdfVertexColor σ y = 1 := by fin_cases y <;> rfl
-  have A (i : Fin 6) : adjOf (((pdfTree (.gluon : Parton nf)).relabel v e).g.field (e i)) (τ (e i)).2 =
-      adjOf ((pdfTree (.gluon : Parton nf)).g.field i) (σ i).2 := by
-    change adjOf ((pdfTree (.gluon : Parton nf)).g.field (e.symm (e i))) (σ (e.symm (e i))).2 = _
-    rw [Equiv.symm_apply_apply]
-  have W : wilsonColor τ (e 2) (e 4) = wilsonColor σ 2 4 := by
-    rw [wilsonColor_of_nil _ _ _ (path 2 3 1 rfl rfl rfl) (path 4 5 2 rfl rfl rfl),
-      A, A, wilsonColor_pdfTree]
-    rfl
-  unfold gluonColorD
-  rw [show (∏ y, gluonPdfVertexColor τ y) = 1 from Finset.prod_eq_one fun y _ => V y,
-    show (∏ y, gluonPdfVertexColor σ y) = 1 from Finset.prod_eq_one fun y _ => V₀ y, W]
-  classical
-  exact if_congr (gluonPdfLinesMatch_relabel v e σ) rfl rfl
+  refine gluonColorD_relabel_of_no_ggg v e pdfTree_gluon_isPDF.wf σ 2 4 rfl rfl ?_
+  intro x
+  fin_cases x <;> exact nofun
 
 /-- **[G2.g1]** Apply D1 after reindexing the assignment sum. Only the
 common-colour assignments require a target matrix identity. -/
