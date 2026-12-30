@@ -8,7 +8,7 @@ For a general density the plus fraction of the exact cut starts at `x_N + O((|k�
 `Re ε = -δ` the shift of the end point costs only the Hölder continuity of the density near `k⁺ = x`, an interior point
 ([P5.G.r.1.3]). There H3 `holder` gives a constant ([P5.G.r.1.4]). Nothing is needed about the growth of this constant at `k⁺ → 1`.
 
-The `y` integral of the metric mode is bounded uniformly in all variables ([P5.G.r.1.7]), also at `k² → 0` and at `|k²| ~ Q²`.
+The `y` integral of the metric mode is bounded uniformly in all variables ([P5.G.r.2.2]), also at `k² → 0` and at `|k²| ~ Q²`.
 -/
 
 namespace DISFact.NonVac
