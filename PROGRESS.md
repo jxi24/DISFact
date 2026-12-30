@@ -25,7 +25,6 @@ Open questions: `NOTES/questions/INDEX.md`. Blockers: `NOTES/blockers/INDEX.md`.
 
 Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms.lean` (fails on
 `sorryAx` until the last `sorry` is gone).
-
 | ID | Lean name | File | Kind | Status | Notes |
 |---|---|---|---|---|---|
 | P4.h1 | `DISFact.bornCutFraction_lt_bjorken` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
@@ -9840,7 +9839,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
 | GE.E24g.b58 | `DISFact.GE.vertexCorrLeft_matrix` | `DISFact/Graphs/B58Check.lean` | theorem | proved |  |
 | G.22 | `DISFact.BeamIncidence` | `DISFact/Graphs/BeamIncidence.lean` | structure | def |  |
-| G.29 | `DISFact.BeamIncidence.reindex` | `DISFact/Graphs/BeamIncidence.lean` | def | def |  |
+| G.29 | `DISFact.reindex` | `DISFact/Graphs/BeamIncidence.lean` | def | def |  |
 | G.22 | `DISFact.BeamIncidence.reindex_incidence` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
 | G.22 | `DISFact.BeamIncidence.exchange_twice` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
 | G.22 | `DISFact.BeamIncidence.singleton` | `DISFact/Graphs/BeamIncidence.lean` | def | def |  |
