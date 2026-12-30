@@ -202,6 +202,7 @@ import DISFact.Ward.CurrentWard
 import DISFact.DimReg.UVSubtraction
 import DISFact.DimReg.SplitUVTerms
 import DISFact.DimReg.SplitGaussian
+import DISFact.DimReg.SplitConj
 import DISFact.DimReg.WilsonScaling
 import DISFact.DimReg.WilsonProof
 import DISFact.DimReg.WilsonScalingProof
@@ -357,6 +358,12 @@ import DISFact.Assembly.NonVacuityVertexVirtPre
 import DISFact.Assembly.NonVacuityVertexVirtRes
 import DISFact.Assembly.NonVacuityVertexVirtTrace
 import DISFact.Assembly.NonVacuityVertexPole
+import DISFact.Assembly.NonVacuityVertexMirrorEval
+import DISFact.Assembly.NonVacuityVertexMirrorTrace
+import DISFact.Assembly.NonVacuityVertexMirrorReal
+import DISFact.Assembly.NonVacuityVertexMirrorLoop
+import DISFact.Assembly.NonVacuityVertexMirrorVirt
+import DISFact.Assembly.NonVacuityVertexMirror
 import DISFact.Assembly.GluonTreePdf
 import DISFact.Assembly.HardKernelAntiChain
 import DISFact.Assembly.HardKernelAntiColour

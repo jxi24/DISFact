@@ -80,7 +80,7 @@ theorem vertexRG_oneGluonChain (f : Fin nf) :
         revert hx
         change Fin 12 at x
         fin_cases x <;> simp (config := {decide := true})
-      sym := by intro h; change Fin 12 at h; fin_cases h <;> simp [FieldKind.dual]
+      sym := by intro h; change Fin 12 at h; fin_cases h <;> simp
       fix := by intro h; change Fin 12 at h; fin_cases h <;> simp (config := {decide := true}) }
   target := by intro v; change Fin 5 at v; fin_cases v <;> simp (config := {decide := true})
   legs := ⟨(0 : Fin 12), (1 : Fin 12), .refl _, rfl, rfl⟩
@@ -94,7 +94,7 @@ theorem vertexRG_oneGluonChain (f : Fin nf) :
   colour σ h := by
     change Fin 12 at h
     unfold pairColorFactor
-    fin_cases h <;> simp [FieldKind.dual] <;> split_ifs <;> simp_all [eq_comm]
+    fin_cases h <;> simp <;> split_ifs <;> simp_all [eq_comm]
   acyclic := by
     intro h
     change Fin 12 at h

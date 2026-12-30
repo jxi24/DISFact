@@ -151,7 +151,7 @@ theorem trace_real_right (t : Term (outerRightG f)) (hins : ∀ h, t.ins h = 1) 
       refine h.trans ?_
       rw [p2, p4]
       refine congrArg₂ (· • ·) (Eq.trans (by push_cast; rfl) (hf.trans hC)) ?_
-      simp only [wordMat, hσ, smul_zero, zero_smul, mul_zero, add_zero, one_smul]
+      simp only [wordMat, hσ, smul_zero, mul_zero, add_zero, one_smul]
     rw [h', smul_mul_assoc, Matrix.trace_smul, trace_mirror_metric, smul_eq_mul]
     simp only [g_cvec, hn, virtN1]
     rw [hrs]
@@ -240,7 +240,7 @@ theorem trace_virt_right (t : Term (vertexRG f)) (hins : ∀ h, t.ins h = 1) (hr
       refine h.trans ?_
       rw [p4, p9]
       refine congrArg₂ (· • ·) hC ?_
-      simp only [wordMat, hσ, smul_zero, zero_smul, mul_zero, add_zero, one_smul]
+      simp only [wordMat, hσ, smul_zero, mul_zero, add_zero, one_smul]
     rw [h', smul_mul_assoc, Matrix.trace_smul, trace_mirror_metric, smul_eq_mul]
     simp only [g_cvec, hn, virtN1]
     rw [hrs]

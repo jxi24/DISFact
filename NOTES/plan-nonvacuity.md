@@ -300,7 +300,7 @@ Variables: `p = (k⁺, k_T)`, `X = k⁺ − x_N`, `y = l⁺/X`, `σ = s/(2X)`, `
 `(c⁺, c⁻, X, K⁻, s)` ([X7.4a], [X7.5f]).
 
 *What is left for `vertexFirst`* ([X7.11], `vtxExact_tendsto_of_virtual`): if the virtual cut minus its UV pole is `couplingFactor · (J'(ε)/ε + V(ε))` with `J'`, `V` analytic and `J'(0) = J(0)`, then `vtxExact`
-tends to `(dJ'/dε)(0) − (dJ/dε)(0) + A(0) + V(0)`. Open: this form of the virtual cut, `J'(0) = J(0)`, and the bound in `1/Q`. Mirror cut `outerRightG`: open.
+tends to `(dJ'/dε)(0) − (dJ/dε)(0) + A(0) + V(0)`. Open: this form of the virtual cut, `J'(0) = J(0)`, and the bound in `1/Q`. Mirror cut `outerRightG`: see "Mirror, run X-4" below.
 
 *Numbers* (script, not committed; `x = 0.3`, `Q = 3`, `m = 1`, weights 1 and 0.1 of the photon modes):
 
@@ -309,6 +309,22 @@ tends to `(dJ'/dε)(0) − (dJ/dε)(0) + A(0) + V(0)`. Open: this form of the vi
   absolute value: a coarser grid moves both by about 0.2 %.
 - At `η = 10^{−6}` the integral is still 15 % (`ε = −0.12`) and 27 % (`ε = −0.08`) below the limit: the approach is only like `η^{|ε|}`.
 - The residue was not compared numerically with that of the virtual cut.
+
+**Mirror, run X-4** (`NonVacuityVertexMirror*.lean`, `DimReg/SplitConj.lean`, IDs [P5.V.1.X8.*]). Done: the second vertex order follows from the first, for `ξ = 1`.
+
+*Result* (`exactVertexLimit_mirror` [X8]): `ExactVertexLimit` for `outerLeftG`, `vertexG` implies `ExactVertexLimit` for `outerRightG`, `vertexRG`, with the conjugate limit. So only the first order has to be computed;
+`orderBound_vertex_of_first` [X8.11] gives both order bounds from it.
+
+*Why:* for every `ε` and all labellings, `evalD (right cut) ε = conj (evalD (left cut) (conj ε))`: real cut [X8.6f] (any `ξ`), virtual cut [X8.8] (`ξ = 1`). Both hold for any target with [GammaTarget] and a real tree
+density, and need no statement on the size of the values.
+
+- Conjugation of the regulated integrals ([X8.1], `SplitConj.lean`): `splitDR`, `endpointRegAny`, `limCont` of the conjugate integrand at `ε` are the conjugate values at `conj ε`, also where the integrals are junk values.
+- The routing of a graph is chosen, so the two terms cannot be compared line by line. A term with one hard loop is reduced to a *profile* ([X8.3], `LoopProfile`): breakpoints and regulated integrand as functions of the
+  target leg `p` and `y = l⁺`. Its value depends on nothing else. Conjugate profiles give conjugate values ([X8.4]).
+- Virtual cut: the `l⁻` integral is only a principal value. Its arc term depends on the sign of the loop variable in the routing, but not on the transverse momentum, so the regulated integral drops it ([X8.7b], [X8.7c]).
+- The UV pole, the exact Born graph at `ε = 0` and `vtxLim` are real ([X8.9], [X8.10b]).
+
+*Not checked:* no numbers were computed for the right cuts; the statement is proved in Lean only.
 
 ## 7. Not checked
 - No exact graph was evaluated at `ε ≠ 0` for the vertex with the witness (b) (ladder: section 6.L). The power counting numbers of study C and `generic-targets.md` are for other profiles; I expect the same powers.
