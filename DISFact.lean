@@ -107,6 +107,7 @@ import DISFact.Graphs.LightFrontLoop
 import DISFact.Graphs.LightFrontMinus
 import DISFact.Graphs.FeynmanHelpers
 import DISFact.Graphs.FeynmanRules
+import DISFact.Graphs.BeamIncidence
 import DISFact.Graphs.SelfEnergy
 import DISFact.Graphs.PartonicVertex
 import DISFact.Graphs.PartonicReal

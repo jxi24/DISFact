@@ -9839,6 +9839,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | LF.16 | `DISFact.LF.tendsto_log_sub_log` | `DISFact/Foundations/Residue.lean` | theorem | proved | The symmetric integral of a single pole |
 | G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
 | GE.E24g.b58 | `DISFact.GE.vertexCorrLeft_matrix` | `DISFact/Graphs/B58Check.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence` | `DISFact/Graphs/BeamIncidence.lean` | structure | def |  |
+| G.29 | `DISFact.BeamIncidence.reindex` | `DISFact/Graphs/BeamIncidence.lean` | def | def |  |
+| G.22 | `DISFact.BeamIncidence.reindex_incidence` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence.exchange_twice` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence.singleton` | `DISFact/Graphs/BeamIncidence.lean` | def | def |  |
+| G.20 | `DISFact.BeamIncidence.singleton_dis` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.21 | `DISFact.BeamIncidence.singleton_pdf` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence.twoSites` | `DISFact/Graphs/BeamIncidence.lean` | def | def |  |
+| G.22 | `DISFact.BeamIncidence.twoSites_exchange` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
+| G.22 | `DISFact.BeamIncidence.no_alias` | `DISFact/Graphs/BeamIncidence.lean` | theorem | proved |  |
 | G.38.E33 | `DISFact.Chain.Atom.map` | `DISFact/Graphs/BoostEquivariance.lean` | def | def |  |
 | G.38.E33 | `DISFact.Chain.ftMap` | `DISFact/Graphs/BoostEquivariance.lean` | def | def |  |
 | G.38.E33 | `DISFact.Chain.filter_ftMap` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved |  |
