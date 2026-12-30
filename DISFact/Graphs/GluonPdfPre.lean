@@ -178,4 +178,109 @@ theorem gluonColorD_tree (σ : Assign (pdfTree (.gluon : Parton nf))) :
     congr 1
   · rw [ite_eq_right h, ite_eq_right (fun k => h ⟨k.1, k.2.1⟩)]
 
+/-- **[GE.E25]** Populate a gluon tree slot, fixing the dummy Wilson colour. -/
+private def treeGluonIdx : (f : FieldKind nf) → Fin 4 → Fin 8 → f.spinIdx × evColor f
+  | .gluon, s, c => (s, c)
+  | .eikonal, _, _ => ((), (0 : Fin 3))
+  | .quark _, s, _ | .antiquark _, s, _ => (s, (0 : Fin 3))
+  | .ghost, _, _ | .antighost, _, _ => ((), (0 : Fin 8))
+
+/-- **[GE.E25]** One common colour and two target spins determine the
+entire tree assignment on the support of the colour factor. -/
+def treeGluonAssign (nf : ℕ) (x : Fin 8 × Fin 4 × Fin 4) :
+    Assign (pdfTree (.gluon : Parton nf)) := fun h =>
+  treeGluonIdx ((pdfTree (.gluon : Parton nf)).g.field h) (![x.2.1, x.2.2, 0, 0, 0, 0] h) x.1
+
+-- The constructor-name linter times out traversing the dependent six-slot assignment.
+set_option linter.constructorNameAsVariable false in
+/-- **[G.38]** Reduce the optional tree sum to 128 colour and spin assignments.
+The success condition includes zero-colour contributions because the
+evaluator checks the Lorentz contraction before multiplying by colour. -/
+theorem gluonPdfSum_tree
+    (F : Assign (pdfTree (.gluon : Parton nf)) → Option ℂ)
+    (ok : ∀ σ, gluonPdfIndex σ → (F σ).isSome = true) :
+    gluonPdfSum (pdfTree (.gluon : Parton nf))
+      (fun σ => (F σ).map fun z => gluonColorD σ 2 4 * z) =
+      some (∑ x, (F (treeGluonAssign nf x)).getD 0) := by
+  classical
+  unfold gluonPdfSum
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Option.isSome_map]
+  rw [ite_eq_left ok]
+  apply congrArg some
+  symm
+  have val (x : Fin 8 × Fin 4 × Fin 4) :
+      (F (treeGluonAssign nf x)).getD 0 =
+        ((F (treeGluonAssign nf x)).map fun z =>
+          gluonColorD (treeGluonAssign nf x) 2 4 * z).getD 0 := by
+    rw [gluonColorD_tree, ite_eq_left ⟨rfl,rfl,rfl⟩]
+    cases F (treeGluonAssign nf x) <;> simp
+  refine Finset.sum_bij_ne_zero (fun x _ _ => treeGluonAssign nf x) ?_ ?_ ?_ ?_
+  · intro x _ _
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · intro h hh
+      fin_cases h <;> first | rfl | exact absurd rfl hh
+    · intro h hh
+      fin_cases h <;> rfl
+  · intro x _ _ y _ _ hxy
+    have a : (x.2.1, x.1) = (y.2.1, y.1) := congrFun hxy 0
+    have b : (x.2.2, x.1) = (y.2.2, y.1) := congrFun hxy 1
+    simp only [Prod.mk.injEq] at a b
+    exact Prod.ext a.2 (Prod.ext a.1 b.1)
+  · intro σ hσ hn
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hσ
+    have hc : (σ 0).2 = (σ 2).2 ∧ (σ 1).2 = (σ 4).2 ∧ (σ 2).2 = (σ 4).2 := by
+      by_contra h
+      apply hn
+      rw [gluonColorD_tree, ite_eq_right h]
+      cases F σ <;> simp
+    have he : treeGluonAssign nf ((σ 0).2, (σ 0).1, (σ 1).1) = σ := by
+      have s2 : @Eq (Fin 4) (σ 2).1 0 := hσ.1 2 (by exact nofun)
+      have s4 : @Eq (Fin 4) (σ 4).1 0 := hσ.1 4 (by exact nofun)
+      funext h
+      fin_cases h
+      · rfl
+      · exact Prod.ext rfl (hc.1.trans (hc.2.2.trans hc.2.1.symm))
+      · exact Prod.ext s2.symm hc.1
+      · exact Prod.ext rfl (hσ.2 3 rfl).symm
+      · exact Prod.ext s4.symm (hc.1.trans hc.2.2)
+      · exact Prod.ext rfl (hσ.2 5 rfl).symm
+    refine ⟨_, Finset.mem_univ _, ?_, he⟩
+    rw [val, he]
+    exact hn
+  · intro x _ _
+    exact val x
+
+/-- **[G.38]** On a supported gluon tree the pre-integrand is the
+label weight times a sum over one colour and the two target indices.
+The Lorentz evaluator must succeed on every tested assignment. -/
+theorem gluonOpPre_tree (t : Term (pdfTree (.gluon : Parton nf)))
+    (H : HardSplit (pdfTree (.gluon : Parton nf))) (η ξ : ℝ) (d : ℂ)
+    (pdf : t.kin.pdf = some (.gluon, ξ)) (gauge : t.kin.gaugeParam = 1)
+    (splitH : H.extra = true ∨ ∀ j, H.dir j = 0)
+    (ok : ∀ σ, gluonPdfIndex σ →
+      (lorentzNetD t.factorTerm H η d σ (ξ * t.kin.T.Pplus) 2 4).isSome = true) :
+    gluonOpPre t H η d = some (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+      ∑ x, ((lorentzNetD t.factorTerm H η d (treeGluonAssign nf x)
+        (ξ * t.kin.T.Pplus) 2 4).map fun z =>
+          targetFactor t (treeGluonAssign nf x) H.loops 0 * z).getD 0) := by
+  classical
+  let G := pdfTree (.gluon : Parton nf)
+  have ht : (List.finRange G.g.nV).find? (fun v => G.g.kind v == .target) = some 0 := rfl
+  have hp : G.g.gPower ≤ 2 := by
+    simp [G, FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower]
+  have hc : closedFermionLoops (Γ := G) = 0 := rfl
+  have he : eikLinesD t.factorTerm H η = 1 := by
+    simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ,
+      Canon.isCut, Parton.toField, FieldKind.dual]
+  have hs := gluonPdfSum_tree (nf := nf) (fun σ =>
+    (lorentzNetD t.factorTerm H η d σ (ξ * t.kin.T.Pplus) 2 4).map fun z =>
+      targetFactor t σ H.loops 0 * z) (by simpa only [Option.isSome_map] using ok)
+  simp only [Option.map_map, Function.comp_def] at hs
+  unfold gluonOpPre
+  rw [pdf, gluonPdfEnd_tree.1, gluonPdfEnd_tree.2, ht]
+  simp only [gauge, splitH, true_and, hc, he, pow_zero, mul_one, mul_assoc]
+  rw [ite_eq_left (by refine ⟨hp, ?_⟩; intro v; fin_cases v <;> trivial), hs]
+  rfl
+
 end DISFact.GE
