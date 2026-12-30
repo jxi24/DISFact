@@ -107,6 +107,54 @@ G.46b | DISFact.targetTadpole_not_mem_disGraphs | Examples.lean:600 | The target
 RG.ex5a | DISFact.targetTadpole_isRegion | Examples.lean:605 | `A = {target, counterterm vertex}` is a region of the target tadpole
 RG.ex5 | DISFact.targetTadpole_region_unique | Examples.lean:658 | The target tadpole has exactly one region, `A = {target, counterterm vertex}`...
 RG.ex4 | DISFact.exists_disGraph_without_topRegion | Examples.lean:685 | A DIS graph without a top region (formerly the RG.17 counterexamples; RG.17 w...
+ER.1 | DISFact.RegionRole | ExtRegion.lean:31 | Role of a vertex
+ER.2 | (instance) | ExtRegion.lean:44 | Order of roles
+ER.2a | DISFact.RegionRole.le_iff | ExtRegion.lean:51 | Unfolding the order of roles
+ER.2b | (instance) | ExtRegion.lean:54 | The order of roles is decidable
+ER.2c | (instance) | ExtRegion.lean:58 | Soft is the smallest role
+ER.2d | (instance) | ExtRegion.lean:63 | Hard is the largest role
+ER.2e | DISFact.RegionRole.soft_lt_coll | ExtRegion.lean:68 | Soft is below every direction
+ER.2f | DISFact.RegionRole.coll_lt_hard | ExtRegion.lean:72 | Every direction is below hard
+ER.2g | DISFact.RegionRole.coll_le_coll_iff | ExtRegion.lean:76 | Two directions are comparable only if they are equal
+ER.3 | DISFact.RegionRole.line | ExtRegion.lean:84 | Role of an internal line from the roles of its two ends
+ER.3a | DISFact.RegionRole.line_comm | ExtRegion.lean:91 | The role of a line does not depend on the order of its ends
+ER.3b | DISFact.RegionRole.line_coll_coll | ExtRegion.lean:96 | A line between two different collinear directions is soft
+ER.3c | DISFact.RegionRole.isGLB_line | ExtRegion.lean:101 | The role of a line is the greatest lower bound of the roles of its ends
+ER.4 | DISFact.ExtLabel | ExtRegion.lean:118 | Extended label of a forward graph
+ER.4a | DISFact.ExtLabel.part | ExtRegion.lean:125 | The vertices of a given role
+ER.4b | DISFact.ExtLabel.mem_part | ExtRegion.lean:129 | Membership in the part of a given role
+ER.5 | DISFact.ExtLabel.lineRole | ExtRegion.lean:133 | Role of the line through the half-edge `h`, from the roles of its two ends [E...
+ER.5a | DISFact.ExtLabel.lineRole_pair | ExtRegion.lean:137 | Both half-edges of a line give the same role
+ER.6 | DISFact.Region.toExt | ExtRegion.lean:149 | Label of an existing region
+ER.6a | DISFact.Region.part_toExt | ExtRegion.lean:152 | The label recovers the collinear subgraph
+ER.7a | DISFact.Region.toExt_le_iff | ExtRegion.lean:158 | The order of labels is the region order [RG.8]
+ER.7 | DISFact.Region.toExtEmbedding | ExtRegion.lean:166 | The regions of a cut graph embed into the extended labels of its forward grap...
+ER.7b | DISFact.Region.toExt_eq_or | ExtRegion.lean:170 | The label of an existing region has no soft vertex and no direction other tha...
+ER.7c | DISFact.Region.lineRole_toExt_ne_soft | ExtRegion.lean:175 | An existing region has no soft line
+ER.7d | DISFact.Region.lineRole_toExt_attachment | ExtRegion.lean:183 | An attachment of `A(R)` to the hard part [RG.2] is a line collinear to `t`
+ER.8 | DISFact.ExtLabel.AnchoredBy | ExtRegion.lean:195 | Anchored directions
+ER.8a | DISFact.Region.toExt_anchoredBy | ExtRegion.lean:204 | For the label of an existing region with a target vertex, the anchored direct...
+ER.10 | DISFact.DISDirection | ExtRegion.lean:215 | Collinear directions of inclusive DIS
+ER.10a | DISFact.DISDirection.anchored | ExtRegion.lean:223 | In inclusive DIS only the target direction is anchored
+ER.11 | DISFact.GE.vertexCorrReal | ExtRegion.lean:230 | Real cut of the vertex graph
+ER.11a | DISFact.GE.vertexCorrReal_isDIS | ExtRegion.lean:234 | The real cut is a DIS cut graph
+ER.11b | DISFact.GE.vertexCorrReal_mem_disGraphs | ExtRegion.lean:260 | The real cut is in `disGraphs nf 2`
+ER.11c | DISFact.GE.side_mem_cutsOf | ExtRegion.lean:265 | Membership in the cuts of a forward graph [RG.12c]
+ER.11d | DISFact.GE.vertexCorr_cuts | ExtRegion.lean:271 | The virtual and the real cut are two different cuts [RG.12c] of one forward g...
+ER.12 | DISFact.GE.vertexLabel | ExtRegion.lean:282 | Labels of the vertex graph [GE.25]
+ER.12S | DISFact.GE.vertexSoft | ExtRegion.lean:287 | Soft gluon
+ER.12A | DISFact.GE.vertexTarget | ExtRegion.lean:290 | Gluon collinear to the target
+ER.12J | DISFact.GE.vertexJet | ExtRegion.lean:293 | Gluon collinear to the struck quark
+ER.12H | DISFact.GE.vertexHard | ExtRegion.lean:296 | Hard gluon
+ER.12a | DISFact.GE.vertexLabel_le_iff | ExtRegion.lean:299 | The labels of the vertex graph are ordered as the roles of the two gluon ends
+ER.13 | DISFact.GE.vertex_order | ExtRegion.lean:309 | Order of the four labels
+ER.14 | DISFact.GE.vertex_gluon_role | ExtRegion.lean:323 | Role of the gluon `3`–`4` for the four labels
+ER.14a | DISFact.GE.vertexLabel_anchoredBy | ExtRegion.lean:330 | For each of the four labels only the target direction is anchored
+ER.15a | DISFact.GE.vertexCorrLeft_isRegion_target | ExtRegion.lean:340 | `{target, 3}` is a region of the virtual cut
+ER.15b | DISFact.GE.vertexCorrReal_isRegion | ExtRegion.lean:388 | `{target}` is a region of the real cut
+ER.15c | DISFact.GE.vertexCorrReal_isRegion_target | ExtRegion.lean:436 | `{target, 3}` is a region of the real cut
+ER.15 | DISFact.GE.vertex_toExt | ExtRegion.lean:485 | The existing regions on both cuts are the labels `H` and `A`
+ER.16 | DISFact.GE.vertex_soft_jet_new | ExtRegion.lean:498 | The labels `S` and `J` are new
 H4.d1 | DISFact.powerScale | Hypotheses.lean:39 | Power-suppressed error scale `(m/Q)^p log^k(Q/m)`
 H4.d2 | DISFact.accuracyWeight | Hypotheses.lean:44 | Accuracy weight at collinear scale `λ*`
 H4 | DISFact.LeadingRegions.InclusiveDIS | Hypotheses.lean:60 | Leading regions and power counting for one target `T` (one loop, `gPower ≤ 2`...
@@ -255,3 +303,70 @@ RG.T7c | DISFact.CutGraph.IsDIS.hardPhoton_target | TargetTop.lean:336 | `{T}` s
 RG.T8 | DISFact.CutGraph.IsDISBase.isRegion_target | TargetTop.lean:531 | `{T}` is a region given a region and the clauses [RG.5a], [RG.5b]
 RG.T9 | DISFact.CutGraph.IsDISBase.exists_target | TargetTop.lean:605 | The target vertex of a DIS graph
 RG.T10 | DISFact.CutGraph.IsDISBase.exists_top_target | TargetTop.lean:617 | B32 (g)
+VSJ.1a | DISFact.LC.dot_self | VertexSoftJet.lean:37 | Invariant square `v² = 2 v⁺ v⁻ − v_T²`
+VSJ.1 | DISFact.VertexPoint | VertexSoftJet.lean:43 | Fixed variables of the vertex graph
+VSJ.2a | DISFact.VertexPoint.KMinus | VertexSoftJet.lean:62 | Minus momentum of the struck quark, `K⁻ = k⁻ + q⁻`
+VSJ.2b | DISFact.VertexPoint.k | VertexSoftJet.lean:65 | Parton momentum `k` at `k⁺ = s`
+VSJ.2c | DISFact.VertexPoint.K | VertexSoftJet.lean:68 | Struck quark `K = k + q` at `k⁺ = s`
+VSJ.2d | DISFact.VertexPoint.l | VertexSoftJet.lean:71 | Gluon `l` at `l⁺ = z`
+VSJ.2e | DISFact.VertexPoint.Kl | VertexSoftJet.lean:74 | Struck line inside the loop, `K − l`
+VSJ.2f | DISFact.VertexPoint.kl | VertexSoftJet.lean:77 | Target-side line inside the loop, `k − l`
+VSJ.2 | DISFact.VertexPoint.Physical | VertexSoftJet.lean:81 | Physical range of the struck system
+VSJ.2g | DISFact.VertexPoint.Physical.K_pos | VertexSoftJet.lean:90 | `K⁻ > 0` in the physical range
+VSJ.2h | DISFact.VertexPoint.Physical.sub_pos | VertexSoftJet.lean:93 | `K⁻ − l⁻ > 0` in the physical range
+VSJ.3a | DISFact.VertexPoint.eV | VertexSoftJet.lean:100 | `k⁺` on the virtual cut
+VSJ.3b | DISFact.VertexPoint.lR | VertexSoftJet.lean:103 | `l⁺` of an on-shell gluon
+VSJ.3c | DISFact.VertexPoint.rPlus | VertexSoftJet.lean:106 | Plus momentum of an on-shell quark `K − l`
+VSJ.3d | DISFact.VertexPoint.eR | VertexSoftJet.lean:109 | `k⁺` on the real cut
+VSJ.3e | DISFact.VertexPoint.lV | VertexSoftJet.lean:112 | `l⁺` at the pole of `(K − l)²` for `K` on shell
+VSJ.3 | DISFact.VertexPoint.sq_K | VertexSoftJet.lean:117 | `K²` as a function of `k⁺`
+VSJ.4a | DISFact.VertexPoint.sq_l | VertexSoftJet.lean:123 | `l²` as a function of `l⁺`
+VSJ.4b | DISFact.VertexPoint.sq_Kl | VertexSoftJet.lean:129 | `(K − l)²` as a function of `k⁺` and `l⁺`
+VSJ.4 | DISFact.VertexPoint.real_cut_iff | VertexSoftJet.lean:136 | The real cut
+VSJ.5a | DISFact.VertexPoint.virtual_cut_iff | VertexSoftJet.lean:148 | The virtual cut
+VSJ.5b | DISFact.VertexPoint.lR_sub_lV | VertexSoftJet.lean:159 | `l⁺` changes between the cuts by the same amount as `k⁺`
+VSJ.5c | DISFact.VertexPoint.Kl_eq | VertexSoftJet.lean:162 | The struck line `K − l` has the same momentum on the two cuts
+VSJ.5 | DISFact.VertexPoint.kl_eq | VertexSoftJet.lean:167 | The target-side line `k − l` has the same momentum on the two cuts , so its p...
+VSJ.6 | DISFact.VertexPoint.jet_mass | VertexSoftJet.lean:173 | The energy difference is the jet mass
+VSJ.6a | DISFact.VertexPoint.eV_le_eR | VertexSoftJet.lean:188 | The energy of the real cut is not below the one of the virtual cut
+VSJ.7 | DISFact.VertexPoint.tendsto_loop_integral | VertexSoftJet.lean:207 | One pole above the axis
+VSJ.8a | DISFact.VertexPoint.tendsto_loop3 | VertexSoftJet.lean:279 | The loop integral with three propagators, `l²`, a struck line `2c (r − l⁺)`,...
+VSJ.8b | DISFact.VertexPoint.tendsto_loop2 | VertexSoftJet.lean:339 | The loop integral with two propagators, `l²` and a struck line `2c (r − l⁺)`,...
+VSJ.9a | DISFact.VertexPoint.smul_add_smul_eq | VertexSoftJet.lean:390 | Two terms with opposite coefficients
+VSJ.9V | DISFact.VertexPoint.exactV | VertexSoftJet.lean:398 | Exact graph, virtual cut
+VSJ.9R | DISFact.VertexPoint.exactR | VertexSoftJet.lean:407 | Exact graph, real cut
+VSJ.8 | DISFact.VertexPoint.tendsto_exactV | VertexSoftJet.lean:415 | The virtual term is the loop integral
+VSJ.10a | DISFact.VertexPoint.exactFactor | VertexSoftJet.lean:440 | The common factor of the two cuts, `1/(8 K⁻ l⁻ (K⁻ − l⁻) (k − l)²)`
+VSJ.10b | DISFact.VertexPoint.weight | VertexSoftJet.lean:447 | Numerator as a function of `k⁺` alone
+VSJ.10c | DISFact.VertexPoint.exactV_eq | VertexSoftJet.lean:450 | The virtual cut has the energy denominator `eV − eR`
+VSJ.10d | DISFact.VertexPoint.exactR_eq | VertexSoftJet.lean:459 | The real cut has the opposite energy denominator and the same factor
+VSJ.10 | DISFact.VertexPoint.exact_cutSum | VertexSoftJet.lean:469 | The exact cut sum is the two-state sum [CS.1]
+VSJ.11 | DISFact.VertexPoint.norm_exact_cutSum_le | VertexSoftJet.lean:480 | Hölder bound of the exact cut sum
+VSJ.11a | DISFact.VertexPoint.norm_exactV | VertexSoftJet.lean:488 | One cut alone has the full singularity `|eV − eR|⁻¹` (compare [VSJ.11])
+VSJ.13V | DISFact.VertexPoint.jetV | VertexSoftJet.lean:498 | Jet approximator, virtual cut
+VSJ.13R | DISFact.VertexPoint.jetR | VertexSoftJet.lean:504 | Jet approximator, real cut
+VSJ.12a | DISFact.VertexPoint.dot_wilson_of_minus_eq_zero | VertexSoftJet.lean:510 | For a Wilson line with `w⁻ = 0` (light-like along plus, up to transverse comp...
+VSJ.12 | DISFact.VertexPoint.tendsto_jetV | VertexSoftJet.lean:516 | The virtual jet term is the loop integral of `l²` and `(K − l)²` with `+iε`,...
+VSJ.14a | DISFact.VertexPoint.jet_cutSum_eq | VertexSoftJet.lean:540 | Jet approximator, cut sum for `w⁻ = 0`
+VSJ.14 | DISFact.VertexPoint.jet_cutSum | VertexSoftJet.lean:556 | The jet approximator cancels in the sum over the two cuts , for a Wilson line...
+VSJ.14b | DISFact.VertexPoint.numerator_same | VertexSoftJet.lean:564 | A numerator that sees only the minus and transverse components of `k` and `l`...
+VSJ.14c | DISFact.VertexPoint.jet_cutSum_eq_zero_iff | VertexSoftJet.lean:571 | The condition on the numerator is necessary
+VSJ.15 | DISFact.VertexPoint.jet_cutSum_wilson | VertexSoftJet.lean:584 | Wilson line of any direction
+VSJ.16a | DISFact.VertexPoint.eik | VertexSoftJet.lean:607 | Eikonal struck line
+VSJ.16b | DISFact.VertexPoint.sq_Kl_eq_eik | VertexSoftJet.lean:611 | What the soft approximation of the struck line drops
+VSJ.16c | DISFact.VertexPoint.eS | VertexSoftJet.lean:619 | `k⁺` on the real cut with the eikonal struck line
+VSJ.16d | DISFact.VertexPoint.soft_virtual_cut_iff | VertexSoftJet.lean:622 | Virtual cut with the eikonal line
+VSJ.16e | DISFact.VertexPoint.soft_real_cut_iff | VertexSoftJet.lean:635 | Real cut with the eikonal line
+VSJ.17V | DISFact.VertexPoint.softV | VertexSoftJet.lean:649 | Soft approximator, virtual cut
+VSJ.17R | DISFact.VertexPoint.softR | VertexSoftJet.lean:656 | Soft approximator, real cut
+VSJ.17 | DISFact.VertexPoint.tendsto_softV | VertexSoftJet.lean:662 | The virtual soft term is the loop integral of `l²` and the eikonal line with...
+VSJ.18a | DISFact.VertexPoint.soft_cutSum_eq | VertexSoftJet.lean:683 | Soft approximator, cut sum for `w⁻ = 0`
+VSJ.18 | DISFact.VertexPoint.soft_cutSum | VertexSoftJet.lean:696 | The soft approximator cancels in the sum over the two cuts , for a Wilson lin...
+VSJ.18b | DISFact.VertexPoint.soft_cutSum_wilson | VertexSoftJet.lean:702 | Soft approximator, Wilson line of any direction
+VSJ.19V | DISFact.VertexPoint.targetV | VertexSoftJet.lean:726 | Target-collinear approximator, virtual cut
+VSJ.19R | DISFact.VertexPoint.targetR | VertexSoftJet.lean:733 | Target-collinear approximator, real cut
+VSJ.19 | DISFact.VertexPoint.tendsto_targetV | VertexSoftJet.lean:740 | The virtual target-collinear term is the loop integral (conditions as in [VSJ...
+VSJ.20a | DISFact.VertexPoint.target_cutSum_eq | VertexSoftJet.lean:762 | Target-collinear approximator, cut sum
+VSJ.21a | DISFact.VertexPoint.targetRay | VertexSoftJet.lean:779 | Target-collinear ray with `k` on shell
+VSJ.21 | DISFact.VertexPoint.target_cutSum_ray | VertexSoftJet.lean:785 | The target-collinear term does not cancel at leading power
+VSJ.22 | DISFact.VertexPoint.target_not_cancel | VertexSoftJet.lean:823 | Explicit example
