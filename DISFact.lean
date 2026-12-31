@@ -795,5 +795,7 @@ import DISFact.Graphs.GluonPdfPre
 import DISFact.Graphs.GluonPdfWilson
 import DISFact.Graphs.GluonPdfSpin
 import DISFact.Graphs.GluonPdfRelabel
+import DISFact.Graphs.GluonPdfShort
+import DISFact.Graphs.GluonPdfTargets
 import DISFact.Graphs.GluonPdfTree
 import DISFact.Graphs.GluonPdfLabels

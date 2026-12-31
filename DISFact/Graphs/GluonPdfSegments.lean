@@ -129,7 +129,7 @@ private theorem emissions (pdf : Γ.IsPDF .gluon) (i : Fin Γ.g.nH)
   cases h : Γ.side (Γ.g.vtx j) <;> rfl
 
 /-- **[G.38]** Neither end of a Wilson propagator belongs to the target. -/
-private theorem not_target (pdf : Γ.IsPDF .gluon) (i : Fin Γ.g.nH)
+theorem gluon_eikonal_not_target (pdf : Γ.IsPDF .gluon) (i : Fin Γ.g.nH)
     (he : Γ.g.field i = .eikonal) : Γ.g.kind (Γ.g.vtx i) ≠ .target := by
   obtain ⟨r,n,s,hr,_,path,eq,tail,hc⟩ := pdf.wilson_paths i he
   rcases eq with rfl|rfl'
@@ -153,8 +153,8 @@ private noncomputable def segment (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (i
 private theorem reverse_segment (pdf : Γ.IsPDF .gluon) (t : Term Γ) (H : HardSplit Γ)
     (η : ℝ) (i : Fin Γ.g.nH) (he : Γ.g.field i = .eikonal) :
     segment t H η (Γ.g.pair i) = segment t H η i := by
-  have h₁ := not_target pdf i he
-  have h₂ := not_target pdf (Γ.g.pair i) (by rw [pdf.wf.dual,he]; rfl)
+  have h₁ := gluon_eikonal_not_target pdf i he
+  have h₂ := gluon_eikonal_not_target pdf (Γ.g.pair i) (by rw [pdf.wf.dual,he]; rfl)
   by_cases side : Γ.side (Γ.g.vtx i) = Γ.side (Γ.g.vtx (Γ.g.pair i))
   · have nc : ¬ Γ.IsCut i := fun h => h.2.2 side
     have hn := (pdf_eikNear_unique pdf).1 i he nc

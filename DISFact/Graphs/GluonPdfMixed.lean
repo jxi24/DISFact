@@ -8,7 +8,7 @@ variable {nf : ℕ} {Γ : CutGraph nf}
 
 /-- **[G.38]** The non-target vertices other than quark vertices have
 only gluons and Wilson lines in this evaluator. -/
-private theorem fields (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
+theorem nonQuarkFields (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
     (i : Fin Γ.g.nH) (nt : Γ.g.kind (Γ.g.vtx i) ≠ .target)
     (nq : ∀ g, Γ.g.kind (Γ.g.vtx i) ≠ .qqg g) :
     Γ.g.field i = .gluon ∨ Γ.g.field i = .eikonal := by
@@ -35,7 +35,7 @@ theorem no_quarks (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
     (nqq : ∀ x f, Γ.g.kind x ≠ .qqg f) : ∀ i f, Γ.g.field i ≠ .quark f := by
   intro i f hi
   by_cases ht : Γ.g.kind (Γ.g.vtx i) = .target
-  · have h := fields pdf hk (Γ.g.pair i) (pdf.wf.no_target_selfloop i ht) (nqq _)
+  · have h := nonQuarkFields pdf hk (Γ.g.pair i) (pdf.wf.no_target_selfloop i ht) (nqq _)
     simp [pdf.wf.dual,hi,FieldKind.dual] at h
   · obtain ⟨g,hg⟩ := quark_kind pdf.wf hk i f hi ht
     exact nqq _ g hg
@@ -80,7 +80,7 @@ theorem no_mixed (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
     by simp [slots pdf.wf hx]
   have exit (i) (hi : Γ.g.vtx i = x) (ho : Γ.g.vtx (Γ.g.pair i) ≠ x)
       (ht : Γ.g.kind (Γ.g.vtx (Γ.g.pair i)) ≠ .target) : Γ.g.field i = .gluon := by
-    have hg := fields pdf hk (Γ.g.pair i) ht (by
+    have hg := nonQuarkFields pdf hk (Γ.g.pair i) ht (by
       intro g h
       have eq := (all _ (by rw [h]; exact Nat.one_ne_zero)).resolve_left ho
       rw [eq,hy] at h

@@ -34,7 +34,9 @@ Each labelling contributes the [transverse density](gh:DISFact/Graphs/GluonPdfTr
 
 **Full bare pre-integrand.** [`gluonOpPre_relabel`](gh:DISFact/Graphs/GluonPdfRelabel.lean) proves that arbitrary vertex and half-edge permutations give the same optional result for a gluon PDF graph with two target legs on opposite sides, using the pulled-back momentum routing. This includes the [Wilson denominators](gh:DISFact/Graphs/GluonPdfSegments.lean), [loop sign and endpoint choices](gh:DISFact/Graphs/GluonPdfLookups.lean), and [remaining color factors](gh:DISFact/Graphs/GluonPdfColour.lean). Inputs outside the evaluator’s scope return `none` in both labellings.
 
-For other target configurations, `gluonOpPre_relabel_of_target` requires the target factor to agree on the transported spin and color assignments. This condition matters when a permutation exchanges identical target legs. Both results concern the staged operator.
+[Target configurations](gh:DISFact/Graphs/GluonPdfTargets.lean) are now covered at every arity except for one ordering change. For three or more legs the signed exchange law handles identical slots, including multiple open quark chains. The [short-list proof](gh:DISFact/Graphs/GluonPdfShort.lean) isolates the exception to reversing a same-side quark and antiquark of the same flavor. Their two ordered amplitudes can be independent. The bare result for that reversal requires an extra equality.
+
+The [B184 numerical check](gh:scripts/gluon_pdf_target_order.py) found four affected graphs. The support test excludes all four, but the bare evaluator runs before that test. [The ordering decision](gh:NOTES/blockers/B184.md) remains open. These results concern the staged gluon operator.
 
 The joint switch still requires photon–gluon fusion, quark–gluon mixing in the PDF counterterms, and a matching proof that retains the gluon summand. The [numerical comparisons](gh:scripts/gluon_pdf_check_d.py) test individual graph classes before integration. They leave the regulated graph sums and their limits to be proved.
 
