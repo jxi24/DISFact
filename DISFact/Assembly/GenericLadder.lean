@@ -276,10 +276,7 @@ theorem sum_exact_gen (hs0 : (realG f p hp sx sy).side ((realG f p hp sx sy).g.v
         true := hs0
     have a1 : (realG f p hp sx sy).side ((realG f p hp sx sy).g.vtx ((realG f p hp sx sy).g.pair (1 : Fin 12))) =
         false := hs1
-    unfold targetFactorEdges
-    rw [hl]
-    simp at a0 a1
-    simp [a0, a1]
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) a0 a1
   have h1 := hcol fun s r i i' => t.kin.T.amp [(.quark f, true), (.antiquark f, false)] ![m, m]
     (Fin.cons s (Fin.cons r finZeroElim)) (Fin.cons i (Fin.cons i' finZeroElim)) * M r s
   have htf : ∀ σ : Assign (realG f p hp sx sy), targetFactor t σ L (0 : Fin 5) =
