@@ -2635,7 +2635,7 @@ theorem blobMapMom_onShell (q k : LC) (hq : q.perp = 0) (h : k.minus + q.minus �
   field_simp
   ring
 
-/-- **[GE.E11]** The three-leg target ordering key (B81 (A)): cut side, then
+/-- **[GE.E11]** The target ordering key (B81 (A)): cut side, then
 species, then flavour within each quark species. -/
 def targetLegOrderKey (h : Fin Γ.g.nH) : ℕ :=
   let sideRank := if Γ.side (Γ.g.vtx (Γ.g.pair h)) then 0 else 2 * nf + 4
@@ -2648,21 +2648,52 @@ def targetLegOrderKey (h : Fin Γ.g.nH) : ℕ :=
     | .eikonal => 2 * nf + 3
   sideRank + speciesRank
 
-/-- **[GE.E11] Half-edge order for the target factor.** For three or more legs, both DIS
-and PDF put the left of the cut first, then sort by species (quark, antiquark, gluon) within
-each side (B81 (A), B88 (A′)). Flavour orders distinct species of the same quark kind.
-PDF factors of other sizes and two-leg DIS factors put left before right while
-preserving order within each side (B34 (a), B66 (A)). Other DIS factors use [GE.E6] order.
-Old → new (B88, project lead 2026-12-22): sort extended from three legs to all target
-lists with ≥ 3 legs (A′). -/
+/-- **[GE.E11] Half-edge order for the target factor.** DIS and PDF order the left side
+first, then species and flavour within each side. Lists with fewer than
+two legs have only one possible order.
+Old → new (B184 A, project lead 2026-12-31): sort at length ≥ 3 (B88 A′)
+→ sort at length ≥ 2. Opposite-side pairs keep the B66 left-first order. -/
 def targetFactorEdges (t : Term Γ) (vT : Fin Γ.g.nV) : List (Fin Γ.g.nH) :=
   let hs := hList Γ vT
   let left := fun h => Γ.side (Γ.g.vtx (Γ.g.pair h))
-  if 3 ≤ hs.length then
+  if 2 ≤ hs.length then
     hs.mergeSort fun a b => decide (targetLegOrderKey (Γ := Γ) a ≤ targetLegOrderKey b)
   else if t.kin.pdf.isSome || hs.length == 2 then
     hs.filter left ++ hs.filter (!left ·)
   else hs
+
+/-- **[GE.E11]** B184. The short-list fallback agrees with sorting
+because a list of length zero or one has only one possible order. -/
+theorem targetFactorEdges_sort (t : Term Γ) (vT : Fin Γ.g.nV) :
+    targetFactorEdges t vT = (hList Γ vT).mergeSort fun a b =>
+      decide (targetLegOrderKey (Γ := Γ) a ≤ targetLegOrderKey b) := by
+  unfold targetFactorEdges
+  generalize hList Γ vT = xs
+  cases xs with
+  | nil => simp
+  | cons a xs =>
+    cases xs with
+    | nil => cases ha : Γ.side (Γ.g.vtx (Γ.g.pair a)) <;> simp [ha]
+    | cons b ys => simp
+
+/-- **[GE.E11]** Every left leg precedes every right leg, regardless of flavour. -/
+theorem targetLegOrderKey_left_lt_right {a b : Fin Γ.g.nH}
+    (ha : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true)
+    (hb : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false) :
+    targetLegOrderKey (Γ := Γ) a < targetLegOrderKey b := by
+  unfold targetLegOrderKey
+  rw [ha,hb]
+  cases Γ.g.field a <;> cases Γ.g.field b <;> simp only [↓reduceIte,Bool.false_eq_true] <;> omega
+
+/-- **[GE.E11]** B184 preserves the established left-first order of a
+target pair with a leg on each side of the cut. -/
+theorem targetFactorEdges_opposite {t : Term Γ} {vT : Fin Γ.g.nV} {a b : Fin Γ.g.nH}
+    (hp : (hList Γ vT).Perm [a,b]) (ha : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true)
+    (hb : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false) :
+    targetFactorEdges t vT = [a,b] := by
+  have lt := targetLegOrderKey_left_lt_right (Γ := Γ) ha hb
+  rw [targetFactorEdges_sort]
+  rcases List.perm_pair.mp hp with h|h <;> rw [h] <;> simp [lt.le,not_le.mpr lt]
 
 /-- **[GE.E11]** Ordering the target slots preserves their underlying half-edges. -/
 theorem mem_targetFactorEdges (t : Term Γ) (vT : Fin Γ.g.nV) (h : Fin Γ.g.nH) :

@@ -71,8 +71,7 @@ theorem targetFactorEdges_four {Γ : CutGraph nf} (t : Term Γ) (v : Fin Γ.g.nV
     (h : l'.Pairwise fun a b => targetLegOrderKey (Γ := Γ) a < targetLegOrderKey b ∨
       (targetLegOrderKey (Γ := Γ) a = targetLegOrderKey b ∧ [a, b].Sublist (hList Γ v))) :
     targetFactorEdges t v = l' := by
-  unfold targetFactorEdges
-  simp only [show 3 ≤ (hList Γ v).length by omega, ite_true]
+  rw [targetFactorEdges_sort]
   exact mergeSort_eq_of_key _ ((List.nodup_finRange _).filter _) hp h
 
 end OrderTwo

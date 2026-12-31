@@ -14,7 +14,15 @@
 
 The sum over partons formally includes the gluon, but each gluon term is zero in this version. The part of the code that evaluates graphs returns zero for the gluon operator and for photon–gluon fusion. This is a limit of the implementation and says nothing about gluons in hadrons.
 
-It also restricts the targets: for a target with a two-gluon amplitude, the true four-dimensional remainder is not zero while the regulated value is, so H5 can fail. The work is planned in [issue #288](https://github.com/jxi24/DISFact/issues/288).
+For targets with a two-gluon amplitude, H5 can fail if the four-dimensional fusion remainder is nonzero while its regulated value vanishes.
+
+#### What changes when gluons enter the sum?
+
+At one loop, an incoming gluon contributes through photon–gluon fusion, and gluon splitting contributes to the quark PDF. Both contributions must use the same factorization scheme.
+
+At tree level, the color sum leaves one common gluon color. Under the proposed restriction on the target amplitude (D1), the spin sum leaves the two transverse polarizations. Summing over the 4,320 graph labellings cancels the factor $1/(3!\,6!)$. With D1 and the target scaling assumptions, integration at fixed plus momentum gives the Collins formula for $0 < \xi < 1$.
+
+For any number of target legs, relabelling a graph leaves the [bare gluon PDF integrand](gh:NOTES/blockers/B184.md) unchanged. The one-loop theorem still omits the gluon channel. Including it requires the photon–gluon fusion calculation, quark–gluon mixing in the PDF counterterms, and a matching proof that includes the gluon contribution.
 
 ### Can all hypotheses hold together?
 

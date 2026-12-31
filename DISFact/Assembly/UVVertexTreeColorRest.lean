@@ -177,14 +177,10 @@ theorem targetFactor_vRExt (f : Fin nf) (t : Term (vertexRight f)) (t' : Term (h
     targetFactor t (vRExt f τ b10 b11 b7 b9 b3 b4) L 0 = targetFactor t' τ L' 0 := by
   have e1 : targetFactorEdges t 0 = [0, 1] := by
     have hl : hList (vertexRight f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   have e2 : targetFactorEdges t' 0 = [0, 1] := by
     have hl : hList (handbag f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]
@@ -381,14 +377,10 @@ theorem targetFactor_aLExt (f : Fin nf) (t : Term (antiVertexLeft f)) (t' : Term
     targetFactor t (aLExt f τ b6 b5 b8 b9 b2 b4) L 0 = targetFactor t' τ L' 0 := by
   have e1 : targetFactorEdges t 0 = [0, 1] := by
     have hl : hList (antiVertexLeft f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   have e2 : targetFactorEdges t' 0 = [0, 1] := by
     have hl : hList (antiHandbagB f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]
@@ -585,14 +577,10 @@ theorem targetFactor_aRExt (f : Fin nf) (t : Term (antiVertexRight f)) (t' : Ter
     targetFactor t (aRExt f τ b11 b10 b3 b4 b7 b9) L 0 = targetFactor t' τ L' 0 := by
   have e1 : targetFactorEdges t 0 = [0, 1] := by
     have hl : hList (antiVertexRight f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   have e2 : targetFactorEdges t' 0 = [0, 1] := by
     have hl : hList (antiHandbagB f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]

@@ -542,19 +542,9 @@ theorem sum_target_cj (hG : OpenQuarkChain Γ vT hs a c f g) (hT : t.kin.T = cjT
   obtain ⟨k1, k2, k3, -, -⟩ := hG.ends
   have hac : a ≠ c := fun h => by have := hG.fa; rw [h, hG.fc] at this; cases this
   have he : targetFactorEdges t vT = [a, c] := by
-    unfold targetFactorEdges
-    rcases hG.legs with h | h <;> simp [h, hG.sa, hG.sc]
+    exact targetFactorEdges_opposite (List.perm_pair.mpr hG.legs) hG.sa hG.sc
   have he' : targetFactorEdges (Γ := Γ.rev) (revTerm T t) vT = [a, c] := by
-    have h : hList Γ.rev vT = [a, c] ∨ hList Γ.rev vT = [c, a] := hG.legs
-    have sa : Γ.rev.side (Γ.rev.g.vtx (Γ.rev.g.pair a)) = true := hG.sa
-    have sc : Γ.rev.side (Γ.rev.g.vtx (Γ.rev.g.pair c)) = false := hG.sc
-    have z : ∀ l : List (Fin Γ.g.nH), l = [a, c] ∨ l = [c, a] → l.filter (fun h => Γ.side (Γ.g.vtx (Γ.g.pair h))) ++
-        l.filter (fun h => !Γ.side (Γ.g.vtx (Γ.g.pair h))) = [a, c] := by
-      rintro _ (rfl | rfl) <;> simp [hG.sa, hG.sc]
-    unfold targetFactorEdges
-    rcases h with h | h <;> simp [h, sa, sc]
-    · exact z _ (.inl rfl)
-    · exact z _ (.inr rfl)
+    exact targetFactorEdges_opposite (Γ := Γ.rev) (List.perm_pair.mpr hG.legs) hG.sa hG.sc
   have hm : ∀ h, legMom (Γ := Γ.rev) (revTerm T t) L h = legMom t L h := by
     intro h
     have hv := vertexMom_revTerm hT h L

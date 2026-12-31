@@ -73,8 +73,7 @@ theorem targetFactorEdges_three {Γ : CutGraph nf} (t : Term Γ) (v : Fin Γ.g.n
     (h2 : targetLegOrderKey (Γ := Γ) b < targetLegOrderKey c) :
     targetFactorEdges t v = [a, b, c] := by
   have hl : 3 ≤ (hList Γ v).length := by rw [h.length_eq]; rfl
-  unfold targetFactorEdges
-  simp only [hl, ite_true]
+  rw [targetFactorEdges_sort]
   have hs := List.pairwise_mergeSort
     (le := fun a b : Fin Γ.g.nH => decide (targetLegOrderKey a ≤ targetLegOrderKey b))
     (fun a b c h1 h2 => by simp only [decide_eq_true_eq] at *; omega)

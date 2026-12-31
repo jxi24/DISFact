@@ -186,14 +186,10 @@ theorem targetFactor_vLExt (f : Fin nf) (t : Term (vertexLeft f)) (t' : Term (ha
     targetFactor t (vLExt f τ a5 a6 a2 a4 a8 a9) L 0 = targetFactor t' τ L' 0 := by
   have e1 : targetFactorEdges t 0 = [0, 1] := by
     have hl : hList (vertexLeft f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   have e2 : targetFactorEdges t' 0 = [0, 1] := by
     have hl : hList (handbag f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]

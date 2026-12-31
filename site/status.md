@@ -13,6 +13,10 @@ Live counts, read from the `main` branch and GitHub each hour. A count of proved
 </div>
 <p id="asof">Loading…</p>
 
+## One-loop milestones
+
+The [one-loop proof](https://github.com/jxi24/DISFact/pull/372) covers quark and antiquark channels under the stated hypotheses. The [gluon channel](scope.md#the-gluon-channel) is a separate milestone. Progress on its operator and graph calculations counts toward the totals below, even while those routines remain outside the main proof.
+
 ## By part of the proof
 
 Each bar is one folder of the Lean code. Widths are shares of its items.

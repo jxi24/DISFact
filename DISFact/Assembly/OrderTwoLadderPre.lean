@@ -42,7 +42,7 @@ theorem targetFactor_pdfLit (t : Term (pdfLit f anti)) (ht : t.blobMap = none) (
     (h1 : lcNeg (t.vertexMom (1 : Fin 12) L) = ⟨p, y.1, y.2⟩) :
     targetFactor t τ L (0 : Fin 5) = ladAmp t.kin.T f anti τ p y := by
   have he : targetFactorEdges t (0 : Fin 5) = [(0 : Fin 12), (1 : Fin 12)] := by
-    cases anti <;> simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
+    cases anti <;> exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
   rw [targetFactor_eq_on_of_edges he (by simp)]
   simp only [targetFactorOn, ht, reduceCtorEq, ↓reduceIte]
   unfold ladAmp
@@ -66,7 +66,7 @@ theorem targetFactor_ladder (t : Term (ladderLit f anti)) (ht : t.blobMap = none
     targetFactor t (fun h => conv ((pdfLit f anti).g.field h) ((ladderLit f anti).g.field h) (τ h)) L (0 : Fin 5) =
       ladAmp t.kin.T f anti τ p y := by
   have he : targetFactorEdges t (0 : Fin 5) = [(0 : Fin 12), (1 : Fin 12)] := by
-    cases anti <;> simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
+    cases anti <;> exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
   rw [targetFactor_eq_on_of_edges he (by simp)]
   simp only [targetFactorOn, ht, reduceCtorEq, ↓reduceIte]
   unfold ladAmp

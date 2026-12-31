@@ -98,17 +98,11 @@ theorem targetFactorEdges_relabel_two (t : Term Γ) (t' : Term (Γ.relabel σV �
     (vT : Fin Γ.g.nV) {a c : Fin Γ.g.nH} (hp : (hList Γ vT).Perm [a, c])
     (ha : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true) (hc : Γ.side (Γ.g.vtx (Γ.g.pair c)) = false) :
     targetFactorEdges t vT = [a, c] ∧ targetFactorEdges t' (σV vT) = [σH a, σH c] := by
-  have hl : (hList Γ vT).length = 2 := by simpa using hp.length_eq
   have hp' : (hList (Γ.relabel σV σH) (σV vT)).Perm [σH a, σH c] :=
     (hList_relabel_perm Γ σV σH vT).trans (hp.map σH)
-  have hl' : (hList (Γ.relabel σV σH) (σV vT)).length = 2 := by rw [hp'.length_eq]; rfl
   constructor
-  · simp only [targetFactorEdges, hl, show ¬ ((3 : ℕ) ≤ 2) by decide,
-      Bool.false_eq_true, ite_false, beq_self_eq_true, Bool.or_true, ite_true]
-    exact filter_append_of_perm_pair hp _ ha hc
-  · simp only [targetFactorEdges, hl', show ¬ ((3 : ℕ) ≤ 2) by decide,
-      Bool.false_eq_true, ite_false, beq_self_eq_true, Bool.or_true, ite_true]
-    refine filter_append_of_perm_pair hp' _ ?_ ?_
+  · exact targetFactorEdges_opposite hp ha hc
+  · refine targetFactorEdges_opposite hp' ?_ ?_
     · erw [relabel_pair, relabel_vtx, relabel_side]; exact ha
     · erw [relabel_pair, relabel_vtx, relabel_side]; exact hc
 

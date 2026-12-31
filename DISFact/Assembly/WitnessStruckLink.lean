@@ -250,25 +250,7 @@ theorem targetFactorEdges_struck (S : StruckGraph Γ f T p q x y a b c g l r) (t
     refine ⟨hat h, ?_⟩
     rintro (rfl | rfl)
     exacts [S.lT, S.rT]
-  have hlen : (hList Γ T).length = 2 := hperm.length_eq
-  have f1 : (hList Γ T).filter (fun h => Γ.side (Γ.g.vtx (Γ.g.pair h))) = [l] := by
-    rw [hList, List.filter_filter]
-    refine filter_finRange_eq_singleton _ l (by simp [S.lT, hs1]) fun h hh => ?_
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at hh
-    rcases hat h hh.2 with e | e
-    · exact e
-    · rw [e, hs2] at hh; cases hh.1
-  have f2 : (hList Γ T).filter (fun h => !Γ.side (Γ.g.vtx (Γ.g.pair h))) = [Γ.g.pair r] := by
-    rw [hList, List.filter_filter]
-    refine filter_finRange_eq_singleton _ _ (by simp [S.rT, hs2]) fun h hh => ?_
-    simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hh
-    rcases hat h hh.2 with e | e
-    · rw [e, hs1] at hh; cases hh.1
-    · exact e
-  unfold targetFactorEdges
-  dsimp only
-  rw [ite_eq_right (by omega), ite_eq_left (by simp [hlen]), f1, f2]
-  rfl
+  exact targetFactorEdges_opposite hperm hs1 hs2
 
 /-- **[P5.V.d2c]** The prefactor is the same on every cut with `x` left, `y` right and no return of the quark line.
 Old → new (Q-CUTSIGN (a), project lead 2026-12-25): any cut → `x` left, `y` right and no return of the quark line. -/

@@ -370,9 +370,9 @@ theorem targetFactor_rightMirror (a : Bool) (f : Fin nf) (t : Term (vertexRightQ
         conj (targetFactor t (rightAssign a f σ) ℓ (0 : Fin 5)) *
         γ0sign (spin4 ((vertexLeftQ a f).g.field (1 : Fin 12)) (σ (1 : Fin 12)).1) := by
   have ht : targetFactorEdges t (0 : Fin 5) = [(0 : Fin 12), (1 : Fin 12)] := by
-    simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ]; rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
   have hu : targetFactorEdges (rightMirror a f t) (0 : Fin 5) = [(0 : Fin 12), (1 : Fin 12)] := by
-    simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ]; rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
   have a0 : rightAssign a f σ (0 : Fin 12) = _ := rightAssign_apply a f σ 1
   have a1 : rightAssign a f σ (1 : Fin 12) = _ := rightAssign_apply a f σ 0
   obtain ⟨k0, k1⟩ := rightMirror_legMom a f t ℓ
