@@ -1560,10 +1560,7 @@ theorem targetFactorEdges_relabelT (b : Parton nf) (t' : Term ((pdfTree b).relab
     targetFactorEdges t' (σV 0) = [σH 0, σH 1] := by
   have hp : (hList ((pdfTree b).relabel σV σH) (σV 0)).Perm [σH 0, σH 1] :=
     (hList_relabel_perm (pdfTree b) σV σH 0).trans (List.Perm.of_eq rfl)
-  have hl : (hList ((pdfTree b).relabel σV σH) (σV 0)).length = 2 := hp.length_eq
-  simp only [targetFactorEdges, hl, hpdf, show ¬ ((3 : ℕ) ≤ 2) by decide,
-    Bool.false_eq_true, ite_false, Bool.true_or, ite_true]
-  refine filter_append_of_perm_pair hp _ ?_ ?_
+  refine targetFactorEdges_opposite hp ?_ ?_
   · erw [relabelT_pair, side_vtx_relabel]; rfl
   · erw [relabelT_pair, side_vtx_relabel]; rfl
 

@@ -18,11 +18,14 @@ def swap_target(t, a, b):
                   lsq=t.lsq, extra=t.extra, eta=t.eta, den=t.den)
 
 
-def pre(t, mask):
-    # GE.E11 keeps every same-side pair in half-edge order.
+def pre(t, mask, *, legacy=False):
     hs = t.hList(t.verts('T')[0])
     assert len({t.side[t.vtx[t.pair[h]]] for h in hs}) == 1
     assert sorted(t.field[h][0] for h in hs) == ['Q', 'q']
+    # B184 uses species order for same-side pairs. Keep the original
+    # enumeration as a negative control for the previous definition.
+    if not legacy:
+        hs.sort(key=lambda h: t.field[h][0] != 'q')
     # Colour delta and a symmetric spin projector, independent of momentum.
     # The mask supports only the descriptor list starting with a quark.
     on = not mask or t.field[hs[0]][0] == 'q'
@@ -42,9 +45,12 @@ def main():
         assert C.support_zero(g) and t.K > 0
         control = pre(t, False)
         np.testing.assert_allclose(control, pre(u, False), rtol=1e-11, atol=1e-11)
-        before, after = pre(t, True), pre(u, True)
+        before, after = pre(t, True, legacy=True), pre(u, True, legacy=True)
         assert abs(control) > 1 and abs(before - after) > 1
-        print(L.legs(g), t.K, before, after)
+        current = pre(t, True), pre(u, True)
+        np.testing.assert_allclose(current, control, rtol=1e-11, atol=1e-11)
+        print(L.legs(g), 'old difference', abs(before - after),
+              'B184 difference', abs(current[0] - current[1]))
         count += 1
     assert count == 4
 

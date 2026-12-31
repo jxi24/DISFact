@@ -225,14 +225,10 @@ theorem targetFactor_sQExt (f : Fin nf) (s : Bool) (t : Term (struckQ f s)) (t' 
     targetFactor t (sQExt f s τ b11 b7 b9 b8 b4 b6) L 0 = targetFactor t' τ L' 0 := by
   have e1 : targetFactorEdges t 0 = [0, 1] := by
     have hl : hList (struckQ f s) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   have e2 : targetFactorEdges t' 0 = [0, 1] := by
     have hl : hList (handbag f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]
@@ -410,14 +406,10 @@ theorem targetFactor_sAExt (f : Fin nf) (s : Bool) (t : Term (struckA f s)) (t' 
     targetFactor t (sAExt f s τ b11 b7 b9 b8 b4 b6) L 0 = targetFactor t' τ L' 0 := by
   have e1 : targetFactorEdges t 0 = [0, 1] := by
     have hl : hList (struckA f s) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   have e2 : targetFactorEdges t' 0 = [0, 1] := by
     have hl : hList (antiHandbagB f) 0 = [0, 1] := by simp (config := {decide := true}) [hList, List.finRange_succ]
-    simp only [targetFactorEdges, hl]
-    simp
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) rfl rfl
   rw [targetFactor_eq_on_of_edges e1 (by simp), targetFactor_eq_on_of_edges e2 (by simp)]
   unfold targetFactorOn
   simp only [hk, hb, hb', reduceCtorEq, ite_false]

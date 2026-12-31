@@ -261,9 +261,9 @@ theorem targetFactor_antiMirror (f : Fin nf) (t : Term (CtGraphs.vertexLeftQ tru
       targetFactor (antiMirror f t) σ L 0 =
         cjBlob (antiBlob f t L σ) (σ (0 : Fin 12)).1 (σ (1 : Fin 12)).1 := by
   have ht : targetFactorEdges t 0 = [0, 1] := by
-    simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
   have hu : targetFactorEdges (antiMirror f t) 0 = [0, 1] := by
-    simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
   constructor
   · rw [targetFactor_eq_on_of_edges ht (by simp)]
     exact (targetFactorOn_two t _ L _ _).trans rfl

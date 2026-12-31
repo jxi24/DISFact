@@ -354,10 +354,7 @@ theorem sum_target_wilson (hs0 : (wilsonG f p hp sx sy).side ((wilsonG f p hp sx
         true := hs0
     have a1 : (wilsonG f p hp sx sy).side ((wilsonG f p hp sx sy).g.vtx ((wilsonG f p hp sx sy).g.pair (1 : Fin 12))) =
         false := hs1
-    unfold targetFactorEdges
-    rw [hl]
-    simp at a0 a1
-    simp [a0, a1]
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) a0 a1
   have h1 := hcol fun s r i i' => t.kin.T.amp [(.quark f, true), (.antiquark f, false)] ![m, m]
     (Fin.cons s (Fin.cons r finZeroElim)) (Fin.cons i (Fin.cons i' finZeroElim)) *
       (c * ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) r s)

@@ -171,8 +171,7 @@ theorem sum_antiCtCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     have h2 : targetFactor (Term.base k R) (φ x) L 0 = antiHandbagAmp k f
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
-        simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk, FieldKind.dual] <;> rfl
+        exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
       rw [targetFactor_eq_on_of_edges he (by simp)]
       dsimp only [targetFactorOn]
       congr 1
@@ -245,8 +244,7 @@ theorem sum_antiCtCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     have h2 : targetFactor (Term.base k R) (φ x) L 0 = antiHandbagAmp k f
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
-        simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk, FieldKind.dual] <;> rfl
+        exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
       rw [targetFactor_eq_on_of_edges he (by simp)]
       dsimp only [targetFactorOn]
       congr 1
@@ -318,8 +316,7 @@ theorem sum_antiCtQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     have h2 : targetFactor (Term.base k R) (φ x) L 0 = antiHandbagAmp k f
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
-        simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk, FieldKind.dual] <;> rfl
+        exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
       rw [targetFactor_eq_on_of_edges he (by simp)]
       dsimp only [targetFactorOn]
       congr 1
@@ -395,8 +392,7 @@ theorem sum_antiCtQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     have h2 : targetFactor (Term.base k R) (φ x) L 0 = antiHandbagAmp k f
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
-        simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk, FieldKind.dual] <;> rfl
+        exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
       rw [targetFactor_eq_on_of_edges he (by simp)]
       dsimp only [targetFactorOn]
       congr 1

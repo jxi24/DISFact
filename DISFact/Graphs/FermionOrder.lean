@@ -639,7 +639,7 @@ sorted. -/
 theorem targetFactorEdges_of_sorted (t : Term Γ) (vT : Fin Γ.g.nV) (hl : 3 ≤ (hList Γ vT).length)
     (hs : (hList Γ vT).Pairwise fun a b => targetLegOrderKey (Γ := Γ) a ≤ targetLegOrderKey b) :
     targetFactorEdges t vT = hList Γ vT := by
-  simp only [targetFactorEdges, hl, ite_true]
+  rw [targetFactorEdges_sort]
   exact List.mergeSort_of_pairwise (hs.imp fun h => decide_eq_true h)
 
 /-- **[GE.E11v3]** The two chains of [GE.E11v] cross once. -/

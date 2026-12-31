@@ -547,9 +547,9 @@ theorem bornHandbag_targetFactor (f : Fin nf) (t : Term (handbag f)) (u : Term (
       (Fin.cons (τ 0).1 (Fin.cons (τ 1).1 finZeroElim))
       (Fin.cons (toColorIdx _ (τ 0).2) (Fin.cons (toColorIdx _ (τ 1).2) finZeroElim)) := by
   have ht' : targetFactorEdges t 0 = [0, 1] := by
-    simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
   have hu' : targetFactorEdges u 0 = [0, 1] := by
-    simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
   constructor
   · rw [targetFactor_eq_on_of_edges ht' (by simp)]
     simp only [targetFactorOn, ht, reduceCtorEq, ↓reduceIte]

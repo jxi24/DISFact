@@ -182,8 +182,7 @@ theorem sum_target_rev {f : Fin nf} (t₀ : Term (ladderG f)) (t t' : Term (ladd
         (c * ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) (spin4 (.antiquark f) (σ (0 : Fin 12)).1)
           (spin4 (.quark f) (σ (1 : Fin 12)).1)) = c * (4 / 3 * (cjTarget t.kin.T).treeQuarkDensity f m) := by
   have he : targetFactorEdges t (0 : Fin 5) = [(0 : Fin 12), (1 : Fin 12)] := by
-    simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ]
-    rfl
+    exact targetFactorEdges_opposite (List.Perm.of_eq rfl) rfl rfl
   have h1 := colour_rev f t₀ t' fun s r i i' => t.kin.T.amp [(.antiquark f, true), (.quark f, false)] ![m, m]
     (Fin.cons s (Fin.cons r finZeroElim)) (Fin.cons i (Fin.cons i' finZeroElim)) *
       (c * ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) s r)

@@ -194,10 +194,7 @@ theorem sum_target_real_rev (hK : QuarkLineKinds (realG f p hp sx sy))
         true := hs0
     have a1 : (realG f p hp sx sy).rev.side ((realG f p hp sx sy).rev.g.vtx ((realG f p hp sx sy).rev.g.pair (1 : Fin 12))) =
         false := hs1
-    unfold targetFactorEdges
-    rw [hl]
-    simp at a0 a1
-    simp [a0, a1]
+    exact targetFactorEdges_opposite (List.Perm.of_eq hl) a0 a1
   have hcr : ∀ F : Fin 4 → Fin 4 → Fin 3 → Fin 3 → ℂ,
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign (realG f p hp sx sy).rev => tgtSpinOnly σ),
         colorFactorD t' σ * F (spin4 (.antiquark f) (σ (0 : Fin 12)).1) (spin4 (.quark f) (σ (1 : Fin 12)).1)
