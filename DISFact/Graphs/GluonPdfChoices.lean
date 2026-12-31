@@ -147,14 +147,43 @@ noncomputable def resolutionSum (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.
 private theorem weighted {Δ : CutGraph nf} {e : Fin Γ.g.nH ≃ Fin Δ.g.nH}
     (F : GluonNetResult Γ → ℂ) (G : GluonNetResult Δ → ℂ)
     {u : Option (GluonNetResult Γ)} {w : Option (GluonNetResult Δ)}
-    (hf : ∀ x y, u = some x → Transport (Γ := Γ) (Δ := Δ) e x y → F x = G y)
+    (hf : ∀ x y, u = some x → w = some y → Transport (Γ := Γ) (Δ := Δ) e x y → F x = G y)
     (r : Option.Rel (Transport e) u w) :
     u.map (fun z => z.coeff * F z) = w.map (fun z => z.coeff * G z) := by
   cases r with
   | none => rfl
-  | some ht => simp only [Option.map_some,ht.1,hf _ _ rfl ht]
+  | some ht => simp only [Option.map_some,ht.1,hf _ _ rfl rfl ht]
 
 /-- **[G.38]** Local block equality suffices for the full resolution sum.
+Blocks, alternatives and metric legs can all be reordered independently.
+Fermion transport is required only for successful input resolutions. -/
+theorem resolutionSum_relabel_pairs (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fin Γ.g.nH))
+    (H : HardSplit Γ) (H' : HardSplit (Γ.relabel v e)) (hl : H'.lsq = H.lsq) (d : ℂ)
+    {xs ys : List (Fin Γ.g.nH)} {vs ls vs' ls' : List (Piece Γ.g.nH)}
+    {V L V' L' : List (List (Piece Γ.g.nH))}
+    (h : ys.Perm (xs.map e)) (a : Wiring e vs vs') (b : Wiring e ls ls')
+    (hv : blocks (signature e) V = blocks (signature (Equiv.refl _)) V')
+    (hp : blocks (signature e) L = blocks (signature (Equiv.refl _)) L')
+    (F : GluonNetResult Γ → ℂ) (G : GluonNetResult (Γ.relabel v e) → ℂ)
+    (hf : ∀ z ∈ V.sections.product L.sections, ∀ z' : List (Piece Γ.g.nH) × List (Piece Γ.g.nH),
+      Wiring e (vs ++ z.1) (vs' ++ z'.1) → Wiring e (ls ++ z.2) (ls' ++ z'.2) →
+      ∀ x y, contract? H d xs (vs ++ z.1) (ls ++ z.2) = some x →
+      contract? H' d ys (vs' ++ z'.1) (ls' ++ z'.2) = some y →
+      Transport (Γ := Γ) (Δ := Γ.relabel v e) e x y → F x = G y) :
+    resolutionSum H d xs vs ls V L F = resolutionSum H' d ys vs' ls' V' L' G := by
+  have p := (sections_perm hv).product (sections_perm hp)
+  rw [← pairMap,← pairMap] at p
+  unfold resolutionSum
+  refine sum_match p _ _ _ _ ?_
+  intro x hx y he
+  obtain ⟨h₁,h₂⟩ := Prod.mk.inj he
+  have r := contract_relabel v e H H' hl d h
+    (a.append (bundle (Multiset.coe_eq_coe.mp h₁)))
+    (b.append (bundle (Multiset.coe_eq_coe.mp h₂)))
+  exact weighted F G (hf x hx y (a.append (bundle (Multiset.coe_eq_coe.mp h₁)))
+    (b.append (bundle (Multiset.coe_eq_coe.mp h₂)))) r
+
+/-- **[G.38]** Specialize to a condition on the original resolution alone.
 Blocks, alternatives and metric legs can all be reordered independently.
 Fermion transport is required only for successful input resolutions. -/
 theorem resolutionSum_relabel_on (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fin Γ.g.nH))
@@ -169,16 +198,8 @@ theorem resolutionSum_relabel_on (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm 
       contract? H d xs (vs ++ z.1) (ls ++ z.2) = some x →
       Transport (Γ := Γ) (Δ := Γ.relabel v e) e x y → F x = G y) :
     resolutionSum H d xs vs ls V L F = resolutionSum H' d ys vs' ls' V' L' G := by
-  have p := (sections_perm hv).product (sections_perm hp)
-  rw [← pairMap,← pairMap] at p
-  unfold resolutionSum
-  refine sum_match p _ _ _ _ ?_
-  intro x hx y he
-  obtain ⟨h₁,h₂⟩ := Prod.mk.inj he
-  have r := contract_relabel v e H H' hl d h
-    (a.append (bundle (Multiset.coe_eq_coe.mp h₁)))
-    (b.append (bundle (Multiset.coe_eq_coe.mp h₂)))
-  exact weighted F G (hf x hx) r
+  exact resolutionSum_relabel_pairs v e H H' hl d h a b hv hp F G
+    (fun z hz _ _ _ x y hx _ => hf z hz x y hx)
 
 /-- **[G.38]** Local block equality suffices for the full resolution sum.
 Blocks, alternatives and metric legs can all be reordered independently.

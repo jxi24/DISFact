@@ -1,3 +1,4 @@
+import DISFact.Graphs.GluonPdfGenerated
 import DISFact.Graphs.GluonPdfWilson
 import DISFact.Assembly.CtHandbagRelabelRouting
 
@@ -106,5 +107,38 @@ theorem gluonColorD_relabel_of_no_ggg (wf : Γ.g.WellFormed) (σ : Assign Γ)
   refine congrArg₂ (· * ·) (wilsonColor_relabel v e wf σ i j hi hj) ?_
   exact (Fintype.prod_equiv v _ _ fun x =>
     (gluonPdfVertexColor_relabel v e wf σ x (no3 x)).symm).symm
+
+
+/-- **[G.38]** The complete assignment sum for two target legs on
+opposite sides, no cubic vertices and no closed quark walks. Each
+internal gluon keeps its chosen orientation. The relabelled graph
+uses the supplied routing and the original graph its pullback. -/
+theorem gluonPdfSum_oriented (wf : Γ.g.WellFormed) (hk : pdfKinds Γ)
+    (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark (Γ := Γ) Γ.g.nH h)
+    (no3 : ∀ x, Γ.g.kind x ≠ .ggg)
+    (hr : ∀ i : Fin Γ.g.nH, Γ.g.field i = .gluon →
+      Γ.g.kind (Γ.g.vtx i) ≠ .target → Γ.g.kind (Γ.g.vtx (Γ.g.pair i)) ≠ .target →
+      (e i < e (Γ.g.pair i) ↔ i < Γ.g.pair i))
+    (k : Kin nf) (S : MomentumRouting (Γ.relabel v e))
+    (J : HardSplit (Γ.relabel v e)) (η : ℝ) (d : ℂ)
+    (K : ℝ) (l r : Fin Γ.g.nH)
+    (hl : Γ.g.kind (Γ.g.vtx l) = .pdfOp .gluon)
+    (hright : Γ.g.kind (Γ.g.vtx r) = .pdfOp .gluon)
+    (w : Fin Γ.g.nV) {a c : Fin Γ.g.nH} (hp : (hList Γ w).Perm [a,c])
+    (hleft : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true)
+    (hfar : Γ.side (Γ.g.vtx (Γ.g.pair c)) = false)
+    (ok : (J.extra || (List.finRange (Γ.relabel v e).g.loops).all fun i => J.dir i == 0) = true) :
+    (gluonPdfSum (Γ.relabel v e) fun τ =>
+      (lorentzNetD (Term.base k S) J η d τ K (e l) (e r)).map fun L =>
+        gluonColorD τ (e l) (e r) * targetFactor (Term.base k S) τ J.loops (v w) * L) =
+    (gluonPdfSum Γ fun σ =>
+      (lorentzNetD (Term.base k S.unrelabel) ⟨J.dir,J.loops,J.lsq,J.extra⟩ η d σ K l r).map fun L =>
+        gluonColorD σ l r * targetFactor (Term.base k S.unrelabel) σ J.loops w * L) := by
+  apply gluonPdfSum_relabel v e
+  intro σ _
+  have hL := GluonNet.lorentz_oriented v e wf hk ha no3 hr k S J η d σ K l r ok
+  have hC := gluonColorD_relabel_of_no_ggg v e wf σ l r hl hright no3
+  have hT := targetFactor_unrelabel_two (σV := v) (σH := e) k S σ J.loops w hp hleft hfar
+  erw [← hL,hC,hT]
 
 end DISFact.GE

@@ -328,6 +328,92 @@ private theorem quark_kind (wf : Γ.g.WellFormed) (hk : pdfKinds Γ)
       simp [hh,← hs] at hm
     · rw [hx] at bad; contradiction
 
+
+open Chain.Dummy
+
+/-- **[GE.E24f]** The gluon slot can carry a shared dummy index. Its
+coupling and side are independent of the index name. -/
+theorem gluonPdfQuarkVertex_rename (wf : Γ.g.WellFormed)
+    (a : GluonNetResult Γ) (b : GluonNetResult (Γ.relabel v e)) (p : Equiv.Perm ℕ)
+    (slot : ∀ i, b.slot (e i) = (a.slot i).map (List.map (term p)))
+    (x : Fin Γ.g.nV) (f : Fin nf) (hx : Γ.g.kind x = .qqg f) :
+    gluonPdfQuarkVertex b (v x) = (gluonPdfQuarkVertex a x).map (term p) := by
+  have sig : (Γ.g.kind x).signature =
+      some ({.quark f,.antiquark f,.gluon} : Multiset (FieldKind nf)) := by rw [hx]; rfl
+  obtain hs | ⟨_,bad,_⟩ := wf.signature x _ sig
+  case inr => rw [hx] at bad; cases bad
+  unfold gluonPdfQuarkVertex
+  rw [pdf_slot_unique (Γ := Γ) v e x .gluon (by simp [hs])]
+  cases hi : findField Γ x .gluon 0 with
+  | none => rfl
+  | some i =>
+    simp only [Option.map_some,relabel_side]
+    erw [slot i]
+    cases a.slot i with
+    | none => rfl
+    | some u => exact fsmul_rename p _ u
+
+/-- **[GE.E24g]** Arbitrarily crossed shared indices are allowed. The
+matrix at a specified start is unchanged, for both paths and cycles. -/
+theorem gluonPdfChain_rename (k : Kin nf) (R : MomentumRouting Γ)
+    (S : MomentumRouting (Γ.relabel v e)) (H : HardSplit Γ) (J : HardSplit (Γ.relabel v e))
+    (η : ℝ) (d : ℂ) (a : GluonNetResult Γ) (b : GluonNetResult (Γ.relabel v e))
+    (p : Equiv.Perm ℕ) (he : J.extra = H.extra) (hl : J.lsq = H.lsq)
+    (hs : List (Fin Γ.g.nH)) (closed : Bool)
+    (line : ∀ i ∈ hs, quarkLineD (Term.base k S) J η (e i) = quarkLineD (Term.base k R) H η i)
+    (vertex : ∀ i ∈ hs, (closed || Γ.g.kind (Γ.g.vtx i) != .target) = true →
+      gluonPdfQuarkVertex b (v (Γ.g.vtx i)) =
+        (gluonPdfQuarkVertex a (Γ.g.vtx i)).map (term p)) :
+    gluonPdfChain (Term.base k S) J η d b (hs.map e) closed =
+      gluonPdfChain (Term.base k R) H η d a hs closed := by
+  have flat (xs : GluonNetLine) : flatMatD J d xs = flatMatD H d xs := by
+    unfold flatMatD
+    rw [he,hl]
+  unfold gluonPdfChain
+  dsimp only
+  erw [flat,← List.map_reverse,List.flatMap_map]
+  conv => rhs; rw [← flatMatD_rename p,← fold_rename,List.map_flatMap]
+  apply congrArg (flatMatD H d)
+  apply congrArg (List.foldr fmul fone)
+  apply List.flatMap_congr
+  intro i hi
+  have h := List.mem_reverse.mp hi
+  simp only [relabel_vtx,relabel_kind]
+  erw [line i h]
+  split
+  · rename_i hcond
+    rw [vertex i h hcond]
+    simp only [List.map_cons,List.map_nil,quarkLineD_fixed]
+  · simp only [List.map_cons,List.map_nil,quarkLineD_fixed]
+
+/-- **[G.38]** The fermion factor of a bare term transports on open
+chains with arbitrary shared metric slots. This includes arbitrary numbers of
+paths and arbitrary relabellings of the target endpoints. -/
+theorem gluonPdfFermions_shared (wf : Γ.g.WellFormed) (hk : pdfKinds Γ)
+    (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark (Γ := Γ) Γ.g.nH h)
+    (k : Kin nf) (R : MomentumRouting Γ) (S : MomentumRouting (Γ.relabel v e))
+    (H : HardSplit Γ) (J : HardSplit (Γ.relabel v e)) (η : ℝ) (d : ℂ)
+    (σ : Assign Γ) (a : GluonNetResult Γ) (b : GluonNetResult (Γ.relabel v e))
+    (p : Equiv.Perm ℕ)
+    (slot : ∀ i, b.slot (e i) = (a.slot i).map (List.map (term p)))
+    (he : J.extra = H.extra) (hl : J.lsq = H.lsq)
+    (hm : ∀ i, (Term.base k S).propMom (e i) J.loops = (Term.base k R).propMom i H.loops)
+    (hc : ∀ i, ltCoeff (Term.base k S) J.dir (e i) = ltCoeff (Term.base k R) H.dir i) :
+    gluonPdfFermions (Term.base k S) J η d (fun i => σ (e.symm i)) b =
+      gluonPdfFermions (Term.base k R) H η d σ a := by
+  apply gluonPdfFermions_relabel_open v e wf ha
+  intro h hh
+  apply gluonPdfChain_rename v e k R S H J η d a b p he hl
+  · exact fun i _ => quarkLineD_relabel_bare v e _ _ _ _ _ (fun _ => rfl)
+      (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) hl hm hc i
+  intro i hi hnt
+  simp at hnt
+  rcases List.mem_cons.mp hi with rfl|hmem
+  · exact (hnt (beq_iff_eq.mp (List.mem_filter.mp hh).2)).elim
+  obtain ⟨f,hf⟩ := walk_field _ _ _ hmem
+  obtain ⟨g,hg⟩ := quark_kind wf hk i f hf hnt
+  exact gluonPdfQuarkVertex_rename v e wf a b p slot _ g hg
+
 /-- **[G.38]** The fermion factor of a bare term transports on open
 chains without shared metric slots. This includes arbitrary numbers of
 paths and arbitrary relabellings of the target endpoints. -/
@@ -383,6 +469,32 @@ theorem resolutionSum_bare_open (wf : Γ.g.WellFormed) (hk : pdfKinds Γ)
   intro z hz x y hxy ht
   exact (gluonPdfFermions_bare_open v e wf hk ha k R S H J η d σ x y ht
     (free z hz x hxy) he hl hm hc).symm
+
+open GluonNet in
+/-- **[G.38]** Reindex the complete resolution sum for bare open chains
+with shared indices. External vectors are fixed under renaming. -/
+theorem resolutionSum_shared (wf : Γ.g.WellFormed) (hk : pdfKinds Γ)
+    (ha : ∀ h : Fin Γ.g.nH, h ∉ walkQuark (Γ := Γ) Γ.g.nH h)
+    (k : Kin nf) (R : MomentumRouting Γ) (S : MomentumRouting (Γ.relabel v e))
+    (H : HardSplit Γ) (J : HardSplit (Γ.relabel v e)) (η : ℝ) (d : ℂ)
+    (σ : Assign Γ)
+    (he : J.extra = H.extra) (hl : J.lsq = H.lsq)
+    (hm : ∀ i, (Term.base k S).propMom (e i) J.loops = (Term.base k R).propMom i H.loops)
+    (hc : ∀ i, ltCoeff (Term.base k S) J.dir (e i) = ltCoeff (Term.base k R) H.dir i)
+    {xs ys : List (Fin Γ.g.nH)} {vs ls vs' ls' : List (Piece Γ.g.nH)}
+    {V L V' L' : List (List (Piece Γ.g.nH))}
+    (h : ys.Perm (xs.map e)) (a : Wiring e vs vs') (b : Wiring e ls ls')
+    (hv : blocks (signature e) V = blocks (signature (Equiv.refl _)) V')
+    (hp : blocks (signature e) L = blocks (signature (Equiv.refl _)) L')
+    (fixed : ∀ z ∈ V.sections.product L.sections,
+      FixedEnds ((vs ++ z.1) ++ (ls ++ z.2))) :
+    resolutionSum H d xs vs ls V L (gluonPdfFermions (Term.base k R) H η d σ) =
+      resolutionSum J d ys vs' ls' V' L'
+        (gluonPdfFermions (Term.base k S) J η d (fun i => σ (e.symm i))) := by
+  apply resolutionSum_relabel_pairs v e H J hl d h a b hv hp
+  intro z hz z' hw hw' x y hx hy _
+  obtain ⟨p,slot⟩ := contract_rename v e H J d h hw hw' (fixed z hz) hx hy
+  exact (gluonPdfFermions_shared v e wf hk ha k R S H J η d σ x y p slot he hl hm hc).symm
 
 namespace GluonNet
 

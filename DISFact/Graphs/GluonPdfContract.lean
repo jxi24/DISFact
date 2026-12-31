@@ -1,3 +1,4 @@
+import DISFact.Graphs.GluonPdfDummy
 import DISFact.Graphs.GluonPdfNet
 import DISFact.Graphs.RelabelValue
 
@@ -605,4 +606,69 @@ theorem contract_relabel (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fin Γ.
     erw [contract_slot H' d ys vs' ls' _ hb, replacement_relabel e h (a.append b)]
     rfl
 
+
+/-- **[G.38]** Two finite label assignments with the same fibres are related
+by a permutation of the natural numbers, including unused names. -/
+private theorem extend_labels (f g : Fin n → ℕ) (h : ∀ i j, g i = g j ↔ f i = f j)
+    (s : Finset (Fin n)) : ∃ p : Equiv.Perm ℕ, ∀ i ∈ s, p (f i) = g i := by
+  induction s using Finset.induction_on with
+  | empty => exact ⟨Equiv.refl _,by simp⟩
+  | @insert i s _ ih =>
+    obtain ⟨p,hp⟩ := ih
+    refine ⟨p.trans (Equiv.swap (p (f i)) (g i)),fun j hj => ?_⟩
+    change Equiv.swap _ _ (p (f j)) = _
+    by_cases he : f j = f i
+    · rw [he,(h j i).mpr he,Equiv.swap_apply_left]
+    have hm := hp j ((Finset.mem_insert.mp hj).resolve_left (by intro e; exact he (e ▸ rfl)))
+    rw [Equiv.swap_apply_of_ne_of_ne (p.injective.ne he) (by rw [hm]; exact fun hji => he ((h j i).mp hji)),hm]
+
+/-- **[G.38]** External lines carry no names that depend on the choice
+of component representative. -/
+def FixedEnds (ps : List (Piece n)) : Prop :=
+  ∀ i u, (i,End.vec u) ∈ ps.flatMap Piece.ends →
+    ∀ p : Equiv.Perm ℕ, u.map (Chain.Dummy.term p) = u
+
+/-- **[G.38]** Any vector written to a slot came from an endpoint. -/
+private theorem source_mem (i : Fin n) (xs : List (Fin n × End)) (u : GluonNetLine)
+    (h : source i xs = some (.vec u)) : ∃ k, (k,End.vec u) ∈ xs := by
+  match xs with
+  | [] => contradiction
+  | [(_,a)] => cases a <;> contradiction
+  | [(_,a),(_,b)] =>
+    cases a <;> cases b <;> simp [source] at h ⊢ <;> grind
+  | (_,a) :: (_,b) :: _ :: _ => cases a <;> cases b <;> contradiction
+
+
+/-- **[G.38]** One permutation transports every slot simultaneously,
+including indices shared by different quark chains. -/
+theorem contract_rename (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fin Γ.g.nH))
+    (H : HardSplit Γ) (J : HardSplit (Γ.relabel v e)) (d : ℂ)
+    {xs ys : List (Fin Γ.g.nH)} {vs ls vs' ls' : List (Piece Γ.g.nH)}
+    (h : ys.Perm (xs.map e)) (a : Wiring e vs vs') (b : Wiring e ls ls')
+    (fixed : FixedEnds (vs ++ ls))
+    {x : GluonNetResult Γ} {y : GluonNetResult (Γ.relabel v e)}
+    (hx : contract? H d xs vs ls = some x) (hy : contract? J d ys vs' ls' = some y) :
+    ∃ p : Equiv.Perm ℕ, ∀ i, y.slot (e i) = (x.slot i).map (List.map (Chain.Dummy.term p)) := by
+  let f := components ((vs ++ ls).flatMap Piece.ties)
+  let g := components ((vs' ++ ls').flatMap Piece.ties)
+  obtain ⟨p,hp⟩ := extend_labels (fun i => (f i).val) (fun i => (g (e i)).val)
+    (fun i j => by simp only [Fin.val_inj]; exact (a.append b).partition i j) Finset.univ
+  refine ⟨p,fun i => ?_⟩
+  erw [contract_slot H d xs vs ls x hx i,contract_slot J d ys vs' ls' y hy,
+    replacement_relabel e h (a.append b)]
+  cases hs : replacement xs (vs ++ ls) i with
+  | none => rfl
+  | some z =>
+    cases z with
+    | slot =>
+      have eq := hp i (Finset.mem_univ _)
+      change some [(1,[Chain.Atom.idx (g (e i)).val])] =
+        some [(1,[Chain.Atom.idx (p (f i).val)])]
+      rw [eq]
+    | vec u =>
+      dsimp only [replacement] at hs
+      split at hs
+      · obtain ⟨k,hk⟩ := source_mem _ _ _ hs
+        exact congrArg some (fixed k u (List.mem_filter.mp hk).1 p).symm
+      · contradiction
 end DISFact.GE.GluonNet
