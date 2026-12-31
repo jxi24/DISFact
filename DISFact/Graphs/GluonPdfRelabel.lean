@@ -1,4 +1,4 @@
-import DISFact.Graphs.GluonPdfGenerated
+import DISFact.Graphs.GluonPdfFlip
 import DISFact.Graphs.GluonPdfWilson
 import DISFact.Assembly.CtHandbagRelabelRouting
 
@@ -138,6 +138,33 @@ theorem gluonPdfSum_oriented (wf : Γ.g.WellFormed) (hk : pdfKinds Γ)
   intro σ _
   have hL := GluonNet.lorentz_oriented v e wf hk ha no3 hr k S J η d σ K l r ok
   have hC := gluonColorD_relabel_of_no_ggg v e wf σ l r hl hright no3
+  have hT := targetFactor_unrelabel_two (σV := v) (σH := e) k S σ J.loops w hp hleft hfar
+  erw [← hL,hC,hT]
+
+/-- **[G.38]** All labellings of the non-cubic two-leg assignment sum
+at order at most two, including reversed propagators and tadpoles. -/
+theorem gluonPdfSum_nonCubic (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
+    (power : Γ.g.gPower ≤ 2)
+    (no3 : ∀ x, Γ.g.kind x ≠ .ggg)
+    (k : Kin nf) (kg : k.gaugeParam = 1) (S : MomentumRouting (Γ.relabel v e))
+    (J : HardSplit (Γ.relabel v e)) (η : ℝ) (d : ℂ)
+    (K : ℝ) (l r : Fin Γ.g.nH)
+    (hl : Γ.g.kind (Γ.g.vtx l) = .pdfOp .gluon)
+    (hright : Γ.g.kind (Γ.g.vtx r) = .pdfOp .gluon)
+    (w : Fin Γ.g.nV) {a c : Fin Γ.g.nH} (hp : (hList Γ w).Perm [a,c])
+    (hleft : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true)
+    (hfar : Γ.side (Γ.g.vtx (Γ.g.pair c)) = false)
+    (ok : (J.extra || (List.finRange (Γ.relabel v e).g.loops).all fun i => J.dir i == 0) = true) :
+    (gluonPdfSum (Γ.relabel v e) fun τ =>
+      (lorentzNetD (Term.base k S) J η d τ K (e l) (e r)).map fun L =>
+        gluonColorD τ (e l) (e r) * targetFactor (Term.base k S) τ J.loops (v w) * L) =
+    (gluonPdfSum Γ fun σ =>
+      (lorentzNetD (Term.base k S.unrelabel) ⟨J.dir,J.loops,J.lsq,J.extra⟩ η d σ K l r).map fun L =>
+        gluonColorD σ l r * targetFactor (Term.base k S.unrelabel) σ J.loops w * L) := by
+  apply gluonPdfSum_relabel v e
+  intro σ _
+  have hL := GluonNet.lorentz_pdf_relabel v e pdf hk power no3 k kg S J η d σ K l r ok
+  have hC := gluonColorD_relabel_of_no_ggg v e pdf.wf σ l r hl hright no3
   have hT := targetFactor_unrelabel_two (σV := v) (σH := e) k S σ J.loops w hp hleft hfar
   erw [← hL,hC,hT]
 

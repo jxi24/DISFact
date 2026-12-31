@@ -300,7 +300,7 @@ def pdfKinds (Γ : CutGraph nf) : Prop :=
 
 /-- **[GE.E24f]** Every outgoing quark away from the target in this
 scope belongs to a quark-gluon vertex. -/
-private theorem quark_kind (wf : Γ.g.WellFormed) (hk : pdfKinds Γ)
+theorem quark_kind (wf : Γ.g.WellFormed) (hk : pdfKinds Γ)
     (i : Fin Γ.g.nH) (f : Fin nf) (hi : Γ.g.field i = .quark f)
     (hnt : Γ.g.kind (Γ.g.vtx i) ≠ .target) :
     ∃ g, Γ.g.kind (Γ.g.vtx i) = .qqg g := by

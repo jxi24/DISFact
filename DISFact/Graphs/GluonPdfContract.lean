@@ -671,4 +671,165 @@ theorem contract_rename (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fin Γ.g
       · obtain ⟨k,hk⟩ := source_mem _ _ _ hs
         exact congrArg some (fixed k u (List.mem_filter.mp hk).1 p).symm
       · contradiction
+
+/-- **[G.38]** Forget numerical data while retaining the scalar evaluator's
+word shape. Unsupported words remain unsupported. -/
+private noncomputable def shapeTerm (t : WordTerm) : WordTerm :=
+  (1,match t.2 with
+      | [.vec _] => [.vec 0]
+      | [.lT] => [.lT]
+      | _ => [])
+
+/-- **[G.38]** Shape alone determines whether a scalar summand exists. -/
+private theorem shape_dot (l : ℝ) (x y : WordTerm) :
+    (dotTerm l (shapeTerm x) (shapeTerm y)).isSome = (dotTerm l x y).isSome := by
+  obtain ⟨a,x⟩ := x
+  obtain ⟨b,y⟩ := y
+  match x,y with
+  | [],_ => rfl
+  | i :: _ :: _,_ => cases i <;> rfl
+  | [x],[] => cases x <;> rfl
+  | [x],[y] => cases x <;> cases y <;> rfl
+  | [x],y :: _ :: _ => cases x <;> cases y <;> rfl
+
+/-- **[G.38]** Partial sums exist exactly when all summands do. -/
+private theorem total_some {α : Type} (f : α → Option ℂ) (xs : List α) :
+    (total f xs).isSome = xs.all fun x => (f x).isSome := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [List.all_cons,← ih]
+    change (plus (f x) (total f xs)).isSome = _
+    cases f x <;> cases total f xs <;> rfl
+
+/-- **[G.38]** Removing numerical data preserves every scalar rejection. -/
+private theorem shape_scalar (l : ℝ) (u v : GluonNetLine) :
+    (scalar? l (u.map shapeTerm) (v.map shapeTerm)).isSome = (scalar? l u v).isSome := by
+  rw [scalar_rows,scalar_rows,rows_total,rows_total]
+  have add (a : Option ℂ) : (plus (some 0) a).isSome = a.isSome := by cases a <;> rfl
+  simp only [add,total_some,List.all_map,Function.comp_def,shape_dot]
+
+/-- **[G.38]** Keep slots and the shapes of all vector words. -/
+noncomputable def shapeEnd : End → End
+  | .slot => .slot
+  | .vec u => .vec (u.map shapeTerm)
+
+/-- **[G.38]** Shape also preserves the component valence check. -/
+private theorem shape_weight (l : ℝ) (d : ℂ) (xs : List End) :
+    (weight l d (xs.map shapeEnd)).isSome = (weight l d xs).isSome := by
+  match xs with
+  | [] => rfl
+  | [a] => cases a <;> rfl
+  | [a,b] => cases a <;> cases b <;> first | rfl | exact shape_scalar _ _ _
+  | a :: b :: _ :: _ => cases a <;> cases b <;> rfl
+
+/-- **[G.38]** Keep the coefficient, ties and ports of a piece. -/
+noncomputable def shapePiece (p : Piece n) : Piece n :=
+  { p with ends := p.ends.map fun x => (x.1,shapeEnd x.2) }
+
+/-- **[G.38]** Only zero-weight pieces can discard their numerical data. -/
+noncomputable def trimZero (p : Piece n) : Piece n :=
+  if p.coeff = 0 then shapePiece p else p
+
+/-- **[G.38]** A partial product fails exactly when a component fails. -/
+private theorem product_some (xs : List (Option ℂ)) :
+    (product xs).isSome = xs.all Option.isSome := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [List.all_cons,← ih]
+    change (times x (product xs)).isSome = _
+    cases x <;> cases product xs <;> rfl
+
+/-- **[G.38]** Erasure preserves all port usage. -/
+private theorem shape_ports (p : Piece n) : ports (shapePiece p) = ports p := by
+  simp [ports,shapePiece,List.map_map,Function.comp_def]
+
+/-- **[G.38]** The success flag of a complete resolution depends only
+on the shapes of the endpoint words. -/
+private theorem shape_eval (l : ℝ) (d : ℂ) (hs : List (Fin n)) (vs ls : List (Piece n)) :
+    (evaluation l d hs (vs.map shapePiece) (ls.map shapePiece)).isSome =
+      (evaluation l d hs vs ls).isSome := by
+  have cov (ps : List (Piece n)) : covers hs (ps.map shapePiece) = covers hs ps := by
+    simp only [covers,List.flatMap_map,shape_ports]
+  have eq (xs : List (Fin n × End)) (f : Fin n → Fin n) (r : Fin n) :
+      (((xs.map fun x => (x.1,shapeEnd x.2)).filter fun x => f x.1 == r).map Prod.snd) =
+        ((xs.filter fun x => f x.1 == r).map Prod.snd).map shapeEnd := by
+    simp only [List.filter_map,List.map_map,Function.comp_def]
+  have ends (ps : List (Piece n)) : (ps.map shapePiece).flatMap Piece.ends =
+      (ps.flatMap Piece.ends).map fun x => (x.1,shapeEnd x.2) := by
+    rw [List.flatMap_map,List.map_flatMap]; rfl
+  have ties (ps : List (Piece n)) :
+      (ps.map shapePiece).flatMap Piece.ties = ps.flatMap Piece.ties := by
+    rw [List.flatMap_map]; rfl
+  have mul (a : ℂ) (b : Option ℂ) : (times (some a) b).isSome = b.isSome := by
+    cases b <;> rfl
+  simp only [evaluation,cov,← List.map_append,ends,ties,guard]
+  split
+  · simp only [pure_bind,mul,product_some,List.all_map,Function.comp_def,eq,shape_weight]
+  · rfl
+
+
+/-- **[G.38]** Numerical erasure is idempotent. -/
+private theorem shape_twice (p : Piece n) : shapePiece (trimZero p) = shapePiece p := by
+  have st (t : WordTerm) : shapeTerm (shapeTerm t) = shapeTerm t := by
+    obtain ⟨c,w⟩ := t
+    match w with
+    | [] => rfl
+    | [x] => cases x <;> rfl
+    | x :: _ :: _ => cases x <;> rfl
+  have se (x : End) : shapeEnd (shapeEnd x) = shapeEnd x := by
+    cases x <;> simp [shapeEnd,List.map_map,Function.comp_def,st]
+  unfold trimZero
+  split
+  · simp [shapePiece,List.map_map,Function.comp_def,se]
+  · rfl
+
+/-- **[G.38]** The total prefactor vanishes on any zero-weight piece. -/
+private theorem zero_coeff (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.g.nH))
+    (vs ls : List (Piece Γ.g.nH)) (hz : ((vs ++ ls).map Piece.coeff).prod = 0)
+    (net : GluonNetResult Γ) (h : contract? H d hs vs ls = some net) : net.coeff = 0 := by
+  have he := contract_evaluation H d hs vs ls
+  rw [h,Option.map_some] at he
+  simp only [evaluation,hz,guard] at he
+  split at he
+  · simp only [pure_bind,times] at he
+    generalize product _ = z at he
+    cases z <;> simp_all
+  · contradiction
+
+/-- **[G.38]** A zero-weight alternative may forget its numerical data
+without dropping a failed resolution or changing a successful summand. -/
+theorem contract_trim (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.g.nH))
+    (vs fixed ls : List (Piece Γ.g.nH)) (F : GluonNetResult Γ → ℂ) :
+    (contract? H d hs vs (fixed ++ ls.map trimZero)).map (fun x => x.coeff * F x) =
+      (contract? H d hs vs (fixed ++ ls)).map (fun x => x.coeff * F x) := by
+  by_cases hz : ∃ p ∈ ls, p.coeff = 0
+  · have z : (ls.map Piece.coeff).prod = 0 := by
+      obtain ⟨p,hp,hz⟩ := hz
+      exact List.prod_eq_zero (List.mem_map.mpr ⟨p,hp,hz⟩)
+    have cc : (ls.map trimZero).map Piece.coeff = ls.map Piece.coeff := by
+      rw [List.map_map]
+      apply List.map_congr_left
+      intro p _
+      simp only [Function.comp_apply,trimZero]
+      split <;> rfl
+    have eq (xs : List (Piece Γ.g.nH)) :
+        (contract? H d hs vs xs).isSome =
+          (evaluation H.lsq d hs (vs.map shapePiece) (xs.map shapePiece)).isSome := by
+      rw [shape_eval,← contract_evaluation H d hs vs xs,Option.isSome_map]
+    have success := (eq (fixed ++ ls.map trimZero)).trans (by
+      rw [eq (fixed ++ ls)]
+      simp only [List.map_append,List.map_map,Function.comp_def,shape_twice] :
+      _ = (contract? H d hs vs (fixed ++ ls)).isSome)
+    cases ha : contract? H d hs vs (fixed ++ ls.map trimZero) <;>
+      cases hb : contract? H d hs vs (fixed ++ ls) <;> rw [ha,hb] at success <;> try contradiction
+    · rw [Option.map_some,Option.map_some,
+        zero_coeff _ _ _ _ _ (by simp only [List.map_append,List.prod_append,cc,z,mul_zero]) _ ha,
+        zero_coeff _ _ _ _ _ (by simp only [List.map_append,List.prod_append,z,mul_zero]) _ hb,
+        zero_mul,zero_mul]
+  · have eq : ls.map trimZero = ls := by
+      exact List.map_congr_left (g := id) (fun p hp => ite_eq_right (fun h => hz ⟨p,hp,h⟩))
+        |>.trans (List.map_id _)
+    rw [eq]
 end DISFact.GE.GluonNet

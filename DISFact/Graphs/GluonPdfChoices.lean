@@ -256,4 +256,16 @@ theorem fermions_no_quarks (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
   erw [h]
   simp
 
+
+/-- **[G.38]** Normalize every zero-coefficient propagator alternative
+without changing multiplicities or treating failed choices as zero. -/
+theorem resolutionSum_trim (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.g.nH))
+    (vs ls : List (Piece Γ.g.nH)) (V L : List (List (Piece Γ.g.nH)))
+    (F : GluonNetResult Γ → ℂ) :
+    resolutionSum H d hs vs ls V (L.map (List.map trimZero)) F =
+      resolutionSum H d hs vs ls V L F := by
+  unfold resolutionSum
+  rw [sections_map,collect,collect]
+  simp only [List.product,List.map_flatMap,List.map_map,Function.comp_def,contract_trim]
+
 end DISFact.GE.GluonNet

@@ -782,6 +782,8 @@ import DISFact.Graphs.GluonPdfChoices
 import DISFact.Graphs.GluonPdfChains
 import DISFact.Graphs.GluonPdfDummy
 import DISFact.Graphs.GluonPdfGenerated
+import DISFact.Graphs.GluonPdfFlip
+import DISFact.Graphs.GluonPdfCycles
 import DISFact.Graphs.GluonPdfPre
 import DISFact.Graphs.GluonPdfWilson
 import DISFact.Graphs.GluonPdfSpin
