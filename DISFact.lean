@@ -777,6 +777,8 @@ import DISFact.Assembly.WilsonOneVertexSum
 
 import DISFact.Graphs.GluonPdfOperator
 import DISFact.Graphs.GluonPdfNet
+import DISFact.Graphs.GluonPdfContract
+import DISFact.Graphs.GluonPdfChoices
 import DISFact.Graphs.GluonPdfPre
 import DISFact.Graphs.GluonPdfWilson
 import DISFact.Graphs.GluonPdfSpin

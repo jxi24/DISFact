@@ -1,0 +1,608 @@
+import DISFact.Graphs.GluonPdfNet
+import DISFact.Graphs.RelabelValue
+
+/-! # [G.38] Reordering Lorentz components and their scalar endpoints -/
+
+namespace DISFact.GE.GluonNet
+
+/-- **[G.38]** One weighted Dirac word. -/
+private abbrev WordTerm := Chain.FTerm (Fin 4 → ℂ)
+
+/-- **[G.38]** Contribution of one ordered pair of words to a scalar path. -/
+private noncomputable def dotTerm (l : ℝ) (x y : WordTerm) : Option ℂ :=
+  let s : Option ℂ := match x.2, y.2 with
+    | [.vec p], [.vec q] => some (DiracModel4.g p q)
+    | [.lT], [.lT] => some (l : ℂ)
+    | [.lT], [.vec _] | [.vec _], [.lT] => some 0
+    | _, _ => none
+  s.map fun r => x.1 * y.1 * r
+
+/-- **[G.38]** Symmetry includes malformed words on either side. -/
+private theorem dotTerm_symm (l : ℝ) (x y : WordTerm) : dotTerm l x y = dotTerm l y x := by
+  have symm (a b : Fin 4 → ℂ) : DiracModel4.g a b = DiracModel4.g b a := by
+    simp [DiracModel4.g, mul_comm]
+  unfold dotTerm
+  rw [mul_comm x.1 y.1]
+  split <;> simp <;> split <;> grind
+
+/-- **[G.38]** Addition with failure propagated on both sides. -/
+private noncomputable def plus (x y : Option ℂ) : Option ℂ := do
+  let a ← x
+  let b ← y
+  return a + b
+
+/-- **[G.38]** Sum a list of partial contributions. -/
+private noncomputable def total {α : Type} (f : α → Option ℂ) (xs : List α) : Option ℂ :=
+  xs.foldr (fun x s => plus (f x) s) (some 0)
+
+/-- **[G.38]** A sum of pairwise additions separates, including failure. -/
+private theorem total_plus {α : Type} (f g : α → Option ℂ) (xs : List α) :
+    total (fun x => plus (f x) (g x)) xs = plus (total f xs) (total g xs) := by
+  induction xs with
+  | nil => simp [total, plus]
+  | cons x xs ih =>
+    change plus (plus (f x) (g x)) (total _ xs) =
+      plus (plus (f x) (total f xs)) (plus (g x) (total g xs))
+    rw [ih]
+    cases f x <;> cases g x <;> cases total f xs <;> cases total g xs <;>
+      simp [plus, add_left_comm, add_comm]
+
+/-- **[G.38]** Exchange two finite word sums. -/
+private theorem total_swap (l : ℝ) (u v : GluonNetLine) :
+    total (fun x => total (dotTerm l x) v) u = total (fun y => total (dotTerm l y) u) v := by
+  induction u with
+  | nil =>
+    change some 0 = total (fun _ => some 0) v
+    induction v with
+    | nil => rfl
+    | cons x v ih => change _ = plus (some 0) (total (fun _ => some 0) v); rw [← ih]; simp [plus]
+  | cons x u ih =>
+    change plus (total (dotTerm l x) v) (total (fun a => total (dotTerm l a) v) u) =
+      total (fun y => plus (dotTerm l y x) (total (dotTerm l y) u)) v
+    rw [ih, total_plus]
+    exact congrArg (fun f => plus (total f v) _) (funext (dotTerm_symm l x))
+
+/-- **[G.38]** The inner scalar loop at arbitrary accumulator. -/
+private noncomputable def row (l : ℝ) (x : WordTerm) (v : GluonNetLine) (z : ℂ) : Option ℂ :=
+  forIn v z fun (b,y) r => do
+    let s : ℂ ← match x.2, y with
+      | [.vec p], [.vec q] => some (DiracModel4.g p q)
+      | [.lT], [.lT] => some (l : ℂ)
+      | [.lT], [.vec _] | [.vec _], [.lT] => some 0
+      | _, _ => none
+    return .yield (r + x.1 * b * s)
+
+/-- **[G.38]** Add the contribution of the first word to the accumulator. -/
+private theorem row_cons (l : ℝ) (x y : WordTerm) (v : GluonNetLine) (z : ℂ) :
+    row l x (y :: v) z = (dotTerm l x y).bind fun s => row l x v (z + s) := by
+  obtain ⟨b,y⟩ := y
+  simp only [row, List.forIn_cons, dotTerm]
+  split <;> rfl
+
+/-- **[G.38]** The outer scalar loop. -/
+private noncomputable def rows (l : ℝ) (u v : GluonNetLine) (z : ℂ) : Option ℂ :=
+  forIn u z fun x r => (row l x v r).bind fun a => some (.yield a)
+
+/-- **[G.38]** The accumulator implementation agrees with the two loops. -/
+private theorem scalar_rows (l : ℝ) (u v : GluonNetLine) :
+    scalar? l u v = rows l u v 0 := by
+  unfold scalar? rows
+  simp only [bind_pure]
+  congr 1
+
+/-- **[G.38]** Splitting a scalar sum at the head word commutes with adding
+the initial accumulator, including the two possible sources of failure. -/
+private theorem total_step (z : ℂ) (x y : Option ℂ) :
+    (x.bind fun a => plus (some (z + a)) y) = plus (some z) (plus x y) := by
+  cases x <;> cases y <;> simp [plus, add_assoc]
+
+/-- **[G.38]** Scalar products against one word sum over the opposite end. -/
+private theorem row_total (l : ℝ) (x : WordTerm) (v : GluonNetLine) (z : ℂ) :
+    row l x v z = plus (some z) (total (dotTerm l x) v) := by
+  induction v generalizing z with
+  | nil => simp [row, total, plus]
+  | cons y v ih =>
+    rw [row_cons]
+    simp only [ih]
+    exact total_step _ _ _
+
+/-- **[G.38]** Both loops accumulate the finite double sum of the contributions. -/
+private theorem rows_total (l : ℝ) (u v : GluonNetLine) (z : ℂ) :
+    rows l u v z = plus (some z) (total (fun x => total (dotTerm l x) v) u) := by
+  induction u generalizing z with
+  | nil => simp [rows, total, plus]
+  | cons x u ih =>
+    have step : rows l (x :: u) v z = (row l x v z).bind (rows l u v) := by
+      simp only [rows, List.forIn_cons]
+      cases row l x v z <;> rfl
+    rw [step, row_total]
+    change _ = plus (some z) (plus (total (dotTerm l x) v)
+      (total (fun y => total (dotTerm l y) v) u))
+    rw [← total_step]
+    cases total (dotTerm l x) v with
+    | none => rfl
+    | some a => exact ih (z + a)
+
+/-- **[G.38]** Reversing a scalar path preserves the actual optional result
+of the nested loops, even with regulated or unsupported words. -/
+theorem scalar_symm (l : ℝ) (u v : GluonNetLine) : scalar? l u v = scalar? l v u := by
+  rw [scalar_rows, scalar_rows, rows_total, rows_total, total_swap l u v]
+
+variable {nf : ℕ} {Γ : CutGraph nf}
+
+/-- **[G.38]** Scalar contribution of a component. Slot replacements
+leave the coefficient alone. A cycle contributes the continued dimension. -/
+noncomputable def weight (l : ℝ) (d : ℂ) : List End → Option ℂ
+  | [] => some d
+  | [.vec u,.vec v] => scalar? l u v
+  | [_,_] => some 1
+  | _ => none
+
+/-- **[G.38]** Components do not depend on the enumeration of their ends. -/
+theorem weight_perm (l : ℝ) (d : ℂ) {xs ys : List End} (p : xs.Perm ys) :
+    weight l d xs = weight l d ys := by
+  have len := p.length_eq
+  match xs with
+  | [] => rw [← List.Perm.eq_nil p.symm]
+  | [a] =>
+    obtain ⟨b,rfl⟩ := List.length_eq_one_iff.mp len.symm
+    cases a <;> cases b <;> rfl
+  | [a,b] =>
+    rcases List.perm_pair.mp p.symm with rfl|rfl
+    · rfl
+    · cases a <;> cases b <;> first | rfl | exact scalar_symm _ _ _
+  | x :: y :: _ :: _ =>
+    match ys with
+    | [] | [_] | [_,_] => simp at len
+    | a :: b :: _ :: _ => cases x <;> cases y <;> cases a <;> cases b <;> rfl
+
+/-- **[G.38]** Multiply optional coefficients and propagate undefined contractions. -/
+private noncomputable def times (x y : Option ℂ) : Option ℂ := do
+  let a ← x
+  let b ← y
+  return a * b
+
+/-- **[G.38]** Project one step of the network algorithm onto its coefficient. -/
+private theorem consume_weight (l : ℝ) (d : ℂ) (r : Fin Γ.g.nH) (out : GluonNetResult Γ)
+    (es : List (Fin Γ.g.nH × End)) :
+    (consume? l d r out es).map GluonNetResult.coeff =
+      times (some out.coeff) (weight l d (es.map Prod.snd)) := by
+  match es with
+  | [] => rfl
+  | [(_,a)] => cases a <;> rfl
+  | (_,a) :: (_,b) :: _ :: _ => cases a <;> cases b <;> rfl
+  | [(_,a),(_,b)] =>
+    cases a <;> cases b <;> simp [consume?, weight, times]
+
+/-- **[G.38]** Scalar accumulation in a list of components. -/
+private noncomputable def product (xs : List (Option ℂ)) : Option ℂ :=
+  xs.foldr times (some 1)
+
+/-- **[G.38]** The component accumulator is insensitive to traversal order. -/
+private theorem product_perm {xs ys : List (Option ℂ)} (p : xs.Perm ys) :
+    product xs = product ys := by
+  induction p with
+  | nil => rfl
+  | cons a _ ih => exact congrArg (times a) ih
+  | swap a b xs =>
+    change times b (times a (product xs)) = times a (times b (product xs))
+    cases a <;> cases b <;> cases product xs <;> simp [times, mul_left_comm]
+  | trans _ _ h k => exact h.trans k
+
+/-- **[G.38]** Scalar part of all the components, retaining every failure. -/
+private theorem fold_weight (l : ℝ) (d : ℂ) (out : GluonNetResult Γ)
+    (es : Fin Γ.g.nH → List (Fin Γ.g.nH × End)) (rs : List (Fin Γ.g.nH)) :
+    (rs.foldlM (fun acc r => consume? l d r acc (es r)) out).map GluonNetResult.coeff =
+      times (some out.coeff) (product (rs.map fun r => weight l d ((es r).map Prod.snd))) := by
+  induction rs generalizing out with
+  | nil => simp [product, times]
+  | cons r rs ih =>
+    let z := product (rs.map fun i => weight l d ((es i).map Prod.snd))
+    have step := consume_weight l d r out (es r)
+    rw [List.foldlM_cons]
+    change _ = times _ (times (weight l d ((es r).map Prod.snd)) z)
+    have assoc (a b c : Option ℂ) : times a (times b c) = times (times a b) c := by
+      cases a <;> cases b <;> cases c <;> simp [times, mul_assoc]
+    rw [assoc, ← step]
+    cases consume? l d r out (es r) with
+    | none => rfl
+    | some next => exact ih next
+
+variable {n : ℕ}
+
+/-- **[G.38]** The algorithm visits a component once. -/
+private theorem distinct_reps (xs : List (Fin n)) : xs.eraseDups.Nodup := by
+  match xs with
+  | [] => simp
+  | a :: xs =>
+    rw [List.eraseDups_cons, List.nodup_cons]
+    refine ⟨by simp [List.mem_eraseDups], distinct_reps _⟩
+termination_by xs.length
+decreasing_by exact Nat.lt_succ_of_le (List.length_filter_le _ _)
+
+/-- **[G.38]** Match the representative lists even if merging in another
+order chose different names for every component. -/
+private theorem reps_perm (f g : Fin n → Fin n) (e : Equiv.Perm (Fin n))
+    (hf : ∀ i, f (f i) = f i)
+    (eq : ∀ i j, g (e i) = g (e j) ↔ f i = f j)
+    (xs ys : List (Fin n)) (p : ys.Perm (xs.map e)) :
+    (ys.map g).eraseDups.Perm ((xs.map f).eraseDups.map fun i => g (e i)) := by
+  have fix (i) (hi : i ∈ (xs.map f).eraseDups) : f i = i := by
+    obtain ⟨j,_,rfl⟩ := List.mem_map.mp (List.mem_eraseDups.mp hi)
+    exact hf j
+  apply (List.perm_ext_iff_of_nodup (distinct_reps _)
+    ((distinct_reps _).map_on ?_)).mpr
+  · intro r
+    rw [List.mem_eraseDups, (p.map g).mem_iff]
+    constructor
+    · intro h
+      obtain ⟨i,hi,rfl⟩ := List.mem_map.mp h
+      obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hi
+      exact List.mem_map.mpr ⟨f j,List.mem_eraseDups.mpr (List.mem_map.mpr ⟨j,hj,rfl⟩),
+        (eq _ _).mpr (hf j)⟩
+    · intro h
+      obtain ⟨i,hi,rfl⟩ := List.mem_map.mp h
+      obtain ⟨j,hj,rfl⟩ := List.mem_map.mp (List.mem_eraseDups.mp hi)
+      exact List.mem_map.mpr ⟨e j,List.mem_map.mpr ⟨j,hj,rfl⟩,(eq _ _).mpr (hf j).symm⟩
+  · intro i hi j hj h
+    exact (fix i hi).symm.trans (((eq i j).mp h).trans (fix j hj))
+
+/-- **[G.38]** All ends of a component travel together, even when both
+the component representative and the endpoint enumeration change. -/
+private theorem ends_perm (f g : Fin n → Fin n) (e : Equiv.Perm (Fin n))
+    (eq : ∀ i j, g (e i) = g (e j) ↔ f i = f j)
+    (xs ys : List (Fin n × End)) (p : ys.Perm (xs.map fun x => (e x.1,x.2))) (i : Fin n) :
+    ((ys.filter fun y => g y.1 == g (e i)).map Prod.snd).Perm
+      ((xs.filter fun x => f x.1 == f i).map Prod.snd) := by
+  refine ((p.filter _).map _).trans ?_
+  rw [List.filter_map, List.map_map]
+  have pred : (fun y : Fin n × End => g y.1 == g (e i)) ∘
+      (fun x : Fin n × End => (e x.1,x.2)) = fun x => f x.1 == f i := by
+    funext x
+    exact Bool.eq_iff_iff.mpr (by simp [eq])
+  rw [pred]
+  exact List.Perm.refl _
+
+/-- **[G.38]** Transport the two kinds of ports together with their local scalar. -/
+def Piece.rename (e : Equiv.Perm (Fin n)) (p : Piece n) : Piece n :=
+  ⟨p.coeff, p.ties.map fun x => (e x.1,e x.2), p.ends.map fun x => (e x.1,x.2)⟩
+
+/-- **[G.38]** Relabelling preserves incidence with multiplicity. -/
+private theorem ports_rename (e : Equiv.Perm (Fin n)) (p : Piece n) :
+    ports (p.rename e) = (ports p).map e := by
+  simp only [ports, Piece.rename, List.map_append, List.map_flatMap, List.flatMap_map,
+    List.map_map, Function.comp_def, List.map_cons, List.map_nil]
+
+/-- **[G.38]** Record both directions of each metric. -/
+def links (ps : List (Piece n)) : List (Fin n × Fin n) :=
+  (ps.flatMap Piece.ties).flatMap fun x => [x,x.swap]
+
+/-- **[G.38]** Local data preserved by a relabelling. Metric orientations,
+piece order and endpoint order may change independently. -/
+structure Wiring (e : Equiv.Perm (Fin n)) (ps qs : List (Piece n)) : Prop where
+  /-- **[G.38]** The two sides carry the same local weight. -/
+  coeff : (qs.map Piece.coeff).prod = (ps.map Piece.coeff).prod
+  /-- **[G.38]** Port usage includes multiplicities. -/
+  usage : (qs.flatMap ports).Perm ((ps.flatMap ports).map e)
+  /-- **[G.38]** Metric orientations are immaterial. -/
+  ties : (links qs).Perm ((links ps).map fun x => (e x.1,e x.2))
+  /-- **[G.38]** Each endpoint keeps its vector or slot marker. -/
+  ends : (qs.flatMap Piece.ends).Perm ((ps.flatMap Piece.ends).map fun x => (e x.1,x.2))
+
+/-- **[G.38]** Reordering renamed pieces preserves all local data. -/
+theorem Wiring.of_perm (e : Equiv.Perm (Fin n)) {ps qs : List (Piece n)}
+    (p : qs.Perm (ps.map (Piece.rename e))) : Wiring e ps qs := by
+  constructor
+  · rw [(p.map Piece.coeff).prod_eq, List.map_map]; rfl
+  · refine (p.flatMap_right ports).trans ?_
+    simp only [List.flatMap_map, List.map_flatMap, ports_rename]
+    exact List.Perm.refl _
+  · have h : (qs.flatMap Piece.ties).Perm
+        ((ps.flatMap Piece.ties).map fun x => (e x.1,e x.2)) := by
+      refine (p.flatMap_right Piece.ties).trans ?_
+      rw [List.flatMap_map, List.map_flatMap]
+      exact List.Perm.refl _
+    unfold links
+    refine (h.flatMap_right _).trans ?_
+    rw [List.flatMap_map, List.map_flatMap]
+    exact List.Perm.refl _
+  · refine (p.flatMap_right Piece.ends).trans ?_
+    rw [List.flatMap_map, List.map_flatMap]
+    exact List.Perm.refl _
+
+/-- **[G.38]** Join independently transported vertex and line pieces. -/
+theorem Wiring.append {e : Equiv.Perm (Fin n)} {vs ls vs' ls' : List (Piece n)}
+    (v : Wiring e vs vs') (p : Wiring e ls ls') : Wiring e (vs ++ ls) (vs' ++ ls') := by
+  constructor
+  · simp only [List.map_append, List.prod_append, v.coeff, p.coeff]
+  · simpa only [List.flatMap_append, List.map_append] using v.usage.append p.usage
+  · simpa only [links, List.flatMap_append, List.map_append] using v.ties.append p.ties
+  · simpa only [List.flatMap_append, List.map_append] using v.ends.append p.ends
+
+/-- **[G.38]** Either orientation of a metric joins its two ports. -/
+private theorem link_eq (ps : List (Piece n)) (x : Fin n × Fin n) (hx : x ∈ links ps) :
+    components (ps.flatMap Piece.ties) x.1 = components (ps.flatMap Piece.ties) x.2 := by
+  obtain ⟨y,hy,h⟩ := List.mem_flatMap.mp hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with rfl|rfl
+  · exact components_tie _ hy
+  · exact (components_tie _ hy).symm
+
+/-- **[G.38]** The same component partition, allowing for reversed links. -/
+theorem Wiring.partition {e : Equiv.Perm (Fin n)} {ps qs : List (Piece n)}
+    (p : Wiring e ps qs) (i j : Fin n) :
+    components (qs.flatMap Piece.ties) (e i) = components (qs.flatMap Piece.ties) (e j) ↔
+    components (ps.flatMap Piece.ties) i = components (ps.flatMap Piece.ties) j := by
+  refine components_relabel _ _ e ?_ ?_ i j
+  · intro x hx
+    exact link_eq qs (e x.1,e x.2) (p.ties.mem_iff.mpr (List.mem_map.mpr
+      ⟨x,List.mem_flatMap.mpr ⟨x,hx,by simp⟩,rfl⟩))
+  · intro x hx
+    have h : x ∈ links qs := List.mem_flatMap.mpr ⟨x,hx,by simp⟩
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp (p.ties.mem_iff.mp h)
+    simpa only [Equiv.symm_apply_apply] using link_eq ps y hy
+
+/-- **[G.38]** Vertex or line coverage is independent of both enumeration orders. -/
+theorem covers_rename (e : Equiv.Perm (Fin n)) {xs ys : List (Fin n)}
+    {ps qs : List (Piece n)} (h : ys.Perm (xs.map e)) (p : Wiring e ps qs) :
+    covers ys qs = covers xs ps := by
+  have hp := p.usage
+  unfold covers
+  simp only [hp.length_eq, h.length_eq, List.length_map, h.all_eq, List.all_map,
+    Function.comp_def, hp.count_eq, List.count_map_of_injective _ _ e.injective]
+
+/-- **[G.38]** Component merging fixes each final representative. -/
+private theorem fixed_rep (ts : List (Fin n × Fin n)) (i : Fin n) :
+    components ts (components ts i) = components ts i :=
+  components_factor ts (components ts) (fun _ hx => components_tie ts hx) i
+
+/-- **[G.38]** The scalar projection of a resolved network, including both
+incidence checks. -/
+private noncomputable def evaluation (l : ℝ) (d : ℂ) (hs : List (Fin n))
+    (vs ls : List (Piece n)) : Option ℂ := do
+  guard (hs.eraseDups.length == hs.length && covers hs vs && covers hs ls)
+  let ps := vs ++ ls
+  let f := components (ps.flatMap Piece.ties)
+  let es := ps.flatMap Piece.ends
+  times (some (ps.map Piece.coeff).prod) (product ((hs.map f).eraseDups.map fun r =>
+    weight l d ((es.filter fun x => f x.1 == r).map Prod.snd)))
+
+/-- **[G.38]** The scalar projection of the program includes all cycles,
+scalar paths, and failure checks, including for components with quark slots. -/
+private theorem contract_evaluation (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.g.nH))
+    (vs ls : List (Piece Γ.g.nH)) :
+    (contract? H d hs vs ls).map GluonNetResult.coeff = evaluation H.lsq d hs vs ls := by
+  simp only [contract?, evaluation, guard]
+  split
+  · simp only [pure_bind]
+    exact fold_weight _ _ _ (fun r => (vs ++ ls).flatMap Piece.ends |>.filter
+      fun x => components ((vs ++ ls).flatMap Piece.ties) x.1 == r) _
+  · rfl
+
+/-- **[G.38]** The scalar result survives simultaneous changes of the
+port numbering and of both enumerations. -/
+private theorem evaluation_relabel (l : ℝ) (d : ℂ) (e : Equiv.Perm (Fin n))
+    {xs ys : List (Fin n)} {vs ls vs' ls' : List (Piece n)}
+    (h : ys.Perm (xs.map e)) (v : Wiring e vs vs')
+    (p : Wiring e ls ls') :
+    evaluation l d ys vs' ls' = evaluation l d xs vs ls := by
+  let ps := vs ++ ls
+  let qs := vs' ++ ls'
+  have perm := v.append p
+  let f := components (ps.flatMap Piece.ties)
+  let g := components (qs.flatMap Piece.ties)
+  have eq := perm.partition
+  have ends := perm.ends
+  have coeff := perm.coeff
+  have dedup : ys.eraseDups.length = xs.eraseDups.length := by
+    have z := (reps_perm id id e (fun _ => rfl) (fun _ _ => e.injective.eq_iff) xs ys h).length_eq
+    simpa using z
+  have len : ys.length = xs.length := h.length_eq.trans (List.length_map ..)
+  unfold evaluation
+  rw [dedup, len, covers_rename e h v, covers_rename e h p]
+  simp only [guard]
+  split
+  · simp only [pure_bind]
+    refine congrArg₂ times (congrArg some coeff) (product_perm ?_)
+    refine ((reps_perm f g e (fixed_rep _) eq xs ys h).map _).trans ?_
+    rw [List.map_map]
+    refine List.Perm.of_eq (List.map_congr_left fun i hi => ?_)
+    apply weight_perm
+    refine (ends_perm f g e eq _ _ ends i).trans ?_
+    obtain ⟨j,_,rfl⟩ := List.mem_map.mp (List.mem_eraseDups.mp hi)
+    dsimp only [f]
+    rw [fixed_rep]
+  · rfl
+
+/-- **[G.38]** Read a slot before choosing a numerical label. A slot
+paired with a slot is represented by the marker `.slot`. -/
+private def source (i : Fin n) : List (Fin n × End) → Option End
+  | [(h,.slot),(k,.slot)] => if i = h ∨ i = k then some .slot else none
+  | [(h,.slot),(_,.vec u)] | [(_,.vec u),(h,.slot)] =>
+    if i = h then some (.vec u) else none
+  | _ => none
+
+/-- **[G.38]** Labelling a shared metric index uses the representative
+of the component. External vectors are untouched. -/
+noncomputable def assignSlot (r : Fin n) (old : Option GluonNetLine) :
+    Option End → Option GluonNetLine
+  | none => old
+  | some .slot => some [(1, [.idx r.val])]
+  | some (.vec u) => some u
+
+/-- **[G.38]** The algorithm only writes the slots present in this component. -/
+private theorem consume_slot (l : ℝ) (d : ℂ) (r i : Fin Γ.g.nH)
+    (es : List (Fin Γ.g.nH × End)) (out next : GluonNetResult Γ)
+    (ok : consume? l d r out es = some next) :
+    next.slot i = assignSlot r (out.slot i) (source i es) := by
+  match es with
+  | [] => simp [consume?] at ok; subst next; rfl
+  | [(_,a)] => cases a <;> cases ok
+  | (_,a) :: (_,b) :: _ :: _ => cases a <;> cases b <;> cases ok
+  | [(h,a),(k,b)] =>
+    cases a <;> cases b
+    · rename_i u v
+      cases he : scalar? l u v <;> simp [consume?, he] at ok
+      subst next
+      rfl
+    · simp [consume?] at ok
+      subst next
+      by_cases ki : i = k <;> simp [source, assignSlot, ki]
+    · simp [consume?] at ok
+      subst next
+      by_cases hi : i = h <;> simp [source, assignSlot, hi]
+    · simp [consume?] at ok
+      subst next
+      by_cases hi : i = h <;> by_cases ki : i = k <;>
+        simp [source, assignSlot, Function.update_apply, hi, ki]
+
+/-- **[G.38]** An unrelated component cannot write a slot. -/
+private theorem source_other (f : Fin n → Fin n) (es : List (Fin n × End))
+    (r i : Fin n) (hne : f i ≠ r) :
+    source i (es.filter fun x => f x.1 == r) = none := by
+  have no : ∀ x ∈ (es.filter fun x => f x.1 == r), i ≠ x.1 := by
+    intro x hx he
+    exact hne (he ▸ (beq_iff_eq.mp (List.mem_filter.mp hx).2))
+  generalize es.filter (fun x => f x.1 == r) = ys at *
+  match ys with
+  | [] => rfl
+  | [(_,a)] => cases a <;> rfl
+  | (_,a) :: (_,b) :: _ :: _ => cases a <;> cases b <;> rfl
+  | [(h,a),(k,b)] =>
+    have hi := no (h,a) (by simp)
+    have ki := no (k,b) (by simp)
+    cases a <;> cases b <;> simp_all [source]
+
+/-- **[G.38]** Reading one output slot needs only its own component. -/
+private theorem fold_slot (l : ℝ) (d : ℂ) (f : Fin Γ.g.nH → Fin Γ.g.nH)
+    (es : List (Fin Γ.g.nH × End)) (i : Fin Γ.g.nH) (rs : List (Fin Γ.g.nH))
+    (out next : GluonNetResult Γ)
+    (ok : rs.foldlM (fun acc r => consume? l d r acc (es.filter fun x => f x.1 == r))
+      out = some next) :
+    next.slot i = if f i ∈ rs then
+      assignSlot (f i) (out.slot i) (source i (es.filter fun x => f x.1 == f i))
+      else out.slot i := by
+  induction rs generalizing out with
+  | nil =>
+    change some out = some next at ok
+    cases ok; simp
+  | cons r rs ih =>
+    rw [List.foldlM_cons] at ok
+    cases hs : consume? l d r out (es.filter fun x => f x.1 == r) with
+    | none => rw [hs] at ok; cases ok
+    | some mid =>
+      rw [hs] at ok
+      rw [ih mid ok, consume_slot _ _ _ _ _ _ _ hs]
+      by_cases he : f i = r
+      · subst r
+        cases source i (es.filter fun x => f x.1 == f i) with
+        | none => simp [assignSlot]
+        | some a => cases a <;> simp [assignSlot]
+      · rw [source_other _ _ _ _ he]
+        simp [assignSlot, he]
+
+/-- **[G.38]** The opposite end of a slot does not depend on which end
+appears first. -/
+private theorem source_perm (i : Fin n) {xs ys : List (Fin n × End)} (p : xs.Perm ys) :
+    source i xs = source i ys := by
+  have len := p.length_eq
+  match xs with
+  | [] => rw [← List.Perm.eq_nil p.symm]
+  | [a] => rw [List.perm_singleton.mp p.symm]
+  | [(h,a),(k,b)] =>
+    rcases List.perm_pair.mp p.symm with rfl|rfl
+    · rfl
+    · cases a <;> cases b <;> simp [source, or_comm]
+  | (_,a) :: (_,b) :: _ :: _ =>
+    match ys with
+    | [] | [_] | [_,_] => simp at len
+    | (_,x) :: (_,y) :: _ :: _ =>
+      cases a <;> cases b <;> cases x <;> cases y <;> rfl
+
+/-- **[G.38]** Relabelling both endpoints does not change the slot source. -/
+private theorem source_map (e : Equiv.Perm (Fin n)) (i : Fin n) (xs : List (Fin n × End)) :
+    source (e i) (xs.map fun x => (e x.1,x.2)) = source i xs := by
+  match xs with
+  | [] => rfl
+  | [(_,a)] => cases a <;> rfl
+  | [(_,a),(_,b)] => cases a <;> cases b <;> simp [source]
+  | (_,a) :: (_,b) :: _ :: _ => cases a <;> cases b <;> rfl
+
+/-- **[G.38]** Recover a replacement from the resolved network before
+choosing the integer name of a shared Dirac index. -/
+private def replacement (hs : List (Fin n)) (ps : List (Piece n)) (i : Fin n) : Option End :=
+  let f := components (ps.flatMap Piece.ties)
+  if f i ∈ hs.map f then source i ((ps.flatMap Piece.ends).filter fun x => f x.1 == f i)
+  else none
+
+/-- **[G.38]** The slot written by the program agrees with its component. -/
+private theorem contract_slot (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.g.nH))
+    (vs ls : List (Piece Γ.g.nH)) (net : GluonNetResult Γ)
+    (ok : contract? H d hs vs ls = some net) (i : Fin Γ.g.nH) :
+    net.slot i = assignSlot (components ((vs ++ ls).flatMap Piece.ties) i) none
+      (replacement hs (vs ++ ls) i) := by
+  simp only [contract?, guard] at ok
+  split at ok
+  · simp only [pure_bind] at ok
+    rw [fold_slot H.lsq d (components ((vs ++ ls).flatMap Piece.ties))
+      ((vs ++ ls).flatMap Piece.ends) i _ _ net ok]
+    simp only [List.mem_eraseDups, replacement]
+    split <;> rfl
+  · cases ok
+
+/-- **[G.38]** Transport the slot source, with the numerical name of a
+shared dummy index supplied separately by the new component map. -/
+private theorem replacement_relabel (e : Equiv.Perm (Fin n)) {xs ys : List (Fin n)}
+    {ps qs : List (Piece n)} (h : ys.Perm (xs.map e)) (p : Wiring e ps qs)
+    (i : Fin n) : replacement ys qs (e i) = replacement xs ps i := by
+  let f := components (ps.flatMap Piece.ties)
+  let g := components (qs.flatMap Piece.ties)
+  have eq (a b : Fin n) : g (e a) = g (e b) ↔ f a = f b := p.partition a b
+  have ends := p.ends
+  have mem : g (e i) ∈ ys.map g ↔ f i ∈ xs.map f := by
+    rw [(h.map g).mem_iff, List.map_map]
+    simp only [List.mem_map, Function.comp_apply, eq]
+  unfold replacement
+  refine if_congr mem ?_ rfl
+  rw [source_perm (e i) (ends.filter _), List.filter_map]
+  have pred : (fun y : Fin n × End => g y.1 == g (e i)) ∘
+      (fun x : Fin n × End => (e x.1,x.2)) = fun x => f x.1 == f i := by
+    funext x
+    exact Bool.eq_iff_iff.mpr (by simp [eq])
+  rw [pred, source_map]
+
+/-- **[G.38]** A resolution transports its coefficient and all its Dirac
+slots. Two slots share a dummy index after transport exactly when they
+shared it before. The index itself may have a different integer name. -/
+def Transport {Δ : CutGraph nf} (e : Fin Γ.g.nH ≃ Fin Δ.g.nH)
+    (a : GluonNetResult Γ) (b : GluonNetResult Δ) : Prop :=
+  a.coeff = b.coeff ∧ ∃ (f : Fin Γ.g.nH → Fin Γ.g.nH) (g : Fin Δ.g.nH → Fin Δ.g.nH),
+    (∀ i j, g (e i) = g (e j) ↔ f i = f j) ∧
+    ∀ i, ∃ s, a.slot i = assignSlot (f i) none s ∧ b.slot (e i) = assignSlot (g (e i)) none s
+
+/-- **[G.38]** Full contraction of one resolution under arbitrary vertex
+and half-edge permutations, including rejected inputs. -/
+theorem contract_relabel (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fin Γ.g.nH))
+    (H : HardSplit Γ) (H' : HardSplit (Γ.relabel v e)) (hl : H'.lsq = H.lsq) (d : ℂ)
+    {xs ys : List (Fin Γ.g.nH)} {vs ls vs' ls' : List (Piece Γ.g.nH)}
+    (h : ys.Perm (xs.map e)) (a : Wiring e vs vs') (b : Wiring e ls ls') :
+    Option.Rel (Transport (Γ := Γ) (Δ := Γ.relabel v e) e)
+      (contract? H d xs vs ls) (contract? H' d ys vs' ls') := by
+  have coeff := contract_evaluation H' d ys vs' ls'
+  rw [hl] at coeff
+  have c := coeff.trans ((evaluation_relabel _ _ e h a b).trans
+    (contract_evaluation H d xs vs ls).symm)
+  cases ha : contract? H d xs vs ls <;> cases hb : contract? H' d ys vs' ls' <;>
+    rw [ha,hb] at c
+  · constructor
+  · cases c
+  · cases c
+  · apply Option.rel_some_some.mpr
+    refine ⟨(Option.some.inj c).symm,components ((vs ++ ls).flatMap Piece.ties),
+      components ((vs' ++ ls').flatMap Piece.ties),(a.append b).partition,?_⟩
+    intro i
+    refine ⟨_,contract_slot _ _ _ _ _ _ ha i,?_⟩
+    erw [contract_slot H' d ys vs' ls' _ hb, replacement_relabel e h (a.append b)]
+    rfl
+
+end DISFact.GE.GluonNet
