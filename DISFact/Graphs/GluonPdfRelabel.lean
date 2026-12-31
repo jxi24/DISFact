@@ -1,3 +1,6 @@
+import DISFact.Graphs.GluonPdfLookups
+import DISFact.Graphs.GluonPdfMixed
+import DISFact.Graphs.GluonPdfColour
 import DISFact.Graphs.GluonPdfFlip
 import DISFact.Graphs.GluonPdfWilson
 import DISFact.Assembly.CtHandbagRelabelRouting
@@ -167,5 +170,72 @@ theorem gluonPdfSum_nonCubic (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
   have hC := gluonColorD_relabel_of_no_ggg v e pdf.wf σ l r hl hright no3
   have hT := targetFactor_unrelabel_two (σV := v) (σH := e) k S σ J.loops w hp hleft hfar
   erw [← hL,hC,hT]
+
+/-- **[G.38]** The bare assignment sum transports for every supported
+order-two gluon PDF graph with a covariant target factor. The
+coupling bound and Q-TLEG exclude the mixed vertex case. -/
+theorem gluonPdfSum_pdf (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
+    (power : Γ.g.gPower ≤ 2)
+    (k : Kin nf) (kg : k.gaugeParam = 1) (S : MomentumRouting (Γ.relabel v e))
+    (J : HardSplit (Γ.relabel v e)) (η : ℝ) (d : ℂ)
+    (K : ℝ) (l r : Fin Γ.g.nH)
+    (hl : Γ.g.kind (Γ.g.vtx l) = .pdfOp .gluon)
+    (hright : Γ.g.kind (Γ.g.vtx r) = .pdfOp .gluon)
+    (w : Fin Γ.g.nV)
+    (target : ∀ σ : Assign Γ, gluonPdfIndex σ →
+      targetFactor (Term.base k S) (fun i => σ (e.symm i) : Assign (Γ.relabel v e)) J.loops (v w) =
+        targetFactor (Term.base k S.unrelabel) σ J.loops w)
+    (ok : (J.extra || (List.finRange (Γ.relabel v e).g.loops).all fun i => J.dir i == 0) = true) :
+    (gluonPdfSum (Γ.relabel v e) fun τ =>
+      (lorentzNetD (Term.base k S) J η d τ K (e l) (e r)).map fun L =>
+        gluonColorD τ (e l) (e r) * targetFactor (Term.base k S) τ J.loops (v w) * L) =
+    (gluonPdfSum Γ fun σ =>
+      (lorentzNetD (Term.base k S.unrelabel) ⟨J.dir,J.loops,J.lsq,J.extra⟩ η d σ K l r).map fun L =>
+        gluonColorD σ l r * targetFactor (Term.base k S.unrelabel) σ J.loops w * L) := by
+  apply gluonPdfSum_relabel v e
+  intro σ hs
+  have hT := target σ hs
+  by_cases no3 : ∀ x, Γ.g.kind x ≠ .ggg
+  · have hL := GluonNet.lorentz_pdf_relabel v e pdf hk power no3 k kg S J η d σ K l r ok
+    have hC := gluonColorD_relabel_of_no_ggg v e pdf.wf σ l r hl hright no3
+    erw [← hL,hC,hT]
+  obtain ⟨y,hy⟩ := not_forall.mp no3
+  replace hy := not_not.mp hy
+  have nqq := GluonCycles.no_mixed pdf hk power hy
+  have nq := GluonCycles.no_quarks pdf hk nqq
+  have hL := GluonNet.cubic_lorentz_relabel v e pdf.wf nqq nq k kg S J η d σ K l r ok
+  exact coloured_assignment v e pdf.wf σ l r hl hright (gluonPdfLinesMatch_relabel v e σ) hT hL
+
+/-- **[G.38]** All graph-dependent factors of the bare pre-integrand
+transport for arbitrary target arity. The target must respect the
+induced ordering of its own slots on admissible assignments. -/
+theorem gluonOpPre_relabel_of_target (pdf : Γ.IsPDF .gluon)
+    (k : Kin nf) (S : MomentumRouting (Γ.relabel v e))
+    (J : HardSplit (Γ.relabel v e)) (η : ℝ) (d : ℂ)
+    (w : Fin Γ.g.nV) (hw : Γ.g.kind w = .target)
+    (target : ∀ σ : Assign Γ, gluonPdfIndex σ →
+      targetFactor (Term.base k S) (fun i => σ (e.symm i) : Assign (Γ.relabel v e)) J.loops (v w) =
+        targetFactor (Term.base k S.unrelabel) σ J.loops w) :
+    gluonOpPre (Term.base k S) J η d =
+      gluonOpPre (Term.base k S.unrelabel) ⟨J.dir,J.loops,J.lsq,J.extra⟩ η d := by
+  apply gluonPre_of_sum v e pdf k S J η d w hw
+  intro hk power kg K l r hl hr ok
+  exact gluonPdfSum_pdf v e pdf hk power k kg S J η d K l r hl hr w target ok
+
+/-- **[G.38]** Arbitrary relabelling of the staged bare gluon PDF
+pre-integrand for two target legs on opposite sides of the cut. This
+includes unsupported inputs, which return none in both labellings. -/
+theorem gluonOpPre_relabel (pdf : Γ.IsPDF .gluon)
+    (k : Kin nf) (S : MomentumRouting (Γ.relabel v e))
+    (J : HardSplit (Γ.relabel v e)) (η : ℝ) (d : ℂ)
+    (w : Fin Γ.g.nV) (hw : Γ.g.kind w = .target)
+    {a c : Fin Γ.g.nH} (hp : (hList Γ w).Perm [a,c])
+    (hleft : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true)
+    (hfar : Γ.side (Γ.g.vtx (Γ.g.pair c)) = false) :
+    gluonOpPre (Term.base k S) J η d =
+      gluonOpPre (Term.base k S.unrelabel) ⟨J.dir,J.loops,J.lsq,J.extra⟩ η d := by
+  apply gluonOpPre_relabel_of_target v e pdf k S J η d w hw
+  intro σ _
+  exact targetFactor_unrelabel_two (σV := v) (σH := e) k S σ J.loops w hp hleft hfar
 
 end DISFact.GE

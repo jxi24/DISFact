@@ -7,7 +7,7 @@ namespace DISFact.GE.GluonCycles
 variable {nf : ℕ} {Γ : CutGraph nf}
 
 /-- **[G.38]** The specified pair consumes all powers of the coupling. -/
-private theorem exhaust (power : Γ.g.gPower ≤ 2)
+theorem exhaust (power : Γ.g.gPower ≤ 2)
     {x y : Fin Γ.g.nV} (ne : x ≠ y) (hx : (Γ.g.kind x).gPower = 1)
     (hy : (Γ.g.kind y).gPower = 1) (z : Fin Γ.g.nV) (hz : (Γ.g.kind z).gPower ≠ 0) :
     z = x ∨ z = y := by
@@ -18,7 +18,7 @@ private theorem exhaust (power : Γ.g.gPower ≤ 2)
   omega
 
 /-- **[G.38]** A unique field occurrence determines its half-edge. -/
-private theorem unique {x : Fin Γ.g.nV} {f : FieldKind nf} {i j : Fin Γ.g.nH}
+theorem unique {x : Fin Γ.g.nV} {f : FieldKind nf} {i j : Fin Γ.g.nH}
     (hc : ((Γ.g.halfEdgesAt x).val.map Γ.g.field).count f = 1)
     (hi : Γ.g.vtx i = x) (hj : Γ.g.vtx j = x)
     (fi : Γ.g.field i = f) (fj : Γ.g.field j = f) : i = j := by
@@ -29,12 +29,12 @@ private theorem unique {x : Fin Γ.g.nV} {f : FieldKind nf} {i j : Fin Γ.g.nH}
   exact (eq i hi fi).trans (eq j hj fj).symm
 
 /-- **[G.38]** Membership in the vertex signature. -/
-private theorem incident {x : Fin Γ.g.nV} {i : Fin Γ.g.nH} (hi : Γ.g.vtx i = x) :
+theorem incident {x : Fin Γ.g.nV} {i : Fin Γ.g.nH} (hi : Γ.g.vtx i = x) :
     Γ.g.field i ∈ (Γ.g.halfEdgesAt x).val.map Γ.g.field :=
   Multiset.mem_map.mpr ⟨i,by simp [FGraph.halfEdgesAt,hi],rfl⟩
 
 /-- **[G.38]** The three slots of a quark vertex. -/
-private theorem slots (wf : Γ.g.WellFormed) {x : Fin Γ.g.nV} {f : Fin nf}
+theorem slots (wf : Γ.g.WellFormed) {x : Fin Γ.g.nV} {f : Fin nf}
     (hx : Γ.g.kind x = .qqg f) :
     (Γ.g.halfEdgesAt x).val.map Γ.g.field = {.quark f,.antiquark f,.gluon} := by
   have sig : (Γ.g.kind x).signature =
@@ -82,7 +82,7 @@ private theorem pred (n : ℕ) {i j : Fin Γ.g.nH} (h : j ∈ walkQuark (Γ := �
 
 
 /-- **[G.38]** With no emission vertex every eikonal line is the cut. -/
-private theorem cut (pdf : Γ.IsPDF .gluon) (hn : ∀ x, Γ.g.kind x ≠ .eikonalG)
+theorem cut (pdf : Γ.IsPDF .gluon) (hn : ∀ x, Γ.g.kind x ≠ .eikonalG)
     (i : Fin Γ.g.nH) (hi : Γ.g.field i = .eikonal) : Γ.IsCutEikonal i := by
   obtain ⟨_,a,b,_,_,_,hor,hp,hb⟩ := pdf.wilson_paths i hi
   have eq : a = b := by
@@ -97,21 +97,16 @@ private theorem cut (pdf : Γ.IsPDF .gluon) (hn : ∀ x, Γ.g.kind x ≠ .eikona
   rw [Γ.g.pair_invol] at h₂ h₃
   exact ⟨⟨h₂,h₁,Ne.symm h₃⟩,hi⟩
 
-/-- **[G.38]** Once two quark vertices exhaust the order, a connected
-pair of them must touch the target. An operator reached from the pair
-has only the same gluon to go back on after deleting the Wilson cut. -/
-private theorem touches (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
+/-- **[G.38]** When all Wilson lines are cut, a nonempty set of
+ordinary vertices with only zero-order neighbours outside must touch
+the target. An operator can only go back along its unique gluon. -/
+theorem touches (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
     (X : Finset (Fin Γ.g.nV)) (nonempty : X.Nonempty)
-    (out : ∀ x, x ∉ X → (Γ.g.kind x).gPower = 0)
+    (hn : ∀ x, Γ.g.kind x ≠ .eikonalG)
+    (out : ∀ h, Γ.g.vtx h ∈ X → Γ.g.vtx (Γ.g.pair h) ∉ X →
+      (Γ.g.kind (Γ.g.vtx (Γ.g.pair h))).gPower = 0)
     (good : ∀ x ∈ X, Γ.LegVertexOK x) :
     ∃ h, Γ.g.vtx h ∈ X ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target := by
-  have hn (x) : Γ.g.kind x ≠ .eikonalG := by
-    by_cases hx : x ∈ X
-    · exact (good x hx).2.2.2
-    intro he
-    have h := out x hx
-    rw [he] at h
-    contradiction
   obtain ⟨x,hx⟩ := nonempty
   obtain ⟨t,ht⟩ := Finset.card_eq_one.mp pdf.one_target
   have tgt : Γ.g.kind t = .target :=
@@ -130,7 +125,7 @@ private theorem touches (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
       · by_cases hb : Γ.g.vtx (Γ.g.pair h) ∈ X
         · exact .inl hb
         have hn' := bad h ha
-        have zero := out _ hb
+        have zero := out h ha hb
         have types := hk (Γ.g.vtx (Γ.g.pair h))
         have op : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .pdfOp .gluon := by
           cases hv : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) <;>
@@ -180,7 +175,14 @@ private theorem no_two (pdf : Γ.IsPDF .gluon) (hk : pdfKinds Γ)
     apply hx
     simp only [X,Finset.mem_insert,Finset.mem_singleton]
     exact exhaust (Γ := Γ) power ne (by rw [ki];rfl) (by rw [kj];rfl) x hz
-  obtain ⟨t,mt,ht⟩ := touches pdf hk X ⟨_,mi⟩ out good
+  have hn (x) : Γ.g.kind x ≠ .eikonalG := by
+    by_cases hx : x ∈ X
+    · exact (good x hx).2.2.2
+    intro he
+    have h := out x hx
+    rw [he] at h
+    contradiction
+  obtain ⟨t,mt,ht⟩ := touches pdf hk X ⟨_,mi⟩ hn (fun _ _ => out _) good
   have exit (h) (m : Γ.g.vtx h ∈ X) (hm : Γ.g.vtx (Γ.g.pair h) ∉ X) :
       Γ.g.field h = .gluon := by
     have sig := slots pdf.wf (kind _ m)

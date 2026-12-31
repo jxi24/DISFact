@@ -787,6 +787,10 @@ import DISFact.Graphs.GluonPdfCycles
 import DISFact.Graphs.GluonPdfCubic
 import DISFact.Graphs.GluonPdfPaint
 import DISFact.Graphs.GluonPdfBoson
+import DISFact.Graphs.GluonPdfMixed
+import DISFact.Graphs.GluonPdfColour
+import DISFact.Graphs.GluonPdfSegments
+import DISFact.Graphs.GluonPdfLookups
 import DISFact.Graphs.GluonPdfPre
 import DISFact.Graphs.GluonPdfWilson
 import DISFact.Graphs.GluonPdfSpin
