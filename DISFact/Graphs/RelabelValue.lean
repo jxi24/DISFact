@@ -778,7 +778,7 @@ theorem targetFactorEdges_relabel_three {Γ : CutGraph nf}
   have hp := hList_relabel_perm Γ σV σH vT
   have hlen' : (hList (Γ.relabel σV σH) (σV vT)).length = 3 := by
     exact hp.length_eq.trans ((List.length_map (as := hList Γ vT) σH).trans hlen)
-  rw [targetFactorEdges_sort, targetFactorEdges_sort]
+  erw [targetFactorEdges_sort, targetFactorEdges_sort]
   let le {G : CutGraph nf} (a b : Fin G.g.nH) : Bool :=
     decide (targetLegOrderKey (Γ := G) a ≤ targetLegOrderKey b)
   have sorted {G : CutGraph nf} (xs : List (Fin G.g.nH)) :

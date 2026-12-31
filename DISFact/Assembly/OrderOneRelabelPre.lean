@@ -376,7 +376,7 @@ theorem targetFactorEdges_relabel_three (vT : Fin Γ.g.nV) (hl : (hList Γ vT).l
     intro a
     unfold targetLegOrderKey
     simp only [relabel_pair, relabel_vtx, relabel_side, relabel_field]
-  rw [targetFactorEdges_sort, targetFactorEdges_sort]
+  erw [targetFactorEdges_sort, targetFactorEdges_sort]
   refine (mergeSort_eq_of_perm (fun a => targetLegOrderKey (Γ := Γ.relabel σV σH) a) hperm
     ?_).trans ?_
   · intro a' ha' b' hb' hab

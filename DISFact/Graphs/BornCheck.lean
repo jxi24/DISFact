@@ -100,6 +100,7 @@ theorem handbag_chain_orientations {nf : ℕ} (f : Fin nf) (k : Kin nf) (hk : k.
   simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark, findField,
     List.finRange_succ, List.find?, List.filter, hk, cutReps, Canon.isCut,
     uncutFermionLoops, FieldKind.dual]
+  exact ⟨rfl, rfl⟩
 
 /-- **[H.B1]** The two half-edge momenta of the antiquark cut are opposite by [GE.6].
 Its numerator uses the left representative by the B49 decision. -/
