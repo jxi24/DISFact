@@ -9,7 +9,8 @@ The size and power of the error can depend on the target and on the fixed kinema
 Feynman gauge, for quark and antiquark channels. All-orders factorization is stated but open.
 A successful build alone does not certify a result: `#print axioms` must list only
 `propext`, `Classical.choice` and `Quot.sound`. That some nontrivial target satisfies all
-hypotheses together (`oneLoop_hypotheses_nonvacuous`) is also still open.
+hypotheses together (`oneLoop_hypotheses_nonvacuous`) is also still open. It is proved with
+`GraphRemainderSuppressed` in place of H4 and H5 (`oneLoop_graphRemainder_hypotheses_nonvacuous`).
 
 ## 1. What is the prediction?
 
