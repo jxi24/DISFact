@@ -204,7 +204,7 @@ private theorem shape_fixed (x : End) (u : GluonNetLine) (h : shapeEnd x = .vec 
     | a :: _ :: _ => cases a <;> rfl
 
 /-- **[G.38]** Any section of a mapped list comes from an original section. -/
-private theorem mapped_section {n : ℕ} (L : List (List (Piece n))) :
+theorem mapped_section {n : ℕ} (L : List (List (Piece n))) :
     (L.map (List.map trimZero)).sections = L.sections.map (List.map trimZero) := by
   induction L with
   | nil => rfl

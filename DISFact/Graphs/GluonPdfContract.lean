@@ -359,7 +359,7 @@ private theorem fixed_rep (ts : List (Fin n × Fin n)) (i : Fin n) :
 
 /-- **[G.38]** The scalar projection of a resolved network, including both
 incidence checks. -/
-private noncomputable def evaluation (l : ℝ) (d : ℂ) (hs : List (Fin n))
+noncomputable def evaluation (l : ℝ) (d : ℂ) (hs : List (Fin n))
     (vs ls : List (Piece n)) : Option ℂ := do
   guard (hs.eraseDups.length == hs.length && covers hs vs && covers hs ls)
   let ps := vs ++ ls
@@ -370,7 +370,7 @@ private noncomputable def evaluation (l : ℝ) (d : ℂ) (hs : List (Fin n))
 
 /-- **[G.38]** The scalar projection of the program includes all cycles,
 scalar paths, and failure checks, including for components with quark slots. -/
-private theorem contract_evaluation (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.g.nH))
+theorem contract_evaluation (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.g.nH))
     (vs ls : List (Piece Γ.g.nH)) :
     (contract? H d hs vs ls).map GluonNetResult.coeff = evaluation H.lsq d hs vs ls := by
   simp only [contract?, evaluation, guard]
@@ -382,7 +382,7 @@ private theorem contract_evaluation (H : HardSplit Γ) (d : ℂ) (hs : List (Fin
 
 /-- **[G.38]** The scalar result survives simultaneous changes of the
 port numbering and of both enumerations. -/
-private theorem evaluation_relabel (l : ℝ) (d : ℂ) (e : Equiv.Perm (Fin n))
+theorem evaluation_relabel (l : ℝ) (d : ℂ) (e : Equiv.Perm (Fin n))
     {xs ys : List (Fin n)} {vs ls vs' ls' : List (Piece n)}
     (h : ys.Perm (xs.map e)) (v : Wiring e vs vs')
     (p : Wiring e ls ls') :
@@ -832,4 +832,158 @@ theorem contract_trim (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.g.nH))
       exact List.map_congr_left (g := id) (fun p hp => ite_eq_right (fun h => hz ⟨p,hp,h⟩))
         |>.trans (List.map_id _)
     rw [eq]
+
+/-- **[G.38]** Change the sign of an optional coefficient, preserving rejection. -/
+private noncomputable def opposite (x : Option ℂ) := x.map Neg.neg
+
+/-- **[G.38]** Adding the negative of a scalar summand commutes with failure. -/
+private theorem neg_addition (x y : Option ℂ) :
+    plus (opposite x) (opposite y) = opposite (plus x y) := by
+  cases x <;> cases y <;> simp [opposite,plus,add_comm]
+
+/-- **[G.38]** Negate the first factor of a word pair. -/
+private theorem neg_dot (l : ℝ) (x y : WordTerm) :
+    dotTerm l (-1 * x.1,x.2) y = opposite (dotTerm l x y) := by
+  unfold dotTerm opposite
+  simp only [Option.map_map,Function.comp_def,neg_mul,one_mul]
+
+/-- **[G.38]** The four words of a cubic endpoint change sign as a
+group under reversal of the momentum difference. -/
+theorem scalar_diff_swap (l : ℝ) (a b u : GluonNetLine) :
+    scalar? l (b ++ fsmul (-1) a) u = opposite (scalar? l (a ++ fsmul (-1) b) u) := by
+  let rowSum := fun x : WordTerm => total (dotTerm l x) u
+  have assoc (x y z : Option ℂ) : plus x (plus y z) = plus (plus x y) z := by
+    cases x <;> cases y <;> cases z <;> simp [plus,add_assoc]
+  have zero (x : Option ℂ) : plus (some 0) x = x := by cases x <;> simp [plus]
+  have cat (xs ys : GluonNetLine) :
+      total rowSum (xs ++ ys) = plus (total rowSum xs) (total rowSum ys) := by
+    induction xs with
+    | nil => exact (zero _).symm
+    | cons x xs ih =>
+      change plus _ (total rowSum (xs ++ ys)) = plus (plus _ _) _
+      rw [ih,assoc]
+      rfl
+  have negRow (x : WordTerm) : rowSum (-1 * x.1,x.2) = opposite (rowSum x) := by
+    unfold rowSum
+    clear cat
+    induction u with
+    | nil => simp [total,opposite]
+    | cons y u ih =>
+      simp only [total,List.foldr_cons,neg_dot] at ih ⊢
+      rw [ih,neg_addition]
+  have neg (xs : GluonNetLine) :
+      total rowSum (fsmul (-1) xs) = opposite (total rowSum xs) := by
+    induction xs with
+    | nil => simp [total,opposite,fsmul]
+    | cons x xs ih =>
+      change plus (rowSum (-1 * x.1,x.2)) (total rowSum (fsmul (-1) xs)) =
+        opposite (plus (rowSum x) (total rowSum xs))
+      rw [negRow,ih,neg_addition]
+  rw [scalar_rows,scalar_rows,rows_total,rows_total,zero,zero]
+  change total rowSum _ = opposite (total rowSum _)
+  rw [cat,cat,neg,neg]
+  cases total rowSum a <;> cases total rowSum b <;> simp [plus,opposite]
+
+/-- **[G.38]** No endpoint of the context is a quark slot. -/
+def scalarOnly (ps : List (Piece n)) : Prop :=
+  ∀ x ∈ ps.flatMap Piece.ends, x.2 ≠ End.slot
+
+/-- **[G.38]** Reversing a cubic momentum difference inside a component
+negates the optional weight, even at malformed valence. -/
+private theorem diff_weight (l : ℝ) (d : ℂ) (a b : GluonNetLine)
+    (xs : List End) (h : End.slot ∉ xs) :
+    weight l d (.vec (b ++ fsmul (-1) a) :: xs) =
+      opposite (weight l d (.vec (a ++ fsmul (-1) b) :: xs)) := by
+  match xs with
+  | [] => rfl
+  | [.vec u] => exact scalar_diff_swap _ _ _ _
+  | [.slot] => simp at h
+  | x :: _ :: _ => cases x <;> rfl
+
+/-- **[G.38]** A single sign in a list of independent components
+negates their product. The representative list has no duplicates. -/
+private theorem diff_product (i : Fin n) (f g : Fin n → Option ℂ)
+    (here : f i = opposite (g i)) (away : ∀ j, j ≠ i → f j = g j)
+    (rs : List (Fin n)) (nd : rs.Nodup) (mem : i ∈ rs) :
+    product (rs.map f) = opposite (product (rs.map g)) := by
+  induction rs with
+  | nil => contradiction
+  | cons j rs ih =>
+    obtain ⟨hn,hd⟩ := List.nodup_cons.mp nd
+    change times (f j) (product (rs.map f)) = opposite (times (g j) (product (rs.map g)))
+    by_cases eq : j = i
+    · subst j
+      have he := List.map_congr_left (l := rs) (f := f) (g := g)
+        (fun k hk => away k (fun e => hn (e ▸ hk)))
+      rw [here,he]
+      cases g i <;> cases product (rs.map g) <;> simp [times,opposite]
+    · rw [away j eq,ih hd ((List.mem_cons.mp mem).resolve_left (Ne.symm eq))]
+      cases g j <;> cases product (rs.map g) <;> simp [times,opposite]
+
+
+/-- **[G.38]** One cubic term, with its colour factor absorbed into
+the scalar coefficient. -/
+def leg (s : ℂ) (i j k : Fin n) (u : GluonNetLine) : Piece n :=
+  ⟨s,[(i,j)],[(k,.vec u)]⟩
+
+/-- **[G.38]** An actual network with a cubic endpoint, grouped by
+the component containing that endpoint. -/
+private noncomputable def legWeight (l : ℝ) (d : ℂ) (f : Fin n → Fin n)
+    (es : List (Fin n × End)) (k : Fin n) (u : GluonNetLine) (r : Fin n) :=
+  weight l d ((((k,End.vec u) :: es).filter fun x => f x.1 == r).map Prod.snd)
+
+/-- **[G.38]** Simultaneously reversing a momentum difference and its
+colour sign leaves the coefficient of an entire resolution unchanged. -/
+theorem evaluation_leg_sign (l : ℝ) (d : ℂ) (hs : List (Fin n))
+    (vs ls : List (Piece n)) (h : scalarOnly (vs ++ ls))
+    (s : ℂ) (i j k : Fin n) (hk : k ∈ hs) (a b : GluonNetLine) :
+    evaluation l d hs (leg (-s) i j k (b ++ fsmul (-1) a) :: vs) ls =
+      evaluation l d hs (leg s i j k (a ++ fsmul (-1) b) :: vs) ls := by
+  let f := components ((i,j) :: (vs ++ ls).flatMap Piece.ties)
+  let es := (vs ++ ls).flatMap Piece.ends
+  let rs := (hs.map f).eraseDups
+  let w := legWeight l d f es k
+  have here : w (b ++ fsmul (-1) a) (f k) = opposite (w (a ++ fsmul (-1) b) (f k)) := by
+    simp only [w,legWeight,List.filter_cons,beq_self_eq_true,ite_true,List.map_cons]
+    apply diff_weight
+    intro hm
+    obtain ⟨x,hx,he⟩ := List.mem_map.mp hm
+    exact h x (List.mem_filter.mp hx).1 he
+  have away (r : Fin n) (hr : r ≠ f k) :
+      w (b ++ fsmul (-1) a) r = w (a ++ fsmul (-1) b) r := by
+    simp [w,legWeight,Ne.symm hr]
+  have prod := diff_product _ _ _ here away rs (distinct_reps _)
+    (List.mem_eraseDups.mpr (List.mem_map_of_mem hk))
+  have cov (t : ℂ) (u : GluonNetLine) :
+      covers hs (leg t i j k u :: vs) = covers hs (leg s i j k (a ++ fsmul (-1) b) :: vs) := rfl
+  unfold evaluation
+  rw [cov (-s)]
+  simp only [guard]
+  split
+  · simp only [pure_bind]
+    let z := ((vs ++ ls).map Piece.coeff).prod
+    change times (some (-s * z)) (product (rs.map (w (b ++ fsmul (-1) a)))) =
+      times (some (s * z)) (product (rs.map (w (a ++ fsmul (-1) b))))
+    rw [prod]
+    cases product (rs.map (w (a ++ fsmul (-1) b))) <;> simp [times,opposite]
+  · rfl
+
+/-- **[G.38]** Multiplying one vertex coefficient scales a successful
+resolution and leaves failure unchanged, even when the factor is zero. -/
+theorem evaluation_scale (l : ℝ) (d : ℂ) (hs : List (Fin n)) (p : Piece n)
+    (vs ls : List (Piece n)) (z : ℂ) :
+    evaluation l d hs ({p with coeff := z * p.coeff} :: vs) ls =
+      (evaluation l d hs (p :: vs) ls).map (z * ·) := by
+  have cov : covers hs ({p with coeff := z * p.coeff} :: vs) = covers hs (p :: vs) := rfl
+  unfold evaluation
+  rw [cov]
+  simp only [guard]
+  split
+  · have factor (a b : ℂ) (w : Option ℂ) :
+        times (some (z * a * b)) w = (times (some (a * b)) w).map (z * ·) := by
+      cases w <;> simp [times,mul_assoc]
+    simp only [pure_bind,List.cons_append,List.map_cons,List.prod_cons,List.flatMap_cons]
+    exact factor _ _ _
+  · rfl
+
 end DISFact.GE.GluonNet

@@ -164,7 +164,7 @@ variable (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fin Γ.g.nH))
 
 /-- **[G.38]** Endpoint orientation is irrelevant to relabelling a given
 ordered pair of ports. This includes rejected mixed terms. -/
-private theorem pair_signature (l r : Fin Γ.g.nH) (ts : List (ℂ × GEnd × GEnd)) :
+theorem pair_signature (l r : Fin Γ.g.nH) (ts : List (ℂ × GEnd × GEnd)) :
     (ts.filterMap (pair? l r)).map (signature e) =
       (ts.filterMap (pair? (e l) (e r))).map (signature (Equiv.refl _)) := by
   induction ts with

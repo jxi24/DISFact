@@ -784,6 +784,9 @@ import DISFact.Graphs.GluonPdfDummy
 import DISFact.Graphs.GluonPdfGenerated
 import DISFact.Graphs.GluonPdfFlip
 import DISFact.Graphs.GluonPdfCycles
+import DISFact.Graphs.GluonPdfCubic
+import DISFact.Graphs.GluonPdfPaint
+import DISFact.Graphs.GluonPdfBoson
 import DISFact.Graphs.GluonPdfPre
 import DISFact.Graphs.GluonPdfWilson
 import DISFact.Graphs.GluonPdfSpin

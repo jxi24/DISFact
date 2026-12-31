@@ -9,7 +9,7 @@ namespace DISFact.GE.GluonNet
 variable {α β γ δ : Type} {n nf : ℕ} {Γ : CutGraph nf}
 
 /-- **[G.38]** Match lists through a common observable, retaining duplicates. -/
-private theorem matchLists {xs : List α} {ys : List β} {f : α → γ} {g : β → γ}
+theorem matchLists {xs : List α} {ys : List β} {f : α → γ} {g : β → γ}
     (h : (xs.map f).Perm (ys.map g)) :
     ∃ zs, List.Perm zs ys ∧ List.Forall₂ (fun x y => f x = g y) xs zs := by
   induction xs generalizing ys with
@@ -29,7 +29,7 @@ private theorem matchLists {xs : List α} {ys : List β} {f : α → γ} {g : β
     exact ⟨y :: zs,(hz.cons y).trans p.symm,.cons he.symm hr⟩
 
 /-- **[G.38]** Mapping local alternatives commutes with picking one per block. -/
-private theorem sections_map (f : α → β) (xs : List (List α)) :
+theorem sections_map (f : α → β) (xs : List (List α)) :
     (xs.map (List.map f)).sections = xs.sections.map (List.map f) := by
   induction xs with
   | nil => rfl
@@ -42,7 +42,7 @@ def blocks (f : α → β) (xs : List (List α)) : Multiset (Multiset β) :=
   ↑(xs.map fun x => (↑(x.map f) : Multiset β))
 
 /-- **[G.38]** Passing to all resolutions preserves equality of blocks. -/
-private theorem sections_perm {xs : List (List α)} {ys : List (List β)}
+theorem sections_perm {xs : List (List α)} {ys : List (List β)}
     {f : α → γ} {g : β → γ} (h : blocks f xs = blocks g ys) :
     (xs.sections.map fun x => (↑(x.map f) : Multiset γ)).Perm
       (ys.sections.map fun y => (↑(y.map g) : Multiset γ)) := by
@@ -70,7 +70,7 @@ private theorem single {e : Equiv.Perm (Fin n)} {p q : Piece n}
   · simpa using h.2.2.2.symm
 
 /-- **[G.38]** Matching multisets of pieces yield the same contraction data. -/
-private theorem bundle {e : Equiv.Perm (Fin n)} {xs ys : List (Piece n)}
+theorem bundle {e : Equiv.Perm (Fin n)} {xs ys : List (Piece n)}
     (h : (xs.map (signature e)).Perm (ys.map (signature (Equiv.refl _)))) : Wiring e xs ys := by
   obtain ⟨zs,hz,hr⟩ := matchLists h
   have a : Wiring e xs zs := by
@@ -85,18 +85,18 @@ private theorem bundle {e : Equiv.Perm (Fin n)} {xs ys : List (Piece n)}
   · exact (hz.symm.flatMap_right Piece.ends).trans a.ends
 
 /-- **[G.38]** Independent choices commute with recording both signatures. -/
-private theorem pairMap (f : α → γ) (g : β → δ) (xs : List α) (ys : List β) :
+theorem pairMap (f : α → γ) (g : β → δ) (xs : List α) (ys : List β) :
     (xs.product ys).map (fun x => (f x.1,g x.2)) = (xs.map f).product (ys.map g) := by
   simp only [List.product,List.map_flatMap,List.flatMap_map,List.map_map,Function.comp_def]
 
 /-- **[G.38]** A rejected resolution aborts the sum. -/
-private noncomputable def addTerm (x y : Option ℂ) : Option ℂ := do
+noncomputable def addTerm (x y : Option ℂ) : Option ℂ := do
   let a ← x
   let b ← y
   return a + b
 
 /-- **[G.38]** Reordering does not change a sum or hide a failure. -/
-private theorem sum_perm {xs ys : List (Option ℂ)} (p : xs.Perm ys) :
+theorem sum_perm {xs ys : List (Option ℂ)} (p : xs.Perm ys) :
     xs.foldr addTerm (some 0) = ys.foldr addTerm (some 0) := by
   induction p with
   | nil => rfl
@@ -107,7 +107,7 @@ private theorem sum_perm {xs ys : List (Option ℂ)} (p : xs.Perm ys) :
   | trans _ _ h k => exact h.trans k
 
 /-- **[G.38]** Evaluate each summand before collecting successful resolutions. -/
-private theorem collect (xs : List α) (c : α → Option β) (F : β → ℂ) :
+theorem collect (xs : List α) (c : α → Option β) (F : β → ℂ) :
     (xs.mapM c).map (fun ys => (ys.map F).sum) =
       (xs.map fun x => (c x).map F).foldr addTerm (some 0) := by
   induction xs with
@@ -117,7 +117,7 @@ private theorem collect (xs : List α) (c : α → Option β) (F : β → ℂ) :
     cases c x <;> cases xs.mapM c <;> simp [addTerm]
 
 /-- **[G.38]** Sum through a common key on the input resolutions. -/
-private theorem sum_match {A B : Type} {xs : List α} {ys : List β}
+theorem sum_match {A B : Type} {xs : List α} {ys : List β}
     {f : α → γ} {g : β → γ} (h : (xs.map f).Perm (ys.map g))
     (c : α → Option A) (c' : β → Option B) (F : A → ℂ) (G : B → ℂ)
     (k : ∀ x ∈ xs, ∀ y, f x = g y → (c x).map F = (c' y).map G) :
