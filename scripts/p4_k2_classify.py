@@ -455,7 +455,7 @@ def labelled(g, rng):
     return vp, vtx, fld, pair, kinds, sides
 
 
-def route(L, S=frozenset(), quark_first=False, root_off=False):
+def route(L, S=frozenset(), quark_first=False, root_off=False, photon_first=False):
     vp, vtx, fld, pair, kinds, sides = L
     nH, nV = len(vtx), len(kinds)
     tgt = lambda h: kinds[vtx[h]] == T or kinds[vtx[pair[h]]] == T
@@ -477,7 +477,10 @@ def route(L, S=frozenset(), quark_first=False, root_off=False):
     if any(cw(h) for h in range(nH)):
         vis = bfs(lambda h: not cw(h), bfs(lambda h: not tgt(h) and not cw(h), vis))
     else:
-        if quark_first:  # proposed change of [GE.7b6] (B94): spanning tree prefers quark lines
+        if photon_first:  # g1, [GE.7b7]
+            vis = bfs(lambda h: not tgt(h) and isq(fld[h]) and
+                      (kinds[vtx[h]] in PHOTON or kinds[vtx[pair[h]]] in PHOTON), vis)
+        if quark_first or photon_first:  # proposed change of [GE.7b6] (B94): spanning tree prefers quark lines
             vis = bfs(lambda h: not tgt(h) and isq(fld[h]), vis)
         vis = bfs(lambda h: not tgt(h), vis)
     vis = bfs(lambda h: True, vis)
@@ -516,15 +519,17 @@ def route(L, S=frozenset(), quark_first=False, root_off=False):
     return chords, lc, qc, iscut, tgt
 
 
-def hard_cut_scope(g, A, S, trials=60, seed=1, quark_first=False):
+def hard_cut_scope(g, A, S, trials=60, seed=1, quark_first=False, photon_first=False, labels=None):
     """[RG.11.d12] targetLoop and [GE.E14n] hardCut on random labellings: does hardPlus put a cut line
     with BOTH ends in the hard part on shell?  Returns the set of outcomes ('hard'/'collinear'/'none')."""
     rng, res = random.Random(seed), Counter()
-    for _ in range(trials):
-        L = labelled(g, rng)
+    if labels is None:
+        labels = (labelled(g, rng) for _ in range(trials))
+    for L in labels:
         vp, vtx, fld, pair, kinds, sides = L
         Al = {vp[v] for v in A}
-        chords, lc, qc, iscut, tgt = route(L, {vp[v] for v in S}, quark_first)
+        chords, lc, qc, iscut, tgt = route(L, {vp[v] for v in S}, quark_first, root_off=True,
+                                         photon_first=photon_first)
         n = len(chords)
         cuts = [h for h in range(len(vtx)) if iscut(h) and sides[vtx[h]] and fld[h] != 'e']
         coord = {}
@@ -688,9 +693,10 @@ def summary(k, verbose):
                 ps = [op for op, _ in pdfkeys.get(content(g, A), [])]
                 pc = sum(pdf_chain(h, op) is not None for op, h in pdfkeys.get(content(g, A), []))
                 cov = 'chain' if q and dis_chain(g) == 'E24' else '0(scope)'
-                print('    A={%s} hardpow %d K %d tgtK %d %s | %s hardcut %s (quark-first %s) | PDF graphs %d (in scope %d)' % (
+                print('    A={%s} hardpow %d K %d tgtK %d %s | %s hardcut %s (quark-first %s, photon-first %s) | PDF graphs %d (in scope %d)' % (
                     ','.join(nm[v] for v in sorted(A)), hp, nk, tk, 'C1xf0' if hp - nk == 2 else 'C0xf',
-                    cov, hard_cut_scope(g, A, S), hard_cut_scope(g, A, S, quark_first=True), len(ps), pc))
+                    cov, hard_cut_scope(g, A, S), hard_cut_scope(g, A, S, quark_first=True),
+                    hard_cut_scope(g, A, S, photon_first=True), len(ps), pc))
     miss = Counter()
     for c, d in dkeys.items():
         d0 = [x for x in d if x[2] == x[3]]

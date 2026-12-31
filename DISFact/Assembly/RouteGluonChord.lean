@@ -92,8 +92,8 @@ theorem exists_coord_unrelabel_of_seenK (hwf : Γ.g.WellFormed)
     exact hW h (List.mem_finRange h)
   have ht : Canon.isTree (Γ.relabel σV σH) (σH h) = false := by
     refine Canon.not_isTree_of_quarkSeed hW' ?_ ?_ ((Canon.isQuarkLine_relabel h).trans h1) ?_
-    · rw [relabel_vtx]; exact s1
-    · rw [relabel_pair, relabel_vtx]; exact s2
+    · rw [relabel_vtx]; exact Canon.quarkSeed_of_reached s1
+    · rw [relabel_pair, relabel_vtx]; exact Canon.quarkSeed_of_reached s2
     · rw [relabel_pair]; exact (Canon.isQuarkLine_relabel _).trans h2
   obtain ⟨j, hj⟩ := exists_coord_of_not_isTree hR (h := σH h) (fun e => by
     rw [relabel_pair] at e

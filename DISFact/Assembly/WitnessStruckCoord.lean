@@ -81,7 +81,7 @@ theorem StruckGraph.quarkSeed_ne_none (S : StruckGraph Γ f T p q x y a b c g l 
   have pc : Γ.g.vtx (Γ.g.pair (Γ.g.pair c)) = q := by rw [Γ.g.pair_invol]; exact S.legs.Vq.vo
   have r0 : ∀ {w}, Canon.isRoot Γ w = true → Canon.rootInit Γ w ≠ none := by
     intro w h; simp [Canon.rootInit, h]
-  unfold Canon.quarkSeed
+  apply Canon.quarkSeed_of_reached
   rcases S.root with h | h
   · have hp := Canon.bfsFrom_succ_grow (fun h => Canon.isQuarkLine Γ h && !Canon.atTarget Γ h) (Canon.rootInit Γ)
       (n := 0) (Γ.g.pair a) (ok (.inr S.legs.Vp.fi) S.legs.Vp.vi pa kp kx) S.legs.Vp.vi pa (r0 h)

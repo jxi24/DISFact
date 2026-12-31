@@ -1,5 +1,6 @@
 import DISFact.Assembly.RouteVertex
 import DISFact.Graphs.RootOffTarget
+import DISFact.Graphs.QuarkFirst
 
 /-!
 # [R.15a.3.p2.v81] The canonical routing puts one loop on a target line
@@ -79,10 +80,7 @@ theorem Canon.up_not_atTarget (hW : Canon.hasCutWilson Γ = false) {v : Fin Γ.g
   unfold Canon.bfsSeed at h2
   rw [hW] at h2
   have h3 := Canon.bfsFrom_allowed_of_init (fun h => !Canon.atTarget Γ h) (Canon.quarkSeed Γ)
-    (fun w x hx => by
-      have := Canon.bfsFrom_allowed _ _ w x hx
-      simp only [Bool.and_eq_true] at this
-      exact this.2) _ v h h2
+    (fun _ _ hx => by simp [(Canon.quarkSeed_allowed hx).2]) _ v h h2
   simpa using h3
 
 /-- **[R.15a.3.p2.v81e]** A line off the spanning tree carries a loop coordinate of the canonical
@@ -218,7 +216,7 @@ theorem exists_seen_photon {u : Fin Γ.g.nV} (hu : (Γ.g.kind u).photonFlavor.is
   obtain ⟨w, hw, h0⟩ := exists_rootInit_photon (σV := σV) (σH := σH) hu
   refine ⟨w, hw, ?_⟩
   change Canon.quarkSeed (Γ.relabel σV σH) (σV w) ≠ none
-  unfold Canon.quarkSeed
+  apply Canon.quarkSeed_of_reached
   rwa [Canon.bfsFrom_mono (Γ := Γ.relabel σV σH) _ _ _ (σV w) h0]
 
 /-- **[R.15a.3.p2.v81j] [R.15a.3.p2.v81] on a relabelled graph**, in the old labels. -/

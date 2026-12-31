@@ -73,7 +73,10 @@ theorem vertexRightQ_up (a : Bool) (f : Fin nf) : Canon.up (vertexRightQ a f) = 
   rw [vertexRightQ_hasCutWilson a f, h0]
   simp only [Bool.false_eq_true, ite_false]
   rw [vertexRightQ_atTarget a f, vertexRightQ_rootInit a f, vertexRightQ_isQuarkLine a f]
-  simp only [vertexRightQ_bfsFrom a f]
+  have hph : (fun v : Fin 5 => ((vertexRightQ a f).g.kind v).photonFlavor.isSome) =
+      (fun v : Fin 5 => ((vertexRightQ a (0 : Fin 1)).g.kind v).photonFlavor.isSome) := by
+    funext v; cases a <;> fin_cases v <;> rfl
+  simp only [vertexRightQ_bfsFrom a f, congrFun hph] <;> rfl
 
 /-- **[R.15a.3.p3.h5zz35]** Chords of the `f`-free copy, by evaluation. -/
 theorem vertexRightQ0_chords (a : Bool) : Canon.chords (vertexRightQ a (0 : Fin 1)) = [1, 4] := by
