@@ -120,7 +120,7 @@ private theorem collect (xs : List α) (c : α → Option β) (F : β → ℂ) :
 private theorem sum_match {A B : Type} {xs : List α} {ys : List β}
     {f : α → γ} {g : β → γ} (h : (xs.map f).Perm (ys.map g))
     (c : α → Option A) (c' : β → Option B) (F : A → ℂ) (G : B → ℂ)
-    (k : ∀ x y, f x = g y → (c x).map F = (c' y).map G) :
+    (k : ∀ x ∈ xs, ∀ y, f x = g y → (c x).map F = (c' y).map G) :
     (xs.mapM c).map (fun zs => (zs.map F).sum) =
       (ys.mapM c').map (fun zs => (zs.map G).sum) := by
   rw [collect,collect]
@@ -131,8 +131,8 @@ private theorem sum_match {A B : Type} {xs : List α} {ys : List β}
   induction hr with
   | nil => exact .nil
   | cons hp _ ih =>
-    rw [List.map_cons,List.map_cons,k _ _ hp]
-    exact ih.cons _
+    rw [List.map_cons,List.map_cons,k _ (List.mem_cons_self ..) _ hp]
+    exact (ih (fun x hx => k x (List.mem_cons_of_mem _ hx))).cons _
 
 /-- **[G.38]** The resolution stage of the Lorentz sum, after the local
 operator, vertex and propagator alternatives have been generated. -/
@@ -146,13 +146,39 @@ noncomputable def resolutionSum (H : HardSplit Γ) (d : ℂ) (hs : List (Fin Γ.
 /-- **[G.38]** Transport preserves weighted observables including failure. -/
 private theorem weighted {Δ : CutGraph nf} {e : Fin Γ.g.nH ≃ Fin Δ.g.nH}
     (F : GluonNetResult Γ → ℂ) (G : GluonNetResult Δ → ℂ)
-    (hf : ∀ x y, Transport (Γ := Γ) (Δ := Δ) e x y → F x = G y)
     {u : Option (GluonNetResult Γ)} {w : Option (GluonNetResult Δ)}
+    (hf : ∀ x y, u = some x → Transport (Γ := Γ) (Δ := Δ) e x y → F x = G y)
     (r : Option.Rel (Transport e) u w) :
     u.map (fun z => z.coeff * F z) = w.map (fun z => z.coeff * G z) := by
   cases r with
   | none => rfl
-  | some ht => simp only [Option.map_some,ht.1,hf _ _ ht]
+  | some ht => simp only [Option.map_some,ht.1,hf _ _ rfl ht]
+
+/-- **[G.38]** Local block equality suffices for the full resolution sum.
+Blocks, alternatives and metric legs can all be reordered independently.
+Fermion transport is required only for successful input resolutions. -/
+theorem resolutionSum_relabel_on (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fin Γ.g.nH))
+    (H : HardSplit Γ) (H' : HardSplit (Γ.relabel v e)) (hl : H'.lsq = H.lsq) (d : ℂ)
+    {xs ys : List (Fin Γ.g.nH)} {vs ls vs' ls' : List (Piece Γ.g.nH)}
+    {V L V' L' : List (List (Piece Γ.g.nH))}
+    (h : ys.Perm (xs.map e)) (a : Wiring e vs vs') (b : Wiring e ls ls')
+    (hv : blocks (signature e) V = blocks (signature (Equiv.refl _)) V')
+    (hp : blocks (signature e) L = blocks (signature (Equiv.refl _)) L')
+    (F : GluonNetResult Γ → ℂ) (G : GluonNetResult (Γ.relabel v e) → ℂ)
+    (hf : ∀ z ∈ V.sections.product L.sections, ∀ x y,
+      contract? H d xs (vs ++ z.1) (ls ++ z.2) = some x →
+      Transport (Γ := Γ) (Δ := Γ.relabel v e) e x y → F x = G y) :
+    resolutionSum H d xs vs ls V L F = resolutionSum H' d ys vs' ls' V' L' G := by
+  have p := (sections_perm hv).product (sections_perm hp)
+  rw [← pairMap,← pairMap] at p
+  unfold resolutionSum
+  refine sum_match p _ _ _ _ ?_
+  intro x hx y he
+  obtain ⟨h₁,h₂⟩ := Prod.mk.inj he
+  have r := contract_relabel v e H H' hl d h
+    (a.append (bundle (Multiset.coe_eq_coe.mp h₁)))
+    (b.append (bundle (Multiset.coe_eq_coe.mp h₂)))
+  exact weighted F G (hf x hx) r
 
 /-- **[G.38]** Local block equality suffices for the full resolution sum.
 Blocks, alternatives and metric legs can all be reordered independently.
@@ -167,16 +193,8 @@ theorem resolutionSum_relabel (v : Equiv.Perm (Fin Γ.g.nV)) (e : Equiv.Perm (Fi
     (F : GluonNetResult Γ → ℂ) (G : GluonNetResult (Γ.relabel v e) → ℂ)
     (hf : ∀ x y, Transport (Γ := Γ) (Δ := Γ.relabel v e) e x y → F x = G y) :
     resolutionSum H d xs vs ls V L F = resolutionSum H' d ys vs' ls' V' L' G := by
-  have p := (sections_perm hv).product (sections_perm hp)
-  rw [← pairMap,← pairMap] at p
-  unfold resolutionSum
-  refine sum_match p _ _ _ _ ?_
-  intro x y he
-  obtain ⟨h₁,h₂⟩ := Prod.mk.inj he
-  have r := contract_relabel v e H H' hl d h
-    (a.append (bundle (Multiset.coe_eq_coe.mp h₁)))
-    (b.append (bundle (Multiset.coe_eq_coe.mp h₂)))
-  exact weighted F G hf r
+  exact resolutionSum_relabel_on v e H H' hl d h a b hv hp F G
+    (fun _ _ x y _ => hf x y)
 
 /-- **[G.38]** Factor the actual evaluator at the boundary between generating
 local alternatives and contracting their independent product. -/

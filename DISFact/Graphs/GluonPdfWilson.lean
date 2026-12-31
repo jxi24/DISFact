@@ -9,14 +9,14 @@ variable {nf : ℕ} {Γ : CutGraph nf} (v : Equiv.Perm (Fin Γ.g.nV))
   (e : Equiv.Perm (Fin Γ.g.nH))
 
 /-- **[G.21b]** Count one species at a vertex before choosing an order. -/
-private theorem pdf_slot_count (x : Fin Γ.g.nV) (f : FieldKind nf) :
+theorem pdf_slot_count (x : Fin Γ.g.nV) (f : FieldKind nf) :
     ((hList Γ x).filter fun h => Γ.g.field h = f).length =
       ((Γ.g.halfEdgesAt x).val.map Γ.g.field).count f := by
   rw [Multiset.count_map, FGraph.halfEdgesAt, Fin.univ_def]
   simp [hList, eq_comm]
 
 /-- **[G.21b]** Transport the list of slots of one species up to permutation. -/
-private theorem pdf_slots_perm (x : Fin Γ.g.nV) (f : FieldKind nf) :
+theorem pdf_slots_perm (x : Fin Γ.g.nV) (f : FieldKind nf) :
     ((hList (Γ.relabel v e) (v x)).filter fun h => (Γ.relabel v e).g.field h = f).Perm
       (((hList Γ x).filter fun h => Γ.g.field h = f).map e) := by
   refine ((hList_relabel_perm Γ v e x).filter _).trans ?_
@@ -26,7 +26,7 @@ private theorem pdf_slots_perm (x : Fin Γ.g.nV) (f : FieldKind nf) :
   rw [Equiv.symm_apply_apply]
 
 /-- **[G.21b]** A unique slot is independent of list order. -/
-private theorem pdf_slot_unique (x : Fin Γ.g.nV) (f : FieldKind nf)
+theorem pdf_slot_unique (x : Fin Γ.g.nV) (f : FieldKind nf)
     (one : ((Γ.g.halfEdgesAt x).val.map Γ.g.field).count f = 1) :
     findField (Γ.relabel v e) (v x) f 0 = (findField Γ x f 0).map e := by
   obtain ⟨a,ha⟩ := List.length_eq_one_iff.mp ((pdf_slot_count (Γ := Γ) x f).trans one)
