@@ -267,6 +267,11 @@ RG.D12a | DISFact.CutGraph.isQuarkLike_of_photon | RegionDec.lean:333 | In a wel
 RG.D13 | DISFact.CutGraph.Region.not_adj_photon_other_side | RegionDec.lean:351 | No vertex of a collinear subgraph `A(R)` other than the target is joined to a...
 RG.D14 | DISFact.CutGraph.IsDISBase.photon_path_avoids | RegionDec.lean:377 | Q-I6 path lemma
 RG.D15 | DISFact.CutGraph.exists_walk_flow | RegionDec.lean:523 | A walk carries a unit flow (interface Q-I6)
+P5.G.d1 | DISFact.RightExpandable | RegularTarget.lean:17 | One-sided power expansions of every order from the right at `u₀`
+P5.G.d2 | DISFact.TargetSubgraph.pairLegsOf | RegularTarget.lean:25 | The two legs of a quark pair (`a = true`) or an antiquark pair (`a = false`),...
+P5.G.d3 | DISFact.TargetSubgraph.pairSlice | RegularTarget.lean:29 | The forward pair amplitude as a function of `k⁻ = u`, at fixed `p = (k⁺, k_T)`
+P5.G.d4 | DISFact.TargetSubgraph.MinusExpandable | RegularTarget.lean:36 | Expansion in `k⁻`
+P5.G.d5 | DISFact.TargetSubgraph.EdgeRegular | RegularTarget.lean:42 | Regular edge
 H3.d7 | DISFact.TargetSubgraph.mulMomWeight | SpacelikeWitness.lean:31 | Target with a momentum-dependent weight
 H3.3.a | DISFact.le_max_mul_rpow_mul_of_le | SpacelikeWitness.lean:43 | Lowering a Hölder exponent
 H3.3.b | DISFact.TargetSubgraph.interior_prod_plus_ge | SpacelikeWitness.lean:60 | Interior lower bound of the small-`k⁺` factor

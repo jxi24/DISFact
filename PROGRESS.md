@@ -624,6 +624,110 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h11.c1.p10 | `DISFact.GE.flipLT_matLine` | `DISFact/Assembly/FlatParity.lean` | theorem | proved |  |
 | P4.h11.c1.p11 | `DISFact.GE.quarkLineD_neg_dir` | `DISFact/Assembly/FlatParity.lean` | theorem | proved |  |
 | P4.h11.c1.p12 | `DISFact.GE.labelsPaired_flipLT` | `DISFact/Assembly/FlatParity.lean` | theorem | proved |  |
+| P5.G.b.1.d1 | `DISFact.NonVac.pairMat` | `DISFact/Assembly/GenericLadder.lean` | def | def |  |
+| P5.G.b.1.d2 | `DISFact.NonVac.dirDot` | `DISFact/Assembly/GenericLadder.lean` | def | def |  |
+| P5.G.b.1.a1 | `DISFact.NonVac.dirDot_vector` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.a2 | `DISFact.NonVac.dirDot_other` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.a3 | `DISFact.NonVac.pairMat_octet` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.a4 | `DISFact.NonVac.gamma_cvec_gammaPlus` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.a | `DISFact.NonVac.treeQuarkDensity_eq_dirDot` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved | The target region keeps one component |
+| P5.G.b.1.d3 | `DISFact.NonVac.VectorTarget` | `DISFact/Assembly/GenericLadder.lean` | def | def |  |
+| P5.G.b.1.a5 | `DISFact.NonVac.GammaTarget.vectorTarget` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.a6 | `DISFact.NonVac.VectorTarget.density` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.d4 | `DISFact.NonVac.ladV1` | `DISFact/Assembly/GenericLadder.lean` | def | def |  |
+| P5.G.b.1.d5 | `DISFact.NonVac.ladV2` | `DISFact/Assembly/GenericLadder.lean` | def | def |  |
+| P5.G.b.1.b1 | `DISFact.NonVac.nest_vector` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.b2 | `DISFact.NonVac.rung_vector` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.b | `DISFact.NonVac.hardMat_ladder` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved | The hard line of the exact ladder cut is a vector |
+| P5.G.b.1.c1 | `DISFact.NonVac.sum_exact_gen` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.c2 | `DISFact.NonVac.preIntegrandD_exact_gen` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.c3 | `DISFact.NonVac.preIntegrandD_ladder_gen` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved |  |
+| P5.G.b.1.c | `DISFact.NonVac.ladder_pre_gen` | `DISFact/Assembly/GenericLadder.lean` | theorem | proved | The pre-integrand of the exact ladder cut for every target amplitude |
+| P5.G.b.2.a1 | `DISFact.NonVac.integral_azimuth_one` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.h1 | `DISFact.NonVac.polar_pos` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.h2 | `DISFact.NonVac.hasDerivAt_polar_root` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.a2 | `DISFact.NonVac.integral_polar_zero` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.a3 | `DISFact.NonVac.integral_polar_log` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.h3 | `DISFact.NonVac.angles_pos` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.h4 | `DISFact.NonVac.angles_cond` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.a4 | `DISFact.NonVac.integral_angles_sq` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.a5 | `DISFact.NonVac.integral_angles_one` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.h5 | `DISFact.NonVac.integral_three` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.d1 | `DISFact.NonVac.lCt` | `DISFact/Assembly/GenericLadderAngles.lean` | def | def |  |
+| P5.G.b.2.d2 | `DISFact.NonVac.lKk` | `DISFact/Assembly/GenericLadderAngles.lean` | def | def |  |
+| P5.G.b.2.d3 | `DISFact.NonVac.lLg` | `DISFact/Assembly/GenericLadderAngles.lean` | def | def |  |
+| P5.G.b.2.d4 | `DISFact.NonVac.lKT` | `DISFact/Assembly/GenericLadderAngles.lean` | def | def |  |
+| P5.G.b.2.d5 | `DISFact.NonVac.lKP` | `DISFact/Assembly/GenericLadderAngles.lean` | def | def |  |
+| P5.G.b.2.b1 | `DISFact.NonVac.lCt_eq` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved |  |
+| P5.G.b.2.b | `DISFact.NonVac.lKT_integral` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved | The transverse kernel after the angular integrals |
+| P5.G.b.2.c | `DISFact.NonVac.lKP_integral` | `DISFact/Assembly/GenericLadderAngles.lean` | theorem | proved | The `γ⁺` kernel after the angular integrals |
+| P5.G.b.3.a1 | `DISFact.NonVac.lad_log` | `DISFact/Assembly/GenericLadderBound.lean` | theorem | proved |  |
+| P5.G.b.3.a2 | `DISFact.NonVac.lad_crude` | `DISFact/Assembly/GenericLadderBound.lean` | theorem | proved |  |
+| P5.G.b.3.a3 | `DISFact.NonVac.lad_small` | `DISFact/Assembly/GenericLadderBound.lean` | theorem | proved |  |
+| P5.G.b.3.a4 | `DISFact.NonVac.lad_trans` | `DISFact/Assembly/GenericLadderBound.lean` | theorem | proved |  |
+| P5.G.b.3.b1 | `DISFact.NonVac.lad_kin` | `DISFact/Assembly/GenericLadderBound.lean` | theorem | proved |  |
+| P5.G.b.3.b | `DISFact.NonVac.lKT_sub_region` | `DISFact/Assembly/GenericLadderBound.lean` | theorem | proved | The transverse component: the leading singular part cancels |
+| P5.G.b.3.c1 | `DISFact.NonVac.lK_crude'` | `DISFact/Assembly/GenericLadderBound.lean` | theorem | proved |  |
+| P5.G.b.3.c2 | `DISFact.NonVac.lad_log_sqrt` | `DISFact/Assembly/GenericLadderBound.lean` | theorem | proved |  |
+| P5.G.b.3.c | `DISFact.NonVac.lKP_sub_region` | `DISFact/Assembly/GenericLadderBound.lean` | theorem | proved | The `γ⁺` component: the leading singular part cancels |
+| P5.G.b.5.d1 | `DISFact.NonVac.lMt` | `DISFact/Assembly/GenericLadderMom.lean` | def | def |  |
+| P5.G.b.5.a1 | `DISFact.NonVac.lCt_sq_le` | `DISFact/Assembly/GenericLadderMom.lean` | theorem | proved |  |
+| P5.G.b.5.a | `DISFact.NonVac.lMt_le` | `DISFact/Assembly/GenericLadderMom.lean` | theorem | proved | The pointwise bound in the cut angles |
+| P5.G.b.5 | `DISFact.NonVac.lMt_integral_le` | `DISFact/Assembly/GenericLadderMom.lean` | theorem | proved | The momentum mode of the transverse component is power suppressed |
+| P5.G.b.6 | `DISFact.NonVac.integral_trans_remainder` | `DISFact/Assembly/GenericLadderMom.lean` | theorem | proved | The transverse remainder over the physical region |
+| P5.G.b.1.d6 | `DISFact.NonVac.ladN1v` | `DISFact/Assembly/GenericLadderRegion.lean` | def | def |  |
+| P5.G.b.1.d7 | `DISFact.NonVac.ladN2v` | `DISFact/Assembly/GenericLadderRegion.lean` | def | def |  |
+| P5.G.b.1.e1 | `DISFact.NonVac.ladV_dot` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved |  |
+| P5.G.b.1.e | `DISFact.NonVac.ladder_pre_vector` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved | The pre-integrand of the exact ladder cut for a target `Φ = ρ τ̸/2` |
+| P5.G.b.1.e2 | `DISFact.NonVac.ladN1v_onShell` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved | The metric numerator on shell |
+| P5.G.b.1.e3 | `DISFact.NonVac.ladN1v_perp` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved |  |
+| P5.G.b.1.e4 | `DISFact.NonVac.ladN1v_plus` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved |  |
+| P5.G.b.1.e5 | `DISFact.NonVac.ladN2v_perp` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved |  |
+| P5.G.b.4.a1 | `DISFact.NonVac.ladWt_vector` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved |  |
+| P5.G.b.4.a | `DISFact.NonVac.ladWt_vectorTarget` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved | The weights of the PDF ladder for `Φ = ρ τ̸/2` |
+| P5.G.b.4.h1 | `DISFact.NonVac.integral_bubble` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved |  |
+| P5.G.b.4.b | `DISFact.NonVac.integral_ladKer_finite` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved | The gluon-in-PDF region without the quadratic weight |
+| P5.G.b.4 | `DISFact.NonVac.integral_ladK_vector` | `DISFact/Assembly/GenericLadderRegion.lean` | theorem | proved | The gluon-in-PDF region for a target without tree density |
+| P5.G.a.d1 | `DISFact.NonVac.GenDens` | `DISFact/Assembly/GenericVertexReal.lean` | structure | def | Density of a general target |
+| P5.G.a.d2 | `DISFact.NonVac.genExp` | `DISFact/Assembly/GenericVertexReal.lean` | def | def |  |
+| P5.G.a.d3 | `DISFact.NonVac.genV` | `DISFact/Assembly/GenericVertexReal.lean` | def | def |  |
+| P5.G.a.d4 | `DISFact.NonVac.genPow` | `DISFact/Assembly/GenericVertexReal.lean` | def | def |  |
+| P5.G.a.1 | `DISFact.NonVac.le_interp` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.2 | `DISFact.NonVac.genExp_mem` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.3 | `DISFact.NonVac.GenDens.bdd` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.4 | `DISFact.NonVac.GenDens.weighted` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | Hölder bound with an integrable weight |
+| P5.G.a.5 | `DISFact.NonVac.dens_vanish` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | The density vanishes like a power of `|k²|` |
+| P5.G.a.6 | `DISFact.NonVac.genV_eq` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.7 | `DISFact.NonVac.genV_sub` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.8 | `DISFact.NonVac.genV_region` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.9 | `DISFact.NonVac.genS_bound` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | The struck line is at least as far off shell as `x` times the target leg |
+| P5.G.a.10 | `DISFact.NonVac.inv_sub_interp` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.11 | `DISFact.NonVac.genPow_mul` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.12 | `DISFact.NonVac.genPow_nonneg` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.13 | `DISFact.NonVac.polA_zero_gen` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.14 | `DISFact.NonVac.polA_bound_gen` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | The amplitude at `s = 0` |
+| P5.G.a.15 | `DISFact.NonVac.polA_sub_gen` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | The subtraction bound without `QuadDens` |
+| P5.G.a.16 | `DISFact.NonVac.lintegral_radial` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.d5 | `DISFact.NonVac.genJ` | `DISFact/Assembly/GenericVertexReal.lean` | def | def |  |
+| P5.G.a.17 | `DISFact.NonVac.genJ_reg` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.18 | `DISFact.NonVac.lintegral_genJ` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | The integral over the target leg is bounded uniformly in `σ` |
+| P5.G.a.19 | `DISFact.NonVac.integrable_slice` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.20 | `DISFact.NonVac.measurable_polA_gen` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.21 | `DISFact.NonVac.polX_bound_gen` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.22 | `DISFact.NonVac.polS_bound_gen` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.d7 | `DISFact.NonVac.genS` | `DISFact/Assembly/GenericVertexReal.lean` | def | def |  |
+| P5.G.a.d8 | `DISFact.NonVac.genZ` | `DISFact/Assembly/GenericVertexReal.lean` | def | def |  |
+| P5.G.a.d9 | `DISFact.NonVac.genB` | `DISFact/Assembly/GenericVertexReal.lean` | def | def |  |
+| P5.G.a.23a | `DISFact.NonVac.integrable_genB` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.23b | `DISFact.NonVac.realRest_le` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.23 | `DISFact.NonVac.realRest_holo_gen` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | The rest of the vertex real cut is analytic at `ε = 0` for a general target density |
+| P5.G.a.24 | `DISFact.NonVac.realRes_holo_gen` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | The coefficient of the jet pole is analytic at `ε = 0` |
+| P5.G.a.25 | `DISFact.NonVac.analyticAt_realRest_gen` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.d6 | `DISFact.NonVac.pairDens` | `DISFact/Assembly/GenericVertexReal.lean` | def | def |  |
+| P5.G.a.26 | `DISFact.NonVac.pairLegs_sum` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.27 | `DISFact.NonVac.measurable_pairDens` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved |  |
+| P5.G.a.28 | `DISFact.NonVac.genDens_of_target` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | H3 with `EdgeRegular` and `MinusExpandable` implies the density interface |
+| P5.G.a.29 | `DISFact.NonVac.realRest_holo_target` | `DISFact/Assembly/GenericVertexReal.lean` | theorem | proved | For a target with H3 and the regularity conditions |
 | P4.g0.a | `DISFact.pdfPreIntegrandD_eq_zero_of_gluonOp` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0.b | `DISFact.exists_op_leg_target` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
 | P4.g0.c | `DISFact.loopCoeff_target_like_of_mem_pdfGraphs_zero` | `DISFact/Assembly/GluonTreePdf.lean` | theorem | proved |  |
@@ -14032,6 +14136,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.D13 | `DISFact.CutGraph.Region.not_adj_photon_other_side` | `DISFact/Regions/RegionDec.lean` | theorem | proved |  |
 | RG.D14 | `DISFact.CutGraph.IsDISBase.photon_path_avoids` | `DISFact/Regions/RegionDec.lean` | theorem | proved | Q-I6 path lemma |
 | RG.D15 | `DISFact.CutGraph.exists_walk_flow` | `DISFact/Regions/RegionDec.lean` | theorem | proved | A walk carries a unit flow |
+| P5.G.d1 | `DISFact.RightExpandable` | `DISFact/Regions/RegularTarget.lean` | def | def |  |
+| P5.G.d2 | `DISFact.TargetSubgraph.pairLegsOf` | `DISFact/Regions/RegularTarget.lean` | def | def |  |
+| P5.G.d3 | `DISFact.TargetSubgraph.pairSlice` | `DISFact/Regions/RegularTarget.lean` | def | def |  |
+| P5.G.d4 | `DISFact.TargetSubgraph.MinusExpandable` | `DISFact/Regions/RegularTarget.lean` | def | def | Expansion in `k⁻` |
+| P5.G.d5 | `DISFact.TargetSubgraph.EdgeRegular` | `DISFact/Regions/RegularTarget.lean` | structure | def | Regular edge |
 | H3.d7 | `DISFact.TargetSubgraph.mulMomWeight` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Target with a momentum-dependent weight |
 | H3.3.a | `DISFact.le_max_mul_rpow_mul_of_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Lowering a Hölder exponent |
 | H3.3.b | `DISFact.TargetSubgraph.interior_prod_plus_ge` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Interior lower bound of the small-`k⁺` factor |
