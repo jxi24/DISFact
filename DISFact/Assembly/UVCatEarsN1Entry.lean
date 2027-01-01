@@ -230,7 +230,7 @@ theorem exists_rootInit_offTarget {a : Fin Γ.g.nH} (hu : (Γ.g.kind (Γ.g.vtx a
 
 /-- **[R.15a.3.E.h2n17g]** What the quark-line pass sees, the pass off the target sees. -/
 theorem SeenK.seen {w : Fin Γ.g.nV} (h : SeenK Γ σV σH Γ.g.nV w) : Seen Γ σV σH Γ.g.nV w := by
-  have h' : Canon.quarkSeed (Γ.relabel σV σH) (σV w) ≠ none := h
+  have h' : Canon.quarkSeed (Γ.relabel σV σH) (σV w) ≠ none := Canon.quarkSeed_of_reached h
   unfold Seen
   rwa [Canon.bfsFrom_mono (Γ := Γ.relabel σV σH) _ _ _ (σV w) h']
 

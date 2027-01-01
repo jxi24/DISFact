@@ -282,7 +282,7 @@ theorem ladder_isTree (hD : Γ.IsDIS) {V : Fin 5 → Fin Γ.g.nV} {f f' : Fin nf
       hsucc _ _ (hsucc _ _ (hsucc _ _ (hsucc _ _ h12.2))),
       hsucc _ _ (hsucc _ _ (hsucc _ _ h3)), hsucc _ _ (hsucc _ _ (hsucc _ _ h4))⟩
   have hqs : ∀ v, P 5 v → Canon.quarkSeed Γ v ≠ none := fun v hv => by
-    unfold Canon.quarkSeed
+    apply Canon.quarkSeed_of_reached
     rw [hnV]
     exact hv
   -- the up half-edges

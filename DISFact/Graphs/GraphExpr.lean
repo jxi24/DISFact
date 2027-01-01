@@ -205,9 +205,15 @@ def isQuarkLine (h : Fin Γ.g.nH) : Bool :=
   | _ => false
 
 /-- **[GE.7b7] Quark-line pass:** the search from the root through the quark lines off the target
-(B94 item 4 (A), project lead 2026-12-22). It does not depend on the cut. -/
+(B94 item 4 (A), project lead 2026-12-22). First follow only lines incident to a photon
+vertex, then all off-target quark lines (g1, project lead 2026-12-31). On the fusion
+ladder this leaves the line between the two quark-gluon vertices as a chord.
+Neither pass depends on the cut. -/
 def quarkSeed : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
-  bfsFrom Γ (fun h => isQuarkLine Γ h && !atTarget Γ h) (rootInit Γ) Γ.g.nV
+  bfsFrom Γ (fun h => isQuarkLine Γ h && !atTarget Γ h)
+    (bfsFrom Γ (fun h => (isQuarkLine Γ h && !atTarget Γ h) &&
+      ((Γ.g.kind (Γ.g.vtx h)).photonFlavor.isSome ||
+       (Γ.g.kind (Γ.g.vtx (Γ.g.pair h))).photonFlavor.isSome)) (rootInit Γ) Γ.g.nV) Γ.g.nV
 
 /-- **[GE.7b6]** Initial spanning-tree passes. Without a cut Wilson line (all DIS graphs): first the
 quark lines off the target [GE.7b7], then all lines off the target. A gluon joining two vertices of
@@ -1014,7 +1020,10 @@ theorem up_isTree_of_connected (connected : Γ.g.Connected) (r : Fin Γ.g.nV) (h
         bfsFrom_mono _ _ _ r hroot]
       exact hroot
     · have hq : quarkSeed Γ r ≠ none := by
-        unfold quarkSeed; rwa [bfsFrom_mono _ _ _ r hroot]
+        unfold quarkSeed
+        rw [bfsFrom_mono _ _ _ r (by rw [bfsFrom_mono _ _ _ r hroot]; exact hroot),
+          bfsFrom_mono _ _ _ r hroot]
+        exact hroot
       rwa [bfsFrom_mono _ _ _ r hq]
   exact isTree_of_inv _ (bfsFrom_inv _ _ h1 Γ.g.nV)
     (bfsFrom_all _ (fun _ => rfl) connected _ r hr1) r hr

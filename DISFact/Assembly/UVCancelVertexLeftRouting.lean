@@ -126,7 +126,10 @@ theorem vertexLeftQ_up (a : Bool) (f : Fin nf) : Canon.up (vertexLeftQ a f) = Ca
   rw [vertexLeftQ_hasCutWilson a f, h0]
   simp only [Bool.false_eq_true, ite_false]
   rw [vertexLeftQ_atTarget a f, vertexLeftQ_rootInit a f, vertexLeftQ_isQuarkLine a f]
-  simp only [vertexLeftQ_bfsFrom a f]
+  have hph : (fun v : Fin 5 => ((vertexLeftQ a f).g.kind v).photonFlavor.isSome) =
+      (fun v : Fin 5 => ((vertexLeftQ a (0 : Fin 1)).g.kind v).photonFlavor.isSome) := by
+    funext v; cases a <;> fin_cases v <;> rfl
+  simp only [vertexLeftQ_bfsFrom a f, congrFun hph] <;> rfl
 
 /-- **[R.15a.3.p3.h5zz35]** Wrapper (until the consumers use
 `vertexLeftQ`): `vertexLeftQ_up` at `a = false`. -/
