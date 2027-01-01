@@ -1,3 +1,4 @@
+import DISFact.Graphs.FusionStaged
 import DISFact.Renorm.Hypotheses
 import DISFact.DimReg.WilsonAxioms
 import DISFact.Graphs.GraphExprExamples
@@ -160,6 +161,16 @@ theorem fusion_cycle_sign (leftFirst rightFirst : Bool) :
     closedFermionLoops (Γ := { Γ with side := fun _ => true }) = 1 := by
   cases leftFirst <;> cases rightFirst <;> decide
 
+/-- **[GE.E24f1]** All four vertex orders have the same target and the
+same directed cycle in the staged DIS branch. -/
+theorem fusionChain_orders (leftFirst rightFirst : Bool) (k : Kin 1) (hk : k.pdf = none)
+    (R : MomentumRouting (fusionGraph leftFirst rightFirst)) :
+    fusionChain (Term.base k R) = some (0, [4, 6, 8, 2]) := by
+  have ht : fusionTarget (fusionGraph leftFirst rightFirst) = some 0 := by
+    cases leftFirst <;> cases rightFirst <;> decide
+  have hc := (fusion_cycle_sign leftFirst rightFirst).2.1
+  simp [fusionChain, Term.base, hk, ht, hc, guard]
+
 /-- **[G.37.G1]** The fusion word uses the positive-energy slash for each cut line,
 including the line whose outgoing quark half-edge is on the right of the cut.
 The exact contraction of this word with the gluon target tensor is checked by
@@ -196,6 +207,14 @@ private abbrev gluonPDFGraph : CutGraph 1 where
       field := ![.gluon, .gluon, .quark 0, .antiquark 0, .quark 0, .antiquark 0,
         .quark 0, .antiquark 0, .eikonal, .eikonal, .gluon, .gluon] }
   side := ![true, true, true, false, false]
+
+/-- **[GE.E32f1]** The staged PDF branch selects the operator path
+with the physical spectator in its middle and rejects the other species. -/
+theorem pdfFusionPath_ladder :
+    fusionTarget gluonPDFGraph = some 0 ∧
+    pdfFusionPath gluonPDFGraph (.quark 0) = some [6, 4, 2] ∧
+    pdfFusionPath gluonPDFGraph (.antiquark 0) = none := by
+  decide
 
 /-- **[G.38.E6]** The gluon-target PDF trace starts at the right operator and goes
 through the physical spectator cut to the left operator. The shared loop factor is `1`. -/
