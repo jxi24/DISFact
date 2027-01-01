@@ -388,45 +388,45 @@ R.15a.3.p2i.h4 | DISFact.GE.hardShape_unrelabel | CtHandbagRelabelRouting.lean:4
 R.15a.3.p2i.h5 | DISFact.GE.couplingFactor_relabel | CtHandbagRelabelRouting.lean:71 | Relabelling preserves the coupling factor of the bare dim-reg value
 R.15a.3.p2i.h6 | DISFact.GE.pinPlus_unrelabel | CtHandbagRelabelRouting.lean:78 | The pinned plus component agrees with that of the pulled-back routing
 R.15a.3.p2i.h7 | DISFact.GE.targetFactorEdges_relabel_two | CtHandbagRelabelRouting.lean:97 | For a target with two legs, one attached on each side of the cut, the target...
-R.15a.3.p2i.h8 | DISFact.GE.targetFactor_unrelabel_two | CtHandbagRelabelRouting.lean:118 | The target factor [GE.E11] of a relabelled base term at the transported assig...
-R.15a.3.p2i.h9 | DISFact.GE.filter_perm_map | CtHandbagRelabelRouting.lean:157 | Filtering commutes with transport of a list up to permutation
-R.15a.3.p2i.h10 | DISFact.GE.findField_unrelabel | CtHandbagRelabelRouting.lean:165 | Transport of the first half-edge of a species when its slot is unique
-R.15a.3.p2i.h11 | DISFact.GE.nextQuark_unrelabel | CtHandbagRelabelRouting.lean:189 | The next quark line transports when the quark slots are unique
-R.15a.3.p2i.h12 | DISFact.GE.walkQuark_unrelabel | CtHandbagRelabelRouting.lean:203 | The fermion walk transports when the quark slots are unique
-R.15a.3.p2i.h13 | DISFact.GE.findTarget_relabel | CtHandbagRelabelRouting.lean:216 | A unique target keeps its label under transport
-R.15a.3.p2i.h14 | DISFact.GE.openChain_unrelabel | CtHandbagRelabelRouting.lean:230 | Relabelling preserves a successful open chain with unique quark slots and a u...
-RG.11.d12b | DISFact.GE.cutReps_relabel_perm | CtHandbagRelabelRouting.lean:342 | Relabelling reorders the left-to-right cut representatives
-R.15a.3.p2i.h15 | DISFact.GE.cutReps_relabel_singleton | CtHandbagRelabelRouting.lean:358 | A single physical cut keeps its left-to-right orientation under relabelling
-R.15a.3.p2i.h16 | DISFact.GE.spin4_unrelabel | CtHandbagRelabelRouting.lean:365 | A transported assignment has the original spin index on each leg
-R.15a.3.p2i.h17 | DISFact.GE.tgtSpinOnly_unrelabel | CtHandbagRelabelRouting.lean:373 | Relabelling transports the spin restriction in the DIS assignment sum
-R.15a.3.p2i.h18 | DISFact.GE.sum_assign_unrelabel | CtHandbagRelabelRouting.lean:386 | The assignment sum can be reindexed along the half-edge permutation
-R.15a.3.p2i.h19 | DISFact.GE.assembleD_unrelabel_oneCut | CtHandbagRelabelRouting.lean:404 | The one-cut minus solve produces the same loop momenta before and after pulli...
-R.15a.3.p2i.h20 | DISFact.GE.termEvalDAt_unrelabel_oneCut | CtHandbagRelabelRouting.lean:429 | Once the one-cut pre-integrand transports at fixed loop momenta, the cut Jaco...
-R.15a.3.p2i.h21 | DISFact.GE.pairColorFactor_unrelabel | CtHandbagRelabelRouting.lean:449 | Each line colour factor at a transported assignment is the original line's fa...
-R.15a.3.p2i.h22 | DISFact.GE.prod_pairColorFactor_unrelabel | CtHandbagRelabelRouting.lean:467 | The product over line colour factors transports even when a permutation swaps...
-R.15a.3.p2i.h23 | DISFact.GE.integral_eq_of_lfMom_eq | CtHandbagRelabelRouting.lean:486 | The affine change of loop variables preserves the integral when the integrand...
-R.15a.3.p2i.h27 | DISFact.GE.findField_unrelabel_of_le_one | CtHandbagRelabelRouting.lean:507 | Transport of any half-edge of a species when its slot is unique
-R.15a.3.p2i.h28 | DISFact.GE.slotHE_unrelabel | CtHandbagRelabelRouting.lean:524 | The slot half-edges [GE.E6b] of a vertex transport when every species occurs...
-R.15a.3.p2i.h29 | DISFact.GE.vertexColorFactor_unrelabel | CtHandbagRelabelRouting.lean:535 | The vertex colour factor [GE.E33ab.t27] at a transported assignment is the or...
-R.15a.3.p2i.h35 | DISFact.GE.propMom_base_unrelabel | CtHandbagRelabelRouting.lean:590 | The propagator momentum [GE.12c] of a relabelled base term on the image of a...
-R.15a.3.p2i.h36 | DISFact.GE.ltCoeff_base_unrelabel | CtHandbagRelabelRouting.lean:597 | The regulated coefficient [GE.E21a] transports along the half-edge permutation
-R.15a.3.p2i.h37 | DISFact.GE.quarkLineD_base_unrelabel | CtHandbagRelabelRouting.lean:606 | The quark line [GE.E22] of a relabelled base term on the image of a half-edge...
-R.15a.3.p2i.h38 | DISFact.GE.ctVertexLineD_base_unrelabel | CtHandbagRelabelRouting.lean:617 | The counterterm vertex line [GE.E24i] transports along the half-edge permutation
-R.15a.3.p2i.h39 | DISFact.GE.vertexLineD_nil_unrelabel | CtHandbagRelabelRouting.lean:630 | Without gluon terms, the vertex line [GE.E24c] transports along the vertex pe...
-R.15a.3.p2i.h40 | DISFact.GE.chainElemsD_nil_unrelabel | CtHandbagRelabelRouting.lean:639 | Without gluon terms, the chain factors [GE.E24f] along the transported flow a...
-R.15a.3.p2i.h41 | DISFact.GE.gluonReps_eq_nil | CtHandbagRelabelRouting.lean:654 | A graph without gluon half-edges has no gluon representatives [GE.E24a]
-R.15a.3.p2i.h42 | DISFact.GE.chainMatTD_eq_of_noGluon | CtHandbagRelabelRouting.lean:659 | Without gluon half-edges, the chain matrix [GE.E24l] is the matrix of the bar...
-R.15a.3.p2i.h43 | DISFact.GE.chainMatTD_base_unrelabel_of_noGluon | CtHandbagRelabelRouting.lean:666 | Without gluon half-edges, the chain matrix [GE.E24l] of a relabelled base ter...
-R.15a.3.p2i.h24 | DISFact.CtGraphs.quarkSlots_ctHandbag | CtHandbagRelabelRouting.lean:689 | A counterterm handbag has at most one quark slot of each flavour at every vertex
-R.15a.3.p2i.h25 | DISFact.CtGraphs.openChain_ctHandbag_relabel | CtHandbagRelabelRouting.lean:700 | The open chain of every relabelled counterterm handbag is the half-edge image...
-R.15a.3.p2i.h26 | DISFact.CtGraphs.closedFermionLoops_ctHandbag_relabel | CtHandbagRelabelRouting.lean:730 | No walk in a counterterm handbag returns to its initial half-edge, so the clo...
-R.15a.3.p2i.h34 | DISFact.CtGraphs.filter_length_le_one_of_nodup | CtHandbagRelabelRouting.lean:755 | A list whose image is duplicate-free has at most one element of each image value
-R.15a.3.p2i.h30 | DISFact.CtGraphs.pairColorFactor_pair_ctHandbag | CtHandbagRelabelRouting.lean:765 | Each line colour factor of a counterterm handbag is symmetric in the two half...
-R.15a.3.p2i.h31 | DISFact.CtGraphs.prod_pairColorFactor_ctHandbag_relabel | CtHandbagRelabelRouting.lean:777 | The line part of the colour factor [GE.E25] of a relabelled counterterm handb...
-R.15a.3.p2i.h32 | DISFact.CtGraphs.slots_ctHandbag | CtHandbagRelabelRouting.lean:792 | Every vertex of a counterterm handbag carries each species at most once, and...
-R.15a.3.p2i.h33 | DISFact.CtGraphs.colorFactorD_ctHandbag_relabel | CtHandbagRelabelRouting.lean:807 | The colour factor [GE.E25] of a relabelled counterterm handbag at the transpo...
-R.15a.3.p2i.h44 | DISFact.CtGraphs.preIntegrandD_ctHandbag_relabel | CtHandbagRelabelRouting.lean:822 | The pre-integrand [GE.E26] of a relabelled counterterm handbag equals that of...
-R.15a.3.p2i.h45 | DISFact.CtGraphs.termEvalDAt_ctHandbag_relabel | CtHandbagRelabelRouting.lean:895 | [GE.E29] of a relabelled counterterm handbag at fixed loop momenta equals tha...
+R.15a.3.p2i.h8 | DISFact.GE.targetFactor_unrelabel_two | CtHandbagRelabelRouting.lean:112 | The target factor [GE.E11] of a relabelled base term at the transported assig...
+R.15a.3.p2i.h9 | DISFact.GE.filter_perm_map | CtHandbagRelabelRouting.lean:151 | Filtering commutes with transport of a list up to permutation
+R.15a.3.p2i.h10 | DISFact.GE.findField_unrelabel | CtHandbagRelabelRouting.lean:159 | Transport of the first half-edge of a species when its slot is unique
+R.15a.3.p2i.h11 | DISFact.GE.nextQuark_unrelabel | CtHandbagRelabelRouting.lean:183 | The next quark line transports when the quark slots are unique
+R.15a.3.p2i.h12 | DISFact.GE.walkQuark_unrelabel | CtHandbagRelabelRouting.lean:197 | The fermion walk transports when the quark slots are unique
+R.15a.3.p2i.h13 | DISFact.GE.findTarget_relabel | CtHandbagRelabelRouting.lean:210 | A unique target keeps its label under transport
+R.15a.3.p2i.h14 | DISFact.GE.openChain_unrelabel | CtHandbagRelabelRouting.lean:224 | Relabelling preserves a successful open chain with unique quark slots and a u...
+RG.11.d12b | DISFact.GE.cutReps_relabel_perm | CtHandbagRelabelRouting.lean:336 | Relabelling reorders the left-to-right cut representatives
+R.15a.3.p2i.h15 | DISFact.GE.cutReps_relabel_singleton | CtHandbagRelabelRouting.lean:352 | A single physical cut keeps its left-to-right orientation under relabelling
+R.15a.3.p2i.h16 | DISFact.GE.spin4_unrelabel | CtHandbagRelabelRouting.lean:359 | A transported assignment has the original spin index on each leg
+R.15a.3.p2i.h17 | DISFact.GE.tgtSpinOnly_unrelabel | CtHandbagRelabelRouting.lean:367 | Relabelling transports the spin restriction in the DIS assignment sum
+R.15a.3.p2i.h18 | DISFact.GE.sum_assign_unrelabel | CtHandbagRelabelRouting.lean:380 | The assignment sum can be reindexed along the half-edge permutation
+R.15a.3.p2i.h19 | DISFact.GE.assembleD_unrelabel_oneCut | CtHandbagRelabelRouting.lean:398 | The one-cut minus solve produces the same loop momenta before and after pulli...
+R.15a.3.p2i.h20 | DISFact.GE.termEvalDAt_unrelabel_oneCut | CtHandbagRelabelRouting.lean:423 | Once the one-cut pre-integrand transports at fixed loop momenta, the cut Jaco...
+R.15a.3.p2i.h21 | DISFact.GE.pairColorFactor_unrelabel | CtHandbagRelabelRouting.lean:443 | Each line colour factor at a transported assignment is the original line's fa...
+R.15a.3.p2i.h22 | DISFact.GE.prod_pairColorFactor_unrelabel | CtHandbagRelabelRouting.lean:461 | The product over line colour factors transports even when a permutation swaps...
+R.15a.3.p2i.h23 | DISFact.GE.integral_eq_of_lfMom_eq | CtHandbagRelabelRouting.lean:480 | The affine change of loop variables preserves the integral when the integrand...
+R.15a.3.p2i.h27 | DISFact.GE.findField_unrelabel_of_le_one | CtHandbagRelabelRouting.lean:501 | Transport of any half-edge of a species when its slot is unique
+R.15a.3.p2i.h28 | DISFact.GE.slotHE_unrelabel | CtHandbagRelabelRouting.lean:518 | The slot half-edges [GE.E6b] of a vertex transport when every species occurs...
+R.15a.3.p2i.h29 | DISFact.GE.vertexColorFactor_unrelabel | CtHandbagRelabelRouting.lean:529 | The vertex colour factor [GE.E33ab.t27] at a transported assignment is the or...
+R.15a.3.p2i.h35 | DISFact.GE.propMom_base_unrelabel | CtHandbagRelabelRouting.lean:584 | The propagator momentum [GE.12c] of a relabelled base term on the image of a...
+R.15a.3.p2i.h36 | DISFact.GE.ltCoeff_base_unrelabel | CtHandbagRelabelRouting.lean:591 | The regulated coefficient [GE.E21a] transports along the half-edge permutation
+R.15a.3.p2i.h37 | DISFact.GE.quarkLineD_base_unrelabel | CtHandbagRelabelRouting.lean:600 | The quark line [GE.E22] of a relabelled base term on the image of a half-edge...
+R.15a.3.p2i.h38 | DISFact.GE.ctVertexLineD_base_unrelabel | CtHandbagRelabelRouting.lean:611 | The counterterm vertex line [GE.E24i] transports along the half-edge permutation
+R.15a.3.p2i.h39 | DISFact.GE.vertexLineD_nil_unrelabel | CtHandbagRelabelRouting.lean:624 | Without gluon terms, the vertex line [GE.E24c] transports along the vertex pe...
+R.15a.3.p2i.h40 | DISFact.GE.chainElemsD_nil_unrelabel | CtHandbagRelabelRouting.lean:633 | Without gluon terms, the chain factors [GE.E24f] along the transported flow a...
+R.15a.3.p2i.h41 | DISFact.GE.gluonReps_eq_nil | CtHandbagRelabelRouting.lean:648 | A graph without gluon half-edges has no gluon representatives [GE.E24a]
+R.15a.3.p2i.h42 | DISFact.GE.chainMatTD_eq_of_noGluon | CtHandbagRelabelRouting.lean:653 | Without gluon half-edges, the chain matrix [GE.E24l] is the matrix of the bar...
+R.15a.3.p2i.h43 | DISFact.GE.chainMatTD_base_unrelabel_of_noGluon | CtHandbagRelabelRouting.lean:660 | Without gluon half-edges, the chain matrix [GE.E24l] of a relabelled base ter...
+R.15a.3.p2i.h24 | DISFact.CtGraphs.quarkSlots_ctHandbag | CtHandbagRelabelRouting.lean:683 | A counterterm handbag has at most one quark slot of each flavour at every vertex
+R.15a.3.p2i.h25 | DISFact.CtGraphs.openChain_ctHandbag_relabel | CtHandbagRelabelRouting.lean:694 | The open chain of every relabelled counterterm handbag is the half-edge image...
+R.15a.3.p2i.h26 | DISFact.CtGraphs.closedFermionLoops_ctHandbag_relabel | CtHandbagRelabelRouting.lean:724 | No walk in a counterterm handbag returns to its initial half-edge, so the clo...
+R.15a.3.p2i.h34 | DISFact.CtGraphs.filter_length_le_one_of_nodup | CtHandbagRelabelRouting.lean:749 | A list whose image is duplicate-free has at most one element of each image value
+R.15a.3.p2i.h30 | DISFact.CtGraphs.pairColorFactor_pair_ctHandbag | CtHandbagRelabelRouting.lean:759 | Each line colour factor of a counterterm handbag is symmetric in the two half...
+R.15a.3.p2i.h31 | DISFact.CtGraphs.prod_pairColorFactor_ctHandbag_relabel | CtHandbagRelabelRouting.lean:771 | The line part of the colour factor [GE.E25] of a relabelled counterterm handb...
+R.15a.3.p2i.h32 | DISFact.CtGraphs.slots_ctHandbag | CtHandbagRelabelRouting.lean:786 | Every vertex of a counterterm handbag carries each species at most once, and...
+R.15a.3.p2i.h33 | DISFact.CtGraphs.colorFactorD_ctHandbag_relabel | CtHandbagRelabelRouting.lean:801 | The colour factor [GE.E25] of a relabelled counterterm handbag at the transpo...
+R.15a.3.p2i.h44 | DISFact.CtGraphs.preIntegrandD_ctHandbag_relabel | CtHandbagRelabelRouting.lean:816 | The pre-integrand [GE.E26] of a relabelled counterterm handbag equals that of...
+R.15a.3.p2i.h45 | DISFact.CtGraphs.termEvalDAt_ctHandbag_relabel | CtHandbagRelabelRouting.lean:889 | [GE.E29] of a relabelled counterterm handbag at fixed loop momenta equals tha...
 R.15a.3.p2i.h46 | DISFact.CtGraphs.exists_routing_relabel | CtHandbagRelabelValue.lean:21 | A relabelled graph has a routing [GE.7] when the canonical routing of the ori...
 R.15a.3.p2i.h47 | DISFact.CtGraphs.uvSubsOf_eq_nil_of_target' | CtHandbagRelabelValue.lean:38 | No UV subtraction [GE.19a] when a target half-edge, of either orientation, ha...
 R.15a.3.p2i.h48 | DISFact.CtGraphs.termEvalDAt_eq_of_lfMom_handbag | CtHandbagRelabelValue.lean:63 | [GE.E29] of a handbag at matching cut momenta
@@ -571,7 +571,8 @@ GE.E11w3 | DISFact.GE.legChains_catEarsVertexRightFG | FermionOrderCatEars.lean:
 GE.E11w3a | DISFact.GE.fermionOrderSign_catEarsVertexRightFG | FermionOrderCatEars.lean:110 | The chains of `catEarsVertexRightFG` do not cross
 GE.E11w4 | DISFact.GE.legChains_catEarsCtCurrentLeftFG | FermionOrderCatEars.lean:120 | The two open chains of `catEarsCtCurrentLeftFG`
 GE.E11w5 | DISFact.GE.legChains_catEarsCtCurrentRightFG | FermionOrderCatEars.lean:141 | The two open chains of `catEarsCtCurrentRightFG`
-GE.E11u | DISFact.GE.targetFactor_unrelabel_of_complete | FermionOrderRelabel.lean:20 | The target factor of a base term does not depend on the labelling (Q-IDFERM (a))
+GE.E11u | DISFact.GE.targetFactor_unrelabel_of_complete_all | FermionOrderRelabel.lean:17 | With B184 sorting every target list, completeness of the open quark chains su...
+GE.E11u | DISFact.GE.targetFactor_unrelabel_of_complete | FermionOrderRelabel.lean:65 | The target factor of a base term does not depend on the labelling (Q-IDFERM (a))
 GE.E11h3 | DISFact.GE.signNext_spec | FermionOrderWellFormed.lean:10 | What a step to a unique next half-edge says
 GE.E11h4 | DISFact.GE.signNext_eq_some | FermionOrderWellFormed.lean:32 | The next half-edge from a unique candidate
 GE.E11p | DISFact.GE.signIter | FermionOrderWellFormed.lean:54 | The half-edge after exactly `n` steps, if the chain is that long
@@ -616,9 +617,9 @@ P5.G.b.1.b1 | DISFact.NonVac.nest_vector | GenericLadder.lean:113 | The metric w
 P5.G.b.1.b2 | DISFact.NonVac.rung_vector | GenericLadder.lean:126 | The momentum words add up to a vector, massive `P`
 P5.G.b.1.b | DISFact.NonVac.hardMat_ladder | GenericLadder.lean:157 | The hard line of the exact ladder cut is a vector , in both photon modes
 P5.G.b.1.c1 | DISFact.NonVac.sum_exact_gen | GenericLadder.lean:258 | The target sum of the exact term for every amplitude
-P5.G.b.1.c2 | DISFact.NonVac.preIntegrandD_exact_gen | GenericLadder.lean:327 | The pre-integrand of an exact real-emission term for every amplitude
-P5.G.b.1.c3 | DISFact.NonVac.preIntegrandD_ladder_gen | GenericLadder.lean:380 | The pre-integrand of the exact ladder cut for every amplitude, matrix form
-P5.G.b.1.c | DISFact.NonVac.ladder_pre_gen | GenericLadder.lean:417 | The pre-integrand of the exact ladder cut for every target amplitude , as [P5...
+P5.G.b.1.c2 | DISFact.NonVac.preIntegrandD_exact_gen | GenericLadder.lean:324 | The pre-integrand of an exact real-emission term for every amplitude
+P5.G.b.1.c3 | DISFact.NonVac.preIntegrandD_ladder_gen | GenericLadder.lean:377 | The pre-integrand of the exact ladder cut for every amplitude, matrix form
+P5.G.b.1.c | DISFact.NonVac.ladder_pre_gen | GenericLadder.lean:414 | The pre-integrand of the exact ladder cut for every target amplitude , as [P5...
 P5.G.b.2.a1 | DISFact.NonVac.integral_azimuth_one | GenericLadderAngles.lean:17 | The integral of the first inverse power over the azimuth
 P5.G.b.2.h1 | DISFact.NonVac.polar_pos | GenericLadderAngles.lean:56 | The radicand is positive on `[0, 1]`
 P5.G.b.2.h2 | DISFact.NonVac.hasDerivAt_polar_root | GenericLadderAngles.lean:69 | The derivative of the root
@@ -1673,8 +1674,8 @@ P4.h13.reg.c3.h6 | DISFact.RegionReal.LoopRoute.shape | HardKernelRegionRealPre.
 P4.h13.reg.c3.d | DISFact.RegionReal.LoopRoute.twoCutReal | HardKernelRegionRealPre.lean:150 | The two-cut data [P4.h13.reg.a.d1] of the region term, for a cut quark line `...
 P4.h13.reg.c3.d3 | DISFact.RegionReal.hardMat | HardKernelRegionRealPre.lean:218 | The matrix of the hard line for a photon mode
 P4.h13.reg.c3.e | DISFact.RegionReal.sum_target | HardKernelRegionRealPre.lean:224 | The target sum
-P4.h13.reg.c3.h7 | DISFact.RegionReal.sum_outer | HardKernelRegionRealPre.lean:304 | The spin sum of the quark projector over the ends of the hard line
-P4.h13.reg.c3.f | DISFact.RegionReal.preIntegrandD_real | HardKernelRegionRealPre.lean:320 | The pre-integrand of the region term `T_{T} Γ`
+P4.h13.reg.c3.h7 | DISFact.RegionReal.sum_outer | HardKernelRegionRealPre.lean:301 | The spin sum of the quark projector over the ends of the hard line
+P4.h13.reg.c3.f | DISFact.RegionReal.preIntegrandD_real | HardKernelRegionRealPre.lean:317 | The pre-integrand of the region term `T_{T} Γ`
 P4.h13.reg.b.d1 | DISFact.DR.isoInt | HardKernelRegionRealRadial.lean:20 | The integrand `F(l_T²)`
 P4.h13.reg.b.n1 | DISFact.DR.radialDRAny_of_eqOn_zero | HardKernelRegionRealRadial.lean:25 | The radial continuation of a function that is `0` on `(0, ∞)`
 P4.h13.reg.b.n2 | DISFact.DR.splitDR_iso_of_jump | HardKernelRegionRealRadial.lean:35 | A jump at the end of the support makes the regulated value `0`
@@ -2930,7 +2931,7 @@ P5.V.1.S1.c3 | DISFact.NonVac.factorTerm_exactT | NonVacuityStruckPre.lean:75 | 
 P5.V.1.S1.c4a | DISFact.NonVac.fone_fmul | NonVacuityStruckPre.lean:80 | The unit flat line is a left unit
 P5.V.1.S1.c4 | DISFact.NonVac.chainLineD_eq_hard | NonVacuityStruckPre.lean:83 | The full flat line is the hard line if both ends are at the target
 P5.V.1.S1.c5 | DISFact.NonVac.sum_exact_target | NonVacuityStruckPre.lean:95 | The target sum of the exact term
-P5.V.1.S1.c6 | DISFact.NonVac.preIntegrandD_exact | NonVacuityStruckPre.lean:169 | The pre-integrand of an exact real-emission term with a target of the form [P...
+P5.V.1.S1.c6 | DISFact.NonVac.preIntegrandD_exact | NonVacuityStruckPre.lean:166 | The pre-integrand of an exact real-emission term with a target of the form [P...
 P5.V.1.S1.a1 | DISFact.DR.radialAdmissible_of_sq | NonVacuityStruckRadial.lean:19 | A function of `ρ²` that is continuous, vanishes for large `ρ²` and is analyti...
 P5.V.1.S1.a2 | DISFact.DR.splitDR_of_full | NonVacuityStruckRadial.lean:68 | The split continuation of an integrand with bounded support is the convergent...
 P5.V.1.S1.d1 | DISFact.DR.linInt | NonVacuityStruckRadial.lean:112 | The transverse integrand of an exact real cut
@@ -3925,7 +3926,7 @@ P4.h8.r1.h20 | DISFact.OrderOne.preIntegrandPPT_relabel_of | OrderOneRelabelPre.
 P4.h8.r1.h21 | DISFact.OrderOne.targetFactorOn_triple_of | OrderOneRelabelPre.lean:331 | The target amplitude [GE.E11] on three legs of a term without a mapped blob l...
 P4.h8.r1.h22 | DISFact.OrderOne.mergeSort_eq_of_perm | OrderOneRelabelPre.lean:347 | Sorting two permuted lists by an injective key gives the same list
 P4.h8.r1.h23 | DISFact.OrderOne.targetFactorEdges_relabel_three | OrderOneRelabelPre.lean:367 | The target-leg order [GE.E11] of a three-leg target with distinct keys transp...
-P4.h8.r1.h24 | DISFact.OrderOne.targetFactor_relabel_three | OrderOneRelabelPre.lean:393 | The target factor [GE.E11] of a three-leg target with distinct keys at the tr...
+P4.h8.r1.h24 | DISFact.OrderOne.targetFactor_relabel_three | OrderOneRelabelPre.lean:392 | The target factor [GE.E11] of a three-leg target with distinct keys at the tr...
 P4.h8.r2.h9 | DISFact.OrderOne.relP | OrderOneRelabelWilson.lean:26 | Partner, vertex, species and kind in a labelling, with the permutations implicit
 P4.h8.r2.h9 | DISFact.OrderOne.relV | OrderOneRelabelWilson.lean:30 | Vertex of a labelled half-edge
 P4.h8.r2.h9 | DISFact.OrderOne.relVP | OrderOneRelabelWilson.lean:34 | Vertex of the partner of a labelled half-edge
@@ -4120,17 +4121,17 @@ P4.h8.w.d18 | DISFact.OrderOne.wardHIdx | OrderOneWardSum.lean:44 | Index of one
 P4.h8.w.d19 | DISFact.OrderOne.adjAssign | OrderOneWardSum.lean:53 | Assignment of the cut-adjacent graph with given target labels
 P4.h8.w.d20 | DISFact.OrderOne.wilsonAssign | OrderOneWardSum.lean:61 | Assignment of the Wilson graph with given target labels
 P4.h8.w.h29 | DISFact.OrderOne.targetFactorEdges_three | OrderOneWardSum.lean:70 | Slot order [GE.E11] of a three-leg target with the legs of the representatives
-P4.h8.w.d21 | DISFact.OrderOne.wardSlots | OrderOneWardSum.lean:97 | Slot order of the target legs of the representatives
-P4.h8.w.h30 | DISFact.OrderOne.targetFactorEdges_adjacent | OrderOneWardSum.lean:100 | Slot order [GE.E11] at the cut-adjacent graph
-P4.h8.w.h31 | DISFact.OrderOne.targetFactorEdges_wilson | OrderOneWardSum.lean:121 | Slot order [GE.E11] at the Wilson graph
-P4.h8.w.h32 | DISFact.OrderOne.targetFactor_adjAssign | OrderOneWardSum.lean:143 | Target factor of the cut-adjacent graph on [P4.h8.w.d19]
-P4.h8.w.h33 | DISFact.OrderOne.targetFactor_wilsonAssign | OrderOneWardSum.lean:160 | Target factor of the Wilson graph on [P4.h8.w.d20]
-P4.h8.w.h34 | DISFact.OrderOne.colorFactorD_adjAssign | OrderOneWardSum.lean:177 | Colour factor of the cut-adjacent graph on [P4.h8.w.d19]
-P4.h8.w.h35 | DISFact.OrderOne.col_eq_of_adjacent | OrderOneWardSum.lean:193 | Colour deltas of the cut-adjacent graph
-P4.h8.w.h36 | DISFact.OrderOne.sum_adjacent | OrderOneWardSum.lean:243 | Index sum of the cut-adjacent graph
-P4.h8.w.h37 | DISFact.OrderOne.colorFactorD_wilson_eq | OrderOneWardSum.lean:330 | Colour factor of the Wilson graph on an assignment
-P4.h8.w.h38 | DISFact.OrderOne.vertexColorFactor_wilson_op | OrderOneWardSum.lean:365 | Operator colour deltas of the Wilson graph
-P4.h8.w.h39 | DISFact.OrderOne.sum_wilson | OrderOneWardSum.lean:383 | Index sum of the Wilson graph; the antiquark orientation has the sign of Q7
+P4.h8.w.d21 | DISFact.OrderOne.wardSlots | OrderOneWardSum.lean:96 | Slot order of the target legs of the representatives
+P4.h8.w.h30 | DISFact.OrderOne.targetFactorEdges_adjacent | OrderOneWardSum.lean:99 | Slot order [GE.E11] at the cut-adjacent graph
+P4.h8.w.h31 | DISFact.OrderOne.targetFactorEdges_wilson | OrderOneWardSum.lean:120 | Slot order [GE.E11] at the Wilson graph
+P4.h8.w.h32 | DISFact.OrderOne.targetFactor_adjAssign | OrderOneWardSum.lean:142 | Target factor of the cut-adjacent graph on [P4.h8.w.d19]
+P4.h8.w.h33 | DISFact.OrderOne.targetFactor_wilsonAssign | OrderOneWardSum.lean:159 | Target factor of the Wilson graph on [P4.h8.w.d20]
+P4.h8.w.h34 | DISFact.OrderOne.colorFactorD_adjAssign | OrderOneWardSum.lean:176 | Colour factor of the cut-adjacent graph on [P4.h8.w.d19]
+P4.h8.w.h35 | DISFact.OrderOne.col_eq_of_adjacent | OrderOneWardSum.lean:192 | Colour deltas of the cut-adjacent graph
+P4.h8.w.h36 | DISFact.OrderOne.sum_adjacent | OrderOneWardSum.lean:242 | Index sum of the cut-adjacent graph
+P4.h8.w.h37 | DISFact.OrderOne.colorFactorD_wilson_eq | OrderOneWardSum.lean:329 | Colour factor of the Wilson graph on an assignment
+P4.h8.w.h38 | DISFact.OrderOne.vertexColorFactor_wilson_op | OrderOneWardSum.lean:364 | Operator colour deltas of the Wilson graph
+P4.h8.w.h39 | DISFact.OrderOne.sum_wilson | OrderOneWardSum.lean:382 | Index sum of the Wilson graph; the antiquark orientation has the sign of Q7
 P4.h13.anti.m.a1 | DISFact.RegionReal.rawMat_rungWord | OrderTwoAntiLadder.lean:22 | The words of the rung are the values [P4.h13.reg.c5.d1], [P4.h13.reg.c5.d2]
 P4.h13.anti.m.a2 | DISFact.RegionReal.rungWord_neg | OrderTwoAntiLadder.lean:54 | The words with the opposite momentum on the uncut lines
 P4.h13.anti.m.a3 | DISFact.RegionReal.hardMat_rev | OrderTwoAntiLadder.lean:64 | The hard line of the reversed rung is the one of the rung, if the uncut lines...
@@ -4153,10 +4154,10 @@ P4.h13.anti.l.b6 | DISFact.RegionReal.rev_target | OrderTwoAntiLadderPre.lean:13
 P4.h13.anti.l.c1 | DISFact.RegionReal.colour_ladder | OrderTwoAntiLadderPre.lean:144 | The colour sum of the rung [P4.h13.reg.c3.e]
 P4.h13.anti.l.c2 | DISFact.RegionReal.colour_rev | OrderTwoAntiLadderPre.lean:163 | The colour sum of the reversed rung
 P4.h13.anti.l.c3 | DISFact.RegionReal.sum_target_rev | OrderTwoAntiLadderPre.lean:178 | The target sum of the reversed rung
-P4.h13.anti.l.z1 | DISFact.RegionReal.preIntegrandD_rev_zero | OrderTwoAntiLadderPre.lean:236 | The pre-integrand of a term on the reversed chain is `0` if its pieces are
-P4.h13.anti.l.z2 | DISFact.RegionReal.rev_lines | OrderTwoAntiLadderPre.lean:254 | The lines of the reversed rung, for a term with plain insertions
-P4.h13.anti.l.z3 | DISFact.RegionReal.preIntegrandD_rev_x | OrderTwoAntiLadderPre.lean:296 | On the reversed rung every term with `T_{T,x}` has pre-integrand `0`
-P4.h13.anti.l.z4 | DISFact.RegionReal.preIntegrandD_rev_y | OrderTwoAntiLadderPre.lean:356 | On the reversed rung every term with `T_{T,y}` has pre-integrand `0`
+P4.h13.anti.l.z1 | DISFact.RegionReal.preIntegrandD_rev_zero | OrderTwoAntiLadderPre.lean:235 | The pre-integrand of a term on the reversed chain is `0` if its pieces are
+P4.h13.anti.l.z2 | DISFact.RegionReal.rev_lines | OrderTwoAntiLadderPre.lean:253 | The lines of the reversed rung, for a term with plain insertions
+P4.h13.anti.l.z3 | DISFact.RegionReal.preIntegrandD_rev_x | OrderTwoAntiLadderPre.lean:295 | On the reversed rung every term with `T_{T,x}` has pre-integrand `0`
+P4.h13.anti.l.z4 | DISFact.RegionReal.preIntegrandD_rev_y | OrderTwoAntiLadderPre.lean:355 | On the reversed rung every term with `T_{T,y}` has pre-integrand `0`
 P4.h13.anti.n.a0 | DISFact.RegionReal.map_map_eq | OrderTwoAntiLadderSum.lean:23 | Two maps of a list in the two orders
 P4.h13.anti.n.a0b | DISFact.RegionReal.gPower_ladder | OrderTwoAntiLadderSum.lean:29 | The coupling power of the rung
 P4.h13.anti.n.a0c | DISFact.RegionReal.evalD_single_bare | OrderTwoAntiLadderSum.lean:32 | The value of one term without PDF counterterm
@@ -4209,8 +4210,8 @@ P4.h13.anti.o.a6 | DISFact.RegionReal.words_momenta | OrderTwoAntiReal.lean:113 
 P4.h13.anti.o.a7 | DISFact.RegionReal.trace_hardThree_rev | OrderTwoAntiReal.lean:128 | The hard piece of a nested term read backwards, with the opposite momentum on...
 P4.h13.anti.o.a8 | DISFact.RegionReal.trace_modes | OrderTwoAntiReal.lean:162 | A combination of the two photon modes
 P4.h13.anti.o.b1 | DISFact.RegionReal.sum_target_real_rev | OrderTwoAntiReal.lean:177 | The target sum of the reversed graph
-P4.h13.anti.o.b2 | DISFact.RegionReal.preIntegrandD_real_rev | OrderTwoAntiReal.lean:265 | The pre-integrand of `T_{T} Γ` on the reversed graph
-P4.h13.anti.o.b3 | DISFact.RegionReal.preIntegrandD_nest_rev | OrderTwoAntiReal.lean:321 | The pre-integrand of a nested term on the reversed graph, from its two pieces
+P4.h13.anti.o.b2 | DISFact.RegionReal.preIntegrandD_real_rev | OrderTwoAntiReal.lean:262 | The pre-integrand of `T_{T} Γ` on the reversed graph
+P4.h13.anti.o.b3 | DISFact.RegionReal.preIntegrandD_nest_rev | OrderTwoAntiReal.lean:318 | The pre-integrand of a nested term on the reversed graph, from its two pieces
 P4.h13.anti.q.l | DISFact.RegionReal.preIntegrandD_nestLeft_rev | OrderTwoAntiRealNest.lean:19 | The pre-integrand of `T_{T} T_{T,x} Γ` on the reversed graph is the one of th...
 P4.h13.anti.q.r | DISFact.RegionReal.preIntegrandD_nestRight_rev | OrderTwoAntiRealNest.lean:154 | The pre-integrand of `T_{T} T_{T,x} Γ` on the reversed graph is the one of th...
 P4.h13.anti.p.a1 | DISFact.RegionReal.colour_three | OrderTwoAntiRealPre.lean:20 | The colour sums of the three graphs
@@ -4288,24 +4289,24 @@ P4.h13.anti.v.t2 | DISFact.GE.targetFactorOn_two | OrderTwoAntiRev.lean:460 | Th
 P4.h13.anti.v.t3 | DISFact.GE.idx_cast | OrderTwoAntiRev.lean:477 | A change of species keeps the spinor and colour index
 P4.h13.anti.v.t4 | DISFact.GE.sum_tgt_congr | OrderTwoAntiRev.lean:484 | A sum over the assignments depends on the target's spinor indices only throug...
 P4.h13.anti.v.t5 | DISFact.GE.sum_target_cj | OrderTwoAntiRev.lean:535 | The target sum
-P4.h13.anti.v.m1 | DISFact.GE.chainMat_const | OrderTwoAntiRev.lean:632 | Without target gluons the chain matrices do not depend on the target's Lorent...
-P4.h13.anti.v.m2 | DISFact.GE.lineMat_target_eq_one | OrderTwoAntiRev.lean:640 | The line matrix of a target line without insertions
-P4.h13.anti.v.m3 | DISFact.GE.preIntegrandD_rev_of_labels | OrderTwoAntiRev.lean:651 | The pre-integrand of the reversed graph with the target `T` is the one of the...
-P4.h13.anti.v.l1 | DISFact.GE.isPh | OrderTwoAntiRev.lean:768 | The vertex where the line of `b` starts is a current or its counterterm
-P4.h13.anti.v.l1 | DISFact.GE.atG | OrderTwoAntiRev.lean:774 | The gluon line of `r` ends at the vertex where the line of `b` starts, which...
-P4.h13.anti.v.l2 | DISFact.GE.ClosedLabels | OrderTwoAntiRev.lean:780 | Every index is contracted within the chain `hs`
-P4.h13.anti.v.l3 | DISFact.GE.phCnt | OrderTwoAntiRev.lean:786 | How often the label `k` occurs in a photon vertex with label `n`
-P4.h13.anti.v.l3 | DISFact.GE.vCnt | OrderTwoAntiRev.lean:791 | How often the label `k` occurs at the vertex where the line of `b` starts
-P4.h13.anti.v.l3 | DISFact.GE.EndNL | OrderTwoAntiRev.lean:801 | An end without labels, or a label
-P4.h13.anti.v.l4 | DISFact.GE.vertex_count | OrderTwoAntiRev.lean:806 | The labels at a vertex
-P4.h13.anti.v.l5 | DISFact.GE.foldr_count | OrderTwoAntiRev.lean:882 | The labels of an ordered product
-P4.h13.anti.v.l5 | DISFact.GE.places_sum | OrderTwoAntiRev.lean:896 | A sum over the vertices of the chain
-P4.h13.anti.v.l6 | DISFact.GE.sum_vCnt | OrderTwoAntiRev.lean:912 | The number of times a label occurs on the chain
-P4.h13.anti.v.l7 | DISFact.GE.labels_closed | OrderTwoAntiRev.lean:1027 | The labels of the hard part are closed
-P4.h13.anti.v | DISFact.GE.preIntegrandD_rev | OrderTwoAntiRev.lean:1069 | Charge conjugation of the pre-integrand
-P4.h13.anti.v.r1 | DISFact.GE.ladder_openQuarkChain | OrderTwoAntiRev.lean:1083 | The rung has one open quark chain
-P4.h13.anti.v.r2 | DISFact.GE.ladder_closedLabels | OrderTwoAntiRev.lean:1108 | Every index of the rung is contracted within its chain
-P4.h13.anti.v.r3 | DISFact.GE.preIntegrandD_ladder_rev_general | OrderTwoAntiRev.lean:1124 | Test of [P4.h13.anti.v]
+P4.h13.anti.v.m1 | DISFact.GE.chainMat_const | OrderTwoAntiRev.lean:622 | Without target gluons the chain matrices do not depend on the target's Lorent...
+P4.h13.anti.v.m2 | DISFact.GE.lineMat_target_eq_one | OrderTwoAntiRev.lean:630 | The line matrix of a target line without insertions
+P4.h13.anti.v.m3 | DISFact.GE.preIntegrandD_rev_of_labels | OrderTwoAntiRev.lean:641 | The pre-integrand of the reversed graph with the target `T` is the one of the...
+P4.h13.anti.v.l1 | DISFact.GE.isPh | OrderTwoAntiRev.lean:758 | The vertex where the line of `b` starts is a current or its counterterm
+P4.h13.anti.v.l1 | DISFact.GE.atG | OrderTwoAntiRev.lean:764 | The gluon line of `r` ends at the vertex where the line of `b` starts, which...
+P4.h13.anti.v.l2 | DISFact.GE.ClosedLabels | OrderTwoAntiRev.lean:770 | Every index is contracted within the chain `hs`
+P4.h13.anti.v.l3 | DISFact.GE.phCnt | OrderTwoAntiRev.lean:776 | How often the label `k` occurs in a photon vertex with label `n`
+P4.h13.anti.v.l3 | DISFact.GE.vCnt | OrderTwoAntiRev.lean:781 | How often the label `k` occurs at the vertex where the line of `b` starts
+P4.h13.anti.v.l3 | DISFact.GE.EndNL | OrderTwoAntiRev.lean:791 | An end without labels, or a label
+P4.h13.anti.v.l4 | DISFact.GE.vertex_count | OrderTwoAntiRev.lean:796 | The labels at a vertex
+P4.h13.anti.v.l5 | DISFact.GE.foldr_count | OrderTwoAntiRev.lean:872 | The labels of an ordered product
+P4.h13.anti.v.l5 | DISFact.GE.places_sum | OrderTwoAntiRev.lean:886 | A sum over the vertices of the chain
+P4.h13.anti.v.l6 | DISFact.GE.sum_vCnt | OrderTwoAntiRev.lean:902 | The number of times a label occurs on the chain
+P4.h13.anti.v.l7 | DISFact.GE.labels_closed | OrderTwoAntiRev.lean:1017 | The labels of the hard part are closed
+P4.h13.anti.v | DISFact.GE.preIntegrandD_rev | OrderTwoAntiRev.lean:1059 | Charge conjugation of the pre-integrand
+P4.h13.anti.v.r1 | DISFact.GE.ladder_openQuarkChain | OrderTwoAntiRev.lean:1073 | The rung has one open quark chain
+P4.h13.anti.v.r2 | DISFact.GE.ladder_closedLabels | OrderTwoAntiRev.lean:1098 | Every index of the rung is contracted within its chain
+P4.h13.anti.v.r3 | DISFact.GE.preIntegrandD_ladder_rev_general | OrderTwoAntiRev.lean:1114 | Test of [P4.h13.anti.v]
 P4.h13.anti.v.f1 | DISFact.RevWord.elimN_scale | OrderTwoAntiRevFlat.lean:20 | A common factor passes through the reduction
 P4.h13.anti.v.f1 | DISFact.RevWord.fv_scale | OrderTwoAntiRevFlat.lean:38 | The value of a scaled reduction
 P4.h13.anti.v.f1 | DISFact.RevWord.fv_append | OrderTwoAntiRevFlat.lean:44 | The value of joined lists
@@ -5027,15 +5028,15 @@ R.15a.3.p2m.h47 | DISFact.CtGraphs.colorFactorD_antiCtCurrentRight | PartnerIden
 R.15a.3.p2m.h48 | DISFact.CtGraphs.colorFactorD_antiCtQuarkLeft | PartnerIdentityAntiLift.lean:66 | The colour factor [GE.E25] of [R.15a.3.c12]
 R.15a.3.p2m.h49 | DISFact.CtGraphs.colorFactorD_antiCtQuarkRight | PartnerIdentityAntiLift.lean:107 | The colour factor [GE.E25] of [R.15a.3.c13]
 R.15a.3.p2m.h50 | DISFact.CtGraphs.sum_antiCtCurrentLeft | PartnerIdentityAntiLift.lean:150 | Index sum of the left `ctCurrent` handbag ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2m.h51 | DISFact.CtGraphs.sum_antiCtCurrentRight | PartnerIdentityAntiLift.lean:224 | Index sum of [R.15a.3.c11] ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2m.h52 | DISFact.CtGraphs.sum_antiCtQuarkLeft | PartnerIdentityAntiLift.lean:297 | Index sum of [R.15a.3.c12] ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2m.h53 | DISFact.CtGraphs.sum_antiCtQuarkRight | PartnerIdentityAntiLift.lean:374 | Index sum of [R.15a.3.c13] ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2m.h54 | DISFact.CtGraphs.preIntegrandD_antiCtCurrentLeft | PartnerIdentityAntiLift.lean:450 | Pre-integrand of the left `ctCurrent` handbag [GE.E26] at regulated direction...
-R.15a.3.p2m.h55 | DISFact.CtGraphs.preIntegrandD_antiCtCurrentRight | PartnerIdentityAntiLift.lean:485 | Pre-integrand of the right `ctCurrent` handbag [GE.E26] at regulated directio...
-R.15a.3.p2m.h56 | DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft | PartnerIdentityAntiLift.lean:520 | Pre-integrand of the left `ctQuark` handbag [GE.E26] at regulated direction `0`
-R.15a.3.p2m.h57 | DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight | PartnerIdentityAntiLift.lean:560 | Pre-integrand of the right `ctQuark` handbag [GE.E26] at regulated direction `0`
-R.15a.3.p2m.h60 | DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft_eq | PartnerIdentityAntiLift.lean:598 | The fixed-regulator ratio for the left bare antiquark handbags
-R.15a.3.p2m.h61 | DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight_eq | PartnerIdentityAntiLift.lean:617 | The fixed-regulator ratio for the right bare antiquark handbags
+R.15a.3.p2m.h51 | DISFact.CtGraphs.sum_antiCtCurrentRight | PartnerIdentityAntiLift.lean:223 | Index sum of [R.15a.3.c11] ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2m.h52 | DISFact.CtGraphs.sum_antiCtQuarkLeft | PartnerIdentityAntiLift.lean:295 | Index sum of [R.15a.3.c12] ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2m.h53 | DISFact.CtGraphs.sum_antiCtQuarkRight | PartnerIdentityAntiLift.lean:371 | Index sum of [R.15a.3.c13] ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2m.h54 | DISFact.CtGraphs.preIntegrandD_antiCtCurrentLeft | PartnerIdentityAntiLift.lean:446 | Pre-integrand of the left `ctCurrent` handbag [GE.E26] at regulated direction...
+R.15a.3.p2m.h55 | DISFact.CtGraphs.preIntegrandD_antiCtCurrentRight | PartnerIdentityAntiLift.lean:481 | Pre-integrand of the right `ctCurrent` handbag [GE.E26] at regulated directio...
+R.15a.3.p2m.h56 | DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft | PartnerIdentityAntiLift.lean:516 | Pre-integrand of the left `ctQuark` handbag [GE.E26] at regulated direction `0`
+R.15a.3.p2m.h57 | DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight | PartnerIdentityAntiLift.lean:556 | Pre-integrand of the right `ctQuark` handbag [GE.E26] at regulated direction `0`
+R.15a.3.p2m.h60 | DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft_eq | PartnerIdentityAntiLift.lean:594 | The fixed-regulator ratio for the left bare antiquark handbags
+R.15a.3.p2m.h61 | DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight_eq | PartnerIdentityAntiLift.lean:613 | The fixed-regulator ratio for the right bare antiquark handbags
 R.15a.3.p2m.h58 | DISFact.CtGraphs.pairNestAmpD_antiCtQuarkLeft | PartnerIdentityAntiProjected.lean:18 | The projected left antiquark handbag contracts its Born hard matrix with the...
 R.15a.3.p2m.h59 | DISFact.CtGraphs.pairNestAmpD_antiCtQuarkRight | PartnerIdentityAntiProjected.lean:68 | The projected right antiquark handbag contracts its Born hard matrix with the...
 R.15a.3.p2m.h71 | DISFact.CtGraphs.pairSpin_sum_antiCtCurrentLeft | PartnerIdentityAntiProjected.lean:113 | The left antiquark target projection contracts the hard trace with `γ⁺/2`
@@ -5141,18 +5142,18 @@ R.15a.3.p2j.h40 | DISFact.CtGraphs.colorFactorD_ctCurrentRight | PartnerIdentity
 R.15a.3.p2j.h41 | DISFact.CtGraphs.colorFactorD_ctQuarkLeft | PartnerIdentityLift.lean:76 | The colour factor [GE.E25] of [R.15a.3.c3]
 R.15a.3.p2j.h42 | DISFact.CtGraphs.colorFactorD_ctQuarkRight | PartnerIdentityLift.lean:117 | The colour factor [GE.E25] of [R.15a.3.c4]
 R.15a.3.p2j.h43 | DISFact.CtGraphs.sum_ctCurrentLeft | PartnerIdentityLift.lean:160 | Index sum of the left `ctCurrent` handbag ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2j.h44 | DISFact.CtGraphs.sum_ctCurrentRight | PartnerIdentityLift.lean:234 | Index sum of [R.15a.3.c2] ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2j.h45 | DISFact.CtGraphs.sum_ctQuarkLeft | PartnerIdentityLift.lean:307 | Index sum of [R.15a.3.c3] ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2j.h46 | DISFact.CtGraphs.sum_ctQuarkRight | PartnerIdentityLift.lean:384 | Index sum of [R.15a.3.c4] ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2j.h47 | DISFact.CtGraphs.handbagMat | PartnerIdentityLift.lean:459 | Projected Born matrix of a handbag [GE.E23b]
-GE.E14m.h2 | DISFact.CtGraphs.factorKin | PartnerIdentityLift.lean:464 | Kinematics of the factor term obtained by the on-shell projection
-R.15a.3.p2j.h52 | DISFact.CtGraphs.selfRatio | PartnerIdentityLift.lean:469 | The ratio `k²/(k² ± iη)` of the `ctQuark` vertex and propagator ([R.15a.3.p1]...
-R.15a.3.p2j.h48 | DISFact.CtGraphs.preIntegrandD_ctCurrentLeft | PartnerIdentityLift.lean:474 | Pre-integrand of the left `ctCurrent` handbag [GE.E26] at regulated direction...
-R.15a.3.p2j.h49 | DISFact.CtGraphs.preIntegrandD_ctCurrentRight | PartnerIdentityLift.lean:510 | Pre-integrand of the right `ctCurrent` handbag [GE.E26] at regulated directio...
-R.15a.3.p2j.h50 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft | PartnerIdentityLift.lean:546 | Pre-integrand of the left `ctQuark` handbag [GE.E26] at regulated direction `0`
-R.15a.3.p2j.h51 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight | PartnerIdentityLift.lean:587 | Pre-integrand of the right `ctQuark` handbag [GE.E26] at regulated direction `0`
-R.15a.3.p2j.h53 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_eq | PartnerIdentityLift.lean:630 | The fixed-`η` pre-integrand identity, left side (B61 step 2)
-R.15a.3.p2j.h54 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight_eq | PartnerIdentityLift.lean:652 | The fixed-`η` pre-integrand identity, right side (B61 step 2)
+R.15a.3.p2j.h44 | DISFact.CtGraphs.sum_ctCurrentRight | PartnerIdentityLift.lean:233 | Index sum of [R.15a.3.c2] ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2j.h45 | DISFact.CtGraphs.sum_ctQuarkLeft | PartnerIdentityLift.lean:305 | Index sum of [R.15a.3.c3] ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2j.h46 | DISFact.CtGraphs.sum_ctQuarkRight | PartnerIdentityLift.lean:381 | Index sum of [R.15a.3.c4] ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2j.h47 | DISFact.CtGraphs.handbagMat | PartnerIdentityLift.lean:455 | Projected Born matrix of a handbag [GE.E23b]
+GE.E14m.h2 | DISFact.CtGraphs.factorKin | PartnerIdentityLift.lean:460 | Kinematics of the factor term obtained by the on-shell projection
+R.15a.3.p2j.h52 | DISFact.CtGraphs.selfRatio | PartnerIdentityLift.lean:465 | The ratio `k²/(k² ± iη)` of the `ctQuark` vertex and propagator ([R.15a.3.p1]...
+R.15a.3.p2j.h48 | DISFact.CtGraphs.preIntegrandD_ctCurrentLeft | PartnerIdentityLift.lean:470 | Pre-integrand of the left `ctCurrent` handbag [GE.E26] at regulated direction...
+R.15a.3.p2j.h49 | DISFact.CtGraphs.preIntegrandD_ctCurrentRight | PartnerIdentityLift.lean:506 | Pre-integrand of the right `ctCurrent` handbag [GE.E26] at regulated directio...
+R.15a.3.p2j.h50 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft | PartnerIdentityLift.lean:542 | Pre-integrand of the left `ctQuark` handbag [GE.E26] at regulated direction `0`
+R.15a.3.p2j.h51 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight | PartnerIdentityLift.lean:583 | Pre-integrand of the right `ctQuark` handbag [GE.E26] at regulated direction `0`
+R.15a.3.p2j.h53 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_eq | PartnerIdentityLift.lean:626 | The fixed-`η` pre-integrand identity, left side (B61 step 2)
+R.15a.3.p2j.h54 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight_eq | PartnerIdentityLift.lean:648 | The fixed-`η` pre-integrand identity, right side (B61 step 2)
 R.15a.3.p2j.h86 | DISFact.CtGraphs.selfRatio_eq | PartnerIdentityLimit.lean:20 | The ratio [R.15a.3.p2j.h52] with the sign of its `iη` made explicit
 R.15a.3.p2j.h87 | DISFact.CtGraphs.tendsto_const_mul_integral_neg_selfRatio | PartnerIdentityLimit.lean:28 | The `η → 0⁺` limit of a partner-identity integral (abstract form of [R.15a.3....
 R.15a.3.p2j.h88 | DISFact.CtGraphs.termEvalDAt_ctCurrentLeft_eta | PartnerIdentityLimit.lean:50 | The value [GE.E29] of the left `ctCurrent` handbag does not depend on `η` ([R...
@@ -5418,17 +5419,17 @@ P4.h13.reg.c.y7 | DISFact.RegionReal.vertexColor_wilson | PdfChainGluonPre.lean:
 P4.h13.reg.c.y.d5 | DISFact.RegionReal.wilsonAssign | PdfChainGluonPre.lean:140 | Labels of the assignment with target spins `s`, `r`, line colours by the clas...
 P4.h13.reg.c.y8 | DISFact.RegionReal.colourSum_wilson | PdfChainGluonPre.lean:149 | Colour and spin sum of a PDF graph `wilsonG`
 P4.h13.reg.c.y9 | DISFact.RegionReal.sum_target_wilson | PdfChainGluonPre.lean:337 | The target sum of a PDF graph `wilsonG`, as [P4.h13.reg.c3.e]
-P4.h13.reg.c.y10 | DISFact.RegionReal.gluonTermsD_wilson | PdfChainGluonPre.lean:425 | The cut gluon without a K mark
-P4.h13.reg.c.y11 | DISFact.RegionReal.vertex_wilson | PdfChainGluonPre.lean:434 | The quark-gluon vertex of `wilsonG`
-P4.h13.reg.c.y12 | DISFact.RegionReal.eikVertex_wilson | PdfChainGluonPre.lean:446 | The Wilson vertex of `wilsonG`
-P4.h13.reg.c.y13 | DISFact.RegionReal.gluonReps_wilson | PdfChainGluonPre.lean:457 | The gluon line of `wilsonG`
-P4.h13.reg.c.y.d6 | DISFact.RegionReal.wilsonFac | PdfChainGluonPre.lean:461 | The factor of the chain
-P4.h13.reg.c.y14 | DISFact.RegionReal.coupling_pair | PdfChainGluonPre.lean:465 | The couplings of the two vertices on opposite sides of the cut
-P4.h13.reg.c.y15 | DISFact.RegionReal.pdfMatD_wilsonLeft | PdfChainGluonPre.lean:473 | The Dirac matrix [GE.E32f] of `wilsonLeftG`
-P4.h13.reg.c.y16 | DISFact.RegionReal.pdfMatD_wilsonRight | PdfChainGluonPre.lean:502 | The Dirac matrix [GE.E32f] of `wilsonRightG`
-P4.h13.reg.c.y17 | DISFact.RegionReal.preIntegrandD_wilson | PdfChainGluonPre.lean:531 | The pre-integrand [GE.E26a] of a PDF graph `wilsonG` from its chain and Dirac...
-P4.h13.reg.c.y18 | DISFact.RegionReal.preIntegrandD_wilsonLeft | PdfChainGluonPre.lean:571 | Pre-integrand of the PDF graph of `outerLeftG`
-P4.h13.reg.c.y19 | DISFact.RegionReal.preIntegrandD_wilsonRight | PdfChainGluonPre.lean:596 | Pre-integrand of the PDF graph of `outerRightG`, uncut quark line `4`
+P4.h13.reg.c.y10 | DISFact.RegionReal.gluonTermsD_wilson | PdfChainGluonPre.lean:422 | The cut gluon without a K mark
+P4.h13.reg.c.y11 | DISFact.RegionReal.vertex_wilson | PdfChainGluonPre.lean:431 | The quark-gluon vertex of `wilsonG`
+P4.h13.reg.c.y12 | DISFact.RegionReal.eikVertex_wilson | PdfChainGluonPre.lean:443 | The Wilson vertex of `wilsonG`
+P4.h13.reg.c.y13 | DISFact.RegionReal.gluonReps_wilson | PdfChainGluonPre.lean:454 | The gluon line of `wilsonG`
+P4.h13.reg.c.y.d6 | DISFact.RegionReal.wilsonFac | PdfChainGluonPre.lean:458 | The factor of the chain
+P4.h13.reg.c.y14 | DISFact.RegionReal.coupling_pair | PdfChainGluonPre.lean:462 | The couplings of the two vertices on opposite sides of the cut
+P4.h13.reg.c.y15 | DISFact.RegionReal.pdfMatD_wilsonLeft | PdfChainGluonPre.lean:470 | The Dirac matrix [GE.E32f] of `wilsonLeftG`
+P4.h13.reg.c.y16 | DISFact.RegionReal.pdfMatD_wilsonRight | PdfChainGluonPre.lean:499 | The Dirac matrix [GE.E32f] of `wilsonRightG`
+P4.h13.reg.c.y17 | DISFact.RegionReal.preIntegrandD_wilson | PdfChainGluonPre.lean:528 | The pre-integrand [GE.E26a] of a PDF graph `wilsonG` from its chain and Dirac...
+P4.h13.reg.c.y18 | DISFact.RegionReal.preIntegrandD_wilsonLeft | PdfChainGluonPre.lean:568 | Pre-integrand of the PDF graph of `outerLeftG`
+P4.h13.reg.c.y19 | DISFact.RegionReal.preIntegrandD_wilsonRight | PdfChainGluonPre.lean:593 | Pre-integrand of the PDF graph of `outerRightG`, uncut quark line `4`
 P4.h10.c.d30 | DISFact.PdfTwo.qf | PdfTwoClassify.lean:23 | The quark species along the flow of the operator (`anti`
 P4.h10.c.d31 | DISFact.PdfTwo.iKind | PdfTwoClassify.lean:26 | Kind of an order-one vertex
 P4.h10.c.d32 | DISFact.PdfTwo.leg1 | PdfTwoClassify.lean:31 | First leg of an order-one vertex
@@ -8369,15 +8370,15 @@ R.15a.3.p3.s48 | DISFact.CtGraphs.tgtSpinOnly_sQExt | UVStruckColor.lean:126 | T
 R.15a.3.p3.s48 | DISFact.CtGraphs.colorFactorD_sQExt | UVStruckColor.lean:139 | Colour factor of an extension
 R.15a.3.p3.s48 | DISFact.CtGraphs.sQ_sum_assign | UVStruckColor.lean:185 | The label sum over the inner half-edges gives `C_F` times the handbag summand
 R.15a.3.p3.s48 | DISFact.CtGraphs.targetFactor_sQExt | UVStruckColor.lean:221 | The target factor of an extension
-R.15a.3.p3.s48 | DISFact.CtGraphs.sQ_sum_amp | UVStruckColor.lean:245 | The label sum of `struckQ` , both cuts
-R.15a.3.p3.s49 | DISFact.CtGraphs.sAExt | UVStruckColor.lean:270 | Extension of a handbag assignment to `struckA`
-R.15a.3.p3.s49 | DISFact.CtGraphs.sARes | UVStruckColor.lean:287 | Restriction to the handbag
-R.15a.3.p3.s49 | DISFact.CtGraphs.sAEquiv | UVStruckColor.lean:298 | Assignments of `struckA` = handbag assignments × inner labels
-R.15a.3.p3.s49 | DISFact.CtGraphs.tgtSpinOnly_sAExt | UVStruckColor.lean:311 | The target-spin filter on an extension
-R.15a.3.p3.s49 | DISFact.CtGraphs.colorFactorD_sAExt | UVStruckColor.lean:324 | Colour factor of an extension
-R.15a.3.p3.s49 | DISFact.CtGraphs.sA_sum_assign | UVStruckColor.lean:370 | The label sum over the inner half-edges gives `C_F` times the handbag summand
-R.15a.3.p3.s49 | DISFact.CtGraphs.targetFactor_sAExt | UVStruckColor.lean:406 | The target factor of an extension
-R.15a.3.p3.s49 | DISFact.CtGraphs.sA_sum_amp | UVStruckColor.lean:430 | The label sum of `struckA` , both cuts
+R.15a.3.p3.s48 | DISFact.CtGraphs.sQ_sum_amp | UVStruckColor.lean:241 | The label sum of `struckQ` , both cuts
+R.15a.3.p3.s49 | DISFact.CtGraphs.sAExt | UVStruckColor.lean:266 | Extension of a handbag assignment to `struckA`
+R.15a.3.p3.s49 | DISFact.CtGraphs.sARes | UVStruckColor.lean:283 | Restriction to the handbag
+R.15a.3.p3.s49 | DISFact.CtGraphs.sAEquiv | UVStruckColor.lean:294 | Assignments of `struckA` = handbag assignments × inner labels
+R.15a.3.p3.s49 | DISFact.CtGraphs.tgtSpinOnly_sAExt | UVStruckColor.lean:307 | The target-spin filter on an extension
+R.15a.3.p3.s49 | DISFact.CtGraphs.colorFactorD_sAExt | UVStruckColor.lean:320 | Colour factor of an extension
+R.15a.3.p3.s49 | DISFact.CtGraphs.sA_sum_assign | UVStruckColor.lean:366 | The label sum over the inner half-edges gives `C_F` times the handbag summand
+R.15a.3.p3.s49 | DISFact.CtGraphs.targetFactor_sAExt | UVStruckColor.lean:402 | The target factor of an extension
+R.15a.3.p3.s49 | DISFact.CtGraphs.sA_sum_amp | UVStruckColor.lean:422 | The label sum of `struckA` , both cuts
 R.15a.3.p3.s88a | DISFact.CtStruck.ctG | UVStruckCtGraph.lean:19 | Reducible copy of [P4.h10.a.d11] `ctStruck`, for the finite checks of this file
 R.15a.3.p3.s88 | DISFact.CtStruck.leg | UVStruckCtGraph.lean:34 | The five half-edges `h0, x1, x2, h3, cl` of [R.15a.3.p3.s80] on [P4.h10.a.d11]
 R.15a.3.p3.s89d | DISFact.CtStruck.filter_length_le_one | UVStruckCtGraph.lean:38 | A list whose image is duplicate-free has at most one element of each image value
@@ -8923,8 +8924,8 @@ R.15a.3.p2.v193b | DISFact.CtGraphs.vL_vertexColor | UVVertexTreeColor.lean:93 |
 R.15a.3.p2.v193c | DISFact.CtGraphs.colorFactorD_vLExt | UVVertexTreeColor.lean:113 | Colour factor of an extension
 R.15a.3.p2.v194 | DISFact.CtGraphs.vL_sum_assign | UVVertexTreeColor.lean:146 | The label sum of `vertexLeft` over the inner half-edges gives `C_F` times the...
 R.15a.3.p2.v195a | DISFact.CtGraphs.targetFactor_vLExt | UVVertexTreeColor.lean:181 | The target factor of an extension
-R.15a.3.p2.v195b | DISFact.CtGraphs.exists_handbag_point | UVVertexTreeColor.lean:206 | A handbag term and loop momenta with given target-leg momenta `m`, `−m`
-R.15a.3.p2.v195 | DISFact.CtGraphs.vL_sum_amp | UVVertexTreeColor.lean:240 | The label sum of `vertexLeft` , colour times target factor times the entries...
+R.15a.3.p2.v195b | DISFact.CtGraphs.exists_handbag_point | UVVertexTreeColor.lean:202 | A handbag term and loop momenta with given target-leg momenta `m`, `−m`
+R.15a.3.p2.v195 | DISFact.CtGraphs.vL_sum_amp | UVVertexTreeColor.lean:236 | The label sum of `vertexLeft` , colour times target factor times the entries...
 R.15a.3.p2.v200a | DISFact.CtGraphs.vRExt | UVVertexTreeColorRest.lean:19 | Extension of a handbag assignment to `vertexRight`
 R.15a.3.p2.v200a | DISFact.CtGraphs.vRRes | UVVertexTreeColorRest.lean:36 | Restriction to the handbag
 R.15a.3.p2.v200a | DISFact.CtGraphs.vREquiv | UVVertexTreeColorRest.lean:47 | Assignments of `vertexRight` = handbag assignments × inner labels
@@ -8934,27 +8935,27 @@ R.15a.3.p2.v200c | DISFact.CtGraphs.colorFactorD_vRBag | UVVertexTreeColorRest.l
 R.15a.3.p2.v200d | DISFact.CtGraphs.colorFactorD_vRExt | UVVertexTreeColorRest.lean:95 | Colour factor of an extension
 R.15a.3.p2.v200e | DISFact.CtGraphs.vR_sum_assign | UVVertexTreeColorRest.lean:139 | The label sum over the inner half-edges gives `C_F` times the handbag summand
 R.15a.3.p2.v200f | DISFact.CtGraphs.targetFactor_vRExt | UVVertexTreeColorRest.lean:173 | The target factor of an extension
-R.15a.3.p2.v200 | DISFact.CtGraphs.vR_sum_amp | UVVertexTreeColorRest.lean:197 | The label sum of `vertexRight`
-R.15a.3.p2.v201a | DISFact.CtGraphs.aLExt | UVVertexTreeColorRest.lean:224 | Extension of a handbag assignment to `antiVertexLeft`
-R.15a.3.p2.v201a | DISFact.CtGraphs.aLRes | UVVertexTreeColorRest.lean:241 | Restriction to the handbag
-R.15a.3.p2.v201a | DISFact.CtGraphs.aLEquiv | UVVertexTreeColorRest.lean:252 | Assignments of `antiVertexLeft` = handbag assignments × inner labels
-R.15a.3.p2.v201b | DISFact.CtGraphs.tgtSpinOnly_aLExt | UVVertexTreeColorRest.lean:264 | The target-spin filter on an extension
-R.15a.3.p2.v201c | DISFact.CtGraphs.aLRest | UVVertexTreeColorRest.lean:276 | Colour of the handbag without the corrected photon vertex
-R.15a.3.p2.v201c | DISFact.CtGraphs.colorFactorD_aLBag | UVVertexTreeColorRest.lean:281 | Colour factor of the handbag, the corrected photon vertex separate
-R.15a.3.p2.v201d | DISFact.CtGraphs.colorFactorD_aLExt | UVVertexTreeColorRest.lean:300 | Colour factor of an extension
-R.15a.3.p2.v201e | DISFact.CtGraphs.aL_sum_assign | UVVertexTreeColorRest.lean:343 | The label sum over the inner half-edges gives `C_F` times the handbag summand
-R.15a.3.p2.v201f | DISFact.CtGraphs.targetFactor_aLExt | UVVertexTreeColorRest.lean:377 | The target factor of an extension
-R.15a.3.p2.v201 | DISFact.CtGraphs.aL_sum_amp | UVVertexTreeColorRest.lean:401 | The label sum of `antiVertexLeft`
-R.15a.3.p2.v202a | DISFact.CtGraphs.aRExt | UVVertexTreeColorRest.lean:428 | Extension of a handbag assignment to `antiVertexRight`
-R.15a.3.p2.v202a | DISFact.CtGraphs.aRRes | UVVertexTreeColorRest.lean:445 | Restriction to the handbag
-R.15a.3.p2.v202a | DISFact.CtGraphs.aREquiv | UVVertexTreeColorRest.lean:456 | Assignments of `antiVertexRight` = handbag assignments × inner labels
-R.15a.3.p2.v202b | DISFact.CtGraphs.tgtSpinOnly_aRExt | UVVertexTreeColorRest.lean:468 | The target-spin filter on an extension
-R.15a.3.p2.v202c | DISFact.CtGraphs.aRRest | UVVertexTreeColorRest.lean:480 | Colour of the handbag without the corrected photon vertex
-R.15a.3.p2.v202c | DISFact.CtGraphs.colorFactorD_aRBag | UVVertexTreeColorRest.lean:485 | Colour factor of the handbag, the corrected photon vertex separate
-R.15a.3.p2.v202d | DISFact.CtGraphs.colorFactorD_aRExt | UVVertexTreeColorRest.lean:504 | Colour factor of an extension
-R.15a.3.p2.v202e | DISFact.CtGraphs.aR_sum_assign | UVVertexTreeColorRest.lean:547 | The label sum over the inner half-edges gives `C_F` times the handbag summand
-R.15a.3.p2.v202f | DISFact.CtGraphs.targetFactor_aRExt | UVVertexTreeColorRest.lean:581 | The target factor of an extension
-R.15a.3.p2.v202 | DISFact.CtGraphs.aR_sum_amp | UVVertexTreeColorRest.lean:605 | The label sum of `antiVertexRight`
+R.15a.3.p2.v200 | DISFact.CtGraphs.vR_sum_amp | UVVertexTreeColorRest.lean:193 | The label sum of `vertexRight`
+R.15a.3.p2.v201a | DISFact.CtGraphs.aLExt | UVVertexTreeColorRest.lean:220 | Extension of a handbag assignment to `antiVertexLeft`
+R.15a.3.p2.v201a | DISFact.CtGraphs.aLRes | UVVertexTreeColorRest.lean:237 | Restriction to the handbag
+R.15a.3.p2.v201a | DISFact.CtGraphs.aLEquiv | UVVertexTreeColorRest.lean:248 | Assignments of `antiVertexLeft` = handbag assignments × inner labels
+R.15a.3.p2.v201b | DISFact.CtGraphs.tgtSpinOnly_aLExt | UVVertexTreeColorRest.lean:260 | The target-spin filter on an extension
+R.15a.3.p2.v201c | DISFact.CtGraphs.aLRest | UVVertexTreeColorRest.lean:272 | Colour of the handbag without the corrected photon vertex
+R.15a.3.p2.v201c | DISFact.CtGraphs.colorFactorD_aLBag | UVVertexTreeColorRest.lean:277 | Colour factor of the handbag, the corrected photon vertex separate
+R.15a.3.p2.v201d | DISFact.CtGraphs.colorFactorD_aLExt | UVVertexTreeColorRest.lean:296 | Colour factor of an extension
+R.15a.3.p2.v201e | DISFact.CtGraphs.aL_sum_assign | UVVertexTreeColorRest.lean:339 | The label sum over the inner half-edges gives `C_F` times the handbag summand
+R.15a.3.p2.v201f | DISFact.CtGraphs.targetFactor_aLExt | UVVertexTreeColorRest.lean:373 | The target factor of an extension
+R.15a.3.p2.v201 | DISFact.CtGraphs.aL_sum_amp | UVVertexTreeColorRest.lean:393 | The label sum of `antiVertexLeft`
+R.15a.3.p2.v202a | DISFact.CtGraphs.aRExt | UVVertexTreeColorRest.lean:420 | Extension of a handbag assignment to `antiVertexRight`
+R.15a.3.p2.v202a | DISFact.CtGraphs.aRRes | UVVertexTreeColorRest.lean:437 | Restriction to the handbag
+R.15a.3.p2.v202a | DISFact.CtGraphs.aREquiv | UVVertexTreeColorRest.lean:448 | Assignments of `antiVertexRight` = handbag assignments × inner labels
+R.15a.3.p2.v202b | DISFact.CtGraphs.tgtSpinOnly_aRExt | UVVertexTreeColorRest.lean:460 | The target-spin filter on an extension
+R.15a.3.p2.v202c | DISFact.CtGraphs.aRRest | UVVertexTreeColorRest.lean:472 | Colour of the handbag without the corrected photon vertex
+R.15a.3.p2.v202c | DISFact.CtGraphs.colorFactorD_aRBag | UVVertexTreeColorRest.lean:477 | Colour factor of the handbag, the corrected photon vertex separate
+R.15a.3.p2.v202d | DISFact.CtGraphs.colorFactorD_aRExt | UVVertexTreeColorRest.lean:496 | Colour factor of an extension
+R.15a.3.p2.v202e | DISFact.CtGraphs.aR_sum_assign | UVVertexTreeColorRest.lean:539 | The label sum over the inner half-edges gives `C_F` times the handbag summand
+R.15a.3.p2.v202f | DISFact.CtGraphs.targetFactor_aRExt | UVVertexTreeColorRest.lean:573 | The target factor of an extension
+R.15a.3.p2.v202 | DISFact.CtGraphs.aR_sum_amp | UVVertexTreeColorRest.lean:593 | The label sum of `antiVertexRight`
 R.15a.3.p2.v196a | DISFact.CtGraphs.crossBorn_eq_handbagMat | UVVertexTreeForm.lean:18 | The tree matrix at `d = 4` is the Born matrix of the handbag
 R.15a.3.p2.v196b | DISFact.CtGraphs.cutFactor_eq_ite | UVVertexTreeForm.lean:26 | The cut factor in the form of [R.15a.3.p2.v122b]
 R.15a.3.p2.v196c | DISFact.CtGraphs.bornAmpSum | UVVertexTreeForm.lean:33 | The handbag sum of the flow `a` at the cut momentum `p`, without the charge
@@ -9045,15 +9046,15 @@ P4.h12.a.v7 | DISFact.WilsonOne.vertexColor_wilsonA | WilsonOnePdfAnti.lean:46 |
 P4.h12.a.v.d5 | DISFact.WilsonOne.antiAssign | WilsonOnePdfAnti.lean:80 | Labels of the assignment with target spins `s`, `r`, line colours by the clas...
 P4.h12.a.v8 | DISFact.WilsonOne.colourSum_wilsonA | WilsonOnePdfAnti.lean:89 | Colour and spin sum of a PDF graph `wilsonA`
 P4.h12.a.v9 | DISFact.WilsonOne.sum_target_wilsonA | WilsonOnePdfAnti.lean:282 | The target sum of a PDF graph `wilsonA`, as [P4.h13.reg.c3.e]
-P4.h12.a.v.d2 | DISFact.WilsonOne.ae | WilsonOnePdfAnti.lean:370 | The half-edge of the uncut quark line along the quark flow
-P4.h12.a.v.h1a | DISFact.WilsonOne.vertex_wilsonA | WilsonOnePdfAnti.lean:374 | The quark-gluon vertex of the antiquark graphs, free pairing
-P4.h12.a.v.h2a | DISFact.WilsonOne.eikVertex_wilsonA | WilsonOnePdfAnti.lean:386 | The Wilson vertex of the antiquark graphs, free pairing
-P4.h12.a.v.h1 | DISFact.WilsonOne.vertex_xA | WilsonOnePdfAnti.lean:397 | The quark-gluon vertex of the antiquark graphs
-P4.h12.a.v.h2 | DISFact.WilsonOne.eikVertex_xA | WilsonOnePdfAnti.lean:405 | The Wilson vertex of the antiquark graphs
-P4.h12.a.v.m | DISFact.WilsonOne.pdfMatD_xA | WilsonOnePdfAnti.lean:414 | The Dirac matrix [GE.E32f] of the antiquark graphs, Feynman gauge
-P4.h12.a.v.s | DISFact.WilsonOne.sum_xA | WilsonOnePdfAnti.lean:463 | The colour and target sum of the antiquark graphs
-P4.h12.a.v.p | DISFact.WilsonOne.preIntegrandD_xA | WilsonOnePdfAnti.lean:497 | Pre-integrand of the antiquark graphs , all four, Feynman gauge
-P4.h12.a.v.q | DISFact.WilsonOne.preForm_antiquark | WilsonOnePdfAnti.lean:520 | The virtual antiquark graphs have the form [P4.h12.a3.p.d5]
+P4.h12.a.v.d2 | DISFact.WilsonOne.ae | WilsonOnePdfAnti.lean:367 | The half-edge of the uncut quark line along the quark flow
+P4.h12.a.v.h1a | DISFact.WilsonOne.vertex_wilsonA | WilsonOnePdfAnti.lean:371 | The quark-gluon vertex of the antiquark graphs, free pairing
+P4.h12.a.v.h2a | DISFact.WilsonOne.eikVertex_wilsonA | WilsonOnePdfAnti.lean:383 | The Wilson vertex of the antiquark graphs, free pairing
+P4.h12.a.v.h1 | DISFact.WilsonOne.vertex_xA | WilsonOnePdfAnti.lean:394 | The quark-gluon vertex of the antiquark graphs
+P4.h12.a.v.h2 | DISFact.WilsonOne.eikVertex_xA | WilsonOnePdfAnti.lean:402 | The Wilson vertex of the antiquark graphs
+P4.h12.a.v.m | DISFact.WilsonOne.pdfMatD_xA | WilsonOnePdfAnti.lean:411 | The Dirac matrix [GE.E32f] of the antiquark graphs, Feynman gauge
+P4.h12.a.v.s | DISFact.WilsonOne.sum_xA | WilsonOnePdfAnti.lean:460 | The colour and target sum of the antiquark graphs
+P4.h12.a.v.p | DISFact.WilsonOne.preIntegrandD_xA | WilsonOnePdfAnti.lean:494 | Pre-integrand of the antiquark graphs , all four, Feynman gauge
+P4.h12.a.v.q | DISFact.WilsonOne.preForm_antiquark | WilsonOnePdfAnti.lean:517 | The virtual antiquark graphs have the form [P4.h12.a3.p.d5]
 P4.h12.a3.i.h1 | DISFact.WilsonOne.exists_two_coords | WilsonOnePdfInt.lean:21 | Two real coordinates of a two-element family, as a measurable equivalence
 P4.h12.a3.i.h2 | DISFact.WilsonOne.integral_two_coords | WilsonOnePdfInt.lean:36 | Integrability and integral of a function of the two coordinates
 P4.h12.a3.i.h3 | DISFact.WilsonOne.integrable_shear | WilsonOnePdfInt.lean:45 | A product of integrable functions, sheared
@@ -9779,11 +9780,11 @@ P5.V.d2 | DISFact.GE.StruckGraph.uncutFermionLoops_eq_zero | WitnessStruckLink.l
 P5.V.d2b | DISFact.GE.StruckGraph.closedFermionLoops_eq_zero | WitnessStruckLink.lean:178 | The exponent [GE.E12b] of the struck-line graph is `0` on every cut with `x`...
 P5.V.d2 | DISFact.GE.quarkLineMat_target | WitnessStruckLink.lean:206 | Target lines without Dirac insertions carry the identity
 P5.V.d2 | DISFact.GE.targetFactorEdges_struck | WitnessStruckLink.lean:214 | The legs of the target amplitude
-P5.V.d2c | DISFact.GE.disPrefactor_congr | WitnessStruckLink.lean:275 | The prefactor is the same on every cut with `x` left, `y` right and no return...
-P5.V.d2 | DISFact.GE.vertexFactor_current_congr | WitnessStruckLink.lean:286 | The factor of a photon vertex on two cuts with the vertex on the same side
-P5.V.d2 | DISFact.GE.targetFactor_struck_congr | WitnessStruckLink.lean:308 | The target factor on two cuts at equal leg momenta
-P5.V.d2 | DISFact.GE.struckOuter_congr | WitnessStruckLink.lean:343 | `struckOuter` on two cuts
-P5.V.d2 | DISFact.GE.struckPhi_congr | WitnessStruckLink.lean:377 | The functional is the same on two cuts `s`, `s'` with `x` left, `y` right and...
+P5.V.d2c | DISFact.GE.disPrefactor_congr | WitnessStruckLink.lean:257 | The prefactor is the same on every cut with `x` left, `y` right and no return...
+P5.V.d2 | DISFact.GE.vertexFactor_current_congr | WitnessStruckLink.lean:268 | The factor of a photon vertex on two cuts with the vertex on the same side
+P5.V.d2 | DISFact.GE.targetFactor_struck_congr | WitnessStruckLink.lean:290 | The target factor on two cuts at equal leg momenta
+P5.V.d2 | DISFact.GE.struckOuter_congr | WitnessStruckLink.lean:325 | `struckOuter` on two cuts
+P5.V.d2 | DISFact.GE.struckPhi_congr | WitnessStruckLink.lean:359 | The functional is the same on two cuts `s`, `s'` with `x` left, `y` right and...
 P5.V.d2 | DISFact.GE.StruckGraph.at_x | WitnessStruckPhoton.lean:21 | The half-edges at the first photon vertex
 P5.V.d2 | DISFact.GE.StruckGraph.at_y | WitnessStruckPhoton.lean:45 | The half-edges at the second photon vertex
 P5.V.d2 | DISFact.GE.StruckGraph.regionUnion_subset | WitnessStruckPhoton.lean:69 | The regions of a struck-line graph contain no vertex but the target
