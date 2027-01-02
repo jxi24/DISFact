@@ -18,14 +18,14 @@ namespace DISFact.GE
 variable {nf : ℕ} {Γ : CutGraph nf}
 
 /-- **[GE.E32f1]** Transpose the two longitudinal basis labels. -/
-private def flipWilsonIndex : Fin 4 → Fin 4 := ![3, 1, 2, 0]
+def flipWilsonIndex : Fin 4 → Fin 4 := ![3, 1, 2, 0]
 
 /-- **[GE.E32f1]** The transposition squares to the identity. -/
 private theorem flipWilsonIndex_twice : ∀ i, flipWilsonIndex (flipWilsonIndex i) = i := by
   decide
 
 /-- **[GE.E32f1]** Swap the two longitudinal indices of a gluon only. -/
-private def flipWilsonSpin : (f : FieldKind nf) → f.spinIdx → f.spinIdx
+def flipWilsonSpin : (f : FieldKind nf) → f.spinIdx → f.spinIdx
   | .gluon => flipWilsonIndex
   | _ => id
 
