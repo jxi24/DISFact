@@ -46,12 +46,17 @@ noncomputable def fusionSlots (σ : Assign Γ) : List (Fin Γ.g.nH × (ℂ × GE
 /-- **[GE.E26h]** The closed word includes the vertex at the starting edge.
 The incoming slots are already supplied by the target, so there is no
 external propagator or polarization average. -/
-noncomputable def fusionTrace (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
-    (hs : List (Fin Γ.g.nH)) (σ : Assign Γ) (pm : PhotonMode) : ℂ :=
-  let ch := fusionSlots σ
+noncomputable def fusionTraceWith (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (hs : List (Fin Γ.g.nH)) (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd)))
+    (pm : PhotonMode) : ℂ :=
   let word := (hs.reverse.flatMap fun h =>
     [quarkLineD t H η h, vertexLineD t pm ch (Γ.g.vtx h)]).foldr fmul fone
   (flatMatD H d word).trace
+
+/-- **[GE.E26h]** Exact trace with both target basis slots unchanged. -/
+noncomputable def fusionTrace (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (hs : List (Fin Γ.g.nH)) (σ : Assign Γ) (pm : PhotonMode) : ℂ :=
+  fusionTraceWith t H η d hs (fusionSlots σ) pm
 
 /-- **[GE.E26h]** Common label, cut sign and target sum. Keep the target
 on the original term and evaluate hard factors on the factor term. -/
@@ -72,20 +77,28 @@ noncomputable def preIntegrandFus (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
     let tr := fusionTrace u H η d hs σ
     (-ab.1) * tr .metric + ab.2 * tr .momenta
 
-/-- **[GE.E32f1]** Join the two fermion operators through exactly two
-quark-gluon vertices. The spectator lies between them. A Wilson attachment
-is outside this ladder and must be handled separately. -/
-def pdfFusionPath (Γ : CutGraph nf) (b : Parton nf) : Option (List (Fin Γ.g.nH)) := do
+/-- **[GE.E32f1]** Match a single operator path and account for both
+gluon vertices. Each Wilson attachment removes one fermion propagator.
+The flag distinguishes the ladder from the other three attachments. -/
+def pdfPairPath (wilson : Bool) (Γ : CutGraph nf) (b : Parton nf) : Option (List (Fin Γ.g.nH)) := do
   let h ← (List.finRange Γ.g.nH).find? fun e =>
     Γ.g.kind (Γ.g.vtx e) == .pdfOp b &&
       (match Γ.g.field e with | .quark _ => true | _ => false)
   let path := h :: walkQuark Γ.g.nH h
   let last := Γ.g.vtx (Γ.g.pair (path.getLast (by simp [path])))
-  guard (path.length == 3 && last != Γ.g.vtx h && Γ.g.kind last == .pdfOp b &&
+  let vs := List.finRange Γ.g.nV
+  let ws := vs.filter fun v => Γ.g.kind v == .eikonalG
+  guard ((!ws.isEmpty) == wilson && path.length + ws.length == 3 && last != Γ.g.vtx h &&
+    Γ.g.kind last == .pdfOp b &&
     path.tail.all (fun e => match Γ.g.kind (Γ.g.vtx e) with | .qqg _ => true | _ => false) &&
-    (List.finRange Γ.g.nV).all (fun v => Γ.g.kind v == .target || v == last ||
+    vs.all (fun v => Γ.g.kind v == .target || Γ.g.kind v == .eikonalG || v == last ||
       path.any (fun e => Γ.g.vtx e == v)))
   return path
+
+/-- **[GE.E32f1]** Join the two fermion operators through exactly two
+quark-gluon vertices with the spectator between them. -/
+def pdfFusionPath (Γ : CutGraph nf) (b : Parton nf) : Option (List (Fin Γ.g.nH)) :=
+  pdfPairPath false Γ b
 
 /-- **[GE.E32f1]** The quark or antiquark operator closes the open word.
 The gluon operator instead uses the adjoint branch [G.38]. -/
