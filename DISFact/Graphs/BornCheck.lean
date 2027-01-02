@@ -1,3 +1,6 @@
+import DISFact.Graphs.FusionWilsonFactor
+import DISFact.Graphs.FusionCollinear
+import DISFact.Graphs.FusionWilson
 import DISFact.Renorm.Hypotheses
 import DISFact.DimReg.WilsonAxioms
 import DISFact.Graphs.GraphExprExamples
@@ -160,6 +163,60 @@ theorem fusion_cycle_sign (leftFirst rightFirst : Bool) :
     closedFermionLoops (Γ := { Γ with side := fun _ => true }) = 1 := by
   cases leftFirst <;> cases rightFirst <;> decide
 
+/-- **[GE.E24f1]** All four vertex orders have the same target and the
+same directed cycle in the staged DIS branch. -/
+theorem fusionChain_orders (leftFirst rightFirst : Bool) (k : Kin 1) (hk : k.pdf = none)
+    (R : MomentumRouting (fusionGraph leftFirst rightFirst)) :
+    fusionChain (Term.base k R) = some (0, [4, 6, 8, 2]) := by
+  have ht : fusionTarget (fusionGraph leftFirst rightFirst) = some 0 := by
+    cases leftFirst <;> cases rightFirst <;> decide
+  have hc := (fusion_cycle_sign leftFirst rightFirst).2.1
+  simp [fusionChain, Term.base, hk, ht, hc, guard]
+
+/-- **[GE.E24u′]** The two ladder orientations start on opposite
+sides of the cut. Neither crossed box admits the ladder split. -/
+theorem fusionLadder_orders :
+    fusionLadderOrder (fusionGraph true true) [4, 6, 8, 2] 2 7 = some [2, 4, 6, 8] ∧
+    fusionLadderOrder (fusionGraph false false) [4, 6, 8, 2] 3 6 = some [6, 8, 2, 4] ∧
+    fusionLadderOrder (fusionGraph true false) [4, 6, 8, 2] 2 6 = none ∧
+    fusionLadderOrder (fusionGraph false true) [4, 6, 8, 2] 3 7 = none := by
+  decide
+
+/-- **[GE.E24u′]** Projecting the gluon pair outside a quark pair
+preserves the ladder order used in the two traces. -/
+theorem fusionNested_order (k : Kin 1) (hk : k.pdf = none)
+    (R : MomentumRouting (fusionGraph true true)) :
+    let t := Term.base k R
+    fusionCollinearChain { t with pairProj := [.quark 2 7] } =
+      some (0, [2, 4, 6, 8], none) ∧
+    fusionCollinearChain { t with pairProj := [.gluon 0 1, .quark 2 7] } =
+      some (0, [2, 4, 6, 8], some (0, 1)) := by
+  have hc := fusionChain_orders true true k hk R
+  have h : ∀ t : Term (fusionGraph true true), targetFactorEdges t 0 = [0, 1] := by
+    intro t
+    exact targetFactorEdges_opposite (List.Perm.of_eq (by decide)) rfl rfl
+  simp [fusionCollinearChain, fusionProjectedChain, h, hc, guard, fusionLadder_orders.1,
+    show { Term.base k R with pairProj := [] } = Term.base k R from rfl]
+
+/-- **[GE.E26h]** All four DIS orientations accept the physical D2
+target ends. Reversing those two ends is outside the staged branch. -/
+theorem fusionProjected_orders (leftFirst rightFirst : Bool) (k : Kin 1) (hk : k.pdf = none)
+    (R : MomentumRouting (fusionGraph leftFirst rightFirst)) :
+    let t := Term.base k R
+    fusionProjectedChain { t with pairProj := [.gluon 0 1] } =
+      some (0, [4, 6, 8, 2], 0, 1) ∧
+    fusionProjectedChain { t with pairProj := [.gluon 1 0] } = none := by
+  have h : ∀ t : Term (fusionGraph leftFirst rightFirst), targetFactorEdges t 0 = [0, 1] := by
+    intro t
+    apply targetFactorEdges_opposite
+    · apply List.Perm.of_eq
+      cases leftFirst <;> cases rightFirst <;> decide
+    · cases leftFirst <;> rfl
+    · cases rightFirst <;> rfl
+  have hc := fusionChain_orders leftFirst rightFirst k hk R
+  simp [fusionProjectedChain, h, guard, hc, show
+    { Term.base k R with pairProj := [] } = Term.base k R from rfl]
+
 /-- **[G.37.G1]** The fusion word uses the positive-energy slash for each cut line,
 including the line whose outgoing quark half-edge is on the right of the cut.
 The exact contraction of this word with the gluon target tensor is checked by
@@ -196,6 +253,25 @@ private abbrev gluonPDFGraph : CutGraph 1 where
       field := ![.gluon, .gluon, .quark 0, .antiquark 0, .quark 0, .antiquark 0,
         .quark 0, .antiquark 0, .eikonal, .eikonal, .gluon, .gluon] }
   side := ![true, true, true, false, false]
+
+/-- **[GE.E32f1]** The four operator paths are classified without overlap.
+The spectator stays on the path even with two Wilson attachments. -/
+theorem pdfPairGraph_paths (l r : Bool) :
+    let Γ := pdfPairGraph l r
+    let path : List (Fin Γ.g.nH) :=
+      (if r then [] else [6]) ++ [4] ++ (if l then [] else [2])
+    fusionTarget Γ = some 0 ∧
+    pdfFusionPath Γ (.quark 0) = (if l || r then none else some path) ∧
+    pdfWilsonPath Γ (.quark 0) = (if l || r then some path else none) := by
+  cases l <;> cases r <;> decide
+
+/-- **[GE.E32f1]** The staged PDF branch selects the operator path
+with the physical spectator in its middle and rejects the other species. -/
+theorem pdfFusionPath_ladder :
+    fusionTarget gluonPDFGraph = some 0 ∧
+    pdfFusionPath gluonPDFGraph (.quark 0) = some [6, 4, 2] ∧
+    pdfFusionPath gluonPDFGraph (.antiquark 0) = none := by
+  decide
 
 /-- **[G.38.E6]** The gluon-target PDF trace starts at the right operator and goes
 through the physical spectator cut to the left operator. The shared loop factor is `1`. -/

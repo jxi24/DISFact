@@ -181,6 +181,7 @@ import DISFact.Renorm.CouplingGhost
 import DISFact.Renorm.CouplingFactors
 import DISFact.Renorm.MSbar
 import DISFact.Renorm.Hypotheses
+import DISFact.Graphs.FusionWilsonSum
 import DISFact.Graphs.BornCheck
 import DISFact.Renorm.Laurent
 import DISFact.Renorm.Vacuity
@@ -189,6 +190,7 @@ import DISFact.Regions.Region
 import DISFact.Regions.RegionDec
 import DISFact.Regions.Examples
 import DISFact.Regions.Approximator
+import DISFact.Regions.FusionApprox
 import DISFact.Regions.Hypotheses
 import DISFact.Regions.DecayMargin
 import DISFact.Regions.SpacelikeWitness
