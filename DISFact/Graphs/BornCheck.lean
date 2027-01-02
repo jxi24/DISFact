@@ -1,4 +1,4 @@
-import DISFact.Graphs.FusionProjection
+import DISFact.Graphs.FusionCollinear
 import DISFact.Graphs.FusionWilson
 import DISFact.Renorm.Hypotheses
 import DISFact.DimReg.WilsonAxioms
@@ -171,6 +171,31 @@ theorem fusionChain_orders (leftFirst rightFirst : Bool) (k : Kin 1) (hk : k.pdf
     cases leftFirst <;> cases rightFirst <;> decide
   have hc := (fusion_cycle_sign leftFirst rightFirst).2.1
   simp [fusionChain, Term.base, hk, ht, hc, guard]
+
+/-- **[GE.E24u′]** The two ladder orientations start on opposite
+sides of the cut. Neither crossed box admits the ladder split. -/
+theorem fusionLadder_orders :
+    fusionLadderOrder (fusionGraph true true) [4, 6, 8, 2] 2 7 = some [2, 4, 6, 8] ∧
+    fusionLadderOrder (fusionGraph false false) [4, 6, 8, 2] 3 6 = some [6, 8, 2, 4] ∧
+    fusionLadderOrder (fusionGraph true false) [4, 6, 8, 2] 2 6 = none ∧
+    fusionLadderOrder (fusionGraph false true) [4, 6, 8, 2] 3 7 = none := by
+  decide
+
+/-- **[GE.E24u′]** Projecting the gluon pair outside a quark pair
+preserves the ladder order used in the two traces. -/
+theorem fusionNested_order (k : Kin 1) (hk : k.pdf = none)
+    (R : MomentumRouting (fusionGraph true true)) :
+    let t := Term.base k R
+    fusionCollinearChain { t with pairProj := [.quark 2 7] } =
+      some (0, [2, 4, 6, 8], none) ∧
+    fusionCollinearChain { t with pairProj := [.gluon 0 1, .quark 2 7] } =
+      some (0, [2, 4, 6, 8], some (0, 1)) := by
+  have hc := fusionChain_orders true true k hk R
+  have h : ∀ t : Term (fusionGraph true true), targetFactorEdges t 0 = [0, 1] := by
+    intro t
+    exact targetFactorEdges_opposite (List.Perm.of_eq (by decide)) rfl rfl
+  simp [fusionCollinearChain, fusionProjectedChain, h, hc, guard, fusionLadder_orders.1,
+    show { Term.base k R with pairProj := [] } = Term.base k R from rfl]
 
 /-- **[GE.E26h]** All four DIS orientations accept the physical D2
 target ends. Reversing those two ends is outside the staged branch. -/
